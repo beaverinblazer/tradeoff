@@ -9,23 +9,23 @@ scenarios and the story build on it.
 - **Contested** means experts split even when they see the same facts. The course teaches the split,
   not one right answer.
 - A decision's **number becomes fixed on approval**: the result code uses it (`W12.19` means
-  decisions 12 and 19).
+  decisions 12 and 19). Removed numbers are never used again: 9 and 11 stay empty for good.
 
 ## Proposed since the first draft
 
 **Not approved yet.** The tables below already show the list with these changes; it still has 37.
 
-- **Add 38,** what to measure and what wakes someone. It comes up in nearly every review.
+- **Add 38,** what wakes someone at night, and what can wait. It comes up in nearly every review.
 - **Add 39,** how to move from the old system to the new one. No other decision asks it.
 - **Cut 9,** spreading traffic over servers. It is mostly a platform team's choice. A concept note keeps
-  the trap: a long connection sends all its requests to one server.
+  its one trap (see Traffic under Coverage).
 - **Fold 11,** which indexes, into option E of 6, which already asked it.
 - **Replace control 93.** "What does our code run on?" was given away by 2 and 37. The new one asks what
   to store for a future event. The old question may now appear in the course.
 - **Mark 12 as contested,** and no longer 29: its dispute is about one lock algorithm, not the choice.
 
 Still open: is one decision enough for the book's last chapter, on ethics? Only keeping personal data
-(33) covers it. The numbers 9 and 11 stay empty for now, so that the review stays readable.
+(33) covers it.
 
 ## The list
 
@@ -124,7 +124,7 @@ Still open: is one decision enough for the book's last chapter, on ethics? Only 
 | [35](#35-what-happens-when-a-whole-region-goes-down) | What happens when a whole region goes down? | restore elsewhere / standby region / all regions live |
 | [36](#36-how-does-a-new-version-reach-users) | How does a new version reach users? | all at once / machine by machine / a small share first / two full copies |
 | [37](#37-how-do-we-have-enough-machines-for-the-peak-and-what-do-we-pay-for-it) | How do we have enough machines for the peak, and what do we pay for it? | spare capacity / follow the load / follow the clock |
-| [38](#38-what-do-we-measure-and-what-wakes-someone) | What do we measure, and what wakes someone? | what users feel / a cause before it hurts / a ticket or dashboard |
+| [38](#38-what-wakes-someone-at-night-and-what-can-wait) | What wakes someone at night, and what can wait? | what users feel / a cause before it hurts / a ticket or dashboard |
 
 ### Unit 13: Capstone
 
@@ -170,7 +170,7 @@ The other topics:
 | Topic | Decisions | Gaps |
 | --- | --- | --- |
 | APIs | 3, 4, 5 | Paging and sign-in are controls 91 and 92, so the course must not teach them |
-| Traffic | 26, 27, 37 | Spreading requests over servers: a concept note. DNS and routing between regions, only through 35 |
+| Traffic | 26, 27, 37 | Spreading requests over servers: a concept note, with its trap. A balancer that spreads connections sends everything on one long connection, such as [gRPC's](https://grpc.io/blog/grpc-load-balancing/), to one server. DNS and routing between regions, only through 35 |
 | Caching | 6, 7, 8 | None found |
 | Resilience | 24, 25, 27, 30, 35 | Practising failures on purpose |
 | Rate limiting | 26 | The counting methods (such as token bucket): a concept note |
@@ -288,7 +288,7 @@ keys must find a source for each one they use.
 | **E.** No new part: index and tune the main database | The pain comes from a few badly served queries, whatever the load, and the table can bear the extra work each index adds to every write |
 
 - **What decides:** how often the same thing is read; how old it may be; are a few queries slow or is the total load high; who writes.
-- **What flips it:** a query plan that reads the whole table moves anything to E; “must show at once” moves A to B; varied filters move A to C.
+- **What flips it:** a query plan that reads the whole table moves anything to E; “it must be there, and fast, on the very next read” moves A to B; varied filters move A to C.
 - **Easily confused with:** 7 (where the copy lives); 8 (how the copy is corrected); 10 (a slow read is not yet a reason to change databases); 18 (what the reader may see, not how fast); 19 (copies help reads; splitting helps writes); 31 (analysts' questions belong here only when a replica is enough, as in Phase 0's D2-S5).
 - **Also accepted:** write-through (6 B) and deleting on write (8 B) both answer “a change must show soon”. Write-through wins when the first read after a change must be fast, deleting when one slow read is fine. An answer key that picks one accepts the other as second best.
 - **Phase 0:** this was D2, with the same options and 8 scenarios. The author marked 2 of them contested, and the blind runs wavered on the same 2.
@@ -528,17 +528,17 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Avoid it: put the data in one database | The services could share one owner, and the step must be all or nothing |
-| **B.** Two-phase commit | The step can't be undone afterwards, all parts support it and are close together, and waiting on each other is acceptable |
+| **B.** Two-phase commit | Two or more parts can each still refuse and can't be undone, so no order of steps is safe; all parts support it and are close together, and waiting on each other is acceptable |
 | **C.** A saga run by one conductor | There are many steps, or people must see where an order is stuck |
 | **D.** A saga where each service reacts to events | There are two or three steps, and teams want to stay independent |
 
 - **What decides:** can the step be undone; number of steps; are outside companies involved; who watches it.
-- **What flips it:** an outside payment provider rules out A and B; between our own services, a step that can't be undone moves C or D to A or B; a fourth and fifth step move D to C.
+- **What flips it:** an outside payment provider rules out A and B; between our own services, a second step that can refuse and can't be undone moves C or D to A or B; a single one goes last, or before steps that can be retried until they succeed; a fourth and fifth step move D to C.
 - **Easily confused with:** 13 (how one message travels); 14 (steps that span services exist only after a split); 23 (each saga step still needs this); 32 (copies of the same data, not different steps).
-- **Keep in mind:** two-phase commit makes every part commit or none. By itself it does not stop a reader from seeing one part committed before another.
+- **Keep in mind:** two-phase commit makes every part commit or none. By itself it does not stop a reader from seeing one part before another, but that gap is short and the result is final. A saga can show a state that is undone later.
 - **Sources:**
-  - [Azure: saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) (docs): undo steps, no isolation, and when to use a conductor or events.
-  - [HighGo: atomic commit and atomic visibility](https://www.highgo.ca/2020/03/24/atomic-commit-and-atomic-visibility-for-postgresql-explained/) (essay): two-phase commit makes the writes agree, but not what others see meanwhile.
+  - [Azure: saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) (docs): undo steps, no isolation, one step that can't be undone (the pivot), and when to use a conductor or events.
+  - [PostgreSQL wiki: atomic commit](https://wiki.postgresql.org/wiki/Atomic_Commit_of_Distributed_Transactions) (docs): two-phase commit gives atomic commit, not atomic visibility: a reader can see one part before the other.
   - [PostgreSQL: PREPARE TRANSACTION](https://www.postgresql.org/docs/current/sql-prepare-transaction.html) (docs): meant for transaction managers; a forgotten one keeps its locks.
 - **DDIA:** chapters 5, 8.
 
@@ -798,7 +798,7 @@ keys must find a source for each one they use.
   - [AWS Builders' Library: static stability](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones) (docs): machines already running when a zone fails: 50% extra over three zones (2019).
 - **DDIA:** chapter 2.
 
-### 38. What do we measure, and what wakes someone?
+### 38. What wakes someone at night, and what can wait?
 
 | Option | Wins when |
 | --- | --- |
@@ -807,7 +807,7 @@ keys must find a source for each one they use.
 | **C.** A ticket or a dashboard, and nobody wakes | It can wait until morning, or nobody could do anything at night |
 
 - **What decides:** are users hurt now, or certain to be soon; can someone act on it; can it wait; how many alarms the team already ignores; enough traffic to see a pattern.
-- **What flips it:** an alarm people have learned to ignore moves A or B to C; a cause that has led to an outage every time moves C to B; a few requests an hour make A too noisy.
+- **What flips it:** a cause alarm that people have learned to ignore moves B to C; a noisy alarm on what users feel needs a better threshold, not a ticket; a cause that has led to an outage every time moves C to B; with a few requests an hour, A needs help, such as artificial traffic or grouping small services.
 - **Easily confused with:** 34 (sets the target; this watches it); 36 (a bad release is caught by comparing, often before anyone is woken).
 - **Sources:**
   - [Google SRE book, ch. 6](https://sre.google/sre-book/monitoring-distributed-systems/) (docs): put most effort into symptoms; for causes, only very definite and very imminent ones.
@@ -823,12 +823,13 @@ keys must find a source for each one they use.
 | **C.** Run both on the same requests and compare, then switch | A wrong result is costly, the old answers can be trusted, and running the work twice does no harm |
 
 - **What decides:** size; can requests be sent to either side; what a failed switch costs, and can it be undone; are old answers right; cost of running both.
-- **What flips it:** requests that can't be redirected rule out B; work that charges or sends something rules out C unless the second run is held back; an old system that must go soon moves B to A.
+- **What flips it:** requests that can't be redirected or copied rule out B and C; work that charges or sends something rules out C unless the second run is held back; an old system that must go soon moves B to A.
 - **Easily confused with:** 4 (the callers stay and the contract changes; here the system behind it changes); 14 (the shape to end up with, not the way there); 32 (keeps old and new data in step on the way); 36 (a new version of the same system, over hours, not months).
+- **Also accepted:** C inside B, comparing each piece before it switches, when the system is large and a wrong result is costly.
 - **Sources:**
   - [Azure: strangler fig](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) (docs): replacing piece by piece, and when it doesn't fit: small systems, or requests that can't be intercepted.
   - [GitHub: move fast and fix things](https://blog.github.com/engineering/engineering-principles/move-fast/) (essay): old and new code run on live requests; users always get the old answer, and differences are logged.
-  - [TSB bank, 2018 (UK regulator, 2022)](https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings) (postmortem): the data moved well, the new platform failed at once, and normal business returned only in December.
+  - [TSB bank, 2018 (UK regulator, 2022)](https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings) (postmortem): what a failed move costs: the new platform failed at once, and normal business returned only in December. It does not say the move was all at once, so it is no proof against A.
 
 ## The control decisions in detail
 
@@ -882,9 +883,9 @@ Never taught. They are here so that no episode or note teaches them by accident.
 | **C.** A plain date or time, with no zone | It means the same reading of the clock wherever you are: a birthday, a public holiday |
 
 - **What decides:** is it tied to one place; what should happen when that place changes its clock rules; do people or machines act on it.
-- **Watch for:** pre-ordered meals and opening hours in the story must not explain time zones or clock changes. 37 uses times of day only as peaks.
+- **Watch for:** pre-ordered meals and opening hours in the story must not explain time zones or clock changes. 31's daily reports and 37's scheduled peaks stay in one country.
 - **Sources:**
-  - [W3C: dates, times and time zones](https://www.w3.org/TR/timezone/) (docs): future events need the zone, because its rules can change; when to use a time without a zone.
+  - [W3C: dates, times and time zones](https://www.w3.org/TR/timezone/) (docs): a future event needs its zone, not only the offset, to work out the local time; zone rules can change; when to use a time without a zone.
   - [RFC 5545, calendars](https://www.rfc-editor.org/rfc/rfc5545) (docs): the same three forms: without a zone, in UTC, and local time with a zone.
 
 ### 94. Which way do large uploads travel?

@@ -97,7 +97,7 @@ You join a made-up food-delivery company as engineering manager, and over 13 uni
 | 9 | Timeouts and retries; circuit breaker or fallback; where to rate-limit; what to shed | The payment provider slows down; a retry storm takes down checkout |
 | 10 | Which of two conflicting changes stays; lock, lease or fencing token; who replaces a dead leader | Two couriers assigned to one order |
 | 11 | Batch or stream; change data capture or dual writes; how long to keep personal data | Live delivery times, fraud checks and daily reports |
-| 12 | How reliable to be; one region or several; how to deploy; capacity for the peak; what wakes someone | A region goes down at dinner time |
+| 12 | How reliable to be; one region or several; how to deploy; capacity for the peak; what wakes someone at night | A region goes down at dinner time |
 | 13 | Capstone: all of the above | You run the design reviews for three new features |
 
 Rough volumes:
