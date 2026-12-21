@@ -48,3 +48,32 @@ test('a build whose device test page was changed is refused', () => {
     'device-test/index.html differs from app/public',
   ]);
 });
+
+test('a hashed script and stylesheet in assets/ are allowed', () => {
+  const built = site({
+    ...good,
+    'assets/index-CT5RRbAM.css': 'a',
+    'assets/index-5wDH4c2j.js': 'b',
+  });
+  assert.deepEqual(siteProblems(built, publicDir), []);
+});
+
+test('a stray file anywhere in the build is refused, each by name', () => {
+  const strays = [
+    '.DS_Store',
+    'device-test/.DS_Store',
+    '.env',
+    'stray.map',
+    'assets/index-5wDH4c2j.js.map',
+    'assets/index.js',
+    'example.test.js',
+    'notes/todo.txt',
+  ];
+  for (const stray of strays) {
+    assert.deepEqual(
+      siteProblems(site({ ...good, [stray]: 'x' }), publicDir),
+      [`unexpected: ${stray}`],
+      stray,
+    );
+  }
+});
