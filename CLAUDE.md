@@ -13,7 +13,10 @@ in one go, so everything ships finished: content, tests, docs.
 
 ## Hard rules
 - No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at
-  `tradeoffapp.pages.dev`. Progress lives in the learner's browser only.
+  `tradeoffapp.pages.dev` (a direct-upload project, not connected to GitHub). Progress lives in the
+  learner's browser only.
+- The one secret is the Cloudflare deploy token, in the clone's gitignored `.env`
+  (`~/Downloads/tradeoff/.env`): never committed, never printed, never in logs.
 - AI sessions run in the learner's own chat app (Claude, ChatGPT or Gemini). The app copies a
   self-contained prompt and opens the chat; the result comes back as a short result code pasted
   into the app. Nothing depends on one vendor or on custom assistants.
@@ -41,11 +44,30 @@ in one go, so everything ships finished: content, tests, docs.
   the end of every step, rewrite it and add a comment saying what was done and why.
 - An open issue is agreed and buildable; closed means joined. An agreement made in a conversation
   goes onto its issue before it is built.
+- The issues are on project board 5 (`gh project item-list 5 --owner beaverinblazer`). Its Status says
+  where each issue is: the builder moves its issue to In Progress when it starts; closing it after
+  it joins `main` makes it Done.
 - Docs say how things are now; a change updates the docs it touches in the same commit.
 
-## Sessions and commits
-- `main` is the only long-lived branch. Small commits, Conventional Commits (`feat:`, `fix:`,
-  `content:`, `docs:`), with the issue number.
+## Sessions
+- **Coordinator**: starts one builder per issue and one reviewer per builder, each with the
+  cheapest model and effort that keeps the quality; checks every report against the branch and
+  the issue. It stays small: sessions send it a few lines and a pointer to their issue comment.
+- **Builder**: builds its issue on its own branch (`issue-<n>-<slug>`, cut from `main`) in its own
+  worktree, with tests and docs; keeps Current state; asks its reviewer when the issue's
+  agreements are checked one by one and `./tradeoff check` passes.
+- **Reviewer**: gets the issue's agreements and the diff, not the history. At most two rounds;
+  anything still disputed goes to the owner. Agreed means a commit with the checks passing.
+- **Research**: a question that needs reading outside the repository (a vendor's page, a paper)
+  goes to a research session or subagent with a narrow brief, and comes back as a conclusion with
+  its links.
+- **Joining**: after the reviewer agrees, the builder merges `main` into its branch, runs
+  `./tradeoff check`, pushes onto `main` (`git push origin HEAD:main`; a rejected push means merge
+  again; never force), comments and closes the issue. No pull requests unless the owner asks.
+- **Deploying**: the site changes only when the coordinator runs `./tradeoff deploy` in the clone,
+  on the owner's word.
+- Commits: small, Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`) with the issue
+  number.
 - A session writes only in its own worktree and stops only processes it started.
 
 ## Code
@@ -53,6 +75,8 @@ in one go, so everything ships finished: content, tests, docs.
   imported files, result codes). Small pure functions; side effects at the edges.
 - Few dependencies, each well maintained and doing real work. Plain CSS with design tokens.
 - Every rule is held by a test that fails without it, its name saying the rule.
+- Code comments say what and, where not obvious, why, in one line. No issue numbers or doc links
+  in code.
 - Desk first, phone usable: touch targets 44px, readable at 360px wide, keyboard shortcuts on desk.
 
 ## Working with the owner
@@ -60,3 +84,7 @@ in one go, so everything ships finished: content, tests, docs.
 - A question ("can we…? what do you think?") is not a go: answer, propose, wait for a plain yes.
 - Think critically: say what's right in an idea, then disagree where it's wrong. Check a claim
   about a library or service on its own page before offering it.
+
+## Done
+Typed; lint, types and tests pass (`./tradeoff check`); new logic tested; content passes the
+content check; the docs it touches updated; the issue's agreements checked one by one.
