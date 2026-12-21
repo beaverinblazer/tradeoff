@@ -48,5 +48,6 @@ Then, on the owner's word, from the clone:
 ./tradeoff deploy
 ```
 
-It runs the checks and publishes `app/public` as the `main` branch. Every worktree of the clone
+It runs the checks and publishes `app/public` as the `main` branch, and refuses any other branch or
+an uncommitted change. Every worktree of the clone
 reads the same `.env`.
