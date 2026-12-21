@@ -1,0 +1,13 @@
+{
+  "name": "tradeoff",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=24"
+  },
+  "devDependencies": {
+    "html-validate": "11.29.0",
+    "wrangler": "4.171.0"
+  }
+}

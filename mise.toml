@@ -1,0 +1,56 @@
+# Tradeoff's tasks, run as `./tradeoff <task> [arguments]`: the script sets where the tools and
+# caches go (the clone's .git/tradeoff/) and runs the task with mise; `./tradeoff` alone lists them.
+# Arguments after the task go to its last command.
+min_version = "2026.11.9"
+
+[tools]
+node = "24.15.0"
+pnpm = "12.9.1" # also package.json's packageManager
+"aqua:gitleaks/gitleaks" = "8.30.1"
+
+[tasks.setup]
+description = "Set up this checkout: the tools and the locked install"
+run = [{ task = "install" }]
+
+[tasks.install]
+description = "The locked install of the packages"
+run = "pnpm install --frozen-lockfile"
+
+[tasks.exec]
+description = "Runs a command with the pinned tools on PATH: ./tradeoff exec node -v"
+quiet = true
+run = "exec"
+
+[tasks."check:html"]
+description = "HTML validation of the pages in app/public"
+run = "pnpm exec html-validate app/public"
+
+[tasks.test]
+description = "The unit tests: the device test page's rules and the deploy script's"
+run = "node --test tools/*.test.mjs"
+
+[tasks."check:secrets"]
+description = "gitleaks over the history HEAD holds: a secret in any commit fails"
+# --log-opts limits it to HEAD's history, so other branches in the clone don't decide this one.
+run = "gitleaks git --redact --verbose --no-banner --log-opts='--full-history HEAD' ."
+
+[tasks.check]
+description = "Every check, in order, stopping at the first failure"
+run = [
+  { task = "install" },
+  { task = "check:html" },
+  { task = "test" },
+  { task = "check:secrets" },
+]
+
+# The Cloudflare Pages project: the site is https://<project>.pages.dev
+[tasks.deploy]
+description = "Checks, then publishes app/public to Cloudflare Pages (README, Deploying)"
+env = { PAGES_PROJECT = "tradeoffapp", WRANGLER_SEND_METRICS = "false" }
+run = [{ task = "check" }, "sh tools/deploy.sh"]
+
+[tasks.wrangler]
+description = "Cloudflare's tool: ./tradeoff wrangler --help"
+env = { WRANGLER_SEND_METRICS = "false" }
+raw = true
+run = "pnpm exec wrangler"
