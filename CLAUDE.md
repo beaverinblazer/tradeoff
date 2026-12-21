@@ -7,9 +7,11 @@ in one go, so everything ships finished: content, tests, docs.
 
 ## Where things are
 - `docs/product.md`: the product and the plan. `docs/proofs/`: the Phase 0 tests and their results.
-- Later, as the engine is built: `app/` (the web app), `content/` (decisions, scenarios, ladders,
-  episodes, concept notes, diagrams, session prompts, sources, as data), `tools/` (the content
-  check), `mise.toml` and `./tradeoff` (every command).
+- `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
+  test page, served as it is). `tools/`: the deploy script, the site check and their tests.
+  `mise.toml` and `./tradeoff`: every command.
+- Later, as the engine is built: `content/` (decisions, scenarios, ladders, episodes, concept
+  notes, diagrams, session prompts, sources, as data) and the content check in `tools/`.
 
 ## Hard rules
 - No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at
