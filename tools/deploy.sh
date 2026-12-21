@@ -1,5 +1,5 @@
 #!/bin/sh
-# Publishes app/public. The Cloudflare token and account id come from the clone's gitignored .env,
+# Publishes app/dist, the built app (`./tradeoff deploy` builds it first). The Cloudflare token and account id come from the clone's gitignored .env,
 # beside its git folder, so every worktree finds the same one. Nothing here prints them.
 set -eu
 
@@ -13,6 +13,12 @@ changes="$(git status --porcelain)"
 if [ -n "$changes" ]; then
   echo "deploy: uncommitted changes, commit or remove them first:" >&2
   echo "$changes" >&2
+  exit 1
+fi
+
+# What is published is the build, never the sources.
+if [ ! -f app/dist/index.html ]; then
+  echo "deploy: no app/dist/index.html, build first (./tradeoff build)" >&2
   exit 1
 fi
 
@@ -37,5 +43,5 @@ for name in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID; do
   export "$name=$v"
 done
 
-exec pnpm exec wrangler pages deploy app/public \
+exec pnpm exec wrangler pages deploy app/dist \
   --project-name "${PAGES_PROJECT:-tradeoffapp}" --branch main
