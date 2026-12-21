@@ -49,12 +49,21 @@ The page is `app/public/device-test/index.html`, deployed at
 test on the deployed page.
 
 1. Open the page on the laptop (Chrome). Check that **Laptop** is selected.
-2. For each app, tap **Short**, send the prompt, and tap whether it arrived in the box, needed a
-   paste, or failed. Copy the code block in the answer and paste it into **Paste result**.
-3. Tap **Long** and send. The answer must give the section count and end word the page shows;
-   less means the text was cut. Add a note where something was odd (which button, signed in or out).
+2. For each app, tap each **Short** button, send the prompt and mark that button's own row. Copy
+   the code block in the answer and paste it into **Paste result**, then mark **Back**.
+3. Tap each **Long** button and send. The answer must give the section count and end word the page
+   shows; less means the text was cut. Add a note where something was odd (signed in or out).
 4. **Copy summary** and send it back.
 5. Repeat on the phone (Safari). Each device keeps its own results, so send two summaries.
+
+Each row is marked:
+
+- **works**: the prompt arrived in the box
+- **partly**: needed a paste or an extra step
+- **fails**: never got there
+
+For **Back**, read these for the code arriving in the paste box. On the phone, the share sheet has
+its own rows.
 
 ### Result code
 

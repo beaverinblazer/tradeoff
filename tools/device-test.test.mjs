@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const html = readFileSync(new URL('../app/public/device-test/index.html', import.meta.url), 'utf8');
 const source = /<script id="logic">([\s\S]*?)<\/script>/.exec(html)[1];
 const page = new Function(
-  `${source}; return { SAMPLE_CODE, SHORT_PROMPT, END_WORD, LONG_LENGTH, APPS, longPrompt, checkResultCode, readStored, buildSummary };`,
+  `${source}; return { SAMPLE_CODE, SHORT_PROMPT, END_WORD, LONG_LENGTH, APPS, checksFor, longPrompt, checkResultCode, readStored, buildSummary };`,
 )();
 const { checkResultCode } = page;
 
@@ -77,14 +77,34 @@ test('Claude and ChatGPT links carry the whole prompt; Gemini opens a plain chat
 test('stored results keep only known entries', () => {
   assert.deepEqual(page.readStored('not json'), {});
   assert.deepEqual(page.readStored(null), {});
-  const stored = JSON.stringify({ 'claude.phone.long': { outcome: 'great', note: 7 }, junk: { outcome: 'works' } });
-  assert.deepEqual(page.readStored(stored), { 'claude.phone.long': { outcome: '', note: '' } });
+  const stored = JSON.stringify({ 'claude.phone.web-long': { outcome: 'great', note: 7 }, junk: { outcome: 'works' } });
+  assert.deepEqual(page.readStored(stored), { 'claude.phone.web-long': { outcome: '', note: '' } });
 });
 
 test('the summary lists every check of a tried device, with notes on one line', () => {
-  const summary = page.buildSummary({ 'gemini.phone.short': { outcome: 'partly', note: 'had to\npaste' } });
-  assert.match(summary, /Gemini, phone\n- Into the chat, short prompt: partly \(had to paste\)/);
-  assert.match(summary, /Claude, phone\n- Into the chat, short prompt: not tried/);
+  const summary = page.buildSummary({ 'gemini.phone.paste-short': { outcome: 'partly', note: 'had to\npaste' } });
+  assert.match(summary, /Gemini, phone\n- paste, short prompt: partly \(had to paste\)/);
+  assert.match(summary, /Claude, phone\n- web, short prompt: not tried/);
   assert.doesNotMatch(summary, /laptop/);
   assert.match(page.buildSummary({}), /Nothing filled in yet/);
+});
+
+test('every way in has its own row per prompt length, the share sheet on phones only', () => {
+  const claude = page.APPS[0];
+  const ids = (device) => page.checksFor(claude, device).map((check) => check.id);
+  assert.deepEqual(ids('laptop'), ['web-short', 'web-long', 'app-short', 'app-long', 'back']);
+  assert.deepEqual(ids('phone'), ['web-short', 'web-long', 'app-short', 'app-long', 'share-short', 'share-long', 'back']);
+});
+
+test('works, partly and fails mean the same on the page and in the proofs README', () => {
+  const readme = readFileSync(new URL('../docs/proofs/README.md', import.meta.url), 'utf8');
+  const plain = (text) => text.replace(/<[^>]+>|\*/g, '').replace(/\s+/g, ' ');
+  for (const meaning of [
+    'works: the prompt arrived in the box',
+    'partly: needed a paste or an extra step',
+    'fails: never got there',
+  ]) {
+    assert.ok(plain(html).includes(meaning), `page: ${meaning}`);
+    assert.ok(plain(readme).includes(meaning), `README: ${meaning}`);
+  }
 });

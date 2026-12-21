@@ -28,6 +28,7 @@ fieldset { border: 0; padding: 0; margin: 8px 0; min-width: 0; }
 legend { padding: 0; margin-bottom: 4px; }
 .choices label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
 .choices label:has(input:checked) { border-color: var(--accent); outline: 2px solid var(--accent); }
+section ul a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; }
 .pass { color: var(--good); font-weight: 600; }
 .fail { color: var(--bad); font-weight: 600; }
 </style>
@@ -36,7 +37,7 @@ legend { padding: 0; margin-bottom: 4px; }
 <main>
 <h1>Tradeoff: device test</h1>
 <p>Does a prompt get from here into your chat app, and does a result code get back? For each app: try the buttons, then tap what happened. Do it once on the laptop and once on the phone.</p>
-<p class="note">Everything you tap stays in this browser. The only outside requests are the chat links you open.</p>
+<p class="note">Everything you tap stays in this browser. The only outside requests are the chat links and source links you open.</p>
 
 <fieldset class="choices row">
 <legend>This device is a</legend>
@@ -49,10 +50,17 @@ legend { padding: 0; margin-bottom: 4px; }
 <section>
 <h2>How to test one app</h2>
 <ol>
-<li><strong>Short prompt:</strong> tap the button. The prompt is copied and the chat opens. Is it already in the box? If not, can you paste it? Send it.</li>
+<li><strong>Short prompt:</strong> tap each Short button (the share ones too). The prompt is copied and the chat opens. Send it, then mark that button's own row.</li>
 <li><strong>Long prompt:</strong> the same. The answer must name the last word, <strong id="end-word"></strong>, and <strong id="section-count"></strong> sections; less means the text was cut.</li>
 <li><strong>Back:</strong> under the short prompt's answer, copy the code block, come back here and paste it below.</li>
 </ol>
+<p>Mark each row:</p>
+<ul>
+<li><strong>works</strong>: the prompt arrived in the box</li>
+<li><strong>partly</strong>: needed a paste or an extra step</li>
+<li><strong>fails</strong>: never got there</li>
+</ul>
+<p class="note">For Back, read these for the code arriving in the paste box here.</p>
 </section>
 
 <div id="apps"></div>
@@ -135,31 +143,35 @@ const APPS = [
     id: 'claude',
     name: 'Claude',
     links: [
-      { label: 'web', note: 'unofficial pre-fill', url: (p) => 'https://claude.ai/new?q=' + encodeURIComponent(p) },
-      { label: 'desktop or mobile app', note: 'official on desktop, unconfirmed on phones', url: (p) => 'claude://claude.ai/new?q=' + encodeURIComponent(p) },
+      { id: 'web', label: 'web', note: 'unofficial pre-fill', url: (p) => 'https://claude.ai/new?q=' + encodeURIComponent(p) },
+      { id: 'app', label: 'desktop or mobile app', note: 'official on desktop, unconfirmed on phones', url: (p) => 'claude://claude.ai/new?q=' + encodeURIComponent(p) },
     ],
   },
   {
     id: 'chatgpt',
     name: 'ChatGPT',
-    links: [{ label: 'web or app', note: 'unofficial pre-fill', url: (p) => 'https://chatgpt.com/?q=' + encodeURIComponent(p) }],
+    links: [{ id: 'web', label: 'web or app', note: 'unofficial pre-fill', url: (p) => 'https://chatgpt.com/?q=' + encodeURIComponent(p) }],
   },
   {
     id: 'gemini',
     name: 'Gemini',
-    links: [{ label: 'paste', note: 'no pre-fill: paste the copied prompt', url: () => 'https://gemini.google.com/app' }],
+    links: [{ id: 'paste', label: 'paste', note: 'no pre-fill: paste the copied prompt', url: () => 'https://gemini.google.com/app' }],
   },
 ];
 
 const DEVICES = ['laptop', 'phone'];
-const CHECKS = [
-  { id: 'short', label: 'Into the chat, short prompt' },
-  { id: 'long', label: 'Into the chat, long prompt' },
-  { id: 'back', label: 'Back: code block, then paste here' },
-];
+const LENGTHS = ['short', 'long'];
 const OUTCOMES = ['works', 'partly', 'fails'];
 
 const resultKey = (app, device, check) => app + '.' + device + '.' + check;
+
+// One row per way in and prompt length, so a paste or a share can't hide a dead link.
+function checksFor(app, device) {
+  const ways = app.links.map((link) => ({ id: link.id, label: link.label }));
+  if (device === 'phone') ways.push({ id: 'share', label: 'share sheet' });
+  const into = ways.flatMap((way) => LENGTHS.map((length) => ({ id: way.id + '-' + length, label: way.label + ', ' + length + ' prompt' })));
+  return [...into, { id: 'back', label: 'Back: code block, then paste here' }];
+}
 
 // Stored text is untrusted: keep only known keys with known outcomes and text notes.
 function readStored(text) {
@@ -170,7 +182,7 @@ function readStored(text) {
     return {};
   }
   const clean = {};
-  for (const app of APPS) for (const device of DEVICES) for (const check of CHECKS) {
+  for (const app of APPS) for (const device of DEVICES) for (const check of checksFor(app, device)) {
     const key = resultKey(app.id, device, check.id);
     const entry = data?.[key];
     if (!entry) continue;
@@ -186,11 +198,11 @@ function readStored(text) {
 function buildSummary(results) {
   const lines = ['Tradeoff device test'];
   for (const device of DEVICES) {
-    const keys = APPS.flatMap((app) => CHECKS.map((check) => resultKey(app.id, device, check.id)));
+    const keys = APPS.flatMap((app) => checksFor(app, device).map((check) => resultKey(app.id, device, check.id)));
     if (!keys.some((key) => results[key]?.outcome || results[key]?.note)) continue;
     for (const app of APPS) {
       lines.push('', app.name + ', ' + device);
-      for (const check of CHECKS) {
+      for (const check of checksFor(app, device)) {
         const entry = results[resultKey(app.id, device, check.id)];
         const note = entry?.note.trim().replace(/\s+/g, ' ');
         lines.push('- ' + check.label + ': ' + (entry?.outcome || 'not tried') + (note ? ' (' + note + ')' : ''));
@@ -290,7 +302,7 @@ function promptButtons(app, status) {
 }
 
 function resultFields(app) {
-  return CHECKS.map((check) => {
+  return checksFor(app, device).map((check) => {
     const key = resultKey(app.id, device, check.id);
     const choices = el('div', { class: 'row choices' });
     for (const outcome of OUTCOMES) {
