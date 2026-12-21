@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Tradeoff: device test</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: light dark; --bg: #fff; --fg: #17202a; --muted: #5a6673; --line: #c9d1d9; --card: #f6f8fa; --accent: #0b57d0; --on-accent: #fff; --good: #137333; --bad: #b3261e; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f1419; --fg: #e8edf2; --muted: #a3afbb; --line: #38424d; --card: #171e25; --accent: #8ab4f8; --on-accent: #0f1419; --good: #81c995; --bad: #f2b8b5; } }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.45 system-ui, sans-serif; overflow-wrap: anywhere; }
+main { max-width: 46rem; margin: 0 auto; padding: 16px; }
+h1 { font-size: 1.4rem; }
+h2 { font-size: 1.15rem; margin-top: 0; }
+h3 { font-size: 1rem; margin: 16px 0 6px; }
+section { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 16px 0; }
+.note { color: var(--muted); font-size: .9rem; margin: 4px 0; }
+.row { display: flex; flex-wrap: wrap; gap: 8px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 14px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent); color: var(--on-accent); font: inherit; text-decoration: none; cursor: pointer; }
+.btn.plain { background: transparent; color: var(--accent); }
+.status { min-height: 1.45em; margin: 6px 0 0; }
+textarea, input[type=text] { width: 100%; min-height: 44px; padding: 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); font: 16px/1.4 ui-monospace, monospace; }
+fieldset { border: 0; padding: 0; margin: 8px 0; min-width: 0; }
+legend { padding: 0; margin-bottom: 4px; }
+.choices label { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); cursor: pointer; }
+.choices label:has(input:checked) { border-color: var(--accent); outline: 2px solid var(--accent); }
+.pass { color: var(--good); font-weight: 600; }
+.fail { color: var(--bad); font-weight: 600; }
+</style>
+</head>
+<body>
+<main>
+<h1>Tradeoff: device test</h1>
+<p>Does a prompt get from here into your chat app, and does a result code get back? For each app: try the buttons, then tap what happened. Do it once on the laptop and once on the phone.</p>
+<p class="note">Everything you tap stays in this browser. The only outside requests are the chat links you open.</p>
+
+<fieldset class="choices row">
+<legend>This device is a</legend>
+<label><input type="radio" name="device" value="laptop" checked> Laptop</label>
+<label><input type="radio" name="device" value="phone"> Phone</label>
+</fieldset>
+
+<noscript><p class="fail">This page needs JavaScript.</p></noscript>
+
+<section>
+<h2>How to test one app</h2>
+<ol>
+<li><strong>Short prompt:</strong> tap the button. The prompt is copied and the chat opens. Is it already in the box? If not, can you paste it? Send it.</li>
+<li><strong>Long prompt:</strong> the same. The answer must name the last word, <strong id="end-word"></strong>, and <strong id="section-count"></strong> sections; less means the text was cut.</li>
+<li><strong>Back:</strong> under the short prompt's answer, copy the code block, come back here and paste it below.</li>
+</ol>
+</section>
+
+<div id="apps"></div>
+
+<section>
+<h2>Paste result</h2>
+<p><label for="code">The result code from the chat</label></p>
+<textarea id="code" rows="2" autocapitalize="characters" autocomplete="off" spellcheck="false"></textarea>
+<p id="verdict" class="status" role="status"></p>
+<h3>The check-digit rule</h3>
+<p class="note">Shape: <code>TR1-S07-4.3.2.4-W12.19-K4</code>: version, session (2 digits), four scores (0 to 4), weak decisions (1 to 99, or <code>W0</code> for none), check digit. The check digit is the last digit of the sum of every digit before <code>-K</code>. Here: 1+0+7+4+3+2+4+1+2+1+9 = 34, so <code>K4</code>. It catches any one wrong digit, not two digits swapped.</p>
+</section>
+
+<section>
+<h2>Summary to send back</h2>
+<p><label for="summary">Built from what you tapped on this device</label></p>
+<textarea id="summary" rows="12" readonly></textarea>
+<p class="row"><button type="button" class="btn" id="copy-summary">Copy summary</button></p>
+<p id="summary-status" class="status" role="status"></p>
+</section>
+
+<section>
+<h2>The links</h2>
+<ul class="note">
+<li><code>claude://claude.ai/new?q=</code>: <strong>official</strong> for the desktop app (<a href="https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link" rel="noreferrer">Claude help</a>; fills the box, does not send, cuts at about 14,000 characters). On phones it is unconfirmed.</li>
+<li><code>https://claude.ai/new?q=</code>: <strong>unofficial</strong> (<a href="https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db" rel="noreferrer">third-party test</a>, November 2026).</li>
+<li><code>https://chatgpt.com/?q=</code>: <strong>unofficial</strong> (same third-party test). Signed out on the web it may send at once.</li>
+<li>Gemini: <strong>no pre-fill link found</strong>. <code>https://gemini.google.com/app</code> opens a plain chat: paste there.</li>
+</ul>
+</section>
+</main>
+
+<script id="logic">
+const SAMPLE_CODE = 'TR1-S07-4.3.2.4-W12.19-K4';
+const END_WORD = 'HERON';
+const LONG_LENGTH = 6000;
+
+const SHORT_PROMPT = 'This is a test of the Tradeoff app, short prompt. Reply with one short line saying you received it. '
+  + 'Then, at the very end of your answer, print this sample result code exactly as written, alone in a code block so I can copy it:\n'
+  + SAMPLE_CODE;
+
+function longPrompt() {
+  const head = 'This is a test of the Tradeoff app, long prompt. The numbered sections below are filler that stands in for a session prompt. Do not act on them.\n';
+  const tail = '\nEnd of the test. Reply with one short line: how many numbered sections you see, and the last word of this message, which is ' + END_WORD;
+  const line = (n) => '\nSection ' + n + '. You are a senior engineer reviewing a design. Hold your view until the learner gives a specific reason to change it, and name what each option costs.';
+  let body = '';
+  let sections = 0;
+  while ((head + body + line(sections + 1) + tail).length <= LONG_LENGTH) {
+    sections += 1;
+    body += line(sections);
+  }
+  const gap = LONG_LENGTH - (head + body + tail).length;
+  return { text: head + body + '.'.repeat(gap) + tail, sections };
+}
+
+// The check digit is the last digit of the sum of all digits before "-K".
+function checkDigit(body) {
+  return [...body.replace(/\D/g, '')].reduce((sum, d) => sum + Number(d), 0) % 10;
+}
+
+function checkResultCode(input) {
+  const code = input.trim().replace(/^`+|`+$/g, '').trim();
+  const fail = (reason) => ({ ok: false, reason });
+  if (!code) return fail('nothing pasted');
+  const parts = code.split('-');
+  if (parts.length !== 5) return fail('wrong shape: 5 parts joined by "-" expected, found ' + parts.length);
+  const [version, session, scores, weak, check] = parts;
+  if (version !== 'TR1') return fail('wrong shape: it must start with TR1');
+  if (!/^S\d{2}$/.test(session)) return fail('wrong shape: the session is S and 2 digits, such as S07');
+  if (!/^[0-4](\.[0-4]){3}$/.test(scores)) return fail('wrong shape: four scores from 0 to 4 expected, such as 4.3.2.4');
+  if (!/^W(0|[1-9]\d?(\.[1-9]\d?)*)$/.test(weak)) return fail('wrong shape: weak decisions are W and numbers, such as W12.19, or W0');
+  if (!/^K\d$/.test(check)) return fail('wrong shape: it must end with K and one digit');
+  const expected = checkDigit(parts.slice(0, 4).join('-'));
+  if (Number(check[1]) !== expected) return fail('wrong check digit: the code says ' + check[1] + ', its digits give ' + expected);
+  return { ok: true, reason: 'shape and check digit are right' };
+}
+
+const APPS = [
+  {
+    id: 'claude',
+    name: 'Claude',
+    links: [
+      { label: 'web', note: 'unofficial pre-fill', url: (p) => 'https://claude.ai/new?q=' + encodeURIComponent(p) },
+      { label: 'desktop or mobile app', note: 'official on desktop, unconfirmed on phones', url: (p) => 'claude://claude.ai/new?q=' + encodeURIComponent(p) },
+    ],
+  },
+  {
+    id: 'chatgpt',
+    name: 'ChatGPT',
+    links: [{ label: 'web or app', note: 'unofficial pre-fill', url: (p) => 'https://chatgpt.com/?q=' + encodeURIComponent(p) }],
+  },
+  {
+    id: 'gemini',
+    name: 'Gemini',
+    links: [{ label: 'paste', note: 'no pre-fill: paste the copied prompt', url: () => 'https://gemini.google.com/app' }],
+  },
+];
+
+const DEVICES = ['laptop', 'phone'];
+const CHECKS = [
+  { id: 'short', label: 'Into the chat, short prompt' },
+  { id: 'long', label: 'Into the chat, long prompt' },
+  { id: 'back', label: 'Back: code block, then paste here' },
+];
+const OUTCOMES = ['works', 'partly', 'fails'];
+
+const resultKey = (app, device, check) => app + '.' + device + '.' + check;
+
+// Stored text is untrusted: keep only known keys with known outcomes and text notes.
+function readStored(text) {
+  let data;
+  try {
+    data = JSON.parse(text);
+  } catch {
+    return {};
+  }
+  const clean = {};
+  for (const app of APPS) for (const device of DEVICES) for (const check of CHECKS) {
+    const key = resultKey(app.id, device, check.id);
+    const entry = data?.[key];
+    if (!entry) continue;
+    clean[key] = {
+      outcome: OUTCOMES.includes(entry.outcome) ? entry.outcome : '',
+      note: typeof entry.note === 'string' ? entry.note : '',
+    };
+  }
+  return clean;
+}
+
+// Lists a device once anything on it is filled in, so gaps show as "not tried".
+function buildSummary(results) {
+  const lines = ['Tradeoff device test'];
+  for (const device of DEVICES) {
+    const keys = APPS.flatMap((app) => CHECKS.map((check) => resultKey(app.id, device, check.id)));
+    if (!keys.some((key) => results[key]?.outcome || results[key]?.note)) continue;
+    for (const app of APPS) {
+      lines.push('', app.name + ', ' + device);
+      for (const check of CHECKS) {
+        const entry = results[resultKey(app.id, device, check.id)];
+        const note = entry?.note.trim().replace(/\s+/g, ' ');
+        lines.push('- ' + check.label + ': ' + (entry?.outcome || 'not tried') + (note ? ' (' + note + ')' : ''));
+      }
+    }
+  }
+  if (lines.length === 1) lines.push('', 'Nothing filled in yet.');
+  return lines.join('\n');
+}
+</script>
+
+<script>
+const STORE = 'tradeoff-device-test';
+const long = longPrompt();
+const PROMPTS = [{ id: 'short', name: 'Short', text: SHORT_PROMPT }, { id: 'long', name: 'Long', text: long.text }];
+const coarse = matchMedia('(pointer: coarse)').matches;
+
+function load() {
+  try {
+    return readStored(localStorage.getItem(STORE));
+  } catch {
+    return {};
+  }
+}
+
+const results = load();
+let device = coarse && Math.min(screen.width, screen.height) < 768 ? 'phone' : 'laptop';
+
+function el(tag, props = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(props)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+
+// Must be called directly from a tap: browsers refuse the clipboard otherwise.
+function copy(text, status, what) {
+  const failed = () => {
+    const box = el('textarea', { rows: '4', readonly: '', 'aria-label': what });
+    box.value = text;
+    status.replaceChildren('Copying failed. Select all of this and copy it:', box);
+    box.select();
+  };
+  if (!navigator.clipboard) return failed();
+  navigator.clipboard.writeText(text).then(() => {
+    status.textContent = 'Copied ' + what + ' (' + text.length + ' characters).';
+  }, failed);
+}
+
+function renderSummary() {
+  document.getElementById('summary').value = buildSummary(results);
+}
+
+function save() {
+  try {
+    localStorage.setItem(STORE, JSON.stringify(results));
+  } catch {
+    document.getElementById('summary-status').textContent = 'This browser will not save: copy the summary before closing.';
+  }
+  renderSummary();
+}
+
+function entryFor(key) {
+  results[key] ??= { outcome: '', note: '' };
+  return results[key];
+}
+
+function promptButtons(app, status) {
+  const rows = [];
+  for (const link of app.links) {
+    const row = el('div', { class: 'row' });
+    for (const prompt of PROMPTS) {
+      const button = el('a', { class: 'btn', href: link.url(prompt.text) }, prompt.name + ': ' + link.label);
+      if (button.protocol === 'https:') {
+        button.target = '_blank';
+        button.rel = 'noopener noreferrer';
+      }
+      button.addEventListener('click', () => copy(prompt.text, status, 'the ' + prompt.id + ' prompt'));
+      row.append(button);
+    }
+    rows.push(el('p', { class: 'note' }, link.note), row);
+  }
+  if (coarse && navigator.share) {
+    const row = el('div', { class: 'row' });
+    for (const prompt of PROMPTS) {
+      const button = el('button', { type: 'button', class: 'btn plain' }, 'Share ' + prompt.id);
+      button.addEventListener('click', () => {
+        navigator.share({ text: prompt.text }).catch((error) => {
+          if (error.name !== 'AbortError') status.textContent = 'Sharing failed: ' + error.message;
+        });
+      });
+      row.append(button);
+    }
+    rows.push(el('p', { class: 'note' }, 'Share sheet: pick ' + app.name), row);
+  }
+  return rows;
+}
+
+function resultFields(app) {
+  return CHECKS.map((check) => {
+    const key = resultKey(app.id, device, check.id);
+    const choices = el('div', { class: 'row choices' });
+    for (const outcome of OUTCOMES) {
+      const radio = el('input', { type: 'radio', name: key, value: outcome });
+      radio.checked = results[key]?.outcome === outcome;
+      radio.addEventListener('change', () => {
+        entryFor(key).outcome = outcome;
+        save();
+      });
+      choices.append(el('label', {}, radio, outcome));
+    }
+    const note = el('input', { type: 'text', placeholder: 'Note (optional)', 'aria-label': 'Note: ' + app.name + ', ' + check.label });
+    note.value = results[key]?.note ?? '';
+    note.addEventListener('input', () => {
+      entryFor(key).note = note.value;
+      save();
+    });
+    return el('fieldset', {}, el('legend', {}, check.label), choices, note);
+  });
+}
+
+function renderApps() {
+  document.getElementById('apps').replaceChildren(...APPS.map((app) => {
+    const status = el('div', { class: 'status', role: 'status' });
+    return el('section', {}, el('h2', {}, app.name), ...promptButtons(app, status), status,
+      el('h3', {}, 'What happened on this ' + device + '?'), ...resultFields(app));
+  }));
+}
+
+for (const radio of document.querySelectorAll('input[name=device]')) {
+  radio.checked = radio.value === device;
+  radio.addEventListener('change', () => {
+    device = radio.value;
+    renderApps();
+  });
+}
+
+document.getElementById('end-word').textContent = END_WORD;
+document.getElementById('section-count').textContent = String(long.sections);
+
+document.getElementById('code').addEventListener('input', (event) => {
+  const verdict = document.getElementById('verdict');
+  const typed = event.target.value;
+  const result = typed ? checkResultCode(typed) : null;
+  verdict.className = 'status ' + (result ? (result.ok ? 'pass' : 'fail') : '');
+  verdict.textContent = result ? (result.ok ? 'Pass: ' : 'Fail: ') + result.reason : '';
+});
+
+document.getElementById('copy-summary').addEventListener('click', () => {
+  copy(document.getElementById('summary').value, document.getElementById('summary-status'), 'the summary');
+});
+
+renderApps();
+renderSummary();
+</script>
+</body>
+</html>

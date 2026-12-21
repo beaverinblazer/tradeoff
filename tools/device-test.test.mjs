@@ -1,0 +1,90 @@
+// The device test page's rules, run against the pure functions in its "logic" script.
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { test } from 'node:test';
+
+const html = readFileSync(new URL('../app/public/device-test/index.html', import.meta.url), 'utf8');
+const source = /<script id="logic">([\s\S]*?)<\/script>/.exec(html)[1];
+const page = new Function(
+  `${source}; return { SAMPLE_CODE, SHORT_PROMPT, END_WORD, LONG_LENGTH, APPS, longPrompt, checkResultCode, readStored, buildSummary };`,
+)();
+const { checkResultCode } = page;
+
+test('a valid code passes', () => {
+  for (const code of [page.SAMPLE_CODE, 'TR1-S00-0.0.0.0-W0-K1', ' `TR1-S07-4.3.2.4-W12.19-K4`\n']) {
+    assert.equal(checkResultCode(code).ok, true, code);
+  }
+});
+
+test('a wrong check digit fails and says which digit was expected', () => {
+  const result = checkResultCode('TR1-S07-4.3.2.4-W12.19-K9');
+  assert.equal(result.ok, false);
+  assert.match(result.reason, /wrong check digit: the code says 9, its digits give 4/);
+});
+
+test('any one changed digit fails', () => {
+  const code = page.SAMPLE_CODE;
+  for (let i = code.indexOf('S'); i < code.length; i += 1) {
+    if (!/\d/.test(code[i])) continue;
+    const changed = code.slice(0, i) + ((Number(code[i]) + 1) % 10) + code.slice(i + 1);
+    assert.equal(checkResultCode(changed).ok, false, changed);
+  }
+});
+
+test('a wrong shape fails with the reason shown', () => {
+  const cases = [
+    ['', /nothing pasted/],
+    ['TR1-S07-4.3.2.4-K4', /5 parts/],
+    ['TR2-S07-4.3.2.4-W12.19-K4', /start with TR1/],
+    ['TR1-S7-4.3.2.4-W12.19-K4', /session/],
+    ['TR1-S07-4.3.2.5-W12.19-K4', /scores/],
+    ['TR1-S07-4.3.2-W12.19-K4', /scores/],
+    ['TR1-S07-4.3.2.4-W-K4', /weak/],
+    ['TR1-S07-4.3.2.4-W012-K4', /weak/],
+    ['TR1-S07-4.3.2.4-W12.19-44', /end with K/],
+    ['Here is your code: TR1-S07-4.3.2.4-W12.19-K4', /start with TR1/],
+  ];
+  for (const [code, reason] of cases) {
+    const result = checkResultCode(code);
+    assert.equal(result.ok, false, code);
+    assert.match(result.reason, reason, code);
+  }
+});
+
+test('the short prompt is about 300 characters and asks for the sample code in a code block', () => {
+  assert.ok(page.SHORT_PROMPT.length >= 250 && page.SHORT_PROMPT.length <= 350, `${page.SHORT_PROMPT.length}`);
+  assert.ok(page.SHORT_PROMPT.includes(page.SAMPLE_CODE));
+  assert.match(page.SHORT_PROMPT, /code block/);
+});
+
+test('the long prompt is the planned 6000 characters and ends with the end word', () => {
+  const { text, sections } = page.longPrompt();
+  assert.equal(text.length, page.LONG_LENGTH);
+  assert.ok(text.endsWith(page.END_WORD));
+  assert.equal(text.match(/\nSection \d+\./g).length, sections);
+});
+
+test('Claude and ChatGPT links carry the whole prompt; Gemini opens a plain chat', () => {
+  const prompt = 'a & b\n#c';
+  for (const app of page.APPS) {
+    for (const link of app.links) {
+      const url = new URL(link.url(prompt));
+      assert.equal(url.searchParams.get('q'), app.id === 'gemini' ? null : prompt, url.href);
+    }
+  }
+});
+
+test('stored results keep only known entries', () => {
+  assert.deepEqual(page.readStored('not json'), {});
+  assert.deepEqual(page.readStored(null), {});
+  const stored = JSON.stringify({ 'claude.phone.long': { outcome: 'great', note: 7 }, junk: { outcome: 'works' } });
+  assert.deepEqual(page.readStored(stored), { 'claude.phone.long': { outcome: '', note: '' } });
+});
+
+test('the summary lists every check of a tried device, with notes on one line', () => {
+  const summary = page.buildSummary({ 'gemini.phone.short': { outcome: 'partly', note: 'had to\npaste' } });
+  assert.match(summary, /Gemini, phone\n- Into the chat, short prompt: partly \(had to paste\)/);
+  assert.match(summary, /Claude, phone\n- Into the chat, short prompt: not tried/);
+  assert.doesNotMatch(summary, /laptop/);
+  assert.match(page.buildSummary({}), /Nothing filled in yet/);
+});
