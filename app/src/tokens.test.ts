@@ -27,6 +27,13 @@ describe('design tokens', () => {
   });
 });
 
+describe('focus', () => {
+  it('a focused link has a visible ring drawn inside it, so no edge cuts it off', () => {
+    expect(app).toMatch(/a:focus-visible \{[^}]*outline: 2px solid var\(--accent\)/);
+    expect(app).toMatch(/a:focus-visible \{[^}]*outline-offset: -2px/);
+  });
+});
+
 describe('touch targets', () => {
   it('the name link in the masthead is at least a touch target tall', () => {
     expect(app).toMatch(/\.masthead \.name \{[^}]*min-height: var\(--touch\)/);
