@@ -204,10 +204,10 @@ keys must find a source for each one they use.
 - **What decides:** is it our advantage; steady or spiky load; who is on call; cost at our size; how hard it is to leave.
 - **What flips it:** a bill that outgrows the cost of a team moves B to C; losing the one expert moves C to B.
 - **Easily confused with:** 14 (splitting services is about our own code, not whose code).
-- **Contested:** Microsoft's guide says to prefer a managed platform unless you need the control. 37signals reports large savings from owning its machines with a team of the same size, and still advises the cloud for young companies and very uneven load. They split on whether an established company gets its money's worth.
+- **Contested:** Microsoft's guide says to prefer a managed platform unless you need the control. 37signals expected to save at least $1.5 million a year (its own rough estimate, 2023) by moving to machines it owns, with a team of the same size, and still sees the cloud as right for young companies and very uneven load. They split on whether an established company gets its money's worth. This covers renting against owning the machines, not every managed service against running the same software ourselves.
 - **Sources:**
   - [Azure: use platform as a service](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/managed-services) (docs): prefer a managed platform when you don't need control of the infrastructure.
-  - [37signals: we have left the cloud](https://world.hey.com/dhh/we-have-left-the-cloud-251760fb) (essay): the opposite case, and when it does not hold.
+  - [37signals: we have left the cloud](https://world.hey.com/dhh/we-have-left-the-cloud-251760fb) (essay): the opposite case for owned machines, with expected savings, and when it does not hold.
 - **DDIA:** chapter 1.
 
 ### 3. What style of API do we offer: REST, gRPC or GraphQL?
@@ -264,14 +264,15 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Cache-aside with expiry (such as Redis) | The same few items are read again and again, and slightly old is fine |
-| **B.** Write-through cache | The same items are read again and again, but a change must show at once, and all writes go through one place |
+| **B.** Write-through cache | The same items are read again and again, a change must be there on the very next read, that read must be fast too, and all writes go through one place |
 | **C.** Read replicas | Reads vary too much to cache, and slightly old is fine |
 | **D.** Precomputed (materialised) view | The query is slow because it combines a lot of data, and its shape is known |
-| **E.** No new part: index and tune the main database | Load is low, and one query is badly served |
+| **E.** No new part: index and tune the main database | The pain comes from a few badly served queries, whatever the load |
 
-- **What decides:** how often the same thing is read; how old it may be; is one query slow or is the total load high; who writes.
+- **What decides:** how often the same thing is read; how old it may be; are a few queries slow or is the total load high; who writes.
 - **What flips it:** a query plan that reads the whole table moves anything to E; “must show at once” moves A to B; varied filters move A to C.
 - **Easily confused with:** 7 (where the copy lives); 8 (how the copy is corrected); 10 (a slow read is not yet a reason to change databases); 11 (option E in detail); 18 (what the reader may see, not how fast); 19 (copies help reads; splitting helps writes); 31 (reports for analysts, not hot reads).
+- **Also accepted:** write-through (6 B) and deleting on write (8 B) both answer “a change must show soon”. Write-through wins when the first read after a change must be fast, deleting when one slow read is fine. An answer key that picks one accepts the other as second best.
 - **Phase 0:** this was D2, with the same options and 8 scenarios. The author marked 2 of them contested, and the blind runs wavered on the same 2.
 - **Sources:**
   - [AWS: caching strategies](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html) (docs): lazy loading, write-through and expiry, with the cost of each.
@@ -299,13 +300,14 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** It expires after a set time | Being wrong for that long is harmless, or writes come from places we don't control |
-| **B.** The writer deletes it | A change must show within seconds, and every write goes through our code |
+| **B.** The writer deletes it | A change must show soon, every write goes through our code, and one slow read after it is fine: the usual choice for a cache-aside copy |
 | **C.** It never changes: a new version gets a new key | Files, images and published documents |
 | **D.** Serve the old copy while one request refreshes it | The item is so hot that everyone missing at once would take the database down |
 
 - **What decides:** harm of a stale value; do we see every write; how many readers miss at once.
 - **What flips it:** a second system that writes to the database breaks B; a lunch-rush stampede moves A to D.
-- **Easily confused with:** 6 (write-through is chosen there); 7 (where the copy lives); 32 (a cache may be thrown away; a second store may not).
+- **Easily confused with:** 6 (whether to cache, and write-through); 7 (where the copy lives); 32 (a cache may be thrown away; a second store may not).
+- **Also accepted:** write-through (6 B) and deleting on write (8 B) both answer “a change must show soon”. Write-through wins when the first read after a change must be fast, deleting when one slow read is fine. An answer key that picks one accepts the other as second best.
 - **Sources:**
   - [Scaling Memcache at Facebook, 2013](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) (paper): delete rather than update on write; leases against stale values and stampedes.
   - [RFC 5861](https://www.rfc-editor.org/rfc/rfc5861) (docs): serving stale content while refreshing, or when the source fails.
@@ -384,11 +386,12 @@ keys must find a source for each one they use.
 | **A.** Direct call (HTTP or gRPC) | The user must see the other side's answer now |
 | **B.** Message queue or pub/sub | Work can wait, comes in bursts, or goes to several consumers, and nobody needs it again |
 | **C.** Durable event log (such as Kafka) | Consumers must read old events again, or new ones will want the history |
-| **D.** Database table as a queue (outbox) | The message must exist exactly when the saved record does, volume is modest, and a broker is too much |
+| **D.** Database table as a queue (outbox) | The message must exist exactly when the saved record does; with modest volume the table is the whole queue, with more it feeds B or C |
 
 - **What decides:** does the sender need the answer; how many consumers; replay; volume; must message and record agree; team size.
-- **What flips it:** “show the result on screen” moves B to A; “run it on last month's events” moves B to C; a second and third consumer moves A to B.
-- **Easily confused with:** 5 (outsiders cannot read our broker); 12 (what is the truth, not how it travels); 14 (whether to split at all); 22 (one message, not a whole business step); 24 (a queue can also be the answer to a slow call); 32 (the outbox is chosen there to keep two stores in step).
+- **What flips it:** “show the result on screen” moves B to A; “run it on last month's events” moves B to C; a second and third consumer moves A to B; a strict save-and-send rule puts D in front of B or C.
+- **Easily confused with:** 5 (outsiders cannot read our broker); 12 (what is the truth, not how it travels); 14 (whether to split at all); 22 (one message, not a whole business step); 24 (a queue can also be the answer to a slow call); 32 (the same outbox, chosen there to keep two stores in step).
+- **Also accepted:** D together with B or C, when the save-and-send rule is strict and volume is high.
 - **Phase 0:** this was D1, with the same options and 8 scenarios. The author marked 2 of them contested, and the blind runs wavered on the same 2.
 - **Sources:**
   - [Kafka: introduction](https://kafka.apache.org/intro) (docs): events stay after they are read, for a set time, for any number of consumers.
@@ -434,13 +437,13 @@ keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** One leader | The default: one place decides the order, and its write load fits one machine |
+| **A.** One leader | The default: one place decides the order, so rules such as “never sell the last one twice” hold |
 | **B.** A leader in each region | Users far apart need fast local writes, or a region must work when cut off, and conflicts are rare or can be merged |
 | **C.** Any copy (leaderless) | Writes must be accepted even when machines fail, and the data can live with simple rules for conflicts |
 
 - **What decides:** may a write ever be refused; distance to users; can two writes conflict, and who settles it; does order matter.
 - **What flips it:** a rule such as “never sell the last one twice” moves B or C to A; working through a cut link moves A to B.
-- **Easily confused with:** 17 (how long a write waits, not where it goes); 28 (what happens once two leaders disagree); 35 (regions for survival, not for writes).
+- **Easily confused with:** 17 (how long a write waits, not where it goes); 19 (too many writes means splitting, with one leader per part; several leaders for the same data each still apply every write); 28 (what happens once two leaders disagree); 35 (regions for survival, not for writes).
 - **Sources:**
   - [Dynamo, 2007](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) (paper): never refusing a write, and paying with conflicts settled at read.
   - [Cassandra: Dynamo architecture](https://cassandra.apache.org/doc/latest/cassandra/architecture/dynamo.html) (docs): any replica takes writes; last write wins; consistency chosen per operation.
@@ -469,11 +472,11 @@ keys must find a source for each one they use.
 | --- | --- |
 | **A.** Any copy, maybe seconds old | Nobody acts on the exact value: feeds, counts, catalogues |
 | **B.** At least my own changes | People check what they just did: a new order, an edited profile |
-| **C.** Always the latest | A decision is made on it: money left, last seat, permission removed |
+| **C.** Always the latest | Acting on an old value does harm, and no later write checks it again: a price shown as final, a safety limit |
 
-- **What decides:** what the reader does next; harm of an old value; cost and delay of a fresh one; same person or others.
-- **What flips it:** “my order disappeared” moves A to B; a check before spending moves B to C.
-- **Easily confused with:** 6 (speed, not freshness); 17 (waiting at write time instead of read time); 21 (a fresh read can still be out of date by the time you write).
+- **What decides:** what the reader does next; is the value checked again when writing; harm of an old value; cost and delay of a fresh one.
+- **What flips it:** “my order disappeared” moves A to B; a value people act on with no later check moves B to C; when a write follows, the check goes inside the write (21), and A or B is enough.
+- **Easily confused with:** 6 (speed, not freshness); 17 (waiting at write time instead of read time); 21 (money left and the last seat belong there: a fresh read can be old by the time you write).
 - **Sources:**
   - [DynamoDB: read consistency](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html) (docs): eventual reads may miss a recent write and cost half as much.
   - [MongoDB: causal consistency](https://www.mongodb.com/docs/manual/core/read-isolation-consistency-recency/) (docs): a session can read its own writes, with majority reads and writes.
@@ -489,7 +492,7 @@ keys must find a source for each one they use.
 
 - **What decides:** is it reads or writes that hurt; months of headroom; do requests cross the split; time the move takes; team.
 - **What flips it:** a read problem moves C back to 6; a year of headroom shrinking to months moves A to C.
-- **Easily confused with:** 1 (the general question of scale); 6 (read load needs copies, not splits); 10 (a different kind of database may split by itself); 20 (what to split by, once you do).
+- **Easily confused with:** 1 (the general question of scale); 6 (read load needs copies, not splits); 10 (a different kind of database may split by itself); 16 (more leaders for the same data add no write capacity); 20 (what to split by, once you do).
 - **Contested:** Sharding late means doing it under pressure, and sharding early means paying for it for years. Notion says it waited too long, but also lists the risks of doing it too soon.
 - **Sources:**
   - [MongoDB: sharding](https://www.mongodb.com/docs/manual/sharding/) (docs): bigger machine against many, the added complexity, and queries that must ask every shard.
@@ -587,7 +590,7 @@ keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** A clear error | A wrong answer is worse than none: payments, permissions |
+| **A.** A clear error | A wrong answer is worse than none: a payment, a medicine dose |
 | **B.** Stop calling for a while, and show less | The feature is an extra, and the page works without it |
 | **C.** Another path or an older answer | The other path carries real traffic every day, or an old answer is truly fine |
 
@@ -710,7 +713,8 @@ keys must find a source for each one they use.
 
 - **What decides:** harm when the copies differ; can we change the program; how fresh; do readers need rows or events; who runs the pipeline.
 - **What flips it:** the first copy found wrong with no way to tell since when moves A to B or C.
-- **Easily confused with:** 8 (a cache can simply expire); 13 (telling, not copying); 22 (different steps, not the same data); 31 (what the copy is for).
+- **Easily confused with:** 8 (a cache can simply expire); 13 (telling, not copying; its outbox is the same tool); 22 (different steps, not the same data); 31 (what the copy is for).
+- **Keep in mind:** C is the same outbox as 13 D, and often feeds a broker.
 - **Sources:**
   - [Debezium: features](https://debezium.io/documentation/reference/stable/features.html) (docs): reading the log catches every change, quickly, with no change to the data model.
   - [Debezium: outbox](https://debezium.io/documentation/reference/stable/transformations/outbox-event-router.html) (docs): avoids a service's data and its events disagreeing.
@@ -773,11 +777,12 @@ keys must find a source for each one they use.
 | **D.** Two full copies and a switch (blue-green) | Going back must be instant, and paying for both for a while is fine |
 
 - **What decides:** can versions run together; traffic to learn from; how fast to go back; does the release change data; cost.
-- **What flips it:** a database change that cannot be undone breaks D; too little traffic moves C to B or D.
+- **What flips it:** a database change the old version can't live with rules out B, C and D until it is split into compatible steps; too little traffic moves C to B or D.
 - **Easily confused with:** 4 (whether callers survive the change).
 - **Sources:**
   - [Google SRE workbook: canarying](https://sre.google/workbook/canarying-releases/) (docs): a partial, time-limited release compared with the rest.
   - [AWS Builders' Library: safe deployments](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments) (docs): growing waves, waiting time and automatic rollback.
+  - [AWS Builders' Library: rollback safety](https://builder.aws.com/content/3F04j2yRAAMBuPSPs50xwXZqg01/ensuring-rollback-safety-during-deployments) (docs): splitting a format change into two compatible releases, so going back stays safe.
   - [Kubernetes: deployments](https://kubernetes.io/docs/concepts/workloads/controllers/deployment/) (docs): replacing gradually or all at once.
 - **DDIA:** chapter 5.
 
@@ -836,6 +841,7 @@ Never taught. They are here so that no episode or note teaches them by accident.
 | **C.** A short token plus a stored one to renew it | Many services check it, and access must end within minutes |
 
 - **What decides:** how fast access must end; how many services check; cost of a lookup.
+- **Watch for:** 7, 8, 18 and 25 must not use sessions, tokens or access rights as examples.
 - **Sources:**
   - [OWASP: JSON Web Tokens](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html) (docs): ending a token early needs a stored list, which gives up being stateless.
 
