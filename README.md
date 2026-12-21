@@ -21,6 +21,9 @@ thing to deploy is the [device test](docs/proofs/README.md#device-test).
 brew install mise
 ```
 
+mise must be 2026.12.2 or newer (`brew upgrade mise`). An older Homebrew build can't reach
+sigstore, so the first pnpm install fails its attestation check. Don't turn verification off.
+
 ```bash
 ./tradeoff setup
 ```

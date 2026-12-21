@@ -1,7 +1,8 @@
 # Tradeoff's tasks, run as `./tradeoff <task> [arguments]`: the script sets where the tools and
 # caches go (the clone's .git/tradeoff/) and runs the task with mise; `./tradeoff` alone lists them.
 # Arguments after the task go to its last command.
-min_version = "2026.11.9"
+# Older Homebrew builds of mise can't reach sigstore to verify a first pnpm install; they are warned.
+min_version = { hard = "2026.11.9", soft = "2026.12.2" }
 
 [tools]
 node = "24.15.0"
