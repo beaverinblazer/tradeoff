@@ -84,9 +84,9 @@ run = [
 
 # The Cloudflare Pages project: the site is https://<project>.pages.dev
 [tasks.deploy]
-description = "Checks, builds, then publishes app/dist to Cloudflare Pages (README, Deploying)"
+description = "Checks, then builds and publishes app/dist to Cloudflare Pages (the script builds for itself)"
 env = { PAGES_PROJECT = "tradeoffapp", WRANGLER_SEND_METRICS = "false" }
-run = [{ task = "check" }, { task = "build" }, { task = "check:site" }, "sh tools/deploy.sh"]
+run = [{ task = "check" }, "sh tools/deploy.sh"]
 
 [tasks.wrangler]
 description = "Cloudflare's tool: ./tradeoff wrangler --help"
