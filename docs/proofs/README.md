@@ -49,10 +49,14 @@ The page is `app/public/device-test/index.html`, deployed at
 test on the deployed page.
 
 1. Open the page on the laptop (Chrome). Check that **Laptop** is selected.
-2. For each app, tap each **Short** button, send the prompt and mark that button's own row. Copy
-   the code block in the answer and paste it into **Paste result**, then mark **Back**.
+2. For each app, tap each **Short** button, send the prompt and mark that button's own row. The
+   page confirms the copy, then the chat opens. For Gemini tap **Copy short prompt**, then
+   **Open Gemini** and paste. Copy the code block in the answer and paste it into **Paste result**,
+   then mark **Back**.
 3. Tap each **Long** button and send. The answer must give the section count and end word the page
    shows; less means the text was cut. Add a note where something was odd (signed in or out).
+   For Claude and ChatGPT also mark **paste also works**: in a chat that opened with the prompt,
+   clear the box and paste. Works means the whole prompt comes back; fails, that it does not.
 4. **Copy summary** and send it back.
 5. Repeat on the phone (Safari). Each device keeps its own results, so send two summaries.
 

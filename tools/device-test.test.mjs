@@ -6,7 +6,7 @@ import { test } from 'node:test';
 const html = readFileSync(new URL('../app/public/device-test/index.html', import.meta.url), 'utf8');
 const source = /<script id="logic">([\s\S]*?)<\/script>/.exec(html)[1];
 const page = new Function(
-  `${source}; return { SAMPLE_CODE, SHORT_PROMPT, END_WORD, LONG_LENGTH, APPS, checksFor, longPrompt, checkResultCode, readStored, buildSummary };`,
+  `${source}; return { SAMPLE_CODE, SHORT_PROMPT, END_WORD, LONG_LENGTH, APPS, checksFor, copyBeforeOpening, longPrompt, checkResultCode, readStored, buildSummary };`,
 )();
 const { checkResultCode } = page;
 
@@ -83,7 +83,7 @@ test('stored results keep only known entries', () => {
 
 test('the summary lists every check of a tried device, with notes on one line', () => {
   const summary = page.buildSummary({ 'gemini.phone.paste-short': { outcome: 'partly', note: 'had to\npaste' } });
-  assert.match(summary, /Gemini, phone\n- paste, short prompt: partly \(had to paste\)/);
+  assert.match(summary, /Gemini, phone\n- copy and paste, short prompt: partly \(had to paste\)/);
   assert.match(summary, /Claude, phone\n- web, short prompt: not tried/);
   assert.doesNotMatch(summary, /laptop/);
   assert.match(page.buildSummary({}), /Nothing filled in yet/);
@@ -92,8 +92,10 @@ test('the summary lists every check of a tried device, with notes on one line', 
 test('every way in has its own row per prompt length, the share sheet on phones only', () => {
   const claude = page.APPS[0];
   const ids = (device) => page.checksFor(claude, device).map((check) => check.id);
-  assert.deepEqual(ids('laptop'), ['web-short', 'web-long', 'app-short', 'app-long', 'back']);
-  assert.deepEqual(ids('phone'), ['web-short', 'web-long', 'app-short', 'app-long', 'share-short', 'share-long', 'back']);
+  assert.deepEqual(ids('laptop'), ['web-short', 'web-long', 'app-short', 'app-long', 'paste', 'back']);
+  assert.deepEqual(ids('phone'), ['web-short', 'web-long', 'app-short', 'app-long', 'share-short', 'share-long', 'paste', 'back']);
+  const gemini = page.APPS.find((app) => app.id === 'gemini');
+  assert.deepEqual(page.checksFor(gemini, 'laptop').map((check) => check.id), ['paste-short', 'paste-long', 'back']);
 });
 
 test('works, partly and fails mean the same on the page and in the proofs README', () => {
@@ -107,4 +109,40 @@ test('works, partly and fails mean the same on the page and in the proofs README
     assert.ok(plain(html).includes(meaning), `page: ${meaning}`);
     assert.ok(plain(readme).includes(meaning), `README: ${meaning}`);
   }
+});
+
+// Runs one tap and records what happened, in order.
+function tap(copiesNow, copiesLater) {
+  const log = [];
+  const done = page.copyBeforeOpening({ preventDefault: () => log.push('hold the chat') }, 'p', {
+    copyNow: () => (log.push('copy'), copiesNow),
+    copyLater: async () => {
+      if (!copiesLater) throw new Error('refused');
+      log.push('copy later');
+    },
+    copied: () => log.push('confirm'),
+    copiedLate: () => log.push('confirm and offer the chat'),
+    failed: () => log.push('show the text'),
+  });
+  // What has happened by the time the tap returns is what precedes the chat opening.
+  return { log, atReturn: [...log], done };
+}
+
+test('the copy happens and is confirmed inside the tap, before the chat opens', () => {
+  assert.deepEqual(tap(true).atReturn, ['copy', 'confirm']);
+});
+
+test('a chat is held back until a late copy is done', async () => {
+  const late = tap(false, true);
+  assert.deepEqual(late.atReturn.slice(0, 2), ['copy', 'hold the chat']);
+  await late.done;
+  assert.deepEqual(late.log, ['copy', 'hold the chat', 'copy later', 'confirm and offer the chat']);
+  const refused = tap(false, false);
+  await refused.done;
+  assert.deepEqual(refused.log, ['copy', 'hold the chat', 'show the text']);
+});
+
+test('every chat button copies through that rule', () => {
+  assert.equal(html.match(/copyBeforeOpening\(event/g).length, 2);
+  assert.match(html, /addEventListener\('click', \(event\) => copy\(event, prompt\.text/);
 });
