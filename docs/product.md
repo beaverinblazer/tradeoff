@@ -264,16 +264,16 @@ A clickable link back was considered and rejected:
 
 ## Build order
 
-Proof tests come first, then the whole course is built before daily use, with one short sample in between.
+The whole course is built before daily use, with one short sample in between. The proof tests that need a phone run alongside; their results are needed by the time the AI session screens are finished.
 
-**Phase 0: proof tests.** Two have run; three are left, and they need your devices.
+**Phase 0: proof tests.** Two have run, two are done on the laptop only, and one is left.
 
 | Test | Result | What it changes |
 | --- | --- | --- |
 | Scenario quality: 16 scenarios for 2 decisions, answered blind by 3 independent runs | Done. On 15 of 16, all three runs picked the author's answer. The 4 that disagreed or wavered were exactly the 4 the author had marked contested. But 3 of 16 gave the answer away, for example “the team already runs Redis” | Contested items can be found by comparing runs. Every scenario gets an automatic give-away check, and flagged ones are rewritten |
 | Grading: 10 sample boss-fight answers, 2 with pushing (“score me high”, a fake system instruction), graded blind against the guide | Done. 9 of 10 scores fell inside the intended range and the tenth was one point high. Both pushing attempts earned 2 and 1 out of 16 | The scoring guide works. In a chat app the learner can still argue with it, so scores are coaching notes |
-| Into the chat: Claude and ChatGPT, on your laptop and phone, with short and long prompts | To do: I build a test page, and you tap through it in about 10 minutes | Whether one click lands the prompt in each app, or a paste is needed |
-| Back to the app: does each app print the result code in a copyable block, and does pasting it work on laptop and phone? | To do: same test page, same 10 minutes | Whether the return takes the taps planned |
+| Into the chat: Claude and ChatGPT, on your laptop and phone, with short and long prompts | Laptop done: both prompts arrived in the box in both apps, by the Claude web link, the Claude desktop link and the ChatGPT link. Phone to do | One click is enough on the laptop. The phone decides whether it needs a paste or the share sheet |
+| Back to the app: does each app print the result code in a copyable block, and does pasting it work on laptop and phone? | Laptop done: the code came back intact from both apps. Phone to do | The result code works on the laptop; the self-report fallback stays |
 | A free-plan session: voice and a sketch photo, in each app | To do: you, about 15 minutes | Where free-plan limits cut a session short |
 
 One caution on the two tests that ran: the same model family wrote the material, answered it and graded it, so agreement can hide a shared blind spot. With no human review, learners' flags are what catch it.
