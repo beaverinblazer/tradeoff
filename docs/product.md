@@ -88,16 +88,16 @@ You join a made-up food-delivery company as engineering manager, and over 13 uni
 | --- | --- | --- |
 | 1 | How much scale to design for; build it, rent it or run it yourself | Launch on one server; estimate what breaks at 100× |
 | 2 | REST, gRPC or GraphQL; how to change an API; polling, webhook or open connection | Restaurants want an API; a change breaks the old mobile app |
-| 3 | How to make reads fast; where the cached copy lives; expiry or invalidation; how to spread traffic | The 12:00 lunch rush; the cache expires and the database falls over |
-| 4 | Relational, document, wide-column or search engine; which indexes; current state or every change | Orders, menus and courier locations: one database or several? |
-| 5 | Direct call, queue, log or outbox; one application or services; how strict the message format is | Orders split into services; a schema change breaks the kitchen screen |
+| 3 | How to make reads fast; where the cached copy lives; expiry or invalidation | The 12:00 lunch rush; the cache expires and the database falls over |
+| 4 | Relational, document, wide-column or search engine; current state or every change | Orders, menus and courier locations: one database or several? |
+| 5 | Direct call, queue, log or outbox; one application or services; how strict the message format is; how to move off the old system | Orders split into services; a schema change breaks the kitchen screen |
 | 6 | One leader, several or none; whether a write waits for the copies; how fresh a read must be | A customer's new order “disappears” for 3 seconds |
 | 7 | Whether to shard at all; what to shard by | Five countries; one huge restaurant chain melts a shard |
 | 8 | Two requests that collide; two-phase commit or saga; making a retry safe | Customers charged twice after a retry |
 | 9 | Timeouts and retries; circuit breaker or fallback; where to rate-limit; what to shed | The payment provider slows down; a retry storm takes down checkout |
 | 10 | Which of two conflicting changes stays; lock, lease or fencing token; who replaces a dead leader | Two couriers assigned to one order |
 | 11 | Batch or stream; change data capture or dual writes; how long to keep personal data | Live delivery times, fraud checks and daily reports |
-| 12 | How reliable to be; one region or several; how to deploy; capacity for the peak | A region goes down at dinner time |
+| 12 | How reliable to be; one region or several; how to deploy; capacity for the peak; what wakes someone | A region goes down at dinner time |
 | 13 | Capstone: all of the above | You run the design reviews for three new features |
 
 Rough volumes:

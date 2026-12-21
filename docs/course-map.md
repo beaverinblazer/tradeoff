@@ -4,11 +4,28 @@ The course teaches **37 decisions** in 12 units, and unit 13 mixes them. Five mo
 taught**, so they can show whether judgment carries over. This page fixes the list: ladders,
 scenarios and the story build on it.
 
-- **To approve it,** read the tables below, about 10 minutes. Everything after them is detail.
+- **To approve it,** read the proposals and the tables below, about 10 minutes. Everything after them
+  is detail.
 - **Contested** means experts split even when they see the same facts. The course teaches the split,
   not one right answer.
-- A decision's **number is fixed**: the result code uses it (`W12.19` means decisions 12 and 19).
-  Removed numbers are not used again.
+- A decision's **number becomes fixed on approval**: the result code uses it (`W12.19` means
+  decisions 12 and 19).
+
+## Proposed since the first draft
+
+**Not approved yet.** The tables below already show the list with these changes; it still has 37.
+
+- **Add 38,** what to measure and what wakes someone. It comes up in nearly every review.
+- **Add 39,** how to move from the old system to the new one. No other decision asks it.
+- **Cut 9,** spreading traffic over servers. It is mostly a platform team's choice. A concept note keeps
+  the trap: a long connection sends all its requests to one server.
+- **Fold 11,** which indexes, into option E of 6, which already asked it.
+- **Replace control 93.** "What does our code run on?" was given away by 2 and 37. The new one asks what
+  to store for a future event. The old question may now appear in the course.
+- **Mark 12 as contested,** and no longer 29: its dispute is about one lock algorithm, not the choice.
+
+Still open: is one decision enough for the book's last chapter, on ethics? Only keeping personal data
+(33) covers it. The numbers 9 and 11 stay empty for now, so that the review stays readable.
 
 ## The list
 
@@ -27,22 +44,20 @@ scenarios and the story build on it.
 | [4](#4-how-do-we-change-an-api-that-others-already-use) | How do we change an API that others already use? | only add / keep versions / change together |
 | [5](#5-how-does-an-outside-system-or-a-screen-learn-that-something-changed) | How does an outside system or a screen learn that something changed? | ask repeatedly / webhook / open connection |
 
-### Unit 3: Caching and traffic
+### Unit 3: Caching
 
 | No. | Decision | Options |
 | --- | --- | --- |
 | [6](#6-how-do-we-make-reads-fast-for-hot-data) | How do we make reads fast for hot data? | cache with expiry / write-through cache / read replicas / precomputed view / tune the database |
 | [7](#7-where-does-the-cached-copy-live) | Where does the cached copy live? | browser or CDN / shared cache / inside each server |
 | [8](#8-how-does-a-cached-copy-get-corrected-when-the-data-changes) | How does a cached copy get corrected when the data changes? | expiry / delete on write / versioned key / serve old, refresh behind |
-| [9](#9-how-is-traffic-spread-over-our-servers) | How is traffic spread over our servers? | by connection / by request / by the client |
 
 ### Unit 4: Storing data
 
 | No. | Decision | Options |
 | --- | --- | --- |
 | [10](#10-which-kind-of-database-holds-this-data) | Which kind of database holds this data? | relational / document / wide-column or key-value / search engine beside it |
-| [11](#11-which-indexes-does-this-table-carry) | Which indexes does this table carry? | none / one combined / covering / partial |
-| [12](#12-do-we-keep-only-the-current-state-or-every-change) | Do we keep only the current state, or every change? | current state / state plus history / events as the source |
+| [12](#12-do-we-keep-only-the-current-state-or-every-change) | Do we keep only the current state, or every change? **Contested** | current state / state plus history / events as the source |
 
 ### Unit 5: Services and messages
 
@@ -51,6 +66,7 @@ scenarios and the story build on it.
 | [13](#13-how-does-a-service-tell-other-parts-of-the-system-about-an-event) | How does a service tell other parts of the system about an event? | direct call / queue or pub/sub / event log / outbox table |
 | [14](#14-one-application-or-several-services) | One application or several services? **Contested** | one application / one with strict modules / separate services |
 | [15](#15-how-strictly-do-we-control-the-format-of-messages-and-stored-data) | How strictly do we control the format of messages and stored data? | free JSON / schema in code / registry that blocks |
+| [39](#39-how-do-we-move-from-the-old-system-to-the-new-one) | How do we move from the old system to the new one? | all at once / piece by piece / run both and compare |
 
 ### Unit 6: Copies of the data
 
@@ -108,6 +124,7 @@ scenarios and the story build on it.
 | [35](#35-what-happens-when-a-whole-region-goes-down) | What happens when a whole region goes down? | restore elsewhere / standby region / all regions live |
 | [36](#36-how-does-a-new-version-reach-users) | How does a new version reach users? | all at once / machine by machine / a small share first / two full copies |
 | [37](#37-how-do-we-have-enough-machines-for-the-peak-and-what-do-we-pay-for-it) | How do we have enough machines for the peak, and what do we pay for it? | spare capacity / follow the load / follow the clock |
+| [38](#38-what-do-we-measure-and-what-wakes-someone) | What do we measure, and what wakes someone? | what users feel / a cause before it hurts / a ticket or dashboard |
 
 ### Unit 13: Capstone
 
@@ -123,7 +140,7 @@ sessions.
 | [90](#90-what-kind-of-id-do-new-records-get) | What kind of id do new records get? | a counter from the database / a random id / a random id that sorts by time |
 | [91](#91-how-does-a-long-list-get-split-into-pages) | How does a long list get split into pages? | page numbers / “after this item” / a file made in the background |
 | [92](#92-where-does-the-proof-that-a-user-is-signed-in-live) | Where does the proof that a user is signed in live? | a session kept on the server / a signed token that carries everything / a short token plus a stored one to renew it |
-| [93](#93-what-does-our-code-run-on) | What does our code run on? | functions / containers that keep running / our own virtual machines |
+| [93](#93-what-do-we-store-for-the-time-of-a-future-event) | What do we store for the time of a future event? | the exact moment / the local time plus the name of its time zone / a plain date or time |
 | [94](#94-which-way-do-large-uploads-travel) | Which way do large uploads travel? | through our servers / straight to file storage / straight to storage in parts that can resume |
 
 ## Coverage
@@ -134,10 +151,10 @@ pointers: no claim here rests on the book.
 | Chapter | Decisions | Gaps |
 | --- | --- | --- |
 | 1. Trade-Offs in Data Systems Architecture | 1, 2, 14, 19, 31, 33 | None found |
-| 2. Defining Nonfunctional Requirements | 1, 6, 24, 27, 34, 35, 37 | None found |
+| 2. Defining Nonfunctional Requirements | 1, 6, 24, 27, 34, 35, 37, 38 | None found |
 | 3. Data Models and Query Languages | 3, 10, 12 | Graph databases and query languages: too rare in reviews to be a decision; a concept note |
-| 4. Storage and Retrieval | 6, 10, 11, 31 | How storage engines write (B-tree or log-structured) and vector search: they come with the choice in 10; concept notes |
-| 5. Encoding and Evolution | 3, 4, 5, 9, 13, 14, 15, 22, 36 | The formats' inner workings; workflow engines, only as a way to run 22's conductor |
+| 4. Storage and Retrieval | 6, 10, 31 | Covering and partial indexes, how storage engines write (B-tree or log-structured), and vector search: concept notes for 6 and 10 |
+| 5. Encoding and Evolution | 3, 4, 5, 13, 14, 15, 22, 36 | The formats' inner workings; workflow engines, only as a way to run 22's conductor |
 | 6. Replication | 6, 16, 17, 18, 28, 30, 35 | Software that works offline first, only as a case in 28 |
 | 7. Sharding | 19, 20 | Indexes across shards, moving data between shards and routing: named as costs of 19 and 20 |
 | 8. Transactions | 21, 22, 23 | How databases implement isolation |
@@ -153,11 +170,11 @@ The other topics:
 | Topic | Decisions | Gaps |
 | --- | --- | --- |
 | APIs | 3, 4, 5 | Paging and sign-in are controls 91 and 92, so the course must not teach them |
-| Traffic | 9, 26, 27, 37 | DNS and routing between regions, only through 35 |
+| Traffic | 26, 27, 37 | Spreading requests over servers: a concept note. DNS and routing between regions, only through 35 |
 | Caching | 6, 7, 8 | None found |
 | Resilience | 24, 25, 27, 30, 35 | Practising failures on purpose |
 | Rate limiting | 26 | The counting methods (such as token bucket): a concept note |
-| Operations | 2, 34, 36, 37 | **What to measure and when to wake someone:** no decision |
+| Operations | 2, 34, 36, 37, 38, 39 | Who is on call, and what is learned after an outage: about people, not design |
 
 Security is outside the course's scope.
 
@@ -172,7 +189,7 @@ Each entry gives the options with the condition under which each wins, what deci
 choice, and the decisions it is easily confused with.
 
 **About the sources.** Each was opened on 2026-12-21 and says what it is cited for. They are papers,
-official documentation (including the engineering guides vendors publish), a public postmortem and
+official documentation (including the engineering guides vendors publish), public postmortems and
 the text of a law. An **essay** only shows one side of a split or a first-hand account; no decision
 rests on one alone. A condition with no source cited for it is our own judgment: ladders and answer
 keys must find a source for each one they use.
@@ -236,7 +253,7 @@ keys must find a source for each one they use.
 
 - **What decides:** who owns the callers; can they be made to upgrade (old mobile apps cannot); does the change remove or change meaning; cost of running two versions.
 - **What flips it:** the first outside caller rules out C; too many leftovers from additions moves A to B.
-- **Easily confused with:** 3 (the style sets which changes are easy); 15 (that is about stored and queued data, which cannot ask for an older version); 36 (a safe rollout does not make a breaking change safe).
+- **Easily confused with:** 3 (the style sets which changes are easy); 15 (that is about stored and queued data, which cannot ask for an older version); 36 (a safe rollout does not make a breaking change safe); 39 (the whole system changes behind the contract).
 - **Sources:**
   - [Google AIP-180](https://google.aip.dev/180) (docs): adding is compatible under conditions; removing and renaming are not.
   - [Stripe: versioning](https://docs.stripe.com/api/versioning) (docs): each account has a default version, and breaking changes come only in named major releases.
@@ -268,15 +285,16 @@ keys must find a source for each one they use.
 | **B.** Write-through cache | The same items are read again and again, a change must be there on the very next read, that read must be fast too, and all writes go through one place |
 | **C.** Read replicas | Reads vary too much to cache, and slightly old is fine |
 | **D.** Precomputed (materialised) view | The query is slow because it combines a lot of data, and its shape is known |
-| **E.** No new part: index and tune the main database | The pain comes from a few badly served queries, whatever the load |
+| **E.** No new part: index and tune the main database | The pain comes from a few badly served queries, whatever the load, and the table can bear the extra work each index adds to every write |
 
 - **What decides:** how often the same thing is read; how old it may be; are a few queries slow or is the total load high; who writes.
 - **What flips it:** a query plan that reads the whole table moves anything to E; “must show at once” moves A to B; varied filters move A to C.
-- **Easily confused with:** 7 (where the copy lives); 8 (how the copy is corrected); 10 (a slow read is not yet a reason to change databases); 11 (option E in detail); 18 (what the reader may see, not how fast); 19 (copies help reads; splitting helps writes); 31 (analysts' questions belong here only when a replica is enough (Phase 0 scenario D2-S5)).
+- **Easily confused with:** 7 (where the copy lives); 8 (how the copy is corrected); 10 (a slow read is not yet a reason to change databases); 18 (what the reader may see, not how fast); 19 (copies help reads; splitting helps writes); 31 (analysts' questions belong here only when a replica is enough, as in Phase 0's D2-S5).
 - **Also accepted:** write-through (6 B) and deleting on write (8 B) both answer “a change must show soon”. Write-through wins when the first read after a change must be fast, deleting when one slow read is fine. An answer key that picks one accepts the other as second best.
 - **Phase 0:** this was D2, with the same options and 8 scenarios. The author marked 2 of them contested, and the blind runs wavered on the same 2.
 - **Sources:**
   - [AWS: caching strategies](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html) (docs): lazy loading, write-through and expiry, with the cost of each.
+  - [PostgreSQL: indexes](https://www.postgresql.org/docs/current/indexes-intro.html) (docs): indexes speed up reads but add work to every change; unused ones should go.
   - [Azure: materialised view](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view) (docs): when a precomputed view fits and when it doesn't.
   - [AWS: read replicas](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_ReadRepl.html) (docs): for read-heavy load, updated asynchronously.
 - **DDIA:** chapters 2, 4, 6.
@@ -313,22 +331,6 @@ keys must find a source for each one they use.
   - [Scaling Memcache at Facebook, 2013](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) (paper): delete rather than update on write; leases against stale values and stampedes.
   - [RFC 5861](https://www.rfc-editor.org/rfc/rfc5861) (docs): serving stale content while refreshing, or when the source fails.
 
-### 9. How is traffic spread over our servers?
-
-| Option | Wins when |
-| --- | --- |
-| **A.** A balancer that spreads connections (layer 4) | Traffic is not HTTP, or requests are short and alike and speed matters most |
-| **B.** A balancer that reads requests (layer 7) | Routes differ by path or customer, or clients keep long connections with many requests on each |
-| **C.** The client chooses the server | Our own services call each other very often, and an extra hop is too slow |
-
-- **What decides:** how long connections live; do requests differ in cost; need for routing rules; control over the clients; extra delay allowed.
-- **What flips it:** moving to gRPC, with many requests on one connection, moves A to B or C.
-- **Easily confused with:** 26 (a balancer spreads load; a limit refuses it); 37 (spreading does not add capacity).
-- **Sources:**
-  - [gRPC: load balancing](https://grpc.io/blog/grpc-load-balancing/) (docs): proxy against client-side balancing, and layer 4 against layer 7; it says nothing on traffic that is not HTTP, so that half of A is our judgment.
-  - [Google SRE book, ch. 20](https://sre.google/sre-book/load-balancing-datacenter/) (docs): plain round robin can leave up to 2× difference in CPU use between servers (2017).
-- **DDIA:** chapter 5.
-
 ### 10. Which kind of database holds this data?
 
 | Option | Wins when |
@@ -348,37 +350,22 @@ keys must find a source for each one they use.
   - [PostgreSQL: full-text search](https://www.postgresql.org/docs/current/textsearch-intro.html) (docs): a relational database has its own text search.
 - **DDIA:** chapters 3, 4.
 
-### 11. Which indexes does this table carry?
-
-| Option | Wins when |
-| --- | --- |
-| **A.** No new index | The table is small, the query is rare, or writes matter more |
-| **B.** One index on the columns the query filters and sorts by | A frequent query touches few of many rows |
-| **C.** A covering index that holds the answer itself | A very frequent query needs few columns, and the rows rarely change |
-| **D.** A partial index over some rows | Queries only ever look at a small part, such as open orders |
-
-- **What decides:** how often the query runs; share of rows it returns; write rate; indexes already there.
-- **What flips it:** a write-heavy table moves C to B or A; a query that returns most rows makes any index useless.
-- **Easily confused with:** 6 (an index is one of five ways to speed up reads); 20 (a shard key also decides which machine is asked).
-- **Sources:**
-  - [PostgreSQL: indexes](https://www.postgresql.org/docs/current/indexes-intro.html) (docs): indexes add work to every change; unused ones should go.
-  - [PostgreSQL: index-only scans](https://www.postgresql.org/docs/current/indexes-index-only-scans.html) (docs): when a covering index helps, and its limits.
-  - [PostgreSQL: partial indexes](https://www.postgresql.org/docs/current/indexes-partial.html) (docs): smaller index, faster updates in many cases.
-- **DDIA:** chapter 4.
-
 ### 12. Do we keep only the current state, or every change?
 
 | Option | Wins when |
 | --- | --- |
 | **A.** Only the current state | Nobody will ask how it got there |
-| **B.** Current state plus a history table | People ask who changed what, but the program works from the current state |
-| **C.** The events are the truth, and state is worked out from them | The history is the business itself, such as a ledger, or past states must be rebuilt |
+| **B.** Current state plus a history table that is only added to | People ask who changed what, but the program works from the current state |
+| **C.** The events are the truth, and state is worked out from them | Past states must be rebuilt, often under new rules, and the team can carry the extra complexity |
 
 - **What decides:** who asks about the past; must history be complete or just helpful; how often event formats change; team experience; duty to erase.
 - **What flips it:** an audit duty moves A to B; having to recompute the past under new rules moves B to C.
 - **Easily confused with:** 13 (a log carries events between systems; it need not be the truth); 33 (keeping every change collides with erasing personal data).
+- **Contested:** Microsoft's guide says most systems don't need C. Martin Fowler calls accounting a strong case for it. Square's ledger only ever adds entries and keeps the balances next to them, which is close to B. They split on whether even a ledger needs C.
 - **Sources:**
   - [Azure: event sourcing](https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing) (docs): full history, but costly to move to or from, and more than most systems need.
+  - [Fowler: event sourcing](https://martinfowler.com/eaaDev/EventSourcing.html) (essay): the case for it, strongest in accounting, and that many find it awkward.
+  - [Square: Books, 2019](https://developer.squareup.com/blog/books-an-immutable-double-entry-accounting-database-service/) (essay): a ledger whose entries never change, with stored balances.
 - **DDIA:** chapters 3, 13.
 
 ### 13. How does a service tell other parts of the system about an event?
@@ -411,7 +398,7 @@ keys must find a source for each one they use.
 
 - **What decides:** number of teams; how settled the boundaries are; need to release or scale apart; what must change together; operating skill.
 - **What flips it:** release queues between teams move B to C; one team owning many small services moves C to B.
-- **Easily confused with:** 2 (whose code it is, not how it is cut up); 13 (services come first, then how they talk); 22 (the price: steps that span services).
+- **Easily confused with:** 2 (whose code it is, not how it is cut up); 13 (services come first, then how they talk); 22 (the price: steps that span services); 39 (the way there, not the shape to end up with).
 - **Contested:** Independent release is the gain, and everyone lists the same costs. They split on whether the network split is worth it: a Google research paper argues for writing one application and splitting only at deployment, while Microsoft's guide sets out when services pay off.
 - **Sources:**
   - [Azure: microservices](https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices) (docs): independent releases, against more moving parts and harder consistency.
@@ -513,7 +500,7 @@ keys must find a source for each one they use.
 
 - **What decides:** what nearly every request knows; the biggest key's share; need for ranges; do keys grow with time.
 - **What flips it:** one giant customer moves A to D; a key that starts with the time breaks C.
-- **Easily confused with:** 11 (inside one machine); 19 (whether to split at all); 33 (splitting by date makes deleting old data easy, but that is a separate reason).
+- **Easily confused with:** 19 (whether to split at all); 33 (splitting by date makes deleting old data easy, but that is a separate reason).
 - **Sources:**
   - [Citus: choosing the column](https://docs.citusdata.com/en/stable/sharding/data_modeling.html) (docs): split by tenant; splitting by time is a common mistake.
   - [DynamoDB: write sharding](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html) (docs): adding a suffix spreads a hot key, and reads must gather the parts.
@@ -546,7 +533,7 @@ keys must find a source for each one they use.
 | **D.** A saga where each service reacts to events | There are two or three steps, and teams want to stay independent |
 
 - **What decides:** can the step be undone; number of steps; are outside companies involved; who watches it.
-- **What flips it:** an outside payment provider rules out A and B; a fourth and fifth step move D to C.
+- **What flips it:** an outside payment provider rules out A and B; between our own services, a step that can't be undone moves C or D to A or B; a fourth and fifth step move D to C.
 - **Easily confused with:** 13 (how one message travels); 14 (steps that span services exist only after a split); 23 (each saga step still needs this); 32 (copies of the same data, not different steps).
 - **Keep in mind:** two-phase commit makes every part commit or none. By itself it does not stop a reader from seeing one part committed before another.
 - **Sources:**
@@ -619,7 +606,7 @@ keys must find a source for each one they use.
 
 - **What decides:** who the caller is; do requests cost the same; must the count be exact over all servers; what a refused caller does next.
 - **What flips it:** one customer behind many addresses, or many customers behind one, moves A to B; one very expensive kind of request moves B to C.
-- **Easily confused with:** 9 (spreading, not refusing); 27 (overload even when every caller behaves).
+- **Easily confused with:** 27 (overload even when every caller behaves).
 - **Keep in mind:** real systems use all three layers. The question is where this one limit belongs.
 - **Sources:**
   - [AWS Builders' Library: fairness](https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems) (docs): quotas per tenant, enforced at several layers, with token buckets.
@@ -704,7 +691,7 @@ keys must find a source for each one they use.
 
 - **What decides:** how fast someone acts on it; size and variety of questions; harm to the main database; late and corrected data; team.
 - **What flips it:** “it slows down orders” moves A to B; nobody acting on it before morning moves C to B.
-- **Easily confused with:** 6 (when a copy of the database is enough; 31 asks where analysis should live); 10 (the store for the product itself); 32 (how the data gets there).
+- **Easily confused with:** 6 (enough when a copy of the database does the job; this asks where analysis should live); 10 (the store for the product itself); 32 (how the data gets there).
 - **Sources:**
   - [Azure: analytical processing](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing) (docs): heavy questions away from the transaction database, with older data.
   - [Azure: big data architectures](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/big-data-architectures) (docs): batch for data at rest, streams for data in motion.
@@ -721,7 +708,7 @@ keys must find a source for each one they use.
 
 - **What decides:** harm when the copies differ; can we change the program; how fresh; do readers need rows or events; who runs the pipeline.
 - **What flips it:** the first copy found wrong with no way to tell since when moves A to B or C.
-- **Easily confused with:** 8 (a cache can simply expire); 13 (telling, not copying; its outbox is the same tool); 22 (different steps, not the same data); 31 (what the copy is for).
+- **Easily confused with:** 8 (a cache can simply expire); 13 (telling, not copying; its outbox is the same tool); 22 (different steps, not the same data); 31 (what the copy is for); 39 (moving house, not keeping two homes).
 - **Keep in mind:** C is the same outbox as 13 D, and often feeds a broker.
 - **Sources:**
   - [Debezium: features](https://debezium.io/documentation/reference/stable/features.html) (docs): reading the log catches every change, quickly, with no change to the data model.
@@ -755,7 +742,7 @@ keys must find a source for each one they use.
 
 - **What decides:** cost of a minute down; what users can notice; reliability of what we depend on; speed of change we give up.
 - **What flips it:** a dependency at 99.9% that we can't work without rules out C; unspent error budget says release faster.
-- **Easily confused with:** 30 (one way to reach a target); 35 (the most expensive way to reach it).
+- **Easily confused with:** 30 (one way to reach a target); 35 (the most expensive way to reach it); 38 (what tells us that we miss it).
 - **Sources:**
   - [Google SRE book, ch. 3](https://sre.google/sre-book/embracing-risk/) (docs): 100% is the wrong target; the next step up may cost 100× (2017); error budgets.
 - **DDIA:** chapter 2.
@@ -786,7 +773,7 @@ keys must find a source for each one they use.
 
 - **What decides:** can versions run together; traffic to learn from; how fast to go back; does the release change data; cost.
 - **What flips it:** a database change the old version can't live with rules out B, C and D until it is split into compatible steps; too little traffic moves C to B or D.
-- **Easily confused with:** 4 (whether callers survive the change).
+- **Easily confused with:** 4 (whether callers survive the change); 38 (what wakes someone after a release); 39 (months and two systems, not hours and two versions).
 - **Sources:**
   - [Google SRE workbook: canarying](https://sre.google/workbook/canarying-releases/) (docs): a partial, time-limited release compared with the rest.
   - [AWS Builders' Library: safe deployments](https://builder.aws.com/content/3ErTKQOTKc5NIw031UePBPxTQ6I/automating-safe-hands-off-deployments) (docs): growing waves, waiting time and automatic rollback.
@@ -804,12 +791,44 @@ keys must find a source for each one they use.
 
 - **What decides:** how fast load rises; how fast a machine is ready; is the peak predictable; cost of idle; can the database follow.
 - **What flips it:** slow-starting servers move B to C or A; a database at its limit makes all three useless.
-- **Easily confused with:** 1 (a new design, not more machines); 9 (spreads the load you can already carry); 27 (what gives until capacity arrives).
+- **Easily confused with:** 1 (a new design, not more machines); 27 (what gives until capacity arrives).
 - **Sources:**
   - [AWS: predictive scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html) (docs): for repeating peaks and slow starts, against reacting to load.
   - [AWS: scheduled scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html) (docs): for load changes known in advance.
   - [AWS Builders' Library: static stability](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones) (docs): machines already running when a zone fails: 50% extra over three zones (2019).
 - **DDIA:** chapter 2.
+
+### 38. What do we measure, and what wakes someone?
+
+| Option | Wins when |
+| --- | --- |
+| **A.** Wake someone for what users feel: errors, slow answers | People depend on it at all hours, and there is enough traffic to tell a fault from noise |
+| **B.** Wake someone for a cause, before users feel it: a disk nearly full | The cause always ends in harm, soon, and someone can still stop it |
+| **C.** A ticket or a dashboard, and nobody wakes | It can wait until morning, or nobody could do anything at night |
+
+- **What decides:** are users hurt now, or certain to be soon; can someone act on it; can it wait; how many alarms the team already ignores; enough traffic to see a pattern.
+- **What flips it:** an alarm people have learned to ignore moves A or B to C; a cause that has led to an outage every time moves C to B; a few requests an hour make A too noisy.
+- **Easily confused with:** 34 (sets the target; this watches it); 36 (a bad release is caught by comparing, often before anyone is woken).
+- **Sources:**
+  - [Google SRE book, ch. 6](https://sre.google/sre-book/monitoring-distributed-systems/) (docs): put most effort into symptoms; for causes, only very definite and very imminent ones.
+  - [Google SRE workbook: alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) (docs): fast loss of the error budget pages someone, slow loss makes a ticket; low traffic needs other methods.
+- **DDIA:** chapter 2.
+
+### 39. How do we move from the old system to the new one?
+
+| Option | Wins when |
+| --- | --- |
+| **A.** All at once, on a set date | The system is small, or old and new can't both be live, and a failed switch can be undone or borne |
+| **B.** Piece by piece, with old and new both serving | The system is large or risky, requests can be sent to either side, and the old one may live on for a long time |
+| **C.** Run both on the same requests and compare, then switch | A wrong result is costly, the old answers can be trusted, and running the work twice does no harm |
+
+- **What decides:** size; can requests be sent to either side; what a failed switch costs, and can it be undone; are old answers right; cost of running both.
+- **What flips it:** requests that can't be redirected rule out B; work that charges or sends something rules out C unless the second run is held back; an old system that must go soon moves B to A.
+- **Easily confused with:** 4 (the callers stay and the contract changes; here the system behind it changes); 14 (the shape to end up with, not the way there); 32 (keeps old and new data in step on the way); 36 (a new version of the same system, over hours, not months).
+- **Sources:**
+  - [Azure: strangler fig](https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig) (docs): replacing piece by piece, and when it doesn't fit: small systems, or requests that can't be intercepted.
+  - [GitHub: move fast and fix things](https://blog.github.com/engineering/engineering-principles/move-fast/) (essay): old and new code run on live requests; users always get the old answer, and differences are logged.
+  - [TSB bank, 2018 (UK regulator, 2022)](https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings) (postmortem): the data moved well, the new platform failed at once, and normal business returned only in December.
 
 ## The control decisions in detail
 
@@ -854,18 +873,19 @@ Never taught. They are here so that no episode or note teaches them by accident.
 - **Sources:**
   - [OWASP: JSON Web Tokens](https://cheatsheetseries.owasp.org/cheatsheets/JSON_Web_Token_Cheat_Sheet.html) (docs): ending a token early needs a stored list, which gives up being stateless.
 
-### 93. What does our code run on?
+### 93. What do we store for the time of a future event?
 
 | Option | Wins when |
 | --- | --- |
-| **A.** Functions, started per request | Work is short, rare or in bursts |
-| **B.** Containers that keep running | Load is steady, work is long, or connections stay open |
-| **C.** Our own virtual machines | We need control of the system, special hardware or old software |
+| **A.** The exact moment (UTC) | The moment is the same for everyone: a live broadcast, a job a machine runs |
+| **B.** The local time plus the name of its time zone | People turn up by the clock on the wall there: an appointment, a class |
+| **C.** A plain date or time, with no zone | It means the same reading of the clock wherever you are: a birthday, a public holiday |
 
-- **What decides:** length of one job; steady or bursty; control needed; who maintains it.
-- **Watch for:** 2 and 37 are about who runs the machines and how many, and must not compare functions with containers.
+- **What decides:** is it tied to one place; what should happen when that place changes its clock rules; do people or machines act on it.
+- **Watch for:** pre-ordered meals and opening hours in the story must not explain time zones or clock changes. 37 uses times of day only as peaks.
 - **Sources:**
-  - [AWS: Fargate or Lambda](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html) (docs): functions for bursts, at most 15 minutes per run (2026); containers for control and long work.
+  - [W3C: dates, times and time zones](https://www.w3.org/TR/timezone/) (docs): future events need the zone, because its rules can change; when to use a time without a zone.
+  - [RFC 5545, calendars](https://www.rfc-editor.org/rfc/rfc5545) (docs): the same three forms: without a zone, in UTC, and local time with a zone.
 
 ### 94. Which way do large uploads travel?
 
