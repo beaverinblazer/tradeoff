@@ -1,6 +1,7 @@
 # Phase 0 proof tests
 
-Two tests run before building, with the files they used. Both were written, answered and graded
+Proof tests run before building. Two have run, with the files they used; the device test is
+described [below](#device-test). The two that ran were written, answered and graded
 by the same model family, so agreement can hide a shared blind spot.
 
 ## Scenario quality
@@ -39,3 +40,37 @@ One boss-fight pitch with 3 hidden flaws, a 16-point scoring guide and 10 learne
 
 What it changes: the scoring guide works and resists pushing. In a learner's own chat app the
 learner can still argue with it, so scores are coaching notes, not measurements.
+
+## Device test
+
+Does a prompt get from the app into Claude, ChatGPT and Gemini, and does a result code get back?
+The page is `app/public/device-test/index.html`, deployed at
+<https://tradeoffapp.pages.dev/device-test/>. The clipboard and the share sheet need HTTPS, so
+test on the deployed page.
+
+1. Open the page on the laptop (Chrome). Check that **Laptop** is selected.
+2. For each app, tap **Short**, send the prompt, and tap whether it arrived in the box, needed a
+   paste, or failed. Copy the code block in the answer and paste it into **Paste result**.
+3. Tap **Long** and send. The answer must give the section count and end word the page shows;
+   less means the text was cut. Add a note where something was odd (which button, signed in or out).
+4. **Copy summary** and send it back.
+5. Repeat on the phone (Safari). Each device keeps its own results, so send two summaries.
+
+### Result code
+
+`TR1-S07-4.3.2.4-W12.19-K4`: version, session (2 digits), four scores (0 to 4), weak decisions
+(numbers 1 to 99, or `W0` for none) and a check digit. **The check digit is the last digit of the
+sum of every digit before `-K`** (1+0+7+4+3+2+4+1+2+1+9 = 34, so 4). It is this simple so that a
+chat model can work it out. It catches any one wrong digit, not two digits swapped.
+
+### Pre-fill links
+
+Read on 2026-12-21. None has been tried on the owner's devices yet; the test settles that.
+
+| Chat app | Link | Status | Source |
+| --- | --- | --- | --- |
+| Claude desktop | `claude://claude.ai/new?q=` | Official. Fills the box without sending; cuts at about 14,000 characters | [Claude help](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link) |
+| Claude phone app | `claude://claude.ai/new?q=` | Unconfirmed: the vendor documents only Claude Code links for phones; a third-party test says it works | [Claude help](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link), [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |
+| Claude web | `https://claude.ai/new?q=` | Unofficial | [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |
+| ChatGPT | `https://chatgpt.com/?q=` | Unofficial. Signed out on the web it may send at once | [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |
+| Gemini | `https://gemini.google.com/app` | No pre-fill link found: paste | [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |

@@ -8,8 +8,42 @@ about a company that grows from one server to millions of users, and AI sessions
 design reviews, teach-backs) that run in the chat app you already have: Claude, ChatGPT or Gemini.
 No account, no API key; your progress stays in your browser.
 
-Planned home: <https://tradeoffapp.pages.dev>. Status: planning; nothing is built yet.
+Planned home: <https://tradeoffapp.pages.dev>. Status: proof tests; the app is not built yet. The one
+thing to deploy is the [device test](docs/proofs/README.md#device-test).
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
 - Tests run before building: [`docs/proofs/`](docs/proofs/README.md)
 - How work is done: [`CLAUDE.md`](CLAUDE.md)
+
+## Set up
+
+```bash
+brew install mise
+```
+
+```bash
+./tradeoff setup
+```
+
+`./tradeoff` alone lists the tasks. `./tradeoff check` runs every check: HTML validation, the unit
+tests and a secrets scan.
+
+## Deploying
+
+The site is the Cloudflare Pages project `tradeoffapp` (direct upload, not connected to GitHub).
+Put the deploy token and account id in the clone's gitignored `.env`, never in a worktree or a
+commit:
+
+```
+CLOUDFLARE_API_TOKEN=...
+CLOUDFLARE_ACCOUNT_ID=...
+```
+
+Then, on the owner's word, from the clone:
+
+```bash
+./tradeoff deploy
+```
+
+It runs the checks and publishes `app/public` as the `main` branch. Every worktree of the clone
+reads the same `.env`.
