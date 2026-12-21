@@ -68,12 +68,12 @@ test('the long prompt is the planned 6000 characters and ends with the end word'
   assert.equal(text.match(/\nSection \d+\./g).length, sections);
 });
 
-test('Claude and ChatGPT links carry the whole prompt; Gemini opens a plain chat', () => {
+test('every chat link carries the whole prompt', () => {
   const prompt = 'a & b\n#c';
   for (const app of page.APPS) {
     for (const link of app.links) {
       const url = new URL(link.url(prompt));
-      assert.equal(url.searchParams.get('q'), app.id === 'gemini' ? null : prompt, url.href);
+      assert.equal(url.searchParams.get('q'), prompt, url.href);
     }
   }
 });
@@ -86,8 +86,8 @@ test('stored results keep only known entries', () => {
 });
 
 test('the summary lists every check of a tried device, with notes on one line', () => {
-  const summary = page.buildSummary({ 'gemini.phone.paste-short': { outcome: 'partly', note: 'had to\npaste' } });
-  assert.match(summary, /Gemini, phone\n- copy and paste, short prompt: partly \(had to paste\)/);
+  const summary = page.buildSummary({ 'chatgpt.phone.web-short': { outcome: 'partly', note: 'had to\npaste' } });
+  assert.match(summary, /ChatGPT, phone\n- web or app, short prompt: partly \(had to paste\)/);
   assert.match(summary, /Claude, phone\n- web, short prompt: not tried/);
   assert.doesNotMatch(summary, /laptop/);
   assert.match(page.buildSummary({}), /Nothing filled in yet/);
@@ -98,8 +98,6 @@ test('every way in has its own row per prompt length, the share sheet on phones 
   const ids = (device) => page.checksFor(claude, device).map((check) => check.id);
   assert.deepEqual(ids('laptop'), ['web-short', 'web-long', 'app-short', 'app-long', 'paste', 'back']);
   assert.deepEqual(ids('phone'), ['web-short', 'web-long', 'app-short', 'app-long', 'share-short', 'share-long', 'paste', 'back']);
-  const gemini = page.APPS.find((app) => app.id === 'gemini');
-  assert.deepEqual(page.checksFor(gemini, 'laptop').map((check) => check.id), ['paste-short', 'paste-long', 'back']);
 });
 
 test('works, partly and fails mean the same on the page and in the proofs README', () => {

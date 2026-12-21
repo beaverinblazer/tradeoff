@@ -51,8 +51,8 @@ section ul a { display: inline-flex; align-items: center; min-height: 44px; min-
 <section>
 <h2>How to test one app</h2>
 <ol>
-<li><strong>Short prompt:</strong> tap each Short button. The page says the prompt is copied, then the chat opens. Send it, then mark that button's own row. The <strong>Share</strong> buttons copy nothing: they hand the text to the share sheet, so pick the app there. For Gemini: <strong>Copy short prompt</strong>, then <strong>Open Gemini</strong> and paste.</li>
-<li><strong>Paste also works</strong> (Claude, ChatGPT): in a chat that opened with the prompt, clear the box and paste. Mark <strong>works</strong> if the whole prompt comes back, <strong>fails</strong> if nothing or something else does.</li>
+<li><strong>Short prompt:</strong> tap each Short button. The page says the prompt is copied, then the chat opens. Send it, then mark that button's own row. The <strong>Share</strong> buttons copy nothing: they hand the text to the share sheet, so pick the app there.</li>
+<li><strong>Paste also works</strong>: in a chat that opened with the prompt, clear the box and paste. Mark <strong>works</strong> if the whole prompt comes back, <strong>fails</strong> if nothing or something else does.</li>
 <li><strong>Long prompt:</strong> the same as short. The answer must name the last word, <strong id="end-word"></strong>, and <strong id="section-count"></strong> sections; less means the text was cut.</li>
 <li><strong>Back:</strong> under the short prompt's answer, copy the code block, come back here and paste it below.</li>
 </ol>
@@ -90,7 +90,6 @@ section ul a { display: inline-flex; align-items: center; min-height: 44px; min-
 <li><code>claude://claude.ai/new?q=</code>: <strong>official</strong> for the desktop app (<a href="https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link" rel="noreferrer">Claude help</a>; fills the box, does not send, cuts at about 14,000 characters). On phones it is unconfirmed.</li>
 <li><code>https://claude.ai/new?q=</code>: <strong>unofficial</strong> (<a href="https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db" rel="noreferrer">third-party test</a>, November 2026).</li>
 <li><code>https://chatgpt.com/?q=</code>: <strong>unofficial</strong> (same third-party test). Signed out on the web it may send at once.</li>
-<li>Gemini: <strong>no pre-fill link found</strong>. <code>https://gemini.google.com/app</code> opens a plain chat: paste there.</li>
 </ul>
 </section>
 </main>
@@ -165,11 +164,6 @@ const APPS = [
     name: 'ChatGPT',
     links: [{ id: 'web', label: 'web or app', note: 'unofficial pre-fill', url: (p) => 'https://chatgpt.com/?q=' + encodeURIComponent(p) }],
   },
-  {
-    id: 'gemini',
-    name: 'Gemini',
-    links: [{ id: 'paste', label: 'copy and paste', copyFirst: true, note: 'no pre-fill: copy the prompt, open Gemini, paste', url: () => 'https://gemini.google.com/app' }],
-  },
 ];
 
 const DEVICES = ['laptop', 'phone'];
@@ -183,8 +177,8 @@ function checksFor(app, device) {
   const ways = app.links.map((link) => ({ id: link.id, label: link.label }));
   if (device === 'phone') ways.push({ id: 'share', label: 'share sheet' });
   const into = ways.flatMap((way) => LENGTHS.map((length) => ({ id: way.id + '-' + length, label: way.label + ', ' + length + ' prompt' })));
-  // A pre-filled chat hides a dead clipboard, so pre-filling apps also get a paste row.
-  if (!app.links.some((link) => link.copyFirst)) into.push({ id: 'paste', label: 'paste also works' });
+  // A pre-filled chat hides a dead clipboard, so each app also gets a paste row.
+  into.push({ id: 'paste', label: 'paste also works' });
   return [...into, { id: 'back', label: 'Back: code block, then paste here' }];
 }
 
@@ -327,13 +321,10 @@ function promptButtons(app, status) {
   for (const link of app.links) {
     const row = el('div', { class: 'row' });
     for (const prompt of PROMPTS) {
-      const button = link.copyFirst
-        ? el('button', { type: 'button', class: 'btn' }, 'Copy ' + prompt.id + ' prompt')
-        : chatLink(link.url(prompt.text), prompt.name + ': ' + link.label);
+      const button = chatLink(link.url(prompt.text), prompt.name + ': ' + link.label);
       button.addEventListener('click', (event) => copy(event, prompt.text, status, 'the ' + prompt.id + ' prompt'));
       row.append(button);
     }
-    if (link.copyFirst) row.append(chatLink(link.url(), 'Open ' + app.name));
     rows.push(el('p', { class: 'note' }, link.note), row);
   }
   if (coarse && navigator.share) {

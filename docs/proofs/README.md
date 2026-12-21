@@ -43,7 +43,7 @@ learner can still argue with it, so scores are coaching notes, not measurements.
 
 ## Device test
 
-Does a prompt get from the app into Claude, ChatGPT and Gemini, and does a result code get back?
+Does a prompt get from the app into Claude and ChatGPT, and does a result code get back?
 The page is `app/public/device-test/index.html`, deployed at
 <https://tradeoffapp.pages.dev/device-test/>. The clipboard and the share sheet need HTTPS, so
 test on the deployed page.
@@ -51,12 +51,11 @@ test on the deployed page.
 1. Open the page on the laptop (Chrome). Check that **Laptop** is selected.
 2. For each app, tap each **Short** button, send the prompt and mark that button's own row. The
    page confirms the copy, then the chat opens. The phone's **Share** buttons copy nothing: they hand
-   the text to the share sheet. For Gemini tap **Copy short prompt**, then
-   **Open Gemini** and paste. Copy the code block in the answer and paste it into **Paste result**,
-   then mark **Back**.
+   the text to the share sheet. Copy the code block in the answer and paste it into
+   **Paste result**, then mark **Back**.
 3. Tap each **Long** button and send. The answer must give the section count and end word the page
    shows; less means the text was cut. Add a note where something was odd (signed in or out).
-   For Claude and ChatGPT also mark **paste also works**: in a chat that opened with the prompt,
+   Also mark **paste also works**: in a chat that opened with the prompt,
    clear the box and paste. Works means the whole prompt comes back; fails, that it does not.
 4. **Copy summary** and send it back.
 5. Repeat on the phone (Safari). Each device keeps its own results, so send two summaries.
@@ -87,4 +86,3 @@ Read on 2026-12-21. None has been tried on the owner's devices yet; the test set
 | Claude phone app | `claude://claude.ai/new?q=` | Unconfirmed: the vendor documents only Claude Code links for phones; a third-party test says it works | [Claude help](https://support.claude.com/en/articles/14898120-open-the-claude-mobile-app-with-a-link), [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |
 | Claude web | `https://claude.ai/new?q=` | Unofficial | [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |
 | ChatGPT | `https://chatgpt.com/?q=` | Unofficial. Signed out on the web it may send at once | [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |
-| Gemini | `https://gemini.google.com/app` | No pre-fill link found: paste | [third-party test](https://dev.to/davidgomezdev/how-to-open-chatgpt-claude-gemini-perplexity-and-mistral-with-a-prompt-from-a-link-tested-5db) |

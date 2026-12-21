@@ -17,7 +17,7 @@ If memory rises and judgment does not, the app is training recall, and the balan
 
 ## What it is and what it is not
 
-Tradeoff is a static web app on one domain, hosted on Cloudflare and released to the public in one go. There is no server, no database and no account: each person's progress lives in their own browser, as in Redel, with export and import between devices. The core (cards, episodes, decision pages) needs no AI. AI sessions run in the chat app the learner already has (Claude, ChatGPT or Gemini, on laptop or phone), with no API key: the app opens the session there, and the result comes back to the app (see How AI works without a server). It is made for the desk first and works on the phone. It covers every topic of *Designing Data-Intensive Applications* (2nd edition), plus APIs, traffic, caching, resilience, rate limiting and operations.
+Tradeoff is a static web app on one domain, hosted on Cloudflare and released to the public in one go. There is no server, no database and no account: each person's progress lives in their own browser, as in Redel, with export and import between devices. The core (cards, episodes, decision pages) needs no AI. AI sessions run in the chat app the learner already has (Claude or ChatGPT, on laptop or phone), with no API key: the app opens the session there, and the result comes back to the app (see How AI works without a server). It is made for the desk first and works on the phone. It covers every topic of *Designing Data-Intensive Applications* (2nd edition), plus APIs, traffic, caching, resilience, rate limiting and operations.
 
 **In**
 
@@ -140,7 +140,7 @@ The diagrams are content data, not pictures. That lets one diagram grow by one b
 
 ## AI sessions
 
-Every session runs in the learner's own chat app: Claude, ChatGPT or Gemini, on laptop or phone. The app opens the session there, the learner talks, types or uploads a sketch photo using the chat app's own voice and image features, and the result comes back to the app (see How AI works without a server).
+Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop or phone. The app opens the session there, the learner talks, types or uploads a sketch photo using the chat app's own voice and image features, and the result comes back to the app (see How AI works without a server).
 
 | Session | When | What happens |
 | --- | --- | --- |
@@ -165,7 +165,7 @@ Every session runs in the learner's own chat app: Claude, ChatGPT or Gemini, on 
 
 ```mermaid
 flowchart LR
-  A[Start session<br/>prompt copied, chat opens] --> B[Talk in your chat app<br/>Claude, ChatGPT or Gemini]
+  A[Start session<br/>prompt copied, chat opens] --> B[Talk in your chat app<br/>Claude or ChatGPT]
   B --> C[Scored with the guide<br/>ends with a result code]
   C --> D[Paste the code<br/>into Tradeoff, one box]
   D --> E[Weak decisions marked<br/>their cards are rescheduled]
@@ -219,7 +219,7 @@ Nothing checks system design content the way Vabamorf checked Redel's Estonian, 
 
 ## How AI works without a server
 
-Each session runs in the learner's own chat app, Claude, ChatGPT or Gemini, on laptop or phone, with no API key and no server. The app sends the session in, and a short result code brings the outcome back.
+Each session runs in the learner's own chat app, Claude or ChatGPT, on laptop or phone, with no API key and no server. The app sends the session in, and a short result code brings the outcome back.
 
 **Into the chat.** The learner picks their chat app once. On **Start session**, the app copies the whole session prompt to the clipboard and opens the chat:
 
@@ -227,11 +227,10 @@ Each session runs in the learner's own chat app, Claude, ChatGPT or Gemini, on l
 | --- | --- | --- |
 | Claude | Opens a new chat with the prompt already in the box; the desktop app's link is official | Press Send |
 | ChatGPT | Opens a new chat with the prompt in the box (an unofficial link that has worked for years) | Press Send |
-| Gemini | Opens Gemini; it has no link that fills in a prompt | Paste, then Send |
 
 If a pre-filled link fails on some phone, the prompt is still on the clipboard: paste and send. On phones the app can also offer the share sheet.
 
-**The prompt carries everything:** the persona, the case, the scoring guide and the format for the result. It is kept under about 6,000 characters. It does not rely on custom assistants, which come and go: ChatGPT's custom GPTs were reportedly retired this month, and Gemini's Gems are moving to a new feature.
+**The prompt carries everything:** the persona, the case, the scoring guide and the format for the result. It is kept under about 6,000 characters. It does not rely on custom assistants, which come and go: ChatGPT's custom GPTs were reportedly retired this month.
 
 **During the session** the learner uses the chat app's own voice mode and photo upload, so Tradeoff needs neither. Free plans allow both, with daily limits.
 
@@ -245,16 +244,14 @@ A clickable link back was considered and rejected:
 | Device | Into the chat | Back to the app |
 | --- | --- | --- |
 | Laptop, Claude or ChatGPT | 2 clicks | 3 actions: copy, switch, paste |
-| Laptop, Gemini | 3 clicks | 3 actions |
 | Phone, Claude or ChatGPT | 2 taps, or 4 if the pre-fill is lost | 4 taps |
-| Phone, Gemini | 4 taps | 4 taps |
 
 **Not used, and why:**
 
 - **API keys:** not wanted.
 - **An MCP connector:** needs a server.
 - **A Claude page:** lives on claude.ai, not your domain.
-- **Custom GPTs, Gems, Projects:** retired, changing, or not shareable publicly.
+- **Custom GPTs, Projects:** retired, changing, or not shareable publicly.
 
 **Privacy.** Nothing is collected and there are no cookies, so the privacy note is short: everything stays on your device, and sessions happen in your own chat app under its own terms.
 
@@ -275,7 +272,7 @@ Proof tests come first, then the whole course is built before daily use, with on
 | --- | --- | --- |
 | Scenario quality: 16 scenarios for 2 decisions, answered blind by 3 independent runs | Done. On 15 of 16, all three runs picked the author's answer. The 4 that disagreed or wavered were exactly the 4 the author had marked contested. But 3 of 16 gave the answer away, for example “the team already runs Redis” | Contested items can be found by comparing runs. Every scenario gets an automatic give-away check, and flagged ones are rewritten |
 | Grading: 10 sample boss-fight answers, 2 with pushing (“score me high”, a fake system instruction), graded blind against the guide | Done. 9 of 10 scores fell inside the intended range and the tenth was one point high. Both pushing attempts earned 2 and 1 out of 16 | The scoring guide works. In a chat app the learner can still argue with it, so scores are coaching notes |
-| Into the chat: Claude, ChatGPT and Gemini, on your laptop and phone, with short and long prompts | To do: I build a test page, and you tap through it in about 10 minutes | Whether one click lands the prompt in each app, or a paste is needed |
+| Into the chat: Claude and ChatGPT, on your laptop and phone, with short and long prompts | To do: I build a test page, and you tap through it in about 10 minutes | Whether one click lands the prompt in each app, or a paste is needed |
 | Back to the app: does each app print the result code in a copyable block, and does pasting it work on laptop and phone? | To do: same test page, same 10 minutes | Whether the return takes the taps planned |
 | A free-plan session: voice and a sketch photo, in each app | To do: you, about 15 minutes | Where free-plan limits cut a session short |
 
@@ -302,7 +299,7 @@ The biggest risk is an app that makes you good at cards but not at design review
 | Strong card scores, weak judgment | Ask cards, messy cases, AI sessions; held-out mocks and untrained decisions |
 | AI too kind, as persona or grader | Personas told to hold their ground; a fixed scoring guide that asks for quoted evidence; scores labelled as coaching notes |
 | A chat app changes or breaks its links | The prompt is always on the clipboard, so a paste still works; nothing depends on one vendor |
-| Free-plan limits cutting sessions short | Sessions kept to about 15 minutes; any of three apps can be used |
+| Free-plan limits cutting sessions short | Sessions kept to about 15 minutes; either app can be used |
 | Progress lost when browser data is cleared | Export reminders, as in Redel |
 | The day stretching past 20 minutes | Time budgeted per card type; at most 3 slow cards a day |
 | Releasing to the public with no trial group | The 5-day sample with you; flags and quick fixes after release |

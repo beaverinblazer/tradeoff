@@ -17,7 +17,7 @@ in one go, so everything ships finished: content, tests, docs.
   learner's browser only.
 - The one secret is the Cloudflare deploy token, in the clone's gitignored `.env`
   (`~/Downloads/tradeoff/.env`): never committed, never printed, never in logs.
-- AI sessions run in the learner's own chat app (Claude, ChatGPT or Gemini). The app copies a
+- AI sessions run in the learner's own chat app (Claude or ChatGPT). The app copies a
   self-contained prompt and opens the chat; the result comes back as a short result code pasted
   into the app. Nothing depends on one vendor or on custom assistants.
 - No personal data in the repository, in content or in logs: no learner progress, no names.
