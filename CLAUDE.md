@@ -1,0 +1,62 @@
+# Tradeoff: how to work here
+
+Tradeoff is a public, static web app that teaches system design trade-off judgment: when and why
+to choose one design over another. It is for engineering managers and anyone who reviews designs.
+What it is and how it gets built: `docs/product.md`. It is built once, then released to the public
+in one go, so everything ships finished: content, tests, docs.
+
+## Where things are
+- `docs/product.md`: the product and the plan. `docs/proofs/`: the Phase 0 tests and their results.
+- Later, as the engine is built: `app/` (the web app), `content/` (decisions, scenarios, ladders,
+  episodes, concept notes, diagrams, session prompts, sources, as data), `tools/` (the content
+  check), `mise.toml` and `./tradeoff` (every command).
+
+## Hard rules
+- No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at
+  `tradeoffapp.pages.dev`. Progress lives in the learner's browser only.
+- AI sessions run in the learner's own chat app (Claude, ChatGPT or Gemini). The app copies a
+  self-contained prompt and opens the chat; the result comes back as a short result code pasted
+  into the app. Nothing depends on one vendor or on custom assistants.
+- No personal data in the repository, in content or in logs: no learner progress, no names.
+- Content is data validated by the content check. Nothing ships that fails it.
+- Once tooling exists, every command runs through mise: `./tradeoff <task>`, or
+  `./tradeoff exec <command>` for a one-off. A script worth running twice becomes a task.
+
+## Content rules
+- The unit of learning is a decision, not a concept. Facts appear only as far as a decision needs
+  them.
+- Every claim rests on a source that can be opened: a paper, official documentation or a public
+  postmortem. DDIA (2nd edition) is cited by chapter as a reading pointer, never copied, and no
+  claim rests on it alone. Every link is opened before it ships.
+- Answer keys come from three independent runs. Where they disagree, the item is taught as
+  contested, not as one right answer.
+- Every scenario passes the give-away check: no wording that names or points straight at its
+  answer (for example "already runs Redis" when the answer is a Redis cache).
+- "It depends" is written as its conditions. Numbers are marked approximate, with the year.
+
+## Issues
+- Work is tracked as GitHub issues in this repository. Epics are issues labelled `epic`, with their
+  work as sub-issues. Milestones are the plan's phases.
+- Each issue's body starts with **Current state**: what is done, what is next, open questions. At
+  the end of every step, rewrite it and add a comment saying what was done and why.
+- An open issue is agreed and buildable; closed means joined. An agreement made in a conversation
+  goes onto its issue before it is built.
+- Docs say how things are now; a change updates the docs it touches in the same commit.
+
+## Sessions and commits
+- `main` is the only long-lived branch. Small commits, Conventional Commits (`feat:`, `fix:`,
+  `content:`, `docs:`), with the issue number.
+- A session writes only in its own worktree and stops only processes it started.
+
+## Code
+- Preact and TypeScript strict, no `any`; Zod at every boundary (content files, stored progress,
+  imported files, result codes). Small pure functions; side effects at the edges.
+- Few dependencies, each well maintained and doing real work. Plain CSS with design tokens.
+- Every rule is held by a test that fails without it, its name saying the rule.
+- Desk first, phone usable: touch targets 44px, readable at 360px wide, keyboard shortcuts on desk.
+
+## Working with the owner
+- Explanations are short and plain, gist first.
+- A question ("can we…? what do you think?") is not a go: answer, propose, wait for a plain yes.
+- Think critically: say what's right in an idea, then disagree where it's wrong. Check a claim
+  about a library or service on its own page before offering it.

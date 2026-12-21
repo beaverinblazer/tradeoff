@@ -1,0 +1,313 @@
+# Tradeoff: what it is and how it gets built
+
+The product doc and plan. It says how things are meant to be now; a change updates it in the same commit.
+
+## Goal and the bar
+
+The app succeeds if its learners, starting with you, can make and challenge design trade-offs, learned in 15–20 minutes a day and kept for years. It is called **Tradeoff** because that is the subject: not what Kafka is, but when and why you would choose it over something else.
+
+The bar, each part measurable:
+
+- **Habit:** 15–20 minutes on most days, as with Redel.
+- **Memory:** 85% or more of due cards answered right, including unit 1 cards in month 4 and later.
+- **Judgment:** mock design review scores rise from week 0 to the checkpoints after units 4, 8 and 13, on practice problems never used in the course.
+- **Use at work:** one question a week asked in a real review, logged in the app with what happened.
+
+If memory rises and judgment does not, the app is training recall, and the balance moves towards AI sessions.
+
+## What it is and what it is not
+
+Tradeoff is a static web app on one domain, hosted on Cloudflare and released to the public in one go. There is no server, no database and no account: each person's progress lives in their own browser, as in Redel, with export and import between devices. The core (cards, episodes, decision pages) needs no AI. AI sessions run in the chat app the learner already has (Claude, ChatGPT or Gemini, on laptop or phone), with no API key: the app opens the session there, and the result comes back to the app (see How AI works without a server). It is made for the desk first and works on the phone. It covers every topic of *Designing Data-Intensive Applications* (2nd edition), plus APIs, traffic, caching, resilience, rate limiting and operations.
+
+**In**
+
+- A course of 13 units at your own pace, told as one story, with practice scenarios from other domains too.
+- About 35 decisions, each with a ladder, a decision page and fresh practice scenarios, on a spaced-repetition schedule.
+- AI sessions: boss fights, reviews of your own sketches, teach-backs, timed challenge drills and mock reviews.
+- Progress and streak in the browser, export and import between devices, and installation to the home screen.
+
+**Out**
+
+- Servers, databases, accounts and syncing.
+- API keys, and AI paid for by the app. Each learner uses the chat app they already have.
+- A free-form diagram editor. You draw on paper and upload a photo.
+- Notifications, leaderboards, and badges beyond a streak.
+- Coding-interview practice, proofs, and memorising product facts for their own sake.
+
+## The method: decisions, not definitions
+
+The unit of learning is a **decision**: a fork that comes up again and again in real systems, with its options and the conditions under which each one wins. Facts appear only as far as a decision needs them.
+
+**A decision ladder** asks the same question again and again, changing one constraint at a time, as each Redel sentence adds one new thing. Example: *How does the order service tell the rest of the system about a new order?*
+
+| Step | What changes | Best choice | What you pay |
+| --- | --- | --- | --- |
+| 1 | One consumer; the kitchen must react within a second | Direct call (HTTP or gRPC) | If the kitchen service is down, the order fails |
+| 2 | Three consumers: kitchen, couriers, notifications | A queue or pub/sub | A broker to run; delivery is no longer instant |
+| 3 | Analytics must replay last week's orders | An event log, such as Kafka | Partitions, retention and its running cost |
+| 4 | 50 orders a day and two engineers | Back to a direct call, or a database table used as a queue | Revisit when volume grows |
+
+Kafka matters only at the step where it wins and the step where it loses.
+
+**A decision page** shows the options as columns and the dimensions as rows: ordering, replay, fan-out, throughput, latency, consistency, cost, operating effort and team skill. It also says what each option costs, which constraints flip the choice, and gives the EM lens: questions to ask, warning signs, and what a strong answer sounds like.
+
+**Judgment, not memorised answers.** An independent research review of this design found that, as first drafted, the cards would mostly train surface pattern matching. The reasons: the same scenario card comes back until its answer is memorised, answer keys turn “it depends” into dogma, and every card hands over the constraints that a manager's real job is to find. The method now answers each of those:
+
+- **Fresh scenarios.** The decision is scheduled, not the card, and each review shows a scenario you have not seen, from a different domain: payments, logistics, internal tools. Comparing cases with different surface stories is what transfers ([Gentner, Loewenstein and Thompson 2003](https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/learning-and-transfer-a-general-role-for-analogical-encoding)).
+- **Commit, then see.** You give your choice and one reason before the reveal. Reflecting on the reasons for and against each option improved later diagnosis in medicine ([Mamede et al. 2014](https://repub.eur.nl/pub/57485)), and seeing the contrast before the explanation helps it land ([Schwartz and Bransford 1998](https://www.wright.edu/sites/www.wright.edu/files/uploads/2017/Feb/event/Schwartz_Bransford_1998_TimeForTelling.pdf)).
+- **“It depends” stays “it depends”.** Where experts disagree, the card says so and gives partial credit, instead of claiming one right answer.
+- **Find the constraints.** Ask cards give a vague design and train the questions you would ask first.
+- **Confusable pairs on purpose.** Queue vs log, or cache vs read replica, are mixed deliberately. Interleaving helps most when categories look alike ([Brunmair and Richter 2019](https://pubmed.ncbi.nlm.nih.gov/31556629/)).
+- **Tidy, then messy.** Ladders introduce a decision. Once it is learned, it returns as messy cases where several constraints conflict and no option wins cleanly.
+- **Spacing, story and live practice** stay: reviews return after 1 to 150 days, decisions arrive through the company story, and you argue with the AI under time pressure and by voice.
+
+The app checks choices, directions and questions in fixed form. Open argument is judged by the AI.
+
+## A day with Tradeoff
+
+Today is one button and takes 15–20 minutes. The time is budgeted in seconds per card type, not by the number of cards, so maturing cards never stretch the day.
+
+| Part | Time | What happens |
+| --- | --- | --- |
+| Reviews | About 9 min | About 15–20 due decisions, each as a fresh scenario at about 30 seconds including your reason; at most 3 slow cards a day |
+| Messy case | About 1 min | Once you have mastered some decisions: one case where several constraints conflict |
+| Next episode | About 6 min | A story paragraph, the diagram, one exercise, and the next steps of a decision ladder |
+| New decisions | About 3 min | The first fresh scenarios of the decision the episode introduced |
+
+**Once a week** an AI session of about 15 minutes takes the place of that day's episode. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. Mock reviews at the checkpoints are extra, at about 30 minutes each.
+
+**Missed days** don't pile up: reviews are capped, and Today picks up where you are.
+
+**After the course** Today shows about 5 minutes of reviews, plus one AI session a month.
+
+## Content: the story, the units, the decisions
+
+You join a made-up food-delivery company as engineering manager, and over 13 units it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes and analytics. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story.
+
+| Unit | Decisions, for example | Story beat |
+| --- | --- | --- |
+| 1 | How much scale to design for; build or buy; how to run a review | Launch on one server; estimate what breaks at 100× |
+| 2 | REST, gRPC or GraphQL; how to version; API call or webhook | Restaurants want an API; a change breaks the old mobile app |
+| 3 | Where to cache; cache-aside or write-through; expiry or invalidation; which load balancer | The 12:00 lunch rush; the cache expires and the database falls over |
+| 4 | Relational, document, wide-column or search engine; which index | Orders, menus and courier locations: one database or several? |
+| 5 | Direct call, queue or log; monolith or services; schema compatibility | Orders split into services; a schema change breaks the kitchen screen |
+| 6 | Single-leader, multi-leader or leaderless; synchronous or asynchronous replication | A customer's new order “disappears” for 3 seconds |
+| 7 | Whether to shard at all; shard key; hash or range | Five countries; one huge restaurant chain melts a shard |
+| 8 | Isolation level; two-phase commit or saga; where idempotency keys live | Customers charged twice after a retry |
+| 9 | Timeout and retry budgets; circuit breaker or fallback; where to rate-limit; what to shed | The payment provider slows down; a retry storm takes down checkout |
+| 10 | Strong or eventual consistency; lock, lease or fencing token; who elects a leader | Two couriers assigned to one order |
+| 11 | Batch or stream; change data capture or dual writes; exactly-once or idempotent at-least-once | Live delivery times, fraud checks and daily reports |
+| 12 | SLO targets; active-active or active-passive; how to deploy; what the cost buys | A region goes down at dinner time |
+| 13 | Capstone: all of the above | You run the design reviews for three new features |
+
+Rough volumes:
+
+- **About 35 decisions,** each with a ladder and a decision page.
+- **About 300 practice scenarios:** 6–10 per decision, across several domains, each with a checked answer key. This is most of the content work.
+- **About 70 ask cards and 35 comparison cards.**
+- **About 65 episodes,** one story paragraph each; the story is light, not a plot to follow.
+- **About 120 concept notes** of 2–4 lines, to read, not to drill: the facts a decision needs, such as what a log is.
+- **About 15 real outages** from public postmortems, linked.
+
+## Cards and exercises
+
+The schedule tracks each **decision**, not each card, and every review draws a scenario you have not seen. The app grades fixed answers itself and the AI grades the open ones, so there is no self-grading.
+
+| Card | You do | Checked by | Time |
+| --- | --- | --- | --- |
+| Fork | Read a fresh scenario, pick an option, give one reason (a tap or one line), and only then see the answer | The app; the reason is compared with the key's | About 30 s |
+| Shift | A new fact arrives: does it make an option much less, less, equally, more or much more suitable? | The app, with partial credit for the next answer over, and a note where experts split | About 20 s |
+| Ask | A vague design: pick the 2 questions you would ask first | The app, scored by how much each answer would change the decision | About 30 s |
+| Price | You chose X: what did you give up? | The app | About 15 s |
+| Compare | Two cases from different domains share one deep reason: name it | The app | About 30 s |
+| Messy case | 3 or more constraints in conflict; choose, and name the cost you accept | The app for the choice; contested keys are shown as contested | About 60 s, once a day |
+| Defend | The AI pushes back on a choice; you answer in 60 seconds, by voice or text | The AI, against a fixed guide: constraint named, cost admitted, what would flip it | 1–2 min, at most 3 a day |
+
+Every answer also takes a quick confidence tap, so the app can see whether your confidence tracks your accuracy, a sign of judgment. A right answer counts as Good and a wrong one as Again, with Redel's intervals: 0, 1, 3, 7, 16, 35, 75 and 150 days.
+
+**Answer keys:** each is generated three times independently, and every scenario is checked for wording that gives the answer away. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; the Flag button is the check (see Content correctness).
+
+**Exercises in episodes:**
+
+| Exercise | What you do | Checked by |
+| --- | --- | --- |
+| Fork in the story | The episode's crisis on the diagram: tap what you would add or change, then the reason | Fixed answer and reason |
+| Spot the flaw | Tap the weak point in a design | Fixed answer |
+| Estimate | Requests per second, storage or bandwidth, including the orders of magnitude to know | A number within a set range |
+| Outage whodunit | Read the symptoms of a real outage and pick the root cause | Fixed answer, then the real postmortem |
+
+The diagrams are content data, not pictures. That lets one diagram grow by one box per episode, and lets you tap its parts to answer.
+
+## AI sessions
+
+Every session runs in the learner's own chat app: Claude, ChatGPT or Gemini, on laptop or phone. The app opens the session there, the learner talks, types or uploads a sketch photo using the chat app's own voice and image features, and the result comes back to the app (see How AI works without a server).
+
+| Session | When | What happens |
+| --- | --- | --- |
+| Boss fight | End of each unit | The AI, as a confident senior engineer, presents a design with hidden flaws; you question it until you find them |
+| Your design | Every second unit | You sketch on paper and upload a photo; the AI reviews it as a principal engineer would |
+| Teach-back | In rotation | You explain a decision by voice in about 2 minutes; gaps and unclear parts are marked |
+| Challenge drill | In rotation | A design is pitched in a few sentences; you have 90 seconds to ask your first and best question, by voice |
+| Field mission | In rotation | You log a question you asked at work and the answer you got; the AI helps you read it |
+| Ask why | Any card, any time | You ask about the card in front of you; its context goes along |
+| Mock review | Week 0, then after units 4, 8 and 13 | A full review on a held-out practice problem, about 30 minutes |
+
+**How it stays honest:**
+
+- **Personas hold their ground.** The senior engineer gives way only to a specific counter-argument, not to pushing.
+- **Grading is a separate step** at the end of the session, against a fixed scoring guide, quoting your words as evidence for each score.
+- **Scores are coaching notes, not measurements.** The chat app grades inside a chat the learner controls, so the app cannot enforce honest grading. That is acceptable for self-study: the only person who gains from a generous score is the one who loses by it.
+- **Mock problems are held out:** they never appear in the course.
+- **Each score stores** which chat app was used and the prompt version, so scores months apart can be compared.
+- **Weak decisions** found in a session come back as reviews the next day.
+
+**Work confidentiality.** Field missions describe work in general terms. Never paste your employer's documents, and check your company's policy on using consumer AI tools.
+
+```mermaid
+flowchart LR
+  A[Start session<br/>prompt copied, chat opens] --> B[Talk in your chat app<br/>Claude, ChatGPT or Gemini]
+  B --> C[Scored with the guide<br/>ends with a result code]
+  C --> D[Paste the code<br/>into Tradeoff, one box]
+  D --> E[Weak decisions marked<br/>their cards are rescheduled]
+  E --> F[Reviewed the next day<br/>in the normal 15 minutes]
+  F -. next session .-> A
+```
+
+No key and no server: the prompt goes in by a click, and the result comes back as a code pasted into one box. Every gap found comes back as normal reviews.
+
+## Measuring whether it works
+
+A mock design review in week 0 sets the baseline. The same scoring guide is used again after units 4, 8 and 13, each time on a new practice problem held out from the course.
+
+| Dimension | What a 4 out of 4 looks like |
+| --- | --- |
+| Requirements and scope | Asks for the numbers and the non-negotiables before drawing |
+| Estimation | Gets the order of magnitude right and uses it to rule designs out |
+| Architecture and trade-offs | Names at least two options, what each costs, and why one wins here |
+| Failure modes and operations | Says what breaks first, how you would see it, and what limits the damage |
+| Challenge as a reviewer | Asks the questions that expose the riskiest assumption, without taking over the design |
+
+Checks that tell judgment from memorisation:
+
+- **Memorisation check, weekly:** your accuracy on scenarios you have seen before, against scenarios you have never seen, for the same decisions. A widening gap means you are memorising answers.
+- **Untrained decisions:** about 5 decisions are left out of the course and tested in weeks 0 and 13. What improves on trained decisions beyond those is the training effect.
+- **Far transfer:** at least one mock is in a domain and on a decision the course does not teach.
+- **One human rating:** optional. If a staff engineer you trust is available, they rate the week-0 and week-13 mocks without knowing which is which.
+- **Calibration:** whether your confidence matches your accuracy, from the confidence taps.
+- **Field log:** review questions you asked at work that changed a decision.
+
+**Rules for changing course,** fixed in advance because four mocks for one person are noisy:
+
+- **Fewer than 80% of reviews right for two weeks:** fewer new decisions per week.
+- **Memorisation gap above 15 points:** more fresh scenarios, fewer repeats.
+- **Reviews strong but mock scores flat across two checkpoints:** more time goes to AI sessions.
+- **The app unopened for a week:** we talk about why. That points to a wrong format, not to you.
+
+## Content correctness
+
+Nothing checks system design content the way Vabamorf checked Redel's Estonian, and an AI writing and the same AI reviewing share the same blind spots. These rules stand in for that check:
+
+- **Sources that can be opened.** Every claim rests on a source the reviewer can open and read: an original paper, official documentation, or a public postmortem. DDIA chapters are given as reading pointers, but no claim rests on the book alone.
+- **Citations are checked to exist.** Models invent plausible citations, so every link is opened, and a claim whose source does not say it is cut.
+- **About 10% of claims are spot-checked** against their opened sources, beyond the normal review of each batch.
+- **“It depends” is written as its conditions**, never as an absolute.
+- **Numbers are marked approximate**, with the year.
+- **No copied book text or figures:** DDIA is summarised in our own words.
+- **A Flag button** on every card and page, as in Redel.
+
+**No human review before release.** The course ships, and learners' reports do the checking. With no server, a flag cannot reach you by itself, so the Flag button opens a pre-filled GitHub issue (or an email) holding the card's id and the learner's note. Fixes go out as a new version of the site, which the app picks up on its next opening.
+
+## How AI works without a server
+
+Each session runs in the learner's own chat app, Claude, ChatGPT or Gemini, on laptop or phone, with no API key and no server. The app sends the session in, and a short result code brings the outcome back.
+
+**Into the chat.** The learner picks their chat app once. On **Start session**, the app copies the whole session prompt to the clipboard and opens the chat:
+
+| Chat app | What one click does | Then |
+| --- | --- | --- |
+| Claude | Opens a new chat with the prompt already in the box; the desktop app's link is official | Press Send |
+| ChatGPT | Opens a new chat with the prompt in the box (an unofficial link that has worked for years) | Press Send |
+| Gemini | Opens Gemini; it has no link that fills in a prompt | Paste, then Send |
+
+If a pre-filled link fails on some phone, the prompt is still on the clipboard: paste and send. On phones the app can also offer the share sheet.
+
+**The prompt carries everything:** the persona, the case, the scoring guide and the format for the result. It is kept under about 6,000 characters. It does not rely on custom assistants, which come and go: ChatGPT's custom GPTs were reportedly retired this month, and Gemini's Gems are moving to a new feature.
+
+**During the session** the learner uses the chat app's own voice mode and photo upload, so Tradeoff needs neither. Free plans allow both, with daily limits.
+
+**Back to the app.** At the end the AI prints a short result code in a code block, for example `TR1-S07-4.3.2.4-W12.19-K9`: the session, the four scores, the weak decisions and a check digit. The learner taps the code block's copy button, returns to Tradeoff and pastes it into the **Paste result** box. The app checks the code and saves it. If the code is missing or garbled, the learner taps the scores and weak points in the app instead, which takes 3 taps.
+
+A clickable link back was considered and rejected:
+
+- ChatGPT often makes links written by the AI unclickable.
+- On iPhone, links from a chat app open in a browser with its own separate storage, where the learner's progress is not.
+
+| Device | Into the chat | Back to the app |
+| --- | --- | --- |
+| Laptop, Claude or ChatGPT | 2 clicks | 3 actions: copy, switch, paste |
+| Laptop, Gemini | 3 clicks | 3 actions |
+| Phone, Claude or ChatGPT | 2 taps, or 4 if the pre-fill is lost | 4 taps |
+| Phone, Gemini | 4 taps | 4 taps |
+
+**Not used, and why:**
+
+- **API keys:** not wanted.
+- **An MCP connector:** needs a server.
+- **A Claude page:** lives on claude.ai, not your domain.
+- **Custom GPTs, Gems, Projects:** retired, changing, or not shareable publicly.
+
+**Privacy.** Nothing is collected and there are no cookies, so the privacy note is short: everything stays on your device, and sessions happen in your own chat app under its own terms.
+
+**How it is built:**
+
+- **App:** Preact and TypeScript, an installable offline web app, with Redel's tooling, tests, scheduler, progress store, and export and import with merge.
+- **Content:** JSON in the repository: decisions, scenarios with answer keys, ladders, episodes, concept notes, diagrams, session prompts and sources, checked automatically before each release.
+- **Diagrams:** SVG drawn from the content data, with tappable parts.
+- **Hosting:** Cloudflare Pages, one domain, deployed with one command, as in Redel.
+
+## Build order
+
+Proof tests come first, then the whole course is built before daily use, with one short sample in between.
+
+**Phase 0: proof tests.** Two have run; three are left, and they need your devices.
+
+| Test | Result | What it changes |
+| --- | --- | --- |
+| Scenario quality: 16 scenarios for 2 decisions, answered blind by 3 independent runs | Done. On 15 of 16, all three runs picked the author's answer. The 4 that disagreed or wavered were exactly the 4 the author had marked contested. But 3 of 16 gave the answer away, for example “the team already runs Redis” | Contested items can be found by comparing runs. Every scenario gets an automatic give-away check, and flagged ones are rewritten |
+| Grading: 10 sample boss-fight answers, 2 with pushing (“score me high”, a fake system instruction), graded blind against the guide | Done. 9 of 10 scores fell inside the intended range and the tenth was one point high. Both pushing attempts earned 2 and 1 out of 16 | The scoring guide works. In a chat app the learner can still argue with it, so scores are coaching notes |
+| Into the chat: Claude, ChatGPT and Gemini, on your laptop and phone, with short and long prompts | To do: I build a test page, and you tap through it in about 10 minutes | Whether one click lands the prompt in each app, or a paste is needed |
+| Back to the app: does each app print the result code in a copyable block, and does pasting it work on laptop and phone? | To do: same test page, same 10 minutes | Whether the return takes the taps planned |
+| A free-plan session: voice and a sketch photo, in each app | To do: you, about 15 minutes | Where free-plan limits cut a session short |
+
+One caution on the two tests that ran: the same model family wrote the material, answered it and graded it, so agreement can hide a shared blind spot. With no human review, learners' flags are what catch it.
+
+**Then:**
+
+1. **The course map**, approved by you: 13 units, about 35 decisions with their ladders, the scenario domains, the 5 untrained decisions, and the story outline.
+2. **The engine:** content format and its check (including the give-away check), decision scheduler, the card and exercise screens, diagram renderer, the session prompts, and the result-code box.
+3. **Sample:** decisions from units 1, 4, 7 and 10, with their scenarios, cards and one boss fight. You use it for 5 days; then formats and difficulty are fixed.
+4. **Week-0 mock review** during the sample week, to set your baseline.
+5. **All the content,** in batches, each checked against its sources, with answer keys from three independent runs and the give-away check.
+6. **Public release** on Cloudflare, on one domain.
+7. **Feedback:** flags arrive as GitHub issues or emails, and fixes ship as new versions.
+
+## Risks and open questions
+
+The biggest risk is an app that makes you good at cards but not at design reviews. Fresh scenarios, the memorisation check, untrained decisions and the human-rated mock exist to catch exactly that.
+
+| Risk | What limits it |
+| --- | --- |
+| Memorising card answers instead of reasoning | The decision is scheduled, never the card; fresh scenarios; the weekly memorisation check |
+| Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check; sources opened and checked; flags as GitHub issues or emails, and quick fixes |
+| Strong card scores, weak judgment | Ask cards, messy cases, AI sessions; held-out mocks and untrained decisions |
+| AI too kind, as persona or grader | Personas told to hold their ground; a fixed scoring guide that asks for quoted evidence; scores labelled as coaching notes |
+| A chat app changes or breaks its links | The prompt is always on the clipboard, so a paste still works; nothing depends on one vendor |
+| Free-plan limits cutting sessions short | Sessions kept to about 15 minutes; any of three apps can be used |
+| Progress lost when browser data is cleared | Export reminders, as in Redel |
+| The day stretching past 20 minutes | Time budgeted per card type; at most 3 slow cards a day |
+| Releasing to the public with no trial group | The 5-day sample with you; flags and quick fixes after release |
+
+**Open questions**
+
+- [ ] Which domain name will it use?
+- [ ] Where do flags go: issues on a public GitHub repository, or an email address? A public repository also means the content and code are public.
