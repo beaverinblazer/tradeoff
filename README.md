@@ -62,6 +62,7 @@ Then, on the owner's word, from the clone:
 ./tradeoff deploy
 ```
 
-It runs the checks, builds, and publishes `app/dist` as the `main` branch. It refuses any other
-branch, an uncommitted change, a missing `.env` and a missing build. Every worktree of the clone
-reads the same `.env`.
+It runs the checks, then builds the checked-out `main` for itself (never an older build), checks the
+build, and publishes `app/dist` as the `main` branch. It refuses any other branch, an uncommitted
+change and a missing `.env`, and publishes nothing if the build or its check fails. Every worktree
+of the clone reads the same `.env`.
