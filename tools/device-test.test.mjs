@@ -5,9 +5,13 @@ import { test } from 'node:test';
 
 const html = readFileSync(new URL('../app/public/device-test/index.html', import.meta.url), 'utf8');
 const source = /<script id="logic">([\s\S]*?)<\/script>/.exec(html)[1];
+// The browser's objects are stand-ins, filled in by the tests that run a tap.
+const browser = { document: {}, navigator: {} };
 const page = new Function(
-  `${source}; return { SAMPLE_CODE, SHORT_PROMPT, END_WORD, LONG_LENGTH, APPS, checksFor, copyBeforeOpening, longPrompt, checkResultCode, readStored, buildSummary };`,
-)();
+  'document',
+  'navigator',
+  `${source}; return { copy, SAMPLE_CODE, SHORT_PROMPT, END_WORD, LONG_LENGTH, APPS, checksFor, copyBeforeOpening, longPrompt, checkResultCode, readStored, buildSummary };`,
+)(browser.document, browser.navigator);
 const { checkResultCode } = page;
 
 test('a valid code passes', () => {
@@ -142,7 +146,31 @@ test('a chat is held back until a late copy is done', async () => {
   assert.deepEqual(refused.log, ['copy', 'hold the chat', 'show the text']);
 });
 
-test('every chat button copies through that rule', () => {
-  assert.equal(html.match(/copyBeforeOpening\(event/g).length, 2);
+test('a tap on a chat button has copied the whole prompt by the time it returns', () => {
+  const log = [];
+  let box = null;
+  Object.assign(browser.document, {
+    activeElement: null,
+    body: { append: (node) => (box = node) },
+    createElement: () => ({
+      value: '',
+      selected: '',
+      append() {},
+      setAttribute() {},
+      focus() {},
+      remove: () => (box = null),
+      setSelectionRange(from, to) {
+        this.selected = this.value.slice(from, to);
+      },
+    }),
+    execCommand: (command) => (log.push(`${command}: ${box.selected}`), true),
+  });
+  const status = { replaceChildren: (text) => log.push(text) };
+  page.copy({ currentTarget: {}, preventDefault: () => log.push('held') }, 'the prompt', status, 'it');
+  assert.deepEqual(log, ['copy: the prompt', 'Copied it (10 characters).']);
+  assert.equal(box, null);
+});
+
+test('every chat button calls the copy directly from its tap', () => {
   assert.match(html, /addEventListener\('click', \(event\) => copy\(event, prompt\.text/);
 });

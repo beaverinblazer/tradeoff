@@ -50,7 +50,8 @@ test on the deployed page.
 
 1. Open the page on the laptop (Chrome). Check that **Laptop** is selected.
 2. For each app, tap each **Short** button, send the prompt and mark that button's own row. The
-   page confirms the copy, then the chat opens. For Gemini tap **Copy short prompt**, then
+   page confirms the copy, then the chat opens. The phone's **Share** buttons copy nothing: they hand
+   the text to the share sheet. For Gemini tap **Copy short prompt**, then
    **Open Gemini** and paste. Copy the code block in the answer and paste it into **Paste result**,
    then mark **Back**.
 3. Tap each **Long** button and send. The answer must give the section count and end word the page

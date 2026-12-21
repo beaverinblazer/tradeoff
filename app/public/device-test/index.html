@@ -51,7 +51,7 @@ section ul a { display: inline-flex; align-items: center; min-height: 44px; min-
 <section>
 <h2>How to test one app</h2>
 <ol>
-<li><strong>Short prompt:</strong> tap each Short button (the share ones too). The page says the prompt is copied, then the chat opens. Send it, then mark that button's own row. For Gemini: <strong>Copy short prompt</strong>, then <strong>Open Gemini</strong> and paste.</li>
+<li><strong>Short prompt:</strong> tap each Short button. The page says the prompt is copied, then the chat opens. Send it, then mark that button's own row. The <strong>Share</strong> buttons copy nothing: they hand the text to the share sheet, so pick the app there. For Gemini: <strong>Copy short prompt</strong>, then <strong>Open Gemini</strong> and paste.</li>
 <li><strong>Paste also works</strong> (Claude, ChatGPT): in a chat that opened with the prompt, clear the box and paste. Mark <strong>works</strong> if the whole prompt comes back, <strong>fails</strong> if nothing or something else does.</li>
 <li><strong>Long prompt:</strong> the same as short. The answer must name the last word, <strong id="end-word"></strong>, and <strong id="section-count"></strong> sections; less means the text was cut.</li>
 <li><strong>Back:</strong> under the short prompt's answer, copy the code block, come back here and paste it below.</li>
@@ -227,24 +227,6 @@ function buildSummary(results) {
   if (lines.length === 1) lines.push('', 'Nothing filled in yet.');
   return lines.join('\n');
 }
-</script>
-
-<script>
-const STORE = 'tradeoff-device-test';
-const long = longPrompt();
-const PROMPTS = [{ id: 'short', name: 'Short', text: SHORT_PROMPT }, { id: 'long', name: 'Long', text: long.text }];
-const coarse = matchMedia('(pointer: coarse)').matches;
-
-function load() {
-  try {
-    return readStored(localStorage.getItem(STORE));
-  } catch {
-    return {};
-  }
-}
-
-const results = load();
-let device = coarse && Math.min(screen.width, screen.height) < 768 ? 'phone' : 'laptop';
 
 function el(tag, props = {}, ...children) {
   const node = document.createElement(tag);
@@ -295,6 +277,24 @@ function copy(event, text, status, what) {
     },
   });
 }
+</script>
+
+<script>
+const STORE = 'tradeoff-device-test';
+const long = longPrompt();
+const PROMPTS = [{ id: 'short', name: 'Short', text: SHORT_PROMPT }, { id: 'long', name: 'Long', text: long.text }];
+const coarse = matchMedia('(pointer: coarse)').matches;
+
+function load() {
+  try {
+    return readStored(localStorage.getItem(STORE));
+  } catch {
+    return {};
+  }
+}
+
+const results = load();
+let device = coarse && Math.min(screen.width, screen.height) < 768 ? 'phone' : 'laptop';
 
 function renderSummary() {
   document.getElementById('summary').value = buildSummary(results);
