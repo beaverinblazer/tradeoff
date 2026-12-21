@@ -82,22 +82,22 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 
 ## Content: the story, the units, the decisions
 
-You join a made-up food-delivery company as engineering manager, and over 13 units it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes and analytics. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story.
+You join a made-up food-delivery company as engineering manager, and over 13 units it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes and analytics. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story. The full list of decisions, with their options and sources, is the [course map](course-map.md).
 
 | Unit | Decisions, for example | Story beat |
 | --- | --- | --- |
-| 1 | How much scale to design for; build or buy; how to run a review | Launch on one server; estimate what breaks at 100× |
-| 2 | REST, gRPC or GraphQL; how to version; API call or webhook | Restaurants want an API; a change breaks the old mobile app |
-| 3 | Where to cache; cache-aside or write-through; expiry or invalidation; which load balancer | The 12:00 lunch rush; the cache expires and the database falls over |
-| 4 | Relational, document, wide-column or search engine; which index | Orders, menus and courier locations: one database or several? |
-| 5 | Direct call, queue or log; monolith or services; schema compatibility | Orders split into services; a schema change breaks the kitchen screen |
-| 6 | Single-leader, multi-leader or leaderless; synchronous or asynchronous replication | A customer's new order “disappears” for 3 seconds |
-| 7 | Whether to shard at all; shard key; hash or range | Five countries; one huge restaurant chain melts a shard |
-| 8 | Isolation level; two-phase commit or saga; where idempotency keys live | Customers charged twice after a retry |
-| 9 | Timeout and retry budgets; circuit breaker or fallback; where to rate-limit; what to shed | The payment provider slows down; a retry storm takes down checkout |
-| 10 | Strong or eventual consistency; lock, lease or fencing token; who elects a leader | Two couriers assigned to one order |
-| 11 | Batch or stream; change data capture or dual writes; exactly-once or idempotent at-least-once | Live delivery times, fraud checks and daily reports |
-| 12 | SLO targets; active-active or active-passive; how to deploy; what the cost buys | A region goes down at dinner time |
+| 1 | How much scale to design for; build it, rent it or run it yourself | Launch on one server; estimate what breaks at 100× |
+| 2 | REST, gRPC or GraphQL; how to change an API; polling, webhook or open connection | Restaurants want an API; a change breaks the old mobile app |
+| 3 | How to make reads fast; where the cached copy lives; expiry or invalidation; how to spread traffic | The 12:00 lunch rush; the cache expires and the database falls over |
+| 4 | Relational, document, wide-column or search engine; which indexes; current state or every change | Orders, menus and courier locations: one database or several? |
+| 5 | Direct call, queue, log or outbox; one application or services; how strict the message format is | Orders split into services; a schema change breaks the kitchen screen |
+| 6 | One leader, several or none; whether a write waits for the copies; how fresh a read must be | A customer's new order “disappears” for 3 seconds |
+| 7 | Whether to shard at all; what to shard by | Five countries; one huge restaurant chain melts a shard |
+| 8 | Two requests that collide; two-phase commit or saga; making a retry safe | Customers charged twice after a retry |
+| 9 | Timeouts and retries; circuit breaker or fallback; where to rate-limit; what to shed | The payment provider slows down; a retry storm takes down checkout |
+| 10 | Which of two conflicting changes stays; lock, lease or fencing token; who replaces a dead leader | Two couriers assigned to one order |
+| 11 | Batch or stream; change data capture or dual writes; how long to keep personal data | Live delivery times, fraud checks and daily reports |
+| 12 | How reliable to be; one region or several; how to deploy; capacity for the peak | A region goes down at dinner time |
 | 13 | Capstone: all of the above | You run the design reviews for three new features |
 
 Rough volumes:

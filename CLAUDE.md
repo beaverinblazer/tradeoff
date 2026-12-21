@@ -7,6 +7,7 @@ in one go, so everything ships finished: content, tests, docs.
 
 ## Where things are
 - `docs/product.md`: the product and the plan. `docs/proofs/`: the Phase 0 tests and their results.
+- `docs/course-map.md`: the decisions the course teaches, by number, and the 5 it never teaches.
 - Later, as the engine is built: `app/` (the web app), `content/` (decisions, scenarios, ladders,
   episodes, concept notes, diagrams, session prompts, sources, as data), `tools/` (the content
   check), `mise.toml` and `./tradeoff` (every command).
