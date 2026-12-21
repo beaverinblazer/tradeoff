@@ -64,7 +64,7 @@ scenarios and the story build on it.
 
 | No. | Decision | Options |
 | --- | --- | --- |
-| [19](#19-do-we-split-the-database-over-several-machines) | Do we split the database over several machines? **Contested** | bigger machine / move parts out / shard |
+| [19](#19-do-we-split-the-database-over-several-machines) | Do we split the database over several machines? **Contested** | a bigger machine / some tables in their own database / shard |
 | [20](#20-what-do-we-split-the-data-by) | What do we split the data by? | customer / hashed id / range / combined key |
 
 ### Unit 8: Doing it exactly right
@@ -73,24 +73,24 @@ scenarios and the story build on it.
 | --- | --- | --- |
 | [21](#21-how-do-we-stop-two-requests-from-spoiling-each-others-change) | How do we stop two requests from spoiling each other's change? | one atomic step / lock the row / check a version / serializable |
 | [22](#22-how-do-we-keep-one-business-step-correct-across-several-services) | How do we keep one business step correct across several services? | one database / two-phase commit / saga with a conductor / saga by events |
-| [23](#23-how-do-we-make-sure-a-retry-does-not-do-it-twice) | How do we make sure a retry does not do it twice? | naturally safe / stored key / the platform's own / accept loss |
+| [23](#23-how-do-we-make-sure-a-retry-does-not-do-it-twice) | How do we make sure a retry does not do it twice? | safe by nature / key stored with the change / platform's exactly-once mode / send once, accept loss |
 
 ### Unit 9: When things are slow or full
 
 | No. | Decision | Options |
 | --- | --- | --- |
 | [24](#24-a-call-got-no-answer-in-time-what-do-we-do) | A call got no answer in time. What do we do? | give up / retry with limits / do it later / ask a second copy |
-| [25](#25-something-we-depend-on-is-down-what-does-the-user-get) | Something we depend on is down. What does the user get? **Contested** | an error / stop calling, offer less / another path |
-| [26](#26-where-do-we-limit-how-much-one-caller-can-send-and-by-what) | Where do we limit how much one caller can send, and by what? | at the edge / at the gateway per customer / inside the service |
-| [27](#27-more-work-arrives-than-we-can-do-what-gives) | More work arrives than we can do. What gives? | queue it / refuse the least important / do less for each |
+| [25](#25-something-we-depend-on-is-down-what-does-the-user-get) | Something we depend on is down. What does the user get? **Contested** | an error / the page without it / another path or an older answer |
+| [26](#26-where-does-a-limit-on-one-caller-belong-and-what-does-it-count) | Where does a limit on one caller belong, and what does it count? | at the edge / at the gateway per customer / inside the service |
+| [27](#27-more-work-arrives-than-we-can-do-what-gives) | More work arrives than we can do. What gives? | queue it / refuse some early / do less for each |
 
 ### Unit 10: Agreeing across machines
 
 | No. | Decision | Options |
 | --- | --- | --- |
-| [28](#28-two-places-changed-the-same-thing-without-seeing-each-other-which-change-stays) | Two places changed the same thing without seeing each other. Which change stays? | the last / merge / ask / prevent it |
-| [29](#29-how-do-we-make-sure-only-one-worker-does-this) | How do we make sure only one worker does this? **Contested** | database rule / lock with a time limit / lock plus rising number |
-| [30](#30-who-decides-that-the-leader-is-dead) | Who decides that the leader is dead? | nobody / a person / a majority vote |
+| [28](#28-two-places-changed-the-same-thing-without-seeing-each-other-which-change-stays) | Two places changed the same thing without seeing each other. Which change stays? | the last / merge / keep both and ask / one home per record |
+| [29](#29-how-do-we-make-sure-only-one-worker-does-this) | How do we make sure only one worker does this? | database rule / lock with a time limit / lock plus rising number |
+| [30](#30-who-decides-that-the-leader-is-dead) | Who decides that the leader is dead? | no one: restart or restore / a person / a majority vote |
 
 ### Unit 11: Data that flows
 
@@ -247,12 +247,13 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** It asks us every so often (polling) | Minutes of delay are fine, changes are few, or the other side cannot receive calls |
-| **B.** We call it (webhook) | The other side is a server with an address, and events are rare but should arrive soon |
+| **B.** We call it (webhook) | The other side is a server with an address, news should arrive soon, and asking would mostly find nothing new |
 | **C.** A connection stays open (WebSocket or streaming) | A person is watching a screen and updates come every few seconds |
 
 - **What decides:** how fresh it must be; can the receiver be called; how often things change; how many receivers; what happens to a missed event.
 - **What flips it:** a receiver behind a firewall moves B to A; a live map moves A to C.
 - **Easily confused with:** 3 (style of request, not direction); 13 (that is between our own systems, where we can run a broker).
+- **Keep in mind:** whatever wins, a missed event needs a way to catch up, usually by asking.
 - **Sources:**
   - [GitHub: about webhooks](https://docs.github.com/en/webhooks/about-webhooks) (docs): webhooks need less effort than polling, and when calling the API is fine.
   - [Stripe: webhooks](https://docs.stripe.com/webhooks) (docs): events can repeat and arrive out of order.
@@ -271,7 +272,7 @@ keys must find a source for each one they use.
 
 - **What decides:** how often the same thing is read; how old it may be; are a few queries slow or is the total load high; who writes.
 - **What flips it:** a query plan that reads the whole table moves anything to E; “must show at once” moves A to B; varied filters move A to C.
-- **Easily confused with:** 7 (where the copy lives); 8 (how the copy is corrected); 10 (a slow read is not yet a reason to change databases); 11 (option E in detail); 18 (what the reader may see, not how fast); 19 (copies help reads; splitting helps writes); 31 (reports for analysts, not hot reads).
+- **Easily confused with:** 7 (where the copy lives); 8 (how the copy is corrected); 10 (a slow read is not yet a reason to change databases); 11 (option E in detail); 18 (what the reader may see, not how fast); 19 (copies help reads; splitting helps writes); 31 (analysts' questions belong here only when a replica is enough (Phase 0 scenario D2-S5)).
 - **Also accepted:** write-through (6 B) and deleting on write (8 B) both answer “a change must show soon”. Write-through wins when the first read after a change must be fast, deleting when one slow read is fine. An answer key that picks one accepts the other as second best.
 - **Phase 0:** this was D2, with the same options and 8 scenarios. The author marked 2 of them contested, and the blind runs wavered on the same 2.
 - **Sources:**
@@ -324,8 +325,8 @@ keys must find a source for each one they use.
 - **What flips it:** moving to gRPC, with many requests on one connection, moves A to B or C.
 - **Easily confused with:** 26 (a balancer spreads load; a limit refuses it); 37 (spreading does not add capacity).
 - **Sources:**
-  - [gRPC: load balancing](https://grpc.io/blog/grpc-load-balancing/) (docs): proxy against client-side balancing, and layer 4 against layer 7.
-  - [Google SRE book, ch. 20](https://sre.google/sre-book/load-balancing-datacenter/) (docs): plain round robin can leave up to 2× difference in CPU use between servers.
+  - [gRPC: load balancing](https://grpc.io/blog/grpc-load-balancing/) (docs): proxy against client-side balancing, and layer 4 against layer 7; it says nothing on traffic that is not HTTP, so that half of A is our judgment.
+  - [Google SRE book, ch. 20](https://sre.google/sre-book/load-balancing-datacenter/) (docs): plain round robin can leave up to 2× difference in CPU use between servers (2017).
 - **DDIA:** chapter 5.
 
 ### 10. Which kind of database holds this data?
@@ -333,16 +334,17 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Relational | Records refer to each other, must change together, or questions are not known yet |
-| **B.** Document | Each record is read and saved whole, and its fields vary |
+| **B.** Document | Each record is read and saved whole, fields vary across most of the data, and it must spread over machines by that record's key; for less than that, a JSON column in A is enough |
 | **C.** Wide-column or key-value | Writes are very many, and every read is by a known key |
 | **D.** A search engine beside the main database | People search text by relevance, and the database's own search is not enough |
 
 - **What decides:** the questions asked; what must change together; write volume; how much the shape varies; one more system to run.
-- **What flips it:** a new need for reports across records moves B or C to A; writes beyond one machine move A to C.
+- **What flips it:** a new need for reports across records moves B or C to A; writes beyond one machine, with every read by a known key, move A to C.
 - **Easily confused with:** 6 (a slow read may only need a cache or an index); 19 (splitting the database you have, or changing its kind); 31 (questions for analysts belong elsewhere).
 - **Sources:**
   - [Azure: data store models](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models) (docs): which model suits which work, and that one store rarely suits all.
   - [Bigtable, 2006](https://static.googleusercontent.com/media/research.google.com/en//archive/bigtable-osdi06.pdf) (paper): no full relational model and, as published, no general transactions across rows.
+  - [PostgreSQL: JSON types](https://www.postgresql.org/docs/current/datatype-json.html) (docs): a relational table can hold JSON documents; changing one locks its whole row.
   - [PostgreSQL: full-text search](https://www.postgresql.org/docs/current/textsearch-intro.html) (docs): a relational database has its own text search.
 - **DDIA:** chapters 3, 4.
 
@@ -422,11 +424,11 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Free-form JSON, agreed by word | One team owns both ends, and the data is short-lived |
-| **B.** A schema in code, checked by tests (such as Protobuf) | A few teams share it and release from places we can check |
-| **C.** A registry that refuses incompatible formats | Many teams read it, or old messages are read again years later |
+| **B.** A schema in code, checked by tests (such as Protobuf) | A few teams share it, and a compatibility check in the build stops a bad change; this holds for replay too |
+| **C.** A registry that refuses incompatible formats | Many teams write it from builds we don't control, so only the registry sees every change |
 
 - **What decides:** number of teams reading; how long the data lives; who upgrades first; cost of one bad message.
-- **What flips it:** keeping events for replay moves A or B to C; a single producer and consumer moves C to A.
+- **What flips it:** keeping events for replay rules out A; producers outside our builds move B to C; one producer and one consumer move C to A.
 - **Easily confused with:** 4 (API callers can stay on an old version; stored data cannot).
 - **Sources:**
   - [Confluent: schema evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) (docs): kinds of compatibility, and which side upgrades first in each.
@@ -463,7 +465,7 @@ keys must find a source for each one they use.
 - **Easily confused with:** 16 (where writes go); 18 (what readers see while copies lag); 30 (what is lost when the leader dies).
 - **Sources:**
   - [PostgreSQL: standby servers](https://www.postgresql.org/docs/current/warm-standby.html) (docs): asynchronous by default and can lose commits; synchronous is slower and can stall.
-  - [GitHub, October 2018](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/) (postmortem): writes that had not reached the other coast after a failover.
+  - [GitHub, October 2018](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/) (postmortem): writes made just before the failover had not been copied, so neither coast had everything.
 - **DDIA:** chapters 6, 10.
 
 ### 18. How fresh must this read be?
@@ -488,7 +490,7 @@ keys must find a source for each one they use.
 | --- | --- |
 | **A.** Not yet: a bigger machine, tuning, archiving old rows | There is headroom on one machine for the growth we can see |
 | **B.** Move whole tables or features to their own database | One or two features cause the load, and they are rarely joined with the rest |
-| **C.** Shard the same tables over many machines | Writes or data outgrow the biggest sensible machine, and most requests fit in one shard |
+| **C.** Shard the same tables over many machines, by hand or with a database that does it (such as Citus) | Writes or data outgrow the biggest sensible machine, and most requests fit in one shard |
 
 - **What decides:** is it reads or writes that hurt; months of headroom; do requests cross the split; time the move takes; team.
 - **What flips it:** a read problem moves C back to 6; a year of headroom shrinking to months moves A to C.
@@ -496,6 +498,7 @@ keys must find a source for each one they use.
 - **Contested:** Sharding late means doing it under pressure, and sharding early means paying for it for years. Notion says it waited too long, but also lists the risks of doing it too soon.
 - **Sources:**
   - [MongoDB: sharding](https://www.mongodb.com/docs/manual/sharding/) (docs): bigger machine against many, the added complexity, and queries that must ask every shard.
+  - [Citus: what it is](https://docs.citusdata.com/en/stable/get_started/what_is_citus.html) (docs): PostgreSQL that shards tables over machines by itself.
   - [Notion: sharding Postgres, 2021](https://www.notion.com/blog/sharding-postgres-at-notion) (essay): why it became necessary, and the wish to have done it sooner.
 - **DDIA:** chapters 1, 7.
 
@@ -538,15 +541,17 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Avoid it: put the data in one database | The services could share one owner, and the step must be all or nothing |
-| **B.** Two-phase commit | All parts support it, are close together, and waiting on each other is acceptable |
+| **B.** Two-phase commit | The step can't be undone afterwards, all parts support it and are close together, and waiting on each other is acceptable |
 | **C.** A saga run by one conductor | There are many steps, or people must see where an order is stuck |
 | **D.** A saga where each service reacts to events | There are two or three steps, and teams want to stay independent |
 
-- **What decides:** can the step be undone; may others see it half done; number of steps; are outside companies involved; who watches it.
+- **What decides:** can the step be undone; number of steps; are outside companies involved; who watches it.
 - **What flips it:** an outside payment provider rules out A and B; a fourth and fifth step move D to C.
 - **Easily confused with:** 13 (how one message travels); 14 (steps that span services exist only after a split); 23 (each saga step still needs this); 32 (copies of the same data, not different steps).
+- **Keep in mind:** two-phase commit makes every part commit or none. By itself it does not stop a reader from seeing one part committed before another.
 - **Sources:**
   - [Azure: saga](https://learn.microsoft.com/en-us/azure/architecture/patterns/saga) (docs): undo steps, no isolation, and when to use a conductor or events.
+  - [HighGo: atomic commit and atomic visibility](https://www.highgo.ca/2020/03/24/atomic-commit-and-atomic-visibility-for-postgresql-explained/) (essay): two-phase commit makes the writes agree, but not what others see meanwhile.
   - [PostgreSQL: PREPARE TRANSACTION](https://www.postgresql.org/docs/current/sql-prepare-transaction.html) (docs): meant for transaction managers; a forgotten one keeps its locks.
 - **DDIA:** chapters 5, 8.
 
@@ -575,15 +580,15 @@ keys must find a source for each one they use.
 | **A.** Give up quickly and say so | The caller above will retry, or a late answer is worthless |
 | **B.** Retry a few times, with growing random waits and a limit | The fault is brief, the action is safe to repeat, and nobody above retries too |
 | **C.** Put it in a queue and finish later | It must happen, but not now |
-| **D.** Ask a second copy after a short wait | Reads are cheap, and the slowest few are the problem |
+| **D.** Ask a second copy after a short wait | Reads are cheap, the slowest few are the problem, and the other side is not overloaded |
 
 - **What decides:** is it safe to repeat; is the other side slow or overloaded; who else retries; how long the user waits.
 - **What flips it:** an overloaded dependency moves B to A; an action that cannot be repeated safely sends you to 23 first.
 - **Easily confused with:** 13 (a queue by design, not as a rescue); 23 (makes the retry safe); 25 (many failed calls, not one).
 - **Sources:**
-  - [AWS Builders' Library: timeouts and retries](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) (docs): retries at every layer multiply (its example is 243×); retry in one place, with a limit.
+  - [AWS Builders' Library: timeouts and retries](https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter) (docs): retries at every layer multiply (its example is 243×, 2019); retry in one place, with a limit.
   - [Google SRE book, ch. 22](https://sre.google/sre-book/addressing-cascading-failures/) (docs): retry budgets, deadlines and short queues.
-  - [AWS Builders' Library: avoiding fallback](https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems) (docs): describes proactive retry (hedging): ask more than once and use the first answer.
+  - [The Tail at Scale, 2013](https://www.barroso.org/publications/TheTailAtScale.pdf) (paper): a second request after a short wait: in its test, 2% more requests cut the slowest from 1,800 to 74 ms.
 - **DDIA:** chapters 2, 9.
 
 ### 25. Something we depend on is down. What does the user get?
@@ -591,19 +596,20 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** A clear error | A wrong answer is worse than none: a payment, a medicine dose |
-| **B.** Stop calling for a while, and show less | The feature is an extra, and the page works without it |
+| **B.** The page without that feature | The feature is an extra, and people can finish without it |
 | **C.** Another path or an older answer | The other path carries real traffic every day, or an old answer is truly fine |
 
 - **What decides:** is the feature essential; is an old or default answer honest; is the other path used and tested; can it carry the full load.
 - **What flips it:** a backup path nobody has used moves C to A or B.
 - **Easily confused with:** 24 (one call, not an outage); 27 (we are the ones overloaded); 35 (a whole region is gone).
 - **Contested:** Amazon's engineers avoid fallback because it is rarely tested and can make an outage worse. Microsoft's guide accepts a default answer while the breaker is open. They split on whether the second path can be trusted.
+- **Keep in mind:** a circuit breaker, which stops calling for a while, goes with all three.
 - **Sources:**
   - [AWS Builders' Library: avoiding fallback](https://builder.aws.com/content/3EuS9Sakq7L3VLQIF3qzfMfke1Y/avoiding-fallback-in-distributed-systems) (docs): why, and what they do instead.
   - [Azure: circuit breaker](https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker) (docs): when it fits, and a default answer while open.
 - **DDIA:** chapter 9.
 
-### 26. Where do we limit how much one caller can send, and by what?
+### 26. Where does a limit on one caller belong, and what does it count?
 
 | Option | Wins when |
 | --- | --- |
@@ -612,8 +618,9 @@ keys must find a source for each one they use.
 | **C.** Inside the service, by cost or work in progress | Requests differ hugely in cost, or the callers are our own services |
 
 - **What decides:** who the caller is; do requests cost the same; must the count be exact over all servers; what a refused caller does next.
-- **What flips it:** one customer behind many addresses moves A to B; one very expensive kind of request moves B to C.
+- **What flips it:** one customer behind many addresses, or many customers behind one, moves A to B; one very expensive kind of request moves B to C.
 - **Easily confused with:** 9 (spreading, not refusing); 27 (overload even when every caller behaves).
+- **Keep in mind:** real systems use all three layers. The question is where this one limit belongs.
 - **Sources:**
   - [AWS Builders' Library: fairness](https://builder.aws.com/content/3Eupj3d2bo4fEvlzYbICMZNhQ3B/fairness-in-multi-tenant-systems) (docs): quotas per tenant, enforced at several layers, with token buckets.
   - [Azure: throttling](https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling) (docs): limits per user, and how they work with autoscaling.
@@ -623,11 +630,11 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Let it wait in a queue | The burst is short, and late work is still useful |
-| **B.** Refuse the least important work early | People are waiting, and late answers are useless |
+| **B.** Refuse some work early, the least important first if it can be ranked | People are waiting, and late answers are useless |
 | **C.** Do less for each request | A simpler answer is good enough: fewer results, no personal touches |
 
 - **What decides:** is late work still useful; can requests be ranked; how long the overload lasts; is there a cheaper answer.
-- **What flips it:** a queue that never empties moves A to B; no agreed ranking moves B to C.
+- **What flips it:** a queue that never empties moves A to B; a simpler answer that people accept moves B to C.
 - **Easily confused with:** 25 (a dependency failed, not us); 26 (one caller sends too much); 37 (adding capacity takes minutes; this acts now).
 - **Sources:**
   - [AWS Builders' Library: load shedding](https://builder.aws.com/content/3Eun1EEyX6p2e3VYNyRLSJzLuMV/using-load-shedding-to-avoid-overload) (docs): refuse the excess early so accepted work stays fast.
@@ -641,11 +648,11 @@ keys must find a source for each one they use.
 | **A.** The last one wins | Losing a change is harmless, or each record has one writer |
 | **B.** Merge by a rule | Changes can be combined: items in a cart, counters, sets |
 | **C.** Keep both and let a person or the program choose | Both matter and no rule is safe: documents, medical notes |
-| **D.** Prevent it: give each record one home | The rule must never break, and a longer trip for some writes is fine |
+| **D.** Prevent it: each record has a home region that takes all its writes | Records clearly belong to one place, and a longer trip from elsewhere is fine |
 
 - **What decides:** cost of silently losing a change; can changes be combined; is there someone to ask; may the write wait.
-- **What flips it:** a rule such as “stock never below zero” moves A or B to D; offline editing rules out D.
-- **Easily confused with:** 16 (allows the clash in the first place); 21 (one database sees both changes and can stop one).
+- **What flips it:** records that belong to one region, such as a customer's account, move A or B to D; offline editing rules out D.
+- **Easily confused with:** 16 (allows the clash in the first place; a rule such as “never below zero” is settled there); 21 (one database sees both changes and can stop one).
 - **Sources:**
   - [Dynamo, 2007](https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf) (paper): merging carts in the application, or last write wins in the store.
   - [CouchDB: conflicts](https://docs.couchdb.org/en/stable/replication/conflicts.html) (docs): keeps both versions, picks a winner the same way everywhere, and leaves merging to the application.
@@ -662,7 +669,7 @@ keys must find a source for each one they use.
 - **What decides:** harm of two at once; where the result is written; can the target check a number; how long a worker can freeze.
 - **What flips it:** a pause longer than the lease breaks B; a target that cannot check numbers moves C to 23.
 - **Easily confused with:** 21 (rows in one database); 23 (repeats by the same caller); 30 (choosing the one that leads for long).
-- **Contested:** Martin Kleppmann argues that a lock which must be correct needs fencing tokens, and that Redlock has none. Redis's author disagrees on the timing risks and on the need for tokens. Redis's own documentation now advises fencing tokens (2026).
+- **Keep in mind:** the known dispute is about Redlock, one way to build a lock, not about this choice. Redis's author accepted the point about clocks, and Redis's documentation now advises fencing tokens (2026).
 - **Sources:**
   - [Redis: distributed locks](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/) (docs): Redlock, its limits, and the advice to use fencing tokens.
   - [Kleppmann: how to do distributed locking](https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html) (essay): locks for saving work against locks for correctness.
@@ -674,12 +681,13 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Nobody: restart it, or restore a backup | An hour of downtime is acceptable, and two copies cost more than they save |
-| **B.** A person promotes the copy | Failures are rare, copies lag, and a wrong switch would lose or split data |
+| **B.** A person promotes the copy | The switch is between regions, or copies lag, and a wrong switch would lose or split data |
 | **C.** The machines, by majority vote | Downtime must be under a minute or so, and there are at least three voters, well placed |
 
 - **What decides:** downtime allowed; do copies lag; number and place of voters; is anyone awake; cost of two leaders.
 - **What flips it:** voters in only two places move C to B; a strict uptime target moves B to C.
 - **Easily confused with:** 17 (decides how much a switch can lose); 29 (short jobs, not a long-lived leader); 34 (the target says whether a person is fast enough); 35 (moving a whole region).
+- **Keep in mind:** a common answer uses both: machines decide inside a region, a person between regions.
 - **Sources:**
   - [GitHub, October 2018](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/) (postmortem): a 43-second cut set off an automatic failover, then about 24 hours of degraded service.
   - [etcd: failures](https://etcd.io/docs/v3.5/op-guide/failures/) (docs): a new leader is elected by itself; without a majority, writes stop.
@@ -691,12 +699,12 @@ keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** A query on the main database or its replica | Data is small, questions are few, and one extra system is too much |
-| **B.** Load it into a warehouse on a schedule | Analysts ask heavy, changing questions, and hours-old data is fine |
+| **B.** Load it into a warehouse on a schedule | Analysts ask heavy, changing questions, and data minutes to hours old is fine, depending on the schedule |
 | **C.** Compute it continuously from a stream | Someone or something acts within seconds: fraud, delivery times |
 
 - **What decides:** how fast someone acts on it; size and variety of questions; harm to the main database; late and corrected data; team.
 - **What flips it:** “it slows down orders” moves A to B; nobody acting on it before morning moves C to B.
-- **Easily confused with:** 6 (one known slow query for users); 10 (the store for the product itself); 32 (how the data gets there).
+- **Easily confused with:** 6 (when a copy of the database is enough; 31 asks where analysis should live); 10 (the store for the product itself); 32 (how the data gets there).
 - **Sources:**
   - [Azure: analytical processing](https://learn.microsoft.com/en-us/azure/architecture/data-guide/relational-data/online-analytical-processing) (docs): heavy questions away from the transaction database, with older data.
   - [Azure: big data architectures](https://learn.microsoft.com/en-us/azure/architecture/databases/guide/big-data-architectures) (docs): batch for data at rest, streams for data in motion.
@@ -743,13 +751,13 @@ keys must find a source for each one they use.
 | --- | --- |
 | **A.** No promise: fix it in working hours | It is internal, and people can wait a day |
 | **B.** A modest target, such as 99.9%, with an error budget | Customers notice, but about two hours of downtime a quarter does not lose them |
-| **C.** A very high target, such as 99.99% or more | Each minute costs more than the extra engineering, and everything it depends on can match |
+| **C.** A very high target, such as 99.99% or more | Each minute costs more than the extra engineering, and everything it can't work without can match |
 
 - **What decides:** cost of a minute down; what users can notice; reliability of what we depend on; speed of change we give up.
-- **What flips it:** a dependency at 99.9% rules out C; unspent error budget says release faster.
+- **What flips it:** a dependency at 99.9% that we can't work without rules out C; unspent error budget says release faster.
 - **Easily confused with:** 30 (one way to reach a target); 35 (the most expensive way to reach it).
 - **Sources:**
-  - [Google SRE book, ch. 3](https://sre.google/sre-book/embracing-risk/) (docs): 100% is the wrong target; the next step up may cost 100×; error budgets.
+  - [Google SRE book, ch. 3](https://sre.google/sre-book/embracing-risk/) (docs): 100% is the wrong target; the next step up may cost 100× (2017); error budgets.
 - **DDIA:** chapter 2.
 
 ### 35. What happens when a whole region goes down?
@@ -800,7 +808,7 @@ keys must find a source for each one they use.
 - **Sources:**
   - [AWS: predictive scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-predictive-scaling.html) (docs): for repeating peaks and slow starts, against reacting to load.
   - [AWS: scheduled scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html) (docs): for load changes known in advance.
-  - [AWS Builders' Library: static stability](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones) (docs): machines already running when a zone fails: 50% extra over three zones.
+  - [AWS Builders' Library: static stability](https://builder.aws.com/content/3K9SiqiJ369TGkkGzqPM95BuYWI/static-stability-using-availability-zones) (docs): machines already running when a zone fails: 50% extra over three zones (2019).
 - **DDIA:** chapter 2.
 
 ## The control decisions in detail
@@ -816,7 +824,7 @@ Never taught. They are here so that no episode or note teaches them by accident.
 | **C.** A random id that sorts by time (UUID version 7) | Many places create ids, the table is large, and showing the creation time is fine |
 
 - **What decides:** who creates ids; table size and write rate; may an id reveal order or time.
-- **Watch for:** 20 teaches that a key which grows with time makes a hot spot. That is close to option C, so 20 must not compare kinds of ids.
+- **Watch for:** 20 teaches that a key which grows with time makes a hot spot, which is close to option C. So 6, 20 and 23 must not compare kinds of ids.
 - **Sources:**
   - [RFC 9562](https://www.rfc-editor.org/rfc/rfc9562) (docs): version 4 is poor for database indexes; version 7 sorts by time.
 
@@ -829,6 +837,7 @@ Never taught. They are here so that no episode or note teaches them by accident.
 | **C.** A file made in the background | Someone wants everything |
 
 - **What decides:** list length; does it change; jumping or scrolling; person or program.
+- **Watch for:** 3, 4 and 6 must not use paging as an example.
 - **Sources:**
   - [PostgreSQL: LIMIT and OFFSET](https://www.postgresql.org/docs/current/queries-limit.html) (docs): a large offset may be slow, because skipped rows are still computed.
 
@@ -869,3 +878,4 @@ Never taught. They are here so that no episode or note teaches them by accident.
 - **What decides:** file size; must it be checked first; connection quality; server cost.
 - **Sources:**
   - [AWS S3: uploads with presigned URLs](https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html) (docs): a client can upload without credentials, for a limited time.
+  - [AWS S3: multipart upload](https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html) (docs): parts can be paused, resumed and sent again; advised from 100 MB (2026).
