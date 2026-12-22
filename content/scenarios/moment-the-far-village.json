@@ -25,7 +25,7 @@
   "key": {
     "answer": "passed-over",
     "why": "As long as there are too few nurses, somebody stays over in each round. If only the sum of the driving counts, it is always whoever lives furthest away. The sum is as small as it can be, and one person waits all day. Longer rounds don’t change that. How long somebody has been waiting must count too, more with each round.",
-    "runs": [],
+    "runs": ["passed-over", "passed-over", "passed-over"],
     "sources": [
       {
         "source": "timing-the-match",

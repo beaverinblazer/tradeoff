@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 58,
   "domain": "stays",
-  "text": "On a site for holiday homes, guests draw a line on the map with one finger, around the place they like, and see the homes inside. Some draw around a beach, others around half of Spain. There are five million homes, and none has ever moved. At present the program takes the rectangle around the line and checks every home in it, 200,000 for half of Spain, which takes four seconds. A colleague proposes to write down for each home in which square kilometre it lies. That is quick. In a test, though, one home in nine was then on the wrong side of the line.",
+  "text": "On a site for holiday homes, guests draw a line on the map with one finger, around the place they like, and see the homes inside. Some draw around a beach, others around half of Spain. There are five million homes, and none has ever moved. At present the program takes all homes between the top and the bottom of the line, and checks each one. For a beach near Valencia these are 300,000, from Portugal to Turkey, and it takes four seconds. In a test, each home was stored under its square kilometre. That was quick for the beach, but one home in nine was on the wrong side of the line. For half of Spain, the program had to look into 250,000 squares.",
   "reasons": [
     {
       "id": "any-shape-many-homes",
@@ -11,7 +11,7 @@
     },
     {
       "id": "already-narrowed",
-      "text": "The rectangle already leaves out most of the five million homes"
+      "text": "Between top and bottom, only a small part of the five million is left"
     },
     {
       "id": "same-squares",
@@ -22,10 +22,10 @@
     "answer": "B",
     "reason": "any-shape-many-homes",
     "decidedBy": ["draw a line on the map with one finger", "none has ever moved"],
-    "why": "What the guest draws is a shape, and an index for places can work with shapes. It goes straight to the homes that might be inside, and the database checks those exactly. The rectangle leaves far too many for half of Spain. And with squares of one size, a beach gets jagged edges, while half of Spain is a quarter of a million squares.",
+    "why": "What the guest draws is a shape, and an index for places can work with shapes. It knows both directions at once, so for the beach it goes straight to the homes that might be inside, and the database checks those exactly. An ordinary index helps with one direction only, and leaves a strip across all of Europe. Squares of one size give a beach jagged edges. Those could be checked again, but for half of Spain there would still be 250,000 squares to look into.",
     "cost": "An index that a database must be able to keep, and work for it whenever a home is added.",
     "whatFlips": "If the homes moved all day, as cars do, the index would have to be put in order all the time, and squares would be the better deal.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgis-spatial-indexes",

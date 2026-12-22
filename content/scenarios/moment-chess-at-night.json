@@ -25,7 +25,7 @@
   "key": {
     "answer": "nobody-to-choose",
     "why": "In the evening, six seconds bring twenty people, and among twenty there is somebody who fits. At night, they bring one person in five rounds. So nobody is there to choose from, and collecting makes no sense, neither for six seconds nor for two. Then either the next one who comes will do, or people must wait for minutes. The time has to follow how many come.",
-    "runs": [],
+    "runs": ["nobody-to-choose", "nobody-to-choose", "nobody-to-choose"],
     "sources": [
       {
         "source": "timing-the-match",

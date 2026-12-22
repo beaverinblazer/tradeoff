@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "Before, 92 searches in 100 found their form. Now it is about 84: three quarters of them still do as well as ever, and the rest find it in 60 cases of 100. So the choice has lost ground, but not all of it. The translation softens the blow, and the clerk’s list can grow. If the 60 don’t get better, it is time to test a model that compares what a text is about, in any language.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "azure-vector-search",

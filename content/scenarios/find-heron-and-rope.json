@@ -33,7 +33,7 @@
   "key": {
     "answer": "all-with-that-name",
     "why": "A fine is only for the documents, and danger only for the rope. In both, somebody wants all of them, and a proof for each. An index of words can do that: either the name is there or it isn’t, and it can be marked. A search by meaning sorts everything by how near it is. It has no line where the list ends, and “near” is no proof.",
-    "runs": [],
+    "runs": ["all-with-that-name", "all-with-that-name", "all-with-that-name"],
     "sources": [
       {
         "source": "azure-hybrid-search",

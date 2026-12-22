@@ -25,7 +25,7 @@
   "key": {
     "answer": "seven-minutes-less",
     "why": "Now it is 2 and 11 minutes, 13 in all. With both calls on the table, the program sends B to pallet 1 and A to pallet 2: 3 and 3, so 6 in all, and a few seconds of waiting. Pallet 1 comes a minute later than it could have. That is the price, and the other gains eight.",
-    "runs": [],
+    "runs": ["seven-minutes-less", "seven-minutes-less", "seven-minutes-less"],
     "sources": [
       {
         "source": "timing-the-match",

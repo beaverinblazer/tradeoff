@@ -25,7 +25,7 @@
   "key": {
     "answer": "about-two-left",
     "why": "Of a hundred texts, one in fifty belongs to this company: two. The filter works, it just comes too late. And eight good ones may lie further down, where the index has already stopped looking. The filter must come before the search or go along with it, or each company gets an index of its own.",
-    "runs": [],
+    "runs": ["about-two-left", "about-two-left", "about-two-left"],
     "sources": [
       {
         "source": "azure-vector-filters",

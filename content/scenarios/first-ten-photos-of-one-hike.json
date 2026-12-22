@@ -25,7 +25,7 @@
   "key": {
     "answer": "look-at-the-list",
     "why": "The points are right: each photo by itself fits this person. That ten of them are one too many can’t be seen in any single one. So it can’t be put right in the model, which looks at one at a time. A last step that goes through the finished list can do it: two of one hike at most, then something else.",
-    "runs": [],
+    "runs": ["look-at-the-list", "look-at-the-list", "look-at-the-list"],
     "sources": [
       {
         "source": "google-recommendation-stages",

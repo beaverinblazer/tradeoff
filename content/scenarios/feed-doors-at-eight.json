@@ -26,7 +26,7 @@
   "key": {
     "answer": "one-place",
     "why": "The text was copied into thousands of lists, and the correction changed only the original. Whoever had it in the list still read 8. It helps to put only the number of the post into each list and to fetch the text on opening. Then a correction counts at once. But a post that is deleted still leaves its number everywhere, and the list has to be able to do without it.",
-    "runs": [],
+    "runs": ["one-place", "one-place", "one-place"],
     "sources": [
       {
         "source": "twitter-timelines-2013",

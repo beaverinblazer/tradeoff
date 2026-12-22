@@ -15,7 +15,7 @@
     "why": "30,000 trucks every ten seconds are 3,000 positions a second, and the database takes 1,200. Every third position would fit, but in thirty seconds a truck drives more than 600 metres and is in the zone before we know. To measure every truck, 6,000 times a second, would keep 36 processor cores busy. So keep the trucks by cell. The zones don’t move, so their exact shapes can stay in the database, and only trucks in a cell near a border have to be checked against them.",
     "cost": "Two ways side by side: rough cells for the trucks, and an exact check near a border.",
     "whatFlips": "If the trucks reported once a minute and no zone cost a fine, the database could take all of it, 500 positions a second.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "redis-geoadd",

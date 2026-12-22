@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The team has chosen a cure and hasn’t said how large the trouble is. The number of places and whether they move decide between measuring, an index and cells. Whether there are borders decides if points are enough.",
-    "runs": [],
+    "runs": [
+      ["near-or-inside", "how-many-do-they-move"],
+      ["near-or-inside", "how-many-do-they-move"],
+      ["how-many-do-they-move", "near-or-inside"]
+    ],
     "sources": [
       {
         "source": "postgis-spatial-indexes",

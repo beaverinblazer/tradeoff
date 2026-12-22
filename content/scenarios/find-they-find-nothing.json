@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“They find nothing” can mean three things: it is spelled another way, it is called something else, or it isn’t there. Only the second needs a search by meaning. A hundred real searches tell these apart, and they can be used again to see if the new way is any better.",
-    "runs": [],
+    "runs": [
+      ["what-they-typed", "tested-on-real"],
+      ["what-they-typed", "tested-on-real"],
+      ["what-they-typed", "tested-on-real"]
+    ],
     "sources": [
       {
         "source": "beir",

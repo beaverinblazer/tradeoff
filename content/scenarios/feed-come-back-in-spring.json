@@ -25,7 +25,7 @@
     "why": "For the nine million the lists are worth it: nobody wants to wait two seconds six times a day. For the other 71 million they are filled day after day and thrown away unread, and that is nearly nine tenths of the €40,000. So keep no list for them. Whoever comes back in spring waits two seconds once, and from then on has a list again. That no channel is huge is true, but size isn’t the trouble here.",
     "cost": "Two ways to a list, and somebody who comes back waits two seconds the first time.",
     "whatFlips": "If nearly all of the 80 million looked each week, there would be nobody to leave out.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "twitter-timelines-2013",

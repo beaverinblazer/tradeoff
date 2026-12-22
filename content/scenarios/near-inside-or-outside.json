@@ -33,7 +33,7 @@
   "key": {
     "answer": "side-of-the-line",
     "why": "The firm next door may be the wrong one, and a neighbour across the river gets no pass. So distance says nothing in either case. The two million homes are only in the first, and the three days only in the second. Both ask whether a point is inside a shape, and squares would get it wrong along every stream. An index for places can hold shapes, and checks exactly.",
-    "runs": [],
+    "runs": ["side-of-the-line", "side-of-the-line", "side-of-the-line"],
     "sources": [
       {
         "source": "postgis-workshop-indexing",

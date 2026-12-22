@@ -25,7 +25,7 @@
     "why": "Sixty questions of one millisecond keep one processor core busy for six hundredths of each second. With all the halls in the world it would be about a fifth. So the present way is good enough for any future this app can have, and it is there already. That halls don’t move is true, and it would make an index cheap to keep. But it would still cost a move and €120 a month, to save something nobody notices.",
     "cost": "Each question measures halls on the other side of the earth. That is silly, and cheap.",
     "whatFlips": "If the app also showed the two million rocks and routes outdoors, measuring them all would take more than half a second for each question.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "postgis-spatial-indexes",

@@ -26,7 +26,7 @@
   "key": {
     "answer": "neighbours-together",
     "why": "Somewhere every square has an edge, and here it runs along the middle of the road. Somebody 400 metres away counts as near, and a friend at ten metres doesn’t. So look into the eight squares around as well, and then measure the distance to those who are found. That is nine looks instead of one, still very little.",
-    "runs": [],
+    "runs": ["neighbours-together", "neighbours-together", "neighbours-together"],
     "sources": [
       {
         "source": "redis-geoadd",

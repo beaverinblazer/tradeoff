@@ -25,7 +25,7 @@
   "key": {
     "answer": "pond-first",
     "why": "“Noise” is in every second letter, so it says next to nothing about what somebody wants. To find it eight times hardly helps, for each repeat brings less than the one before. “Heron” leaves twenty letters out of 200,000. One of the two words is enough to be found, but a letter that had both would be on top.",
-    "runs": [],
+    "runs": ["pond-first", "pond-first", "pond-first"],
     "sources": [
       {
         "source": "bm25-and-beyond",

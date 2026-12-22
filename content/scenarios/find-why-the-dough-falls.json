@@ -25,7 +25,7 @@
     "why": "The list costs €33,600 a year, and has got as far as 47. The model costs €3,000 a year and finds 78. Going through 30 million lines again sounds like the heavy part, and it is the small one. Titles would be a reason to keep an index of words here too, but they have their own box.",
     "cost": "All 30 million lines must be worked through again for each new model. And when a strange moment is on top, nobody can say why.",
     "whatFlips": "If people typed titles and names into the same box, the index of words would have to stay beside the model.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-hybrid-search",

@@ -25,7 +25,7 @@
     "why": "An index for places helps to find a few among many. For the whole country all 40 million are wanted, and there is nothing to leave out. So keep a number for each cell, in some eight sizes. A new case then adds one to eight numbers, twice a second, and a map of any size reads 200 finished numbers. The cells are about equally large, so more cases in one of them mean something.",
     "cost": "Large cells hold the small ones only roughly. And whoever wants the cases of one town exactly must count them another way.",
     "whatFlips": "If the doctors asked for the cases within a certain town, with its real border, the index for places would be right.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "h3-aggregation",

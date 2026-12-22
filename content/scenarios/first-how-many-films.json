@@ -25,7 +25,7 @@
   "key": {
     "answer": "too-many-picked",
     "why": "250 less 130 less 20 leaves 100 milliseconds. At a quarter of a millisecond each, that is 400 films. 2,000 of them take half a second. To score all nine million would take more than half an hour, so the first step has to stay. With five servers side by side, 2,000 would fit, and somebody would have to pay for them.",
-    "runs": [],
+    "runs": ["too-many-picked", "too-many-picked", "too-many-picked"],
     "sources": [
       {
         "source": "google-recommendation-stages",

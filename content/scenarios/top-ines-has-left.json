@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "There is still plenty to learn from, and the nightly training goes on, so nothing breaks tomorrow. That is just the trouble. If a table that the model reads is no longer filled, it adjusts, and gets a little worse each week without an alarm. What Inês did was to notice. The choice still works, but it has lost one of the things that made it a good one. Either somebody takes over the weekly look, or a score that can be left alone is safer.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "google-rules-of-ml",

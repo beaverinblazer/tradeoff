@@ -25,7 +25,7 @@
   "key": {
     "answer": "short-page-first",
     "why": "In 400 pages nearly every word turns up some time, so three times says little there. On one page it says what the page is about. That is why a word search looks at how long a text is, compared with the others. How new a text is doesn’t count, unless somebody adds it.",
-    "runs": [],
+    "runs": ["short-page-first", "short-page-first", "short-page-first"],
     "sources": [
       {
         "source": "bm25-and-beyond",

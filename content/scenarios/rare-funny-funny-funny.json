@@ -25,7 +25,7 @@
   "key": {
     "answer": "no-better-or-worse",
     "why": "A word that comes again adds less each time, and soon nothing more. Between two and 500 there is only a small gain. But the description has become very long, and long texts are held back, for both words. If the search only counted, the trick would work, and that is just why it doesn’t.",
-    "runs": [],
+    "runs": ["no-better-or-worse", "no-better-or-worse", "no-better-or-worse"],
     "sources": [
       {
         "source": "bm25-and-beyond",

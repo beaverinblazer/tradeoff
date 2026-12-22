@@ -25,7 +25,7 @@
   "key": {
     "answer": "points-dont-compare",
     "why": "How much a word counts depends on how rare it is among the texts of its own index. In the choir “judo” is rare and brings many points. In the judo club it is in every post and brings nearly none. Each index is right about its own posts, and together they make nonsense. One index for all would help, or joining the lists by the places and not by the points.",
-    "runs": [],
+    "runs": ["points-dont-compare", "points-dont-compare", "points-dont-compare"],
     "sources": [
       {
         "source": "bm25-and-beyond",

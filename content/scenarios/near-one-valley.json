@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "900,000 instead of 2,000 sounds like the end of measuring one by one. But the program never sees them all. It takes the homes of one valley by its name, with an ordinary index, and there are 3,000 at most. That takes a few milliseconds, as before. What counts isn’t how many places there are, but how many are left to measure for one question.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "postgis-workshop-indexing",

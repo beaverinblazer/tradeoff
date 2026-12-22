@@ -25,7 +25,7 @@
   "key": {
     "answer": "ten-is-better",
     "why": "With 10 seconds a driver waits 5 and saves 45: 40 are won. With 60, it’s 30 and 58, so 28. The first few seconds bring the most, because there is somebody to choose from at all. After that, each further second brings a little less, and costs as much as the one before. Not to wait at all would win nothing.",
-    "runs": [],
+    "runs": ["ten-is-better", "ten-is-better", "ten-is-better"],
     "sources": [
       {
         "source": "timing-the-match",

@@ -3,33 +3,29 @@
   "card": "fork",
   "decision": 58,
   "domain": "events",
-  "text": "At a festival, 90,000 guests wear a wristband with a light. Every five seconds each one reports where it is, and gets back how many others are within about ten metres: the more there are, the brighter it glows. If it is told 14 instead of 15, the light looks the same. The organiser’s database can do maps. In a test it took 4,000 new positions a second. A plain list in memory takes any number of them, but to measure one wristband against all the others takes 18 milliseconds.",
+  "text": "At a festival, 90,000 guests wear a wristband with a light. Every five seconds each one reports where it is. When a guest falls ill, a helper presses a button, and all wristbands within thirty metres turn red, so that people step aside. That happens some forty times a night. The organiser’s database can do maps, and took 4,000 new positions a second in a test. A plain list in memory takes any number of them, and to measure all the wristbands once takes 18 milliseconds. “With so many that move, we should cut the field into squares,” says a colleague.",
   "reasons": [
     {
+      "id": "seldom-asked",
+      "text": "It is asked so seldom that measuring everybody each time does no harm"
+    },
+    {
       "id": "too-many-moves",
-      "text": "Too many positions change each second, and roughly right is good enough"
+      "text": "So many positions change each second that no index for places keeps up"
     },
     {
-      "id": "one-small-field",
-      "text": "The festival is one small field, so everybody on it fits into one list in memory"
-    },
-    {
-      "id": "must-count-right",
-      "text": "The program has to count exactly who is within ten metres"
+      "id": "must-be-at-once",
+      "text": "Somebody is ill, so the answer has to be there at once"
     }
   ],
   "key": {
-    "answer": "C",
-    "reason": "too-many-moves",
-    "decidedBy": [
-      "Every five seconds",
-      "it took 4,000 new positions a second",
-      "the light looks the same"
-    ],
-    "why": "90,000 wristbands every five seconds are 18,000 new positions a second, more than four times what the database took. The list in memory has another trouble: 18,000 questions a second, at 18 milliseconds each, would keep more than 300 processor cores busy. With cells of about ten metres, a new position is one write, and a question looks into nine cells instead of at 90,000 people.",
-    "cost": "The count is wrong near the edges, by one or two.",
-    "whatFlips": "If a wristband reported only once a minute, that would be 1,500 positions a second, and the database could do it all.",
-    "runs": [],
+    "answer": "A",
+    "reason": "seldom-asked",
+    "decidedBy": ["some forty times a night", "takes 18 milliseconds"],
+    "why": "18,000 new positions arrive each second, and that does rule out the database. But it says nothing against a plain list, which takes them all. What matters then is how often somebody asks: forty times a night, 18 milliseconds each. That is less than a second of work in a whole night, and nobody who is ill waits longer for it. Squares would make a quick thing quicker, and somebody would have to build them, with the edges and all.",
+    "cost": "Each question goes through all the wristbands, so it only works as long as few are asked.",
+    "whatFlips": "If each wristband wanted to know every five seconds how many others are near, that would be 18,000 questions a second, and more than 300 processor cores. Then squares are right.",
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "redis-geoadd",

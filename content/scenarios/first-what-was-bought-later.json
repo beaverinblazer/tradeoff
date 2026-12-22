@@ -25,7 +25,7 @@
   "key": {
     "answer": "first-step-first",
     "why": "However good the model gets, it can only bring up what it is given. In 38 cases of 100 the right concert wasn’t there. That is a ceiling, and it can be counted by looking back like this. With 5,000 candidates the model would have ten times the work for each visitor. That is a way too, but not for nothing.",
-    "runs": [],
+    "runs": ["first-step-first", "first-step-first", "first-step-first"],
     "sources": [
       {
         "source": "google-recommendation-stages",

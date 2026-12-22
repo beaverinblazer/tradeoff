@@ -43,7 +43,7 @@
       "answer": "ask-both-ways",
       "reason": "each-fails-at-one",
       "why": "Two kinds of searches come into one box. For “214” the letters are everything, and for “something warm” they are nothing. Going back would put the third right and lose the other two thirds again. Training may teach the model our dishes, but numbers would still be much alike to it, and tomorrow a new menu comes with new ones. So ask both, and join the lists by the place that each dish has in them. The points can’t be compared, but the places can. It costs a second index that has to be kept up.",
-      "runs": []
+      "runs": ["ask-both-ways", "ask-both-ways", "ask-both-ways"]
     }
   },
   "ladder": {

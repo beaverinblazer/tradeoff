@@ -25,7 +25,7 @@
   "key": {
     "answer": "never-picked",
     "why": "97 points are more than any of the others has, so with the score alone the house would be on top. It was asked by hand, in the test. In a real search the score never gets to see the house, because the rough first step leaves it out. Perhaps the host wrote “lake”, and the first step looks for “water”. A better score can’t mend that. The last step could take out one or two, but not every time.",
-    "runs": [],
+    "runs": ["never-picked", "never-picked", "never-picked"],
     "sources": [
       {
         "source": "google-recommendation-stages",

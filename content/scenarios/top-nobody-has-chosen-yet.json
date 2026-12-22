@@ -33,7 +33,7 @@
   "key": {
     "answer": "nothing-chosen-yet",
     "why": "The other country is only in the first, and the twelve only in the second. In both, it begins tomorrow or on Monday, and there is no choice yet that could be learned from or argued with. So begin with something plain, such as the nearest or the alphabet, and save from the first hour what is shown and what is chosen. In some weeks the quarrel will settle itself.",
-    "runs": [],
+    "runs": ["nothing-chosen-yet", "nothing-chosen-yet", "nothing-chosen-yet"],
     "sources": [
       {
         "source": "google-rules-of-ml",

@@ -25,7 +25,7 @@
     "why": "Of the three and a half days until the next score, more than one goes by with old pages. And most of the six million aren’t opened in between. Can the database do it when a page is opened? 1,500 fans with twelve artists each are 18,000 reads a second, and it can do 60,000. So it can. The new score then counts from the first minute, and a bad one is gone as quickly.",
     "cost": "Each opening is work: twelve reads and two hundred pieces of news to sort, while a fan waits.",
     "whatFlips": "If the score stayed the same for a year, the pages could be made once, and opened with a single read.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "stream-feed-architecture",

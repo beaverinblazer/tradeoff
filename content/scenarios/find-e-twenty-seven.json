@@ -25,7 +25,7 @@
     "why": "Eight drives a day at €90 are more than €20,000 a month. The larger model saves half of that for €4,000. The old search saves nearly all of it for €400, if it isn’t switched off but asked as well. Alone it would be no good: for most questions it finds the wrong page. So ask both, and join what they find.",
     "cost": "Two searches to run and to fill with each new manual, although one looked finished.",
     "whatFlips": "If the pages for the codes didn’t read alike, or if hardly anybody typed a code, the model alone would do.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-hybrid-search",

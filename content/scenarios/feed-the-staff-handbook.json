@@ -25,7 +25,7 @@
     "why": "90,000 lines at 5,000 a second are 18 seconds, once a month. The others wait for 18 seconds then, and nobody will notice. A way of its own would be built, tested and looked after for that. And it would add one more read to each opening, thirty times a day for 90,000 people. To look up 400 documents each time would be far worse. A large number of readers is a trouble only together with many changes.",
     "cost": "Eighteen seconds a month in which other changes come later.",
     "whatFlips": "If the document with 90,000 readers were a list that changes every minute, the program would never be done with it.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "feeding-frenzy",

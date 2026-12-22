@@ -29,7 +29,7 @@
     "why": "A million clicks would be plenty. But they lie behind 3,000 walls, and behind each there are about 300 a month: far too few to learn from. On the other hand, nobody has to find out what matters, for people say so. Three things can be added up by hand: the words, how new it is, how often it is opened. The same score works for every company, since nothing in it was learned from any of them.",
     "cost": "Three weights that somebody has to choose, and that won’t be ideal for every company.",
     "whatFlips": "If the contracts allowed learning from all of them together, a million clicks a month would be worth a try.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "google-rules-of-ml",

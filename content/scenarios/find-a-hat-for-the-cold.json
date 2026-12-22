@@ -23,7 +23,7 @@
         "whatFlips": "If the volunteer left, and nobody else knew the model, the site would be better off with the index alone."
       }
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "beir",

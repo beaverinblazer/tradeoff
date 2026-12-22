@@ -25,7 +25,7 @@
     "why": "1,500 answers of five minutes cost €5,000 a month. At an hour each they cost €60,000. So the learned order brings €30,000 and costs €55,000 more. It isn’t that nobody may ever explain a model: here it is simply too dear. Price alone would be clear to everybody, and would throw away four things that are known to matter.",
     "cost": "€30,000 a month that the other order would bring in, and five weights to defend.",
     "whatFlips": "If only a hundred hosts a month asked, their hours would cost €4,000, and the learned order would pay.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "eu-platform-ranking",

@@ -26,7 +26,7 @@
   "key": {
     "answer": "change-the-model",
     "why": "Each model has its own way of turning a text into numbers. The questions now come from the new model, and the texts are still in the numbers of the old one, so what is “near” means nothing any more. All 40 million texts must go through the new model before the first question may. That takes time and money, and it happens on a day that the maker chooses, not the team.",
-    "runs": [],
+    "runs": ["change-the-model", "change-the-model", "change-the-model"],
     "sources": [
       {
         "source": "azure-embeddings",

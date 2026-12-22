@@ -25,7 +25,7 @@
   "key": {
     "answer": "late-answer",
     "why": "Several questions are on their way at the same time, and nothing says that their answers come back in order. The one for three letters has more to find, and can easily take longer. So the box has to look, for each answer, if it still belongs to what is in the box, and throw it away if not. Waiting for a pause makes this rarer, and doesn’t end it.",
-    "runs": [],
+    "runs": ["late-answer", "late-answer", "late-answer"],
     "sources": [
       {
         "source": "mdn-debounce",

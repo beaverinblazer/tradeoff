@@ -25,7 +25,7 @@
   "key": {
     "answer": "let-it-look-further",
     "why": "An ordinary index finds the same rows as before, only more quickly. This kind doesn’t promise that: it leaves out paths and misses some. Eight in a hundred is a setting, not a fault. With perhaps 60 milliseconds instead of 20 it will miss one or two, and that is still far from 900. How many are acceptable is a question for the team, and it can be measured every week.",
-    "runs": [],
+    "runs": ["let-it-look-further", "let-it-look-further", "let-it-look-further"],
     "sources": [
       {
         "source": "pgvector",

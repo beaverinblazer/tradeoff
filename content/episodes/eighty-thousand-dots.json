@@ -43,7 +43,7 @@
       "answer": "by-square",
       "reason": "cheap-to-write",
       "why": "The index for places is made for things that are looked for often and hardly ever move. Couriers do nothing but move, and it gave up at less than half of them. A plain list is just as cheap to write. But then 4,000 orders measure 80,000 couriers each, every second: 320 million distances, or 64 cores. With squares, a new position is one small write, and mostly the square is still the same. An order looks into its own square and the eight around it. The edges are rough, and rough is enough here.",
-      "runs": []
+      "runs": ["by-square", "by-square", "by-square"]
     }
   },
   "ladder": {

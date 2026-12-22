@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“So that they open quickly” is true, and it is only one side. The other is the writing, and nobody has said how much that would be. The average decides if the plan pays at all, and the largest project decides if it holds.",
-    "runs": [],
+    "runs": [
+      ["opened-or-posted", "largest-project"],
+      ["largest-project", "opened-or-posted"],
+      ["largest-project", "opened-or-posted"]
+    ],
     "sources": [
       {
         "source": "feeding-frenzy",

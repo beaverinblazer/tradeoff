@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Isn’t good” doesn’t say what is wrong, and a model is a large answer to that. Three examples may show a small mistake. And what was saved decides whether a model is possible at all.",
-    "runs": [],
+    "runs": [
+      ["what-is-wrong", "what-was-chosen"],
+      ["what-was-chosen", "what-is-wrong"],
+      ["what-is-wrong", "what-was-chosen"]
+    ],
     "sources": [
       {
         "source": "google-rules-of-ml",

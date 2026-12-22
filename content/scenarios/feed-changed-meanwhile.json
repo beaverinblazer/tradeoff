@@ -33,7 +33,7 @@
   "key": {
     "answer": "changes-after-posting",
     "why": "Rights are only the matter with the documents, and the crowd on Friday only with the concerts. In both, a page that was made beforehand would be wrong soon after. Nothing new has been posted, and still a title must go, or a concert must move up. A page that is put together when somebody opens it knows how things are at that moment.",
-    "runs": [],
+    "runs": ["changes-after-posting", "changes-after-posting", "changes-after-posting"],
     "sources": [
       {
         "source": "stream-feed-architecture",

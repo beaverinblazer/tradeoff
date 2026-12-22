@@ -25,7 +25,7 @@
   "key": {
     "answer": "take-the-index",
     "why": "The film that stands there instead is also like the first one, only a little less. Whoever looks at the page can’t know, and loses nothing. There are 40 milliseconds left, so the index can look a little further. But until nothing is missing, it would have to look nearly everywhere, and that is the slow way again. If each film had to be found, say because of a ban, it would be another matter.",
-    "runs": [],
+    "runs": ["take-the-index", "take-the-index", "take-the-index"],
     "sources": [
       {
         "source": "pgvector",

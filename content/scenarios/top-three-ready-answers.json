@@ -29,7 +29,7 @@
     "why": "By hand it went from 41 to 49, and then it stood still. Nobody can guess how eighty facts work together, but 2.4 million choices a month show it. And here nobody has to explain an order: the clerk sees three answers and takes one, or none. There are four people to look after it, which is the part that is often forgotten.",
     "cost": "Part of the four people’s time, for good. And an answer that is never offered is never chosen, so the program can’t learn that it was good.",
     "whatFlips": "If only one small company used it, with some hundred choices a month, the six facts would be as far as one could get.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "google-rules-of-ml",

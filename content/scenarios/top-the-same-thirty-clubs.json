@@ -26,7 +26,7 @@
   "key": {
     "answer": "chance-for-new",
     "why": "A club that isn’t shown can’t be tapped, and what isn’t tapped is not shown. The model learns from a list that it made itself, so it finds that it was right all along. The other three it does well. The cure is to give a few places in each list to clubs that haven’t had a chance yet, and to learn from those too.",
-    "runs": [],
+    "runs": ["chance-for-new", "chance-for-new", "chance-for-new"],
     "sources": [
       {
         "source": "hidden-technical-debt",

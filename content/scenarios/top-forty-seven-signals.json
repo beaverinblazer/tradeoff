@@ -25,7 +25,7 @@
     "why": "A score by hand has one great advantage: somebody can say why. At 47 signals that is gone, and only its trouble is left. How much each signal should count can be found out from 300 million choices a month, again and again. One rule would be simple, and the day last year showed what it costs. What makes it possible at all is the three people.",
     "cost": "The three people, for good. And a list that learns from what it has itself put on top.",
     "whatFlips": "If nobody had time to look after it, it would be better to throw most signals out and keep a score of five.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "google-rules-of-ml",

@@ -43,7 +43,7 @@
       "answer": "a-score",
       "reason": "known-and-clear",
       "why": "Three things matter, and we know which. So add them up, each with a weight. The owner can then see all three numbers, and work on two of them. Distance alone is just as clear, and without the closed ones it is better than today. But a kitchen that takes fifty minutes would still be above one that takes eleven. A model could learn from a year of taps. It needs somebody to look after it, for good, and nobody has the time. “The model says so” is also not much of an answer. Keep on saving the taps: one day the score will have forty parts.",
-      "runs": []
+      "runs": ["a-score", "a-score", "a-score"]
     }
   },
   "ladder": {

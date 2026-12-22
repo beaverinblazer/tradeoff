@@ -25,7 +25,7 @@
   "key": {
     "answer": "each-word-begins",
     "why": "The index can only find what was put into it. “School” isn’t the beginning of “Music School No. 2”, so there is nothing to find. If each word of a name gets its beginnings, “sch” leads there too, for a larger index. Whole words alone would find “school”, but not “scho”, and somebody who is typing has mostly got half a word.",
-    "runs": [],
+    "runs": ["each-word-begins", "each-word-begins", "each-word-begins"],
     "sources": [
       {
         "source": "elastic-search-as-you-type",

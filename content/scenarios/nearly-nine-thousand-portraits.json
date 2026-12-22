@@ -25,7 +25,7 @@
   "key": {
     "answer": "compare-them-all",
     "why": "Four milliseconds are nothing to somebody who is standing in a museum. In return, the most similar portrait is always found. An index trades a little of that for time, and here there is no time to be won. If the museum ever has millions of pictures, it can still add one. Until then it is something to look after, for nothing.",
-    "runs": [],
+    "runs": ["compare-them-all", "compare-them-all", "compare-them-all"],
     "sources": [
       {
         "source": "pgvector",

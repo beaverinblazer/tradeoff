@@ -3,37 +3,33 @@
   "card": "fork",
   "decision": 57,
   "domain": "documents",
-  "text": "In a program for shared documents, everybody uses one search box. Half of them type a number or a title, such as “BX-4471”. The others type things like “who pays when I fall ill abroad”. The team took a hundred real searches of each kind. An index of words found the right text in 94 of the first and 38 of the second. A language model found 41 of the first and 86 of the second. With two boxes, one for each kind, nine people in ten only ever used the upper one.",
+  "text": "In a program for shared documents, whoever types a number such as “BX-4471” is taken straight to that text, before any search begins. That is half of all. The others type things like “who pays when I fall ill abroad”. The team took a hundred real questions of each kind. An index of words found the right text for 94 of the first and 38 of the second, and a language model for 41 and 86. Both together found 96 and 87, for €1,400 a month more than either. “Half of it is numbers,” says a colleague, “so we need the words.”",
   "reasons": [
     {
       "id": "each-kind-fails-one",
-      "text": "Two kinds of question come in, and each way fails at one of them"
+      "text": "Two kinds of question are typed, and each way fails at one of them"
     },
     {
-      "id": "model-does-the-hard-ones",
-      "text": "The model can do the hard half, and it will get better at numbers"
+      "id": "only-one-kind-arrives",
+      "text": "Of the two kinds, only the whole sentences ever get to the search"
     },
     {
       "id": "right-more-often",
-      "text": "Numbers and titles matter most, and there the index is nearly always right"
+      "text": "Over all two hundred, the words were right a little more often"
     }
   ],
   "key": {
-    "answer": "C",
-    "reason": "each-kind-fails-one",
-    "decidedBy": ["94 of the first and 38 of the second", "41 of the first and 86 of the second"],
-    "why": "Words alone get 132 of the 200 right, and the model alone 127. Each is good at just what the other can’t do. People won’t sort their questions into two boxes, so the program asks both ways each time and joins the lists. What stands high in either of them comes near the top.",
-    "cost": "Two indexes to fill and to look after, and each new text has to get into both.",
-    "whatFlips": "If nobody typed numbers or titles, the model alone would do, and the index of words would be work for nothing.",
-    "runs": [],
+    "answer": "B",
+    "reason": "only-one-kind-arrives",
+    "decidedBy": ["before any search begins", "38 of the second", "96 and 87"],
+    "why": "The numbers never get to the search, so how well it would do with them doesn’t matter. What is left are the sentences, and there it is 38 against 86. To ask both ways would find one more in a hundred, for €1,400 a month and a second index that has to be filled with every new text. The colleague is right about what people type, but not about what the search has to do.",
+    "cost": "Now and then a name or an odd word is typed that the index would have found, and the model misses it.",
+    "whatFlips": "If the numbers were no longer caught beforehand, both kinds would come in, and it would take both ways, joined.",
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-hybrid-search",
         "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
-      },
-      {
-        "source": "elastic-rrf",
-        "for": "Two lists with unrelated scores can be joined by their ranks, without tuning"
       }
     ]
   }
