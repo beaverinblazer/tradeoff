@@ -1,9 +1,9 @@
 {
-  "id": "toomuch-the-ski-jumping-final",
+  "id": "toomuch-the-handball-final",
   "card": "fork",
   "decision": 27,
   "domain": "video",
-  "text": "1.4 million people are watching the ski-jumping final live. A sharp picture needs 8 megabits a second for each of them. The company’s lines can send out 5 million megabits a second, and more can’t be had tonight. At 3 megabits the picture is good on a phone and a little soft on a big screen. 100,000 viewers have paid for the best picture. In last year’s final one viewer in thirty switched off when the picture went soft.",
+  "text": "1.4 million people are watching the handball final live. A sharp picture needs 8 megabits a second for each of them. The company’s lines can send out 5 million megabits a second, and more can’t be had tonight. At 3 megabits the picture is good on a phone and a little soft on a big screen. 100,000 viewers have paid for the best picture. In last year’s final one viewer in thirty switched off when the picture went soft.",
   "reasons": [
     {
       "id": "paid-for-it",

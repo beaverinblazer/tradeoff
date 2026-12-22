@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 48,
   "domain": "documents",
-  "text": "2,000 companies write their documents in one system. Three times last year a single company brought down everything: once with a damaged file, once with a search that never ended, once with a million little folders. Each time another part gave way, all 2,000 stood still for some hours, and that cost about €300,000 in refunds. No company ever sees another one’s documents. To run twelve systems instead of one would cost €30,000 more a month, for machines and for the people who look after them.",
+  "text": "2,000 companies write their documents in one system. Three times last year a single company brought down everything: once with a damaged file, once with a search that never ended, once with a million little folders. Each time another part gave way, all 2,000 stood still for some hours, and about €300,000 had to be paid back. So it was €900,000 in the year. No company ever sees another one’s documents. To run twelve systems instead of one would cost €30,000 more a month, for machines and for the people who look after them.",
   "reasons": [
     {
       "id": "mostly-idle",
@@ -21,10 +21,10 @@
   "key": {
     "answer": "C",
     "reason": "never-meet",
-    "why": "Last year cost €900,000. With twelve systems each of the three would have hit one company in twelve, so about €75,000 in all. Add €360,000 for running them, and it is €435,000. A place of its own for opening files is much cheaper, and it would have helped once: €600,000 would still be gone. Nobody knows what the fourth company will think of. Twelve systems don’t need to know. It works only because the companies have nothing to do with each other.",
+    "why": "With twelve systems each of the three would have hit one company in twelve, so about €75,000 in all instead of €900,000. Add €360,000 for running them, and it is €435,000. A place of its own for opening files is much cheaper, and it would have helped once: €600,000 would still be gone. Nobody knows what the fourth company will think of. Twelve systems don’t need to know. It works only because the companies have nothing to do with each other.",
     "cost": "€360,000 a year, and a small program in front that knows where each company lives. If that is down, all of them are.",
     "whatFlips": "If it had been a damaged file all three times, a place of its own for opening files would have been enough, for far less money.",
-    "decidedBy": ["Each time another part gave way", "about €300,000 in refunds"],
+    "decidedBy": ["Each time another part gave way", "it was €900,000 in the year"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

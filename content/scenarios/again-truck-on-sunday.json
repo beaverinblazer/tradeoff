@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 24,
   "domain": "logistics",
-  "text": "When a truck leaves the harbour, a program tells the warehouse which containers are coming. If it hears nothing, it says it again: five times within 90 seconds, and each pause is twice as long as the one before. On Sunday the warehouse’s system was being repaired for four hours. 31 trucks arrived on Monday, and nobody had expected them. Each one cost €400 for people who had to be called in. A truck is on the road for at least nine hours. If the warehouse hears of it twice, it notices.",
+  "text": "When a truck leaves the harbour, a program tells the warehouse which containers are coming. If it hears nothing, it says it again: five times within 90 seconds, and each pause is twice as long as the one before. On Sunday the warehouse’s system was being repaired from noon until four. 31 trucks left in those hours, and when they arrived, nobody had expected them. Each one cost €400 for people who had to be called in. A truck is on the road for at least nine hours. If the warehouse hears of it twice, it notices. A clerk at the harbour could also phone, four minutes for each truck. On Sundays somebody at the warehouse picks up from eight to ten in the morning.",
   "reasons": [
     {
       "id": "sixth-try",
@@ -14,17 +14,17 @@
       "text": "The news is still worth something hours after it was sent, and the silence can last that long"
     },
     {
-      "id": "sender-should-know",
-      "text": "Whoever sends a truck should hear at once that the warehouse knows nothing of it"
+      "id": "clerk-can-phone",
+      "text": "If the clerk hears at once that it didn’t work, there are nine hours left for a call of four minutes"
     }
   ],
   "key": {
     "answer": "C",
     "reason": "hours-to-spare",
-    "why": "The warehouse needs the news before the truck, and the truck takes nine hours. So nobody has to hurry, but it has to arrive. Pauses that double sound as if they soon become long. But five tries take 90 seconds, a sixth and a seventh come after three and six minutes, and the repair took four hours. So write the news down, and hand it over once the warehouse is back.",
+    "why": "The warehouse needs the news before the truck, and the truck takes nine hours. So nobody has to hurry, but it has to arrive. Pauses that double sound as if they soon become long. But five tries take 90 seconds, a sixth and a seventh come after three and six minutes, and the repair took four hours. The call sounds safer than it is: these trucks left after noon, and nobody picks up after ten. So write the news down, and hand it over once the warehouse is back.",
     "cost": "Something has to keep the news safe, and somebody has to look when it piles up. Otherwise it waits there until Tuesday.",
-    "whatFlips": "If the gate had to say yes or no while the driver waits, nobody could wait for hours. Then a few tries, and after that a clear no.",
-    "decidedBy": ["being repaired for four hours", "on the road for at least nine hours"],
+    "whatFlips": "If somebody at the warehouse picked up all day, the clerk could simply be told, and 31 calls of four minutes would be done in two hours.",
+    "decidedBy": ["being repaired from noon until four", "on the road for at least nine hours"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

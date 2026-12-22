@@ -106,7 +106,7 @@
     }
   ],
   "contested": {
-    "why": "One side avoids a second path: it is hardly ever tested, runs only in the worst hour, and has made outages larger. They put the work into the first path. The other side gives an older or a simpler answer while a service is down, because most people are better served by it than by an error. Both accept it more easily if the other path is in use every day. In the cards one fact settles it each time: how often an old answer is wrong, or when the path was last used. The dispute is about the days on which nobody knows that."
+    "why": "One side avoids a second path: it is hardly ever tested, runs only in the worst hour, and has made outages larger. They put the work into the first path. The other side gives an older or a simpler answer while a service is down, because most people are better served by it than by an error. Both accept it more easily if the other path is in use every day. In most cards one fact settles it: how often an old answer is wrong, or when the path was last used. Without such a fact, good engineers part ways."
   },
   "keepInMind": [
     "Say what is missing, or how old the answer is. People can allow for what they know.",

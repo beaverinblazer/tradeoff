@@ -129,7 +129,7 @@ It is Friday, and the payment provider is down. Somebody remembers a second prov
 
 ### 7.5 Strangers at the counter
 
-Since Monday the search answers slowly. Most of the requests come from thousands of addresses that we have never seen, each asks for pages that don't exist, and none of them signs in. They get as far as the order system before anyone says no.
+Since Monday the search answers slowly. Most of the requests come from 2,000 addresses that we have never seen, each asks eight times a second for pages that don't exist, and none of them signs in. They get as far as the order system before anyone says no.
 
 - **Ladder:** 26, steps 1–2
 - **Exercise (fork):** Where do we stop them: at the edge of our network, at the gateway by customer, or inside each service? *Answer:* at the edge. *Reason:* they have no customer's name to count by, and each step further in costs us more.

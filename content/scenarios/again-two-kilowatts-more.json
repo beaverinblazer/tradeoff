@@ -5,11 +5,11 @@
   "domain": "energy",
   "text": "A company tells car chargers from afar how fast to charge: “Charge at 11 kilowatts.” If a charger doesn’t confirm within two seconds, it gets the same command again, at most three times. Often it was only the confirmation that got lost. One cable feeds the whole street.",
   "option": "B",
-  "newFact": "To share out the cable, the commands now say: “Charge 2 kilowatts faster than now.”",
+  "newFact": "The commands now say: “Charge 2 kilowatts faster than now.” Each has a number, and a charger that gets the same number again only confirms it again.",
   "key": {
-    "answer": "much-less",
-    "why": "“Charge at 11” can be said three times, and it stays 11. “2 faster” said three times is 6. The charger may have done it and only its confirmation got lost, and then the next try does it again. With a few hundred cars the street’s cable is soon too thin. So either the command names the speed again, or each command gets a number, so that the charger does it only once.",
-    "runs": ["much-less", "much-less", "much-less"],
+    "answer": "same",
+    "why": "“2 faster” said three times would be 6, and with a few hundred cars the street’s cable would soon be too thin. But the charger knows the number. It has done this command already, so it changes nothing and only says so once more. So a second try does as little harm as with “Charge at 11”, and helps as often. All tries of one command have to carry the same number, and that is easy to get wrong.",
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "aws-timeouts-retries",

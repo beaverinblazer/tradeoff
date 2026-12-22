@@ -12,7 +12,7 @@
     },
     {
       "id": "strangers",
-      "label": "8,000 strange addresses",
+      "label": "2,000 strange addresses",
       "kind": "external",
       "column": 0,
       "row": 0,
