@@ -1,7 +1,7 @@
 import { z } from 'zod';
 
 // The screens the shell can show; later issues add theirs here.
-const Route = z.enum(['today']);
+const Route = z.enum(['today', 'backup']);
 export type Route = z.infer<typeof Route>;
 
 /** The screen a location hash names ("#/today"); anything unknown is Today. */

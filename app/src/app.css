@@ -18,18 +18,33 @@ body {
 .masthead {
   border-bottom: 1px solid var(--line);
   background: var(--surface);
-  padding: env(safe-area-inset-top) var(--space-3) 0;
+  padding-top: env(safe-area-inset-top);
 }
 
-.masthead .name {
+.masthead nav {
+  display: flex;
+  justify-content: space-between;
+  max-width: var(--measure);
+  margin: 0 auto;
+  /* With the links' own padding, the name lines up with the screen below. */
+  padding: 0 calc(var(--space-3) - var(--space-1));
+}
+
+.masthead a {
   display: flex;
   align-items: center;
   min-height: var(--touch);
-  max-width: var(--measure);
-  margin: 0 auto;
+  padding: 0 var(--space-1);
   color: var(--text);
-  font-weight: 700;
   text-decoration: none;
+}
+
+.masthead .name {
+  font-weight: 700;
+}
+
+.masthead a[aria-current='page'] {
+  text-decoration: underline;
 }
 
 /* Inside the link, so the ring is not cut off at the edge of the window. */
@@ -44,6 +59,11 @@ a:focus-visible {
   max-width: var(--measure);
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);
+}
+
+/* It takes the focus when the screen changes, which needs no ring. */
+.screen:focus {
+  outline: none;
 }
 
 .screen h1 {

@@ -61,7 +61,7 @@ describe('focus', () => {
 });
 
 describe('touch targets', () => {
-  it('the name link in the masthead is at least a touch target tall', () => {
-    expect(app).toMatch(/\.masthead \.name \{[^}]*min-height: var\(--touch\)/);
+  it('the links in the masthead are at least a touch target tall', () => {
+    expect(app).toMatch(/\.masthead a \{[^}]*min-height: var\(--touch\)/);
   });
 });

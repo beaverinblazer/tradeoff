@@ -1,0 +1,104 @@
+/* The back-up page and the messages about progress. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button.main {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: var(--on-accent);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.button:focus-visible,
+.file input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.notice {
+  margin: 0 0 var(--space-3);
+  padding: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.notice.bad {
+  border-color: var(--wrong);
+}
+
+.notice p {
+  margin: 0;
+}
+
+.notice .actions {
+  margin-top: var(--space-2);
+}
+
+.backup {
+  /* A long file name breaks instead of widening the page. */
+  overflow-wrap: anywhere;
+}
+
+.backup section {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.backup h2 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1.125rem;
+}
+
+.backup .aside {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.file span {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.file input {
+  max-width: 100%;
+  min-height: var(--touch);
+  color: var(--muted);
+  font: inherit;
+}
+
+.file input::file-selector-button {
+  min-height: var(--touch);
+  margin-right: var(--space-2);
+  padding: var(--space-1) var(--space-3);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}

@@ -1,0 +1,227 @@
+import type { TargetedEvent } from 'preact';
+import { useEffect, useRef, useState } from 'preact/hooks';
+import type { History } from '../schedule/history.ts';
+import { problemOf } from './database.ts';
+import { readFile } from './file.ts';
+import { sizeOf, without } from './log.ts';
+import type { ProgressStore } from './store.ts';
+import { useProgress } from './useProgress.ts';
+import { PROBLEMS, REFUSALS, counted, dayInWords, whatIsIn } from './words.ts';
+import './progress.css';
+
+/** Hands a text to the browser as a download. */
+function download(name: string, text: string) {
+  const url = URL.createObjectURL(new Blob([text], { type: 'application/json' }));
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = name;
+  link.click();
+  // The browser may still be reading it when click() returns.
+  setTimeout(() => {
+    URL.revokeObjectURL(url);
+  }, 60_000);
+}
+
+function ExportPart({ store }: { store: ProgressStore }) {
+  const { history, memo, unreadable } = useProgress(store);
+  const [said, setSaid] = useState('');
+  const run = async () => {
+    const file = await store.export();
+    if (!file) {
+      const { problem } = store.state;
+      setSaid(
+        problem ? `Nothing was exported. ${PROBLEMS[problem]}` : 'There is nothing to export yet.',
+      );
+      return;
+    }
+    download(file.name, file.text);
+    store.exported();
+    // The browser does not say whether the file was kept.
+    setSaid(`Look for ${file.name} in your downloads. If it is not there, export again.`);
+  };
+  return (
+    <section>
+      <h2>Export</h2>
+      <p>
+        {sizeOf(history) > 0 && `Here now: ${whatIsIn(history)}. `}
+        {unreadable > 0 &&
+          `${counted(unreadable, 'more entry', 'more entries')} can’t be read, and will be in the file as they are. `}
+        {memo.exported
+          ? `Your last export was on ${dayInWords(memo.exported.on)}.`
+          : 'You have not exported yet.'}
+      </p>
+      <p>
+        <button type="button" class="button main" onClick={() => void run()}>
+          Export to a file
+        </button>
+      </p>
+      <p role="status">{said}</p>
+      <p class="aside">
+        The file holds what you answered and when. It has no name, email or device in it.
+      </p>
+    </section>
+  );
+}
+
+/** A file that was read and can be added. */
+interface Offer {
+  name: string;
+  log: History;
+  unreadable: number;
+}
+
+function ImportPart({ store }: { store: ProgressStore }) {
+  const { history, loaded } = useProgress(store);
+  const [offer, setOffer] = useState<Offer>();
+  const [said, setSaid] = useState('');
+  const [isAdding, setIsAdding] = useState(false);
+  const saidRef = useRef<HTMLParagraphElement>(null);
+  // Its buttons go away with the offer, so the keyboard moves on to what was said.
+  const isDone = useRef(false);
+  useEffect(() => {
+    if (!isDone.current) return;
+    isDone.current = false;
+    saidRef.current?.focus();
+  }, [said]);
+
+  const finish = (text: string) => {
+    isDone.current = true;
+    setOffer(undefined);
+    setSaid(text);
+  };
+  const choose = async ({ currentTarget: input }: TargetedEvent<HTMLInputElement>) => {
+    const file = input.files?.[0];
+    if (!file) return;
+    setOffer(undefined);
+    setSaid(`Reading ${file.name}…`);
+    const content = await readFile(file);
+    // So that choosing the same file again counts as a choice.
+    input.value = '';
+    if ('refused' in content) {
+      setSaid(`${file.name}: ${REFUSALS[content.refused]} Nothing was changed.`);
+      return;
+    }
+    setSaid('');
+    setOffer({ name: file.name, ...content });
+  };
+  const add = async (log: History) => {
+    setIsAdding(true);
+    try {
+      const added = await store.import(log);
+      finish(`Done: ${counted(added, 'entry', 'entries')} added.`);
+    } catch (error) {
+      finish(`Nothing was added. ${PROBLEMS[problemOf(error)]}`);
+    }
+    setIsAdding(false);
+  };
+
+  const more = offer && without(offer.log, history);
+  const alreadyHere = offer && more ? sizeOf(offer.log) - sizeOf(more) : 0;
+  return (
+    <section>
+      <h2>Import</h2>
+      <p>
+        Import adds the progress in a file to what is here. Nothing here is changed or removed, and
+        what is in both counts once.
+      </p>
+      {loaded ? (
+        <p>
+          <label class="file">
+            <span>Choose a file exported from Tradeoff</span>
+            <input type="file" accept=".json,application/json" onChange={(e) => void choose(e)} />
+          </label>
+        </p>
+      ) : (
+        <p>You can import once your saved progress is open.</p>
+      )}
+      <div role="status">
+        {offer && more && (
+          <>
+            <p>
+              <strong>{offer.name}</strong>{' '}
+              {sizeOf(more) > 0 ? `adds ${whatIsIn(more)}.` : 'has nothing new to add.'}
+              {alreadyHere > 0 &&
+                ` ${counted(alreadyHere, 'entry', 'entries')} in it ${alreadyHere === 1 ? 'is' : 'are'} here already.`}
+              {offer.unreadable > 0 &&
+                ` ${counted(offer.unreadable, 'entry', 'entries')} in it can’t be read and will be left out, so keep the file.`}
+            </p>
+          </>
+        )}
+      </div>
+      {offer && more && sizeOf(more) > 0 && (
+        <p class="actions">
+          <button
+            type="button"
+            class="button main"
+            disabled={isAdding}
+            onClick={() => void add(offer.log)}
+          >
+            Add to my progress
+          </button>
+          <button
+            type="button"
+            class="button"
+            disabled={isAdding}
+            onClick={() => {
+              finish('Nothing was added.');
+            }}
+          >
+            Cancel
+          </button>
+        </p>
+      )}
+      <p role="status" tabIndex={-1} ref={saidRef}>
+        {said}
+      </p>
+    </section>
+  );
+}
+
+function KeepingPart({ store }: { store: ProgressStore }) {
+  const { isKept } = useProgress(store);
+  const [wasRefused, setWasRefused] = useState(false);
+  const ask = async () => {
+    await store.askToKeep();
+    setWasRefused(store.state.isKept !== true);
+  };
+  return (
+    <section>
+      <h2>What this browser keeps</h2>
+      <p role="status">
+        {isKept
+          ? 'This browser has agreed not to clear your progress by itself. '
+          : 'This browser may clear your progress by itself: when space runs low, or, in Safari, after a week of use without a visit here. '}
+        {!isKept &&
+          wasRefused &&
+          'It has not agreed to keep it for now. Browsers often agree once you have used the site for a while, or have added it to your home screen.'}
+      </p>
+      {isKept === false && (
+        <p>
+          <button type="button" class="button" onClick={() => void ask()}>
+            Ask it to keep my progress
+          </button>
+        </p>
+      )}
+      <p>
+        Clearing the browser’s site data deletes your progress, and a private window forgets it when
+        you close it. A file you exported is safe from both.
+      </p>
+    </section>
+  );
+}
+
+/** Export, import, and what the browser keeps. */
+export function Backup({ store }: { store: ProgressStore }) {
+  return (
+    <div class="backup">
+      <h1>Back up</h1>
+      <p>
+        Your progress is only in this browser, on this device. Export it to have a copy, or to go on
+        with it on another device.
+      </p>
+      <ExportPart store={store} />
+      <ImportPart store={store} />
+      <KeepingPart store={store} />
+    </div>
+  );
+}

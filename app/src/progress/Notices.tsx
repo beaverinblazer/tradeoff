@@ -1,0 +1,109 @@
+import type { ComponentChildren } from 'preact';
+import { sizeOf } from './log.ts';
+import type { ProgressStore } from './store.ts';
+import { useProgress } from './useProgress.ts';
+import { PROBLEMS, counted, dayInWords, whatIsIn } from './words.ts';
+import './progress.css';
+
+const BackUpLink = () => (
+  <a class="button" href="#/backup">
+    Back up
+  </a>
+);
+
+function Notice({ isBad, children }: { isBad?: boolean; children: ComponentChildren }) {
+  return <div class={isBad ? 'notice bad' : 'notice'}>{children}</div>;
+}
+
+/** The button goes away with its message, so the keyboard goes on from the start of the screen. */
+const leave = () => document.querySelector('main')?.focus();
+
+/** What the learner must know about their progress, above every screen; nothing when all is well. */
+export function Notices({ store, onBackup }: { store: ProgressStore; onBackup: boolean }) {
+  const { problem, unsaved, unreadable, memo, history } = useProgress(store);
+  const isNewlyUnreadable = unreadable > (memo.toldUnreadable ?? 0);
+  const isLosing = sizeOf(unsaved) > 0;
+  return (
+    <>
+      <div role="alert">
+        {problem && (
+          <Notice isBad>
+            <p>
+              {isLosing && <strong>Not saved yet: {whatIsIn(unsaved)}. </strong>}
+              {PROBLEMS[problem]}
+              {isLosing && ' An export holds what is not saved.'}
+            </p>
+            <p class="actions">
+              {problem === 'newer' ? (
+                <button
+                  type="button"
+                  class="button"
+                  onClick={() => {
+                    location.reload();
+                  }}
+                >
+                  Reload
+                </button>
+              ) : (
+                <button
+                  type="button"
+                  class="button"
+                  onClick={() => void store.load().then(() => store.state.problem ?? leave())}
+                >
+                  Try again
+                </button>
+              )}
+              {!onBackup && <BackUpLink />}
+            </p>
+          </Notice>
+        )}
+        {isNewlyUnreadable && (
+          <Notice isBad>
+            <p>
+              {counted(unreadable, 'saved entry', 'saved entries')} can’t be read. Nothing was
+              deleted, and an export holds everything as it is. The rest of your progress works.
+            </p>
+            <p class="actions">
+              <button
+                type="button"
+                class="button"
+                onClick={() => {
+                  store.toldUnreadable();
+                  leave();
+                }}
+              >
+                OK
+              </button>
+              {!onBackup && <BackUpLink />}
+            </p>
+          </Notice>
+        )}
+      </div>
+      <div role="status">
+        {!problem && !onBackup && store.isExportDue() && (
+          <Notice>
+            <p>
+              {memo.exported
+                ? `Your last copy of your progress is from ${dayInWords(memo.exported.on)}.`
+                : `Your progress (${counted(history.answers.length, 'answer')} so far) is only in this browser.`}{' '}
+              Export a copy when it suits you.
+            </p>
+            <p class="actions">
+              <BackUpLink />
+              <button
+                type="button"
+                class="button"
+                onClick={() => {
+                  store.putOffExport();
+                  leave();
+                }}
+              >
+                Not now
+              </button>
+            </p>
+          </Notice>
+        )}
+      </div>
+    </>
+  );
+}
