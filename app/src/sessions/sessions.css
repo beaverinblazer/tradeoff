@@ -1,0 +1,257 @@
+/* The session screens, the way into the chat and the way back. Buttons are the back-up page's. */
+@import '../progress/progress.css';
+
+.session,
+.hand-off,
+.result-form,
+.after-card {
+  /* A code or a long word breaks instead of widening the page. */
+  overflow-wrap: anywhere;
+}
+
+.session section {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.session h1:focus {
+  outline: none;
+}
+
+.session h2 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1.125rem;
+}
+
+.session .about {
+  margin: 0;
+}
+
+.session .about,
+.session .aside,
+.hand-off .aside,
+.result-form .aside {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.session a:not(.button) {
+  color: var(--accent);
+}
+
+.session .task,
+.session .confidential {
+  border-left: 4px solid var(--accent);
+  padding-left: var(--space-2);
+}
+
+.session .task {
+  white-space: pre-line;
+}
+
+.quiet {
+  min-height: var(--touch);
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font: inherit;
+  text-align: left;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.hand-off .outcome p {
+  border-left: 4px solid var(--accent);
+  padding-left: var(--space-2);
+}
+
+.hand-off .warned {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.hand-off .prompt {
+  flex: 1 0 100%;
+}
+
+.result-form > label {
+  display: block;
+  margin-bottom: var(--space-1);
+  font-weight: 600;
+}
+
+.hand-off textarea,
+.result-form textarea {
+  display: block;
+  width: 100%;
+  min-height: var(--touch);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-2) var(--space-3);
+  color: var(--text);
+  /* Below 16px, a phone zooms in on it. */
+  font:
+    var(--text-base) / 1.4 ui-monospace,
+    monospace;
+}
+
+.result-form .said:not(:empty) {
+  border-left: 4px solid var(--wrong);
+  padding-left: var(--space-2);
+}
+
+.result-form fieldset {
+  min-width: 0;
+  margin: 0 0 var(--space-3);
+  border: 0;
+  padding: 0;
+}
+
+.result-form legend {
+  margin-bottom: var(--space-1);
+  padding: 0;
+  font-weight: 600;
+}
+
+.result-form .scores {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.result-form .scores label,
+.result-form .weak {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: var(--touch);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+}
+
+.result-form .scores label {
+  flex: 1;
+  justify-content: center;
+  max-width: 5rem;
+  padding: var(--space-1);
+}
+
+.result-form .weak {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+}
+
+.result-form input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: var(--accent);
+}
+
+.result-form label:has(input:checked) {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.button[aria-disabled='true'] {
+  border-color: var(--line);
+  background: none;
+  color: var(--muted);
+  cursor: default;
+}
+
+/* Not a flex box, which would lose the arrow that says it opens. */
+.session summary {
+  min-height: var(--touch);
+  padding: 10px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* The ring goes round the whole choice, not only its small button. */
+.quiet:focus-visible,
+.session a:focus-visible,
+.session summary:focus-visible,
+.hand-off textarea:focus-visible,
+.result-form textarea:focus-visible,
+.result-form label:has(input:focus-visible) {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.result-form input:focus-visible {
+  outline: none;
+}
+
+.given-scores {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.given-scores dt {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.given-scores dd {
+  display: flex;
+  gap: var(--space-2);
+  margin: 0;
+}
+
+.given-scores strong {
+  flex: none;
+}
+
+.session-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.session-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: var(--space-2);
+  border-bottom: 1px solid var(--line);
+}
+
+.session-list a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+
+/* Inside a card, whose own buttons are all filled: here only the way into the chat is. */
+.card .after-card {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.card .hand-off {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.card .after-card button {
+  border-color: var(--muted);
+  background: var(--surface);
+  padding: var(--space-1) var(--space-3);
+  color: var(--text);
+}
+
+.card .after-card .quiet {
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--accent);
+  font-weight: 400;
+}

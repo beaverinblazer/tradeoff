@@ -1,0 +1,274 @@
+// One AI session: what it is, the way into the chat, the way back, and the result once it is in.
+import type { Session } from '@tradeoff/content/schema';
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { ProgressStore } from '../progress/store.ts';
+import { useProgress } from '../progress/useProgress.ts';
+import { dayInWords } from '../progress/words.ts';
+import { deckOf } from '../schedule/deck.ts';
+import { localDay } from '../schedule/days.ts';
+import {
+  type ChatApp,
+  type SessionDone,
+  emptyHistory,
+  recordSession,
+  sessionsOnce,
+} from '../schedule/history.ts';
+import { waitingSessions } from '../schedule/sessions.ts';
+import type { CodeResult, Expected } from './code.ts';
+import { type SessionCourse, decisionsOf } from './course.ts';
+import { HandOff } from './HandOff.tsx';
+import { CONFIDENTIAL, SESSION_KINDS, minutesOf } from './kinds.ts';
+import { changeMemo, readMemo, useChat } from './memo.ts';
+import { promptVersion, sessionPrompt } from './prompt.ts';
+import { ResultForm } from './ResultForm.tsx';
+import { Scores } from './Scores.tsx';
+import './sessions.css';
+
+interface SessionScreenProps {
+  number: number;
+  course: SessionCourse;
+  store: ProgressStore;
+}
+
+const toToday = () => {
+  location.hash = '#/today';
+};
+
+const Elsewhere = ({ says }: { says: string }) => (
+  <>
+    <h1>AI session</h1>
+    <p>{says}</p>
+    <p>
+      <a class="button" href="#/sessions">
+        All AI sessions
+      </a>
+    </p>
+  </>
+);
+
+/** Another session is another screen: nothing of the last one stays. */
+export function SessionScreen({ number, course, store }: SessionScreenProps) {
+  const { ready, history } = useProgress(store);
+  const deck = useMemo(() => deckOf(course), [course]);
+  const session = course.sessions.find((one) => one.number === number);
+  if (!session) return <Elsewhere says="There is no such session." />;
+  if (!ready) {
+    return (
+      <>
+        <h1>{session.title}</h1>
+        <p class="empty">One moment…</p>
+      </>
+    );
+  }
+  const done = sessionsOnce(history.sessions).filter((one) => one.session === number);
+  const isWaiting = waitingSessions(deck, history).some((one) => one.number === number);
+  if (done.length === 0 && !isWaiting) {
+    const after = course.episodes.find(({ id }) => id === session.after);
+    return <Elsewhere says={`This session comes after the episode “${after?.title ?? ''}”.`} />;
+  }
+  return <OneSession key={number} session={session} course={course} store={store} done={done} />;
+}
+
+interface OneSessionProps {
+  session: Session;
+  course: SessionCourse;
+  store: ProgressStore;
+  /** Each time it was done, in order. */
+  done: readonly SessionDone[];
+}
+
+function OneSession({ session, course, store, done }: OneSessionProps) {
+  const last = done.at(-1);
+  const [isAgain, setAgain] = useState(false);
+  const [chat, setChat] = useChat();
+  const decisions = decisionsOf(session, course);
+  const { name, what, needs, task } = SESSION_KINDS[session.kind];
+
+  const heading = useRef<HTMLHeadingElement>(null);
+  const isSwitched = useRef(false);
+  useEffect(() => {
+    if (!isSwitched.current) return;
+    isSwitched.current = false;
+    heading.current?.focus();
+    heading.current?.scrollIntoView({ block: 'nearest' });
+  });
+
+  const expected: Expected = {
+    kind: 'session',
+    number: session.number,
+    lines: session.guide.length,
+    decisions: session.decisions,
+  };
+  const save = (used: ChatApp, { scores, weak }: CodeResult, source: 'code' | 'self') => {
+    const scoring = {
+      scores,
+      chat: used,
+      prompt: promptVersion(session.version),
+      source,
+    };
+    const entry = recordSession(emptyHistory(), session.number, weak, new Date(), scoring);
+    const known = sessionsOnce(store.state.history.sessions).length;
+    const all = [...store.state.history.sessions, ...entry.sessions];
+    if (sessionsOnce(all).length === known) return false;
+    void store.record(entry);
+    isSwitched.current = true;
+    setAgain(false);
+    return true;
+  };
+
+  const about = `${name} · about ${minutesOf(session)} minutes`;
+  if (last && !isAgain) {
+    return (
+      <div class="session">
+        <p class="about">{about}</p>
+        <h1 ref={heading} tabIndex={-1}>
+          {session.title}: done
+        </h1>
+        <Result session={session} course={course} last={last} />
+        <p class="actions">
+          <a class="button main" href="#/today">
+            Go on with today
+          </a>
+          <button
+            type="button"
+            class="button"
+            onClick={() => {
+              isSwitched.current = true;
+              setAgain(true);
+            }}
+          >
+            Do it again
+          </button>
+        </p>
+      </div>
+    );
+  }
+  return (
+    <div class="session">
+      <p class="about">{about}</p>
+      <h1 ref={heading} tabIndex={-1}>
+        {session.title}
+      </h1>
+      <p>{what}</p>
+      {task !== undefined && (
+        <section>
+          <h2>{task}</h2>
+          <p class="task">{session.case}</p>
+        </section>
+      )}
+      <p>
+        <strong>You need:</strong> {needs}
+      </p>
+      {session.kind === 'field-mission' && (
+        <p class="confidential">
+          <strong>Keep work private.</strong> {CONFIDENTIAL}
+        </p>
+      )}
+      <section>
+        <h2>1. Into the chat</h2>
+        <HandOff
+          prompt={sessionPrompt(session, course.decisions)}
+          start="Start session"
+          chat={chat}
+          onChat={setChat}
+          givesAway="The prompt gives the answers away: it tells the chat what to look for."
+        />
+        <p>Write “grade me” in the chat when you are done. It ends with a result code.</p>
+      </section>
+      <section>
+        <h2>2. Back here</h2>
+        {chat === undefined ? (
+          <p>First choose your chat app above: it is kept with your scores.</p>
+        ) : (
+          <ResultForm
+            expected={expected}
+            guide={session.guide}
+            decisions={decisions}
+            onResult={(result, source) => save(chat, result, source)}
+          />
+        )}
+      </section>
+      {last ? (
+        <p>
+          <a class="button" href="#/today">
+            Back to today
+          </a>
+        </p>
+      ) : (
+        <section>
+          <h2>No time now?</h2>
+          <p>
+            Put it off, and the next episode comes first. It stays in the list of AI sessions, and
+            comes up again in a week.
+          </p>
+          <p class="actions">
+            <button
+              type="button"
+              class="button"
+              onClick={() => {
+                const { putOff } = readMemo();
+                changeMemo({ putOff: { ...putOff, [session.number]: localDay(new Date()) } });
+                toToday();
+              }}
+            >
+              Not now
+            </button>
+            <a class="button" href="#/sessions">
+              All AI sessions
+            </a>
+          </p>
+        </section>
+      )}
+    </div>
+  );
+}
+
+function Result({
+  session,
+  course,
+  last,
+}: {
+  session: Session;
+  course: SessionCourse;
+  last: SessionDone;
+}) {
+  const weak = course.decisions.filter(({ number }) => last.weak.includes(number));
+  return (
+    <>
+      <p>Saved on {dayInWords(last.day)}.</p>
+      {'scores' in last && (
+        <Scores
+          scores={last.scores}
+          guide={session.guide}
+          isSameGuide={last.prompt === promptVersion(session.version)}
+          isOwnReport={last.source === 'self'}
+        />
+      )}
+      <section>
+        <h2>Weak decisions</h2>
+        {weak.length === 0 ? (
+          <p>None.</p>
+        ) : (
+          <>
+            <p>They come first in your reviews on the day after:</p>
+            <ul>
+              {weak.map(({ number, question }) => (
+                <li key={number}>{question}</li>
+              ))}
+            </ul>
+          </>
+        )}
+      </section>
+      {session.hiddenFlaws.length > 0 && (
+        <section>
+          <h2>What was wrong with the design</h2>
+          <ul>
+            {session.hiddenFlaws.map((flaw) => (
+              <li key={flaw}>{flaw}</li>
+            ))}
+          </ul>
+        </section>
+      )}
+    </>
+  );
+}

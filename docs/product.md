@@ -206,8 +206,19 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 | Teach-back | In rotation | You explain a decision by voice in about 2 minutes; gaps and unclear parts are marked |
 | Challenge drill | In rotation | A design is pitched in a few sentences; you have 90 seconds to ask your first and best question, by voice |
 | Field mission | In rotation | You log a question you asked at work and the answer you got; the AI helps you read it |
-| Ask why | Any card, any time | You ask about the card in front of you; its context goes along |
-| Mock review | Week 0, then at the three checkpoints | A full review on a held-out practice problem, about 30 minutes |
+| Ask why | Any answered card | You ask about the card in front of you; its context goes along, and nothing comes back |
+| Mock review | Week 0, before the first episode, then at the three checkpoints | A full review on a held-out practice problem, about 30 minutes |
+
+**When a session comes** (`app/src/schedule/sessions.ts`):
+
+- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode, and the final test waits for the last session.
+- **It can be put off.** “Not now” lets the next episode come at once. The session stays in the list of AI sessions and comes up again after a week. What was put off is kept in this browser, apart from the log.
+- **It can be done again** from the list, as often as the learner wants.
+
+**From a card:**
+
+- **Defend** is offered after a fork or a messy case while the day has room for a slow card. The chat gets the scenario, the choice and the three things it looks for. Every line at 3 or 4 counts as right, less than half of the points as wrong, the rest as partly right. It keeps the confidence tapped for the card, and calibration leaves it out.
+- **Ask why** is offered after every card but those of the two tests.
 
 **How it stays honest:**
 
@@ -217,6 +228,7 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 - **Mock problems are held out:** they never appear in the course.
 - **Each score stores** which chat app was used and the prompt version, so scores months apart can be compared.
 - **Weak decisions** found in a session come back as reviews the next day.
+- **The answers stay hidden.** The app shows a session's hidden flaws only once the result is in. The learner can see the prompt before that, after a warning that it gives them away.
 
 **Work confidentiality.** Field missions describe work in general terms. Never paste your employer's documents, and check your company's policy on using consumer AI tools.
 
@@ -278,20 +290,25 @@ Nothing checks system design content the way Vabamorf checked Redel's Estonian, 
 
 Each session runs in the learner's own chat app, Claude or ChatGPT, on laptop or phone, with no API key and no server. The app sends the session in, and a short result code brings the outcome back.
 
-**Into the chat.** The learner picks their chat app once. On **Start session**, the app copies the whole session prompt to the clipboard and opens the chat:
+**Into the chat.** The learner picks their chat app once and can change it; the choice stays in this browser, outside the exported log. On **Start session**, the app copies the whole session prompt to the clipboard and opens the chat:
 
 | Chat app | What one click does | Then |
 | --- | --- | --- |
 | Claude | Opens a new chat with the prompt already in the box; the desktop app's link is official | Press Send |
 | ChatGPT | Opens a new chat with the prompt in the box (an unofficial link that has worked for years) | Press Send |
 
-If a pre-filled link fails on some phone, the prompt is still on the clipboard: paste and send. On phones the app can also offer the share sheet.
+If a pre-filled link fails on some phone, the prompt is still on the clipboard: paste and send. On phones the app also offers the share sheet. If the browser refuses to copy, the app says so and shows the prompt to copy by hand. The app itself sends nothing anywhere.
 
-**The prompt carries everything:** the persona, the case, the scoring guide and the format for the result. It is kept under about 6,000 characters. It does not rely on custom assistants, which come and go: ChatGPT's custom GPTs were reportedly retired this month.
+**The prompt carries everything:** the persona, the case, the scoring guide and the format for the result. It fits 6,000 characters, which the content check measures on the whole prompt. It does not rely on custom assistants, which come and go: ChatGPT's custom GPTs were reportedly retired this month.
 
 **During the session** the learner uses the chat app's own voice mode and photo upload, so Tradeoff needs neither. Free plans allow both, with daily limits.
 
-**Back to the app.** At the end the AI prints a short result code in a code block, for example `TR1-S07-4.3.2.4-W12.19-K4`: the session, its scores, the weak decisions and a check digit. There is one score for each dimension of that session's scoring guide, in the guide's order: four for a boss fight, five for a mock review. The app knows the guide from the session, so it refuses a code with the wrong number of scores. The learner taps the code block's copy button, returns to Tradeoff and pastes it into the **Paste result** box. The app checks the code and saves it. If the code is missing or garbled, the learner taps the scores and weak points in the app instead, which takes 3 taps.
+**Back to the app.** At the end the AI prints a short result code in a code block, for example `TR1-S07-4.3.2.4-W12.19-K4`: the session, its scores, the weak decisions and a check digit. There is one score for each dimension of that session's scoring guide, in the guide's order: four for a boss fight, five for a mock review. The app knows the guide from the session, so it refuses a code with the wrong number of scores. The learner taps the code block's copy button, returns to Tradeoff and pastes it into the **Paste result** box. The app checks the code and saves it. If the code is missing or garbled, the learner taps the scores and weak decisions in the app instead; they are saved as the learner's own report.
+
+- **What the box takes:** the code alone or the whole message around it. The last good code counts.
+- **What it refuses, in plain words:** a wrong check digit, a code from another session or another version of the format, a wrong number of scores, a score above 4, and a weak decision the session is not about.
+- **The same code twice counts once,** also when it was pasted on two devices.
+- **A Defend's code** is `TR1-D13-4.3.2-K4`: the decision, its three scores and the check digit.
 
 A clickable link back was considered and rejected:
 

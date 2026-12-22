@@ -1,0 +1,506 @@
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
+import { IDBFactory } from 'fake-indexeddb';
+import type { ComponentChild } from 'preact';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import type { Given } from '../cards/grade.ts';
+import { fork, library, messy, shift } from '../cards/fixture.ts';
+import { ProgressStore } from '../progress/store.ts';
+import { deckOf } from '../schedule/deck.ts';
+import {
+  type History,
+  type Scoring,
+  emptyHistory,
+  recordAnswer,
+  recordEpisode,
+  recordSession,
+} from '../schedule/history.ts';
+import { planDay } from '../schedule/plan.ts';
+import { AfterCard } from './AfterCard.tsx';
+import { checkDigit } from './code.ts';
+import { DefendScreen } from './DefendScreen.tsx';
+import { FLAWS, course } from './fixture.ts';
+import { CONFIDENTIAL } from './kinds.ts';
+import { changeMemo, readMemo } from './memo.ts';
+import { sessionPrompt } from './prompt.ts';
+import { SessionScreen } from './SessionScreen.tsx';
+import { Sessions } from './Sessions.tsx';
+import { COACHING } from './words.ts';
+
+const TODAY = '2026-12-22';
+const TOMORROW = '2026-12-23';
+const NOW = new Date(2026, 11, 22, 12);
+
+const stores: ProgressStore[] = [];
+/** What the old copy would take: the text selected in the box it makes. */
+const copied = vi.fn<(text: string) => boolean>();
+const written = vi.fn<(text: string) => Promise<void>>();
+const shared = vi.fn<(data: { text: string }) => Promise<void>>();
+
+/** jsdom has neither copying nor layout. */
+const define = (thing: object, name: string, value: unknown) => {
+  Object.defineProperty(thing, name, { value, configurable: true, writable: true });
+};
+
+beforeEach(() => {
+  vi.stubGlobal('indexedDB', new IDBFactory());
+  vi.useFakeTimers({ toFake: ['Date'], now: NOW });
+  copied.mockReturnValue(true);
+  written.mockResolvedValue();
+  define(document, 'execCommand', () => {
+    const box = document.activeElement;
+    return box instanceof HTMLTextAreaElement && copied(box.value);
+  });
+  define(navigator, 'clipboard', { writeText: written });
+  define(Element.prototype, 'scrollIntoView', () => undefined);
+});
+
+afterEach(() => {
+  cleanup();
+  for (const store of stores.splice(0)) store.close();
+  changeMemo({ chat: undefined, putOff: {}, defend: undefined });
+  localStorage.clear();
+  Reflect.deleteProperty(navigator, 'clipboard');
+  Reflect.deleteProperty(navigator, 'share');
+  vi.useRealTimers();
+  vi.resetAllMocks();
+  vi.unstubAllGlobals();
+  location.hash = '';
+});
+
+/** The history after these episodes, one card on decision 13 among them. */
+const after = (...episodes: string[]): History => {
+  const yesterday = new Date(2026, 11, 21, 12);
+  const answered = recordAnswer(
+    emptyHistory(),
+    {
+      topic: 13,
+      scenario: fork.id,
+      card: 'fork',
+      part: 'new',
+      result: 'right',
+      confidence: 'high',
+    },
+    yesterday,
+  );
+  return episodes.reduce((log, id) => recordEpisode(log, id, yesterday), answered);
+};
+const RUSH = ['fixture-start', 'fixture-rush'];
+
+async function show(screenWith: (store: ProgressStore) => ComponentChild, log = emptyHistory()) {
+  const store = new ProgressStore();
+  stores.push(store);
+  await store.load();
+  await store.record(log);
+  return { store, ...render(<>{screenWith(store)}</>) };
+}
+const session = (number: number, log?: History) =>
+  show((store) => <SessionScreen number={number} course={course} store={store} />, log);
+
+const button = (name: string | RegExp) => screen.getByRole<HTMLButtonElement>('button', { name });
+const link = (name: string | RegExp) => screen.getByRole<HTMLAnchorElement>('link', { name });
+const page = () => document.body.textContent;
+/** Clicks a link that would open a chat, and stops it there. */
+const open = (name: string | RegExp) => {
+  const clicked = new MouseEvent('click', { bubbles: true, cancelable: true });
+  let isOpened = false;
+  const stop = (event: Event) => {
+    isOpened = !event.defaultPrevented;
+    event.preventDefault();
+  };
+  document.addEventListener('click', stop, { once: true });
+  fireEvent(link(name), clicked);
+  return isOpened;
+};
+const paste = (text: string) =>
+  fireEvent.input(screen.getByLabelText('Paste result'), { target: { value: text } });
+const signed = (body: string) => `${body}-K${checkDigit(body)}`;
+const CODE = signed('TR1-S02-4.3.2.4-W13');
+
+const bossPrompt = () => {
+  const boss = course.sessions.find(({ number }) => number === 2);
+  if (!boss) throw new Error('the fixture has no boss fight');
+  return sessionPrompt(boss, course.decisions);
+};
+
+describe('into the chat', () => {
+  it('the chat app is picked once, can be changed, and stays in this browser only', async () => {
+    const { store, unmount } = await session(2, after(...RUSH));
+    expect(screen.queryByRole('link', { name: 'Start session' })).toBeNull();
+    fireEvent.click(button('ChatGPT'));
+    expect(link('Start session').href).toMatch(/^https:\/\/chatgpt\.com\/\?q=/);
+    expect(document.activeElement).toBe(link('Start session'));
+    unmount();
+
+    render(<SessionScreen number={2} course={course} store={store} />);
+    fireEvent.click(button('Use another chat app'));
+    fireEvent.click(button('Claude'));
+    expect(link('Start session').href).toMatch(/^https:\/\/claude\.ai\/new\?q=/);
+    expect(JSON.stringify(store.state.history)).not.toMatch(/claude|chatgpt/);
+  });
+
+  it('Start copies the whole prompt, and opens the chat with it in a tab of its own', async () => {
+    changeMemo({ chat: 'claude' });
+    await session(2, after(...RUSH));
+    expect(open('Start session')).toBe(true);
+    expect(copied).toHaveBeenCalledExactlyOnceWith(bossPrompt());
+    const start = link('Start session');
+    expect(new URL(start.href).searchParams.get('q')).toBe(bossPrompt());
+    expect(start.target).toBe('_blank');
+    expect(start.rel).toBe('noopener noreferrer');
+    expect(page()).toContain('The prompt is copied, and Claude opens with it in its box.');
+    expect(document.querySelectorAll('body > textarea')).toHaveLength(0);
+  });
+
+  it('a browser that copies only slowly copies first, and then offers the chat', async () => {
+    changeMemo({ chat: 'claude' });
+    copied.mockReturnValue(false);
+    await session(2, after(...RUSH));
+    expect(open('Start session')).toBe(false);
+    await waitFor(() => link('Open Claude'));
+    expect(written).toHaveBeenCalledExactlyOnceWith(bossPrompt());
+    expect(new URL(link('Open Claude').href).searchParams.get('q')).toBe(bossPrompt());
+  });
+
+  it('when nothing can be copied it says so, and what to do instead', async () => {
+    changeMemo({ chat: 'claude' });
+    copied.mockReturnValue(false);
+    written.mockRejectedValue(new Error('no'));
+    await session(2, after(...RUSH));
+    open('Start session');
+    await waitFor(() => link('Open Claude'));
+    expect(page()).toContain('did not let Tradeoff copy the prompt');
+    expect(page()).toContain('choose “See the prompt” and copy it by hand');
+  });
+
+  it('a phone with a share sheet can share the prompt, a desk is not offered it', async () => {
+    changeMemo({ chat: 'claude' });
+    define(navigator, 'share', shared);
+    vi.stubGlobal('matchMedia', () => ({ matches: false }));
+    const desk = await session(2, after(...RUSH));
+    expect(screen.queryByRole('button', { name: 'Share the prompt' })).toBeNull();
+    desk.unmount();
+
+    vi.stubGlobal('matchMedia', (query: string) => ({ matches: query === '(pointer: coarse)' }));
+    shared.mockRejectedValueOnce(new Error('no')).mockResolvedValue();
+    render(<SessionScreen number={2} course={course} store={desk.store} />);
+    fireEvent.click(button('Share the prompt'));
+    await waitFor(() => {
+      expect(page()).toContain('could not share the prompt');
+    });
+    fireEvent.click(button('Share the prompt'));
+    await waitFor(() => {
+      expect(page()).toContain('Choose Claude in the share sheet');
+    });
+    expect(shared).toHaveBeenLastCalledWith({ text: bossPrompt() });
+  });
+
+  it('the app itself sends nothing anywhere', async () => {
+    const send = vi.fn();
+    for (const name of ['fetch', 'XMLHttpRequest', 'WebSocket']) vi.stubGlobal(name, send);
+    define(navigator, 'sendBeacon', send);
+    changeMemo({ chat: 'claude' });
+    await session(2, after(...RUSH));
+    open('Start session');
+    paste(CODE);
+    expect(page()).toContain('done');
+    expect(send).not.toHaveBeenCalled();
+  });
+});
+
+describe('the session’s screen', () => {
+  it('says what it is, how long it takes and what is needed', async () => {
+    await session(2, after(...RUSH));
+    expect(page()).toContain('Boss fight · about 15 minutes');
+    expect(page()).toMatch(/You question it until you find them/);
+    expect(page()).toMatch(/You need: Nothing but the chat/);
+  });
+
+  it('a field mission says to keep work private, no other kind does', async () => {
+    const all = course.episodes.map(({ id }) => id);
+    for (const { number, kind } of course.sessions) {
+      const { unmount } = await session(number, after(...all));
+      expect(page().includes(CONFIDENTIAL), kind).toBe(kind === 'field-mission');
+      unmount();
+    }
+  });
+
+  it('shows the case where the learner prepares it, and not where it is the chat’s to tell', async () => {
+    const all = course.episodes.map(({ id }) => id);
+    for (const one of course.sessions) {
+      const { unmount } = await session(one.number, after(...all));
+      const isPrepared = ['your-design', 'teach-back', 'field-mission'].includes(one.kind);
+      expect(page().includes(one.case), one.kind).toBe(isPrepared);
+      unmount();
+    }
+  });
+
+  it('keeps the hidden flaws out of sight until the result is in', async () => {
+    changeMemo({ chat: 'claude' });
+    await session(2, after(...RUSH));
+    for (const flaw of FLAWS) expect(page()).not.toContain(flaw);
+    paste(CODE);
+    for (const flaw of FLAWS) expect(page()).toContain(flaw);
+  });
+
+  it('the prompt is shown only after a warning that it gives the answers away', async () => {
+    changeMemo({ chat: 'claude' });
+    await session(2, after(...RUSH));
+    fireEvent.click(button('See the prompt'));
+    expect(screen.getByRole('alert').textContent).toMatch(/gives the answers away/);
+    expect(document.querySelector('.prompt')).toBeNull();
+    fireEvent.click(button('Show it anyway'));
+    const box = screen.getByLabelText<HTMLTextAreaElement>(/^The prompt/);
+    expect(box.value).toBe(bossPrompt());
+    expect(document.activeElement).toBe(box);
+  });
+
+  it('comes with its episode, not before, and an unknown one is no error', async () => {
+    const early = await session(2, after('fixture-start'));
+    expect(page()).toContain('This session comes after the episode “FIXTURE: twelve o’clock”.');
+    early.unmount();
+    await session(77);
+    expect(page()).toContain('There is no such session.');
+  });
+
+  it('put off, it lets the next episode come and stays in the list', async () => {
+    location.hash = '#/session/2';
+    // The mock review of week 0 is done, so that this one is next.
+    const log = recordSession(after(...RUSH), 1, [], new Date(2026, 11, 21, 12));
+    const { store, unmount } = await session(2, log);
+    const plan = () => planDay(deckOf(course), store.state.history, TODAY, readMemo().putOff);
+    expect(plan()).toMatchObject({ session: 2, episode: undefined });
+    fireEvent.click(button('Not now'));
+    expect(location.hash).toBe('#/today');
+    expect(plan()).toMatchObject({ session: undefined, episode: 'fixture-rain' });
+    expect(store.state.history).toEqual(log);
+    unmount();
+    render(<Sessions course={course} store={store} />);
+    expect(link('FIXTURE: the order chain').getAttribute('href')).toBe('#/session/2');
+  });
+});
+
+describe('the way back', () => {
+  beforeEach(() => {
+    changeMemo({ chat: 'claude' });
+  });
+
+  it('a good code in a whole message is saved at once, with all that goes with it', async () => {
+    const { store } = await session(2, after(...RUSH));
+    paste(`Here you are:\n\`\`\`\n${CODE}\n\`\`\``);
+    expect(store.state.history.sessions).toEqual([
+      {
+        at: NOW.toISOString(),
+        day: TODAY,
+        session: 2,
+        weak: [13],
+        scores: [4, 3, 2, 4],
+        chat: 'claude',
+        prompt: '2.1',
+        source: 'code',
+      },
+    ]);
+    const heading = screen.getByRole('heading', { level: 1 });
+    expect(heading.textContent).toBe('FIXTURE: the order chain: done');
+    expect(document.activeElement).toBe(heading);
+  });
+
+  it('its weak decisions are in the next day’s reviews', async () => {
+    const { store } = await session(2, after(...RUSH));
+    const reviews = () => planDay(deckOf(course), store.state.history, TOMORROW).reviews;
+    paste(CODE);
+    expect(reviews()[0]?.topic).toBe(13);
+  });
+
+  it('a refused code saves nothing and says why, and a good one after it is taken', async () => {
+    const { store } = await session(2, after(...RUSH));
+    paste(CODE.replace(/K\d$/, 'K5'));
+    expect(screen.getByText(/last digit does not fit/).getAttribute('role')).toBe('status');
+    expect(store.state.history.sessions).toEqual([]);
+    paste(CODE);
+    expect(store.state.history.sessions).toHaveLength(1);
+  });
+
+  it('what is pasted is never shown as part of the page', async () => {
+    await session(2, after(...RUSH));
+    paste('<img src="x" onerror="alert(1)"><b>TR1-S02-9</b>');
+    expect(document.querySelector('img, b')).toBeNull();
+    expect(screen.getByText(/The code is not whole/).innerHTML).not.toContain('<');
+  });
+
+  it('the same code pasted again adds nothing, another result does', async () => {
+    const { store } = await session(2, after(...RUSH));
+    paste(CODE);
+    fireEvent.click(button('Do it again'));
+    expect(document.activeElement?.textContent).toBe('FIXTURE: the order chain');
+    paste(CODE);
+    expect(page()).toContain('This result is saved already, so nothing was added.');
+    expect(store.state.history.sessions).toHaveLength(1);
+    paste(signed('TR1-S02-4.4.4.4-W0'));
+    expect(store.state.history.sessions).toHaveLength(2);
+  });
+
+  it('without a code the scores and weak decisions are tapped in, and told apart', async () => {
+    const { store } = await session(2, after(...RUSH));
+    fireEvent.click(button('No code? Tap the scores in'));
+    const lines = screen.getAllByRole('group').filter((one) => one.querySelector('[type=radio]'));
+    expect(lines).toHaveLength(4);
+    expect(lines[0]?.contains(document.activeElement)).toBe(true);
+
+    fireEvent.click(button('Save my result'));
+    expect(store.state.history.sessions).toEqual([]);
+    lines.forEach((line, i) => fireEvent.click(within(line).getByLabelText(String(i))));
+    fireEvent.click(screen.getByRole('checkbox'));
+    fireEvent.click(button('Save my result'));
+    expect(store.state.history.sessions).toMatchObject([
+      { session: 2, scores: [0, 1, 2, 3], weak: [13], source: 'self' },
+    ]);
+    expect(page()).toContain('You tapped these in yourself.');
+  });
+
+  it('scores are called coaching notes, not measurements', async () => {
+    expect(COACHING).toMatch(/coaching notes, not measurements/);
+    await session(2, after(...RUSH));
+    paste(CODE);
+    expect(page()).toContain(COACHING);
+  });
+
+  it('scores from an older prompt are shown without today’s words for them', async () => {
+    const old: Scoring = { scores: [4, 3], chat: 'claude', prompt: '1.1', source: 'code' };
+    await session(2, recordSession(after(...RUSH), 2, [], NOW, old));
+    expect(page()).toContain('4 of 4');
+    expect(page()).toContain('Line 2 of the guide then');
+    expect(page()).not.toContain('Finds');
+  });
+
+  it('a session done before there were scores is still done', async () => {
+    await session(2, recordSession(after(...RUSH), 2, [13], NOW));
+    expect(page()).toContain('done');
+    expect(page()).not.toContain('of 4');
+  });
+
+  it('waits for the chat app, which is kept with the scores', async () => {
+    changeMemo({ chat: undefined });
+    await session(2, after(...RUSH));
+    expect(screen.queryByLabelText('Paste result')).toBeNull();
+    fireEvent.click(button('Claude'));
+    expect(screen.getByLabelText('Paste result')).toBeTruthy();
+  });
+});
+
+describe('the list of sessions', () => {
+  it('has those that wait and those done, and none that is still to come', async () => {
+    const log = recordSession(after(...RUSH), 1, [], NOW);
+    await show((store) => <Sessions course={course} store={store} />, log);
+    const [waiting, done] = screen.getAllByRole('list');
+    expect(waiting?.textContent).toContain('the order chain');
+    expect(done?.textContent).toContain('cars by the minute');
+    expect(page()).not.toContain('who waits for whom');
+  });
+});
+
+describe('from a card', () => {
+  const given: Given = { picks: ['B'], reason: 'apart' };
+  const onCard = (more: Partial<Parameters<typeof AfterCard>[0]> = {}) =>
+    render(
+      <AfterCard
+        scenario={fork}
+        library={library}
+        planned={{ part: 'review' }}
+        given={given}
+        confidence="high"
+        defends={2}
+        {...more}
+      />,
+    );
+  const defend = (store: ProgressStore) => <DefendScreen course={course} store={store} />;
+  const D_CODE = signed('TR1-D13-4.3.2');
+
+  it('Defend is offered after a fork or a messy case, as long as the plan has room', () => {
+    const isOffered = (more: Partial<Parameters<typeof AfterCard>[0]>) => {
+      const { unmount } = onCard(more);
+      const found = screen.queryByRole('button', { name: 'Defend it in the chat' }) !== null;
+      unmount();
+      return found;
+    };
+    expect(isOffered({})).toBe(true);
+    expect(isOffered({ scenario: messy, given: { picks: ['B'], cost: 'a broker' } })).toBe(true);
+    expect(isOffered({ scenario: shift, given: { picks: ['less'] } })).toBe(false);
+    expect(isOffered({ defends: 0 })).toBe(false);
+  });
+
+  it('a Defend is saved as an answer, once, and survives a reload before that', async () => {
+    changeMemo({ chat: 'chatgpt' });
+    onCard();
+    fireEvent.click(button('Defend it in the chat'));
+    expect(location.hash).toBe('#/defend');
+    cleanup();
+
+    const { store, unmount } = await show(defend);
+    expect(page()).toContain('You chose: Queue');
+    expect(link('Start').href).toContain(encodeURIComponent('My reason: One slow reader'));
+    paste(D_CODE);
+    expect(store.state.history.answers).toEqual([
+      {
+        at: NOW.toISOString(),
+        day: TODAY,
+        topic: 13,
+        scenario: 'fixture-fork',
+        card: 'defend',
+        part: 'review',
+        result: 'partial',
+        confidence: 'high',
+        scores: [4, 3, 2],
+        chat: 'chatgpt',
+        prompt: '1.1',
+        source: 'code',
+      },
+    ]);
+    expect(page()).toContain(COACHING);
+    expect(document.activeElement).toBe(screen.getByRole('heading', { level: 1 }));
+    unmount();
+
+    render(defend(store));
+    expect(page()).toContain('There is no choice to defend just now.');
+  });
+
+  it('a Defend that another tab has saved is not saved again', async () => {
+    changeMemo({ chat: 'claude' });
+    onCard();
+    fireEvent.click(button('Defend it in the chat'));
+    cleanup();
+    const { store } = await show(defend);
+    const answer = {
+      topic: 13,
+      scenario: 'fixture-fork',
+      card: 'defend',
+      part: 'review',
+      result: 'right',
+      confidence: 'high',
+    } as const;
+    await store.record(recordAnswer(emptyHistory(), answer, NOW));
+    paste(D_CODE);
+    expect(page()).toContain('This result is saved already');
+    expect(store.state.history.answers).toHaveLength(1);
+  });
+
+  it('a Defend can be left, and nothing is saved', async () => {
+    onCard();
+    fireEvent.click(button('Defend it in the chat'));
+    cleanup();
+    const { store } = await show(defend);
+    fireEvent.click(button('Leave it'));
+    expect(readMemo().defend).toBeUndefined();
+    expect(location.hash).toBe('#/today');
+    expect(store.state.history).toEqual(emptyHistory());
+  });
+
+  it('Ask why takes any card with its context, and has no way back', () => {
+    changeMemo({ chat: 'claude' });
+    onCard({ scenario: shift, given: { picks: ['less'] } });
+    expect(button('Ask why').getAttribute('aria-expanded')).toBe('false');
+    fireEvent.click(button('Ask why'));
+    expect(new URL(link('Open the chat').href).searchParams.get('q')).toContain(shift.key.why);
+    expect(screen.queryByLabelText('Paste result')).toBeNull();
+    expect(page()).toContain('Nothing comes back here');
+  });
+});

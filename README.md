@@ -63,6 +63,12 @@ build.
 pure functions. Made-up cards to answer: <http://localhost:5173/preview/cards.html>, or one of them
 with its id, as in `cards.html#fixture-ask`.
 
+`app/src/sessions/` has the AI sessions: the prompt (`prompt.ts`), the result code (`code.ts`), Defend and
+Ask why, and their screens. `planDay` says which session is due, in `plan.session`; `Card` shows `AfterCard`,
+with Defend and Ask why, through its `more`. What this browser remembers apart from the log (the chat app,
+what was put off, a Defend that waits for its result) is in `memo.ts`. To try them with a made-up course:
+<http://localhost:5173/preview/sessions.html>.
+
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.
 
