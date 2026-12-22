@@ -2,12 +2,12 @@
   "id": "loop-the-empty-room",
   "note": "results-that-make-themselves-true",
   "domain": "stays",
-  "text": "A site for holiday homes shows a home the further down, the less it is booked. A program guesses for new homes how often they will be booked, and gives them their first place in the list. A mill in Moravia was guessed at “hardly ever” and stood on page nine. After a year it had been booked twice. The guess is praised for being exact.",
+  "text": "A site for holiday homes shows a home the further down, the less it is booked. A program guesses for new homes how often they will be booked, and gives them their first place in the list. A mill in Moravia was guessed at “hardly ever”, and 180 homes stood above it. After a year it had been booked twice. The guess is praised for being exact.",
   "card": "note",
   "choices": [
     {
       "id": "page-nine-did-it",
-      "text": "Page nine may have made the guess come true, so nobody knows if it was good"
+      "text": "Its low place may have made the guess come true, so nobody knows if it was good"
     },
     {
       "id": "guess-was-good",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "page-nine-did-it",
-    "why": "Hardly anybody gets as far as page nine. So the mill wasn’t disliked, it wasn’t seen. A guess that decides how many people see something can’t be tested by how many book it. One could count bookings for each hundred people who saw it. Or give each new home two weeks on page one, by turns, and look then. Perhaps it is a wonderful mill.",
+    "why": "Hardly anybody looks at 180 homes and then at one more. So the mill wasn’t disliked, it wasn’t seen. A guess that decides how many people see something can’t be tested by how many book it. One could count bookings for each hundred people who saw it. Or give each new home two weeks on page one, by turns, and look then. Perhaps it is a wonderful mill.",
     "runs": [
       "page-nine-did-it",
       "page-nine-did-it",

@@ -2,7 +2,7 @@
   "id": "land-five-of-seven",
   "note": "where-the-data-may-live",
   "domain": "payments",
-  "text": "A payment company draws where its customers’ data lies: seven systems. Five stand in the EU. The sixth collects error messages and stands elsewhere: “No customer data, only errors.” The seventh sends mails. In a sample of 500 error messages, 40 have a name and an amount in them. Two million come in each day.",
+  "text": "A payment company draws where its customers’ data lies: seven systems. Five stand in the EU. The sixth sends mails from elsewhere, and there is a contract for that. The seventh collects error messages, elsewhere too: “No customer data, only errors.” In a sample of 500 of these, 40 say who has paid how much. Two million come in each day.",
   "card": "note",
   "choices": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "id": "only-the-mails",
-      "text": "Only the seventh system matters, since mails have names and addresses in them"
+      "text": "Only the sixth system matters, since mails have names and addresses in them"
     }
   ],
   "key": {

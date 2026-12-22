@@ -3,7 +3,7 @@
   "decision": 64,
   "domain": "public",
   "card": "messy",
-  "text": "A register holds two million people. Twelve people of another office run its database, and each can open every table. A rule says that they may not learn two things: somebody’s personal number, and whether somebody gets support. The desks search 9,000 times a day. In 6,000 cases they type in the personal number. In 3,000 they have only a name, and often only how it sounds. What the program encrypts can still be found if exactly the same is typed in, but no longer by its sound, and it can’t be sorted. Once a month somebody counts how many people get support. To open every row for that takes a night.",
+  "text": "A register holds two million people. Twelve people of another office run its database, and each can open every table. A rule says that they may not learn two things: somebody’s personal number, and whether somebody gets support. The desks search 9,000 times a day. In 6,000 cases they type in the personal number. In 3,000 they have only a name, and often only how it sounds. A field that has been made into noise can still be found if exactly the same is typed in, but no longer by its sound, and it can’t be sorted. Once a month somebody counts how many people get support. To open every row for that takes a night.",
   "constraints": [
     "they may not learn two things",
     "In 6,000 cases they type in the personal number",
