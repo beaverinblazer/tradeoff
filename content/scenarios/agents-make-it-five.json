@@ -1,0 +1,57 @@
+{
+  "id": "agents-make-it-five",
+  "card": "ask",
+  "decision": 74,
+  "domain": "assistant",
+  "text": "“Our agent takes twenty minutes until a customer has an answer,” says a team. “So we’re making five of it, and they’ll work side by side.” That is all you are told. You have time for two questions.",
+  "questions": [
+    {
+      "id": "needs-the-others",
+      "text": "Can one of the five begin without knowing what the others will find?",
+      "worth": 3,
+      "why": "If each has to wait for another, five are as slow as one. If each goes ahead on its own, their results won’t fit together."
+    },
+    {
+      "id": "where-the-time-goes",
+      "text": "What happens in these twenty minutes?",
+      "worth": 3,
+      "why": "Perhaps it waits eighteen of them for one slow system. Then five agents wait side by side."
+    },
+    {
+      "id": "worth-of-an-hour",
+      "text": "What may one answer cost?",
+      "worth": 1,
+      "why": "Five cost several times as much as one. But first you must know if they are any quicker."
+    },
+    {
+      "id": "best-model",
+      "text": "Which model will the five use?",
+      "worth": 0,
+      "why": "Next year it is another one. Whether the work can be divided stays the same."
+    },
+    {
+      "id": "who-speaks",
+      "text": "Which of the five writes to the customer?",
+      "worth": 1,
+      "why": "It has to be settled, and it can be settled in a minute, once it is clear that five make sense."
+    }
+  ],
+  "key": {
+    "why": "More hands help if the work can be divided and if hands are what is missing. The team has said neither. Both can be found out from the record of one single run.",
+    "runs": [
+      ["where-the-time-goes", "needs-the-others"],
+      ["where-the-time-goes", "needs-the-others"],
+      ["needs-the-others", "where-the-time-goes"]
+    ],
+    "sources": [
+      {
+        "source": "anthropic-multi-agent-research",
+        "for": "What makes a task fit for several agents, and what it costs"
+      },
+      {
+        "source": "why-multi-agent-fails",
+        "for": "Most failures come from the design and not from the model"
+      }
+    ]
+  }
+}

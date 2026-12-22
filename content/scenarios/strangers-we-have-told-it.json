@@ -1,0 +1,57 @@
+{
+  "id": "strangers-we-have-told-it",
+  "card": "ask",
+  "decision": 76,
+  "domain": "stays",
+  "text": "“Guests write to our agent, and some write strange things,” says a team that rents out holiday homes. “We’ve told it to do nothing that a letter asks for.” That is all you are told. You have time for two questions.",
+  "questions": [
+    {
+      "id": "what-can-it-see",
+      "text": "What does it get to see that the writer of a letter must not?",
+      "worth": 3,
+      "why": "If it sees only what is on the website anyway, nobody can get anything out of it."
+    },
+    {
+      "id": "what-can-it-do",
+      "text": "What can it send or change without anybody looking first?",
+      "worth": 3,
+      "why": "If nothing leaves it, a strange letter ends as a strange note. If it can move bookings, a letter may move them."
+    },
+    {
+      "id": "how-worded",
+      "text": "How exactly is that sentence worded?",
+      "worth": 0,
+      "why": "Better words help on a few more days. The next letter has better words too."
+    },
+    {
+      "id": "ever-happened",
+      "text": "Has a letter ever got it to do something strange?",
+      "worth": 1,
+      "why": "Good to know. But if it hasn’t, perhaps nobody has tried."
+    },
+    {
+      "id": "how-many-letters",
+      "text": "How many letters come in on a day?",
+      "worth": 1,
+      "why": "It decides if somebody could read the answers. First you must know if that is needed at all."
+    }
+  ],
+  "key": {
+    "why": "The sentence is a request to a model, so think of it as not being there. What is left is what the agent sees and what it can do. If both are harmless, the team is right to sleep well, and not because of the sentence.",
+    "runs": [
+      ["what-can-it-do", "what-can-it-see"],
+      ["what-can-it-do", "what-can-it-see"],
+      ["what-can-it-see", "what-can-it-do"]
+    ],
+    "sources": [
+      {
+        "source": "agents-rule-of-two",
+        "for": "The three things to ask about"
+      },
+      {
+        "source": "injection-design-patterns",
+        "for": "Instructions and filters are no guarantee"
+      }
+    ]
+  }
+}

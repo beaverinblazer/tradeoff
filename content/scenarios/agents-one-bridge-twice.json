@@ -1,0 +1,43 @@
+{
+  "id": "agents-one-bridge-twice",
+  "card": "messy",
+  "decision": 74,
+  "domain": "public",
+  "text": "Members of parliament ask a ministry about 40 things a week, such as who was given money for bridges since 2015. The answer lies in up to thirty files from thirty offices. An agent that reads file after file finds 7 sums of 10. Which offices are missing, a clerk can see, and needs an hour to fill the gaps. If every file has an agent of its own, 9 sums of 10 are found, and the clerk needs twenty minutes. But in one answer of twenty a bridge is in there twice, because two offices paid half each. The clerk notices about half of these. The answers are read aloud in parliament. The office has 45 hours a week for them, and after an election there are twice as many.",
+  "constraints": [
+    "finds 7 sums of 10",
+    "in one answer of twenty a bridge is in there twice",
+    "read aloud in parliament",
+    "45 hours a week",
+    "after an election there are twice as many"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "One agent for all files leaves 40 hours of gaps to fill, and after an election 80, which the office doesn’t have. With one agent for each file it is about thirteen hours, or 27. The price is one wrong sum a week that is read aloud. But that fault has a pattern, and the office has time left to look for it: let every report name the bridge and who else paid, and let the clerk check exactly that. An agent that checks the finished answer sees only the sums, and would have to read all thirty files to find a bridge in there twice.",
+    "cost": "About one doubled bridge a week, until somebody checks for just that.",
+    "whatFlips": "If parts of the answers hung together in many ways, and not only through bridges with two payers, nobody could check for all of them, and one agent would have to read everything.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "anthropic-multi-agent-research",
+        "for": "Broad reading in independent parts, and the trouble when parts do overlap"
+      },
+      {
+        "source": "scaling-agent-systems",
+        "for": "Agents that nobody checks pass their mistakes on"
+      },
+      {
+        "source": "one-agent-equal-budget",
+        "for": "The case for one agent"
+      }
+    ],
+    "accepted": [
+      {
+        "answer": "A",
+        "why": "A gap can be seen, and a doubled bridge can’t. One agent that has read all files knows that it has met this bridge before. The gaps cost 40 hours a week, and the office has 45. A wrong number that is read aloud in parliament costs more than an hour of a clerk’s time.",
+        "cost": "Hardly an hour to spare each week, and too few hands after an election.",
+        "whatFlips": "If the clerk could recognise a doubled bridge as easily as a gap, nothing would speak for the slow way."
+      }
+    ]
+  }
+}

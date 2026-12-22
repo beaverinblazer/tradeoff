@@ -2011,18 +2011,21 @@ and answer keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** One agent | Steps depend on each other, or each change relies on earlier choices |
+| **A.** One agent | Steps depend on each other, each change relies on earlier choices, or one agent with enough time does it as well |
 | **B.** A leading agent that gives parts to helpers | The parts are independent, mostly read and report rather than change things, need much reading, and the answer is worth several times the cost |
 | **C.** One agent works, and another checks it with fresh eyes | A second look from a clean start can find real faults, the first agent can weigh what it says, and a miss is costly |
 
 - **What decides:** do the parts depend on each other; how much each part must read; value of the task against its cost; is there a standard to check against.
-- **What flips it:** helpers that make choices which don't fit together move B to A; a job too large for one agent's memory moves A to B.
+- **What flips it:** helpers that make choices which don't fit together move B to A; a job too large for one agent's memory moves A to B, above all when time is short.
 - **Easily confused with:** 73 (whether an agent is needed at all).
-- **Contested:** Everyone agrees that several agents which each change things are fragile. They split on how much the rest gains. Anthropic reports large gains for broad research, at about 15 times the tokens of a chat (2025). A 2025 study of failures finds that gains over one agent are often small.
+- **Contested:** Everyone agrees that several agents which each change things are fragile. They split on how much the rest gains. Anthropic reports large gains for broad research, at about 15 times the tokens of a chat (2025). A study of 260 set-ups finds anything from +81% to −70%, by the kind of task. Another finds that one agent does as well when it may spend the same tokens (both 2026).
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
   - [Anthropic, How we built our multi-agent research system (2025)](https://www.anthropic.com/engineering/multi-agent-research-system) (docs): helpers win on broad, parallel, high-value research; they used about 15 times the tokens of a chat (approx., 2025) and fit poorly where parts depend on each other.
-  - [Cognition, Multi-Agents: What's Actually Working (2026)](https://cognition.ai/blog/multi-agents-working) (essay): extra agents work when only one of them makes changes; a reviewer with a clean context finds real bugs.
+  - [Cognition, Multi-Agents: What's Actually Working (2026)](https://cognition.com/blog/multi-agents-working) (essay): extra agents work when only one of them makes changes; a reviewer with a clean context finds real bugs.
+  - [Kim et al.: Towards a science of scaling agent systems (2026)](https://arxiv.org/abs/2512.08296) (paper): gains for tasks that fall into independent parts, losses for plans that build up step by step.
+  - [Tran and Kiela: Single agents against several, with the same budget for thinking (2026)](https://arxiv.org/abs/2604.02460) (paper): with the same thinking tokens, one agent matches or beats several.
+  - [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) (docs): a vendor's advice to have work checked by an agent that hasn't seen how it was made.
   - [Why Do Multi-Agent LLM Systems Fail? (2025)](https://arxiv.org/abs/2503.13657) (paper): failures come from poor design, agents misaligned with each other and weak checking; gains over one agent are often small.
 
 ### 75. What may the agent do without asking a person?
@@ -2068,7 +2071,7 @@ and answer keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Only the current conversation, shortened when it grows | Tasks are finished in one go, and starting fresh is fine |
-| **B.** Notes that it writes and reads again later | Work goes on over days, or it should learn a person's preferences |
+| **B.** Notes that it writes and reads again later | Work goes on over days, it should learn a person's preferences, or something is dear to find out again |
 | **C.** Nothing of its own: it looks up our records each time | The truth lives in a system already, such as orders or bookings, and an old note would be wrong |
 
 - **What decides:** does work outlive one conversation; is the truth already stored somewhere; who else can write to this memory; harm of an old or planted note; personal data and the duty to delete it.

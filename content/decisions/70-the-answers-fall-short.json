@@ -105,6 +105,10 @@
     {
       "decision": 57,
       "why": "That one is about how a search finds things: by words or by meaning. Here it is about whether the model needs a search at all."
+    },
+    {
+      "decision": 77,
+      "why": "That one is about what an agent keeps from its own work, and for how long. Here it is about what we know already, and how the model gets to know it."
     }
   ],
   "keepInMind": [

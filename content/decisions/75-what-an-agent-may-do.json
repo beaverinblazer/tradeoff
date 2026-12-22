@@ -104,6 +104,10 @@
     {
       "decision": 72,
       "why": "That one is about what a model says to a person. Here it is about what it does."
+    },
+    {
+      "decision": 76,
+      "why": "There, somebody from outside tries to steer the agent with a text. A limit still holds then, but it doesn’t keep a secret that the agent may read and send."
     }
   ],
   "keepInMind": [
