@@ -223,7 +223,7 @@ A guest asks the helper: “Does the tahini bun contain sesame? I'm allergic.”
 
 ## Unit 18: AI agents
 
-**When:** year 11. 900 disputes a day.
+**When:** year 11. 900 complaints a day are left over after the app has settled most.
 **Diagram:** *What happens to a complaint*. It starts with the support team, the helper, the order records and the payment system.
 
 ### 18.1 From complaint to refund
@@ -249,7 +249,7 @@ A dispute runs over three orders, two payments and nine messages, in two languag
 Twenty cities have twenty sets of rules about food and delivery, thousands of pages in all. We want one table that compares them. The table is worth a lot to us.
 
 - **Ladder:** 74, steps 1–4
-- **Exercise (fork):** Who reads: one agent that shares the cities out to helpers, one that takes city after city, or two that check each other? *Answer:* one that shares them out. *Reason:* no city's rules depend on another's, and there is too much for one memory. Experts split: some find one agent nearly as good, for far less.
+- **Exercise (fork):** Who reads: one agent that shares the cities out to helpers, one that takes city after city, or two that check each other? *Answer:* one that shares them out. *Reason:* no city's rules depend on another's, and there is too much for one memory. Experts split, so one that takes city after city is accepted: it is slower, and far cheaper.
 - **Diagram:** adds the twenty cities and the table.
 - **Notes:** N118
 
@@ -273,7 +273,7 @@ An agent thanks people by email for their reviews. To make its words warmer, it 
 
 ### 18.6 Nine hundred a day
 
-A person reads every answer to a dispute before it goes out. That worked while there were fifteen a day. Now there are 900, and reading one with care takes four minutes.
+A person reads every letter of the helper before it goes out. That worked while it wrote for fifteen disputes a day. Now it writes to all 900 people whose complaint the app can't settle, and reading one letter with care takes four minutes.
 
 - **Ladder:** 76, step 5
 - **Exercise (estimate):** How many hours of reading is that in one day? *Answer:* 60 (55 to 65), the work of about eight people.
@@ -291,7 +291,7 @@ Every morning an owner in Porto tells the helper for restaurants the same things
 
 ### AI sessions of unit 18
 
-- After 18.4, **your design**: sketch an agent that looks after a restaurant's page: what it may read, what it may change, what it must ask, and what it may cost. Decisions 73, 74 and 75.
+- After 18.4, **your design**: *The page of a restaurant*. Sketch an agent that looks after a restaurant's page: what it may read, what it may change, what it must ask, and what it may cost. Decisions 73, 74 and 75.
 - After 18.7, **boss fight**: *Support without people*. Hidden flaws: an agent for a task whose steps are always the same (73), a limit that stands only in its instructions (75), and strangers' emails, customers' records and a way to send, all in one agent's hands (76).
 
 ## Unit 19: Capstone

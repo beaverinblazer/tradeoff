@@ -193,10 +193,10 @@ Moves fast: these five carry the map's dates for 73 to 77.
 | --- | --- | --- | --- | --- |
 | 1 | Rewrite one restaurant's menu, where each change relies on the ones before | **A** one agent | It does one thing after another, within one memory | Anthropic, multi-agent research system; Cognition |
 | 2 | Compare the food rules of twenty cities: independent parts, a lot to read, nothing to change, and an answer that is worth much | **B** a leader with helpers | About 15 times the tokens of a chat (2025) | Anthropic, multi-agent research system |
-| 3 | Change the pay rules in our code: again each change relies on the ones before, and a missed mistake is costly | **C** a separate checker | A second run, and remarks that are not all right | Cognition (essay only); [Claude Code: best practices](https://code.claude.com/docs/en/best-practices), only as a vendor's advice. The evidence is weak: a [2026 preprint](https://arxiv.org/html/2603.12123v2) found no clear gain over one review in the same session |
+| 3 | Change the pay rules in our code: again each change relies on the ones before, and a missed mistake is costly | **C** a separate checker | A second run, and remarks that are not all right | [Claude Code: best practices](https://code.claude.com/docs/en/best-practices), only as a vendor's advice. The evidence is weak: a [2026 preprint](https://arxiv.org/html/2603.12123v2) found no clear gain over one review in the same session |
 | 4 | Plan one city's launch. Helpers tried it, and their choices don't fit together | ↩ **A** one agent | It does one thing after another, within one memory | Anthropic, multi-agent research system; Why Do Multi-Agent LLM Systems Fail? |
 
-**Split:** step 2. One side reports large gains for broad reading. The other finds the gains over one agent often small, and stays with **A**.
+**Split:** step 2. One side reports large gains for broad reading. The other finds that one agent does as well with the same tokens, and stays with **A**. What speaks for the helpers is mostly time.
 
 ### 75. What may the agent do without asking a person?
 
