@@ -294,20 +294,20 @@ Checks that tell judgment from memorisation:
 - **Do you know when you are right?** How often each confidence tap was right in the last 28 days. Confidence means something when the surest taps are right at least 10 points more often than the least sure and the middle fits between them. High that is right less than 80% of the time is said.
 - **How far the course is,** and the decisions that have reached the 16-day interval.
 - **AI sessions,** once one has scores: the points of each, in the order they were done, as coaching notes, and which the learner tapped in.
-- **Days learned, and the streak.** The streak counts days learned, and a break of up to 3 days does not end it, so four days a week keep it. After a longer break the screen shows the days learned and no streak, and says nothing of what was missed.
+- **Days learned, and the streak.** A day with only a test counts as learned. The streak counts days learned, and a break of up to 3 days does not end it, so four days a week keep it. After a longer break the screen shows the days learned and no streak, and says nothing of what was missed.
 
 - **The first test and the final test,** once the final one is done: both results side by side, as right answers and not in percent, and what they say about the course.
 
 **How the two tests run** (`app/src/measuring/`, `app/src/schedule/first-test.ts` and `final-test.ts`):
 
 - **What they ask.** Both ask the same scenarios: one or more on each of the 5 controls, and some on decisions the course teaches. They are kept for the tests and never come up in the course. Two sets of questions can't be known to be equally hard, for the app collects no answers. Meeting a question twice lifts a score by itself ([Hausknecht et al. 2007](https://ecommons.cornell.edu/handle/1813/76037), its abstract), but it does so on the controls too, and only the difference is read as the course's.
-- **The first test** is offered on Today before the first episode, with what it is for and how long it takes: a minute a question. “Not now” leaves one line with a way in; “Skip it for good” leaves nothing, and can be taken back on the same screen. The choice is kept in this browser. Once the course has begun, there is only the line.
+- **The first test** is offered on Today before the first episode, with what it is for and how long it takes: a minute a question. “Not now” leaves one line with a way in; “Skip it for good”, there or on the line, leaves nothing, and can be taken back on the same screen. The choice is kept in this browser. Once the course has begun, there is only the line.
 - **It closes** a week after the first episode. Until then it no longer asks about a decision that an episode has taught, and it closes early when only questions on controls would be left.
 - **The final test** is offered once everything before the last unit is done, and opens that unit. It waits for an AI session that is due.
-- **Nothing is given away.** A card in a test says only that the answer is in. The first test's result stays closed until the final test is done, and the learner is told so. Both tests ask in one order, which is not the content's. That some questions are on decisions the course leaves out is said only with the results.
+- **Nothing is given away.** A card in a test says only that the answer is in. The first test's result stays closed until the final test is done, and the learner is told so. Both tests ask in one order, which is not the content's: a taught decision and a control in each pair of questions, in either order, so a test left halfway still has both sides. A card names its domain, but not its kind, for a first-time learner has not met the kinds. That some questions are on decisions the course leaves out is said only with the results.
 - **Leaving halfway** keeps the answers: each is in the log at once.
 - **What is compared** are the questions with an answer in both tests, and in the first one only answers from before the decision was taught. Without a first test, or with one side of it missing, the results say what can't be compared.
-- **What is claimed.** The course gets credit only when the taught decisions gained at least two whole answers more than the controls, and then as a hint, not as proof. With 5 questions a side, chance alone gives such a difference about one time in five.
+- **What is claimed.** The course gets credit only when the taught decisions gained clearly more than the controls, and then as a hint, not as proof: at least two answers with 5 questions a side, three with 10, growing with the square root, as chance does. With 5 a side, chance alone gives such a difference about one time in four or five; with 10, somewhat less often, and a real effect shows a little more easily.
 
 **Rules for changing course,** fixed in advance because four mocks for one person are noisy:
 

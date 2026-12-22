@@ -19,7 +19,7 @@ const results = (first: Sides, final: Sides, whole = final): TestResults => ({
 const wordsOf = (one: TestResults) => testsFigure(one).meaning.join(' ');
 
 const TO_THE_COURSE = 'points to the course';
-const CANT_TELL = 'too much alike';
+const CANT_TELL = 'too small to tell from chance';
 
 describe('what both tests say', () => {
   it('tells how each side moved, in answers and not in percent', () => {
@@ -46,7 +46,7 @@ describe('what both tests say', () => {
     expect(wordsOf(results(sides(1, 1), sides(4, 4)))).toContain(CANT_TELL);
   });
 
-  it('takes two whole answers, of the smaller side, and is still called a hint', () => {
+  it('takes two whole answers of five, of the smaller side, and is still called a hint', () => {
     const two = wordsOf(results(sides(1, 1), sides(3, 1)));
     expect(two).toContain(TO_THE_COURSE);
     expect(two).toContain('a hint, not as proof');
@@ -57,12 +57,55 @@ describe('what both tests say', () => {
   });
 
   it('a difference of just two answers counts, whatever fractions make of it', () => {
-    for (let answers = 3; answers <= 15; answers++) {
+    for (let answers = 3; answers <= 5; answers++) {
       for (let from = 0; from + 2 <= answers; from += 0.5) {
         const text = wordsOf(results(sides(from, 1, answers), sides(from + 2, 1, answers)));
         expect(text, `${from} of ${answers}`).toContain(TO_THE_COURSE);
       }
     }
+  });
+
+  it('fewer than five questions a side don’t lower the bar under two answers', () => {
+    expect(wordsOf(results(sides(0, 1, 2), sides(1.5, 1, 2)))).toContain(CANT_TELL);
+    expect(wordsOf(results(sides(0, 1, 1), sides(1, 1, 1)))).toContain(CANT_TELL);
+  });
+
+  it('more questions make it wrong no more often: how likely it credits a course that adds nothing', () => {
+    /** How likely `right` of `n` answers are right, each with the chance `p`. */
+    const chance = (right: number, n: number, p: number) => {
+      let ways = 1;
+      for (let i = 1; i <= right; i++) ways = (ways * (n - right + i)) / i;
+      return ways * p ** right * (1 - p) ** (n - right);
+    };
+    /** 40% right at first and 50% at the end, on both sides. */
+    const wrongly = (n: number) => {
+      const counts = Array.from({ length: n + 1 }, (_, i) => i);
+      let sum = 0;
+      for (const taught of counts) {
+        for (const controls of counts) {
+          for (const lastTaught of counts) {
+            for (const lastControls of counts) {
+              const one = results(sides(taught, controls, n), sides(lastTaught, lastControls, n));
+              if (!wordsOf(one).includes(TO_THE_COURSE)) continue;
+              sum +=
+                chance(taught, n, 0.4) *
+                chance(controls, n, 0.4) *
+                chance(lastTaught, n, 0.5) *
+                chance(lastControls, n, 0.5);
+            }
+          }
+        }
+      }
+      return sum;
+    };
+    const five = wrongly(5);
+    expect(five).toBeCloseTo(0.25, 1);
+    for (const more of [6, 8, 10]) expect(wrongly(more), `${more} a side`).toBeLessThan(five);
+  });
+
+  it('the note under it claims no more than the sentence over it', () => {
+    const { about } = testsFigure(results(sides(1, 1), sides(1, 1)));
+    expect(about).toContain('can come from the course, or from chance');
   });
 
   it('does not credit the course with a gain that was none', () => {

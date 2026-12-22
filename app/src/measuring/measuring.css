@@ -21,7 +21,6 @@
 }
 
 /* It takes the focus in place of the button that was pressed. */
-.test-line:focus,
 .test-line p:focus {
   outline: none;
 }
@@ -30,13 +29,30 @@
   margin: 0 0 var(--space-2);
 }
 
-/* On a line of its own: its height would push the words around it apart. */
-.test-line a {
+.test-line .ways {
   display: flex;
-  width: fit-content;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+  margin: 0;
+}
+
+/* Both as links: calmer than two buttons over the day's own. */
+.test-line .ways > * {
+  display: flex;
   align-items: center;
   min-height: var(--touch);
+  border: 0;
+  background: none;
+  padding: 0;
   color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.test-line .ways > *:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 .test-end:focus {

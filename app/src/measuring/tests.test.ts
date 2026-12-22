@@ -30,9 +30,24 @@ it('both tests ask in the same order, which is not the list’s, so a list with 
   expect([...first].sort()).toEqual([...ids].sort());
   expect(first).toEqual(final);
   expect(now('first', new Learner(courseWith([...ids].reverse()), START)).left).toEqual(first);
-  const isControl = first.map((id) => Number(id.slice(3)) >= 90);
-  expect(new Set(isControl.slice(0, 5)).size).toBe(2);
-  expect(new Set(isControl.slice(5)).size).toBe(2);
+});
+
+const isControl = (id: string) => Number(id.slice(3)) >= 90;
+
+it('left after any two questions, a test has as many answers on both sides, while both last', () => {
+  const all = now('first', new Learner(deck, START)).left;
+  for (let count = 2; count <= all.length; count += 2) {
+    expect(all.slice(0, count).filter(isControl), `after ${count}`).toHaveLength(count / 2);
+  }
+  // With more on one side, the rest comes last.
+  const uneven = now('first', new Learner(courseWith(ids.slice(0, 7)), START)).left;
+  expect(uneven.slice(0, 4).filter(isControl)).toHaveLength(2);
+  expect(uneven).toHaveLength(7);
+});
+
+it('the two sides do not simply take turns, which somebody could notice', () => {
+  const sides = now('first', new Learner(deck, START)).left.map(isControl);
+  expect(sides.some((one, i) => i > 0 && one === sides[i - 1])).toBe(true);
 });
 
 it('the final test is not open before every earlier episode is done', () => {

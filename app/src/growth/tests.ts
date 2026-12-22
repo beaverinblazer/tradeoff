@@ -2,8 +2,11 @@
 // figures.ts. With so few questions, chance can do a lot, so the words claim little.
 import type { TestResults, Sides, Tally } from '../schedule/figures.ts';
 
-/** Whole answers by which one side must move more than the other before it means anything. */
-const TELLS = 2;
+/**
+ * By how many answers one side must move more than the other before it means anything: two of five,
+ * and more of more questions, for chance swings wider with them, by the square root.
+ */
+const tells = (questions: number) => 2 * Math.sqrt(Math.max(questions, 5) / 5);
 /** From this share on, there was little left to gain. */
 const NEARLY_ALL = 0.9;
 
@@ -40,9 +43,10 @@ function verdict(first: Sides, final: Sides): string {
   const share = ({ accuracy }: Tally) => accuracy ?? 0;
   const gain = share(final.taught) - share(first.taught);
   const beyond = gain - (share(final.controls) - share(first.controls));
-  const inAnswers = beyond * Math.min(first.taught.answers, first.controls.answers);
+  const questions = Math.min(first.taught.answers, first.controls.answers);
+  const inAnswers = beyond * questions;
   // Shares are fractions, so a difference of just two answers may come out a hair less.
-  const reaches = (answers: number) => answers >= TELLS - 1e-9;
+  const reaches = (answers: number) => answers >= tells(questions) - 1e-9;
   if (reaches(inAnswers)) {
     return gain > 0
       ? `You gained more on what the course taught, and that difference points to the course. ${HINT}`
@@ -53,7 +57,7 @@ function verdict(first: Sides, final: Sides): string {
   }
   return share(first.taught) >= NEARLY_ALL
     ? 'You had nearly all of the taught ones right before the course, so there was little left for these tests to show.'
-    : 'The two moved too much alike to tell the course’s part from chance.';
+    : 'The difference between the two is too small to tell from chance.';
 }
 
 const moved = (first: Tally, final: Tally) =>
@@ -111,6 +115,6 @@ export function testsFigure(results: TestResults): TestsFigure {
     ].filter(({ bars }) => bars.some(({ of }) => of > 0)),
     meaning: meaningOf(results),
     about:
-      'Some of the questions were about decisions that the course leaves to its last unit. What you gain on those comes from elsewhere: from your work, from practice in general, or from meeting a question twice. What you gain on the taught ones beyond that is the course’s. A partly right answer counts as half.',
+      'Some of the questions were about decisions that the course leaves to its last unit. What you gain on those comes from elsewhere: from your work, from practice in general, or from meeting a question twice. What you gain on the taught ones beyond that can come from the course, or from chance. A partly right answer counts as half.',
   };
 }

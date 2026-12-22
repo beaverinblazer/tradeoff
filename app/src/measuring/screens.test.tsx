@@ -121,7 +121,7 @@ describe('the offer of the first test', () => {
     await open();
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
     const line = () => screen.getByRole('link', { name: 'Take it: 7 questions' });
-    expect(line().closest('p')).toBe(document.activeElement);
+    expect(line().closest('.test-line')?.contains(document.activeElement)).toBe(true);
     await close();
     await open();
     expect(screen.queryByRole('heading', { name: OFFER })).toBeNull();
@@ -144,6 +144,16 @@ describe('the offer of the first test', () => {
       await open();
       expect(page()).not.toMatch(/first test|skipped/i);
     }
+  });
+
+  it('put off, it can still be skipped for good', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Skip it for good' }));
+    expect(document.activeElement?.textContent).toContain('Skipped for good');
+    await close();
+    await open();
+    expect(page()).not.toMatch(/first test|skipped/i);
   });
 
   it('is only one line once the course has begun, and gone after the first week', async () => {
@@ -178,6 +188,9 @@ describe('a test', () => {
       expect(document.querySelector('.feedback h3')?.textContent).toBe('Your answer is in');
       expect(page()).not.toMatch(/Right|Wrong|Partly|Ask why|Source/);
       expect(document.querySelector('mark')).toBeNull();
+      // The kinds have names that nobody knows before the course.
+      expect(document.querySelector('.about')?.textContent).not.toMatch(/Fork|Shift|Price/);
+      expect(document.querySelector('.about')?.textContent).not.toBe('');
       expect(answersIn('week-zero-test')).toHaveLength(i + 1);
       press('Enter');
     }

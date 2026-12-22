@@ -17,12 +17,27 @@ export interface TestNow {
   left: readonly string[];
 }
 
-/** The same order in both tests, whoever listed the questions how: a list may have the controls last. */
-const inTestOrder = (ids: readonly string[]) =>
-  shuffled(
-    ids.map((id) => ({ id })),
-    'the two tests',
-  ).map(({ id }) => id);
+const SEED = 'the two tests';
+
+/**
+ * One order for both tests, which ask the same: pairs of a taught decision and a control, each pair
+ * in either order. So a test left halfway has about as many answers on both sides to compare, and
+ * nothing in the order tells the sides apart. What one side has more comes last.
+ */
+function orderOf({ firstTest, controls }: Deck): string[] {
+  const side = (isControl: boolean) =>
+    shuffled(
+      firstTest
+        .filter(({ topic }) => controls.has(topic) === isControl)
+        .map(({ scenario }) => ({ id: scenario })),
+      SEED,
+    );
+  const [taught, untaught] = [side(false), side(true)];
+  return Array.from({ length: Math.max(taught.length, untaught.length) }, (_, i) => {
+    const pair = [taught[i], untaught[i]].filter((one) => one !== undefined);
+    return shuffled(pair, `${SEED} ${i}`).map(({ id }) => id);
+  }).flat();
+}
 
 export function testNow(
   which: Which,
@@ -31,13 +46,14 @@ export function testNow(
   today: LocalDay,
   putOff: PutOff,
 ): TestNow {
+  const inOrder = (ids: readonly string[]) => orderOf(deck).filter((id) => ids.includes(id));
   if (which === 'first') {
     const { answered, left } = firstTestOf(deck, history, today);
-    return { answered: answered.length, left: inTestOrder(left) };
+    return { answered: answered.length, left: inOrder(left) };
   }
   return {
     answered: deck.finalTest.length - finalTestLeft(deck, history).length,
-    left: inTestOrder(planDay(deck, history, today, putOff).finalTest),
+    left: inOrder(planDay(deck, history, today, putOff).finalTest),
   };
 }
 

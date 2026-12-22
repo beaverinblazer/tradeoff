@@ -5,7 +5,7 @@ import type { Answer } from '../schedule/history.ts';
 import { Asked } from './Asked.tsx';
 import { feedbackOf } from './feedback.ts';
 import { type Given, grade } from './grade.ts';
-import type { Library } from './library.ts';
+import { type Library, domainName } from './library.ts';
 import { questionOf } from './question.ts';
 
 export interface CardProps {
@@ -23,6 +23,10 @@ export interface CardProps {
   before?: Given | undefined;
 }
 
+/** All a test says of a card: the names of the kinds are the course's, and not met before it. */
+const domainOf = (scenario: Scenario, library: Library) =>
+  scenario.card === 'compare' ? 'Two cases' : domainName(scenario.domain, library);
+
 /** A new scenario is a new card: nothing of the last one stays. */
 export const Card = ({
   scenario,
@@ -35,7 +39,11 @@ export const Card = ({
 }: CardProps) => (
   <Asked
     key={scenario.id}
-    question={questionOf(scenario, library)}
+    question={
+      hidesAnswer
+        ? { ...questionOf(scenario, library), about: domainOf(scenario, library) }
+        : questionOf(scenario, library)
+    }
     feedbackOf={(given) => (hidesAnswer ? undefined : feedbackOf(scenario, given, library))}
     asksConfidence
     before={before}

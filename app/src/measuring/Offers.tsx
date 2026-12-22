@@ -70,12 +70,24 @@ export function FirstTestOffer(props: OfferProps) {
   // Once the course has begun, it has been said.
   if (choice === 'later' || history.episodes.length > 0) {
     return (
-      <p class="test-line" ref={status} tabIndex={-1}>
-        The first test is open until the end of your first week.
-        <a href="#/test/first">
-          {answered > 0 ? 'Go on with it' : 'Take it'}: {counted(left.length, 'question')}
-        </a>
-      </p>
+      <div class="test-line">
+        <p ref={status} tabIndex={-1}>
+          The first test is open until the end of your first week.
+        </p>
+        <p class="ways">
+          <a href="#/test/first">
+            {answered > 0 ? 'Go on with it' : 'Take it'}: {counted(left.length, 'question')}
+          </a>
+          <button
+            type="button"
+            onClick={() => {
+              choose('never');
+            }}
+          >
+            Skip it for good
+          </button>
+        </p>
+      </div>
     );
   }
   return (

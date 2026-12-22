@@ -56,7 +56,7 @@ function Test({ which, content, store }: TestProps) {
   const [next] = left;
   if (next === undefined) {
     const isDone =
-      which === 'first' ? answered > 0 : isFinalTestOver(deck, store.state.history, today);
+      answered > 0 && (which === 'first' || isFinalTestOver(deck, store.state.history, today));
     if (!isDone) return <Closed which={which} />;
     return (
       <End title={`${NAMES[which]}: done`}>
