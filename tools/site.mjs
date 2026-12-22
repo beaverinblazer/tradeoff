@@ -10,6 +10,8 @@ const DEVICE_TEST = 'device-test/index.html';
 // source map or a test file left in app/public, is refused.
 export const ALLOWED = [
   /^index\.html$/,
+  // The commit the build was made from, written by the deploy.
+  /^version\.txt$/,
   /^device-test\/index\.html$/,
   // Bundled assets, named by their contents.
   /^assets\/[\w.-]+-[\w-]{8}\.(js|css)$/,
