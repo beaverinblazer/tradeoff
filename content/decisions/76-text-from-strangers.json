@@ -127,6 +127,10 @@
     {
       "decision": 75,
       "why": "That one asks what the agent may do by itself. Here somebody tries to talk it into something. A limit that a system enforces still holds when the agent has been fooled."
+    },
+    {
+      "decision": 77,
+      "why": "That one asks what stays with the agent after the conversation. If a stranger’s text gets into its notes, it goes on steering for weeks, so the wall that you build here must stand in front of the notes too."
     }
   ],
   "keepInMind": [

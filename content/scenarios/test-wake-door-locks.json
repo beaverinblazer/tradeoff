@@ -3,33 +3,33 @@
   "card": "fork",
   "decision": 38,
   "domain": "stays",
-  "text": "14,000 holiday homes have a lock that opens with a code. To check a code, the locks use a certificate, and every year it has to be renewed. Tonight at 23:10 a program finds out that it ends at 07:00. After that, no code opens any door. To renew it takes somebody twenty minutes. The first people come to the office at eight. Tonight everything works, and no guest has noticed anything. Between seven and eight in the morning, about 300 guests come back from the baker’s.",
+  "text": "14,000 holiday homes have a lock that opens with a code. The locks use a certificate, and once a year somebody has to renew it, which takes twenty minutes. At ten past two in the night, a program finds out that it ends in nine days. After that, no code opens any door. The office is open every day from eight on. Two years ago, the same news stood in a list that nobody read, and one Saturday 300 guests stood in front of their doors. “This time the phone has to ring,” says somebody.",
   "reasons": [
     {
-      "id": "sure-and-soon",
-      "text": "It will surely go wrong before eight, and it can still be stopped"
+      "id": "nine-days",
+      "text": "There are nine days, and it takes twenty minutes on any of them"
     },
     {
-      "id": "nobody-notices",
-      "text": "No guest notices anything now, so nobody has to get up"
+      "id": "list-unread",
+      "text": "It will surely go wrong, and last time a list was not enough to stop it"
     },
     {
-      "id": "guests-outside",
-      "text": "A person should get up when guests stand in front of a closed door, and not sooner"
+      "id": "guests-notice",
+      "text": "The phone should ring when guests can’t open their doors, and for nothing else"
     }
   ],
   "key": {
-    "answer": "B",
-    "why": "This isn’t a feeling, it is a time on a clock: at seven it is over, and the office opens at eight. Twenty minutes of work tonight save 300 people with warm rolls in front of closed doors. If one waits until the first guest rings, it is too late for the others. An hour of sleep is the price. The next certificate should be renewed weeks before, by a program, in daylight.",
-    "cost": "Somebody gets up in the night although nothing hurts yet.",
-    "whatFlips": "If it ended at noon, a note for the morning would be enough.",
-    "reason": "sure-and-soon",
-    "decidedBy": ["it ends at 07:00", "The first people come to the office at eight"],
-    "runs": ["B", "B", "B"],
+    "answer": "C",
+    "why": "It is certain, and it is bad. But it isn’t soon: on nine mornings somebody will be there who has twenty minutes. Whoever is woken at ten past two does the same thing as at ten past eight, only worse. What went wrong two years ago was not the hour. It was a list without a name on it. So the note needs somebody it belongs to and a day by which it is done. If it is still open two days before the end, then the phone may ring.",
+    "cost": "A note can be forgotten, so something must look whether it has been done.",
+    "whatFlips": "If the program noticed it only at midnight, and the certificate ended at seven in the morning, somebody would have to get up.",
+    "reason": "nine-days",
+    "decidedBy": ["it ends in nine days", "The office is open every day from eight on"],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "sre-monitoring",
-        "for": "Wake people for what users feel, and for a cause only if it is certain and close"
+        "for": "Wake people only for what is urgent and needs them now"
       },
       {
         "source": "sre-alerting-on-slos",

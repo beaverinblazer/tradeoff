@@ -5,10 +5,10 @@
   "domain": "energy",
   "option": "B",
   "text": "A company cleans the solar panels on sixty roofs, in five countries. People from the town come up on the first Monday of each month at nine, when the caretaker opens the roof. For each roof the plan holds nine o’clock and the town.",
-  "newFact": "From May on, robots do it at night, without a caretaker. One van of water serves them all from afar: the next robot starts when the one before has finished, across all five countries.",
+  "newFact": "From May on, robots do it on 25 of the sixty roofs, at night and without a caretaker. They hang on one another: the next one starts when the one before has finished, across all five countries.",
   "key": {
     "answer": "less",
-    "why": "Nine o’clock and the town were right because a person with a key stood there. Now nobody comes, and no door is opened. What counts is the order: one robot after the other, on one line of time across five countries. For that, each start is one moment. What is left for the clock of a town is the edge of the night: no robot should still be at work when people come to the office there.",
+    "why": "On 35 roofs nothing has changed: a person comes at nine by the clock of the town, and a caretaker opens. On the other 25 no door is opened, and what counts is the order: one robot after the other, on one line of time across five countries. There each start is one moment, and it is known only when the robot before has finished. So the plan still fits more than half of the roofs, and the others need something else.",
     "runs": ["less", "less", "less"],
     "sources": [
       {

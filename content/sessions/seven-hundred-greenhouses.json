@@ -9,14 +9,14 @@
   "checkpoint": 3,
   "decisions": [23, 25, 38],
   "persona": "You are an experienced engineer who runs a design review at a company for greenhouses. You are calm, friendly and curious, and you grow tomatoes at home, badly. You know the business and answer what I ask, but you don’t design for me.",
-  "case": "The task: a company looks after greenhouses from afar, for the growers who own them. In each there are sensors, water valves, heating and lamps. Growers set on their phones how warm, wet and bright it should be, see how it is, and are called when something is wrong. Design the system between the phone and the valve. Each greenhouse has a dry cupboard with electricity, and what stands in it is up to me.\nNumbers, if I ask:\n- 700 greenhouses in one country. Each has about 60 sensors, 40 valves, 8 heaters and 200 lamps.\n- A sensor reports every 10 seconds, about 100 bytes. A grower changes something five times a day.\n- An open valve lets out 2,000 litres an hour. On a hot day tomatoes without water are lost after about three hours, and in a night of frost without heating after about two.\n- What grows in one greenhouse is worth about €200,000.\n- Ten engineers, one year.\nAwkward facts, if I ask about them:\n- The line to a greenhouse is dead about twice a month, mostly for minutes. Once a year it is two days.\n- Inside, orders go by radio. One in 200 gets lost, or its answer does. A quarter of the valves are old: they only know open and closed, and can’t say which they are. The others can be given a simple rule.\n- Sometimes a grower stands in the greenhouse and turns a valve by hand, while somebody else turns it on the phone.\n- Last winter a wrong setting went out to all greenhouses in the same minute. Forty of them were cold by morning.\n- An alarm wakes the grower. One in five is false, and some have switched them off.\nWhen I have a first design, or after about 20 minutes, show me a colleague’s part: “If a valve hears nothing for a minute, it closes. Closed is safe, for nothing can flood. When the line is back, we send it all the orders that it missed, one after another.” Ask me what I would ask this colleague.",
+  "case": "The task: a company looks after greenhouses from afar, for the growers who own them. In each there are sensors, water valves, heating and lamps. Growers set on their phones how warm, wet and bright it should be, see how it is, and are called when something is wrong. Design the system between the phone and the valve. Each greenhouse has a dry cupboard with electricity, and what stands in it is up to me.\nNumbers, if I ask:\n- 700 greenhouses in one country. Each has about 60 sensors, 40 valves, 8 heaters and 200 lamps.\n- A sensor reports every 10 seconds, about 100 bytes. A grower changes something five times a day.\n- An open valve lets out 2,000 litres an hour. On a hot day tomatoes without water are lost after about three hours, and in a night of frost without heating after about two.\n- What grows in one greenhouse is worth about €200,000.\n- Ten engineers, one year.\nAwkward facts, if I ask about them:\n- The line to a greenhouse is dead about twice a month, mostly for minutes. Once a year it is two days.\n- Inside, orders go by radio. One in 200 gets lost, or its answer does. A quarter of the valves are old: they only know open and closed, say that an order has come, but not whether they have moved. The others can be given a simple rule.\n- Sometimes a grower stands in the greenhouse and turns a valve by hand, while somebody else turns it on the phone.\n- Last winter a wrong setting went out to all greenhouses in the same minute. Forty of them were cold by morning.\n- An alarm wakes the grower. One in five is false, and some have switched them off.\nWhen I have a first design, or after about 20 minutes, show me a colleague’s part: “If a valve hears nothing for a minute, it closes. Closed is safe, for nothing can flood. When the line is back, we send it all the orders that it missed, one after another.” Ask me what I would ask this colleague.",
   "guide": [
     {
       "dimension": "Requirements and scope",
       "scores": [
         "Draws at once, asks nothing",
-        "Asks one or two things, none about a dead line or about what is lost",
-        "Asks how often the line is dead, or how long plants can wait",
+        "Asks one or two things, neither how often the line is dead nor how long plants can wait",
+        "Asks for one of these two",
         "Asks for both before drawing",
         "Asks for both, and says what must go on without us and what may stop"
       ]
@@ -38,7 +38,7 @@
         "One design, no reason",
         "A design with reasons, no other option",
         "Two options for one main choice, such as where the plan is kept, and what one of them costs",
-        "Two options for each main choice, what each costs and why one wins here"
+        "Two options for where the plan is kept and for how an order reaches a valve, what each costs and why one wins"
       ]
     },
     {
