@@ -1,0 +1,114 @@
+// The figures that show whether it works. Partial credit counts as half a right answer.
+import type { LocalDay } from './days.ts';
+import type { Deck } from './deck.ts';
+import {
+  type Answer,
+  Confidence,
+  type History,
+  type Part,
+  type TopicId,
+  inOrder,
+  isTest,
+} from './history.ts';
+
+export interface Tally {
+  answers: number;
+  /** From 0 to 1; undefined with no answers. */
+  accuracy: number | undefined;
+}
+
+/** From a day to a day, both included; open where one is left out. */
+export interface Period {
+  from?: LocalDay | undefined;
+  to?: LocalDay | undefined;
+}
+
+const CREDIT = { right: 1, partial: 0.5, wrong: 0 } as const;
+
+const tally = (answers: readonly Answer[]): Tally => ({
+  answers: answers.length,
+  accuracy:
+    answers.length === 0
+      ? undefined
+      : answers.reduce((sum, { result }) => sum + CREDIT[result], 0) / answers.length,
+});
+
+const isIn =
+  ({ from, to }: Period) =>
+  ({ day }: Answer) =>
+    (from === undefined || day >= from) && (to === undefined || day <= to);
+
+/**
+ * The reviews, in order, each with whether its scenario had been seen: a topic's first answer of the
+ * day, when that is a review. A later one follows the explanation, as first-day cards follow the
+ * lesson, so it says nothing about memory.
+ */
+function reviewsOf(history: History) {
+  const met = new Set<string>();
+  const answeredThatDay = new Set<string>();
+  const reviews: { answer: Answer; seen: boolean }[] = [];
+  for (const answer of inOrder(history.answers)) {
+    if (isTest(answer) || answer.card === 'defend') continue;
+    const topicAndDay = `${answer.day} ${answer.topic}`;
+    if (answer.part === 'review' && !answeredThatDay.has(topicAndDay)) {
+      reviews.push({ answer, seen: met.has(answer.scenario) });
+    }
+    answeredThatDay.add(topicAndDay);
+    met.add(answer.scenario);
+  }
+  return reviews;
+}
+
+/** How many reviews were right, of all topics or of some, such as unit 1's. */
+export const reviewAccuracy = (
+  history: History,
+  period: Period = {},
+  topics?: ReadonlySet<TopicId>,
+): Tally =>
+  tally(
+    reviewsOf(history)
+      .map(({ answer }) => answer)
+      .filter(
+        (answer) => isIn(period)(answer) && (topics === undefined || topics.has(answer.topic)),
+      ),
+  );
+
+/**
+ * The memorisation check: the period's reviews on scenarios seen before, against the same topics'
+ * reviews on scenarios never seen. Those come from the whole log up to the period's end, since a
+ * topic uses up its unseen scenarios before any comes back.
+ */
+export function seenAgainstUnseen(history: History, { from, to }: Period = {}) {
+  const reviews = reviewsOf(history);
+  const side = (isSeen: boolean, period: Period) =>
+    reviews
+      .filter(({ answer, seen }) => seen === isSeen && isIn(period)(answer))
+      .map(({ answer }) => answer);
+  const seen = side(true, { from, to });
+  const unseen = side(false, { to });
+  const both = (own: readonly Answer[], other: readonly Answer[]) => {
+    const topics = new Set(other.map(({ topic }) => topic));
+    return tally(own.filter(({ topic }) => topics.has(topic)));
+  };
+  return { seen: both(seen, unseen), unseen: both(unseen, seen) };
+}
+
+/** Whether confidence follows accuracy: how often each tap was right, over all practice. */
+export function calibration({ answers }: History, period: Period = {}): Record<Confidence, Tally> {
+  const practice = answers.filter((answer) => !isTest(answer) && isIn(period)(answer));
+  const at = (confidence: Confidence) =>
+    tally(practice.filter((answer) => answer.confidence === confidence));
+  return { low: at('low'), medium: at('medium'), high: at('high') };
+}
+
+/** The two tests, the controls apart from the decisions the course taught. */
+export function testAccuracy({ controls }: Deck, { answers }: History) {
+  const test = (part: Part) => {
+    const own = answers.filter((answer) => answer.part === part);
+    return {
+      controls: tally(own.filter(({ topic }) => controls.has(topic))),
+      taught: tally(own.filter(({ topic }) => !controls.has(topic))),
+    };
+  };
+  return { weekZero: test('week-zero-test'), final: test('final-test') };
+}

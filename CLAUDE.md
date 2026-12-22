@@ -15,8 +15,9 @@ in one go, so everything ships finished: content, tests, docs.
 - `docs/ladders/`: an outline of each decision's ladder, a few files by unit; the controls' ladders are
   apart, in `controls.md`.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
-  test page, served as it is). `tools/`: the deploy script, the site check and their tests.
-  `mise.toml` and `./tradeoff`: every command.
+  test page, served as it is; `app/preview/` has made-up examples for the dev server, not built);
+  `app/src/schedule/` decides what comes back when, as pure functions. `tools/`: the deploy script,
+  the site check and their tests. `mise.toml` and `./tradeoff`: every command.
 
 ## Hard rules
 - No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at

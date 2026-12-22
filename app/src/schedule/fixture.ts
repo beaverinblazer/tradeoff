@@ -1,0 +1,143 @@
+// FIXTURE: a small made-up course, and a learner who goes through it by day and by answer.
+import type { CardKind } from '@tradeoff/content/schema';
+import { type Content, type Deck, deckOf } from './deck.ts';
+import {
+  type Confidence,
+  type History,
+  type Result,
+  type TopicId,
+  emptyHistory,
+  recordAnswer,
+  recordEpisode,
+  recordSession,
+} from './history.ts';
+import { type PlannedCard, planDay } from './plan.ts';
+
+/** A scenario of a decision, or of a note when the topic is an id. */
+export function scenario(
+  id: string,
+  topic: TopicId,
+  kind: CardKind = 'fork',
+  domain = 'payments',
+  otherDomain = 'logistics',
+): Content['scenarios'][number] {
+  if (typeof topic === 'string') return { id, card: 'note', note: topic, domain };
+  if (kind === 'note') throw new Error('a note card belongs to a note');
+  if (kind !== 'compare') return { id, card: kind, decision: topic, domain };
+  const caseIn = (one: string) => ({ domain: one, text: 'FIXTURE' });
+  return { id, card: kind, decision: topic, cases: [caseIn(domain), caseIn(otherDomain)] };
+}
+
+/** `count` forks of a topic, each from a domain of its own: 13-1, 13-2… */
+export const forks = (topic: TopicId, count: number) =>
+  Array.from({ length: count }, (_, i) =>
+    scenario(`${topic}-${i + 1}`, topic, 'fork', `domain-${i + 1}`),
+  );
+
+export const decision = (number: number, unit = 1, confusedWith: number[] = []) => ({
+  number,
+  unit,
+  confusedWith: confusedWith.map((other) => ({ decision: other, why: 'FIXTURE' })),
+});
+
+/** An episode that teaches a decision's ladder, a note, or nothing. */
+export const episode = (id: string, place: number, teaches?: TopicId, unit = 1) => ({
+  id,
+  unit,
+  place,
+  notes: typeof teaches === 'string' ? [teaches] : [],
+  ladder: typeof teaches === 'number' ? { decision: teaches, steps: [1] } : undefined,
+});
+
+/** A course of three units, the last one the closing unit. */
+export const deckWith = ({ course, ...content }: Partial<Content>): Deck =>
+  deckOf({
+    decisions: [],
+    notes: [],
+    scenarios: [],
+    episodes: [],
+    ...content,
+    course: {
+      units: [
+        { number: 1, title: 'FIXTURE: first', kind: 'normal' },
+        { number: 2, title: 'FIXTURE: capstone', kind: 'capstone' },
+        { number: 3, title: 'FIXTURE: closing', kind: 'closing' },
+      ],
+      tests: { weekZero: [], final: [] },
+      ...course,
+    },
+  });
+
+/** An episode that is never done, so that the course is not over. */
+export const later = episode('later', 99);
+
+/** Decisions numbered from 1, each with its episode and some forks, and an episode still to come. */
+export const manyDecisions = (count: number, scenarios = 9): Deck => {
+  const numbers = Array.from({ length: count }, (_, i) => i + 1);
+  return deckWith({
+    decisions: numbers.map((number) => decision(number)),
+    scenarios: numbers.flatMap((number) => forks(number, scenarios)),
+    episodes: [...numbers.map((number) => episode(`teach-${number}`, number, number)), later],
+  });
+};
+
+/** A learner on a day. Every answer takes a minute. */
+export class Learner {
+  history: History = emptyHistory();
+  private clock = 0;
+
+  constructor(
+    readonly deck: Deck,
+    public day: string,
+  ) {}
+
+  private now() {
+    this.clock += 1;
+    return new Date(new Date(`${this.day}T09:00`).getTime() + this.clock * 60_000);
+  }
+
+  on(day: string) {
+    this.day = day;
+    this.clock = 0;
+    return this;
+  }
+
+  get plan() {
+    return planDay(this.deck, this.history, this.day);
+  }
+
+  does(...episodes: string[]) {
+    for (const id of episodes) this.history = recordEpisode(this.history, id, this.now());
+    return this;
+  }
+
+  /** Answers a card, which must be there. */
+  answers(
+    card: PlannedCard | undefined,
+    result: Result = 'right',
+    confidence: Confidence = 'medium',
+  ) {
+    if (!card) throw new Error('no card to answer');
+    this.history = recordAnswer(this.history, { ...card, result, confidence }, this.now());
+    return this;
+  }
+
+  /** Answers a review of a topic that today's plan may not hold. */
+  meets(topic: TopicId, id: string, result: Result = 'right', card: PlannedCard['card'] = 'fork') {
+    return this.answers({ topic, scenario: id, card, part: 'review' }, result);
+  }
+
+  endsSession(...weak: number[]) {
+    this.history = recordSession(this.history, 1, weak, this.now());
+    return this;
+  }
+}
+
+/** A card that must be there. */
+export function theCard(card: PlannedCard | undefined): PlannedCard {
+  if (!card) throw new Error('no such card');
+  return card;
+}
+
+export const topicsOf = (cards: readonly PlannedCard[]) => cards.map(({ topic }) => topic);
+export const scenariosOf = (cards: readonly PlannedCard[]) => cards.map((card) => card.scenario);
