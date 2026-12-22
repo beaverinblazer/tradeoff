@@ -11,7 +11,7 @@
     },
     {
       "id": "never-refused",
-      "text": "If no sale may get lost, no write may ever be refused"
+      "text": "If no sale may get lost, the database may never refuse a write, not even for half a minute"
     },
     {
       "id": "five-is-seldom",

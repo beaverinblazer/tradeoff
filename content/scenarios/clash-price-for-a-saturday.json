@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "later-is-meant",
-      "text": "The later price is nearly always the one that is meant, and asking costs more than the rest"
+      "text": "The later price is nearly always meant, and asking costs more"
     },
     {
       "id": "only-the-host",
@@ -15,7 +15,7 @@
     },
     {
       "id": "higher-is-safe",
-      "text": "With the higher of the two prices, no host loses money"
+      "text": "If the higher of the two prices is taken, no host can lose any money"
     }
   ],
   "key": {

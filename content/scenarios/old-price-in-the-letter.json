@@ -15,7 +15,7 @@
     },
     {
       "id": "wait-a-little",
-      "text": "A copy is only seconds behind, so it is enough to wait a little"
+      "text": "A copy is only some seconds behind, so it is enough if the program waits a little longer"
     }
   ],
   "key": {
