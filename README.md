@@ -36,14 +36,18 @@ sigstore, so the first pnpm install fails its attestation check. Don't turn veri
 | `dev` | The dev server with reload, at <http://localhost:5173> |
 | `build`, `preview` | Builds the app into `app/dist`; serves the build |
 | `format` | Rewrites files in Prettier's format |
-| `lint`, `types`, `test` | ESLint and Prettier's check (no `any`); TypeScript; the app's and the tools' tests |
-| `check` | Everything: lint, types, tests, HTML validation, a build with its site check and a secrets scan, the independent parts at the same time (about 5 seconds) |
+| `lint`, `types`, `test` | ESLint and Prettier's check (no `any`); TypeScript; the app's, the tools' and the content check's tests |
+| `check:content` | Refuses content that must not ship, with the file and the reason ([`content/README.md`](content/README.md)) |
+| `check` | Everything: lint, types, tests, HTML validation, the content check, a build with its site check and a secrets scan, the independent parts at the same time (about 5 seconds) |
 | `exec <command>` | A one-off command with the pinned tools: `./tradeoff exec pnpm why preact` |
 | `wrangler`, `deploy` | Cloudflare's tool; publishing (below) |
 
 The app is `app/`, a pnpm workspace package: Preact, TypeScript (strict), Vite and Zod. Its
 screens are in `app/src/`, its design tokens (light and dark) in `app/src/tokens.css`. Everything in
 `app/public/` is copied into the build as it is.
+
+The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
+imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.
 
 ## Deploying
 

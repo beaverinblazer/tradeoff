@@ -5,8 +5,13 @@
     "moduleResolution": "Bundler",
     "types": ["node"],
     "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
     "noEmit": true,
     "skipLibCheck": true
   },
-  "include": ["eslint.config.ts"]
+  "include": ["eslint.config.ts", "tools"]
 }

@@ -14,7 +14,18 @@ export default defineConfig(
     },
   },
   {
-    // tools/ is plain Node scripts: no type information, and Node's globals are known.
+    rules: {
+      // A number in a message reads as it is written.
+      '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+      // Node's test() runs by itself; its promise is for nesting tests.
+      '@typescript-eslint/no-floating-promises': [
+        'error',
+        { allowForKnownSafeCalls: [{ from: 'package', name: 'test', package: 'node:test' }] },
+      ],
+    },
+  },
+  {
+    // tools/*.mjs is plain Node: no type information, and Node's globals are known.
     files: ['**/*.mjs'],
     extends: [tseslint.configs.disableTypeChecked],
     rules: { 'no-undef': 'off' },

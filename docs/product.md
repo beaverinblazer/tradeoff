@@ -286,7 +286,7 @@ A clickable link back was considered and rejected:
 **How it is built:**
 
 - **App:** Preact and TypeScript, an installable offline web app, with Redel's tooling, tests, scheduler, progress store, and export and import with merge.
-- **Content:** JSON in the repository: decisions, scenarios with answer keys, ladders, episodes, concept notes, diagrams, session prompts and sources, checked automatically before each release.
+- **Content:** JSON in the repository: decisions, scenarios with answer keys, ladders, episodes, concept notes, diagrams, session prompts and sources, checked automatically before each release (`content/README.md`).
 - **Diagrams:** SVG drawn from the content data, with tappable parts.
 - **Hosting:** Cloudflare Pages, one domain, deployed with one command, as in Redel.
 

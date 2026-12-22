@@ -50,13 +50,33 @@ run = "pnpm exec html-validate app/index.html app/public"
 description = "Rewrites files in Prettier's format"
 run = "pnpm exec prettier --write ."
 
+[tasks."lint:code"]
+description = "ESLint: strict, type-aware, no warnings, no any"
+run = "pnpm exec eslint . --max-warnings 0"
+
+[tasks."lint:format"]
+description = "Prettier's check"
+run = "pnpm exec prettier --check ."
+
 [tasks.lint]
-description = "ESLint (strict, type-aware, no warnings, no any) and Prettier's check"
-run = ["pnpm exec eslint . --max-warnings 0", "pnpm exec prettier --check ."]
+description = "ESLint and Prettier's check, at the same time"
+run = [{ tasks = ["lint:code", "lint:format"] }]
+
+[tasks."types:app"]
+description = "TypeScript over the app"
+run = "pnpm --filter @tradeoff/app typecheck"
+
+[tasks."types:content"]
+description = "TypeScript over the content schemas"
+run = "pnpm exec tsc -p content/tsconfig.json"
+
+[tasks."types:tools"]
+description = "TypeScript over the tools and the tooling files"
+run = "pnpm exec tsc -p tsconfig.json"
 
 [tasks.types]
-description = "TypeScript over the app and the tooling files"
-run = ["pnpm --filter @tradeoff/app typecheck", "pnpm exec tsc -p tsconfig.json"]
+description = "TypeScript over everything, its parts at the same time"
+run = [{ tasks = ["types:app", "types:content", "types:tools"] }]
 
 [tasks."test:app"]
 description = "Vitest over the app"
@@ -66,9 +86,17 @@ run = "pnpm --filter @tradeoff/app test"
 description = "The tools' tests: the deploy script, the site check, the device test page, the linter"
 run = "node --test tools/*.test.mjs"
 
+[tasks."test:content"]
+description = "The content check's own tests: a test for each rule, on a made-up course"
+run = "node --test tools/content/*.test.ts"
+
 [tasks.test]
-description = "Every unit test, the app's and the tools', at the same time"
-run = [{ tasks = ["test:app", "test:tools"] }]
+description = "Every unit test, the app's, the tools' and the content check's, at the same time"
+run = [{ tasks = ["test:app", "test:tools", "test:content"] }]
+
+[tasks."check:content"]
+description = "Refuses content that must not ship, with the file and the reason"
+run = "node tools/check-content.ts"
 
 [tasks."check:secrets"]
 description = "gitleaks over the history HEAD holds: a secret in any commit fails"
@@ -79,7 +107,7 @@ run = "gitleaks git --redact --verbose --no-banner --log-opts='--full-history HE
 description = "Every check: the independent ones run at the same time"
 run = [
   { task = "install" },
-  { tasks = ["lint", "types", "test", "check:html", "check:built", "check:secrets"] },
+  { tasks = ["lint", "types", "test", "check:html", "check:content", "check:built", "check:secrets"] },
 ]
 
 # The Cloudflare Pages project: the site is https://<project>.pages.dev
