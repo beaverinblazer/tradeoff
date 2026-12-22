@@ -15,7 +15,7 @@ let store: ProgressStore;
 async function open(hash: string) {
   store = new ProgressStore();
   location.hash = hash;
-  render(<App store={store} />);
+  render(<App store={store} content={Promise.resolve(undefined)} />);
   await store.load();
 }
 

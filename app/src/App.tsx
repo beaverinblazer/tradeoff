@@ -1,21 +1,31 @@
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { CourseGate } from './content/CourseGate';
+import type { Content } from './content/content';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
 import { routeFromHash } from './routes';
 
-function Today() {
-  return (
-    <>
-      <h1>Today</h1>
-      <p class="empty">Your decisions for today will appear here.</p>
-    </>
-  );
+interface ScreenProps {
+  store: ProgressStore;
+  /** The course, once it has loaded; a screen that needs it goes inside a CourseGate. */
+  content: Promise<Content | undefined>;
 }
 
-const screens: Record<Route, (props: { store: ProgressStore }) => JSX.Element> = {
+const Today = ({ content }: ScreenProps) => (
+  <CourseGate content={content} title="Today">
+    {() => (
+      <>
+        <h1>Today</h1>
+        <p class="empty">Your decisions for today will appear here.</p>
+      </>
+    )}
+  </CourseGate>
+);
+
+const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   today: Today,
   backup: Backup,
 };
@@ -37,7 +47,7 @@ function useRoute(onChange: () => void): Route {
 }
 
 /** The shell: the name, the messages about progress, and the screen the hash names. */
-export function App({ store }: { store: ProgressStore }) {
+export function App({ store, content }: ScreenProps) {
   useEffect(() => guardUnsaved(store), [store]);
   const main = useRef<HTMLElement>(null);
   // The keyboard and a screen reader start at the new screen, and it shows from its top.
@@ -61,7 +71,7 @@ export function App({ store }: { store: ProgressStore }) {
       </header>
       <main class="screen" ref={main} tabIndex={-1}>
         <Notices store={store} onBackup={route === 'backup'} />
-        <Screen store={store} />
+        <Screen store={store} content={content} />
       </main>
     </div>
   );

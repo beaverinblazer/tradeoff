@@ -77,3 +77,10 @@ test('a stray file anywhere in the build is refused, each by name', () => {
     );
   }
 });
+
+test('made-up content in the app is refused', () => {
+  const built = site({ ...good, 'assets/files-DZnCfw3m.js': 'var a="FIXTURE: a shop"' });
+  assert.deepEqual(siteProblems(built, publicDir), [
+    'assets/files-DZnCfw3m.js holds made-up content, which is only for tests and the dev server',
+  ]);
+});

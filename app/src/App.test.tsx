@@ -5,6 +5,7 @@ import { ProgressStore } from './progress/store';
 import { routeFromHash } from './routes';
 
 const store = new ProgressStore();
+const none = Promise.resolve(undefined);
 
 afterEach(() => {
   cleanup();
@@ -14,14 +15,14 @@ afterEach(() => {
 
 describe('app shell', () => {
   it('shows the name and a Today screen with its heading', () => {
-    render(<App store={store} />);
+    render(<App store={store} content={none} />);
     expect(screen.getByRole('link', { name: 'Tradeoff' })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Today');
   });
 
   it('follows the hash to another screen, from its top, and the focus goes with it', async () => {
     const scroll = vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
-    render(<App store={store} />);
+    render(<App store={store} content={none} />);
     location.hash = '#/backup';
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Back up');

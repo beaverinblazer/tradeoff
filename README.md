@@ -66,6 +66,14 @@ with its id, as in `cards.html#fixture-ask`.
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.
 
+`app/src/content/` is the one place the app gets the course from. `loadContent()` fetches it in a
+chunk of its own, after the shell is drawn, and reads every item with its schema. `App` hands the
+promise to each screen; one that needs the course goes inside a `CourseGate`, which says so while it
+loads, when `content/` is still empty and when loading failed. What it gives, a `Content`, is also
+the scheduler's content and the cards' `library`. `fixture.ts` there is a small made-up course that
+passes the content check, for tests and preview pages; the site check refuses a build with any made-up
+text in it.
+
 ## Deploying
 
 The site is the Cloudflare Pages project `tradeoffapp` (direct upload, not connected to GitHub).

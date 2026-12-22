@@ -19,7 +19,7 @@ in one go, so everything ships finished: content, tests, docs.
   unit; its README has the company's numbers over time, which every episode must fit.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
   test page, served as it is; `app/preview/` has made-up examples for the dev server, not built);
-  `app/src/schedule/` decides what comes back when, as pure functions; `app/src/cards/` has the card
+  `app/src/content/` loads the course, for every screen; `app/src/schedule/` decides what comes back when, as pure functions; `app/src/cards/` has the card
   screens and their grading; `app/src/progress/` saves, exports and imports the learner's log, and
   only ever adds to it. `tools/`: the deploy script, the site check and their tests. `mise.toml` and
   `./tradeoff`: every command.
