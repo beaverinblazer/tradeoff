@@ -1,0 +1,7 @@
+{
+  "id": "aws-what-to-back-up",
+  "title": "AWS Well-Architected: Identify and back up all data that needs to be backed up",
+  "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp01.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

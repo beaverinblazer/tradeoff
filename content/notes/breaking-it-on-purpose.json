@@ -1,0 +1,17 @@
+{
+  "id": "breaking-it-on-purpose",
+  "area": "running-it",
+  "title": "Breaking it on purpose",
+  "text": "Every system has something that is said to help on a bad day: a second machine, a backup, a plan on paper. If nobody has ever tried it, you don’t know if it works. So try it, on a day that you choose.\nFirst write down what normal looks like, in numbers, and what you expect to happen. Then break one thing. Begin small, with few people affected, and have a way to stop at once. If all goes well, you know something you only hoped before. If it doesn’t, you have found it at ten in the morning, with everybody awake.",
+  "decisions": [45],
+  "sources": [
+    {
+      "source": "principles-of-chaos",
+      "for": "Say what normal looks like, expect it to stay so, cause a real kind of trouble, and keep the harm small"
+    },
+    {
+      "source": "aws-test-restores",
+      "for": "Only bringing data back shows whether it works and how long it takes"
+    }
+  ]
+}

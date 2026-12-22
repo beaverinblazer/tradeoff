@@ -390,7 +390,7 @@ One caution on the two tests that ran: the same model family wrote the material,
 
 1. **The course map**: the units, about 80 decisions with their ladders, the scenario domains, the 5 untrained decisions, and the story outline. A separate reviewer checks that no topic is missing; you see the outline, but do not have to judge the topics.
 2. **The engine:** content format and its check (including the give-away check), decision scheduler, the card and exercise screens, diagram renderer, the session prompts, and the result-code box.
-3. **Sample:** four units from different areas, one of them AI, with their scenarios, cards and one boss fight. You use it for 5 days; then formats and difficulty are fixed.
+3. **Sample:** nine episodes from four units, one of them on AI: 1.1 to 1.3, 3.3 and 3.4, 8.6, and 18.1, 18.2 and 18.4. They come with the whole ladders, pages and cards of their five decisions, the week-0 test, a challenge drill and a boss fight. Four whole units would be about 30 episodes and 200 cards, a quarter of the course, and a 5-day trial meets fewer than ten episodes: most of it would be written before anybody has tried the format. The sample stays in the course. You use it for 5 days; then formats and difficulty are fixed.
 4. **Week-0 mock review** during the sample week, to set your baseline.
 5. **All the content,** in batches, each checked against its sources, with answer keys from three independent runs and the give-away check.
 6. **Public release** on Cloudflare, on one domain.

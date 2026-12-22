@@ -1,0 +1,32 @@
+{
+  "id": "share-six-machines",
+  "card": "note",
+  "note": "how-machines-share",
+  "domain": "energy",
+  "text": "The readings of 3 million meters are divided over six machines, half a million on each. No machine can see the disk of another, and there are no copies. One of the six dies.",
+  "choices": [
+    {
+      "id": "one-sixth-gone",
+      "text": "One meter in six has no answer until that machine is back"
+    },
+    {
+      "id": "others-take-over",
+      "text": "The other five take over its meters as soon as they notice"
+    },
+    {
+      "id": "all-gone",
+      "text": "No meter has an answer until that machine is back"
+    }
+  ],
+  "key": {
+    "answer": "one-sixth-gone",
+    "why": "Sharing nothing also means sharing no trouble: five machines go on as before. But they can’t take over what they don’t have, and nobody else holds the sixth part. That is why such systems usually keep a copy of each part on another machine, which this one doesn’t.",
+    "runs": ["one-sixth-gone", "one-sixth-gone", "one-sixth-gone"],
+    "sources": [
+      {
+        "source": "shared-nothing",
+        "for": "Three ways to build a system from many processors, and what each is good and bad at"
+      }
+    ]
+  }
+}

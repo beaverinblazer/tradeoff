@@ -1,0 +1,32 @@
+{
+  "id": "break-second-machine",
+  "card": "note",
+  "note": "breaking-it-on-purpose",
+  "domain": "platform",
+  "text": "If the machine that builds all programs dies, a second one takes over. So it says in the plan, and so it has said for three years. The first machine has never died.",
+  "choices": [
+    {
+      "id": "switch-it-off",
+      "text": "Switch the first one off one quiet morning, with everybody told, and watch"
+    },
+    {
+      "id": "three-good-years",
+      "text": "Leave it alone, for three years without trouble show that the plan is good"
+    },
+    {
+      "id": "read-again",
+      "text": "Read the plan again together, and correct what is out of date"
+    }
+  ],
+  "key": {
+    "answer": "switch-it-off",
+    "why": "In three years nobody has seen the second machine do its work, so the plan is a guess. Better to find out on a morning that you have chosen. Reading it again helps too, but paper can’t tell you what a machine will do.",
+    "runs": ["switch-it-off", "switch-it-off", "switch-it-off"],
+    "sources": [
+      {
+        "source": "principles-of-chaos",
+        "for": "Say what normal looks like, expect it to stay so, cause a real kind of trouble, and keep the harm small"
+      }
+    ]
+  }
+}

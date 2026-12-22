@@ -1,0 +1,40 @@
+{
+  "id": "scale-saving-tips",
+  "card": "fork",
+  "decision": 1,
+  "domain": "energy",
+  "text": "A company reads 800,000 electricity meters, and its systems have always been built for all of them. Now two people have made a page with saving tips in ten days. For eight weeks, 5,000 households will try it. If they save nothing, the page is dropped. If they do, everyone may get it, but nobody has said when.",
+  "reasons": [
+    {
+      "id": "may-be-dropped",
+      "text": "The page may be gone in eight weeks, and it took ten days to make"
+    },
+    {
+      "id": "all-the-meters",
+      "text": "The company knows exactly how many households it has"
+    },
+    {
+      "id": "success-brings-more",
+      "text": "A page that works will be shown to more people step by step"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The company is large, but this page is not. Its load is 5,000 households, and it may not live longer than eight weeks. If it works, making it again for everyone costs little compared with what the test has taught. The 800,000 meters are a fact about the company, not about this page.",
+    "cost": "If the tips work, the page must be built again before everyone can have it.",
+    "whatFlips": "A decision that all households get the page on a fixed day, whatever the test shows.",
+    "reason": "may-be-dropped",
+    "decidedBy": ["in ten days", "If they save nothing, the page is dropped"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-cost-principles",
+        "for": "Designing beyond planned growth may not pay off"
+      },
+      {
+        "source": "sacrificial-architecture",
+        "for": "Early on, being able to change matters more than being ready for a large load"
+      }
+    ]
+  }
+}

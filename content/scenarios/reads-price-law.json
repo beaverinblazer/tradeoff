@@ -1,0 +1,24 @@
+{
+  "id": "reads-price-law",
+  "card": "shift",
+  "decision": 6,
+  "domain": "stays",
+  "text": "The search page of a site for holiday homes shows a price for each home. The prices come from copies that are up to ten minutes old. If one has changed, the guest sees the new price before paying. The same few thousand homes are shown all day, and the database can’t carry the load alone.",
+  "option": "A",
+  "newFact": "From 1 June, a new law counts any price on any page as an offer. If it isn’t the price at that very moment, there is a fine.",
+  "key": {
+    "answer": "much-less",
+    "why": "Ten minutes late was fine as long as an old price did no harm. Now each one can cost a fine, and a shorter time only makes the mistake rarer. The homes are still read all day, so keeping copies still helps. But they must be changed together with the price, and not run out some time later.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "What a cache that expires saves, and what it costs"
+      },
+      {
+        "source": "aws-caching-strategies",
+        "for": "Writing to the cache with every change keeps it up to date, and also fills it with things nobody reads"
+      }
+    ]
+  }
+}

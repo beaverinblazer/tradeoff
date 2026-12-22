@@ -1,0 +1,54 @@
+{
+  "id": "sixteen-times-the-first-month",
+  "unit": 1,
+  "place": 3,
+  "title": "Sixteen times the first month",
+  "story": "A year has passed. There are 300 restaurants now and 1,600 orders a day, sixteen times as many as in the first month. The line on the chart climbs week after week, with no jumps.\n\nThe part that takes orders was last redesigned in spring, in one weekend, with a lot of pizza. Since then it has learned discounts, opening hours and tips. “Next time it won’t be a weekend,” says Marek. “Next time it will be three months.” And at lunch the machine is getting warm.",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How much room should the new design for taking orders have?",
+    "choices": [
+      {
+        "id": "today",
+        "text": "For the orders we have today"
+      },
+      {
+        "id": "ten-times",
+        "text": "For about ten times today"
+      },
+      {
+        "id": "every-country",
+        "text": "For every country we may ever open in"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "measured-and-slow",
+        "text": "The growth is in the numbers, and doing it again is slow"
+      },
+      {
+        "id": "nobody-knows",
+        "text": "Nobody can know what the next year brings"
+      },
+      {
+        "id": "only-once",
+        "text": "Building it once is cheaper than building it twice"
+      }
+    ],
+    "key": {
+      "answer": "ten-times",
+      "reason": "measured-and-slow",
+      "why": "The growth is no hope any more. It has been on the chart for a year. A design for today would be full before the next one is ready. Even at this year’s speed, ten times today lasts for about ten months. Three of them go into building it, and the other seven are enough to build the one after. And every country we may ever open in? Nobody knows which, or when. What is right for a hundred times as many orders is seldom right for today’s.",
+      "runs": ["ten-times", "ten-times", "ten-times"]
+    }
+  },
+  "ladder": {
+    "decision": 1,
+    "steps": [3, 4, 5]
+  },
+  "notes": ["how-machines-share", "simple-and-easy-to-change"]
+}

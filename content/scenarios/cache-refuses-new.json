@@ -1,0 +1,32 @@
+{
+  "id": "cache-refuses-new",
+  "card": "note",
+  "note": "what-a-full-cache-throws-away",
+  "domain": "events",
+  "text": "A ticket seller’s cache is set to throw nothing out. When it is full, it refuses whatever is new. In May it fills up with the concerts of spring. In June the summer festivals go on sale.",
+  "choices": [
+    {
+      "id": "summer-always-slow",
+      "text": "The festivals are read from the database every time"
+    },
+    {
+      "id": "spring-makes-room",
+      "text": "The spring concerts make room as soon as the festivals are asked for more often"
+    },
+    {
+      "id": "cache-breaks",
+      "text": "The whole site stops, because the cache is full"
+    }
+  ],
+  "key": {
+    "answer": "summer-always-slow",
+    "why": "The spring concerts sit in the cache, and nobody asks for them any more. The festivals find no place in it. The site still works, but the cache helps last season. If nothing is thrown out, each thing needs a date on which it leaves by itself.",
+    "runs": ["summer-always-slow", "summer-always-slow", "summer-always-slow"],
+    "sources": [
+      {
+        "source": "redis-eviction",
+        "for": "A cache has a limit, and a rule for what goes when it is reached: by last use, by how often it is used, at random, or nothing at all"
+      }
+    ]
+  }
+}

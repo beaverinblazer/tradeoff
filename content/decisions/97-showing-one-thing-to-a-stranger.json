@@ -1,0 +1,127 @@
+{
+  "number": 97,
+  "unit": 20,
+  "area": "security-and-privacy",
+  "question": "How does someone without an account get to see one thing?",
+  "options": [
+    {
+      "id": "A",
+      "name": "A long link nobody could guess, which we can switch off",
+      "winsWhen": "A leak does little harm, and it should be easy to pass on.",
+      "costs": "Whoever has it can use it. Switching it off shuts out everybody at once.",
+      "givenAwayBy": [
+        "secret link",
+        "unguessable link",
+        "long link",
+        "link nobody could guess",
+        "capability URL"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A link that also stops working after a set time",
+      "winsWhen": "It is private, but only for now.",
+      "costs": "Some people open it too late and have to ask again.",
+      "givenAwayBy": [
+        "expiring link",
+        "link that expires",
+        "link that ends",
+        "stops working",
+        "time-limited link",
+        "presigned URL",
+        "signed link"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "They prove who they are first, for example with a code sent to their email",
+      "winsWhen": "It matters who looked, or a link passed on would do real harm.",
+      "costs": "One more step, and some people give up.",
+      "givenAwayBy": [
+        "code by email",
+        "code sent to",
+        "one-time code",
+        "one-time password",
+        "prove who they are",
+        "log in",
+        "sign in"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "If the link is passed on",
+      "values": {
+        "A": "It works for everybody",
+        "B": "It works for everybody, for a while",
+        "C": "It is no use to them"
+      }
+    },
+    {
+      "name": "Do you know who looked?",
+      "values": {
+        "A": "No",
+        "B": "No",
+        "C": "Yes"
+      }
+    },
+    {
+      "name": "A link found a year later",
+      "values": {
+        "A": "Still works",
+        "B": "Is dead",
+        "C": "Asks who you are"
+      }
+    },
+    {
+      "name": "Trouble for the person",
+      "values": {
+        "A": "One tap",
+        "B": "One tap, if in time",
+        "C": "A tap, an email and a code"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What harm is done if the link is passed on?",
+    "Must you know who looked?",
+    "Should it end by itself?",
+    "How much trouble will people accept?"
+  ],
+  "whatFlips": [
+    "If it is private only until some day, the link should end on that day.",
+    "If you must be able to say who looked, no link is enough.",
+    "If it is meant to go round and does no harm, asking for a code only keeps people out."
+  ],
+  "keepInMind": [
+    "Links end up in chats, in emails and in the history of shared computers. Think of every link as something that will be passed on.",
+    "Such a page should tell search engines to stay away."
+  ],
+  "lens": {
+    "questions": [
+      "What if this link is posted in a group chat?",
+      "When does it stop working, and who can stop it sooner?",
+      "Could somebody guess the next one?"
+    ],
+    "warningSigns": [
+      "A link that ends in 1041, so that 1042 is somebody else’s.",
+      "“Private, because nobody knows the link”, for a medical letter.",
+      "Links that have worked since the first day of the company."
+    ],
+    "strongAnswer": "“The link shows where the parcel is, and works until it has been delivered. For the invoice we send a code, because we must know who opened it.”"
+  },
+  "sources": [
+    {
+      "source": "w3c-capability-urls",
+      "for": "Secret links should be the exception, should end, and can be withdrawn only for everybody"
+    },
+    {
+      "source": "azure-shared-access",
+      "for": "Whoever has the link can use it, and you can’t directly see who did"
+    },
+    {
+      "source": "aws-presigned-urls",
+      "for": "A link with an end works again and again until then"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "id": "the-drawing-for-a-million",
+  "unit": 1,
+  "place": 2,
+  "title": "The drawing for a million",
+  "story": "Four weeks to go. On the office wall hangs another drawing, with fourteen boxes. “For a million customers”, it says at the top. You ask where the million comes from. Everybody looks at everybody else. Somebody drew it after a conference, and since then it has been hanging there and making people nervous.\n\nWhat everybody does know: the company opens with 30 restaurants, and hopes for 100 orders a day.",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "Suppose it goes wonderfully, and 100 times the hoped-for orders come. How many orders arrive in the busiest second? About 15% of a day’s orders come in the lunch hour, and its busiest minute is three times as busy as its average one.",
+    "unit": "orders a second",
+    "key": {
+      "low": 0.8,
+      "high": 2,
+      "why": "100 times 100 is 10,000 orders a day. 15% of them come in the lunch hour: 1,500, or about 0.4 a second. In the busiest minute it is three times that, about 1.2. So even a wonderful success means one order a second. It is worth doing such a sum before anybody draws fourteen boxes."
+    }
+  },
+  "ladder": {
+    "decision": 1,
+    "steps": [1, 2]
+  },
+  "notes": ["round-numbers"]
+}

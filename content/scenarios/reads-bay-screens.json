@@ -1,0 +1,38 @@
+{
+  "id": "reads-bay-screens",
+  "card": "messy",
+  "decision": 6,
+  "domain": "logistics",
+  "text": "In a goods station, 300 screens show the drivers which truck goes to which of the sixty bays. Every screen asks the database every two seconds, and all of them get the same list. To make it, the database puts together bookings, trucks, delays and gates, which takes 800 milliseconds. A specialist has worked on it for a week and says it won’t get quicker. The office, the gate, the forklifts and a partner’s old program all write to these tables. A driver who sees something older than five seconds may drive to the wrong bay.",
+  "constraints": [
+    "all of them get the same list",
+    "which takes 800 milliseconds",
+    "all write to these tables",
+    "older than five seconds"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "All 300 screens want the same list, so one answer is enough for all of them. Make it, hand it out for one second, then make it again. Even with the time it takes to make, and the two seconds until a screen asks again, nothing is older than five seconds. Only one request may make the new list. The others get the old one meanwhile, or 120 screens would start the heavy query at once. The four programs that write don’t have to know anything about it.",
+    "cost": "The list is always a few seconds old, and the database makes it all day long, about every two seconds.",
+    "whatFlips": "If a driver needed the change within one second, a kept list would no longer do, and the programs that write would have to take part.",
+    "accepted": [
+      {
+        "answer": "D",
+        "why": "The list is always put together in the same way, so a small job can make it every two seconds and save it as one finished table. The screens then read something light, and nobody ever has to wait for the heavy query.",
+        "cost": "A job that must never stop. If it does, the screens show an old list and look as if all were well.",
+        "whatFlips": "If the list were wanted only now and then, a job that makes it every two seconds would work mostly for nobody."
+      }
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "What a cache that expires saves, and what it costs"
+      },
+      {
+        "source": "azure-materialized-view",
+        "for": "A prepared result helps when the sums are heavy and their form is known, and it can be a little old"
+      }
+    ]
+  }
+}

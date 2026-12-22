@@ -1,0 +1,38 @@
+{
+  "id": "gift-cards-everywhere",
+  "number": 2,
+  "kind": "challenge-drill",
+  "title": "Gift cards for all of Europe",
+  "unit": 1,
+  "after": "sixteen-times-the-first-month",
+  "decisions": [1],
+  "persona": "You are a colleague in a food delivery company, full of energy and proud of a new idea. You like short answers. You are honest: if you don’t know something, you say so.",
+  "case": "We want to sell gift cards: you pay €30, and a friend can order dinner with it. We build it for every currency of Europe from the first day, with its own service and its own database, in four countries at once. “Then we never have to touch it again.” It takes five people seven months.\nIf I ask:\n- Today we deliver in one country, with one currency. A second country is “planned”, without a date.\n- Nobody has counted who wants a gift card. Eleven customers have written to ask for one.\n- A simple card for one currency would take two people three weeks. Adding currencies later: “perhaps a month, I haven’t looked.”\n- The number that made you choose this size: a study that says gift cards in Europe are a market of billions.",
+  "hiddenFlaws": [
+    "The size is a hope and not a number: eleven letters, and no date for the second country. Before you build for all of Europe, somebody has to say where the load comes from.",
+    "Changing it later is cheap: about a month. So there is no reason to pay seven months now, for five people, before the first card is sold."
+  ],
+  "guide": [
+    {
+      "dimension": "The first question",
+      "scores": [
+        "No question, or a lecture",
+        "A question about a detail that changes nothing",
+        "A fair question about cost or time, but not about why this size",
+        "Asks where the number of customers or countries comes from, or what it costs to add them later",
+        "Asks one of these so clearly that the plan can’t go on without an answer"
+      ]
+    },
+    {
+      "dimension": "What you made of the answer",
+      "scores": [
+        "No second question",
+        "Changes the subject",
+        "Asks for more of the same",
+        "Uses the answer: goes on to the other half, how sure it is or what waiting costs",
+        "Uses it, and says which answer would change the plan, without drawing a new one"
+      ]
+    }
+  ],
+  "version": 1
+}

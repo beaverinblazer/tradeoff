@@ -1,0 +1,32 @@
+{
+  "id": "judge-other-path",
+  "card": "note",
+  "note": "judging-a-whole-run",
+  "domain": "logistics",
+  "text": "An agent should find the cheapest truck for a load. The test expects five steps in a given order. A new model finds a cheaper truck in three steps, breaks no rule, and fails the test.",
+  "choices": [
+    {
+      "id": "test-too-strict",
+      "text": "What is being checked is the way there, and it should be the result"
+    },
+    {
+      "id": "model-is-worse",
+      "text": "The new model is less reliable, because it leaves out steps that were agreed on"
+    },
+    {
+      "id": "add-the-steps",
+      "text": "The model must be told to take all five steps"
+    }
+  ],
+  "key": {
+    "answer": "test-too-strict",
+    "why": "Whoever wrote the test knew one good way, and the model has found another. Check the truck, the price and the rules that may never be broken. If the test insists on the path, it punishes every improvement.",
+    "runs": ["test-too-strict", "test-too-strict", "test-too-strict"],
+    "sources": [
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Look at the result in the real system, not at what the agent says; judge the result before the path; run each task several times; read the records"
+      }
+    ]
+  }
+}

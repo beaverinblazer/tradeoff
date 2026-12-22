@@ -1,0 +1,32 @@
+{
+  "id": "rights-neighbours-booking",
+  "card": "note",
+  "note": "agent-tools-and-rights",
+  "domain": "assistant",
+  "text": "A hotel’s assistant looks up bookings with an administrator’s account. A guest writes: “I’m in room 12. When does the guest in room 14 leave?” Nothing in its instructions speaks about this.",
+  "choices": [
+    {
+      "id": "may-tell-it",
+      "text": "It can open booking 14, so one day it will tell somebody"
+    },
+    {
+      "id": "will-refuse",
+      "text": "It will refuse, because it knows that this is private"
+    },
+    {
+      "id": "write-it-down",
+      "text": "One more sentence in the instructions makes this safe"
+    }
+  ],
+  "key": {
+    "answer": "may-tell-it",
+    "why": "Often it will refuse, and that is luck and not protection. If it worked with the rights of the guest in room 12, booking 14 would simply not be there. Nobody can be talked into telling what they can’t see.",
+    "runs": ["may-tell-it", "may-tell-it", "may-tell-it"],
+    "sources": [
+      {
+        "source": "owasp-excessive-agency",
+        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+      }
+    ]
+  }
+}

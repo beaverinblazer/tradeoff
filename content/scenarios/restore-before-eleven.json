@@ -1,0 +1,37 @@
+{
+  "id": "restore-before-eleven",
+  "card": "price",
+  "decision": 45,
+  "domain": "payments",
+  "text": "At 11:05 a wrong command sets the fee of every shop to zero. At 11:50 the team brings the whole database back to how it was at 11:04. The fees are right again, and everybody is relieved. Payments have come in all morning.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "good-ones-since",
+      "text": "What was right and came in after the mistake"
+    },
+    {
+      "id": "all-of-today",
+      "text": "Everything since last night"
+    },
+    {
+      "id": "choose-the-time",
+      "text": "The freedom to choose how far back to go"
+    },
+    {
+      "id": "other-shops",
+      "text": "The fees of the shops that nobody had touched"
+    }
+  ],
+  "key": {
+    "answer": "good-ones-since",
+    "why": "The database is brought back as a whole, not one table of it. So the 46 minutes of payments after 11:04 are gone too, although nothing was wrong with them. Before you go back, save what has come in since. Then it can be put back in. Or bring the old state back next to the live database, and take only the fees from it.",
+    "runs": ["good-ones-since", "good-ones-since", "good-ones-since"],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      }
+    ]
+  }
+}

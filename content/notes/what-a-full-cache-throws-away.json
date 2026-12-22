@@ -1,0 +1,13 @@
+{
+  "id": "what-a-full-cache-throws-away",
+  "area": "traffic-and-caching",
+  "title": "What a full cache throws away",
+  "text": "A cache has only so much room. When it is full, something must go before something new can come in, and you choose the rule. Often it is “what nobody has touched for the longest time”. Another rule keeps what is read most often. A cache can also refuse everything new.\nThe rule matters when something unusual happens. One job that reads everything once can push out exactly what everybody needs. And if the things people read every hour don’t fit, no rule will help. The cache is too small.",
+  "decisions": [6],
+  "sources": [
+    {
+      "source": "redis-eviction",
+      "for": "A cache has a limit, and a rule for what goes when it is reached: by last use, by how often it is used, at random, or nothing at all"
+    }
+  ]
+}

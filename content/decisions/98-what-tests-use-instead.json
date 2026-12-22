@@ -1,0 +1,109 @@
+{
+  "number": 98,
+  "unit": 20,
+  "area": "running-it",
+  "question": "What do our tests use in place of a system we depend on?",
+  "options": [
+    {
+      "id": "A",
+      "name": "A stand-in for it, ours or one its owner provides",
+      "winsWhen": "The real thing is slow, unreliable or costly, and we check now and then that the stand-in still behaves like it.",
+      "costs": "It can drift away from the real thing without anybody noticing.",
+      "givenAwayBy": ["stand-in", "fake", "mock", "stub", "simulator", "sandbox", "emulator"]
+    },
+    {
+      "id": "B",
+      "name": "A recorded agreement that both sides test against",
+      "winsWhen": "The other side is a team we can talk to, and it will run the agreement against its own code.",
+      "costs": "Both teams must keep it up, and it covers only what is written in it.",
+      "givenAwayBy": ["contract test", "consumer-driven contract", "recorded agreement", "Pact"]
+    },
+    {
+      "id": "C",
+      "name": "The real thing, or its test version",
+      "winsWhen": "It is fast, answers the same way every time and is easy to set up; or the danger is in how the two really behave together.",
+      "costs": "If it is slow or down, so are your tests.",
+      "givenAwayBy": [
+        "the real thing",
+        "real system",
+        "end-to-end test",
+        "test version",
+        "integration test"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Speed of the tests",
+      "values": {
+        "A": "Fast",
+        "B": "Fast",
+        "C": "As fast as the real thing"
+      }
+    },
+    {
+      "name": "If the other side changes",
+      "values": {
+        "A": "Your tests stay green",
+        "B": "Their build fails, and they see why",
+        "C": "Your tests fail"
+      }
+    },
+    {
+      "name": "What it needs from the other side",
+      "values": {
+        "A": "Nothing",
+        "B": "Their help, for good",
+        "C": "Something that runs"
+      }
+    },
+    {
+      "name": "What it can hide",
+      "values": {
+        "A": "Everything it does differently",
+        "B": "Whatever is not in it",
+        "C": "Little"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How well do you know the other side, and will it take part?",
+    "Is it fast, and does it answer the same way every time?",
+    "What would a wrong stand-in hide?"
+  ],
+  "whatFlips": [
+    "If the other side is a team next door that often changes things, a stand-in becomes an agreement that both test.",
+    "If the real thing is fast and easy to set up, a stand-in is only extra work."
+  ],
+  "keepInMind": [
+    "A few tests against the real thing are worth having, whatever the many others use.",
+    "Whoever owns the real thing should own the stand-in too, if they are willing."
+  ],
+  "lens": {
+    "questions": [
+      "When did somebody last compare the stand-in with the real thing?",
+      "What happens to our tests when they are down?",
+      "Would their build tell them that they have broken us?"
+    ],
+    "warningSigns": [
+      "All tests are green, and the first real call fails.",
+      "Forty tests that check what the stand-in was told to say.",
+      "Tests that people run again until they pass."
+    ],
+    "strongAnswer": "“The weather service is slow and costs money, so 400 tests use a small copy of it that we wrote. Every night, five of the same tests run against the real one. If the two differ, we know by breakfast.”"
+  },
+  "sources": [
+    {
+      "source": "swe-book-test-doubles",
+      "for": "Prefer the real thing if it is fast, predictable and simple to set up; check a fake against it"
+    },
+    {
+      "source": "swe-book-larger-testing",
+      "for": "A stand-in can drift from the real service"
+    },
+    {
+      "source": "pact-when-to-use",
+      "for": "Agreements work if both teams take part"
+    }
+  ]
+}

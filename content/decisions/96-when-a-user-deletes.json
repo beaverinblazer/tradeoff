@@ -1,0 +1,123 @@
+{
+  "number": 96,
+  "unit": 20,
+  "area": "storing-data",
+  "question": "What happens when a user deletes something?",
+  "options": [
+    {
+      "id": "A",
+      "name": "It is gone at once",
+      "winsWhen": "Keeping it does harm, or nobody will want it back.",
+      "costs": "A mistake is final.",
+      "givenAwayBy": [
+        "gone at once",
+        "deleted at once",
+        "hard delete",
+        "permanently deleted",
+        "deleted for good"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "It is marked as deleted, can come back for a set time, and is then erased",
+      "winsWhen": "People, or your own code, delete by mistake.",
+      "costs": "Every query must remember to skip it, and a job must really erase it later.",
+      "givenAwayBy": [
+        "soft delete",
+        "marked as deleted",
+        "trash",
+        "recycle bin",
+        "undelete",
+        "deleted flag",
+        "grace period"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "It moves to a separate archive",
+      "winsWhen": "A law or a legal claim says keep it, or it must be looked up later, and it must not slow down or leak into daily use.",
+      "costs": "A second place to guard, and one day to empty.",
+      "givenAwayBy": ["archive", "cold storage", "history table", "separate table"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Deleted by mistake",
+      "values": {
+        "A": "Gone, unless a backup helps",
+        "B": "Back in a second",
+        "C": "Can be brought back, with some work"
+      }
+    },
+    {
+      "name": "What every query must know",
+      "values": {
+        "A": "Nothing",
+        "B": "To skip what is marked",
+        "C": "Nothing"
+      }
+    },
+    {
+      "name": "A duty to erase",
+      "values": {
+        "A": "Done",
+        "B": "Done only when the time is up",
+        "C": "Open, until the archive is emptied too"
+      }
+    },
+    {
+      "name": "A duty to keep",
+      "values": {
+        "A": "Broken",
+        "B": "Kept only for a while",
+        "C": "Kept"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How often do people want it back?",
+    "Is there a duty to erase it, or to keep it?",
+    "What else points to it?",
+    "Can every query remember to skip it?"
+  ],
+  "whatFlips": [
+    "If people call to have things brought back, at once becomes after a set time.",
+    "If a law says that it must be kept, it goes to an archive.",
+    "If somebody asks for their personal data to be erased and no duty says keep it, waiting is no longer an option."
+  ],
+  "keepInMind": [
+    "Tell people what will happen, in the moment when they delete: “You can bring it back for 30 days.”",
+    "Backups still hold it for a while. Know for how long."
+  ],
+  "lens": {
+    "questions": [
+      "How many people asked last year to get something back?",
+      "Which query would show it by mistake?",
+      "When is it really gone, from the backups too?"
+    ],
+    "warningSigns": [
+      "A mark that says “deleted”, and no job that ever erases.",
+      "A list that suddenly shows things which were deleted last year.",
+      "“We keep everything, just in case.”"
+    ],
+    "strongAnswer": "“Eighty people a month delete a folder by mistake, so it can come back for 30 days. Then a job erases it. If somebody asks us to erase their data, that job runs the same day.”"
+  },
+  "sources": [
+    {
+      "source": "sre-data-integrity",
+      "for": "Mark first and erase later, as a protection against mistakes"
+    },
+    {
+      "source": "brandur-soft-deletion",
+      "for": "The other side: marks are forgotten in queries, and in one author’s experience hardly anything is ever brought back"
+    },
+    {
+      "source": "gdpr-17",
+      "for": "When personal data must be erased, and when it may be kept"
+    },
+    {
+      "source": "google-aip-164",
+      "for": "An interface that can bring back, and says when it is over"
+    }
+  ]
+}

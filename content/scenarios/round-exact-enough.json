@@ -1,0 +1,32 @@
+{
+  "id": "round-exact-enough",
+  "card": "note",
+  "note": "round-numbers",
+  "domain": "video",
+  "text": "A rough sum says that a new feature needs between 3 and 5 machines. The company has 60 idle ones. Two people ask for another week, to make the sum exact.",
+  "choices": [
+    {
+      "id": "enough-already",
+      "text": "The rough sum has done its job, because the plan holds either way"
+    },
+    {
+      "id": "week-well-spent",
+      "text": "The week is well spent, because only an exact sum can be trusted"
+    },
+    {
+      "id": "take-the-middle",
+      "text": "Plan with exactly 4 machines, since that is the middle"
+    }
+  ],
+  "key": {
+    "answer": "enough-already",
+    "why": "An estimate is there to decide something. Here 3 machines and 5 lead to the same decision, so a better number is worth nothing. If there were only 4 idle machines, the week might be worth it.",
+    "runs": ["enough-already", "enough-already", "enough-already"],
+    "sources": [
+      {
+        "source": "sre-large-system-design",
+        "for": "Rough, reasonable numbers are enough to turn a drawing into machines, and to rule designs out"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "share-one-busy-disk",
+  "card": "note",
+  "note": "how-machines-share",
+  "domain": "platform",
+  "text": "Two build servers read and write on the same shared disk. The disk is busy all day. The processors have hardly anything to do. To make builds faster, the team buys a third server.",
+  "choices": [
+    {
+      "id": "no-faster",
+      "text": "Builds take as long as before"
+    },
+    {
+      "id": "half-again",
+      "text": "Builds get faster by about half"
+    },
+    {
+      "id": "only-more-memory",
+      "text": "Builds get faster, but only if the new server has more memory"
+    }
+  ],
+  "key": {
+    "answer": "no-faster",
+    "why": "All of them wait for the disk, and the third one now stands in the same queue. Before you add a machine, look for what the others are waiting for, and see if the new one brings more of it.",
+    "runs": ["no-faster", "no-faster", "no-faster"],
+    "sources": [
+      {
+        "source": "shared-nothing",
+        "for": "Three ways to build a system from many processors, and what each is good and bad at"
+      }
+    ]
+  }
+}

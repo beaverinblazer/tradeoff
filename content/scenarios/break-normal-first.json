@@ -1,0 +1,32 @@
+{
+  "id": "break-normal-first",
+  "card": "note",
+  "note": "breaking-it-on-purpose",
+  "domain": "payments",
+  "text": "A team wants to see if payments still go through when one of two banks is slow. On Thursday they make the answers of that bank slow and look at the numbers. 96% of payments work. “Is that good?” asks somebody. Nobody knows.",
+  "choices": [
+    {
+      "id": "know-normal",
+      "text": "They should have written down first how many work on a normal day"
+    },
+    {
+      "id": "make-it-slower",
+      "text": "They should have made the bank slower still, to see a clear result"
+    },
+    {
+      "id": "try-both-banks",
+      "text": "They should have slowed down both banks at the same time"
+    }
+  ],
+  "key": {
+    "answer": "know-normal",
+    "why": "Perhaps 96% is an ordinary Thursday, and perhaps it is a bad one. Without the number for a normal day, there is nothing to compare with, and the whole morning has shown nothing.",
+    "runs": ["know-normal", "know-normal", "know-normal"],
+    "sources": [
+      {
+        "source": "principles-of-chaos",
+        "for": "Say what normal looks like, expect it to stay so, cause a real kind of trouble, and keep the harm small"
+      }
+    ]
+  }
+}

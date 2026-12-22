@@ -224,7 +224,7 @@ A guest asks the helper: “Does the tahini bun contain sesame? I'm allergic.”
 ## Unit 18: AI agents
 
 **When:** year 11. 900 disputes a day.
-**Diagram:** *Hands of its own*. It starts with the support team, the helper, the order records and the payment system.
+**Diagram:** *What happens to a complaint*. It starts with the support team, the helper, the order records and the payment system.
 
 ### 18.1 From complaint to refund
 

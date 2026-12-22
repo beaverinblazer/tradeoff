@@ -1,0 +1,133 @@
+{
+  "number": 75,
+  "unit": 18,
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "question": "What may the agent do without asking a person?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Only read and suggest",
+      "winsWhen": "It is new, or a wrong act can’t be undone and neither a fixed limit nor a person’s yes can hold it.",
+      "costs": "People still do every act themselves.",
+      "givenAwayBy": ["read-only", "only suggest", "suggestions only", "only read", "drafts only"]
+    },
+    {
+      "id": "B",
+      "name": "Act alone within limits that code enforces",
+      "winsWhen": "The act is small or can be undone, and the limit can be stated and checked outside the model.",
+      "costs": "Some wrong acts, each of them small, and nobody saw them first.",
+      "givenAwayBy": [
+        "act alone",
+        "on its own",
+        "hard limit",
+        "fixed limit",
+        "enforced limit",
+        "guardrail",
+        "without asking"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Ask a person before each act of this kind",
+      "winsWhen": "The act is costly, public or final, and there are few enough of them to be read with care.",
+      "costs": "A person’s time, and a wait until somebody is there.",
+      "givenAwayBy": [
+        "human in the loop",
+        "human approval",
+        "ask a person",
+        "ask first",
+        "approve each",
+        "approval step",
+        "sign off"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who does the act",
+      "values": {
+        "A": "A person",
+        "B": "The agent",
+        "C": "The agent, after a yes"
+      }
+    },
+    {
+      "name": "One wrong act",
+      "values": {
+        "A": "A bad suggestion that somebody can ignore",
+        "B": "Happens, but stays small",
+        "C": "Is seen, if the person really reads"
+      }
+    },
+    {
+      "name": "A thousand of them a day",
+      "values": {
+        "A": "People do all the work",
+        "B": "Carries on",
+        "C": "People begin to click yes unread"
+      }
+    },
+    {
+      "name": "At three in the morning",
+      "values": {
+        "A": "Waits",
+        "B": "Works",
+        "C": "Waits"
+      }
+    },
+    {
+      "name": "What must be built",
+      "values": {
+        "A": "Little",
+        "B": "Checks in the systems it acts on",
+        "C": "A screen that shows what matters for the yes"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Can the act be undone, and what does that cost?",
+    "What one wrong act costs, and what a thousand of them would.",
+    "Can something outside the model refuse it?",
+    "How many of them a person would have to read each day."
+  ],
+  "whatFlips": [
+    "If people say yes to everything without reading, asking becomes acting within tighter limits.",
+    "If one wrong act was costly, acting alone gets a tighter limit, or a person before it.",
+    "If the limit stands only in the instructions, it is no limit, and the agent goes back to suggesting."
+  ],
+  "keepInMind": [
+    "Decide for each kind of act, not for the whole agent. The same one may correct an address alone and must ask before it closes an account.",
+    "People who are asked too often stop reading. In one product, they said yes to 93% of the questions (2026).",
+    "A second model can judge each act. It is a help and not a wall: in one test it missed 17% of the acts that went too far (about 50 cases, 2026)."
+  ],
+  "lens": {
+    "questions": [
+      "What is the worst thing it can do in one night, in euros?",
+      "Which system would refuse that, whatever the agent believes?",
+      "How many approvals does one person see in a day, and how long does each take?",
+      "How do we take an act back, and who has tried it?"
+    ],
+    "warningSigns": [
+      "A limit that stands only in the prompt.",
+      "Nobody has ever said no.",
+      "It uses the account of an administrator.",
+      "“It has never made a mistake”, after a week."
+    ],
+    "strongAnswer": "“It may refund up to €20, and the payment system refuses anything above that and more than 100 a night. Larger sums go to a person, about fifteen a day. It never closes accounts. If all goes wrong, a night costs us €2,000 at most.”"
+  },
+  "sources": [
+    {
+      "source": "owasp-excessive-agency",
+      "for": "Give the fewest tools and rights, let the other system check each act, and have a person approve acts with a high impact"
+    },
+    {
+      "source": "anthropic-auto-mode",
+      "for": "People approve 93% of the questions; a second model that judges acts missed 17% of those that went too far (one product, 2026)"
+    },
+    {
+      "source": "openai-agents-guide",
+      "for": "Rate each tool by whether it changes anything, can be undone and moves money, and stop or ask at the risky ones"
+    }
+  ]
+}

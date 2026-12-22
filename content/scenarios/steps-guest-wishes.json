@@ -1,0 +1,24 @@
+{
+  "id": "steps-guest-wishes",
+  "card": "shift",
+  "decision": 73,
+  "domain": "stays",
+  "text": "Guests write what they need: a cot, a later arrival, a parking space. For each of these eleven wishes the site has a small program that goes through the same steps every time. A model only finds out which wish it is.",
+  "option": "B",
+  "newFact": "The site now rents out boats too. About one message in ten asks for something that none of the eleven covers, and hardly ever for the same thing twice.",
+  "key": {
+    "answer": "less",
+    "why": "For nine messages in ten, nothing has changed: the way is known, and the programs go it. But for the tenth there is no way to write down, since the next one will be about something else. So these go to a person, or to something that can choose its own steps. The choice is a little worse than before, and still the right one for most.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Agents for work with judgement, unmanageable rules and free text; otherwise plain automation may do"
+      }
+    ]
+  }
+}

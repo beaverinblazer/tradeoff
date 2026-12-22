@@ -1,0 +1,7 @@
+{
+  "id": "redis-eviction",
+  "title": "Redis: Key eviction",
+  "url": "https://redis.io/docs/latest/develop/reference/eviction/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "hours-all-at-once",
+  "card": "note",
+  "note": "a-run-that-lasts-for-hours",
+  "domain": "public",
+  "text": "An agent should sort 30,000 old letters into the right files. It takes them all in one go and will write its list at the end. After five hours it stops, at letter 26,000.",
+  "choices": [
+    {
+      "id": "small-parts",
+      "text": "With a list after every hundred letters, only the last hundred would be lost"
+    },
+    {
+      "id": "faster-machine",
+      "text": "With a faster machine it would have finished before it stopped"
+    },
+    {
+      "id": "write-it-now",
+      "text": "Only the list is missing, so the agent can write it now from what it remembers"
+    }
+  ],
+  "key": {
+    "answer": "small-parts",
+    "why": "Five hours of work are gone, because nothing had been written down. What the agent remembers after a stop is nothing, or not to be trusted. In small parts, the same stop would have cost a minute. The question is not if a long run will be interrupted, but how much is lost when it is.",
+    "runs": ["small-parts", "small-parts", "small-parts"],
+    "sources": [
+      {
+        "source": "anthropic-long-running-agents",
+        "for": "Work in small parts, write down after each what is done, and check at the start what still works"
+      }
+    ]
+  }
+}
