@@ -1,0 +1,323 @@
+{
+  "id": "what-we-store",
+  "title": "What we store",
+  "boxes": [
+    {
+      "id": "application",
+      "label": "Our program",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "orders",
+      "label": "Orders",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "dishes",
+      "label": "Dishes",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "accounts",
+      "label": "Accounts",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "positions",
+      "label": "Couriers’ positions",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "menus",
+      "label": "Menus",
+      "kind": "store",
+      "column": 0,
+      "row": 1,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "cards",
+      "label": "Cards",
+      "kind": "store",
+      "column": 0,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "addresses",
+      "label": "Addresses",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "cafe-page",
+      "label": "Page of a café",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 3,
+      "until": 4
+    },
+    {
+      "id": "waiting-list",
+      "label": "Waiting dishes",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "receipt",
+      "label": "Receipt",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "names",
+      "label": "Names of restaurants",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "photos-of-dishes",
+      "label": "Photos",
+      "kind": "store",
+      "column": 0,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "phone",
+      "label": "Courier’s phone",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 6
+    },
+    {
+      "id": "staff",
+      "label": "Kitchen staff",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "prices",
+      "label": "Prices",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 7
+    },
+    {
+      "id": "report",
+      "label": "Report",
+      "kind": "store",
+      "column": 0,
+      "row": 1,
+      "from": 8
+    },
+    {
+      "id": "report-photo",
+      "label": "Photo",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "bag",
+      "label": "Damaged bag",
+      "kind": "external",
+      "column": 0,
+      "row": 0,
+      "from": 9
+    }
+  ],
+  "arrows": [
+    {
+      "id": "receipt-price",
+      "start": "receipt",
+      "end": "dishes",
+      "label": "price",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "receipt-order",
+      "start": "receipt",
+      "end": "orders",
+      "label": "order",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "receipt-name",
+      "start": "receipt",
+      "end": "names",
+      "label": "name",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "receipt-photo",
+      "start": "receipt",
+      "end": "photos-of-dishes",
+      "label": "photo",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "app-orders",
+      "start": "application",
+      "end": "orders",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "app-dishes",
+      "start": "application",
+      "end": "dishes",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "app-accounts",
+      "start": "application",
+      "end": "accounts",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "app-positions",
+      "start": "application",
+      "end": "positions",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "app-menus",
+      "start": "application",
+      "end": "menus",
+      "kind": "waits",
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "app-cards",
+      "start": "application",
+      "end": "cards",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "app-addresses",
+      "start": "application",
+      "end": "addresses",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "cafe-asks",
+      "start": "cafe-page",
+      "end": "application",
+      "label": "11 dishes",
+      "kind": "waits",
+      "from": 3,
+      "until": 4
+    },
+    {
+      "id": "list-asks",
+      "start": "waiting-list",
+      "end": "application",
+      "label": "about 400",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "sends-position",
+      "start": "phone",
+      "end": "application",
+      "label": "every second",
+      "kind": "does-not-wait",
+      "from": 6
+    },
+    {
+      "id": "changes-price",
+      "start": "staff",
+      "end": "application",
+      "label": "new price",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "app-prices",
+      "start": "application",
+      "end": "prices",
+      "kind": "waits",
+      "from": 7
+    },
+    {
+      "id": "app-report",
+      "start": "application",
+      "end": "report",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "app-photo",
+      "start": "application",
+      "end": "report-photo",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "id-on-bag",
+      "start": "report",
+      "end": "bag",
+      "label": "its id",
+      "kind": "does-not-wait",
+      "from": 9
+    }
+  ]
+}

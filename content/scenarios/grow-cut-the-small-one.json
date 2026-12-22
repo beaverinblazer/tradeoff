@@ -1,0 +1,32 @@
+{
+  "id": "grow-cut-the-small-one",
+  "card": "note",
+  "note": "tables-that-only-grow",
+  "domain": "stays",
+  "text": "A site has a list of 9,000 holiday homes, and some twenty new ones come each day. “Tables that grow should be cut into pieces,” says a colleague, and cuts it by the month in which a home was added. Guests search by place and price.",
+  "choices": [
+    {
+      "id": "many-small-pieces",
+      "text": "Each search now opens every piece, and none of them was needed"
+    },
+    {
+      "id": "smaller-is-quicker",
+      "text": "Each search gets quicker, because each piece is so much smaller"
+    },
+    {
+      "id": "old-months-skipped",
+      "text": "Each search can leave out the oldest months, and gets quicker"
+    }
+  ],
+  "key": {
+    "answer": "many-small-pieces",
+    "why": "No guest asks for homes that were added in March. So no search can leave out a piece, and each has to look into all of them. And 9,000 rows are a small table, even if it has twenty more tomorrow. Cutting is for tables so large that they are hard to look after, and for questions that name the cut.",
+    "runs": ["many-small-pieces", "many-small-pieces", "many-small-pieces"],
+    "sources": [
+      {
+        "source": "postgres-partitioning",
+        "for": "A large table in pieces: a piece is dropped far faster than its rows are deleted, and a question opens only the pieces it names"
+      }
+    ]
+  }
+}

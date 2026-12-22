@@ -1,0 +1,37 @@
+{
+  "id": "index-on-all-fourteen",
+  "card": "price",
+  "decision": 11,
+  "domain": "public",
+  "text": "Clerks in an office look for parking permits by street, by name, by number plate and by eleven other things. Since Tuesday, the table has an index of this kind for each of the fourteen. Whatever a clerk looks for, it is there at once. In June the office takes over the permits of the whole country: 30 million, in one night.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "quick-saving",
+      "text": "That new permits are saved quickly"
+    },
+    {
+      "id": "by-street",
+      "text": "That a search by street alone is quick as well"
+    },
+    {
+      "id": "just-saved",
+      "text": "That a search also finds a permit that was saved a second ago"
+    },
+    {
+      "id": "by-number",
+      "text": "That one permit can be found by its number"
+    }
+  ],
+  "key": {
+    "answer": "quick-saving",
+    "why": "Each new permit is now written in fifteen places: the table and fourteen indexes. On a quiet Tuesday no clerk feels that. But 30 million permits are 450 million writes, and the night is short. For that one night the indexes can be taken away and built again afterwards. And it is a good moment to ask which of the fourteen anybody uses. An index is up to date as soon as the row is saved, so a search also finds what is new.",
+    "runs": ["quick-saving", "quick-saving", "quick-saving"],
+    "sources": [
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      }
+    ]
+  }
+}

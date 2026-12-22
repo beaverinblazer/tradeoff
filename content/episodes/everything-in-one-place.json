@@ -1,0 +1,54 @@
+{
+  "id": "everything-in-one-place",
+  "unit": 4,
+  "place": 1,
+  "title": "Everything in one place?",
+  "story": "Helsinki is open, and we now take 120,000 orders a day. Next to the coffee machine hangs a proposal with two drawings: a pizza in one piece, and a pizza in nine. “An order is one thing,” it says. “So keep it as one document, and not as rows in nine tables.”\n\nLiis looks at the pizzas for the length of a whole coffee. When somebody orders the last lasagne today, the order is written, the lasagne is marked as sold out and the voucher as used. All of that is one step. If one part of it fails, none of it has happened.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Where do the orders belong?",
+    "choices": [
+      {
+        "id": "relational",
+        "text": "In the relational database, as now"
+      },
+      {
+        "id": "document-store",
+        "text": "In a document store, each as one piece"
+      },
+      {
+        "id": "by-one-key",
+        "text": "In a store that is read by one key"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "changes-with-others",
+        "text": "An order points to other records, and they have to change together"
+      },
+      {
+        "id": "read-as-a-whole",
+        "text": "An order is nearly always read as a whole"
+      },
+      {
+        "id": "one-number",
+        "text": "Most people look for an order by its number"
+      }
+    ],
+    "key": {
+      "answer": "relational",
+      "reason": "changes-with-others",
+      "why": "The drawing is right about reading: whoever opens an order wants all of it. But look at the moment when it is written. The dish and the voucher aren’t part of the order. Other orders use them too, at this very second. If they lie in another store, the order can be there while the voucher is still good for another one, and we would have to notice and repair that ourselves. Couriers’ positions or menus that nobody else points to are another matter, and the ladder goes there next.",
+      "runs": ["relational", "relational", "relational"]
+    }
+  },
+  "ladder": {
+    "decision": 10,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["facts-in-three-parts"]
+}

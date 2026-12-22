@@ -1,0 +1,20 @@
+{
+  "id": "copy-old-invoices",
+  "card": "shift",
+  "decision": 42,
+  "domain": "clinics",
+  "text": "A clinic’s invoice shows the patient’s address. When the invoice is made, the address is written into it, and it stays there, also when the patient moves house. Old invoices are hardly ever opened.",
+  "option": "C",
+  "newFact": "Patients now have an app, and old invoices are opened fifty times as often.",
+  "key": {
+    "answer": "same",
+    "why": "That the address is in the invoice also makes it quick to show. But this isn’t why it is there. The invoice must say where it was sent, whether one person reads it or a thousand. If speed had been the reason, more readers would speak for it. The reason is what was true that day, and that hasn’t changed.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "helland-outside-inside",
+        "for": "What is kept under a fixed version always reads the same, however late it is read"
+      }
+    ]
+  }
+}

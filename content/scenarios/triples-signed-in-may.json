@@ -1,0 +1,32 @@
+{
+  "id": "triples-signed-in-may",
+  "card": "note",
+  "note": "facts-in-three-parts",
+  "domain": "documents",
+  "text": "A law firm wants to split its contracts into facts of three parts. It begins with this sentence: “Contract 17 was signed by Berg on 3 May.”",
+  "choices": [
+    {
+      "id": "more-than-one",
+      "text": "It takes more than one fact, since a contract, a person and a day don’t fit into one"
+    },
+    {
+      "id": "one-is-enough",
+      "text": "One is enough: contract 17, signed by, Berg on 3 May"
+    },
+    {
+      "id": "day-stays-out",
+      "text": "The day has to stay outside, for a fact can only join two things"
+    }
+  ],
+  "key": {
+    "answer": "more-than-one",
+    "why": "“Contract 17 – signed by – Berg” and “Contract 17 – signed on – 3 May” are two facts, and what holds them together is contract 17. “Berg on 3 May” is no thing that another fact could begin with. And the last part may be a plain value, such as a day.",
+    "runs": ["more-than-one", "more-than-one", "more-than-one"],
+    "sources": [
+      {
+        "source": "rdf-primer",
+        "for": "Facts in three parts, names that hold everywhere, and joining facts from different sources"
+      }
+    ]
+  }
+}

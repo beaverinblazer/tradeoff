@@ -1,0 +1,43 @@
+{
+  "id": "index-open-tax-returns",
+  "card": "fork",
+  "decision": 11,
+  "domain": "public",
+  "text": "Each night a tax office goes through the returns that are still open, and adds interest. In spring that is 2 million of the 9 million returns, spread over the whole table. A page on the disk holds about forty. The program needs 50 minutes and must be done before six, when the next one starts. A column says “open” or “closed”. The program never looks at closed ones. A colleague wants an index, and has already found a name for it.",
+  "reasons": [
+    {
+      "id": "most-rows",
+      "text": "It wants so many rows that reading the whole table is the shortest way"
+    },
+    {
+      "id": "always-open",
+      "text": "It always wants the same part of the table, and that part is known beforehand"
+    },
+    {
+      "id": "looks-too-long",
+      "text": "50 minutes show that the database spends its time looking for the open ones"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "2 of 9 million doesn’t sound like much. But the disk hands out pages, not rows. Of the forty returns on a page, about nine are open, and there is hardly a page without one. So nearly every page must be read, with an index or without. The database would see that and leave the index alone. It is true that the question is always the same. But an index over some of the rows helps when it lets the database skip most of the pages. If 50 minutes ever become too long, the work itself has to be divided.",
+    "cost": "The 7 million closed returns are read every night for nothing.",
+    "whatFlips": "In autumn, when only 20,000 returns are still open, an index over just those would save nearly all of the reading.",
+    "reason": "most-rows",
+    "decidedBy": [
+      "2 million of the 9 million returns, spread over the whole table",
+      "A page on the disk holds about forty"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "postgres-partial-index",
+        "for": "An index over part of the rows; one for a value that most rows have would not be used"
+      },
+      {
+        "source": "postgres-index-usage",
+        "for": "For a very small table nothing is quicker than reading it, and only real data shows which index is used"
+      }
+    ]
+  }
+}

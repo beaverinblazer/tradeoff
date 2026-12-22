@@ -1,0 +1,32 @@
+{
+  "id": "healthy-slow-database",
+  "card": "note",
+  "note": "what-a-health-check-asks",
+  "domain": "clinics",
+  "text": "Twelve servers show clinics their bookings. Every ten seconds a balancer asks each of them if it is well, and to answer, a server reads one line from the common database. Whoever takes longer than a second is out. This morning each read takes two seconds. The clinics grumble, but they get their bookings.",
+  "choices": [
+    {
+      "id": "all-leave",
+      "text": "Every server is taken out at once, and nobody sees a booking any more"
+    },
+    {
+      "id": "slowest-leave",
+      "text": "Only the slowest servers are taken out, and the others go on more quickly"
+    },
+    {
+      "id": "database-rests",
+      "text": "The servers wait outside until the database has recovered, so nobody notices much"
+    }
+  ],
+  "key": {
+    "answer": "all-leave",
+    "why": "The check asked for something that all twelve share, so all twelve give the same bad answer in the same ten seconds. Slow bookings become no bookings. A check of the server alone would have left them in, and a separate alarm would have told somebody about the database.",
+    "runs": ["all-leave", "all-leave", "all-leave"],
+    "sources": [
+      {
+        "source": "aws-health-checks",
+        "for": "Checks of the server alone, checks of what it depends on, and why the second kind can take out every server at once"
+      }
+    ]
+  }
+}

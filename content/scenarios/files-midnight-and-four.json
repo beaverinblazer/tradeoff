@@ -1,0 +1,32 @@
+{
+  "id": "files-midnight-and-four",
+  "card": "note",
+  "note": "files-and-their-rows",
+  "domain": "documents",
+  "text": "A firm makes a backup of its database at midnight, and one of its store for files at four in the morning. At one o’clock a contract is uploaded. At six there is a fire, and both backups are brought back.",
+  "choices": [
+    {
+      "id": "file-unknown",
+      "text": "The contract’s file is there, but no row in the database knows of it"
+    },
+    {
+      "id": "row-to-nothing",
+      "text": "The contract’s row is there, but its file is not"
+    },
+    {
+      "id": "both-there",
+      "text": "Both are there, since the two backups are from the same night"
+    }
+  ],
+  "key": {
+    "answer": "file-unknown",
+    "why": "At midnight there was no contract yet, so the database brought back knows nothing of it. At four there was one, so its file is there. Each backup is right, and together they don’t fit. Taken in the other order, there would be a row without its file. With the file in the row, one backup would hold both or neither.",
+    "runs": ["file-unknown", "file-unknown", "file-unknown"],
+    "sources": [
+      {
+        "source": "blob-or-not",
+        "for": "Measurements from 2006: small files are better off in the database, large ones beside it, and what it takes to keep the two in step"
+      }
+    ]
+  }
+}

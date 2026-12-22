@@ -1,0 +1,36 @@
+{
+  "id": "readers-read-change-save",
+  "card": "note",
+  "note": "old-and-new-readers",
+  "domain": "documents",
+  "text": "Two versions of a program work on the same stored documents. The new one gives each document a colour. The old one reads a document into the fields it knows, gives it another title and writes all of its fields back.",
+  "choices": [
+    {
+      "id": "colour-gone",
+      "text": "After a new title from the old version, the colour is gone"
+    },
+    {
+      "id": "colour-stays",
+      "text": "The colour stays, since the old version never touched it"
+    },
+    {
+      "id": "old-version-stops",
+      "text": "The old version can’t open a document that has a colour"
+    }
+  ],
+  "key": {
+    "answer": "colour-gone",
+    "why": "The old version skipped the colour while reading, as it should. But it then wrote back only what it knew. Reading worked and saving did the harm. Some formats, Protobuf for one, can carry unknown fields along. Otherwise change only the title, and leave the rest of the document alone.",
+    "runs": ["colour-gone", "colour-gone", "colour-gone"],
+    "sources": [
+      {
+        "source": "protobuf-proto3",
+        "for": "Old programs skip fields that they don’t know, and a field’s number must never be used for something else"
+      },
+      {
+        "source": "microsoft-service-versioning",
+        "for": "Whoever doesn’t control the callers can’t change them all at once; adding is safe only if they skip what they don’t know"
+      }
+    ]
+  }
+}

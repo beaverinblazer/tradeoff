@@ -1,0 +1,40 @@
+{
+  "id": "past-who-owned-the-meadow",
+  "card": "fork",
+  "decision": 12,
+  "domain": "public",
+  "text": "A land register says who owns each of three million pieces of land. All its pages, and forty other offices, work with today’s owner. About 900 pieces a day change hands. Courts ask what the register said on a certain day, up to thirty years back, and who had written it. A wrong entry is put right by a new decision, from that day on. Two people look after the program.",
+  "reasons": [
+    {
+      "id": "read-not-again",
+      "text": "The past is read, but never worked out again, and daily work needs today’s owner"
+    },
+    {
+      "id": "every-day-again",
+      "text": "Courts must be able to see any single day, so the changes are what is true"
+    },
+    {
+      "id": "offices-need-today",
+      "text": "Forty offices need today’s owner, quickly, and nothing else"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "What did it say on 3 March 1999? For that, each entry needs a day on which it began and one on which it ended, and a name. A second table with the earlier entries has all of it. The courts want to read the past, not to have it worked out anew. To build the whole register from its changes would answer the same question, but forty offices would have to wait for results that are worked out first, and two people would have to look after it for thirty years.",
+    "cost": "Two tables that must always be written together, and one of them only grows.",
+    "whatFlips": "If a court’s decision changed who had owned what in the years before, and everything after that had to be worked out again, the changes themselves would be the better source.",
+    "reason": "read-not-again",
+    "decidedBy": ["what the register said on a certain day", "from that day on"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "sql-server-temporal",
+        "for": "A table with a history table beside it: every earlier version of a row, and from when to when it held"
+      },
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      }
+    ]
+  }
+}

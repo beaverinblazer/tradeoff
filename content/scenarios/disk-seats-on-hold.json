@@ -1,0 +1,39 @@
+{
+  "id": "disk-seats-on-hold",
+  "card": "fork",
+  "decision": 41,
+  "domain": "events",
+  "text": "When a buyer picks a seat, it is held for eight minutes. On a big morning, 400,000 seats are on hold at once, about 200 bytes for each. Every tap on the seat plan asks if a seat is free, and if the answer takes too long, people tap again. Seats that are paid for are stored in another system, which checks once more. If the holds are gone, buyers read “Please choose again”, and some of them swear.",
+  "reasons": [
+    {
+      "id": "small-and-short",
+      "text": "It is little data, delay costs most, and a lost hold costs a curse"
+    },
+    {
+      "id": "mostly-written",
+      "text": "Holds are written, changed once and thrown away, so writing must be cheap"
+    },
+    {
+      "id": "no-seat-twice",
+      "text": "A seat must not be sold twice, so every hold must be safe on disk"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "400,000 times 200 bytes are 80 MB, less than one short film. That fits into the memory of any machine, and nothing answers faster. What if it crashes? The last second of holds is gone, and some people choose again. No seat is sold twice, because the system for paid seats checks once more. An engine for very many writes would do too, but there is hardly anything here to put on a disk.",
+    "cost": "After a crash, some buyers lose the seat they had just picked.",
+    "whatFlips": "If a hold were a promise, such as a seat paid for in advance, the last second would be worth a disk.",
+    "reason": "small-and-short",
+    "decidedBy": [
+      "400,000 seats are on hold at once, about 200 bytes for each",
+      "If the holds are gone, buyers read “Please choose again”"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "redis-persistence",
+        "for": "Data kept in memory with a log on disk can lose the last second of writes; a disk write for every change is safe and very slow"
+      }
+    ]
+  }
+}

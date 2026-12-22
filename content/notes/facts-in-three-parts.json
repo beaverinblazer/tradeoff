@@ -1,0 +1,14 @@
+{
+  "id": "facts-in-three-parts",
+  "area": "storing-data",
+  "title": "Facts in three parts",
+  "text": "A fact can be written in three parts: “Tallinn – is in – Estonia”. First the thing, then what is said about it, then a value or another thing. If the next fact begins with Estonia, the two already hang together. So facts from many sources can go into one heap, and nobody has to agree on tables first.\nIt has two prices. What used to be one row is now dozens of small facts, which must be gathered for each question. And it works only if all mean the same Tallinn, so every thing needs a name that holds everywhere.",
+  "decisions": [10],
+  "sources": [
+    {
+      "source": "rdf-primer",
+      "for": "Facts in three parts, names that hold everywhere, and joining facts from different sources"
+    }
+  ],
+  "ddia": [3]
+}

@@ -1,0 +1,160 @@
+{
+  "number": 8,
+  "unit": 3,
+  "area": "traffic-and-caching",
+  "question": "How does a cached copy get corrected when the data changes?",
+  "options": [
+    {
+      "id": "A",
+      "name": "It runs out after a set time (expiry)",
+      "winsWhen": "Being wrong for that long does no harm, or changes come from places we don’t control.",
+      "costs": "It may be wrong until its time is up, and it is made again even when nothing has changed.",
+      "givenAwayBy": ["TTL", "time to live", "expiry", "expires", "max-age", "runs out by itself"]
+    },
+    {
+      "id": "B",
+      "name": "Whoever changes the data deletes the copy (delete on write)",
+      "winsWhen": "A change must show soon, every change goes through our own program, and one slow read after it is fine.",
+      "costs": "Every place that writes must remember it. The next reader waits, and a delete that fails leaves the old copy standing.",
+      "givenAwayBy": ["delete on write", "invalidate", "invalidation", "purge", "evict on write"]
+    },
+    {
+      "id": "C",
+      "name": "It never changes: a new version gets a new name (versioned key)",
+      "winsWhen": "It is a file, a picture or something published, and those who use it can learn the new name.",
+      "costs": "Everything that points to it must learn the new name, and old versions pile up.",
+      "givenAwayBy": [
+        "versioned key",
+        "versioned",
+        "version number",
+        "fingerprint",
+        "cache busting",
+        "immutable",
+        "content hash"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "The old copy is handed out while one request fetches the new one (stale-while-revalidate)",
+      "winsWhen": "So many people want it that the source would break down if they all found it missing at once.",
+      "costs": "Some people see the old one a moment longer, and somebody has to see to it that only one request fetches.",
+      "givenAwayBy": [
+        "stale-while-revalidate",
+        "serve stale",
+        "refresh behind",
+        "refresh in the background",
+        "soft TTL",
+        "request coalescing"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How long it can be wrong",
+      "values": {
+        "A": "Up to the set time",
+        "B": "Hardly at all, if the delete arrives",
+        "C": "Never: an old name shows the old version",
+        "D": "The set time, and until a new one is made. If nobody asks for hours, that is hours, so it needs an end too"
+      }
+    },
+    {
+      "name": "Who has to know of a change",
+      "values": {
+        "A": "Nobody",
+        "B": "Every program that writes",
+        "C": "Everything that points to it",
+        "D": "Nobody, or whoever marks the copy as old"
+      }
+    },
+    {
+      "name": "Who waits for the new one",
+      "values": {
+        "A": "The first readers after it has run out",
+        "B": "The first readers after each change",
+        "C": "The first reader of each version",
+        "D": "Nobody"
+      }
+    },
+    {
+      "name": "In a crowd",
+      "values": {
+        "A": "All find it missing in the same second",
+        "B": "All find it missing after a change",
+        "C": "A new version starts with no copy",
+        "D": "One request fetches, the others get the old one"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "Something important has just changed",
+        "B": "A program that nobody thought of writes too",
+        "C": "A wrong name has been sent to two million people",
+        "D": "The new one can’t be made, and the old one goes on"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What harm an old value does, in minutes: none, an angry call, a broken law.",
+    "Do we see every change, or do others write to the same data?",
+    "How many people ask in the time that it takes to make a new copy.",
+    "Can we reach the copy at all, or does it lie in somebody’s browser?"
+  ],
+  "whatFlips": [
+    "A second program that writes to the same data moves deleting back to a set time.",
+    "A crowd at the moment when the copy is missing moves both of them to handing out the old one.",
+    "Copies in browsers, where no delete of ours reaches them, move it to a new name for each version.",
+    "“It must be right the moment we hang up” moves a set time to deleting."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "That one asks if to keep a copy, and of what. Its write-through cache is a near relative of deleting: it puts the new value in at once, so that not even the first reader waits."
+    },
+    {
+      "decision": 7,
+      "why": "That one asks where the copy lies. In a browser no delete of ours reaches it, so the place already rules out some of these ways."
+    }
+  ],
+  "keepInMind": [
+    "Give a copy a time limit even if you delete it at every change. One day a delete will get lost, and without a limit the old copy stays for good.",
+    "Deleting is safer than writing the new value in. Deleting twice does no harm. Two new values that arrive in the wrong order do.",
+    "A slow reader can put the old value back just after the delete. The cache should take a value only from a reader who came after it.",
+    "Add up the whole way: the time to make a copy, the time it is used, and the time until somebody looks again.",
+    "A site can tell a browser to throw away everything it has kept from there (Clear-Site-Data). The browser hears of it only when it comes back, and then loads all of it again. That is for an accident, not for every change."
+  ],
+  "lens": {
+    "questions": [
+      "Who writes this data? And who else?",
+      "How old may it be before somebody calls us?",
+      "How many people ask for it in the time that it takes to make?",
+      "What happens if the delete doesn’t arrive?"
+    ],
+    "warningSigns": [
+      "“We’ll just make the time shorter”, for the third time.",
+      "A copy without any time limit.",
+      "Load that jumps at the full hour, or every five minutes to the second.",
+      "A file that changes while its name stays the same."
+    ],
+    "strongAnswer": "“Every change to a menu goes through our back office, so it deletes the copy. The next reader waits 80 milliseconds, and that is fine. The copy also runs out after an hour, in case a delete gets lost. Only the ten busiest menus get more: there, one request makes the new copy, and the others see the old one meanwhile.”"
+  },
+  "sources": [
+    {
+      "source": "aws-caching-strategies",
+      "for": "A copy with a time limit may be old, but not older than that"
+    },
+    {
+      "source": "memcache-at-facebook",
+      "for": "Deleting instead of updating after a write, and letting only one request fetch what is missing"
+    },
+    {
+      "source": "rfc-5861",
+      "for": "Handing out an old answer while a new one is fetched"
+    },
+    {
+      "source": "mdn-http-caching",
+      "for": "New names for new versions, and what can and can’t be cleared in a browser"
+    }
+  ]
+}

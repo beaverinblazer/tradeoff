@@ -70,6 +70,7 @@ question: “And what if…?” The episode says so under **Beside the table**.
 | 10, step 3 | Many millions of menus from all over the world | Never: 41,000 restaurants at the end |
 | 11, step 2 | Ten million dishes | Never: about 3.3 million at the end |
 | 11, step 4 | Stock changes thousands of times a second | Never quite: about a thousand in year 9 |
+| 41, steps 2–3 | 150,000 couriers | The end of year 10; 5,000 in unit 4 |
 | 47, step 1 | One small system and one team | A look back to year 1 |
 | 48, step 1 | One small city | A look back to year 1 |
 | 36, step 3 | Millions of orders a day | Year 8; 800,000 in unit 8 |

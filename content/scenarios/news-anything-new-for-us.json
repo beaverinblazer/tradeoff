@@ -1,0 +1,43 @@
+{
+  "id": "news-anything-new-for-us",
+  "card": "fork",
+  "decision": 5,
+  "domain": "payments",
+  "text": "4,000 web shops sell films to download, and their buyers pay by bank transfer. That takes ten seconds, or two hours. The film is sent once the money is there. So each shop’s server asks the payment company every ten minutes. A shop gets about ten payments a day. The shops’ programmers are content: “It has never needed any care, and after a breakdown it just asks again.” The payment company’s servers can answer 40 of these questions a second. Buyers write that their money is long gone, and still no film.",
+  "reasons": [
+    {
+      "id": "waits-and-reachable",
+      "text": "A buyer sits waiting, and the shop’s server is one that can be called"
+    },
+    {
+      "id": "care-free",
+      "text": "It needs no care and gets over every breakdown by itself, so the shops will want to keep it"
+    },
+    {
+      "id": "buyer-waits",
+      "text": "Somebody sits there waiting, so there must be a line that never closes"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Ten minutes are long for a buyer, so why not ask more often? 4,000 shops and 40 questions a second make one question for each shop every hundred seconds, and then the servers do nothing else, all day, for ten payments a shop. The buyer does wait, but it isn’t the buyer’s phone that must hear of the money. It is the shop’s server, and that has an address. So call it when the money is there. The programmers have a point as well: one question every hour stays, for whatever got lost.",
+    "cost": "The shops must cope with calls that come twice. The payment company must try again when a shop doesn’t answer.",
+    "whatFlips": "If the film could be sent the next morning, one question every hour would do, and nobody would have to build anything.",
+    "reason": "waits-and-reachable",
+    "decidedBy": [
+      "can answer 40 of these questions a second",
+      "their money is long gone, and still no film"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "github-webhooks",
+        "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+      },
+      {
+        "source": "stripe-webhooks",
+        "for": "Events can arrive twice and out of order, and failed ones are tried again for up to three days"
+      }
+    ]
+  }
+}

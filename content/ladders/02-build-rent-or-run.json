@@ -1,0 +1,57 @@
+{
+  "decision": 2,
+  "setting": "The program that plans the couriers’ routes. One of our engineers has looked after a free one like it before.",
+  "steps": [
+    {
+      "change": "Couriers need routes, as in every delivery company. We use it little, and mostly at lunch and in the evening.",
+      "best": "B",
+      "why": "We need it, but nobody orders dinner because of our routes. While use is small, the bill is small too, and somebody else does the updates and the backups. The engineer who could look after a free one has more important work.",
+      "youPay": "A bill that grows with use, and only what the seller offers."
+    },
+    {
+      "change": "Something changes: customers now choose us because one courier brings hot food from two kitchens at once. No planner on the market can do that.",
+      "best": "A",
+      "why": "Now the routes are what people come for, and nobody sells them. That is worth a team. It is also the only way to get it at all.",
+      "youPay": "A team that looks after it for years, and does nothing else."
+    },
+    {
+      "change": "Three years later several firms sell the same thing, as good as ours. Customers get hot food from two kitchens everywhere.",
+      "best": "B",
+      "why": "What was special has become ordinary. Our team now works hard to have what everybody can buy. It can build something that others don’t have yet.",
+      "youPay": "The move, a new seller to depend on, and goodbye to a program that people were proud of."
+    },
+    {
+      "change": "Use is large now and the same every day. The bill has passed what machines and a team to run a free planner would cost.",
+      "best": "C",
+      "why": "The load is steady, so machines of our own would hardly ever be idle. We are large enough for a team that takes turns at night. What we pay for being spared the work is now more than the work.",
+      "youPay": "Nights on call, updates, and spare machines.",
+      "contested": {
+        "why": "Some stay with the seller here, too. The saving is real, but so is the attention it takes: a team that runs a planner doesn’t build anything new. Others say that an established company with steady load pays far too much for renting. Both have seen it go well."
+      }
+    },
+    {
+      "change": "The engineer who knew the planner inside out leaves, and two others go along. Nobody left can repair it.",
+      "best": "B",
+      "why": "To run something yourself, you need people who can. Without them the lower bill is a trap: it lasts until the first bad night.",
+      "youPay": "The higher bill again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-managed-services",
+      "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+    },
+    {
+      "source": "uk-digital-standard",
+      "for": "Build only where the need is unique or rare, the offers are few or can’t be made to fit, or there is a clear reason to own it"
+    },
+    {
+      "source": "azure-kubernetes-edge",
+      "for": "Run it yourself when you need more control than a rented one gives, and your team can own its operation"
+    },
+    {
+      "source": "left-the-cloud",
+      "for": "One company’s account: with steady load, its own machines cost much less, with a team of the same size; renting still fits young companies and very uneven load"
+    }
+  ]
+}

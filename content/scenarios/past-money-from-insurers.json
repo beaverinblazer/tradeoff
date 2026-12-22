@@ -1,0 +1,35 @@
+{
+  "id": "past-money-from-insurers",
+  "card": "messy",
+  "decision": 12,
+  "domain": "clinics",
+  "text": "A group of clinics keeps the accounts of 200,000 patients: every bill and every payment. The desk asks only for today’s sum, about 40 times a second. About 30 times a day an insurer corrects something from months ago, and then every sum since that day must be worked out again. An inspector may ask what an account said on any day of the last ten years. The form of an entry changes about twice a year. Five people look after the program, and one of them has built such a thing before.",
+  "constraints": [
+    "only for today’s sum, about 40 times a second",
+    "every sum since that day must be worked out again",
+    "any day of the last ten years",
+    "changes about twice a year",
+    "one of them has built such a thing before"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "An account is what its bills and payments add up to. When an insurer corrects a payment from March, March and everything after it must be worked out again, and that is only possible from the entries themselves. So the entries are what is true, and today’s sum is a result that can be kept at hand for the desk. The inspector gets any day in the same way.",
+    "cost": "Twenty old forms of an entry must stay readable, and only one of five people knows this way of building.",
+    "whatFlips": "If corrections counted only from the day they come in, nothing would have to be worked out again, and a history would do.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "fowler-event-sourcing",
+        "for": "The case for events as the source: rebuild the state, ask what it was, and work it out again after a correction"
+      },
+      {
+        "source": "square-books",
+        "for": "A ledger whose entries are only ever added, with the balances stored beside them"
+      },
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      }
+    ]
+  }
+}

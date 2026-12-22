@@ -1,0 +1,40 @@
+{
+  "id": "disk-page-for-each",
+  "card": "fork",
+  "decision": 41,
+  "domain": "platform",
+  "text": "The build machines of a large company send 120,000 measurements a second, 100 bytes each. Each belongs to another program and machine, so nearly every one lands on another page of the table. A page has 8 KB and is written whole. The disk can write 500 MB a second. The team keeps a month of measurements. After a failure somebody looks at an hour of them, and is glad to find them at all.",
+  "reasons": [
+    {
+      "id": "page-for-each",
+      "text": "For each small measurement a whole page is written, and the disk can’t do that"
+    },
+    {
+      "id": "an-hour-in-order",
+      "text": "After a failure an hour is read in one go, so it should lie in order"
+    },
+    {
+      "id": "terabyte-a-day",
+      "text": "A terabyte a day is too much for one machine, whichever way it writes"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "120,000 pages of 8 KB are nearly 1 GB a second, twice what the disk can do. The measurements themselves are only 12 MB a second. If they are added at the end and merged later, each is written several times over, and that still fits easily. Reading an hour gets a little slower, and after a failure nobody minds that. A terabyte a day is a lot to keep, but that is a question for the size of the disks.",
+    "cost": "Reads of long stretches take longer, and the merging must be watched, or it falls behind.",
+    "whatFlips": "With 5,000 measurements a second, the disk would keep up as it is, and the reads would stay quick and even.",
+    "reason": "page-for-each",
+    "decidedBy": [
+      "120,000 measurements a second, 100 bytes each",
+      "A page has 8 KB and is written whole",
+      "can write 500 MB a second"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "myrocks",
+        "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+      }
+    ]
+  }
+}

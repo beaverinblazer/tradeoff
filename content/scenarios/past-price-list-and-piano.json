@@ -1,0 +1,48 @@
+{
+  "id": "past-price-list-and-piano",
+  "card": "compare",
+  "decision": 12,
+  "cases": [
+    {
+      "domain": "documents",
+      "text": "An administrator wants to know who let a guest read the price list. It must have happened months ago, and only came out today. When the guest opens the list, the program needs to know one thing: may this person read it?"
+    },
+    {
+      "domain": "logistics",
+      "text": "A customer’s piano has been moved four times today, and the customer wants to know by whom. The forklift only needs to know where it stands."
+    }
+  ],
+  "choices": [
+    {
+      "id": "now-and-how",
+      "text": "The work needs what holds now, and people ask how it came about"
+    },
+    {
+      "id": "months-later",
+      "text": "It is noticed only months afterwards"
+    },
+    {
+      "id": "four-times-a-day",
+      "text": "The same thing is changed several times a day"
+    },
+    {
+      "id": "rules-backwards",
+      "text": "When a rule changes, the past has to be worked out again"
+    }
+  ],
+  "key": {
+    "answer": "now-and-how",
+    "why": "One change is months old and the other has just happened. But in both cases the program itself is content with the present: may the guest read, where is the piano? And in both, a person asks who and when. So the present is kept as it is, and each change is written down beside it. No past has to be worked out again.",
+    "runs": ["now-and-how", "now-and-how", "now-and-how"],
+    "sources": [
+      {
+        "source": "sql-server-temporal",
+        "for": "A table with a history table beside it: every earlier version of a row, and from when to when it held"
+      },
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      }
+    ]
+  }
+}

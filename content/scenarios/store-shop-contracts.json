@@ -1,0 +1,40 @@
+{
+  "id": "store-shop-contracts",
+  "card": "fork",
+  "decision": 10,
+  "domain": "payments",
+  "text": "A payment company keeps its contracts with 30,000 shops. No two are alike: a florist has a higher limit in May, a casino has forty clauses. Each month the bookkeepers come with a question that nobody has asked before. Which bakeries pay less than last year, and who signed for them? On all other days a contract is opened whole, by its number, about 4,000 times.",
+  "reasons": [
+    {
+      "id": "any-question",
+      "text": "Nobody knows the next question, and it goes across all the contracts"
+    },
+    {
+      "id": "fields-differ",
+      "text": "No two contracts have the same fields, so each should be kept as one piece"
+    },
+    {
+      "id": "few-records",
+      "text": "30,000 contracts are so few that the kind of database hardly matters"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The contracts do look like documents, and their odd clauses can even be kept as one, in a column of a table. And 4,000 times a day it is opened whole, which a store for documents does well. So does a table, for that matter. The bookkeepers are what decides: nobody knows their next question, and it puts contracts together with shops, fees and people. In tables, anything can be put together with anything, also what nobody planned.",
+    "cost": "A clause that is asked for often needs a column of its own, and a person who plans it.",
+    "whatFlips": "If there were too many contracts for one machine, and each were only ever opened whole, by its number, one document for each would fit better.",
+    "reason": "any-question",
+    "decidedBy": ["a question that nobody has asked before"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "postgres-json",
+        "for": "A table can also hold documents of varied form, and a change locks the whole row"
+      }
+    ]
+  }
+}

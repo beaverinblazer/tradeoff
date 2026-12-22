@@ -1,0 +1,20 @@
+{
+  "id": "index-seats-moved-out",
+  "card": "shift",
+  "decision": 11,
+  "domain": "events",
+  "text": "The front page of a ticket seller lists the concerts in a town, with name, date and price. For this there is an index by town that holds the other three as well. The rows also say how many seats are left, and during the day nearly every row changes several times a minute. The team is thinking of making the index smaller again.",
+  "option": "C",
+  "newFact": "The seats left get a table of their own. Name, date and price now change about once a month.",
+  "key": {
+    "answer": "much-more",
+    "why": "As long as the rows changed all the time, the database had to look into the table for nearly every concert, and the three extra columns were wasted. Now the rows are at rest. The page can be answered from the index alone, and that is what it was built for. The team should leave it as it is, and measure again.",
+    "runs": ["much-more", "much-more", "much-more"],
+    "sources": [
+      {
+        "source": "postgres-covering-index",
+        "for": "An index can also hold the columns a query returns, which pays only while the table changes slowly"
+      }
+    ]
+  }
+}

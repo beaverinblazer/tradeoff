@@ -1,0 +1,54 @@
+{
+  "id": "fourteen-new-friends",
+  "unit": 4,
+  "place": 2,
+  "title": "Fourteen new friends",
+  "story": "Fourteen people in Helsinki have ordered with us for the first time, each with the €10 voucher for new customers. They share three cards and two addresses. It may be a very close family. All fourteen ordered the same soup.\n\nTwice a month, Marek looks for groups like this. From an account to its card, from the card to other accounts, from those to their addresses, and on until nobody new turns up. It takes a slow evening and a bag of crisps. “There are databases that are made for this,” says Marek. “They even draw the pictures.”",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we add for these evenings?",
+    "choices": [
+      {
+        "id": "graph-database",
+        "text": "A graph database"
+      },
+      {
+        "id": "search-engine",
+        "text": "A search engine"
+      },
+      {
+        "id": "better-question",
+        "text": "A better question to the database we have"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "twice-a-month",
+        "text": "It is asked twice a month, and a new kind of store needs care every day"
+      },
+      {
+        "id": "unknown-length",
+        "text": "Nobody knows beforehand how many steps lead from one account to the next"
+      },
+      {
+        "id": "written-differently",
+        "text": "The same person may be written in a slightly different way each time"
+      }
+    ],
+    "key": {
+      "answer": "better-question",
+      "reason": "twice-a-month",
+      "why": "Marek is right that this is what graph databases are for. The way from one friend to the next has no fixed length. But SQL can follow such a way too: a query calls itself until nobody new turns up. It may take some minutes, and two evenings a month have some minutes. A second kind of store would have to be filled, watched, backed up and brought up to date on all the other days as well. If we wanted to check every order this way before it is accepted, we would talk about it again.",
+      "runs": ["better-question", "better-question", "better-question"]
+    }
+  },
+  "ladder": {
+    "decision": 10,
+    "steps": [4, 5, 6]
+  },
+  "notes": ["things-and-links", "following-links-in-sql"]
+}

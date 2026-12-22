@@ -1,0 +1,32 @@
+{
+  "id": "files-row-then-xray",
+  "card": "note",
+  "note": "files-and-their-rows",
+  "domain": "clinics",
+  "text": "A clinic’s X-rays are kept in a store for files, and the row in the database holds the address. The program saves the row first and then the file. Between the two, the machine loses power.",
+  "choices": [
+    {
+      "id": "row-without-file",
+      "text": "There is a row whose address leads to nothing"
+    },
+    {
+      "id": "row-goes-too",
+      "text": "The row is gone as well, since the two belong together"
+    },
+    {
+      "id": "file-without-row",
+      "text": "There is a file that no row knows of"
+    }
+  ],
+  "key": {
+    "answer": "row-without-file",
+    "why": "The database keeps what it has confirmed, and it has no idea of the other store. A doctor will open the row and see no picture. If the program saved the file first, there would be a file without a row instead. That wastes some space, but it disturbs nobody.",
+    "runs": ["row-without-file", "row-without-file", "row-without-file"],
+    "sources": [
+      {
+        "source": "blob-or-not",
+        "for": "Measurements from 2006: small files are better off in the database, large ones beside it, and what it takes to keep the two in step"
+      }
+    ]
+  }
+}

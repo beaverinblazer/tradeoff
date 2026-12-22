@@ -1,0 +1,24 @@
+{
+  "id": "past-six-of-eight",
+  "card": "shift",
+  "decision": 12,
+  "domain": "events",
+  "text": "A ticket seller’s bonus points are worked out from every purchase and every return since 2016. The rules change each season, and then count for the past as well. A team of eight looks after it.",
+  "option": "C",
+  "newFact": "Six of the eight leave in summer. What the messages from 2016 to 2019 mean stands only in old code that these six have written.",
+  "key": {
+    "answer": "less",
+    "why": "The need is still there: the rules count backwards, and nothing but the events can be worked out again. But this way of storing asks for people who know what an event of 2016 meant, and most of them are leaving. Before summer, either their knowledge is written down, or the old years are closed with a balance and only what is newer is worked out again.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      },
+      {
+        "source": "fowler-event-sourcing",
+        "for": "The case for events as the source: rebuild the state, ask what it was, and work it out again after a correction"
+      }
+    ]
+  }
+}

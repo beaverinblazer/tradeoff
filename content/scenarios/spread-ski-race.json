@@ -1,0 +1,31 @@
+{
+  "id": "spread-ski-race",
+  "card": "messy",
+  "decision": 9,
+  "domain": "video",
+  "text": "Twelve servers send out 6,000 pieces of film a second, and each can send 700. What a server doesn’t have in memory, it fetches from a store that can hand out 1,000 a second. If a film always comes from the same server, 5 pieces in 100 must be fetched. If any server may send any film, it is 40 in 100. Tonight one ski race makes up a third of all pieces. The balancer can be told how much a server may take at most.",
+  "constraints": [
+    "each can send 700",
+    "can hand out 1,000 a second",
+    "it is 40 in 100",
+    "a third of all pieces",
+    "how much a server may take at most"
+  ],
+  "key": {
+    "answer": "D",
+    "why": "Any film from any server means 2,400 fetches a second, and the store manages 1,000. One server for each film means 2,000 pieces a second for the race, and a server manages 700. So neither works as it stands, but only one of them can be mended: the race is a single film. Leave each film with its server and set a limit. What is too much goes to the next server. The race then sits in several memories, and all other films stay where they were.",
+    "cost": "The balancer must know the films and keep count. And when a server stops, its films are all fetched again within minutes.",
+    "whatFlips": "If the store could hand out 3,000 a second, the simpler way would do: any film from any server, always the one with the least to do.",
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "consistent-hashing-bounded-loads",
+        "for": "Each key stays with its server, no server goes far above the average, and what doesn’t fit goes to the next one"
+      },
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Sending requests where the fewest are in progress, and how a broken server that fails fast then attracts them"
+      }
+    ]
+  }
+}

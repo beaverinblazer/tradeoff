@@ -1,0 +1,32 @@
+{
+  "id": "readers-number-four",
+  "card": "note",
+  "note": "old-and-new-readers",
+  "domain": "energy",
+  "text": "In the messages of a car charger, field number 4 used to be the temperature. It was taken out last year. Now somebody needs a number for the battery level and takes the 4, because it is free. A thousand old chargers are still out there.",
+  "choices": [
+    {
+      "id": "battery-as-heat",
+      "text": "Old programs will read the battery level as a temperature"
+    },
+    {
+      "id": "old-ones-skip",
+      "text": "Old programs will skip the field, since they don’t know the battery"
+    },
+    {
+      "id": "old-ones-stop",
+      "text": "Old programs will stop, since the name has changed"
+    }
+  ],
+  "key": {
+    "answer": "battery-as-heat",
+    "why": "In a format with numbered fields, the name isn’t sent. For the old programs, 4 is the temperature, for ever. Nobody gets an error, and a charger with a full battery reports a fever of 100 degrees. That is why a number that was used once is put on a list and never given out again.",
+    "runs": ["battery-as-heat", "battery-as-heat", "battery-as-heat"],
+    "sources": [
+      {
+        "source": "protobuf-proto3",
+        "for": "Old programs skip fields that they don’t know, and a field’s number must never be used for something else"
+      }
+    ]
+  }
+}

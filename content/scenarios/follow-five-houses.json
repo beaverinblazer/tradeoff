@@ -1,0 +1,32 @@
+{
+  "id": "follow-five-houses",
+  "card": "note",
+  "note": "following-links-in-sql",
+  "domain": "energy",
+  "text": "Five houses hang on one electric line, each behind the one before. A program knows two rules. “A house is dark if its own piece of line is broken.” “A house is dark if the house before it is dark.” The piece that leads to house 2 is broken.",
+  "choices": [
+    {
+      "id": "two-to-five",
+      "text": "Houses 2 to 5 are dark, although no rule says how far to go"
+    },
+    {
+      "id": "two-and-three",
+      "text": "Houses 2 and 3 are dark, because the second rule goes one house further"
+    },
+    {
+      "id": "two-only",
+      "text": "House 2 is dark; for each further house one would need another rule"
+    }
+  ],
+  "key": {
+    "answer": "two-to-five",
+    "why": "House 2 is dark by the first rule. Then the second makes house 3 dark. And now that house 3 is dark, the same rule holds for house 4, and then for 5. The rule goes only one step, but it is used on its own results until nothing new comes.",
+    "runs": ["two-to-five", "two-to-five", "two-to-five"],
+    "sources": [
+      {
+        "source": "souffle-tutorial",
+        "for": "Rules that use themselves: one for the first step, one for each further step"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "twelve-pizzerias",
+  "unit": 2,
+  "place": 1,
+  "title": "Twelve pizzerias",
+  "story": "You can order dinner in all of Estonia now, and a pizza chain has noticed. It has twelve places, from Narva to Kuressaare, and it wants its tills to read our orders and send us new ones.\n\nThe tills come from a supplier that was last heard of nine years ago. What they can do stands in a manual, in Finnish. The chain has two programmers, and one of them also makes the pizzas on Fridays. “Just tell us how to talk to you,” they write. “We would like to try it before lunch.”",
+  "diagram": {
+    "id": "who-talks-to-us",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Which style of API do we offer them?",
+    "choices": [
+      {
+        "id": "rest",
+        "text": "REST"
+      },
+      {
+        "id": "grpc",
+        "text": "gRPC"
+      },
+      {
+        "id": "graphql",
+        "text": "GraphQL"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "their-own-tools",
+        "text": "They call us with what they happen to have, and we have no say in that"
+      },
+      {
+        "id": "small-messages",
+        "text": "Twelve tills that call all day long need messages that are small and fast"
+      },
+      {
+        "id": "only-what-it-prints",
+        "text": "A till has little room, so it should get only those fields that it prints"
+      }
+    ],
+    "key": {
+      "answer": "rest",
+      "reason": "their-own-tools",
+      "why": "We didn’t choose these tills, and nobody can ask their maker. So we offer what nearly everything can do, however old it is: open a web address and read the answer. The two programmers can try it in a browser, and they will really be done before lunch. gRPC would be smaller and faster. But somebody would first have to teach it to a till that nobody looks after. And GraphQL is good for many screens with many wishes. A till has one wish, and it is always the same.",
+      "runs": ["rest", "rest", "rest"]
+    }
+  },
+  "ladder": {
+    "decision": 3,
+    "steps": [1, 2]
+  },
+  "notes": ["text-and-binary-formats"]
+}

@@ -1,0 +1,20 @@
+{
+  "id": "id-second-warehouse",
+  "card": "shift",
+  "decision": 90,
+  "domain": "logistics",
+  "text": "A company with one warehouse numbers its pallets. The database gives each new pallet the next number, and it is printed on the label. That has worked for eleven years.",
+  "option": "A",
+  "newFact": "In autumn a second warehouse opens. It has a database of its own, and must go on taking in pallets when the line between the two is down.",
+  "key": {
+    "answer": "much-less",
+    "why": "Both databases would hand out pallet 700,001, and one day the two would stand in the same truck. If the second one asked the first for every number, it would stop when the line does, and that is what must not happen. There are ways round it, such as even numbers here and odd ones there, until a third warehouse opens. An id that each place can make alone fits far better.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "rfc-9562",
+        "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+      }
+    ]
+  }
+}

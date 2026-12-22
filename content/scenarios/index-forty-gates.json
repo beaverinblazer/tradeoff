@@ -1,0 +1,24 @@
+{
+  "id": "index-forty-gates",
+  "card": "shift",
+  "decision": 11,
+  "domain": "logistics",
+  "text": "A freight yard has forty loading bays, and a small table says which truck stands at which bay. Each time somebody looks for a truck, the database reads all forty rows. Until now that happened about once a minute.",
+  "option": "A",
+  "newFact": "Large screens now hang all over the yard, and the table is read 3,000 times a second.",
+  "key": {
+    "answer": "same",
+    "why": "3,000 a second sounds like a reason for an index. But an index makes one read shorter, and this one can’t get any shorter: forty rows fit on a single page, and the database has to fetch at least one page in any case. If the many reads ever become a problem, the finished list can be kept for a second and shown to every screen. That is another decision.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "postgres-index-usage",
+        "for": "For a very small table nothing is quicker than reading it, and only real data shows which index is used"
+      },
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "storage-apart-from-computing",
+  "area": "scale-and-choosing",
+  "title": "Databases that keep storage and computing apart",
+  "text": "In an ordinary database one computer holds the data and answers the questions. Some cloud databases split this. The data lies in a storage service, and computers beside it do the thinking.\nThen each side grows alone. The storage gets larger by itself, and one more computer needs no copy of the data. The price is the way between them: whatever a computer doesn’t have at hand must come over the network. So one that has just started is slow at first.",
+  "decisions": [2],
+  "sources": [
+    {
+      "source": "aurora-storage",
+      "for": "The storage grows and shrinks by itself, and does not depend on how many computers read from it"
+    },
+    {
+      "source": "neon-architecture",
+      "for": "Computing and storage talk over the network; a computer can be stopped and started without moving data, and keeps what it reads often close by"
+    }
+  ],
+  "ddia": [1]
+}

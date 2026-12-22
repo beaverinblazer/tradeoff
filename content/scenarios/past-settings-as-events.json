@@ -1,0 +1,57 @@
+{
+  "id": "past-settings-as-events",
+  "card": "ask",
+  "decision": 12,
+  "domain": "documents",
+  "text": "“We’d like to save each change to a document’s settings as an event, and work out the settings from them,” says a team. “Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "who-asks",
+      "text": "Who asks about the past, and what do they want to know?",
+      "worth": 3,
+      "why": "If nobody asks, only the present needs to be kept. If people ask who and when, a list of changes answers that."
+    },
+    {
+      "id": "again-or-read",
+      "text": "Must the past be worked out again, or is it only read?",
+      "worth": 3,
+      "why": "This is what divides a history from events as the source. Only the first needs the whole machinery."
+    },
+    {
+      "id": "how-many-a-day",
+      "text": "How many changes are there in a day?",
+      "worth": 1,
+      "why": "It says how much there would be to store, and settings change seldom. It won’t decide this."
+    },
+    {
+      "id": "which-product",
+      "text": "Which product would you keep the events in?",
+      "worth": 0,
+      "why": "That comes after the decision to have events at all."
+    },
+    {
+      "id": "how-quickly",
+      "text": "How quickly must an event be saved?",
+      "worth": 0,
+      "why": "Adding an event is quick in any store. The hard part is what comes in the ten years after that."
+    }
+  ],
+  "key": {
+    "why": "The team has described how, and not what for. Settings are usually read as they are now. If an administrator wants to see who gave a guest access, a list of changes beside them is enough. Only if old settings had to be worked out again under new rules would events as the source be worth their price.",
+    "runs": [
+      ["who-asks", "again-or-read"],
+      ["again-or-read", "who-asks"],
+      ["again-or-read", "who-asks"]
+    ],
+    "sources": [
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      },
+      {
+        "source": "sql-server-temporal",
+        "for": "A table with a history table beside it: every earlier version of a row, and from when to when it held"
+      }
+    ]
+  }
+}

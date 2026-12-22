@@ -1,0 +1,24 @@
+{
+  "id": "style-agencies-ask-too",
+  "card": "shift",
+  "decision": 3,
+  "domain": "stays",
+  "text": "A site for holiday homes has seven kinds of screens, all its own. Each says in a query which fields it wants, and one team looks after the whole. There are 130 different queries. Each is tried out before it goes live, and the server takes no others.",
+  "option": "C",
+  "newFact": "From May, any travel agency can sign up with an email address and send queries of its own.",
+  "key": {
+    "answer": "less",
+    "why": "The seven screens still want their own mixes, so the choice keeps most of its ground. But until now the list of 130 queries was the protection, and for strangers there can be no such list. One of them may ask for all homes, with all their guests, with all of these guests’ homes. So each query now needs a limit on depth or cost, and somebody has to answer the agency that runs into it. A plain second interface for the agencies would be another way out.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "graphql-security",
+        "for": "One query can ask for very much, so it needs limits; a list of allowed queries doesn’t work for callers you don’t know"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "Letting the caller choose the fields fits callers with very different needs; simple, fixed questions don’t need it"
+      }
+    ]
+  }
+}

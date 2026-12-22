@@ -1,0 +1,40 @@
+{
+  "id": "spread-five-gates",
+  "card": "fork",
+  "decision": 9,
+  "domain": "events",
+  "text": "At a stadium, five equal servers check tickets. Each has the list of all 60,000 in memory, and a check takes two milliseconds. The scanners at the door stay connected all evening, and half of all guests come through the north gate. Last month one server lost its list. It told every guest “not valid”, ten times as fast as the others could have looked. The stadium would like a server for each gate, so that an evening can be read gate by gate.",
+  "reasons": [
+    {
+      "id": "all-alike",
+      "text": "The checks all cost the same, so there is nothing that could be weighed"
+    },
+    {
+      "id": "shortest-queue",
+      "text": "The guest is served soonest where the fewest others are waiting"
+    },
+    {
+      "id": "gates-differ",
+      "text": "The gates are so different that each of them needs a server of its own"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Every server knows every ticket, all checks cost the same, and the servers are equal. So handing the checks out one by one is as even as it gets. Looking for the free server sounds cleverer. But last month that would have been the broken one: always done first, and always given the next guest. In turn, it spoils one check in five until it is taken out. That is bad enough. And a server for each gate would give half of all guests to one of them.",
+    "cost": "A server that is slow or ill still gets its fifth of the guests until somebody takes it out.",
+    "whatFlips": "If some checks took a hundred times as long as others, because a face had to be compared, taking turns would pile them up on unlucky servers.",
+    "reason": "all-alike",
+    "decidedBy": ["a check takes two milliseconds", "ten times as fast as the others"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Taking turns can load servers unevenly when requests differ in cost or machines differ in speed"
+      },
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Sending requests where the fewest are in progress, and how a broken server that fails fast then attracts them"
+      }
+    ]
+  }
+}

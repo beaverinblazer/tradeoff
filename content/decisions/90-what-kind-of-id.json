@@ -1,0 +1,118 @@
+{
+  "number": 90,
+  "unit": 4,
+  "area": "storing-data",
+  "question": "What kind of id do new records get?",
+  "options": [
+    {
+      "id": "A",
+      "name": "The next number (a counter in the database)",
+      "winsWhen": "One database hands them out, and nobody outside sees them, or may learn something from them.",
+      "costs": "One place must be asked for each id, and the number tells how many there are.",
+      "givenAwayBy": ["counter", "next number", "auto-increment", "autoincrement", "serial number"]
+    },
+    {
+      "id": "B",
+      "name": "A random id (UUID version 4)",
+      "winsWhen": "Many places make ids, and an id must tell nothing, not even when it was made.",
+      "costs": "Slower writes in a large table, and a larger index.",
+      "givenAwayBy": ["random id", "UUID", "UUIDv4"]
+    },
+    {
+      "id": "C",
+      "name": "A random id that sorts by time (UUID version 7)",
+      "winsWhen": "Many places make ids, the table is large, and the time may be seen.",
+      "costs": "Everybody who sees the id can read when it was made.",
+      "givenAwayBy": ["sorts by time", "UUID", "UUIDv7", "ULID", "Snowflake"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who can make one",
+      "values": {
+        "A": "One database",
+        "B": "Anyone, also without a connection",
+        "C": "Anyone, also without a connection"
+      }
+    },
+    {
+      "name": "What a stranger can read from it",
+      "values": {
+        "A": "How many there are, and which came first",
+        "B": "Nothing",
+        "C": "When it was made"
+      }
+    },
+    {
+      "name": "Writing into a large table",
+      "values": {
+        "A": "Always at the end",
+        "B": "All over the place",
+        "C": "Nearly always at the end"
+      }
+    },
+    {
+      "name": "Size",
+      "values": {
+        "A": "4 or 8 bytes",
+        "B": "16 bytes",
+        "C": "16 bytes"
+      }
+    },
+    {
+      "name": "Reading it out on the phone",
+      "values": {
+        "A": "Easy",
+        "B": "Nobody wants to",
+        "C": "Nobody wants to"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Who makes ids: one database, or many places that can’t ask each other?",
+    "Who sees an id, and what could they read from it?",
+    "How large is the table, and how many new rows come in a second?",
+    "Do people say it, write it or type it?"
+  ],
+  "whatFlips": [
+    "A second place that makes records moves a counter to random ids.",
+    "A large table with thousands of new rows a second moves fully random ids to ids that sort by time.",
+    "“It must not show when it was made” moves ids that sort by time to fully random ones.",
+    "One database, and readers who are all colleagues, move random ids back to a number."
+  ],
+  "keepInMind": [
+    "No id takes the place of the question “may this person see it?”. If the program doesn’t ask that, a random id only hides the hole.",
+    "A column for ids has a largest number. With 4 bytes it is about 2.1 billion, and a busy table gets there. Look at how far yours has come.",
+    "A record can have two ids: a short number inside, and another one for the world outside."
+  ],
+  "lens": {
+    "questions": [
+      "Who can create a record, and what do they do when the line is down?",
+      "Where will this id be seen: in an address, on paper, in an email?",
+      "What could a competitor learn from two of our ids, a month apart?",
+      "How far is the largest id from the largest number the column can hold?"
+    ],
+    "warningSigns": [
+      "Random ids “for security”, and nobody checks who may open the record.",
+      "A counter in one country that three others have to ask.",
+      "An id with a time in it, on a paper that must not tell when.",
+      "Billions of rows, a random id as the key, and nobody knows why writes get slower."
+    ],
+    "strongAnswer": "“Phones make these reports in a car park without signal, so a counter is out. The id is printed on a bag that neighbours read, so it must not carry the time. That leaves a fully random one. The table gets 300 rows a day, so slower writes don’t matter.”"
+  },
+  "sources": [
+    {
+      "source": "rfc-9562",
+      "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+    },
+    {
+      "source": "owasp-idor",
+      "for": "Numbers in a row tell how many there are and in which order they came; whatever an id looks like, the program must check who may see the record"
+    },
+    {
+      "source": "basecamp-2018",
+      "for": "What happens when the ids of a busy table reach the largest number their column can hold"
+    }
+  ],
+  "ddia": [10]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "postgres-json",
+  "title": "PostgreSQL: JSON types",
+  "url": "https://www.postgresql.org/docs/current/datatype-json.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

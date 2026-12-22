@@ -1,0 +1,32 @@
+{
+  "id": "region-old-address",
+  "card": "note",
+  "note": "finding-a-healthy-region",
+  "domain": "video",
+  "text": "A video site runs in two regions. In the internet’s address book, each answer may be kept for five minutes. At 20:00 the northern region goes dark. At 20:01 the address book names only the southern one.",
+  "choices": [
+    {
+      "id": "some-still-north",
+      "text": "Until about 20:06, and here and there longer, people are still sent to the north"
+    },
+    {
+      "id": "all-south",
+      "text": "From 20:01 on, everybody is sent to the south, because the book is right again"
+    },
+    {
+      "id": "nobody-until",
+      "text": "Until 20:06 nobody reaches the site, because the old answers have to run out"
+    }
+  ],
+  "key": {
+    "answer": "some-still-north",
+    "why": "The book is right at 20:01, but many people don’t ask it again. Their phone company still has the answer from 20:00 and hands it out until its five minutes are over. Some machines keep answers longer than they should. Whoever asks for the first time after 20:01 has no trouble at all.",
+    "runs": ["some-still-north", "some-still-north", "some-still-north"],
+    "sources": [
+      {
+        "source": "sre-balancing-frontend",
+        "for": "Answers of the address book are kept on the way, reach one person or thousands, and can’t be called back"
+      }
+    ]
+  }
+}

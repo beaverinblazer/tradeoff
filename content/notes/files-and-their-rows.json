@@ -1,0 +1,13 @@
+{
+  "id": "files-and-their-rows",
+  "area": "storing-data",
+  "title": "Files: in the row, or beside it",
+  "text": "A picture can be stored in the row itself, or in a store for files, and then the row holds only its address. In the row, both are saved in one step, and one backup has everything. But the database grows, and every backup carries each picture. Beside it, large files cost less and are read faster. But now two places must be kept in step, or there will be files without a row and rows without their file.\nMeasurements from 2006 favoured the database for files under about 256 KB, and files for those above 1 MB. The numbers will have moved since then. The question has not.",
+  "decisions": [10],
+  "sources": [
+    {
+      "source": "blob-or-not",
+      "for": "Measurements from 2006: small files are better off in the database, large ones beside it, and what it takes to keep the two in step"
+    }
+  ]
+}

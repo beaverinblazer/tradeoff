@@ -1,0 +1,40 @@
+{
+  "id": "past-rate-of-the-minute",
+  "card": "fork",
+  "decision": 12,
+  "domain": "payments",
+  "text": "A payment company changes euros into thirty other currencies. Every minute a bank sends new rates. Each payment keeps the rate it was made at. About twice a month, an auditor wants to know a rate at some minute of last year. The contract says that only the bank’s own list counts, and the bank shows any minute of the last ten years. A proposal says: “Auditors ask, so let’s keep every rate that comes in.”",
+  "reasons": [
+    {
+      "id": "bank-keeps-it",
+      "text": "The past is kept already, in the only place where it counts"
+    },
+    {
+      "id": "auditors-ask",
+      "text": "Auditors ask about the past, so we must be able to show it ourselves"
+    },
+    {
+      "id": "row-of-changes",
+      "text": "A rate that changes each minute is a row of events, and should be stored as one"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The auditors do ask, and that is usually the reason to keep a history. But look who can answer. If our own list says one thing and the bank’s another, ours is wrong by contract. So it would be work without a use. And the one rate that matters to us, the one of each payment, stands with the payment. We only need the rate of this minute.",
+    "cost": "If the bank’s page is down, the auditor has to wait.",
+    "whatFlips": "If the bank kept its rates for only a month, we would have to write them down ourselves.",
+    "reason": "bank-keeps-it",
+    "decidedBy": ["only the bank’s own list counts", "Each payment keeps the rate it was made at"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      },
+      {
+        "source": "sql-server-temporal",
+        "for": "A table with a history table beside it: every earlier version of a row, and from when to when it held"
+      }
+    ]
+  }
+}

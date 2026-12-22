@@ -1,0 +1,24 @@
+{
+  "id": "where-withdrawn-pictures",
+  "card": "shift",
+  "decision": 7,
+  "domain": "events",
+  "text": "A ticket seller’s photos of bands lie in rented places all over the world and in the buyers’ browsers, where they stay for up to a year. The pages are quick everywhere. A new photo gets a new name.",
+  "option": "A",
+  "newFact": "By a new law, a band may withdraw a photo. One hour later, nobody may be able to open it any more, not even at its old address.",
+  "key": {
+    "answer": "less",
+    "why": "The rented places can be told to delete a photo. A browser hears of nothing until it comes back, and keeps what it has until its time is up. So the time there has to come down from a year to less than an hour, and the photos are fetched more often. They are still the same for everybody and still needed far away, so close to people is still the right place. It has only lost its best trick.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "mdn-http-caching",
+        "for": "A copy in a browser stays until its time is up, unless the browser comes back and is told to clear everything"
+      },
+      {
+        "source": "mdn-http-caching",
+        "for": "Files that get a new address with each version can be kept for very long"
+      }
+    ]
+  }
+}

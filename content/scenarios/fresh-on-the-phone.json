@@ -1,0 +1,31 @@
+{
+  "id": "fresh-on-the-phone",
+  "card": "messy",
+  "decision": 8,
+  "domain": "public",
+  "text": "A family calls the benefits office. The clerk corrects the number of children and says: “Look at your page now.” The page is put together from six tables, which takes two seconds, so a copy is kept. Each family has its own page. It opens it a few times in one evening, and then not for weeks. Clerks work in the office’s own program. But every night between two and three, an old system writes 3,000 changes straight into the tables, and nobody can change that system.",
+  "constraints": [
+    "“Look at your page now.”",
+    "which takes two seconds",
+    "Each family has its own page",
+    "every night between two and three",
+    "straight into the tables"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The family is on the phone, so the change must be there now, and not when some time is up. The clerk’s program knows the change and can delete this one copy. The next look takes two seconds, and only one family waits. The old system tells nobody what it does. But it is known when it does it: at three, throw away all copies. That is dull, and it works.",
+    "cost": "Two rules instead of one. If the old system is late one night, some pages stay wrong, so a copy should also run out after a day.",
+    "whatFlips": "If the old system wrote all day long, only a short time limit would catch its changes.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "memcache-at-facebook",
+        "for": "Deleting the copy after each write, and not updating it"
+      },
+      {
+        "source": "aws-caching-strategies",
+        "for": "A copy that expires may be old, but never older than the time that was set"
+      }
+    ]
+  }
+}

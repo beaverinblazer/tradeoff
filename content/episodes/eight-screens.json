@@ -1,0 +1,26 @@
+{
+  "id": "eight-screens",
+  "unit": 2,
+  "place": 2,
+  "title": "Eight screens",
+  "story": "We have eight screens by now: the phone app, the website, the couriers’ app, the screen in the kitchen, and four that only the office has ever seen. Each wants its own mix of the same data. Every month there is one more, and one more person who asks for “just one small field”.\n\nMarek has spent the weekend in Võru and comes back with a sentence: “I could have cooked.” On a phone there, our first screen stays white for a long time. It asks the server for six things, one after another, and for each of them it opens a new connection. The server answers all six in no time.",
+  "diagram": {
+    "id": "who-talks-to-us",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "From Võru, a trip to our server and back takes 100 milliseconds. Opening a connection takes two such trips, and each question takes one more. How long does the screen stay white?",
+    "unit": "seconds",
+    "key": {
+      "low": 1.6,
+      "high": 2,
+      "why": "Each of the six things costs three trips: two to open the connection, one to ask. That makes 18 trips of 100 milliseconds, or 1.8 seconds, and our server has no part in it. A faster one would change nothing. With one connection that stays open, it would be eight trips: 0.8 seconds. And if the screen asked for all six things at once, three trips would do."
+    }
+  },
+  "ladder": {
+    "decision": 3,
+    "steps": [3, 4]
+  },
+  "notes": ["one-front-door-or-several", "before-the-first-byte"]
+}

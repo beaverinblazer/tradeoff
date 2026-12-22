@@ -1,0 +1,59 @@
+{
+  "id": "the-new-menu-platform",
+  "number": 11,
+  "kind": "boss-fight",
+  "title": "The new menu platform",
+  "version": 2,
+  "unit": 4,
+  "after": "what-the-bag-says",
+  "decisions": [10, 11, 42],
+  "persona": "You are a confident senior engineer in a food delivery company, and you have worked on this design for six weeks. You are friendly and quick, you like tidy drawings, and you like to say “this way everything has its place”.",
+  "case": "We are building a new platform for menus. All dishes of our 5,000 restaurants, 400,000 of them, move from the relational database into a document store, one document for each menu. How many portions of a dish are left goes into a fast store that is read by one key. Orders stay where they are. For the restaurants themselves there is a table of their dishes beside all this, which they can filter and change. The first city moves in five weeks.\nFacts, if I ask:\n- Why documents: a menu is read as a whole, about 2,000 times a second at lunch, and each restaurant has its own extras. That part has worked well in tests.\n- When a restaurant takes a dish off the menu, its portions must go too, and a new dish needs both at once. The program writes to one store and then to the other. If I ask what happens when the second write fails: “It tries again. In the test it failed eleven times in a week, and we put it right by hand.”\n- The restaurants’ table has 14 columns, and each column has an index, “so that every filter is fast”. If I ask what is written to it: prices, photos and “sold out”, about 60 changes a second at lunch. If I ask which filters are used: name and state. Nobody has counted the others.\n- Saving a change took 5 milliseconds before and now takes 45 at lunch.\n- An order keeps the number of each dish and how many. Receipts and refunds take the name and the price from the menu. If I ask about old receipts: “They always show the newest menu, so nothing is stored twice.”\n- About 300 dishes change their price each day.",
+  "hiddenFlaws": [
+    "Dishes and their portions are in two stores, though they must change together. If the second write fails, there are dishes without portions and portions without a dish, and nothing in the design finds them. Keep the two in one store that can change both in one step.",
+    "All 14 columns have an index, in a table that changes 60 times a second at lunch. With the table and 14 indexes, that is up to 900 writes, and saving has become nine times as slow. Two filters are used, so one or two indexes are enough.",
+    "Old receipts and refunds read the price from the menu of today. After a price change, a receipt shows what nobody paid, and a refund gives back the wrong sum. The order must keep the price and the name of that day."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right first"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Does it scale?”",
+        "Asks for one number or one case",
+        "Asks what happens when a write fails, or what is written and what is read",
+        "Asks for both, and uses the answers in the next question"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against a kind of store as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one kind of data what fits, and why",
+        "Says what is good in the design, what doesn’t fit, what the change costs and what would turn it round"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

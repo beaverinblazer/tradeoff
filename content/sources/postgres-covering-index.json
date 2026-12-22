@@ -1,0 +1,7 @@
+{
+  "id": "postgres-covering-index",
+  "title": "PostgreSQL: Index-only scans and covering indexes",
+  "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

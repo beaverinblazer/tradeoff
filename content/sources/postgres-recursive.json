@@ -1,0 +1,7 @@
+{
+  "id": "postgres-recursive",
+  "title": "PostgreSQL: WITH queries, also recursive ones",
+  "url": "https://www.postgresql.org/docs/current/queries-with.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

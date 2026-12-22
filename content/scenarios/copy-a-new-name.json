@@ -1,0 +1,39 @@
+{
+  "id": "copy-a-new-name",
+  "card": "fork",
+  "decision": 42,
+  "domain": "documents",
+  "text": "In a program for shared documents, each comment shows who wrote it. Some people have written 30,000, which lie on 200 machines, and one of these is nearly always down for repair. A name changes perhaps once in ten years. But when a person takes a new name, the firms insist on one thing: nobody may come across the old one again, from the minute it is changed. A page of comments opens in 80 milliseconds, and 15 of them go into fetching names. The team would like to have those 15 back.",
+  "reasons": [
+    {
+      "id": "same-minute",
+      "text": "A new name must be on every comment at the same minute"
+    },
+    {
+      "id": "once-in-ten-years",
+      "text": "Names hardly ever change, so copies would cost next to nothing"
+    },
+    {
+      "id": "signed-that-way",
+      "text": "A comment is like a signature, and keeps the name it was written under"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The numbers speak for copies: once in ten years is nothing, and 15 milliseconds are a fifth of the page. But a change would then have to reach 30,000 comments on 200 machines. The machine that is down can’t take it, and when it comes back, so does the old name. With one place, one write changes them all. So the page keeps its 80 milliseconds.",
+    "cost": "15 milliseconds, on every page of comments.",
+    "whatFlips": "If the old name could be seen for another hour without hurting anybody, copies would be a fair trade.",
+    "reason": "same-minute",
+    "decidedBy": [
+      "lie on 200 machines",
+      "nobody may come across the old one again, from the minute it is changed"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "mongodb-duplicate-data",
+        "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "what-a-health-check-asks",
+  "area": "traffic-and-caching",
+  "title": "What a health check should test",
+  "text": "A balancer asks each server every few seconds: are you well? The question should be about this one server: does the program answer, and answer correctly, is the disk full? Servers seldom get such troubles all together.\nIf the check also asks something that all of them share, such as the database, one slow minute there makes every server look ill at once. All are sent home, though most could still have helped. So watch the shared things too, but let that wake a person, and not empty the house. Some balancers have a last rule: if everybody seems ill, send the work to everybody.",
+  "decisions": [9],
+  "sources": [
+    {
+      "source": "aws-health-checks",
+      "for": "Checks of the server alone, checks of what it depends on, and why the second kind can take out every server at once"
+    },
+    {
+      "source": "aws-health-checks",
+      "for": "Taking slow servers out during an overload leaves more work for the others"
+    }
+  ]
+}

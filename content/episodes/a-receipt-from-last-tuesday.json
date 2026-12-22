@@ -1,0 +1,24 @@
+{
+  "id": "a-receipt-from-last-tuesday",
+  "unit": 4,
+  "place": 5,
+  "title": "A receipt from last Tuesday",
+  "story": "Every dinner now has a receipt in the app. The moment you open it, it looks everything up: the order, the name of the restaurant, a photo of the dish, the price. “Nothing is stored twice,” says the team, and somebody has written it on the wall.\n\nLiis opens the receipt for a dinner from last Tuesday and reads it carefully. Then Liis reads it again, on Thursday, just as carefully.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the arrow that will one day bring us a customer who is angry, and right.",
+    "key": {
+      "answer": "receipt-price",
+      "why": "On Wednesday the lasagne went up from €11 to €12.50. Since then the receipt says that on Tuesday somebody paid €12.50, and the bank says €11. The price of a dish and the price that was agreed look like the same thing stored twice. They are two things: one belongs to the dish and changes, the other belongs to the order and never will. The photo may be a newer one, and the name too. Nobody has paid the name.",
+      "runs": ["receipt-price", "receipt-price", "receipt-price"]
+    }
+  },
+  "ladder": {
+    "decision": 42,
+    "steps": [1, 2, 3, 4]
+  }
+}

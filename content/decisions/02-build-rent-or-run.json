@@ -1,0 +1,163 @@
+{
+  "number": 2,
+  "unit": 1,
+  "area": "scale-and-choosing",
+  "question": "Do we build it, rent it as a managed service, or run open source ourselves?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Build our own",
+      "winsWhen": "It is what customers choose us for, or nothing on the market fits.",
+      "costs": "People who look after it for years, and who then don’t build something else.",
+      "givenAwayBy": [
+        "build our own",
+        "write our own",
+        "build it ourselves",
+        "write it ourselves",
+        "in-house",
+        "from scratch",
+        "custom-built"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Rent a managed service",
+      "winsWhen": "It is needed but not special to us, the load is uneven, or nobody can be on call for it.",
+      "costs": "A bill that grows with use, and the seller’s limits, prices and dates.",
+      "givenAwayBy": [
+        "managed service",
+        "managed",
+        "hosted",
+        "platform as a service",
+        "PaaS",
+        "SaaS",
+        "cloud service"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Run open source ourselves",
+      "winsWhen": "The load is large and steady, the team has the skills, and the bill or the seller’s limits hurt.",
+      "costs": "Updates, backups, spare machines, and somebody who gets up when it breaks.",
+      "givenAwayBy": [
+        "open source",
+        "open-source",
+        "self-hosted",
+        "self-managed",
+        "run it ourselves",
+        "host it ourselves",
+        "on our own machines"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Time until it works",
+      "values": {
+        "A": "Months",
+        "B": "Days",
+        "C": "Weeks"
+      }
+    },
+    {
+      "name": "Cost while use is small",
+      "values": {
+        "A": "A team",
+        "B": "Close to nothing",
+        "C": "Part of a person, and machines"
+      }
+    },
+    {
+      "name": "Cost once use is large and steady",
+      "values": {
+        "A": "A team",
+        "B": "The highest bill of the three, often",
+        "C": "Machines and some people"
+      }
+    },
+    {
+      "name": "Who gets up when it breaks",
+      "values": {
+        "A": "You, and only you know it inside",
+        "B": "The seller",
+        "C": "You, with help from others who use it"
+      }
+    },
+    {
+      "name": "Changing how it works",
+      "values": {
+        "A": "Anything, any day",
+        "B": "What the seller offers",
+        "C": "Much, but each change must survive the next update"
+      }
+    },
+    {
+      "name": "Leaving it later",
+      "values": {
+        "A": "You have to replace your own work",
+        "B": "Hard, if your code knows the seller everywhere",
+        "C": "Easier: others can run it for you"
+      }
+    }
+  ],
+  "whatDecides": [
+    "If customers choose you for it, or only expect that it works.",
+    "How even the load is over a day and a year.",
+    "Who gets up when it breaks, and how many can take turns.",
+    "The whole cost at your size: the bill on one side, machines and people on the other.",
+    "How hard it would be to leave again."
+  ],
+  "whatFlips": [
+    "A bill larger than the cost of machines and people moves renting to running it yourself.",
+    "When the people who can run it leave, running it yourself moves back to renting.",
+    "When several firms sell what only you could do, building moves to renting."
+  ],
+  "confusedWith": [
+    {
+      "decision": 79,
+      "why": "That one comes first: do we need another system at all? This one asks who builds and looks after it."
+    }
+  ],
+  "keepInMind": [
+    "Free software costs nothing to download. Backups, updates and nights are where the money goes.",
+    "Whoever builds it looks after it for as long as it lives, and the first version is the small part.",
+    "Do the sum again when your use has grown tenfold. The right answer for a small company is often wrong for a large one, and the other way round."
+  ],
+  "lens": {
+    "questions": [
+      "Would a customer notice if a competitor had exactly the same one?",
+      "Who gets the call at night, and who takes over when that person is on holiday?",
+      "What does it cost at ten times our use, on each of the ways?",
+      "What would we have to change to leave?"
+    ],
+    "warningSigns": [
+      "“It’s free.”",
+      "One person who knows how it works.",
+      "A sum with machines in it and no people.",
+      "“Nobody else has our problem”, before anybody has looked."
+    ],
+    "strongAnswer": "“We need routes, but nobody orders because of them. Renting costs us €96 a month, and one person costs €6,000. So we rent, and at 60,000 orders a day we do the sum again.”"
+  },
+  "contested": {
+    "why": "When use is large and steady, experts split. Microsoft’s guide says: rent, unless you need the control. The company 37signals moved to machines of its own and expected to save at least $1.5 million a year, with a team of the same size (its own rough sum, 2023). It still sees renting as right for young companies and very uneven load. The split is about whether an established company gets its money’s worth. And it is about rented machines, not about every service one can rent. Our cards each have a clear answer, because they say who is free and how high the bill is. The split begins where a company could do both."
+  },
+  "sources": [
+    {
+      "source": "azure-managed-services",
+      "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+    },
+    {
+      "source": "azure-kubernetes-edge",
+      "for": "Run it yourself when you need more control than a rented one gives, and your team can own its operation"
+    },
+    {
+      "source": "uk-digital-standard",
+      "for": "Build only where the need is unique or rare, the offers are few or can’t be made to fit, or there is a clear reason to own it"
+    },
+    {
+      "source": "left-the-cloud",
+      "for": "One company’s account: with steady load, its own machines cost much less, with a team of the same size; renting still fits young companies and very uneven load"
+    }
+  ],
+  "ddia": [1]
+}

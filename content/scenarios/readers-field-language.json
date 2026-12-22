@@ -1,0 +1,32 @@
+{
+  "id": "readers-field-language",
+  "card": "note",
+  "note": "old-and-new-readers",
+  "domain": "video",
+  "text": "A video site keeps its viewing records as Avro files. The new program expects one more field in each record: the language. No default value was given for it. Now it is to add up last year’s files as well.",
+  "choices": [
+    {
+      "id": "fails-on-old",
+      "text": "It fails at the first of last year’s files"
+    },
+    {
+      "id": "reads-as-empty",
+      "text": "It reads last year’s files and leaves the language empty"
+    },
+    {
+      "id": "skips-records",
+      "text": "It leaves out each of last year’s records that has no language"
+    }
+  ],
+  "key": {
+    "answer": "fails-on-old",
+    "why": "The old files have no language, and nothing says what to put there instead. In Avro that is an error, and a good one: better than guessing. With a default value, such as “unknown”, the same program reads old files and new ones. So give one to every field you add.",
+    "runs": ["fails-on-old", "fails-on-old", "fails-on-old"],
+    "sources": [
+      {
+        "source": "avro-specification",
+        "for": "Fields are matched by name; one that the reader expects and the writer didn’t send needs a default value, or reading fails"
+      }
+    ]
+  }
+}

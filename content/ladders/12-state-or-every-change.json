@@ -1,0 +1,51 @@
+{
+  "decision": 12,
+  "setting": "What the company charges its customers, and what it pays its couriers.",
+  "steps": [
+    {
+      "change": "The prices of dishes. Nobody asks what a price used to be.",
+      "best": "A",
+      "why": "A price is changed, the new one is shown, and that’s all. Whatever else you kept would have to be stored, looked after and explained, and nobody would ever read it.",
+      "youPay": "The past is gone."
+    },
+    {
+      "change": "Restaurants now ask who changed a price, and when.",
+      "best": "B",
+      "why": "The page still needs only the price of today. The question about the past gets a second table: who, when, and what it was before. If both are written in the same step, they can’t tell different stories.",
+      "youPay": "A second table, written together with the first."
+    },
+    {
+      "change": "Now the couriers’ pay. Past months must be worked out again whenever the rules change, and the team can carry the extra work.",
+      "best": "C",
+      "why": "It is no longer enough to read what March was. March must be worked out afresh, under rules that were written in June. For that you need every ride and every bonus as it happened. The pay is then only a result, and can be made again.",
+      "youPay": "Old forms of events to support for ever, slow rebuilding, and it is hard to erase one person.",
+      "contested": {
+        "why": "One side says that this is the strongest case there is: accounts are changes, and the balance is only their sum. The other side keeps a history even here: entries that never change, with the sums stored beside them. That is simpler to run, and past months can still be corrected with new entries."
+      }
+    },
+    {
+      "change": "New rules for the pay now count only from the day they start, so nothing past is worked out again. Couriers still ask what changed, and when.",
+      "best": "B",
+      "why": "The past is only read again, and for that a list of changes is enough. All the work of rebuilding would be for a question that nobody asks any more.",
+      "youPay": "The past can be read, but no longer worked out again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-event-sourcing",
+      "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+    },
+    {
+      "source": "sql-server-temporal",
+      "for": "A table with a history table beside it: every earlier version of a row, and from when to when it held"
+    },
+    {
+      "source": "fowler-event-sourcing",
+      "for": "The case for events as the source: rebuild the state, ask what it was, and work it out again after a correction"
+    },
+    {
+      "source": "square-books",
+      "for": "A ledger whose entries are only ever added, with the balances stored beside them"
+    }
+  ]
+}

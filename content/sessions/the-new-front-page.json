@@ -1,0 +1,59 @@
+{
+  "id": "the-new-front-page",
+  "number": 9,
+  "kind": "boss-fight",
+  "title": "The new front page",
+  "version": 1,
+  "unit": 3,
+  "after": "twelve-o-clock",
+  "decisions": [7, 8, 9],
+  "persona": "You are a cheerful senior engineer in a food delivery company, and you have built its new front page. You love speed and have a number for everything. You take questions as interest in your work. When something sounds bad, you say “that was only once”.",
+  "case": "The new front page shows photos, menus and offers. It opens in half a second, where the old one took three. It goes live on Monday, in three countries, on fifteen servers behind a balancer. At lunch there are 2,000 requests a second.\nFacts, if I ask:\n- Photos lie close to people and on their phones, for a year. “They never travel twice.” If I ask what happens when a restaurant changes a photo: it uploads the new one under the same name. About 40 do that each day. Three have written that they still see the old one.\n- Menus are in a cache that all servers share. Whoever changes a menu deletes the copy, and it also runs out after an hour. That part is sound.\n- All requests about one restaurant chain go to the same server, which keeps the chain’s offers in memory. If I ask how large the largest chain is: 18% of all requests at lunch. If I ask what a server can carry: about 200 requests a second.\n- Every ten seconds the balancer asks each server if it is well. If I ask what the server does then: it reads one line from the main database. Whoever takes longer than two seconds is out for a minute.\n- If I ask how quick the database is: 5 milliseconds. On Friday at noon it took three seconds for a short while. If I ask what happened then: the page was gone for some minutes. “But that was only once.”\n- It was tested with 300 requests a second, at night.",
+  "hiddenFlaws": [
+    "A photo may stay on phones for a year, but a changed one keeps its name. Whoever has the old one won’t ask again, and nobody can delete it there. A new photo needs a new name.",
+    "The check on each server also asks the main database, which all of them share. One slow minute there makes all fifteen look ill at once, and the page is gone although every server could still work. The check should ask about the server alone.",
+    "Everything about one chain goes to one server. The largest chain is 18% of 2,000 requests, that is 360 a second, and a server carries about 200. More servers wouldn’t help. The chain has to be shared by several servers, for instance with a limit for each."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right before Monday"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Will it hold?”",
+        "Asks for one number, or what happens in one case",
+        "Asks for the largest share or the slowest moment, and for what happens then",
+        "Asks for both, and works something out with the answers"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against caches as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one thing where its copy belongs or how it is corrected, and why",
+        "Does that for two things, with what each costs and what would change it"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

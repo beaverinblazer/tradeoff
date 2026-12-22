@@ -1,0 +1,43 @@
+{
+  "id": "change-in-the-cradle",
+  "card": "fork",
+  "decision": 4,
+  "domain": "logistics",
+  "text": "In a warehouse, 400 hand scanners ask a computer where a box belongs. The answer is the name of the goods and a place: “12-4”. Now it must give the floor, the aisle and the height, each by itself. A scanner can take 64 letters, and today’s answers have up to 58. From ten at night until five in the morning nobody works, and every scanner stands in its cradle, where it gets whatever program the firm’s two programmers have put there. If one has spent the night in a jacket, it won’t start before it has been in its cradle.",
+  "reasons": [
+    {
+      "id": "one-night",
+      "text": "Every scanner gets its program from the firm, and none starts work with an old one"
+    },
+    {
+      "id": "never-all",
+      "text": "400 devices are never all reached at once, so the old answer must stay for the last ones"
+    },
+    {
+      "id": "beside-the-old",
+      "text": "The three parts can stand beside the old answer, and then there is no hurry"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "It sounds like 400 callers, but there is one hand that changes them all, and it can do so in one night. The scanner in the jacket doesn’t start, so it can’t ask in the old way. To put the new parts beside the old doesn’t work: six letters are free, and three parts need more. And a second form of the answer would wait for callers that don’t exist.",
+    "cost": "The night must go well. If the new program has a mistake, 400 people stand still at five in the morning.",
+    "whatFlips": "If the shops’ own scanners asked this computer too, the firm couldn’t change those, and the old answer would have to stay.",
+    "reason": "one-night",
+    "decidedBy": [
+      "can take 64 letters, and today’s answers have up to 58",
+      "it won’t start before it has been in its cradle"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "microsoft-service-versioning",
+        "for": "Whoever doesn’t control the callers can’t change them all at once; adding is safe only if they skip what they don’t know"
+      },
+      {
+        "source": "google-aip-180",
+        "for": "The strict rules are for callers who update when they like; an interface called only by its own team can judge for itself"
+      }
+    ]
+  }
+}

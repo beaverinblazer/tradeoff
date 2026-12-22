@@ -1,0 +1,41 @@
+{
+  "id": "store-tax-number-todo",
+  "card": "price",
+  "decision": 10,
+  "domain": "documents",
+  "text": "A program for shared documents has 70,000 firms as customers, and keeps the profile of each as one document. Giving a profile a new field takes a minute. In January a job went through all the profiles within seconds, and wrote to every firm without a tax number. 900 firms write back that they sent theirs long ago, and they are right. 60 others got no letter, and their tax number is “TODO”.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "refuses-misfits",
+      "text": "That the store refuses a profile which isn’t built like the others"
+    },
+    {
+      "id": "across-all",
+      "text": "That a question can go across all the profiles, not only one"
+    },
+    {
+      "id": "stays-saved",
+      "text": "That what a firm has sent is still there years later"
+    },
+    {
+      "id": "read-whole",
+      "text": "That a profile can be read and saved in one go"
+    }
+  ],
+  "key": {
+    "answer": "refuses-misfits",
+    "why": "Nothing was lost. In 900 profiles the number stands under “tax_no”, and the job asked for “taxNo”. In 60 somebody wrote “TODO” and meant to come back. A table has one column for the tax number, under one name, and can refuse what doesn’t look like one. Here every program that saves a profile has to check that itself, and one of them didn’t. Questions across all the profiles are harder than in tables, but this one took seconds.",
+    "runs": ["refuses-misfits", "refuses-misfits", "refuses-misfits"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "postgres-json",
+        "for": "A table can also hold documents of varied form, and a change locks the whole row"
+      }
+    ]
+  }
+}

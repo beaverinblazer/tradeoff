@@ -1,0 +1,44 @@
+{
+  "id": "disk-what-was-watched",
+  "card": "fork",
+  "decision": 41,
+  "domain": "video",
+  "text": "A video site keeps what each of its 90 million users has watched. That is 40 TB, on fast disks, in three copies, and it is the largest item on the bill. 3,000 rows a second are added, which the disks do without effort. New rows are squeezed in between old ones, so on average a third of each page is empty. A user opens the list about twice a month, and half a second is quick enough.",
+  "reasons": [
+    {
+      "id": "space-is-the-bill",
+      "text": "Disk space is what costs, and reads may take a little longer"
+    },
+    {
+      "id": "disks-keep-up",
+      "text": "The disks manage the writes without effort, so the way of writing is fine"
+    },
+    {
+      "id": "one-user-one-list",
+      "text": "Each user opens only one list, and that should be there in an instant"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Usually one appends because the disk can’t keep up. Here it can, and there is still a good reason. An engine that writes new data in large, full pieces leaves no gaps and packs better. On similar work at Facebook, that took less than half the space. Half of three times 40 TB is a lot of money. The price is a slower read, and this list may take half a second.",
+    "cost": "Reads look in several places, and the merging needs processor time.",
+    "whatFlips": "If the list stood on the start page and were read at every visit, quick and even reads would be worth the larger disk.",
+    "reason": "space-is-the-bill",
+    "decidedBy": [
+      "the largest item on the bill",
+      "a third of each page is empty",
+      "half a second is quick enough"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "rocksdb-space",
+        "for": "On the same work at Facebook, a store that appends and merges took less than half the disk space of one that updates pages"
+      },
+      {
+        "source": "myrocks",
+        "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+      }
+    ]
+  }
+}

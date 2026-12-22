@@ -1,0 +1,43 @@
+{
+  "id": "store-holliday-plan",
+  "card": "fork",
+  "decision": 10,
+  "domain": "documents",
+  "text": "In a program for shared documents, people look through 40 million texts by typing a few words. They type “holliday plan”, and expect this year’s holiday plan at the top. A colleague spent two weeks on the search that comes with the database. In a test with 500 real searches, the right text is now among the first five in 190. Who may read a text is stored in the same database, and it changes all day.",
+  "reasons": [
+    {
+      "id": "best-first",
+      "text": "The order of the results is what counts, and two weeks of work didn’t get it right"
+    },
+    {
+      "id": "too-many-texts",
+      "text": "40 million texts are more than the database they are in can look through"
+    },
+    {
+      "id": "rights-in-one-place",
+      "text": "Rights change all day, so texts and rights must be asked in one place"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "190 of 500 is 38%: in most searches people don’t find their text. The number of texts isn’t the problem, for nobody says that it is slow. What is missing is the craft of guessing what “holliday” means and which plan comes first, and that is all a search engine does. The rights are a real worry. So the main database keeps them, and has the last word on each result before it is shown.",
+    "cost": "A second copy of all texts to keep in step. A text that was just written can’t be found yet.",
+    "whatFlips": "If 450 of the 500 searches had worked, a second system would not have been worth its upkeep.",
+    "reason": "best-first",
+    "decidedBy": [
+      "expect this year’s holiday plan at the top",
+      "the right text is now among the first five in 190"
+    ],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "postgres-text-search",
+        "for": "A relational database has a text search of its own, which can also sort by how well a text fits"
+      }
+    ]
+  }
+}

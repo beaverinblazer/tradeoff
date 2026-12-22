@@ -1,0 +1,43 @@
+{
+  "id": "whose-april-forms",
+  "card": "fork",
+  "decision": 2,
+  "domain": "public",
+  "text": "An agency must turn paper forms into text. 380,000 pages arrive in the last two weeks of April, and about 200 a day in the rest of the year. A firm reads them for 3 cents a page. A free program did just as well in a test. With it, April would need 25 machines, and the agency can only get machines for a whole year, at €300 a month each. Five people there look after such programs, and they have time.",
+  "reasons": [
+    {
+      "id": "idle-machines",
+      "text": "The machines for April would stand still for fifty weeks"
+    },
+    {
+      "id": "nobody-can",
+      "text": "The agency has nobody who could look after such a program"
+    },
+    {
+      "id": "busy-is-cheaper",
+      "text": "A machine that is busy reads a page for less than 3 cents"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The firm costs about €13,500 a year: some 450,000 pages at 3 cents. The machines cost 25 times €300, twelve times a year: €90,000. They would read a page cheaply while they are busy, but that is two weeks. The five people could do the work. It would only be work for a much higher bill.",
+    "cost": "The firm’s price and its limits, and pages that leave the house.",
+    "whatFlips": "If the forms came evenly all year, one or two machines would do, for less than the firm.",
+    "reason": "idle-machines",
+    "decidedBy": [
+      "380,000 pages arrive in the last two weeks of April",
+      "only get machines for a whole year"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-managed-services",
+        "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+      },
+      {
+        "source": "left-the-cloud",
+        "for": "One company’s account: with steady load, its own machines cost much less, with a team of the same size; renting still fits young companies and very uneven load"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "news-disputes-and-broken-chargers",
+  "card": "compare",
+  "decision": 5,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "Once or twice a month, a bank reports that a card was stolen. The shop’s server must hear of it before the parcel goes out, and a truck leaves every hour."
+    },
+    {
+      "domain": "energy",
+      "text": "A town rents 300 chargers. Every few weeks one of them breaks, and the town’s server must hear of it, because an electrician should be there within the hour."
+    }
+  ],
+  "choices": [
+    {
+      "id": "rare-and-sudden",
+      "text": "It happens seldom and can’t wait, so nearly every question would be for nothing"
+    },
+    {
+      "id": "gone-is-gone",
+      "text": "What has left the house can’t be fetched back, so the news must be there before"
+    },
+    {
+      "id": "person-in-the-end",
+      "text": "Somebody has to drive there, so in the end a person must hear of it"
+    },
+    {
+      "id": "many-at-once",
+      "text": "So much happens at the same time that no server could be asked for all of it"
+    }
+  ],
+  "key": {
+    "answer": "rare-and-sudden",
+    "why": "In one case a parcel must stay, in the other an electrician must go. What they share is that the news is rare and has an hour at most. Whoever wants to hear of it in time by asking must ask every few minutes, thousands of times for a single piece of news. Both receivers have a server that can be called. So let it be called when there is something to say, and let it ask once a night in case a call got lost.",
+    "runs": ["rare-and-sudden", "rare-and-sudden", "rare-and-sudden"],
+    "sources": [
+      {
+        "source": "github-webhooks",
+        "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+      }
+    ]
+  }
+}

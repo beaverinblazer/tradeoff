@@ -1,0 +1,32 @@
+{
+  "id": "follow-shelf-to-building",
+  "card": "note",
+  "note": "following-links-in-sql",
+  "domain": "logistics",
+  "text": "In a warehouse company, each shelf belongs to one aisle, and each aisle to one building. A colleague is writing a query that calls itself, to find out in which building a shelf stands.",
+  "choices": [
+    {
+      "id": "two-plain-steps",
+      "text": "There are always two steps, so a plain query with two joins is enough"
+    },
+    {
+      "id": "levels-need-it",
+      "text": "It has to call itself, because shelf, aisle and building lie one above the other"
+    },
+    {
+      "id": "limit-needed",
+      "text": "It needs a limit, or it will never end"
+    }
+  ],
+  "key": {
+    "answer": "two-plain-steps",
+    "why": "A query calls itself when nobody can say how many steps there are. Here it’s two for every shelf, whatever the number of shelves. The colleague’s query would find the building as well. But the next person to read it will wonder what they have missed.",
+    "runs": ["two-plain-steps", "two-plain-steps", "two-plain-steps"],
+    "sources": [
+      {
+        "source": "postgres-recursive",
+        "for": "How a query calls itself, what makes it stop, and how to keep it from running in a circle"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "follow-hole-in-a-library",
+  "card": "note",
+  "note": "following-links-in-sql",
+  "domain": "platform",
+  "text": "A platform team keeps a list of which library uses which. When a library turns out to have a hole, a query looks for the programs in danger: those that use it, and those that use it by way of one or two others. It is written with three joins. For yesterday’s hole it finds no program at all.",
+  "choices": [
+    {
+      "id": "may-lie-deeper",
+      "text": "A program may still be in danger, by a way that is longer than three steps"
+    },
+    {
+      "id": "all-are-safe",
+      "text": "No program is in danger, because a library so deep down is never called"
+    },
+    {
+      "id": "list-is-wrong",
+      "text": "The list must be out of date, because every library is used by some program"
+    }
+  ],
+  "key": {
+    "answer": "may-lie-deeper",
+    "why": "The query says: not within three steps. That is easily read as “no”. Libraries use libraries that use libraries, and nobody has set an upper limit. That is a question for a query that calls itself and stops only when nothing new comes.",
+    "runs": ["may-lie-deeper", "may-lie-deeper", "may-lie-deeper"],
+    "sources": [
+      {
+        "source": "postgres-recursive",
+        "for": "How a query calls itself, what makes it stop, and how to keep it from running in a circle"
+      },
+      {
+        "source": "souffle-tutorial",
+        "for": "Rules that use themselves: one for the first step, one for each further step"
+      }
+    ]
+  }
+}

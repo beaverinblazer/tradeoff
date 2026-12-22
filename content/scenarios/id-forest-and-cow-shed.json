@@ -1,0 +1,44 @@
+{
+  "id": "id-forest-and-cow-shed",
+  "card": "compare",
+  "decision": 90,
+  "cases": [
+    {
+      "domain": "community",
+      "text": "A runner sets off through a forest. The watch has no signal there, and still has to open a record for the run. All over the club’s app, 900 such records are opened each second."
+    },
+    {
+      "domain": "public",
+      "text": "An inspector stands in a cow shed and writes down what is wrong with it. The tablet will be online again in the evening. By then there are twelve new records, and photos that belong to them."
+    }
+  ],
+  "choices": [
+    {
+      "id": "nobody-to-ask",
+      "text": "The id is needed at a moment when nobody can be asked for one"
+    },
+    {
+      "id": "many-a-second",
+      "text": "So many are made that each write must be cheap"
+    },
+    {
+      "id": "photos-belong",
+      "text": "Other things that are made at the same time must point to it"
+    },
+    {
+      "id": "strangers-read",
+      "text": "Strangers will read the id, and must not learn anything from it"
+    }
+  ],
+  "key": {
+    "answer": "nobody-to-ask",
+    "why": "One of them makes 900 records a second, the other twelve a day. The photos are waiting only in the cow shed. What both have in common is the missing line: the record begins now, and the database that could count is out of reach. So the device must make an id by itself, one that will still be the only one of its kind in the evening.",
+    "runs": ["nobody-to-ask", "nobody-to-ask", "nobody-to-ask"],
+    "sources": [
+      {
+        "source": "rfc-9562",
+        "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+      }
+    ]
+  }
+}

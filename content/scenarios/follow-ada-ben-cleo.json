@@ -1,0 +1,32 @@
+{
+  "id": "follow-ada-ben-cleo",
+  "card": "note",
+  "note": "following-links-in-sql",
+  "domain": "community",
+  "text": "In a club app, all members can say who brought them to the club. Ada has put down Ben, Ben has put down Cleo, and Cleo has put down Ada. A query goes from each member to the one who brought them, and on from there until there is nobody left.",
+  "choices": [
+    {
+      "id": "never-ends",
+      "text": "For these three it goes on and on, unless it remembers who it has seen"
+    },
+    {
+      "id": "ends-after-three",
+      "text": "It ends after three steps, since by then all three have been found"
+    },
+    {
+      "id": "reports-error",
+      "text": "It ends with an error, for three members can’t all have been first"
+    }
+  ],
+  "key": {
+    "answer": "never-ends",
+    "why": "Ada, Ben, Cleo, Ada, Ben: there is always somebody next. The query doesn’t know that it has been here before unless it is told to look. And the database finds nothing wrong: each of the three rows is fine by itself.",
+    "runs": ["never-ends", "never-ends", "never-ends"],
+    "sources": [
+      {
+        "source": "postgres-recursive",
+        "for": "How a query calls itself, what makes it stop, and how to keep it from running in a circle"
+      }
+    ]
+  }
+}

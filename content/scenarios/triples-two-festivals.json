@@ -1,0 +1,32 @@
+{
+  "id": "triples-two-festivals",
+  "card": "note",
+  "note": "facts-in-three-parts",
+  "domain": "events",
+  "text": "Two festivals put what they know about their stages into one heap of facts. One adds “Stage 2 – has – a roof”, the other “Stage 2 – stands in – a lake”. A band asks the heap for a stage that stands in a lake and has a roof.",
+  "choices": [
+    {
+      "id": "stage-of-nobody",
+      "text": "The band is offered Stage 2, a stage that neither of the festivals has"
+    },
+    {
+      "id": "no-stage",
+      "text": "The band is offered nothing, since the facts come from two festivals"
+    },
+    {
+      "id": "two-stages",
+      "text": "The band is offered two stages, and has to ask which one has both"
+    }
+  ],
+  "key": {
+    "answer": "stage-of-nobody",
+    "why": "For the heap, the same name is the same thing. So the roof of one stage and the lake of the other meet in one “Stage 2”, and both facts are true. Nothing in the heap says where a fact came from, unless somebody adds that too. That is why every thing needs a name that holds everywhere, such as one that begins with the festival.",
+    "runs": ["stage-of-nobody", "stage-of-nobody", "stage-of-nobody"],
+    "sources": [
+      {
+        "source": "rdf-primer",
+        "for": "Facts in three parts, names that hold everywhere, and joining facts from different sources"
+      }
+    ]
+  }
+}

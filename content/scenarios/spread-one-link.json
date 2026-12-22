@@ -1,0 +1,37 @@
+{
+  "id": "spread-one-link",
+  "card": "price",
+  "decision": 9,
+  "domain": "documents",
+  "text": "In a program for shared documents, everybody who opens a document lands on the same server, which has it in memory. This works well for two million documents. On Monday the head of a company with 30,000 people is going to send all of them one link.",
+  "option": "D",
+  "choices": [
+    {
+      "id": "one-document-many",
+      "text": "That several servers share the work on one document"
+    },
+    {
+      "id": "second-reader",
+      "text": "That a document opens at once for the second reader"
+    },
+    {
+      "id": "others-go-on",
+      "text": "That other documents stay open when one server stops"
+    },
+    {
+      "id": "see-each-other",
+      "text": "That two people see at once what the other one writes"
+    }
+  ],
+  "key": {
+    "answer": "one-document-many",
+    "why": "Two million documents spread themselves nicely over all servers. One document can’t. Everybody goes to the server that has it, and on Monday that is 30,000 people, while the machines next to it have nothing to do. More servers won’t help. A limit for each server would, if the rest may go to another one.",
+    "runs": ["one-document-many", "one-document-many", "one-document-many"],
+    "sources": [
+      {
+        "source": "consistent-hashing-bounded-loads",
+        "for": "Each key stays with its server, no server goes far above the average, and what doesn’t fit goes to the next one"
+      }
+    ]
+  }
+}

@@ -38,7 +38,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A few thousand dishes, and in a test the database answers fast enough | **A** use what we run | Clumsier queries, and plainer ranking | PostgreSQL: full-text search (from 10); Choose Boring Technology |
+| 1 | Some ten thousand dishes, and in a test the database answers fast enough | **A** use what we run | Clumsier queries, and plainer ranking | PostgreSQL: full-text search (from 10); Choose Boring Technology |
 | 2 | A million dishes, and in a test the database is ten times too slow. A named team will look after what comes next | **B** add a new one beside it | A second system to learn, watch and repair for years | “One Size Fits All” |
 | 3 | The engine we added can't do what we need next. A newer one can, and it does everything the old one does. Two people have time for it until summer | **C** replace the old one | A move that must be finished; two systems until it is | [Software Engineering at Google, ch. 15](https://abseil.io/resources/swe-book/html/ch15.html); Choose Boring Technology |
 | 4 | The search in question is for our own staff: a small list, and in a test the main database is fast enough | ↩ **A** use what we run | A plainer search for staff | PostgreSQL: full-text search (from 10) |
@@ -52,7 +52,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Only our own staff use it, and they can wait a day | **A** no promise | Now and then a day without it | Google SRE book, ch. 3 |
 | 2 | Restaurants now use it every day. They notice when it is down, but two hours a quarter would not lose them | **B** a modest target | Someone on call, and slower releases once the error budget is spent | Google SRE book, ch. 3 |
 | 3 | Restaurants now take their orders on it: each minute down costs more than the engineering that would prevent it, and all it needs can match | **C** a very high target | The next step up may cost 100 times as much (2017), and change gets slower | Google SRE book, ch. 3 |
-| 4 | It can no longer work without a partner's system that promises 99.9% | ↩ **B** a modest target | Being honest about it: more spending on our side can't lift it | [AWS: availability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html) |
+| 4 | It can no longer work without a partner's system that promises 99.9% | ↩ **B** a modest target | A number a little below the partner's: more spending on our side can't lift it | AWS: availability with dependencies |
 
 ## Unit 2: APIs
 
@@ -74,7 +74,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | An order needs a note for the courier; leaving it out is harmless | **A** only add | Fields that stay for ever | Google AIP-180 |
-| 2 | The price must change its meaning: it now includes tax. An old till that reads it must not go on as if nothing had happened | **B** a new version, the old one kept | Two versions to run, test and one day end | Google AIP-180; Stripe: versioning |
+| 2 | All seven amounts in an order change their meaning: they now include tax. An old till must not go on as if nothing had happened (a single price could be put beside the old one) | **B** a new version, the old one kept | Two versions to run, test and one day end | Google AIP-180; Stripe: versioning |
 | 3 | The same change, in a part that only two of our own services call, and we can release both at once | **C** change both together | Two releases that must go out as one | [Microsoft: service versioning](https://learn.microsoft.com/en-us/dotnet/framework/wcf/service-versioning), only for the reverse: it can't be done with callers we don't control |
 | 4 | A partner's till has started to call that part too | ↩ **B** a new version | Two versions again, for one caller | Stripe: versioning |
 
@@ -144,7 +144,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 8. How does a cached copy get corrected when the data changes?
 
-**Setting:** menus in a shared cache. The sooner a sold-out dish disappears the better, but five minutes late does no harm.
+**Setting:** menus in a shared cache. The sooner a sold-out dish disappears the better: each minute costs an angry call or two, and nothing worse.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -201,7 +201,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Few couriers so far. Writes are moderate, and people mostly read whole routes | **A** update in place | More disk space, and more written for each small change | Optimizing Space Amplification in RocksDB; MyRocks |
-| 2 | Every phone now sends its position each second, more writes than the disk can keep up with | **B** append and merge | Slower range reads, and merging in the background that can stall | MyRocks |
+| 2 | Some years on, 150,000 phones send their position each second: 1.2 GB of pages, more than the disk can write | **B** append and merge | Slower range reads, and merging in the background that can stall | MyRocks |
 | 3 | Only the newest position of each courier counts now. All of them fit in memory, the smallest delay is worth its price, and losing the last second does no harm | **C** keep it all in memory | The price of memory, and the last second of writes in a crash | Redis: Persistence |
 | 4 | Routes are kept again, but phones send only once a minute, and people who read routes feel every uneven delay | ↩ **A** update in place | The larger disk again | MyRocks |
 

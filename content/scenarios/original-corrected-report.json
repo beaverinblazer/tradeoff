@@ -1,0 +1,32 @@
+{
+  "id": "original-corrected-report",
+  "card": "note",
+  "note": "the-original-and-its-copies",
+  "domain": "logistics",
+  "text": "Each night a program adds up all deliveries into a report. On Monday a clerk finds a delivery of 4,000 pallets that should be 40, and corrects the total in the report. On Tuesday the report is wrong again.",
+  "choices": [
+    {
+      "id": "correct-the-delivery",
+      "text": "The delivery itself has to be corrected, and the report will follow"
+    },
+    {
+      "id": "correct-each-day",
+      "text": "The report has to be corrected each morning, before anybody reads it"
+    },
+    {
+      "id": "stop-the-night",
+      "text": "The program should no longer touch a report that somebody has corrected"
+    }
+  ],
+  "key": {
+    "answer": "correct-the-delivery",
+    "why": "The report is worked out from the deliveries, so whatever is written into it by hand lives for one night. If the program left it alone, it would be right for Monday and wrong from then on.",
+    "runs": ["correct-the-delivery", "correct-the-delivery", "correct-the-delivery"],
+    "sources": [
+      {
+        "source": "azure-materialized-view",
+        "for": "What was worked out from the original can be thrown away and built again; nobody changes it directly"
+      }
+    ]
+  }
+}

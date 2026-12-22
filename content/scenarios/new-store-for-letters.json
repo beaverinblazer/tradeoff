@@ -1,0 +1,61 @@
+{
+  "id": "new-store-for-letters",
+  "card": "ask",
+  "decision": 79,
+  "domain": "stays",
+  "text": "“We would like a new store for the messages between guests and hosts,” says the request. “It is modern and very fast, and many large companies use it.” Today the messages are in the main database.",
+  "questions": [
+    {
+      "id": "own-test",
+      "text": "How did our database do in a test, with as many messages as we expect in two years?",
+      "worth": 3,
+      "why": "If it does well, the request is settled. If it is ten times too slow, there is a real reason for something new."
+    },
+    {
+      "id": "who-in-two-years",
+      "text": "Who will update it and repair it in two years?",
+      "worth": 3,
+      "why": "Setting it up takes a week, and looking after it takes years. Without a name, the answer is no."
+    },
+    {
+      "id": "which-companies",
+      "text": "Which large companies use it, and for what?",
+      "worth": 1,
+      "why": "It shows that it works for somebody. Their size and their people are not yours."
+    },
+    {
+      "id": "messages-a-second",
+      "text": "How many messages a second can it take at most?",
+      "worth": 1,
+      "why": "Surely more than you have. The question is what the database you have can’t do."
+    },
+    {
+      "id": "begin-with-version",
+      "text": "Which version of it would we begin with?",
+      "worth": 0,
+      "why": "That can wait until you know if you want it at all."
+    }
+  ],
+  "key": {
+    "why": "Modern, fast and used by others: all three are about the new store. The two best questions are about you: what your database can’t do, and who will be there in two years.",
+    "runs": [
+      ["who-in-two-years", "own-test"],
+      ["own-test", "who-in-two-years"],
+      ["own-test", "who-in-two-years"]
+    ],
+    "sources": [
+      {
+        "source": "azure-data-stores",
+        "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
+      },
+      {
+        "source": "choose-boring-technology",
+        "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+      },
+      {
+        "source": "operations-friendly-services",
+        "for": "Unneeded parts and dependencies make a service harder to run"
+      }
+    ]
+  }
+}

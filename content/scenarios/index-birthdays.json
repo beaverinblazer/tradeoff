@@ -1,0 +1,57 @@
+{
+  "id": "index-birthdays",
+  "card": "ask",
+  "decision": 11,
+  "domain": "clinics",
+  "text": "In the software of a group of clinics, the search by birthday is slow. “Shall we put an index on it?” asks the team. That is all you are told.",
+  "questions": [
+    {
+      "id": "how-many-match",
+      "text": "How many patients are there, and how many does one search find?",
+      "worth": 3,
+      "why": "Out of 300 patients no index helps. Out of 3 million, a birthday finds a few hundred, and an index is made for that."
+    },
+    {
+      "id": "how-often",
+      "text": "How often is it used, and who waits for it?",
+      "worth": 3,
+      "why": "If a nurse waits at the desk all day, it is worth one more write for each change. If it is used once a year, it isn’t."
+    },
+    {
+      "id": "how-large",
+      "text": "How large would the index be?",
+      "worth": 1,
+      "why": "For one short column it is small next to the table. That seldom decides."
+    },
+    {
+      "id": "how-long-to-build",
+      "text": "How long would it take to build?",
+      "worth": 0,
+      "why": "It matters on the day it is built, after you have decided."
+    },
+    {
+      "id": "faster-disk",
+      "text": "Would a faster disk help as well?",
+      "worth": 0,
+      "why": "Perhaps a little. But it would still read all the rows to find a few."
+    }
+  ],
+  "key": {
+    "why": "An index is good when a few rows are picked out of many, and often. The first question asks for the few and the many, the second for the often. After that, one more is worth asking: how often is this table written to? Each write pays for the index.",
+    "runs": [
+      ["how-many-match", "how-often"],
+      ["how-often", "how-many-match"],
+      ["how-many-match", "how-often"]
+    ],
+    "sources": [
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      },
+      {
+        "source": "postgres-index-usage",
+        "for": "For a very small table nothing is quicker than reading it, and only real data shows which index is used"
+      }
+    ]
+  }
+}

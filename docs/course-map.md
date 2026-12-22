@@ -33,14 +33,14 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 | --- | --- | --- |
 | N1 | What to ask before drawing anything ([Google SRE book, ch. 4](https://sre.google/sre-book/service-level-objectives/), only for what users need) | “Build us a booking system”: which three answers would change the design most? |
 | N2 | Challenging a design, and writing down why it was chosen ([Microsoft](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record), only for writing the decision down) | Which one assumption, if wrong, ruins this design, and how could we test it this week? |
-| N3 | What an average hides | A page makes 20 calls and 1 in 100 is slow: how many page views are slow? |
+| N3 | What an average hides ([The Tail at Scale, 2013](https://www.barroso.org/publications/TheTailAtScale.pdf); [Google SRE book, ch. 4](https://sre.google/sre-book/service-level-objectives/)) | A page makes 20 calls and 1 in 100 is slow: how many page views are slow? |
 | N4 | Estimating with round numbers | Orders a day to requests per second at the peak, and to a year of storage |
-| N5 | A fault is not yet a failure: disks, software, people | Two copies on machines bought and updated together: what can still stop both? |
+| N5 | A fault is not yet a failure: disks, software, people ([Why Do Internet Services Fail, 2003](https://www.usenix.org/legacy/event/usits03/tech/full_papers/oppenheimer/oppenheimer_html/index.html); [Google storage, 2010](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36737.pdf)) | Two copies on machines bought and updated together: what can still stop both? |
 | N6 | How machines share work: memory, disk or nothing | Why does a second machine on the same disk not help when the disk is the limit? |
-| N7 | Easy to run | Which of two designs can someone new keep running on a bad night? |
+| N7 | Easy to run ([Designing Internet-Scale Services, 2007](https://www.usenix.org/legacy/event/lisa07/tech/full_papers/hamilton/hamilton_html/index.html)) | Which of two designs can someone new keep running on a bad night? |
 | N8 | Simple, and easy to change | Two designs do the same: which one can be explained in five minutes, and which one is easier to undo? |
-| N9 | The original and what is worked out from it | Two stores disagree: which one is right, and which can be built again? |
-| N10 | Cloud databases that keep storage and computing apart | What can now grow by itself, and what must now cross the network? |
+| N9 | The original and what is worked out from it ([Azure: materialized view](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view)) | Two stores disagree: which one is right, and which can be built again? |
+| N10 | Cloud databases that keep storage and computing apart ([Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html); [Neon](https://neon.com/docs/introduction/architecture-overview)) | What can now grow by itself, and what must now cross the network? |
 | N11 | Leaving a vendor, or using several clouds ([UK regulator, 2025](https://assets.publishing.service.gov.uk/media/688b20e6ff8c05468cb7b120/summary_of_final_decision.pdf)) | Which parts of this design would have to be rewritten to move? |
 
 ### Unit 2: APIs
@@ -54,8 +54,8 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 
 | Note | Concept note with practice | Practice, for example |
 | --- | --- | --- |
-| N12 | Text and binary formats, and formats tied to one language | A number with 20 digits is sent as JSON: what might the other side read? |
-| N13 | How old and new readers still understand each other | An old reader meets a new field: what happens in JSON, Protobuf and Avro? |
+| N12 | Text and binary formats, and formats tied to one language ([RFC 8259, JSON](https://www.rfc-editor.org/rfc/rfc8259), [Python: pickle](https://docs.python.org/3/library/pickle.html)) | A number with 20 digits is sent as JSON: what might the other side read? |
+| N13 | How old and new readers still understand each other ([Protobuf](https://protobuf.dev/programming-guides/proto3/), [Avro](https://avro.apache.org/docs/1.12.0/specification/)) | An old reader meets a new field: what happens in JSON, Protobuf and Avro? |
 | N14 | Slow work: answer at once with a job to ask about ([Azure](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)) | A report takes four minutes: what does the first answer contain? |
 | N15 | One front door, or one for each kind of app ([Azure: backends for frontends](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends)) | The phone app needs a smaller answer: who changes what? |
 | N16 | What a connection costs before the first byte ([RFC 9000, QUIC](https://www.rfc-editor.org/rfc/rfc9000.html)) | A phone 200 ms away opens a new connection for each picture: where does the time go? |
@@ -748,6 +748,7 @@ and answer keys must find a source for each one they use.
 - **Sources:**
   - [Microsoft: gRPC compared with HTTP APIs](https://learn.microsoft.com/en-us/aspnet/core/grpc/comparison) (docs): where gRPC fits, and that browsers cannot call it directly.
   - [GraphQL: caching](https://graphql.org/learn/caching/) (docs): GraphQL has no URL per object, so URL-based HTTP caching does not carry over.
+  - [GraphQL: security](https://graphql.org/learn/security/) (docs): a query's depth and cost need a limit.
 - **DDIA:** chapters 3, 5.
 
 ### 4. How do we change an API that others already use?
@@ -770,9 +771,9 @@ and answer keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** It asks us every so often (polling) | A long delay is fine, or the other side cannot receive calls |
+| **A.** It asks us every so often (polling) | A long delay is fine, few ask and seldom, or the other side cannot receive calls |
 | **B.** We call it (webhook) | The other side is a server with an address, news should arrive soon, and asking would mostly find nothing new |
-| **C.** A connection stays open (WebSocket or streaming) | A person is watching a screen and updates come every few seconds |
+| **C.** A connection stays open (WebSocket or streaming) | News must arrive within seconds and the receiver can't be called: a screen that a person watches, or a device behind a router |
 
 - **What decides:** how fresh it must be; can the receiver be called; how often things change; how many receivers; what happens to a missed event.
 - **What flips it:** a receiver behind a firewall moves B to A; a live map moves A to C.
@@ -1296,6 +1297,7 @@ and answer keys must find a source for each one they use.
 - **Easily confused with:** 30 (one way to reach a target); 35 (the most expensive way to reach it); 38 (what tells us that we miss it).
 - **Sources:**
   - [Google SRE book, ch. 3](https://sre.google/sre-book/embracing-risk/) (docs): 100% is the wrong target; the next step up may cost 100× (2017); error budgets.
+  - [AWS: availability with dependencies](https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-dependencies.html) (docs): a part it can't work without limits what it can promise; one it can do without for a while does not.
 - **DDIA:** chapter 2.
 
 ### 35. What happens when a whole region goes down?

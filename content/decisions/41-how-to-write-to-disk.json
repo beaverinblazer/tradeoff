@@ -1,0 +1,135 @@
+{
+  "number": 41,
+  "unit": 4,
+  "area": "storing-data",
+  "question": "How should the storage engine write to disk?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Change the page where it stands (B-tree)",
+      "winsWhen": "Reads matter most, above all reads of long stretches in order, and there are not too many writes.",
+      "costs": "More disk space, and a whole page is written for each small change.",
+      "givenAwayBy": ["B-tree", "InnoDB", "update in place", "updated in place"]
+    },
+    {
+      "id": "B",
+      "name": "Append, and merge later (log-structured)",
+      "winsWhen": "Writes are very many, or disk space is what costs most, and reads may be a little slower and less even.",
+      "costs": "Slower reads of long stretches, and merging in the background that can get in the way.",
+      "givenAwayBy": [
+        "log-structured",
+        "LSM",
+        "LSM tree",
+        "RocksDB",
+        "Cassandra",
+        "append-only",
+        "compaction"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Keep it all in memory, with a log on disk",
+      "winsWhen": "The data fits into memory, the smallest delay is worth its price, and the last moment may be lost.",
+      "costs": "The price of memory, and in a crash the last second of writes, or a slow disk write for every change.",
+      "givenAwayBy": ["in memory", "in-memory", "Redis", "Memcached", "RAM"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What a small change writes",
+      "values": {
+        "A": "A whole page, often 8 or 16 KB, and a line in a log",
+        "B": "A line in a log, and later its share of the merging",
+        "C": "A line in a log"
+      }
+    },
+    {
+      "name": "Reading a long stretch in order",
+      "values": {
+        "A": "Quick, and evenly so",
+        "B": "Slower: it looks in several places",
+        "C": "Quick"
+      }
+    },
+    {
+      "name": "Disk space for the same data",
+      "values": {
+        "A": "More: pages are partly empty",
+        "B": "Less, often about half",
+        "C": "Little; the memory is what costs"
+      }
+    },
+    {
+      "name": "How even the delays are",
+      "values": {
+        "A": "Fairly even",
+        "B": "Merging can cause a jolt",
+        "C": "Very even"
+      }
+    },
+    {
+      "name": "When the power goes",
+      "values": {
+        "A": "Nothing that was confirmed is lost",
+        "B": "Nothing that was confirmed is lost, with its log written each time",
+        "C": "Up to the last second, at the usual setting"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How many writes a second, and how many bytes does each really cost the disk?",
+    "Are single rows read, or long stretches in order?",
+    "Does somebody notice if one read in a hundred is slow?",
+    "Does all of it fit into memory, also next year?",
+    "What does it mean if the last second is lost?"
+  ],
+  "whatFlips": [
+    "More writes than the disk can keep up with move pages to appending.",
+    "Readers who feel every jolt from the merging move appending back to pages.",
+    "“Nothing that was confirmed may be lost” moves memory back to the disk, or makes it pay for a disk write each time."
+  ],
+  "confusedWith": [
+    {
+      "decision": 10,
+      "why": "First ask which questions a store can answer. Two stores of the same kind can write in opposite ways."
+    },
+    {
+      "decision": 11,
+      "why": "Every index is one more thing to write, whichever way the engine writes."
+    }
+  ],
+  "keepInMind": [
+    "Most teams never choose this by itself. They choose a database, and get its engine with it. It is still worth knowing which one that is.",
+    "Measure with your own reads and writes. Each engine has a test in which it wins.",
+    "Appending doesn’t write each thing only once: the merging writes it again, several times. It is still often far less than a page for each small change."
+  ],
+  "lens": {
+    "questions": [
+      "How many bytes reach the disk for each byte we save?",
+      "What is the slowest read in a hundred, and what happens at that moment?",
+      "Will the data still fit into memory in a year?",
+      "What have we promised about the last second before a crash?"
+    ],
+    "warningSigns": [
+      "“It’s faster,” and nobody says at what.",
+      "A test that ran for ten minutes, before any merging had begun.",
+      "Data in memory, a promise that nothing is lost, and nobody has looked at the setting."
+    ],
+    "strongAnswer": "“We save 50 bytes, and the disk writes 8 KB for them, 150,000 times a second. That is 1.2 GB a second, and ours does 1. These rows are hardly ever read, so we take an engine that appends. The orders stay where they are: they are read in long lists all day, and at most 460 come in each second.”"
+  },
+  "sources": [
+    {
+      "source": "rocksdb-space",
+      "for": "On the same work at Facebook, a store that appends and merges took less than half the disk space of one that updates pages"
+    },
+    {
+      "source": "myrocks",
+      "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+    },
+    {
+      "source": "redis-persistence",
+      "for": "Data kept in memory with a log on disk can lose the last second of writes; a disk write for every change is safe and very slow"
+    }
+  ],
+  "ddia": [4]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "original-what-to-save",
+  "card": "note",
+  "note": "the-original-and-its-copies",
+  "domain": "video",
+  "text": "A video site stores 60 terabytes: 8 of videos as they were uploaded, and 52 of smaller versions made from them. A backup of everything is too dear. To make all the versions again would take four days.",
+  "choices": [
+    {
+      "id": "uploads-first",
+      "text": "Save the uploads, and make the versions again if they are lost"
+    },
+    {
+      "id": "versions-first",
+      "text": "Save the versions, because they are what people watch"
+    },
+    {
+      "id": "half-of-each",
+      "text": "Save half of both, so that something is left in any case"
+    }
+  ],
+  "key": {
+    "answer": "uploads-first",
+    "why": "From the uploads you can make every version, and from a small version no upload. So the 8 terabytes are what can’t be replaced. Whether four days are too long is the next question. It may be worth saving the most watched versions too.",
+    "runs": ["uploads-first", "uploads-first", "uploads-first"],
+    "sources": [
+      {
+        "source": "azure-materialized-view",
+        "for": "What was worked out from the original can be thrown away and built again; nobody changes it directly"
+      }
+    ]
+  }
+}

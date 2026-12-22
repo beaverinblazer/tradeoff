@@ -1,0 +1,44 @@
+{
+  "id": "store-lighthouses",
+  "card": "fork",
+  "decision": 10,
+  "domain": "stays",
+  "text": "A site collects holiday homes from 300 other sites, and each sends its own fields: a lighthouse has a number of steps, a houseboat a depth. There are 80 million homes, 50 KB each, and every year as many again are added. The largest machine on offer holds 8 TB. A page shows one home with everything about it. If anything changes, its site sends the whole home again. Searching happens in another system. Now and then a clerk looks for homes without a certain field, such as a smoke alarm.",
+  "reasons": [
+    {
+      "id": "whole-and-varied",
+      "text": "Each home comes and goes whole, has its own fields, and one machine will be full"
+    },
+    {
+      "id": "only-by-number",
+      "text": "Every read names one home by its number, so a store needs to know nothing else about it"
+    },
+    {
+      "id": "clerk-across",
+      "text": "The clerk’s question goes across all homes, so they should stand side by side in tables"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "80 million times 50 KB is 4 TB, and in a year it is 8 TB: the largest machine is full. So the homes must be spread, and each is always read and saved in one piece. That is what a document is for. A store that knows only the key could show the page too, but it can’t look inside for a missing smoke alarm. Tables with a column for odd fields would be right for a tenth of the homes.",
+    "cost": "The clerk’s question goes to every machine and takes a while. And if a site sends “stepz”, nothing complains.",
+    "whatFlips": "If homes, bookings and payments had to change in one step, tables would be worth the trouble of splitting them.",
+    "reason": "whole-and-varied",
+    "decidedBy": [
+      "each sends its own fields",
+      "every year as many again are added",
+      "sends the whole home again"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "postgres-json",
+        "for": "A table can also hold documents of varied form, and a change locks the whole row"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "waiting-for-a-yes",
+  "unit": 4,
+  "place": 4,
+  "title": "Waiting for a yes",
+  "story": "A new dish goes live only after one of us has looked at it. That has been so since “Test test DO NOT ORDER” was ordered nineteen times.\n\nTwo people do this all day. Again and again they open the list of what is waiting: about 400 of our 400,000 dishes. The list takes its time. Meanwhile restaurants write to the same table, new prices, new photos, sold out, back again, and nearly always for dishes that got their yes long ago.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we give this list?",
+    "choices": [
+      {
+        "id": "waiting-only",
+        "text": "An index of the waiting dishes only"
+      },
+      {
+        "id": "all-states",
+        "text": "An index over the state of all dishes"
+      },
+      {
+        "id": "nothing",
+        "text": "Nothing, the two can wait a moment"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "one-in-a-thousand",
+        "text": "It is always the same question, and it is about one dish in a thousand"
+      },
+      {
+        "id": "state-is-asked",
+        "text": "The list asks for a state, so the state is what needs an index"
+      },
+      {
+        "id": "too-many-writes",
+        "text": "So much is written to this table that it shouldn’t carry any more"
+      }
+    ],
+    "key": {
+      "answer": "waiting-only",
+      "reason": "one-in-a-thousand",
+      "why": "Both indexes would make the list quick. But the one over all states has 400,000 entries, and 399,600 of them say “has its yes”, which nobody ever asks for. The other has 400. If a dish that got its yes last year now costs a euro more, that small index needn’t know about it. So even in a table with so many writes it costs next to nothing. It helps with this one question and no other, and this one is asked all day.",
+      "runs": ["waiting-only", "waiting-only", "waiting-only"]
+    }
+  },
+  "ladder": {
+    "decision": 11,
+    "steps": [4, 5]
+  }
+}

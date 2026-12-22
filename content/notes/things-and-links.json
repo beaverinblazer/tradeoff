@@ -1,0 +1,22 @@
+{
+  "id": "things-and-links",
+  "area": "storing-data",
+  "title": "Things and links",
+  "text": "A graph database keeps two kinds of things: points, such as people or cards, and links between them, such as “paid with”. Both can carry facts of their own. A question looks like a small drawing: from this account over a card to other accounts.\nThat pays when the way is long, or when nobody knows beforehand how long it is. For one or two steps that are always the same, ordinary tables do as well. And if a question follows no links at all, such as a sum over everything, the graph has nothing to add.",
+  "decisions": [10],
+  "sources": [
+    {
+      "source": "azure-data-store-models",
+      "for": "What a graph store is good at: following links of any depth. For a few fixed steps it is more than one needs"
+    },
+    {
+      "source": "neo4j-variable-length",
+      "for": "A pattern can follow links over a number of steps that isn’t known beforehand"
+    },
+    {
+      "source": "sql-server-graph",
+      "for": "Points and links, both with facts of their own; a relational database can do whatever a graph database can"
+    }
+  ],
+  "ddia": [3]
+}

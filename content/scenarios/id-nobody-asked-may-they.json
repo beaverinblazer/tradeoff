@@ -1,0 +1,24 @@
+{
+  "id": "id-nobody-asked-may-they",
+  "card": "shift",
+  "decision": 90,
+  "domain": "documents",
+  "text": "In a program for shared documents, each document has a fully random id. Phones make them too, without a connection. An id must not show when a document was made, because some of them are about people who are to be let go. Until now, everyone who was signed in could open any document if they knew its id. The program didn’t check if they may.",
+  "option": "B",
+  "newFact": "Since last night, the program checks each time if this person may open this document.",
+  "key": {
+    "answer": "same",
+    "why": "It is tempting to say that the random id has now done its work. But it was never a lock: ids stand in emails and in logs, and whoever had one got in. What it is good for is what the text says first. A phone can make it alone, and nobody can read from it when a document was made. Both are as true today as yesterday. The check was missing all the time, and no kind of id could have taken its place.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "rfc-9562",
+        "for": "An id is no key to a door: it must not give access to whoever has it"
+      },
+      {
+        "source": "owasp-idor",
+        "for": "Numbers in a row tell how many there are and in which order they came; whatever an id looks like, the program must check who may see the record"
+      }
+    ]
+  }
+}

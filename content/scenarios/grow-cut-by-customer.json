@@ -1,0 +1,32 @@
+{
+  "id": "grow-cut-by-customer",
+  "card": "note",
+  "note": "tables-that-only-grow",
+  "domain": "energy",
+  "text": "An energy company keeps readings for two years. Each night it removes those that are older, and it takes until morning. A proposal says: “Bills are made for each customer, so let’s cut the table into pieces by customer.”",
+  "choices": [
+    {
+      "id": "still-row-by-row",
+      "text": "Each night the old readings must still be taken out row by row, now from every piece"
+    },
+    {
+      "id": "piece-by-piece",
+      "text": "Each night a few whole pieces can go, and so it is done in seconds"
+    },
+    {
+      "id": "bills-slower",
+      "text": "The bills take longer, because each of them needs readings from all the pieces"
+    }
+  ],
+  "key": {
+    "answer": "still-row-by-row",
+    "why": "What has to go is a day, and every piece contains some of that day. So not one of them can go as a whole. The bills would gain something, it is true. But the trouble is at night. If the table is cut by month, an old month goes in one go.",
+    "runs": ["still-row-by-row", "still-row-by-row", "still-row-by-row"],
+    "sources": [
+      {
+        "source": "postgres-partitioning",
+        "for": "A large table in pieces: a piece is dropped far faster than its rows are deleted, and a question opens only the pieces it names"
+      }
+    ]
+  }
+}

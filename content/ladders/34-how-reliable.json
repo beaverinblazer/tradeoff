@@ -1,0 +1,48 @@
+{
+  "decision": 34,
+  "setting": "The page with the sales figures, and what grows out of it.",
+  "steps": [
+    {
+      "change": "Only our own office uses it. If it is down, people look again the next day.",
+      "best": "A",
+      "why": "A day without it costs nearly nothing. If somebody were on call for it, that would cost more than the page has ever brought in.",
+      "youPay": "Now and then a day without figures, and perhaps a Monday on which nobody noticed."
+    },
+    {
+      "change": "Restaurants use the page now, every day. They write to us when it is down. But two hours in three months wouldn’t make any of them leave.",
+      "best": "B",
+      "why": "Customers notice, so it needs a target and somebody who looks. And the target leaves room: as long as few of the 130 minutes are used up, new things can go out quickly.",
+      "youPay": "Somebody on call, and slower releases in a quarter that began badly."
+    },
+    {
+      "change": "Restaurants take their orders on the page now. Each minute without it costs more than the engineering that would prevent it. Everything the page needs can keep the same high promise.",
+      "best": "C",
+      "why": "Now the sum speaks for it. The work is dear, but the minutes are dearer, and no part stands in the way. Both are needed: without the second, the money would be wasted.",
+      "youPay": "Perhaps a hundred times the cost of the last step up, and changes that take longer."
+    },
+    {
+      "change": "The page can’t work without a partner’s system any more, and that one is up 99.9% of the time.",
+      "best": "B",
+      "why": "When the partner is down, so is the page. That alone takes up the 130 minutes that 99.9% allows, and no work on our side brings them back. So promise a little less, such as 99.5%, or find a way to go on without the partner for a while.",
+      "youPay": "An honest number that looks less good on paper."
+    }
+  ],
+  "sources": [
+    {
+      "source": "sre-embracing-risk",
+      "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+    },
+    {
+      "source": "sre-embracing-risk",
+      "for": "Make a service as reliable as it needs to be, and no more: the target depends on what users expect and what a failure costs"
+    },
+    {
+      "source": "sre-embracing-risk",
+      "for": "The part of the time that may go wrong is a budget: while some is left, new versions can go out"
+    },
+    {
+      "source": "aws-availability-dependencies",
+      "for": "What a system can’t work without limits what it can promise; what it can do without for a while does not"
+    }
+  ]
+}

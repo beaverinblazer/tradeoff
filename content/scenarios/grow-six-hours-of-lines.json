@@ -1,0 +1,32 @@
+{
+  "id": "grow-six-hours-of-lines",
+  "card": "note",
+  "note": "tables-that-only-grow",
+  "domain": "platform",
+  "text": "A platform team keeps its logs for 90 days, 200 million lines a day in one large table. A job removes the oldest day each night. It takes six hours, and everything else gets slower. Now the table is cut into one piece for each day.",
+  "choices": [
+    {
+      "id": "one-piece-goes",
+      "text": "Each night one whole piece goes, and no line is touched by itself"
+    },
+    {
+      "id": "same-but-quieter",
+      "text": "The job still takes six hours, but it now disturbs only one piece"
+    },
+    {
+      "id": "goes-by-itself",
+      "text": "The job isn’t needed any more, since pieces older than 90 days are no longer read"
+    }
+  ],
+  "key": {
+    "answer": "one-piece-goes",
+    "why": "To remove 200 million lines one by one means finding each of them, taking it out and tidying up later. To drop a piece is to say: this one no longer exists. That takes a moment. But somebody must still say it each night, and make the piece for tomorrow.",
+    "runs": ["one-piece-goes", "one-piece-goes", "one-piece-goes"],
+    "sources": [
+      {
+        "source": "postgres-partitioning",
+        "for": "A large table in pieces: a piece is dropped far faster than its rows are deleted, and a question opens only the pieces it names"
+      }
+    ]
+  }
+}

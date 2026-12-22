@@ -1,0 +1,43 @@
+{
+  "id": "store-heat-pump",
+  "card": "fork",
+  "decision": 10,
+  "domain": "assistant",
+  "text": "An assistant answers the customers of many companies, and every message is saved: 40 million conversations a day, with about 20 messages each. The main database takes 5,000 new rows a second at most. Each message belongs to a conversation, a customer and a company. The app only ever wants one thing: the last 30 messages of this conversation. Some go on for a year, and one customer in Ghent has sent 50,000 messages about a heat pump.",
+  "reasons": [
+    {
+      "id": "too-many-one-key",
+      "text": "More rows come in than it can take, and each read names its conversation"
+    },
+    {
+      "id": "one-whole",
+      "text": "A conversation is one thing, so it should be saved and read as one"
+    },
+    {
+      "id": "all-linked",
+      "text": "Messages, customers and companies point to each other, so they belong together"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "40 million times 20 is 800 million messages a day. That is more than 9,000 a second on average, and far more at noon, and the main database stops at 5,000. What makes it easy is the reading: always this conversation, newest first. So the messages can be spread over many machines by conversation. To keep each conversation as one piece sounds natural, until Ghent sends message 50,001 and the whole piece must be written again. Customers and companies can stay where they are.",
+    "cost": "“Who complained about heat pumps in May?” can’t be asked here. That takes another copy of the data.",
+    "whatFlips": "With a hundredth of the messages, the main database could keep them, and answer any question about them.",
+    "reason": "too-many-one-key",
+    "decidedBy": [
+      "40 million conversations a day, with about 20 messages each",
+      "the last 30 messages of this conversation"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "bigtable",
+        "for": "A store made for very large size: rows found by their key, no full relational model, and no general transactions across rows"
+      }
+    ]
+  }
+}

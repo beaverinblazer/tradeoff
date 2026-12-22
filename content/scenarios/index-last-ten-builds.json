@@ -1,0 +1,35 @@
+{
+  "id": "index-last-ten-builds",
+  "card": "messy",
+  "decision": 11,
+  "domain": "platform",
+  "text": "A build server has a row for each build, 60 million so far. Every project has a page with its last ten builds, and shows state, branch and duration. These pages are opened 3,000 times a second. While a build runs, its row changes about once a second, for eight minutes. Once a quarter, a colleague wants to know how many builds failed at night. After the last new index, every build took noticeably longer.",
+  "constraints": [
+    "its last ten builds",
+    "shows state, branch and duration",
+    "its row changes about once a second",
+    "Once a quarter",
+    "every build took noticeably longer"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The pages need ten rows out of 60 million, 3,000 times a second. So there must be an index, by project and then by time. It is tempting to put state, branch and duration into it. But while a build runs, its row changes every second for eight minutes. With these columns in the index, each build would cost nearly 500 more writes there, and builds got slower after the last new index already. All that would be saved is a look at ten rows. The question about the nights gets no index. Once a quarter, somebody can wait.",
+    "cost": "Each page still fetches ten rows from the table, and each new build writes one more entry.",
+    "whatFlips": "If a build’s row were written only once, when the build is over, an index with all three columns would pay.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-multicolumn-index",
+        "for": "The order of the columns counts: an index helps most when the first ones are given"
+      },
+      {
+        "source": "postgres-covering-index",
+        "for": "An index can also hold the columns a query returns, which pays only while the table changes slowly"
+      },
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "following-links-in-sql",
+  "area": "storing-data",
+  "title": "Following links, step by step",
+  "text": "Sometimes nobody knows how many steps a question takes: a part of a part of a part. In SQL a query can then call itself. It begins with the first rows, adds what can be reached from them in one step, then again from those, until nothing new comes. If the links lead in a circle, it must remember where it has been. Otherwise it never ends.\nLanguages made of rules, such as Datalog, say the same in two sentences. You can get to every place that a train goes to from here. And if you can get to a place, you can also get to wherever a train goes from there.",
+  "decisions": [10],
+  "sources": [
+    {
+      "source": "postgres-recursive",
+      "for": "How a query calls itself, what makes it stop, and how to keep it from running in a circle"
+    },
+    {
+      "source": "souffle-tutorial",
+      "for": "Rules that use themselves: one for the first step, one for each further step"
+    }
+  ],
+  "ddia": [3]
+}

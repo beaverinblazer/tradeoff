@@ -1,0 +1,63 @@
+{
+  "id": "where-copies-from-monday",
+  "card": "ask",
+  "decision": 7,
+  "domain": "events",
+  "text": "“Our database gives the same answers all day long,” says a team that sells tickets. “From Monday, each server keeps them in its own memory. Then the poor thing can rest.” That is all you are told.",
+  "questions": [
+    {
+      "id": "two-different",
+      "text": "What happens if two servers show two different values for a minute?",
+      "worth": 3,
+      "why": "In each server’s memory they will. For the way to the car park that is nothing. For “tonight’s concert is off” it can be a lot."
+    },
+    {
+      "id": "how-large",
+      "text": "How large is all of it together, and how much memory does a server have left?",
+      "worth": 3,
+      "why": "If it doesn’t fit, the copies push each other out, and the database is asked again and again after all."
+    },
+    {
+      "id": "same-for-all",
+      "text": "Is it the same for everybody, or different for each buyer?",
+      "worth": 3,
+      "why": "What is the same for all could lie even closer to people. What belongs to one buyer is seldom asked for twice on the same server."
+    },
+    {
+      "id": "how-long",
+      "text": "For how long will a copy be kept?",
+      "worth": 1,
+      "why": "It limits how old a value gets. But the place comes first, for it decides who sees the same copy."
+    },
+    {
+      "id": "which-library",
+      "text": "Which library will you use for it?",
+      "worth": 0,
+      "why": "There are good ones for every language. None of them makes two servers agree."
+    },
+    {
+      "id": "hit-rate",
+      "text": "How will you show on a chart how often a copy was used?",
+      "worth": 0,
+      "why": "A fine question for the day after. It doesn’t help to choose the place."
+    }
+  ],
+  "key": {
+    "why": "The team has already chosen the place, and a day for it. A server’s memory is a fine place for things that are small, common to all, and allowed to differ for a while. Each of the three good questions tests one of these.",
+    "runs": [
+      ["two-different", "how-large"],
+      ["two-different", "how-large"],
+      ["how-large", "two-different"]
+    ],
+    "sources": [
+      {
+        "source": "aws-caching-challenges",
+        "for": "Copies inside each server: quick and simple, but they differ, start empty, and ask the source more often the more servers there are"
+      },
+      {
+        "source": "aws-caching-challenges",
+        "for": "A cache outside the servers: one value for all, more room, and one more system that can fail"
+      }
+    ]
+  }
+}

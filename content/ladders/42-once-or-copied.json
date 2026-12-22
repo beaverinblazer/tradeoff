@@ -1,0 +1,40 @@
+{
+  "decision": 42,
+  "setting": "The list of orders, and what it shows beside each order.",
+  "steps": [
+    {
+      "change": "The name of the restaurant. It changes now and then, and thousands of orders point to it.",
+      "best": "A",
+      "why": "If the name stands in one place, a change is one small write, and every order shows the new name. The list has to fetch it, but that is a quick step.",
+      "youPay": "One more step on every read."
+    },
+    {
+      "change": "The list is opened thousands of times for each change of a name, and measurements show that fetching the names is the slow part. A name may be an hour old.",
+      "best": "B",
+      "why": "Now the same step is taken thousands of times for something that hardly ever changes. If each order carries the name, that step is gone. A change of name then has to visit thousands of orders, but it is rare, and it has an hour.",
+      "youPay": "One change becomes thousands of writes, and a job must find the orders that were missed."
+    },
+    {
+      "change": "Restaurants have discovered that they can put the dish of the day into their name. So names now change about as often as the list is opened.",
+      "best": "A",
+      "why": "“Pizza Napoli, today with truffles” costs thousands of writes, for a list that is opened about once before tomorrow’s truffles. The copies paid as long as many reads shared one change. Now they don’t.",
+      "youPay": "The slower read again."
+    },
+    {
+      "change": "Now the price. The customer must see what they agreed to pay.",
+      "best": "C",
+      "why": "Today’s price belongs to the dish. The agreed price belongs to the order, and stays what it was when the dish gets dearer. It only looks like a copy.",
+      "youPay": "It never follows a correction. If the price was wrong, that needs an entry of its own."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mongodb-duplicate-data",
+      "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+    },
+    {
+      "source": "helland-outside-inside",
+      "for": "What is kept under a fixed version always reads the same, however late it is read"
+    }
+  ]
+}

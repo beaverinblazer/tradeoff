@@ -1,0 +1,32 @@
+{
+  "id": "links-sum-for-march",
+  "card": "note",
+  "note": "things-and-links",
+  "domain": "payments",
+  "text": "A payment company keeps accounts and transfers in a graph database, and finds long chains of transfers with it. Now the finance team would like the sum of all transfers in March, for each country.",
+  "choices": [
+    {
+      "id": "no-links-followed",
+      "text": "This question follows no links, so the graph gives it no advantage"
+    },
+    {
+      "id": "faster-than-tables",
+      "text": "It will be faster than with tables, because all transfers are links already"
+    },
+    {
+      "id": "chains-first",
+      "text": "Each chain must be followed to its end before one can add anything up"
+    }
+  ],
+  "key": {
+    "answer": "no-links-followed",
+    "why": "To add up March, one has to look at all the transfers of March, and it doesn’t matter which hangs on which. That is what tables are good at. The graph can still do it, but it isn’t what it is there for. One store that is excellent at one question may be ordinary at the next.",
+    "runs": ["no-links-followed", "no-links-followed", "no-links-followed"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "What a graph store is good at: following links of any depth. For a few fixed steps it is more than one needs"
+      }
+    ]
+  }
+}

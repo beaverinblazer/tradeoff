@@ -1,0 +1,44 @@
+{
+  "decision": 41,
+  "setting": "The store of the couriers’ positions.",
+  "steps": [
+    {
+      "change": "Few couriers so far. There are not many writes, and people mostly look at whole routes, from the first point to the last.",
+      "best": "A",
+      "why": "A route is a long stretch of positions in order. In pages that are kept in order it lies side by side, and is read in one go. The disk has no trouble with the few writes.",
+      "youPay": "More disk space, and a whole page written for each small change."
+    },
+    {
+      "change": "Some years on, 150,000 phones send their position each second. Our disk manages 1 GB a second.",
+      "best": "B",
+      "why": "A position has 50 bytes, and to save it the disk writes a page of 8,000. For 150,000 phones that is 1.2 GB a second, more than the disk can do. If new positions are simply added at the end, and put in order later in large pieces, the disk writes far less for each of them.",
+      "youPay": "Slower reads of whole routes, and merging in the background that can get in the way."
+    },
+    {
+      "change": "Routes are no longer kept. Only the newest position of each courier counts, all of them fit into memory, and the dot on the map must move without delay. If the last second is lost, nobody minds.",
+      "best": "C",
+      "why": "150,000 couriers with 50 bytes each are 7.5 MB. That is two or three photos of a pizza. After a crash, the phones send the next position within a second anyway, so there is hardly anything to lose.",
+      "youPay": "The price of memory, and the last second in a crash."
+    },
+    {
+      "change": "Routes are kept again. But phones now send only once a minute, and the people who look at routes complain about every jolt.",
+      "best": "A",
+      "why": "With one position a minute, the disk keeps up easily, so the reason for appending is gone. What remains is its price: reads that are sometimes slow, just when the store is tidying up.",
+      "youPay": "The larger disk again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "myrocks",
+      "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+    },
+    {
+      "source": "rocksdb-space",
+      "for": "On the same work at Facebook, a store that appends and merges took less than half the disk space of one that updates pages"
+    },
+    {
+      "source": "redis-persistence",
+      "for": "Data kept in memory with a log on disk can lose the last second of writes; a disk write for every change is safe and very slow"
+    }
+  ]
+}

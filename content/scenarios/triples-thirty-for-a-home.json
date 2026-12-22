@@ -1,0 +1,32 @@
+{
+  "id": "triples-thirty-for-a-home",
+  "card": "note",
+  "note": "facts-in-three-parts",
+  "domain": "stays",
+  "text": "A site for holiday homes keeps everything as facts of three parts, about thirty for each home. Its pages show one home with all that is known about it, 4,000 times a second. The data comes from the hosts, through the site’s own form.",
+  "choices": [
+    {
+      "id": "gathers-thirty",
+      "text": "Each page gathers thirty small facts that could have been one row"
+    },
+    {
+      "id": "lighter-to-read",
+      "text": "Each page is lighter to read, because a fact is much smaller than a row"
+    },
+    {
+      "id": "must-be-joined",
+      "text": "Each page must also be joined with what other sites know about the home"
+    }
+  ],
+  "key": {
+    "answer": "gathers-thirty",
+    "why": "4,000 pages a second are 120,000 facts a second, for something that is always read as a whole. The heap is good at taking in facts from many sources that don’t know each other. Here there is one source, with one form. So the site pays the price and has no use for what it buys.",
+    "runs": ["gathers-thirty", "gathers-thirty", "gathers-thirty"],
+    "sources": [
+      {
+        "source": "rdf-primer",
+        "for": "Facts in three parts, names that hold everywhere, and joining facts from different sources"
+      }
+    ]
+  }
+}

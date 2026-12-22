@@ -60,7 +60,7 @@ People type “mushroom” into the search box and find what they want, though t
 
 - **Ladder:** 79, steps 1–4
 - **Exercise (fork):** Do we leave the search where it is, put a search engine beside the database, or move all the dishes into one? *Answer:* leave it where it is. *Reason:* the test shows that it is fast enough, and a second system needs care for years.
-- **Diagram:** adds the search box, with its arrow to the database.
+- **Diagram:** adds the search, with its arrow to the database.
 - **Notes:** N9
 - **Beside the table:** a million dishes (step 2) come in year 6, and step 3 later still.
 
@@ -78,7 +78,7 @@ The page with sales figures broke on Friday evening, and nobody in the office no
 Restaurants now take their orders on that page, and the new plan promises 99.99%. On the drawing the page needs the application, the database and a partner's payment system.
 
 - **Ladder:** 34, steps 3–4
-- **Exercise (flaw):** Tap the part that makes the promise impossible, however well we work. *Answer:* the partner's payment system.
+- **Exercise (flaw):** Tap the box that makes the promise impossible, however well we work. *Answer:* the partner's payment system.
 - **Diagram:** adds the partner's payment system, which the page waits for. Every part now shows how much of the time it works: the application 99.995%, the database 99.995%, the partner 99.9%.
 - **Notes:** N5
 
@@ -143,7 +143,7 @@ In a busy kitchen someone reads down the list of today's orders and turns the pa
 
 - **Ladder:** 91, steps 1–4
 - **Exercise (fork):** How should the list move on: to page 2, to what comes after the last order shown, or as one file with everything? *Answer:* to what comes after the last order shown. *Reason:* new orders push the pages along while people read.
-- **Diagram:** adds the restaurants' back office.
+- **Diagram:** adds the restaurants' back office, and the calls we now make to the chain's server.
 - **Notes:** N14
 - **Beside the table:** step 2 gives one chain two million orders. By the end of year 2 the whole company has taken about that many.
 
@@ -157,13 +157,13 @@ In a busy kitchen someone reads down the list of today's orders and turns the pa
 **When:** year 3. Riga and Vilnius open, and lunch becomes a rush.
 **Diagram:** *One lunch, many servers*. It starts with the phones, the balancer, three of the servers and the database.
 
-### 3.1 One tired server
+### 3.1 Three tired servers
 
 The application runs on fifteen servers. Two small programs of ours, one for the couriers and one for messages to customers, call it all day over a few connections that they never close. Three servers sweat, and twelve have hardly anything to do.
 
 - **Ladder:** 9, steps 1–2
 - **Exercise (fork):** What should the balancer share out: new connections, single requests in turn, or everything about one restaurant to one server? *Answer:* single requests in turn. *Reason:* a few connections that stay open all day carry all of the calls.
-- **Diagram:** adds the two small programs, with their arrows to the balancer.
+- **Diagram:** adds the two small programs, with their arrows to the balancer. They leave again after 3.2, to make room.
 - **Notes:** none
 
 ### 3.2 Healthy or not?
@@ -172,7 +172,7 @@ Some requests now take fifty times as long as others, and one broken server answ
 
 - **Ladder:** 9, steps 3–5
 - **Exercise (outage):** Facebook, October 2021. Suddenly nobody in the world can find the company's addresses. Its machines are still running, but many of its own tools don't work either. What happened? *Answer:* a maintenance command cut the links between the data centres, and the name servers, which could no longer reach them, judged themselves ill and took themselves off the internet. *Postmortem:* [Facebook, 2021](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/).
-- **Diagram:** adds the check that the balancer makes on each server.
+- **Diagram:** adds the check on each server, for this episode only.
 - **Notes:** N18, N19
 
 ### 3.3 Slow at three in the morning
@@ -199,7 +199,7 @@ Each of our fifteen servers keeps three things to itself: all the photos of dish
 
 - **Ladder:** 7, steps 1–4
 - **Exercise (flaw):** Tap the one of the three that will go wrong for somebody today. *Answer:* the baskets: the next server has never seen this one.
-- **Diagram:** adds the photos, the baskets and the zones inside each server.
+- **Diagram:** adds the photos, the baskets and the zones, drawn for one of the servers.
 - **Notes:** none
 
 ### 3.6 The soup that was gone
@@ -208,7 +208,7 @@ Menus are kept ready for five minutes. At 11:58 a restaurant in Riga crosses out
 
 - **Ladder:** 8, steps 1–2
 - **Exercise (fork):** The restaurant wants the soup gone at once. Do we keep menus for a shorter time, give each menu a new name, or take away the copy at the moment of the change? *Answer:* take away the copy at the moment of the change. *Reason:* we see every change, so nobody has to guess when.
-- **Diagram:** adds the copies of menus that all servers use.
+- **Diagram:** the fifteen servers become one box. Adds the menus and baskets that all servers use, the photos near people, and the back office.
 - **Notes:** none
 
 ### 3.7 Twelve o'clock
@@ -246,7 +246,7 @@ Fourteen new customers all use their voucher for a first order. They share three
 
 - **Ladder:** 10, steps 4–6
 - **Exercise (fork):** For this evening's work, do we add a graph database, add a search engine, or write a better question for the database we have? *Answer:* a better question for the database we have. *Reason:* it is asked twice a month, and a new kind of store needs care every day.
-- **Diagram:** adds the links between accounts, cards and addresses.
+- **Diagram:** adds the cards and the addresses, two more stores.
 - **Notes:** N20, N21
 
 ### 4.3 Four hundred thousand dishes
@@ -286,6 +286,7 @@ Customers like to watch the courier's dot move, so every courier's phone sends i
 - **Exercise (estimate):** How many gigabytes of positions come in on one day? *Answer:* about 4 (3.5 to 5).
 - **Diagram:** adds the courier's phone, with its arrow to the positions.
 - **Notes:** N24
+- **Beside the table:** 150,000 couriers (steps 2 and 3) come at the end of year 10. Now there are 5,000 at the peak.
 
 ### 4.7 Margherita for ninety cents
 
@@ -302,7 +303,7 @@ When a bag is damaged, the courier writes a report, and the database gives it th
 
 - **Ladder:** 90, steps 1–2
 - **Exercise (outage):** Basecamp, November 2018. In the morning everything turns read-only: for hours people can look at their work, but nobody can save anything new. What happened? *Answer:* a table's ids had reached the largest number that their column can hold. *Postmortem:* [Basecamp, 2018](https://signalvnoise.com/svn3/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/).
-- **Diagram:** adds the courier's report, made on the phone, with its photo.
+- **Diagram:** adds the courier's report and its photo, each in its store.
 - **Notes:** N23
 
 ### 4.9 What the bag says

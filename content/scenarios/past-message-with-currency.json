@@ -1,0 +1,37 @@
+{
+  "id": "past-message-with-currency",
+  "card": "price",
+  "decision": 12,
+  "domain": "payments",
+  "text": "For five years, a payment company has stored only what happened: “paid”, “returned”, “fee”. Each balance is worked out from that. This spring the message “paid” gets a new form, because an amount now needs a currency.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "forget-the-old",
+      "text": "That the program may forget how its old messages were built"
+    },
+    {
+      "id": "who-and-when",
+      "text": "That one can see who has changed an amount, and when"
+    },
+    {
+      "id": "any-day",
+      "text": "That a balance can be worked out for any day in the past"
+    },
+    {
+      "id": "two-at-once",
+      "text": "That two payments can be saved in the same second"
+    }
+  ],
+  "key": {
+    "answer": "forget-the-old",
+    "why": "A table could be brought into the new form once, and that would be the end of it. Here five years of “paid” without a currency will be read again each time a balance is worked out from the start. So the program has to know both forms from now on, and next year perhaps three. To see who did what, on any day, is exactly what this way of storing is good at.",
+    "runs": ["forget-the-old", "forget-the-old", "forget-the-old"],
+    "sources": [
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,204 @@
+{
+  "number": 10,
+  "unit": 4,
+  "area": "storing-data",
+  "question": "Which kind of database holds this data?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Tables that refer to each other (relational)",
+      "winsWhen": "Records point to each other, must change together, or will be asked questions that nobody knows yet.",
+      "costs": "A change of form needs planning, and all writes go to one machine until you split it.",
+      "givenAwayBy": [
+        "relational",
+        "relational database",
+        "SQL",
+        "PostgreSQL",
+        "Postgres",
+        "MySQL",
+        "SQL Server",
+        "foreign key"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "One document for each thing (document store)",
+      "winsWhen": "Each thing is read and saved whole, its fields differ from the next one’s, and there are too many for one machine.",
+      "costs": "Questions across many documents are hard, and nothing checks the fields for you.",
+      "givenAwayBy": [
+        "document store",
+        "document database",
+        "JSON",
+        "MongoDB",
+        "NoSQL",
+        "schemaless"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Everything under a known key (wide-column or key-value)",
+      "winsWhen": "Writes are very many, and every read names the key it wants.",
+      "costs": "No question that you didn’t plan for, and usually no change across several records at once.",
+      "givenAwayBy": [
+        "wide-column",
+        "column family",
+        "key-value",
+        "key-value store",
+        "Cassandra",
+        "Bigtable",
+        "DynamoDB",
+        "NoSQL"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "A search engine beside the main database",
+      "winsWhen": "People search text by words and want the best match first, and the database’s own search isn’t enough.",
+      "costs": "A second copy that runs a little behind, and one more system to look after.",
+      "givenAwayBy": [
+        "search engine",
+        "Elasticsearch",
+        "OpenSearch",
+        "Solr",
+        "Lucene",
+        "inverted index"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Points and links (graph database)",
+      "winsWhen": "The main questions follow links, all day long, for a number of steps that nobody knows beforehand.",
+      "costs": "One more kind of store, with rarer skills, and weak at adding up everything it holds.",
+      "givenAwayBy": ["graph", "graph database", "Neo4j", "Cypher", "nodes and edges", "traversal"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it answers easily",
+      "values": {
+        "A": "Nearly anything, also what nobody planned",
+        "B": "One whole thing, and simple questions about its fields",
+        "C": "What stands under this key",
+        "D": "Which texts fit these words best",
+        "E": "What is linked to what, however far away"
+      }
+    },
+    {
+      "name": "What can change in one step",
+      "values": {
+        "A": "As many records as you like",
+        "B": "One document; more only in some products",
+        "C": "One row or one key",
+        "D": "Nothing: it follows the main database",
+        "E": "Several points and links, in most products"
+      }
+    },
+    {
+      "name": "Growing beyond one machine",
+      "values": {
+        "A": "Hard: you split it yourself, or buy one that does",
+        "B": "Built in, by the document’s key",
+        "C": "Built in, by the key",
+        "D": "Built in",
+        "E": "Hard, because links lead across machines"
+      }
+    },
+    {
+      "name": "Who checks the form",
+      "values": {
+        "A": "The database",
+        "B": "Your code",
+        "C": "Your code",
+        "D": "The main database, before it",
+        "E": "Mostly your code"
+      }
+    },
+    {
+      "name": "What it adds to your week",
+      "values": {
+        "A": "Nothing, if you have one already",
+        "B": "One more system",
+        "C": "One more system",
+        "D": "One more system, and a copy to keep in step",
+        "E": "One more system, and people who know it"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Which questions are asked, and do you know all of them today?",
+    "What must change together, or not at all.",
+    "How many writes there are, against what one machine can take.",
+    "How much the fields differ from one record to the next.",
+    "Who will look after one more system, also in two years."
+  ],
+  "whatFlips": [
+    "A new need for reports across all records moves documents, or a store read by key, back to tables.",
+    "More writes than one machine can take, with every read by a known key, moves tables to a store read by key.",
+    "A question about links that is asked twice a month, and not all day, moves a graph back to tables."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "A slow page may only need an index or a kept copy, and no other kind of database."
+    },
+    {
+      "decision": 11,
+      "why": "One slow query may only need the right index."
+    },
+    {
+      "decision": 41,
+      "why": "Two databases of the same kind can write to disk in opposite ways."
+    },
+    {
+      "decision": 79,
+      "why": "The kind that fits best on paper may not repay running one more system. That one weighs the upkeep."
+    }
+  ],
+  "keepInMind": [
+    "Begin with the questions, not with the form of the data. Nearly everything looks like a document if you look at one thing at a time.",
+    "A table can hold a document in one of its columns. If only a few fields vary, that is enough.",
+    "Measurements over time fit into tables for a long while, if they are split by date. For very many a second there are stores made for exactly that."
+  ],
+  "lens": {
+    "questions": [
+      "Which five questions will this data be asked most, and which one comes once a year?",
+      "What must change in the same step?",
+      "How many writes a second are there now, and what did a test on one machine show?",
+      "Who gets the call when the second system is down?"
+    ],
+    "warningSigns": [
+      "“It’s one thing, so it’s a document,” and nobody has asked what points to it.",
+      "A new kind of store for a question that is asked twice a month.",
+      "The reason is the form of the data, and nobody has written down the questions.",
+      "Three kinds of database, and a team of four."
+    ],
+    "strongAnswer": "“An order points to a customer, a payment and dishes, and they change together, so orders stay in tables. Positions are 40,000 writes a second and always read by courier, so they go to a store read by key. We’ll need a separate copy for reports on them, and we know that.”"
+  },
+  "sources": [
+    {
+      "source": "azure-data-store-models",
+      "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+    },
+    {
+      "source": "bigtable",
+      "for": "A store made for very large size: rows found by their key, no full relational model, and no general transactions across rows"
+    },
+    {
+      "source": "postgres-json",
+      "for": "A table can also hold documents of varied form, and a change locks the whole row"
+    },
+    {
+      "source": "postgres-text-search",
+      "for": "A relational database has a text search of its own, which can also sort by how well a text fits"
+    },
+    {
+      "source": "postgres-recursive",
+      "for": "A query can follow links to any depth, and must be kept from going in circles"
+    },
+    {
+      "source": "sql-server-graph",
+      "for": "A relational database can do whatever a graph database can; the graph one makes some questions easier to write"
+    }
+  ],
+  "ddia": [3]
+}

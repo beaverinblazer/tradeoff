@@ -1,0 +1,39 @@
+{
+  "id": "copy-eleven-kilos",
+  "card": "fork",
+  "decision": 42,
+  "domain": "clinics",
+  "text": "When a doctor prescribes a syrup for a child, the amount is worked out from the child’s weight. The weight stands in the patient’s record, and a nurse brings it up to date at each visit. Under each prescription, the app shows a line such as “for a child of 11 kg”. It takes the number from the record, so there is only one weight to look after. In November a father asks if the amount in March was too much.",
+  "reasons": [
+    {
+      "id": "true-that-day",
+      "text": "The line must say what the amount was worked out from"
+    },
+    {
+      "id": "one-weight",
+      "text": "A weight that stands in one place can’t be different in another"
+    },
+    {
+      "id": "opened-often",
+      "text": "Parents open the prescriptions often, so the line must be there quickly"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "In November the line says “for a child of 14 kg”, and the March amount looks too small. In fact it was right, for 11. The weight in the record answers “how heavy is the child?”. The line answers another question: “what did the doctor work with?”. So the prescription needs a weight of its own, written down on that day. One place for each fact is a good rule, and these are two facts.",
+    "cost": "If the nurse had typed 111, the prescription says so for ever, and a correction must stand beside it.",
+    "whatFlips": "If the line were there to show how heavy the child is now, the record would be the right place to take it from.",
+    "reason": "true-that-day",
+    "decidedBy": [
+      "the amount is worked out from the child’s weight",
+      "if the amount in March was too much"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "helland-outside-inside",
+        "for": "What is kept under a fixed version always reads the same, however late it is read"
+      }
+    ]
+  }
+}

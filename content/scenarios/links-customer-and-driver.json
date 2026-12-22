@@ -1,0 +1,36 @@
+{
+  "id": "links-customer-and-driver",
+  "card": "note",
+  "note": "things-and-links",
+  "domain": "logistics",
+  "text": "For each shipment, a page shows the customer who sent it and the driver who has it. Every shipment has exactly one of each. “It’s all links,” says a colleague. “We should have a graph database for that.”",
+  "choices": [
+    {
+      "id": "two-short-steps",
+      "text": "The two steps are short and always the same, so ordinary tables will do"
+    },
+    {
+      "id": "many-shipments",
+      "text": "It depends on the number of shipments: with some millions of them, only a graph stays quick"
+    },
+    {
+      "id": "links-need-graph",
+      "text": "Whatever consists of links is asked about more easily in a graph"
+    }
+  ],
+  "key": {
+    "answer": "two-short-steps",
+    "why": "Nearly all data has links in it. What makes a graph worth having is a long way, or one whose length nobody knows. From a shipment to its driver is one step, today and next year. For that, nobody should have to look after another database.",
+    "runs": ["two-short-steps", "two-short-steps", "two-short-steps"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "What a graph store is good at: following links of any depth. For a few fixed steps it is more than one needs"
+      },
+      {
+        "source": "sql-server-graph",
+        "for": "Points and links, both with facts of their own; a relational database can do whatever a graph database can"
+      }
+    ]
+  }
+}

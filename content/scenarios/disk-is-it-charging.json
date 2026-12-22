@@ -1,0 +1,30 @@
+{
+  "id": "disk-is-it-charging",
+  "card": "messy",
+  "decision": 41,
+  "domain": "energy",
+  "text": "A program knows for each of 90,000 car chargers if it is free, charging or stopped, about 1 KB for each. There are 800 changes a second. Each one that has been confirmed must survive a power cut: a charger that runs without anybody knowing can blow a street’s fuse. A map asks for all the chargers along a street, in order, and 20 milliseconds are quick enough. The company’s main database has nine tenths of its power to spare. Two people look after everything.",
+  "constraints": [
+    "about 1 KB for each",
+    "must survive a power cut",
+    "20 milliseconds are quick enough",
+    "Two people look after everything"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "90,000 times 1 KB is 90 MB. It would fit into memory many times over, and that is the trap: it can be done, but what for? 20 milliseconds are quick enough, and an ordinary database needs two or three. At its usual setting, a store in memory may lose the last second, and that could be the very change that blows the fuse. 800 changes a second are no trouble for pages that are changed where they stand.",
+    "cost": "A whole page is written for each small change, and the map is a few milliseconds slower than it could be.",
+    "whatFlips": "If the map had to answer within one millisecond, one would keep the states in memory, and pay for a disk write on every change.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "redis-persistence",
+        "for": "Data kept in memory with a log on disk can lose the last second of writes; a disk write for every change is safe and very slow"
+      },
+      {
+        "source": "myrocks",
+        "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+      }
+    ]
+  }
+}

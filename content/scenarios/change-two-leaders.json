@@ -1,0 +1,38 @@
+{
+  "id": "change-two-leaders",
+  "card": "messy",
+  "decision": 4,
+  "domain": "community",
+  "text": "In an app for clubs, each club has had exactly one leader. From May it can have several. 60,000 people use the app. On about 3,000 old phones it can’t be brought up to date any more, and there it crashes if a club comes without its leader. A sports association fetches the same data every night and prints an address book from it. Two volunteers look after everything, one of them only on Sundays. Whoever writes to “the leader” wants an answer from the club, no matter from whom.",
+  "constraints": [
+    "From May it can have several",
+    "it crashes if a club comes without its leader",
+    "prints an address book from it",
+    "one of them only on Sundays"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Put a list of all the leaders beside the old field, and let the old field go on naming one of them. The old phones find what they need, the address book is printed as before, and an answer comes from the club either way. New apps read the list. Nobody outside has to do anything, which is just right for two volunteers.",
+    "cost": "The same thing stands in two places, and somebody must decide who is “the leader” in the old one. The old field will still be there in ten years.",
+    "whatFlips": "If each leader could read only a part of the club’s letters, the single one in the old field would be the wrong one, and the old form would no longer be true.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "With one leader in the old field, the address book looks complete and isn’t. In a form of its own, the association would see that something has changed. The old phones keep the old form until the last one is gone.",
+        "cost": "Two forms to look after, for two people and a Sunday.",
+        "whatFlips": "If neither the association nor the old phones would ever show more than one name anyway, a second form would win nothing."
+      }
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ]
+  }
+}

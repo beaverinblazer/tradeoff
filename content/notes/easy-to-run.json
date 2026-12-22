@@ -1,0 +1,14 @@
+{
+  "id": "easy-to-run",
+  "area": "scale-and-choosing",
+  "title": "Easy to run",
+  "text": "Whoever builds a system spends some months with it. Whoever runs it spends years, and some of the nights. So ask of a design: can somebody new keep it going on a bad night?\nThat is easier if it says what is wrong with it, if every part can be restarted without harm, and if all machines are set up in the same way. Whatever has to be done by hand in eleven steps will one night be done in ten.",
+  "decisions": [2],
+  "sources": [
+    {
+      "source": "operations-friendly-services",
+      "for": "Keep it simple, let it restart and repair itself, and turn long instructions into scripts that have been tried"
+    }
+  ],
+  "ddia": [2]
+}

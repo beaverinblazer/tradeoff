@@ -1,0 +1,40 @@
+{
+  "id": "where-tax-guides",
+  "card": "fork",
+  "decision": 7,
+  "domain": "public",
+  "text": "The tax office has 120 guides, the same for everybody, about four megabytes each. In the last week before the deadline, 500 people a second open one. The six servers have plenty of memory, and all the guides fit into each of them. The office’s line to the internet carries one gigabyte a second. When a guide has a mistake, the corrected one gets a new address. That happens about twice a year.",
+  "reasons": [
+    {
+      "id": "line-too-narrow",
+      "text": "Finding a guide is quick, but sending out so many at once doesn’t fit through the line"
+    },
+    {
+      "id": "fit-in-memory",
+      "text": "All the guides fit into each server, and nothing is quicker to read than that"
+    },
+    {
+      "id": "one-version",
+      "text": "Six servers must never hand out two versions, so they need one common copy"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "500 times four megabytes are two gigabytes a second, and the line carries one. Memory in the servers finds a guide faster, but every byte still has to squeeze through that line. So the copies must lie on the other side of it: in rented places close to people, and in their browsers. They are the same for everybody, and a corrected guide has a new address, so nothing speaks against it.",
+    "cost": "A guide with a mistake stays where it has been copied to. The office can only point to a new one.",
+    "whatFlips": "If each guide were filled in with a person’s own income, no copy on the way could be used for the next one.",
+    "reason": "line-too-narrow",
+    "decidedBy": ["500 people a second open one", "carries one gigabyte a second"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "mdn-http-caching",
+        "for": "Private copies in one person’s browser, shared copies on the way, and which may hold personal content"
+      },
+      {
+        "source": "mdn-http-caching",
+        "for": "Files that get a new address with each version can be kept for very long"
+      }
+    ]
+  }
+}

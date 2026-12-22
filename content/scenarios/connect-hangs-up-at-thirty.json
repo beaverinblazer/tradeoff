@@ -1,0 +1,36 @@
+{
+  "id": "connect-hangs-up-at-thirty",
+  "card": "note",
+  "note": "before-the-first-byte",
+  "domain": "energy",
+  "text": "Each of 9,000 chargers sends a line every minute over the mobile network. The server closes any connection that has been quiet for thirty seconds. “It keeps things tidy,” says the handbook.",
+  "choices": [
+    {
+      "id": "opened-every-time",
+      "text": "Each line needs a new connection, so most of the time and data goes into opening it"
+    },
+    {
+      "id": "one-for-all-day",
+      "text": "Each charger keeps one connection for the whole day, because it sends something every minute"
+    },
+    {
+      "id": "every-second-line",
+      "text": "Each charger opens a new connection for every second line, because thirty is half of sixty"
+    }
+  ],
+  "key": {
+    "answer": "opened-every-time",
+    "why": "A minute is longer than thirty seconds, so the line has always been closed when the next message comes. The short message travels behind two trips and all that the encryption needs. If the server waited for ninety seconds, one connection could last all day. Whoever sets such a number should know how often people call.",
+    "runs": ["opened-every-time", "opened-every-time", "opened-every-time"],
+    "sources": [
+      {
+        "source": "rfc-7413",
+        "for": "An ordinary TCP connection takes one trip there and back before any data can be sent"
+      },
+      {
+        "source": "rfc-8446",
+        "for": "Encryption with TLS 1.3 normally adds one more trip before the first question"
+      }
+    ]
+  }
+}

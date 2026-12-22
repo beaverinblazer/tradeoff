@@ -1,0 +1,44 @@
+{
+  "id": "store-dark-streets",
+  "card": "fork",
+  "decision": 10,
+  "domain": "energy",
+  "text": "Before a cable is switched off, a program must say which streets will go dark. A cable leads to a switch, a switch to a fuse, a fuse to the next cable, sometimes over 4 steps and sometimes over 60. There are two million parts, each with the same nine fields, in the same tables as the customers. The program is asked 900 times an hour. Each time, an electrician stands in the rain for 40 seconds. A specialist has worked on the query for a month.",
+  "reasons": [
+    {
+      "id": "unknown-steps",
+      "text": "It is asked all day, and nobody knows how many links away the answer is"
+    },
+    {
+      "id": "equal-fields",
+      "text": "All parts have the same fields, and the customers’ streets stand right beside them"
+    },
+    {
+      "id": "too-many-parts",
+      "text": "Two million parts are too many to look through in one place, so they must be spread"
+    }
+  ],
+  "key": {
+    "answer": "E",
+    "why": "Nine equal fields fit well into tables, and the streets are there too. Still, this question isn’t about fields. It is about what hangs on what, for a number of steps that nobody knows. Tables can follow links as well, and a specialist has tried that for a month. 900 times 40 seconds are ten hours of rain in every hour. For that much rain, a store made of points and links is worth its upkeep.",
+    "cost": "The parts must be kept in step with the customers’ tables, in a kind of store that few people know.",
+    "whatFlips": "If it were asked ten times a week, 40 seconds in the rain would cost less than one more system.",
+    "reason": "unknown-steps",
+    "decidedBy": ["sometimes over 4 steps and sometimes over 60", "asked 900 times an hour"],
+    "runs": ["E", "E", "E"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "sql-server-graph",
+        "for": "A relational database can do whatever a graph database can; the graph one makes some questions easier to write"
+      },
+      {
+        "source": "postgres-recursive",
+        "for": "A query can follow links to any depth, and must be kept from going in circles"
+      }
+    ]
+  }
+}
