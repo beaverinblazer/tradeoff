@@ -1,0 +1,54 @@
+{
+  "id": "eleven-dinners",
+  "unit": 12,
+  "place": 3,
+  "title": "Eleven dinners",
+  "story": "At 22:00 the machine with the northern orders burned out. Really burned, with a smell. Its copy in the next building took over within a minute, and everybody was a little proud.\n\nThen the telephone rang. Eleven people had paid and had got a “thank you”, and no kitchen knew of them. The copy had been one second behind. In that second, eleven orders had been confirmed, and they burned with the machine. “Eleven out of two million,” says Marek. One of the eleven was a birthday.\n\nFrom our leader to the next building and back takes one millisecond. To the south it takes 180.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we change?",
+    "choices": [
+      {
+        "id": "full-copy",
+        "text": "Make a full copy of all orders every hour"
+      },
+      {
+        "id": "one-more-south",
+        "text": "Keep one more copy of the orders, in the south"
+      },
+      {
+        "id": "wait-next-door",
+        "text": "Wait for the next building before we say “thank you”"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "two-places",
+        "text": "What we have confirmed must be in two places by then"
+      },
+      {
+        "id": "further-is-safer",
+        "text": "The further away a copy is, the safer it is"
+      },
+      {
+        "id": "know-what-is-gone",
+        "text": "After a fire we must be able to find out what is gone"
+      }
+    ],
+    "key": {
+      "answer": "wait-next-door",
+      "reason": "two-places",
+      "why": "The copy did its job. It just hadn’t heard of the eleven yet, and we had said “thank you” all the same. A second copy in the south would have been even further behind. One that is made each hour would lack up to an hour. So the order of things has to change: first the next building has it, then we say “thank you”. That costs one millisecond for each write. It costs something else as well: if the next building is silent, no order can be confirmed at all. That is the question for tomorrow’s review.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 17,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["how-a-copy-catches-up", "agreeing-by-vote"]
+}

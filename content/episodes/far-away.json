@@ -1,0 +1,26 @@
+{
+  "id": "far-away",
+  "unit": 12,
+  "place": 1,
+  "title": "Far away",
+  "story": "We are in Johannesburg now. It is summer there when it is winter here, and the first bug report came from somebody who couldn’t find ice cream. For the first time we have a region of its own, with machines, a copy of our data and a coffee machine that Marek has chosen.\n\nMenus open at once, because they come from the copy next door. Ordering is another matter. Every write still goes to the database in the north. That is 9,000 kilometres, and with all the stops on the way it takes 180 milliseconds there and back. “A blink,” says Marek. Liis has looked at the program: to place an order, it makes five writes, and each one waits for the one before.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "How many seconds does somebody in Johannesburg wait for these five writes?",
+    "unit": "seconds",
+    "key": {
+      "low": 0.8,
+      "high": 1,
+      "why": "Five trips of 180 milliseconds, one after another, are 900. So it is nearly a second, five blinks, for work that takes the databases a few milliseconds. Faster machines wouldn’t help, for the time is spent on the way. If the five writes travelled together, it would be one trip. And if the south took its own writes, it would be none, but then two places would be writing. What that costs is the matter of this unit."
+    }
+  },
+  "ladder": {
+    "decision": 16,
+    "steps": [1, 2]
+  },
+  "notes": ["what-acting-as-one-costs"]
+}

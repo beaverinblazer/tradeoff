@@ -1,0 +1,65 @@
+{
+  "id": "the-river-at-night",
+  "number": 52,
+  "kind": "mock-review",
+  "title": "The river at night",
+  "version": 1,
+  "unit": 12,
+  "after": "a-minute-at-most",
+  "checkpoint": 2,
+  "decisions": [23, 25, 27],
+  "persona": "You are an experienced engineer who runs a design review at a country’s weather service. You are calm, friendly and curious, and you have stood in a flooded cellar yourself. You know the service and answer what I ask, but you don’t design for me.",
+  "case": "The task: 9,000 gauges measure how high the rivers are. When one gets dangerous, the people who live there are to be warned on their phones. Design the system from the gauge to the phone.\nNumbers, if I ask:\n- 4 million people have asked for warnings, along 600 rivers. The largest river has 300,000 of them.\n- A gauge reports every ten minutes, about 200 bytes. From a dangerous level to water in the houses it takes about an hour on a small river.\n- The phone companies take 2,000 messages a second from us, all together.\n- In a bad night about 40 rivers rise at once, with 900,000 people.\n- At night two people are on duty for the whole country.\n- Eight engineers, ten months.\nAwkward facts, if I ask about them:\n- One report in ten comes more than 20 minutes late, some after six hours. In heavy rain it is one in three. Some are corrected the next day.\n- Now and then a gauge reports nonsense: a branch lies on it.\n- Last year a false alarm at three in the morning sent 30,000 people out of their beds. A fifth of them have switched the warnings off since.\n- The phone companies don’t always answer. Whether a message has arrived is then not known.\n- Everything runs in one data centre. It stands in a valley by the largest river.\n- Afterwards, a court may ask what we knew at which minute.\nWhen I have a first design, or after about 20 minutes, show me a colleague’s part: “One program waits until all gauges of a river have reported, works out the level and sends the warning to everybody on that river. If it breaks off, it starts again from the beginning.” Ask me what I would ask this colleague.",
+  "guide": [
+    {
+      "dimension": "Requirements and scope",
+      "scores": [
+        "Draws at once, asks nothing",
+        "Asks one or two things, none about time or about false alarms",
+        "Asks how much time there is, or what a false alarm does",
+        "Asks for both before drawing",
+        "Asks for both, and says which of the two is worse, and where"
+      ]
+    },
+    {
+      "dimension": "Estimation",
+      "scores": [
+        "No numbers",
+        "Repeats numbers without using them",
+        "Works out one load, roughly",
+        "Sees that the reports are few, and works out how long the warnings of a bad night take",
+        "Does that, and says who must be warned first because of it"
+      ]
+    },
+    {
+      "dimension": "Architecture and trade-offs",
+      "scores": [
+        "No design, or only names of products",
+        "One design, no reason",
+        "A design with reasons, no other option",
+        "Two options for one main choice, such as who releases a warning, and what one of them costs",
+        "Two options for each main choice, what each costs and why one wins here"
+      ]
+    },
+    {
+      "dimension": "Failure modes and operations",
+      "scores": [
+        "Nothing can fail",
+        "Says that things may fail",
+        "Names one failure, without what happens next",
+        "Follows one failure through, such as gauges that are silent in the rain, and limits the damage",
+        "Does that, and thinks of the night on which the data centre itself is under water"
+      ]
+    },
+    {
+      "dimension": "Challenge as a reviewer",
+      "scores": [
+        "Agrees, or has no question",
+        "Says it is wrong, or redesigns it",
+        "Asks about a detail",
+        "Asks what happens if one gauge is silent, or if the program breaks off halfway",
+        "Asks both, asks how one could find out before the rain, and leaves the design with its author"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "one-account-everywhere",
+  "number": 27,
+  "kind": "boss-fight",
+  "title": "One account, everywhere",
+  "version": 1,
+  "unit": 12,
+  "after": "a-minute-at-most",
+  "decisions": [16, 17, 30],
+  "persona": "You are an engineer at a food delivery company that now runs in two regions, Europe and South Africa. You have worked on this design for three weeks and are proud of it: whoever travels has one account, wherever they are. You are warm, quick and a little too sure. You defend it with facts.",
+  "case": "Your design: a customer has one account in both regions, with name, addresses, a gift card balance and their orders.\n- Each region has the whole account and changes it on the spot. Changes reach the other region about a second later. If two changes to the same thing clash, the later one counts.\n- Gift cards: the balance is one number in the account. To pay with it, the region reads the number, takes the amount off and saves the new number.\n- Orders are kept in the region where they are placed. When the order database there has written an order to its disk, the app says “Thank you, paid”.\n- Each region’s orders have one copy. It is in the other region, two to five seconds behind.\n- A program on one machine in Europe asks both order databases every second. If one is silent for 15 seconds, it makes the copy in the other region the new leader by itself.\nNumbers, if I ask:\n- 2.2 million orders a day, up to 275 a second, 98% of them in Europe. An order is worth €20.\n- A trip between the regions takes 180 milliseconds there and back.\n- 400,000 gift cards are in use. One order in thirty uses one. Many families share a card.\n- The line between the regions was cut four times last year, for between 20 seconds and two hours.\n- An order database has died twice in two years. Each time it was back after about 20 minutes.\n- Each region has a second building, one millisecond from the first. It isn’t used for this.\n- To the wish for a slower “thank you” the product team says: up to a tenth of a second is fine.",
+  "hiddenFlaws": [
+    "Both regions change the balance of a gift card. Two people who share a card can pay in both within a second, and each region takes the amount off the old number. The later one counts, so one payment is forgotten and the card pays twice. For a balance, one place must say yes.",
+    "An order is confirmed before any copy has it. If the machine dies, the orders of the last two to five seconds are gone, though people have read “Thank you, paid”. In a busy second that is 275 of them. The second building is a millisecond away and could have each order first.",
+    "One program may switch to the other region by itself, though the copy there is seconds behind. A cut line looks to it like a dead database. Then Europe goes on taking orders, the south takes them too, and each side has some that the other lacks. A person should decide that, or copies nearby that are up to date should vote."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the weak points",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one and says how it goes wrong",
+        "Finds two and says how each goes wrong",
+        "Finds all three, and says which should be put right first"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Is that safe?”",
+        "Asks what happens in one certain case, such as a cut line",
+        "Asks how far behind a copy is, or what each side does in that moment",
+        "Does that for two parts, and works something out from the answers"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against two regions as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one kind of data why another way would be better, and what that costs",
+        "Does that for two kinds, and says which data may stay as it is"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

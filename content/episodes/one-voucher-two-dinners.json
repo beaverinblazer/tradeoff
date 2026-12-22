@@ -1,0 +1,54 @@
+{
+  "id": "one-voucher-two-dinners",
+  "unit": 12,
+  "place": 2,
+  "title": "One voucher, two dinners",
+  "story": "The south now takes its own orders, and Johannesburg is quick. The five writes stay there. Each region has everything it needs, a list of vouchers too, and whatever changes in one is in the other about a second later.\n\nA voucher is good for one dinner, anywhere. On Friday someone in Helsinki read a code aloud to a cousin in Johannesburg, on the telephone, and both pressed the button. Both regions looked at their lists. Both said: “Valid. Enjoy your meal.” It was a good joke, and by Monday 900 cousins had made it. A dinner costs us €20. One order in fifty has a voucher.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Who may cross out a voucher?",
+    "choices": [
+      {
+        "id": "one-place",
+        "text": "One place for all of them"
+      },
+      {
+        "id": "both-regions",
+        "text": "Both regions, each on its own list"
+      },
+      {
+        "id": "any-copy",
+        "text": "Any copy that is awake, so that it never fails"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "only-one-sees",
+        "text": "Only one place can see that it has been used already"
+      },
+      {
+        "id": "south-must-not-wait",
+        "text": "Nobody in the south should have to wait for the north again"
+      },
+      {
+        "id": "a-second-is-short",
+        "text": "One second between the two lists is short enough"
+      }
+    ],
+    "key": {
+      "answer": "one-place",
+      "reason": "only-one-sees",
+      "why": "Each region was right, by its own list. The mistake is that there are two. A second is short, but for two cousins on the telephone it is long enough, and they will find it every time. So one place crosses out all vouchers, and both regions ask it. For the south that is one trip of 180 milliseconds, and only for the one order in fifty that has a voucher. All other orders stay as quick as they are. If the line is cut, no voucher works in the south for that time. That is unpleasant, and cheaper than 900 dinners.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 16,
+    "steps": [3, 4]
+  },
+  "notes": ["counting-votes"]
+}

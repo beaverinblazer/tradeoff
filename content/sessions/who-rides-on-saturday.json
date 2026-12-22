@@ -1,0 +1,54 @@
+{
+  "id": "who-rides-on-saturday",
+  "number": 26,
+  "kind": "your-design",
+  "title": "Who rides on Saturday?",
+  "version": 1,
+  "unit": 12,
+  "after": "some-seconds-behind",
+  "decisions": [16, 18],
+  "persona": "You are an experienced engineer who has run systems on two continents. You are friendly and dry, and you like to cut cables in your head: “And now the line is gone. Who may still do what?” You ask what each side sees and what it may change. You never design it for me.",
+  "case": "Sketch how the couriers’ shift plan is kept in the north and in the south. One page: boxes for what is kept, arrows for who reads and who writes, and a few words beside them. Take about ten minutes.\nWhat the plan does: couriers take shifts, swap them and give them back, on their phones. Planners set how many couriers each district needs. Everybody can add a note to a shift, such as “bring a lamp”.\nWhat we know:\n- The north has about 88,000 couriers at the peak, the south 2,000. A trip there and back takes 180 milliseconds.\n- Each courier rides in one region, but about 50 a year move from one to the other.\n- A shift has a fixed number of places, and a courier who comes for nothing is paid all the same: about €25.\n- The planners sit in the north. Three of them look after the south too.\n- The line between the regions was cut four times last year, for about two hours each.\n- Before a shift, couriers open the plan about ten times for each change they make.\nShow who may change what, what each page may show that is some seconds old, and what each side sees and can still do while the line is cut.",
+  "guide": [
+    {
+      "dimension": "Who takes the changes",
+      "scores": [
+        "Doesn’t say where a change goes",
+        "One answer for everything, without a reason",
+        "Gives a reason, but the same one for places and notes",
+        "Chooses by kind of data or by region, and says why two places may or may not take a change",
+        "Does that, says what it costs, and what would change the choice"
+      ]
+    },
+    {
+      "dimension": "How fresh a page is",
+      "scores": [
+        "Doesn’t say what is read from where",
+        "“Always the latest” or “a copy”, for everything",
+        "Tells two reads apart, without saying what an old one leads to",
+        "Says for each important read what somebody does with an old answer",
+        "Does that, and thinks of the courier who has just swapped a shift"
+      ]
+    },
+    {
+      "dimension": "When the line is cut",
+      "scores": [
+        "It isn’t cut, or everything goes on",
+        "Says that something stops",
+        "Says for one side what still works",
+        "Says for both sides what can be seen and what can be changed",
+        "Does that, and says what must be put right when the line is back, and by whom"
+      ]
+    },
+    {
+      "dimension": "Holding the design",
+      "scores": [
+        "No answer, or gives in at once",
+        "Repeats the sketch",
+        "Answers with an opinion",
+        "Answers with a number or a case from the task",
+        "Does that, and changes the sketch where a question really hit"
+      ]
+    }
+  ]
+}

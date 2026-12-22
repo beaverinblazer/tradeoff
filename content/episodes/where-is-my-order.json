@@ -1,0 +1,54 @@
+{
+  "id": "where-is-my-order",
+  "unit": 12,
+  "place": 4,
+  "title": "Where is my order?",
+  "story": "Somebody pays, opens “My orders”, and the order isn’t there. They look at the ceiling for a moment and look again, and there it is. Most do that. Some order a second time, to be on the safe side, and then two pizzas are at the door.\n\nThe page reads from a copy, and that is up to three seconds behind. We did this on purpose. “My orders” is opened 4,000 times a second at lunch, mostly by people who want to see what they had last week. The database that takes the orders has room for about 1,000 more reads a second.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we promise this page?",
+    "choices": [
+      {
+        "id": "anything",
+        "text": "Anything that the copy has at the moment"
+      },
+      {
+        "id": "own-changes",
+        "text": "At least what this customer has just done"
+      },
+      {
+        "id": "the-very-latest",
+        "text": "The very latest of everything"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "own-only",
+        "text": "People look for what they have just done themselves"
+      },
+      {
+        "id": "soon-there",
+        "text": "After three seconds everything is there anyway"
+      },
+      {
+        "id": "money-is-exact",
+        "text": "Where money was paid, a page must always be exact"
+      }
+    ],
+    "key": {
+      "answer": "own-changes",
+      "reason": "own-only",
+      "why": "Nobody has ever missed somebody else’s order on this page. What people miss is what they did a moment ago. So for some seconds after an order, this customer’s page is read from the database that took it. That is 275 orders a second, so a few hundred extra reads, and there is room for them. Everybody else goes on reading from the copy. If all 4,000 went to the main database, it couldn’t manage. And three seconds are short for us, but long for somebody who has just paid and sees nothing.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 18,
+    "steps": [1, 2]
+  },
+  "notes": ["as-if-there-were-one-copy"]
+}

@@ -1,0 +1,54 @@
+{
+  "id": "a-basket-for-the-family",
+  "unit": 12,
+  "place": 6,
+  "title": "A basket for the family",
+  "story": "A family fills one basket on two phones. They sit in the same train, three rows apart, for there were no seats together. In the tunnel both phones lose the signal. One adds a curry. The other adds a cake. Behind the tunnel the phones tell us what they have, and in the basket there is a cake.\n\nThe app keeps the basket that came last. That is simple, and it had never bothered anybody until we allowed two phones. The curry had been for the grandfather. He has written to us himself.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What should happen when both phones are back?",
+    "choices": [
+      {
+        "id": "later-wins",
+        "text": "The basket that was changed later counts"
+      },
+      {
+        "id": "join-them",
+        "text": "Both baskets are put together"
+      },
+      {
+        "id": "ask-the-family",
+        "text": "The app shows both baskets and asks which one is right"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "last-has-seen",
+        "text": "Whoever changed it last knows best what the family wants"
+      },
+      {
+        "id": "both-added",
+        "text": "Each has added something, and nobody wanted the other’s to go"
+      },
+      {
+        "id": "only-they-know",
+        "text": "Only the family can know what it wants to eat"
+      }
+    ],
+    "key": {
+      "answer": "join-them",
+      "reason": "both-added",
+      "why": "A curry and a cake can be in one basket, and that is all the family ever wanted. So we put in whatever either phone has added. The later one has seen nothing of the curry, so it didn’t decide against it. And to ask would mean a question after each tunnel, with an answer that is nearly always “both”. One thing can go wrong: if somebody has taken the cake out, it may be back. They see it before they pay. For the grandfather’s allergy note we would think again.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 28,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["later-or-at-the-same-time"]
+}
