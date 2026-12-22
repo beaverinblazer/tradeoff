@@ -43,7 +43,8 @@ sigstore, so the first pnpm install fails its attestation check. Don't turn veri
 | `wrangler`, `deploy` | Cloudflare's tool; publishing (below) |
 
 The app is `app/`, a pnpm workspace package: Preact, TypeScript (strict), Vite and Zod. Its
-screens are in `app/src/`, its design tokens (light and dark) in `app/src/tokens.css`. Everything in
+screens are in `app/src/`, its design tokens (light and dark) in `app/src/tokens.css`, and the
+scheduler, pure functions with no screen or storage, in `app/src/schedule/`. Everything in
 `app/public/` is copied into the build as it is.
 
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app

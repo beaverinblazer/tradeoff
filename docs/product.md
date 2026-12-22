@@ -153,6 +153,19 @@ The schedule tracks each **decision**, not each card, and every review draws a s
 
 Every answer also takes a quick confidence tap, so the app can see whether your confidence tracks your accuracy, a sign of judgment. A right answer counts as Good and a wrong one as Again, with Redel's intervals: 0, 1, 3, 7, 16, 35, 75 and 150 days.
 
+**How the schedule decides** (`app/src/schedule/`, its numbers in `rules.ts`):
+
+- **When a topic comes back.** Right moves it up one interval; wrong sends it back to the start, and it returns the same day, 3 cards later. Partial credit is not wrong: the topic waits out the same interval again. An answer before the review is due doesn't move it up.
+- **Which scenario.** One you have not seen, from another domain than the last, and of the kind of card you have met least. Once you have seen them all, the one from longest ago. Never the same one twice in a day, and never one kept for the two tests.
+- **Which reviews, when more are due than fit.** Decisions an AI session found weak, then those lost today, then the longest due. The rest wait, and the next episode still comes.
+- **Confusable decisions** stand next to each other. When there is time left, a decision due alone brings one forward whose review is at most a fifth of its interval early.
+- **A decision opens** when the last episode that teaches its ladder is done, and a note when the first episode that shows it is. A new decision gets up to 3 scenarios on its first day, a note 1.
+- **A messy case** comes from decisions that have reached the 16-day interval. It counts as the decision's review if that is due.
+- **Slow cards** are messy cases and Defend cards, 3 a day in all.
+- **The closing unit** opens after every earlier episode and the final test.
+
+What is saved is a log of what the learner did, with the learner's own calendar day; when each topic is due is worked out from it.
+
 **Answer keys:** each is generated three times independently, and every scenario is checked for wording that gives the answer away. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; the Flag button is the check (see Content correctness).
 
 **Exercises in episodes:**
@@ -217,7 +230,7 @@ A mock design review in week 0 sets the baseline. The same scoring guide is used
 
 Checks that tell judgment from memorisation:
 
-- **Memorisation check, weekly:** your accuracy on scenarios you have seen before, against scenarios you have never seen, for the same decisions. A widening gap means you are memorising answers.
+- **Memorisation check, weekly:** your accuracy on scenarios you have seen before, against scenarios you have never seen, for the same decisions. A widening gap means you are memorising answers. It has something to say only once scenarios start to repeat.
 - **Untrained decisions:** 5 decisions are tested in week 0 and in the final test, and stay out of the course until then. What improves on trained decisions beyond those is the training effect. A closing unit teaches them after the final test, so nothing is left out.
 - **Far transfer:** at least one mock is in a domain and on a decision the course has not taught yet.
 - **One human rating:** optional. If a staff engineer you trust is available, they rate the first and the last mock without knowing which is which.
