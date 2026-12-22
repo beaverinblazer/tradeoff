@@ -1,0 +1,32 @@
+{
+  "id": "when-twelve-lists",
+  "card": "note",
+  "note": "work-now-or-work-later",
+  "domain": "community",
+  "text": "When somebody writes a post in an app for clubs, twelve lists are brought up to date at the same time, so that each page opens at once. Two years ago there were three. The twelve pages are quick. Nobody has changed anything about how posts are saved.",
+  "choices": [
+    {
+      "id": "posting-is-slower",
+      "text": "To write a post takes much longer than it did two years ago"
+    },
+    {
+      "id": "reading-is-slower",
+      "text": "To open a page takes much longer than two years ago"
+    },
+    {
+      "id": "nothing-slower",
+      "text": "Nothing takes longer, since each list is quick by itself"
+    }
+  ],
+  "key": {
+    "answer": "posting-is-slower",
+    "why": "Each new list has made one page faster, and each time writing has paid for it. Nobody decided that posting may take four times as long, it came list by list. So ask of each one how often it is read, and if it may be brought up to date some seconds after the post is saved. Then whoever writes needn’t wait for it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "noria-2018",
+        "for": "Noria works out the answers when something is written, so that reading is fast. It keeps ready only what is often asked, and makes the rest when somebody wants it"
+      }
+    ]
+  }
+}

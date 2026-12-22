@@ -1,0 +1,36 @@
+{
+  "id": "when-thirty-mayors",
+  "card": "note",
+  "note": "work-now-or-work-later",
+  "domain": "public",
+  "text": "An agency shows a table of all building permits by town. To add it up takes 2 seconds. “Too slow,” says somebody. So now it is worked out again each time a permit changes, and opens at once. There are 40,000 changes a day, and about 30 people open the table.",
+  "choices": [
+    {
+      "id": "much-more-work",
+      "text": "The computers now work over a thousand times as long for the table"
+    },
+    {
+      "id": "less-work",
+      "text": "The computers now have less to do, since nobody waits for the table"
+    },
+    {
+      "id": "same-work",
+      "text": "The computers work as long as before, only at other times"
+    }
+  ],
+  "key": {
+    "answer": "much-more-work",
+    "why": "Before, it was 30 times 2 seconds: one minute a day. Now it is 40,000 times 2 seconds: 80,000, nearly the whole day. And of the 40,000 tables, 30 are looked at. If the two seconds bother anybody, there are cheaper ways: to add only what has changed, or to make the table once an hour.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "noria-2018",
+        "for": "Noria works out the answers when something is written, so that reading is fast. It keeps ready only what is often asked, and makes the rest when somebody wants it"
+      },
+      {
+        "source": "azure-materialized-view",
+        "for": "A view made for one kind of question can be thrown away and built again from the original. It may be a little behind"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "rough-who-is-missing",
+  "card": "note",
+  "note": "counting-roughly",
+  "domain": "community",
+  "text": "An app for clubs counts with such a record how many different members came to training this year. For one club it says 212, and the club has 260 members. The club would like to write to those who never came.",
+  "choices": [
+    {
+      "id": "no-names-in-it",
+      "text": "The record can’t say who they are, only about how many"
+    },
+    {
+      "id": "compare-with-list",
+      "text": "Take the 212 out of the list of members, and the rest never came"
+    },
+    {
+      "id": "ask-one-by-one",
+      "text": "Join the record with the list of members, and read who is left"
+    }
+  ],
+  "key": {
+    "answer": "no-names-in-it",
+    "why": "The record has kept traces and not names. It can say “about 212”, and with the list of members “about 48 never came”. But to write to somebody you need to know who it is. Before you throw the names away, ask if somebody will want a list one day, and not only a number.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-hyperloglog",
+        "for": "In Redis at most 12 KB for one count, with a typical error of 0.81%. The records can be joined, and they don’t hold the elements themselves"
+      }
+    ]
+  }
+}

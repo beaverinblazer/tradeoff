@@ -1,0 +1,44 @@
+{
+  "id": "step-the-last-one-wins",
+  "card": "compare",
+  "decision": 32,
+  "cases": [
+    {
+      "domain": "community",
+      "text": "A club changes its evening from Monday to Tuesday, and a second later to Wednesday. The app saves both changes in the database, and then sends both to the calendar. On the way there, the second one is quicker. The calendar says Tuesday, for weeks."
+    },
+    {
+      "domain": "documents",
+      "text": "A document is given to another department. The program saves this in the database, and then in the search. Just then the search is being restarted. The next morning the old department still finds the document, and the new one doesn’t."
+    }
+  ],
+  "choices": [
+    {
+      "id": "nobody-compares",
+      "text": "Each side did what it was told, and nothing ever compares the two"
+    },
+    {
+      "id": "one-side-was-down",
+      "text": "One side was down when the change was made"
+    },
+    {
+      "id": "wrong-order",
+      "text": "Two changes were made in one order and arrived in another"
+    },
+    {
+      "id": "two-people-at-once",
+      "text": "Two people changed the same thing without seeing each other"
+    }
+  ],
+  "key": {
+    "answer": "nobody-compares",
+    "why": "In one case a change overtook another, in the other the search was away for a moment. There are more such ways, and nobody can close them all in a program that writes to two places. What the two have in common is what comes after: each side is content, and no part knows that they differ. If the calendar followed the database’s own order, or were made anew each night, both mistakes would have been gone soon.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Whoever writes to two systems can fail between the two, and then they differ. Events can come twice"
+      }
+    ]
+  }
+}

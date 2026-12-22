@@ -1,0 +1,32 @@
+{
+  "id": "follow-two-billion-changes",
+  "card": "note",
+  "note": "everything-follows-one-log",
+  "domain": "clinics",
+  "text": "A log holds 2 billion changes to appointments, and 2,000 new ones come in each second. A program for a new view reads 10,000 a second. It begins at the front. After how long has it caught up?",
+  "choices": [
+    {
+      "id": "three-days",
+      "text": "After nearly three days"
+    },
+    {
+      "id": "two-days",
+      "text": "After a little more than two days"
+    },
+    {
+      "id": "never",
+      "text": "Never, since new ones come in all the time"
+    }
+  ],
+  "key": {
+    "answer": "three-days",
+    "why": "It reads 10,000 and gets 2,000 new ones, so it gains 8,000 a second. 2 billion divided by 8,000 are 250,000 seconds, and a day has 86,400: 2.9 days. Without the new ones it would be 2.3. To build a view again is a good way out, but it takes time. So know how much before you need it, and let several programs read, if the log is divided into parts.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "A log can keep at least the last value for each key. From it, a cache or a search can be filled again after a failure"
+      }
+    ]
+  }
+}

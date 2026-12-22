@@ -1,0 +1,26 @@
+{
+  "id": "mostly-empty-grids",
+  "area": "data-that-flows",
+  "title": "Grids that are mostly empty",
+  "text": "Some methods want their data as a grid: a row for each person, a column for each film, and in each cell a rating. Nearly all cells are empty, for nobody has seen everything.\nSo one uses a form that only notes the cells with something in them: where, and what (sparse). Written out in full, the same grid can be a thousand times as large. And before you calculate with it, ask what an empty cell means. “Not seen” isn’t “no stars”. A method that takes it for a zero learns that people hate whatever they don’t know.",
+  "decisions": [
+    61
+  ],
+  "sources": [
+    {
+      "source": "pandas-sparse",
+      "for": "Only the values that differ from one chosen value, such as “missing” or 0, are stored. In its example, 320 KB become a few hundred bytes"
+    },
+    {
+      "source": "scipy-sparse-tutorial",
+      "for": "Only the places where there is data are recorded, each with its value; all others count as zero"
+    },
+    {
+      "source": "spark-collaborative-filtering",
+      "for": "A grid of people and items with missing entries, which the method is to fill in. What people rate and what they merely do are treated in different ways"
+    }
+  ],
+  "ddia": [
+    3
+  ]
+}

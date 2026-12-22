@@ -1,0 +1,32 @@
+{
+  "id": "plan-five-steps-of-freight",
+  "card": "note",
+  "note": "the-whole-plan-at-once",
+  "domain": "logistics",
+  "text": "A job has five steps, one after another. Each makes about 1 TB, and until now each has written it into the shared storage, which keeps three copies of everything. A new engine sees all five steps at once, and stores only the last result. How much less is written into the storage?",
+  "choices": [
+    {
+      "id": "twelve",
+      "text": "12 TB less"
+    },
+    {
+      "id": "four",
+      "text": "4 TB less"
+    },
+    {
+      "id": "fifteen",
+      "text": "15 TB less"
+    }
+  ],
+  "key": {
+    "answer": "twelve",
+    "why": "Between five steps there are four results that only the next step reads. Each is 1 TB in three copies, so four times three: 12 TB. The fifth is what one wanted, and its 3 TB are still written. Reading saves something too, 1 TB in each of the four cases. None of this makes the steps themselves any faster.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "spark-rdd-2012",
+        "for": "Between two MapReduce jobs, everything goes to shared storage, with copies. If one engine sees all the steps, it can keep results in memory and work out a lost part again from what it was made of. For work that goes over the same data again and again, that was up to 20 times as fast"
+      }
+    ]
+  }
+}

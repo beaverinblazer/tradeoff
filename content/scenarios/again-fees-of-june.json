@@ -1,0 +1,40 @@
+{
+  "id": "again-fees-of-june",
+  "card": "note",
+  "note": "working-out-the-past-again",
+  "domain": "payments",
+  "text": "A payment company finds a rounding mistake in the fees of March. In June it runs the corrected job over all payments of March. The job looks up each shop’s fee in a table that holds one fee for each shop. In May, 9,000 shops got a lower fee.",
+  "choices": [
+    {
+      "id": "march-with-new-fees",
+      "text": "These shops get a March with the fee of May"
+    },
+    {
+      "id": "march-as-it-was",
+      "text": "All shops get the March that they should have had"
+    },
+    {
+      "id": "march-missing",
+      "text": "These shops get no result, since their old fee is gone"
+    }
+  ],
+  "key": {
+    "answer": "march-with-new-fees",
+    "why": "The rounding is right now, and for 9,000 shops the fee is wrong. The job asks the table, and it answers with what is valid today. In March nobody could see that, as “today” and “then” were the same. A table of fees needs from when to when each was valid. Or each payment keeps the fee that was agreed.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "airflow-backfill",
+        "for": "A job is run again for days in the past, several at a time if one likes, and one says what happens to runs that are already there"
+      },
+      {
+        "source": "dbt-incremental-models",
+        "for": "If the formula changes, old and new rows no longer fit together. Then the table is built again from all the data, and what is made from it too"
+      },
+      {
+        "source": "flink-joins",
+        "for": "A join can look up the value that was valid at the time of the event, or the one that is valid now"
+      }
+    ]
+  }
+}

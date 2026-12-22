@@ -1,0 +1,32 @@
+{
+  "id": "follow-how-often-did-it-change",
+  "card": "note",
+  "note": "everything-follows-one-log",
+  "domain": "assistant",
+  "text": "A company keeps its price list in a log, so that its assistant and its shop can both follow it. To save room, the log keeps only the last price for each product and forgets the ones before. A new report is to show how often each price has changed this year.",
+  "choices": [
+    {
+      "id": "cannot-from-this",
+      "text": "It can’t be made from this log, not even for last week"
+    },
+    {
+      "id": "from-the-start",
+      "text": "It can be made like any other view, from the beginning of the log"
+    },
+    {
+      "id": "only-older-missing",
+      "text": "It can be made for the last months, and only older changes are missing"
+    }
+  ],
+  "key": {
+    "answer": "cannot-from-this",
+    "why": "To fill the search or a cache again, the last price is enough, and so this log is good for that. But a report about changes needs the changes. For many products there is one line left, and nobody can see how many there were before. What a log keeps decides which views can still be made from it one day. Think of the questions first, and then of the room.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "A log can keep at least the last value for each key. From it, a cache or a search can be filled again after a failure"
+      }
+    ]
+  }
+}

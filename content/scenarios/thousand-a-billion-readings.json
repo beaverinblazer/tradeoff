@@ -1,0 +1,32 @@
+{
+  "id": "thousand-a-billion-readings",
+  "card": "note",
+  "note": "a-thousand-values-at-a-time",
+  "domain": "energy",
+  "text": "A program adds up a billion readings. For each step it needs 95 nanoseconds to find out what to do next, and 5 to add. Now it takes a thousand readings in each step. Finding out still takes 95 nanoseconds a step.",
+  "choices": [
+    {
+      "id": "about-five-seconds",
+      "text": "It now needs about 5 seconds, not 100"
+    },
+    {
+      "id": "a-tenth-of-a-second",
+      "text": "It now needs about a tenth of a second, not 100"
+    },
+    {
+      "id": "still-a-hundred",
+      "text": "It still needs about 100 seconds"
+    }
+  ],
+  "key": {
+    "answer": "about-five-seconds",
+    "why": "Before, it was a billion times 100 nanoseconds: 100 seconds. Now there are a million steps with 95 nanoseconds of finding out, a tenth of a second in all. But each reading still has to be added, and a billion times 5 nanoseconds are 5 seconds. So it is twenty times as fast, not a thousand times: what disappears is the talking about the work, not the work.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "monetdb-x100",
+        "for": "In a test from 2005, a database that goes row by row spent about a tenth of its time on the real work. Small vectors of about 1,000 values, which fit the processor’s cache, avoid that"
+      }
+    ]
+  }
+}

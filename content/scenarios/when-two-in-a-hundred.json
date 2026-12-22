@@ -1,0 +1,32 @@
+{
+  "id": "when-two-in-a-hundred",
+  "card": "note",
+  "note": "work-now-or-work-later",
+  "domain": "video",
+  "text": "A site has 5 million films, each with a page of numbers. To work out one page takes a second. All of them ready every night would be 5 million seconds of work, too much. Two in a hundred films get 95 of 100 visits. Visitors of the others are few, and patient.",
+  "choices": [
+    {
+      "id": "only-the-two",
+      "text": "Keep the two in a hundred ready, and work out the others when asked"
+    },
+    {
+      "id": "none-ready",
+      "text": "Work out every page when somebody opens it, since nobody can do all of them"
+    },
+    {
+      "id": "all-but-weekly",
+      "text": "Keep all pages ready, but make them only once a week"
+    }
+  ],
+  "key": {
+    "answer": "only-the-two",
+    "why": "Two in a hundred are 100,000 films, and so 100,000 seconds a night: a fiftieth of the work, for 95 of 100 visits. The other visitors wait for a second. It isn’t all or nothing. If none were ready, a famous film would be worked out again and again, thousands of times a day. Once a week, all 5 million would be old, and most of them for nobody.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "noria-2018",
+        "for": "Noria works out the answers when something is written, so that reading is fast. It keeps ready only what is often asked, and makes the rest when somebody wants it"
+      }
+    ]
+  }
+}

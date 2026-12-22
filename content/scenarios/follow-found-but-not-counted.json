@@ -1,0 +1,36 @@
+{
+  "id": "follow-found-but-not-counted",
+  "card": "note",
+  "note": "everything-follows-one-log",
+  "domain": "documents",
+  "text": "In a program for documents, the search and the page “All documents” both follow the same log. Somebody saves a new contract. The search finds it at once. The page “All documents” doesn’t show it for another half a minute. Both programs run without a fault.",
+  "choices": [
+    {
+      "id": "each-its-own-speed",
+      "text": "Each has read a different part of the log by then"
+    },
+    {
+      "id": "one-missed-it",
+      "text": "One of them has missed the change and will not get it any more"
+    },
+    {
+      "id": "wrong-order",
+      "text": "The changes stand in another order for each of the two"
+    }
+  ],
+  "key": {
+    "answer": "each-its-own-speed",
+    "why": "They read the same thing in the same order, only not equally fast. So each view is right for some moment, and it isn’t the same moment. Usually nobody sees it. If two of them stand on one page, people do. Then the page can say as of when it is, or both parts are made from the same view.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "A log can keep at least the last value for each key. From it, a cache or a search can be filled again after a failure"
+      },
+      {
+        "source": "azure-materialized-view",
+        "for": "A view made for one kind of question can be thrown away and built again from the original. It may be a little behind"
+      }
+    ]
+  }
+}

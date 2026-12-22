@@ -1,0 +1,32 @@
+{
+  "id": "pieces-letters-on-the-way",
+  "card": "note",
+  "note": "who-runs-the-pieces",
+  "domain": "payments",
+  "text": "A big job is cut into 500 pieces. Each works out the fees of 200 shops, and sends each shop an email as soon as its sum is done. Piece 77 is half way through when its machine fails. The piece is done again on another machine.",
+  "choices": [
+    {
+      "id": "hundred-twice",
+      "text": "About a hundred shops get their email twice"
+    },
+    {
+      "id": "nobody-notices",
+      "text": "No shop notices, for a piece can be repeated at any time"
+    },
+    {
+      "id": "hundred-none",
+      "text": "About a hundred shops never get their email"
+    }
+  ],
+  "key": {
+    "answer": "hundred-twice",
+    "why": "The second machine begins piece 77 from the front, with shop number one. The sums can be repeated, since they only count at the end. An email is out in the world. So a piece should only work things out and write them down. The emails are sent by one program afterwards, which knows whom it has already written to.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mapreduce-2004",
+        "for": "One part hands out the pieces and repeats those of a machine that has failed. The last ones are started twice; without that, sorting took 44% longer. Results only count when they are complete"
+      }
+    ]
+  }
+}

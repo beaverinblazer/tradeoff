@@ -1,0 +1,36 @@
+{
+  "id": "shuffle-one-club-has-half",
+  "card": "note",
+  "note": "the-same-key-the-same-machine",
+  "domain": "community",
+  "text": "A job counts the comments for each club: 2 billion in all, on 100 machines. Each machine gets through a million a second. One club, with a very famous goat, has half of all comments. The other clubs are all small. The job is too slow, and somebody orders 100 more machines.",
+  "choices": [
+    {
+      "id": "still-a-thousand",
+      "text": "It still takes about 1,000 seconds"
+    },
+    {
+      "id": "half-the-time",
+      "text": "It takes half as long as before"
+    },
+    {
+      "id": "ten-seconds",
+      "text": "It takes about ten seconds, and with 100 it was twenty"
+    }
+  ],
+  "key": {
+    "answer": "still-a-thousand",
+    "why": "A billion comments belong to one club and go to one machine: 1,000 seconds. The others share the rest, 10 million each, and are done in ten seconds. With 200 it is five, and then they wait. What helps is to count first on each machine, and send only the counts, or to divide the goat over many machines.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "spark-sql-tuning",
+        "for": "Spark splits pieces that are much larger than the others, and sends a table of up to 10 MB whole to every machine, unless it is set otherwise"
+      },
+      {
+        "source": "mapreduce-2004",
+        "for": "Everything with the same key goes to the same machine. Each machine can add up its own rows before it sends anything"
+      }
+    ]
+  }
+}

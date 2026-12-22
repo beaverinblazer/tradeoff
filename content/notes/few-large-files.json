@@ -1,0 +1,22 @@
+{
+  "id": "few-large-files",
+  "area": "data-that-flows",
+  "title": "Storage for very large files",
+  "text": "For very large files there is storage that is spread over many ordinary machines, such as HDFS. It cuts each file into large blocks, of 128 MB for example, and puts each block on several machines. If one machine fails, the others still have its blocks. One machine keeps in its memory which block lies where.\nThis is made for reading very much in one go, and not for finding something small quickly. So a million tiny files are much worse than a few large ones with the same content. Each has to be looked up, opened and closed, and each takes a place on that one list.",
+  "decisions": [
+    61
+  ],
+  "sources": [
+    {
+      "source": "hdfs-design",
+      "for": "Made for very large files and much reading in one go, not for quick answers. Files lie in blocks, usually of 128 MB, on several machines each, and one machine keeps the list of all files and blocks in its memory"
+    },
+    {
+      "source": "athena-optimize-data",
+      "for": "Many small files make a query slow. One larger file is read faster than many small ones with the same content"
+    }
+  ],
+  "ddia": [
+    11
+  ]
+}

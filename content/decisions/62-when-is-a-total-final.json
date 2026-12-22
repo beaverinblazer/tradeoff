@@ -1,0 +1,148 @@
+{
+  "number": 62,
+  "unit": 15,
+  "area": "data-that-flows",
+  "question": "Events can arrive late. When do we call a total final?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Wait a set time, then publish once",
+      "winsWhen": "Whoever reads it can act only once, and can wait. And there is a rule for what still comes after that.",
+      "costs": "Everybody waits, also for the many events that were there in time.",
+      "givenAwayBy": [
+        "wait a set time",
+        "waits a set time",
+        "publish once",
+        "published once",
+        "grace period",
+        "cut-off",
+        "fixed wait"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Publish now, and correct it later",
+      "winsWhen": "People want the number early, and whoever reads it can take a correction.",
+      "costs": "A number that changes after somebody has read it, or acted on it.",
+      "givenAwayBy": [
+        "correct it later",
+        "correct later",
+        "corrected later",
+        "publish now",
+        "restate",
+        "retract",
+        "allowed lateness"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Publish now, and leave out what comes late",
+      "winsWhen": "The number is only a guide, and we have measured how little comes late, and from whom.",
+      "costs": "A total that is always a little too low.",
+      "givenAwayBy": [
+        "leave out what comes late",
+        "leave it out",
+        "ignore what comes late",
+        "drop late",
+        "dropped",
+        "discard"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "When the number is there",
+      "values": {
+        "A": "After the wait",
+        "B": "At once",
+        "C": "At once"
+      }
+    },
+    {
+      "name": "Can it change?",
+      "values": {
+        "A": "No",
+        "B": "Yes, as long as something comes",
+        "C": "No"
+      }
+    },
+    {
+      "name": "What becomes of late events",
+      "values": {
+        "A": "After the wait, they go into the next total or to a person",
+        "B": "They go into the total",
+        "C": "Nothing"
+      }
+    },
+    {
+      "name": "What the reader must be able to do",
+      "values": {
+        "A": "Wait",
+        "B": "Take a new number for the old one",
+        "C": "Live with a small mistake"
+      }
+    },
+    {
+      "name": "What it needs",
+      "values": {
+        "A": "A rule for the rest",
+        "B": "The events, or the sums, kept for as long as corrections may come",
+        "C": "A measurement of what is left out, now and then"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What the reader does with the number, and if that can be taken back.",
+    "How many events come late, how late, and from where.",
+    "What it costs to wait.",
+    "What a wrong total costs, and who pays for it."
+  ],
+  "whatFlips": [
+    "If what was done with the number can’t be put right later, wait before you publish.",
+    "If a correction can simply be settled next time, there is no need to wait, also with money.",
+    "If the late ones come from just those places that you are looking for, don’t leave them out."
+  ],
+  "confusedWith": [
+    {
+      "decision": 31,
+      "why": "That one comes first: does this number have to be worked out as events come in at all?"
+    },
+    {
+      "decision": 49,
+      "why": "There, a rule was broken and is repaired. Here nothing is wrong, the number just isn’t finished."
+    }
+  ],
+  "keepInMind": [
+    "Some tools leave late events out unless you tell them otherwise. Then somebody has chosen, and nobody knows it.",
+    "Measure how late events come before you talk about it. “Some hours” and “three in a thousand after a day” lead to different designs.",
+    "Count an event for the time when it happened, not when it arrived. Otherwise a phone from a cellar makes tomorrow look busy."
+  ],
+  "lens": {
+    "questions": [
+      "What does the reader do with the first number, and can it be undone?",
+      "What share is still missing after an hour, after a day, after a week?",
+      "What happens with an event that comes after everything is closed?",
+      "Has anybody chosen what our tool does with late events?"
+    ],
+    "warningSigns": [
+      "“The total for yesterday”, and nobody says as of when.",
+      "Two reports for the same Monday with two numbers, and both are right.",
+      "A payment that goes out from a number that still moves.",
+      "Nobody has ever counted how many events come too late."
+    ],
+    "strongAnswer": "“After two days, 998 of 1,000 deliveries are in, and after a week all but a few. The money goes to the bank on Friday and can’t be called back. So we close on Thursday, pay once, and whatever comes later is in next week’s pay. But on their phones, people see the number grow from Monday on, and it says ‘not final’ beside it.”"
+  },
+  "sources": [
+    {
+      "source": "dataflow-model",
+      "for": "One can never be sure to have seen all the data. How much to wait, and if a result is corrected later, is a trade between right, early and cheap, and it differs from use to use"
+    },
+    {
+      "source": "flink-windows",
+      "for": "Flink drops what comes too late, unless it is told otherwise. It can keep a window open for longer and send an updated result, or put the late ones aside"
+    }
+  ],
+  "ddia": [
+    12
+  ]
+}

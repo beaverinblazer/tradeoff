@@ -1,0 +1,32 @@
+{
+  "id": "shuffle-count-before-sending",
+  "card": "note",
+  "note": "the-same-key-the-same-machine",
+  "domain": "public",
+  "text": "A census has 3 billion answers, on 50 machines. A job counts them for each of 2,000 towns. Until now it sends every answer to the machine that is in charge of its town. Now each machine first counts its own answers for each town, and sends only these counts. How much still travels?",
+  "choices": [
+    {
+      "id": "hundred-thousand",
+      "text": "At most 100,000 counts"
+    },
+    {
+      "id": "two-thousand",
+      "text": "2,000 counts, one for each town"
+    },
+    {
+      "id": "sixty-million",
+      "text": "60 million, a fiftieth of all answers"
+    }
+  ],
+  "key": {
+    "answer": "hundred-thousand",
+    "why": "Each of the 50 machines has at most one count for each of the 2,000 towns: 100,000. Then 50 numbers for each town are added up, and that is all. It works because a sum of sums is the sum. It wouldn’t work in the same way for the middle value, the one that half of the answers lie below: that can’t be worked out from fifty middle values.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mapreduce-2004",
+        "for": "Everything with the same key goes to the same machine. Each machine can add up its own rows before it sends anything"
+      }
+    ]
+  }
+}

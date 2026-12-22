@@ -1,0 +1,32 @@
+{
+  "id": "plan-drawing-lots",
+  "card": "note",
+  "note": "the-whole-plan-at-once",
+  "domain": "assistant",
+  "text": "To test an assistant, a job draws lots: from 80 million conversations it picks 10,000, new ones on each run. In the third step it counts them by language, in the fourth by topic. All of it stays in memory. During the fourth step a machine fails, and its part of the 10,000 is worked out again.",
+  "choices": [
+    {
+      "id": "others-than-before",
+      "text": "The lost part now has other conversations in it than the languages were counted from"
+    },
+    {
+      "id": "same-as-before",
+      "text": "The lost part comes back as it was, since it is made from the same conversations"
+    },
+    {
+      "id": "all-starts-again",
+      "text": "The whole job begins again, for one can’t draw lots for a part"
+    }
+  ],
+  "key": {
+    "answer": "others-than-before",
+    "why": "To work a part out again gives the same only if the step always does the same with the same input. Drawing lots doesn’t. So the languages were counted from one selection, and a part of the topics from another, and nobody sees it in the result. Draw once, store the 10,000, and go on from there. Or fix the number from which the lots are drawn.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "spark-rdd-2012",
+        "for": "Between two MapReduce jobs, everything goes to shared storage, with copies. If one engine sees all the steps, it can keep results in memory and work out a lost part again from what it was made of. For work that goes over the same data again and again, that was up to 20 times as fast"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "rough-every-hour-of-the-year",
+  "card": "note",
+  "note": "counting-roughly",
+  "domain": "events",
+  "text": "A ticket seller wants to know roughly how many different people look at each concert, in each hour. It keeps one such record of up to 12 KB for each of 40,000 concerts and each hour of the year. “Twelve kilobytes,” says somebody. “That’s nothing.”",
+  "choices": [
+    {
+      "id": "four-terabytes",
+      "text": "In the worst case, it is about 4 TB for the year"
+    },
+    {
+      "id": "four-gigabytes",
+      "text": "It stays small, about 4 GB for the whole year"
+    },
+    {
+      "id": "grows-with-people",
+      "text": "It depends on how many millions of people come"
+    }
+  ],
+  "key": {
+    "answer": "four-terabytes",
+    "why": "40,000 concerts and 8,760 hours are 350 million records. Times 12 KB, that is about 4 TB. One record is small however many people come. But the number of records isn’t limited by that. In most hours hardly anybody looks at most concerts, and then a record in Redis is much smaller. Still, one for each day would answer nearly the same questions.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-hyperloglog",
+        "for": "In Redis at most 12 KB for one count, with a typical error of 0.81%. The records can be joined, and they don’t hold the elements themselves"
+      }
+    ]
+  }
+}

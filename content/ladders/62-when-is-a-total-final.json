@@ -1,0 +1,40 @@
+{
+  "decision": 62,
+  "setting": "Totals over orders and deliveries. Each step is another total.",
+  "steps": [
+    {
+      "change": "A screen on the wall shows the orders of the last minute. People glance at it as they walk by. We have measured that one order in a thousand comes too late to be counted.",
+      "best": "C",
+      "why": "Whether it was 26,400 or 26,374, nobody who walks by does anything else. To wait for the last ones would make the number old, and to change it afterwards would change a minute that nobody looks at any more. But this holds only because somebody has measured the one in a thousand.",
+      "youPay": "A total that is always a little too low."
+    },
+    {
+      "change": "Another total: deliveries for each restaurant and day. Couriers’ phones are sometimes offline for hours. The restaurants look at it every evening, and nobody minds if yesterday’s number is a little higher today.",
+      "best": "B",
+      "why": "Here hours are missing, and for a restaurant with many cellars around it that can be a good part of the evening. So leaving them out would be wrong, and to wait until all phones are back would mean no number in the evening. The restaurants can live with 118 today and 121 tomorrow. So show what is there, and correct it.",
+      "youPay": "A number that changes after somebody has read it."
+    },
+    {
+      "change": "The weekly pay of the couriers. It is one bank transfer, and nobody can call it back. What comes after it goes into the next week’s pay.",
+      "best": "A",
+      "why": "The same late phones, but now something happens with the number that can’t be undone. So wait until nearly all are in, and pay once. For the few that come even later there is a rule, and everybody knows it. Without such a rule, no wait would ever be long enough.",
+      "youPay": "Everybody waits a few days for the slowest phones."
+    },
+    {
+      "change": "During the week, couriers would like to see how much it will be.",
+      "best": "B",
+      "why": "It is the same sum, and another use. Nobody is paid from what is on the phone, so it may grow and be corrected. If “not final” stands beside it, everybody understands that. One total can be two things: a preview that moves, and a payment that doesn’t.",
+      "youPay": "A number that changes, and questions about it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "dataflow-model",
+      "for": "One can never be sure to have seen all the data. How much to wait, and if a result is corrected later, is a trade between right, early and cheap, and it differs from use to use"
+    },
+    {
+      "source": "flink-windows",
+      "for": "Flink drops what comes too late, unless it is told otherwise. It can keep a window open for longer and send an updated result, or put the late ones aside"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "step-who-ended-it",
+  "card": "fork",
+  "decision": 32,
+  "domain": "community",
+  "text": "In an app for clubs, a membership can end for three reasons: the member leaves, the club puts them out, or a fee wasn’t paid. In each case the same nine rows change, and in the end there is a 4 in one of them. Four other teams work with it. One sends a letter, one closes doors. They read along in the database, seconds later, and guess the reason from the nine rows. One time in twelve they are wrong. Last month 200 people whom their club had put out got a letter: “Sorry that you are leaving us!” The app is ours, and a membership ends in one place in its code. To change it there would take two weeks. As it is now, it costs nothing more.",
+  "reasons": [
+    {
+      "id": "reason-is-not-there",
+      "text": "The reason isn’t in the rows, and the code that ends a membership knows it"
+    },
+    {
+      "id": "all-four-served",
+      "text": "Everything that changes already reaches the four teams within seconds"
+    },
+    {
+      "id": "guess-better",
+      "text": "With a better rule for guessing, the four would be right more often"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "reason-is-not-there",
+    "why": "What the four read isn’t late, and nothing is missing. It just doesn’t say what they want to know. A better rule still guesses, and four teams would each write their own. The one place that ends a membership knows why. If it writes that down together with the nine rows, in one step, as “put out by the club”, there is nothing left to guess. And next year nine rows can become seven without anybody noticing.",
+    "cost": "Two weeks of work, and a message that we have to keep as it is, because four teams rely on it.",
+    "whatFlips": "If the four only needed a true copy of the rows, for example to count members, they would have had all they need.",
+    "decidedBy": [
+      "guess the reason from the nine rows",
+      "a membership ends in one place in its code"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "debezium-outbox",
+        "for": "An event saved in the same step as the data can’t disagree with it, and other services get an event instead of rows"
+      },
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Whoever writes to two systems can fail between the two, and then they differ. Events can come twice"
+      }
+    ]
+  }
+}

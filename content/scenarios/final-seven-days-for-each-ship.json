@@ -1,0 +1,20 @@
+{
+  "id": "final-seven-days-for-each-ship",
+  "card": "shift",
+  "decision": 62,
+  "domain": "logistics",
+  "text": "For each ship that has been unloaded, a harbour sends the shipping line one bill. The terminals report the containers, some of them late. The harbour closes a ship after seven days, and then the bill goes out. What comes later is written off, about €200 for each ship.",
+  "option": "A",
+  "newFact": "For a bill that is changed afterwards, the shipping lines from now on keep back 2% of the sum. The terminals have new devices. After two days, as many reports are there as there used to be after seven.",
+  "key": {
+    "answer": "more",
+    "why": "Both halves speak for it. A bill that changes has become dear, so it is worth even more to send one that stays. And waiting has become cheap: the harbour can close after two days, and still write off no more than the €200. It would be a pity to leave it at seven out of habit. How long to wait follows from how late the reports come, so measure it again whenever the devices change.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dataflow-model",
+        "for": "One can never be sure to have seen all the data. How much to wait, and if a result is corrected later, is a trade between right, early and cheap, and it differs from use to use"
+      }
+    ]
+  }
+}

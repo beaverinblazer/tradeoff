@@ -1,0 +1,36 @@
+{
+  "id": "blocks-ten-million-readings",
+  "card": "note",
+  "note": "few-large-files",
+  "domain": "energy",
+  "text": "Each meter reading lies in a file of its own: 10 million files of 10 KB, so 100 GB. A hundred programs read them at the same time. To open a file takes each of them 50 thousandths of a second. Then it reads 100 MB a second.",
+  "choices": [
+    {
+      "id": "over-an-hour",
+      "text": "It takes over an hour, and nearly all of that is opening files"
+    },
+    {
+      "id": "ten-seconds",
+      "text": "It takes about ten seconds, as 100 programs read 100 GB"
+    },
+    {
+      "id": "faster-disks",
+      "text": "It takes some minutes, and faster disks would halve that"
+    }
+  ],
+  "key": {
+    "answer": "over-an-hour",
+    "why": "To read the 100 GB would take the hundred just ten seconds. But each has 100,000 files to open, at 50 thousandths of a second: 5,000 seconds, or 83 minutes. Faster disks would shorten the ten seconds. In a thousand files of 100 MB, the same readings would be read in some eleven seconds.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "athena-optimize-data",
+        "for": "Many small files make a query slow. One larger file is read faster than many small ones with the same content"
+      },
+      {
+        "source": "hdfs-design",
+        "for": "Made for very large files and much reading in one go, not for quick answers. Files lie in blocks, usually of 128 MB, on several machines each, and one machine keeps the list of all files and blocks in its memory"
+      }
+    ]
+  }
+}

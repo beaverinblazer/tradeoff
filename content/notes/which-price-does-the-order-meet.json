@@ -1,0 +1,18 @@
+{
+  "id": "which-price-does-the-order-meet",
+  "area": "data-that-flows",
+  "title": "Which price does the order meet?",
+  "text": "An event often lacks something. An order has the number of a dish, and its price stands in a table. A program that reads the orders as they come in looks it up there. But the table changes. If an order comes in a day late, does it get today’s price or yesterday’s? To answer “the one that was valid then”, the table must keep its old values, each with its time.\nTwo streams can be brought together as well, such as searches and bookings. Then the program has to remember each search until its booking comes. For how long, somebody has to say. Without a limit, it remembers more every day.",
+  "decisions": [
+    31
+  ],
+  "sources": [
+    {
+      "source": "flink-joins",
+      "for": "A join by the time of the event takes the value that was valid then, one by the present takes the newest. If two streams are joined without a limit in time, both sides have to be remembered for ever"
+    }
+  ],
+  "ddia": [
+    12
+  ]
+}

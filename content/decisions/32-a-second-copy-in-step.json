@@ -1,0 +1,197 @@
+{
+  "number": 32,
+  "unit": 15,
+  "area": "data-that-flows",
+  "question": "How do we keep a second copy of the data in step?",
+  "options": [
+    {
+      "id": "A",
+      "name": "The program writes to both",
+      "winsWhen": "The copy may be wrong here and there until it is next built anew, and that is quick and happens often.",
+      "costs": "Copies that drift apart, and nothing that says so.",
+      "givenAwayBy": [
+        "write to both",
+        "writes to both",
+        "writes both",
+        "dual write",
+        "double write",
+        "writes it twice",
+        "saves it twice"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Read the database’s own list of changes",
+      "winsWhen": "Many tables have to be copied as they are, or changes come from programs that we can’t alter.",
+      "costs": "A pipeline to look after, and readers that see the tables as they are inside.",
+      "givenAwayBy": [
+        "change data capture",
+        "CDC",
+        "Debezium",
+        "list of changes",
+        "log of changes",
+        "binlog",
+        "write-ahead log",
+        "replication log"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "The program saves a message in the same step (outbox)",
+      "winsWhen": "Others need to know what has happened and not which rows have changed, and the program is ours.",
+      "costs": "Messages to design and to keep stable, in our own code, and a small program that sends them on.",
+      "givenAwayBy": [
+        "outbox",
+        "transactional outbox",
+        "saves a message",
+        "message in the same step",
+        "same transaction",
+        "in one transaction"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Build the copy anew on a schedule",
+      "winsWhen": "It is quickly built, and it may be as old as the time between two builds.",
+      "costs": "A copy that is always a little old, and the whole work again each time.",
+      "givenAwayBy": [
+        "rebuild",
+        "rebuilt",
+        "build it anew",
+        "built anew",
+        "materialized view",
+        "full refresh",
+        "from scratch"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How old the copy is",
+      "values": {
+        "A": "Mostly not at all",
+        "B": "Seconds",
+        "C": "Seconds",
+        "D": "Up to one round, plus the building"
+      }
+    },
+    {
+      "name": "What it can miss",
+      "values": {
+        "A": "A write that failed on one side, or came in another order",
+        "B": "Nothing that goes into the database",
+        "C": "Whatever changes the data past our code",
+        "D": "Nothing, from the next round on"
+      }
+    },
+    {
+      "name": "What the reader sees",
+      "values": {
+        "A": "What we write there",
+        "B": "Our tables, with all their columns",
+        "C": "What we have chosen to say",
+        "D": "What we choose to build"
+      }
+    },
+    {
+      "name": "If it is wrong all the same",
+      "values": {
+        "A": "Nobody knows it",
+        "B": "Build it once more, then follow the list again",
+        "C": "Send the messages once more, if they were kept",
+        "D": "The next round puts it right"
+      }
+    },
+    {
+      "name": "Work",
+      "values": {
+        "A": "A line of code in each place that writes",
+        "B": "A pipeline, but no change to the program",
+        "C": "A change in each place that writes, and a small program",
+        "D": "A job at a set time"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What happens if the two differ, and who would notice.",
+    "How long it takes to build the copy anew.",
+    "Who writes to the data: only our program, or others too.",
+    "If the readers need rows, or need to know what has happened.",
+    "How fresh the copy has to be."
+  ],
+  "whatFlips": [
+    "As soon as building anew takes days, a copy that is wrong stays wrong. Then it has to follow every change by itself.",
+    "If other teams read along, what they get becomes a promise, and rows are a bad one.",
+    "If the copy is small, build it anew every few minutes, and most of the questions are gone."
+  ],
+  "confusedWith": [
+    {
+      "decision": 8,
+      "why": "A cached copy may simply run out and be fetched again. This copy is meant to stay."
+    },
+    {
+      "decision": 13,
+      "why": "That one is about telling others that something has happened. This one is about having the same data twice. Saving the message in the same step helps with both."
+    },
+    {
+      "decision": 22,
+      "why": "There, different steps in different places belong together. Here it is the same data in two places."
+    },
+    {
+      "decision": 31,
+      "why": "That one asks if there should be a second store for analysis. This one asks how it gets its data."
+    },
+    {
+      "decision": 39,
+      "why": "There, the old store goes at the end. Here both stay."
+    },
+    {
+      "decision": 42,
+      "why": "That one has the same fact twice in one database, where one step can change both."
+    }
+  ],
+  "keepInMind": [
+    "Compare the two sides now and then, whichever way you choose. Only a comparison tells you that they are in step.",
+    "One of the two is the original. Write down which, before they differ.",
+    "A message may come twice, whether it is read from the list or sent by us. The reader has to be able to bear that."
+  ],
+  "lens": {
+    "questions": [
+      "Which of the two is right if they differ?",
+      "How would we find out that they differ, and when?",
+      "How long would it take to build the copy anew, today?",
+      "Who changes this data, apart from our program?"
+    ],
+    "warningSigns": [
+      "The program writes to two places, and nobody has asked what happens when it stops in between.",
+      "“We save it twice, and if one fails we try again.”",
+      "The last complete build was two years ago, and nobody knows how long it takes.",
+      "Another team can’t bear it when we rename a column."
+    ],
+    "strongAnswer": "“The search has 90,000 texts and is built in four minutes. So build it anew every quarter of an hour, and whatever goes wrong is right again soon. The day it takes hours, we’ll let it follow the database’s list of changes. And until then we compare a hundred texts each night, so that we know when that day has come.”"
+  },
+  "sources": [
+    {
+      "source": "debezium-features",
+      "for": "Reading the database’s own log catches every change, deletions too, with little delay and without a change to the tables"
+    },
+    {
+      "source": "debezium-outbox",
+      "for": "An event saved in the same step as the data can’t disagree with it, and other services get an event instead of rows"
+    },
+    {
+      "source": "aws-transactional-outbox",
+      "for": "Whoever writes to two systems can fail between the two, and then they differ. Events can come twice"
+    },
+    {
+      "source": "postgres-materialized-views",
+      "for": "A copy that is made anew on a schedule isn’t always current, and sometimes that isn’t needed"
+    }
+  ],
+  "ddia": [
+    1,
+    6,
+    12,
+    13
+  ]
+}

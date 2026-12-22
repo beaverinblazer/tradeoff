@@ -1,0 +1,32 @@
+{
+  "id": "pieces-ten-minutes-to-go",
+  "card": "note",
+  "note": "who-runs-the-pieces",
+  "domain": "video",
+  "text": "A job turns 9,000 films into a new form, on 100 machines. It has run for five hours and is nearly done, with a piece for each film, about three minutes each. Then one of the machines fails for good.",
+  "choices": [
+    {
+      "id": "some-minutes",
+      "text": "It is done a few minutes later than planned"
+    },
+    {
+      "id": "another-five-hours",
+      "text": "It has to begin again, for another five hours"
+    },
+    {
+      "id": "one-machine-short",
+      "text": "It ends on time, with some films missing"
+    }
+  ],
+  "key": {
+    "answer": "some-minutes",
+    "why": "What the machine was just doing is lost: a piece of three minutes. The part that hands them out gives it to another machine. The films that are done lie in the shared storage and stay done. With one long program on a single machine, everything would have begun again.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mapreduce-2004",
+        "for": "One part hands out the pieces and repeats those of a machine that has failed. The last ones are started twice; without that, sorting took 44% longer. Results only count when they are complete"
+      }
+    ]
+  }
+}

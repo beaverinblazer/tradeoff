@@ -1,0 +1,22 @@
+{
+  "id": "the-whole-plan-at-once",
+  "area": "data-that-flows",
+  "title": "When one engine sees all the steps",
+  "text": "The first systems for big jobs knew only two steps. A longer job was several jobs in a row, and each wrote its result into the shared storage, with several copies, only for the next one to read it.\nNewer ones, such as Spark, see all the steps as one plan. What one step makes goes to the next through memory, and what nobody needs isn’t made. If a machine fails, its part is worked out again from what it was made of. That helps most if a job goes over the same data many times. In a test from 2012, it was then up to twenty times as fast.",
+  "decisions": [
+    61
+  ],
+  "sources": [
+    {
+      "source": "spark-rdd-2012",
+      "for": "Between two MapReduce jobs, everything goes to shared storage, with copies. If one engine sees all the steps, it can keep results in memory and work out a lost part again from what it was made of. For work that goes over the same data again and again, that was up to 20 times as fast"
+    },
+    {
+      "source": "mapreduce-2004",
+      "for": "One part hands out the pieces and repeats those of a machine that has failed. The last ones are started twice; without that, sorting took 44% longer. Results only count when they are complete"
+    }
+  ],
+  "ddia": [
+    11
+  ]
+}

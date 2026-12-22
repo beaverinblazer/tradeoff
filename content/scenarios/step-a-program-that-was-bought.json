@@ -1,0 +1,44 @@
+{
+  "id": "step-a-program-that-was-bought",
+  "card": "fork",
+  "decision": 32,
+  "domain": "clinics",
+  "text": "A hospital has bought its program for patients, and what it writes goes into sixty tables. The maker changes nothing for a single customer. A screen on each ward shows who lies in which bed, who may not eat and who has gone home. It must not be more than a minute old. To copy the sixty tables takes three hours, and even the five that the screen needs take four minutes. Beside the maker’s program, a lab and a pharmacy write into the same tables. The database is a common one, and the hospital runs it on its own machines.",
+  "reasons": [
+    {
+      "id": "others-write-too",
+      "text": "Every change goes through this database, whoever makes it"
+    },
+    {
+      "id": "only-five-tables",
+      "text": "Only five of the sixty tables are needed, so the copy stays small"
+    },
+    {
+      "id": "best-in-words",
+      "text": "A ward wants to read “has gone home”, not the content of a column"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "others-write-too",
+    "why": "Three programs write, and none of them can be altered. So nothing that begins in a program will do. But all of them end in the same database, and it keeps a list of everything that changes in it. Whoever reads this list hears of the lab, the pharmacy and each patient who has gone home, some seconds later. To copy the five tables again and again is the simplest way, but the screen would be up to eight minutes behind. It’s true that a ward doesn’t want to read columns: somebody has to translate them, and once more when the maker changes a table.",
+    "cost": "A pipeline to look after, and a screen that can break whenever the maker brings a new version.",
+    "whatFlips": "If the screen could be ten minutes old, one would copy the five tables without a break, and be done in an afternoon.",
+    "decidedBy": [
+      "The maker changes nothing for a single customer",
+      "a lab and a pharmacy write into the same tables",
+      "It must not be more than a minute old"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "debezium-features",
+        "for": "Reading the database’s own log catches every change, deletions too, with little delay and without a change to the tables"
+      },
+      {
+        "source": "postgres-logical-restrictions",
+        "for": "In PostgreSQL, a change of the tables themselves isn’t copied along: both sides must be kept alike by hand"
+      }
+    ]
+  }
+}

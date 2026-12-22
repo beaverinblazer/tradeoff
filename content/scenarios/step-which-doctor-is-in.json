@@ -1,0 +1,30 @@
+{
+  "id": "step-which-doctor-is-in",
+  "card": "messy",
+  "decision": 32,
+  "domain": "clinics",
+  "text": "An app shows which doctor is in at 300 clinics. The list has 22,000 entries and is put together in three minutes from a database into which five systems write. Two of the five belong to other firms. A change must be in the app within half an hour. Last spring a program passed each change on by itself, as it happened. On a Sunday it missed some, and until Thursday 40 patients stood in front of closed doors. The clinics now want to be sure that a mistake is gone on the same morning. One person looks after the app and two others. The database has nothing to do for most of the day.",
+  "constraints": [
+    "Two of the five belong to other firms",
+    "A change must be in the app within half an hour",
+    "a mistake is gone on the same morning",
+    "One person looks after the app and two others"
+  ],
+  "key": {
+    "answer": "D",
+    "why": "Half an hour sounds as if each change had to be passed on. But the whole list takes three minutes. Make it once in ten minutes: a change then waits ten minutes at the most, plus three, and that is 13 of the 30. And whatever goes wrong, a missed change or a wrong one, is gone with the next round, without anybody having noticed it. To read the database’s own changes would bring them within seconds, from all five systems too. But if it misses some, they are missing until somebody complains, and this Sunday has happened before.",
+    "cost": "The same three minutes of work, 144 times a day, mostly for a list that hasn’t changed.",
+    "whatFlips": "If the list took two hours to put together, half an hour couldn’t be kept this way.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-materialized-views",
+        "for": "A copy that is made anew on a schedule isn’t always current, and sometimes that isn’t needed"
+      },
+      {
+        "source": "azure-materialized-view",
+        "for": "A copy made for certain questions can be thrown away and built anew from the original"
+      }
+    ]
+  }
+}

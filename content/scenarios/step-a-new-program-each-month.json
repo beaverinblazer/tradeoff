@@ -1,0 +1,24 @@
+{
+  "id": "step-a-new-program-each-month",
+  "card": "shift",
+  "decision": 32,
+  "domain": "logistics",
+  "text": "A freight company has a program from another firm. For its own map of all shipments, it reads along in the database: every change in the table of shipments reaches the map within seconds. The firm has altered this table twice in six years.",
+  "option": "B",
+  "newFact": "From autumn the firm brings out a new version each month, and in the plan every second one changes this table. The new versions can also send a message themselves: “shipment has left”, “shipment has arrived”. By contract, these messages stay the same for three years.",
+  "key": {
+    "answer": "less",
+    "why": "To read along still works, and it still misses nothing. But a table that stood still for years now moves six times a year, and each time the map can break. It was always somebody’s inside, and only looked like a promise. The messages are one. Whoever needs a true copy of every row will go on reading along. The map only wants to know what has left and what has arrived.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-logical-restrictions",
+        "for": "In PostgreSQL, a change of the tables themselves isn’t copied along: both sides must be kept alike by hand"
+      },
+      {
+        "source": "debezium-outbox",
+        "for": "An event saved in the same step as the data can’t disagree with it, and other services get an event instead of rows"
+      }
+    ]
+  }
+}

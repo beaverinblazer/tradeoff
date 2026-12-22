@@ -1,0 +1,36 @@
+{
+  "id": "grid-written-out-in-full",
+  "card": "note",
+  "note": "mostly-empty-grids",
+  "domain": "video",
+  "text": "A video site has 2 million viewers, 50,000 films and 200 million ratings. In the form that only notes what is there, each rating takes 12 bytes, and all of them fit easily on a computer with 64 GB of memory. A colleague’s method wants the full grid, with 4 bytes for each cell.",
+  "choices": [
+    {
+      "id": "four-hundred",
+      "text": "It would need 400 GB, and the computer gives up"
+    },
+    {
+      "id": "a-third",
+      "text": "It would need a third of the room, with 4 bytes and not 12"
+    },
+    {
+      "id": "eight-hundred-mb",
+      "text": "It would need under a gigabyte, for 200 million ratings"
+    }
+  ],
+  "key": {
+    "answer": "four-hundred",
+    "why": "Two million times 50,000 are 100 billion cells. With 4 bytes each, that is 400 GB, and 998 of 1,000 cells are empty. The 200 million ratings with 12 bytes each are 2.4 GB. Four is less than twelve, but in one case one pays for what is there, and in the other for what could be.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "pandas-sparse",
+        "for": "Only the values that differ from one chosen value, such as “missing” or 0, are stored. In its example, 320 KB become a few hundred bytes"
+      },
+      {
+        "source": "scipy-sparse-tutorial",
+        "for": "Only the places where there is data are recorded, each with its value; all others count as zero"
+      }
+    ]
+  }
+}

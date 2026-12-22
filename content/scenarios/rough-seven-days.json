@@ -1,0 +1,32 @@
+{
+  "id": "rough-seven-days",
+  "card": "note",
+  "note": "counting-roughly",
+  "domain": "video",
+  "text": "For each day, a video site keeps one small record of who watched, as in this note. Each day’s record says about 400,000 people. Somebody wants to know how many different people came in the whole week, and has the seven records at hand.",
+  "choices": [
+    {
+      "id": "join-the-seven",
+      "text": "Join the seven records, and read the number from what comes out"
+    },
+    {
+      "id": "add-the-seven",
+      "text": "Add up the seven numbers, which makes about 2.8 million"
+    },
+    {
+      "id": "not-possible",
+      "text": "It can’t be known any more, since nobody noted who was there"
+    }
+  ],
+  "key": {
+    "answer": "join-the-seven",
+    "why": "Many people come on several days. If you add the seven numbers, somebody who comes every day counts seven times. Joined, the records behave as if one of them had seen the whole week. The names aren’t in it, that is true, but the traces are enough to see that it was the same person.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-hyperloglog",
+        "for": "In Redis at most 12 KB for one count, with a typical error of 0.81%. The records can be joined, and they don’t hold the elements themselves"
+      }
+    ]
+  }
+}

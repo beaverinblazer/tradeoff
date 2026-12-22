@@ -1,0 +1,44 @@
+{
+  "id": "step-seventy-places-in-the-code",
+  "card": "fork",
+  "decision": 32,
+  "domain": "documents",
+  "text": "A program for shared documents has 34 tables, and our analysts want all of them in a store of their own, just as they are, not more than an hour old. Our code changes them in seventy places. About twice a month somebody also puts something right by hand, directly in the database. To copy everything takes five hours. Somebody has worked out what it would cost to write a message in each of the seventy places: €35,000 now, and then a little with each new table. A program that follows the database would be €900 a month, plus one day of an engineer, about €500.",
+  "reasons": [
+    {
+      "id": "messages-stay",
+      "text": "A message says what happened, and it stays the same when tables change"
+    },
+    {
+      "id": "own-code-own-hands",
+      "text": "The code is ours, so we can do it properly in each of the seventy places"
+    },
+    {
+      "id": "rows-from-everywhere",
+      "text": "They want the rows as they are, from the code and from any hand"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "rows-from-everywhere",
+    "why": "For €1,400 a month one could follow the database for two years before the €35,000 are spent. But the price isn’t what decides. In seventy places, sooner or later one is forgotten, and what somebody puts right by hand goes past all of them. The database sees everything. And this time nobody wants to know what happened: the analysts want the tables, just as they are. Messages would first be written, and then turned back into rows.",
+    "cost": "A program to look after, and analysts who call when we split a column.",
+    "whatFlips": "If other teams wanted to act on what happens, and not on our rows, it would be worth writing a few good messages.",
+    "decidedBy": [
+      "just as they are",
+      "directly in the database",
+      "To copy everything takes five hours"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "debezium-features",
+        "for": "Reading the database’s own log catches every change, deletions too, with little delay and without a change to the tables"
+      },
+      {
+        "source": "postgres-logical-restrictions",
+        "for": "In PostgreSQL, a change of the tables themselves isn’t copied along: both sides must be kept alike by hand"
+      }
+    ]
+  }
+}

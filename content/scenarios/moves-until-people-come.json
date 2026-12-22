@@ -1,0 +1,32 @@
+{
+  "id": "moves-until-people-come",
+  "card": "note",
+  "note": "a-result-moves-in",
+  "domain": "events",
+  "text": "A job is done at four in the morning with 90 million rows of advice on which concert suits whom. It writes them into the live database, at 6,000 rows a second, for more would be too much for it. From seven on, people come to the site.",
+  "choices": [
+    {
+      "id": "past-eight",
+      "text": "It is still writing after eight, while people wait for their pages"
+    },
+    {
+      "id": "before-seven",
+      "text": "It is done just before seven, and nobody notices anything"
+    },
+    {
+      "id": "five-o-clock",
+      "text": "It is done around five, with two hours to spare"
+    }
+  ],
+  "key": {
+    "answer": "past-eight",
+    "why": "90 million rows at 6,000 a second are 15,000 seconds: four hours and ten minutes. So it writes until ten past eight. For an hour the database does both, and people feel it. If it wrote faster, it would be done sooner and hurt more. A finished file that is brought over and switched to asks the live database for hardly anything.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "voldemort-read-only",
+        "for": "LinkedIn built its nightly results aside, brought them over and switched at once, because loading them into the live store slowed it down. The old version stays for a quick way back"
+      }
+    ]
+  }
+}

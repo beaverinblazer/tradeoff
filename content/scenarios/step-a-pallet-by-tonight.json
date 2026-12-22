@@ -1,0 +1,43 @@
+{
+  "id": "step-a-pallet-by-tonight",
+  "card": "fork",
+  "decision": 32,
+  "domain": "logistics",
+  "text": "In a storage hall, 60,000 pallets a day get a new place. Whoever drives a forklift finds them through a search with a copy of the list, and a new place must be in it after a few seconds. If a place is wrong there, the driver looks it up at the office, which takes two minutes. To fill the search with everything takes 20 minutes and is done each night. Two people look after all programs. In a test, a write to the search failed about once in 30,000 times. A program that saves each move as a message and passes it on would be three weeks of work. A bought pipeline from the database costs €1,200 a month.",
+  "reasons": [
+    {
+      "id": "two-a-day-until-night",
+      "text": "About two wrong places a day, and each only until the night"
+    },
+    {
+      "id": "never-differ",
+      "text": "Drivers need a list that never differs from the original"
+    },
+    {
+      "id": "twenty-is-little",
+      "text": "Twenty minutes are so little that one can simply fill it all the time"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "two-a-day-until-night",
+    "why": "Sixty thousand moves, and one in 30,000 fails: two wrong places a day. Each costs a driver two minutes, and at night they are gone. For four minutes a day, nobody builds something for three weeks or pays €1,200 a month. To fill the search all the time would leave no mistakes, but a pallet that has just been moved would be missing for up to 40 minutes, and there are drivers standing beside it. If the twenty minutes at night were ever dropped, this choice would be wrong on the same day.",
+    "cost": "By day the two lists differ in a few places, and nobody knows in which.",
+    "whatFlips": "If filling the search took a week, two wrong places a day would add up to hundreds, and nobody would ever clear them away.",
+    "decidedBy": [
+      "a write to the search failed about once in 30,000 times",
+      "is done each night"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Whoever writes to two systems can fail between the two, and then they differ. Events can come twice"
+      },
+      {
+        "source": "postgres-materialized-views",
+        "for": "A copy that is made anew on a schedule isn’t always current, and sometimes that isn’t needed"
+      }
+    ]
+  }
+}

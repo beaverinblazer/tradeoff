@@ -1,0 +1,32 @@
+{
+  "id": "thousand-a-rule-of-our-own",
+  "card": "note",
+  "note": "a-thousand-values-at-a-time",
+  "domain": "platform",
+  "text": "A question over 500 million log lines takes 4 seconds. Then somebody builds in a rule of their own, a small program in another language. The database calls it once for each line. The rule itself is as simple as an addition. Now the question takes nine minutes.",
+  "choices": [
+    {
+      "id": "call-for-each-line",
+      "text": "Each line now costs a call, and the calls take far longer than the rule"
+    },
+    {
+      "id": "rule-too-slow",
+      "text": "The rule is slower than what the database had done for the same line before"
+    },
+    {
+      "id": "too-many-lines",
+      "text": "For 500 million lines, the database now needs more memory than it has"
+    }
+  ],
+  "key": {
+    "answer": "call-for-each-line",
+    "why": "Nine minutes for 500 million lines are about a thousandth of a millisecond for each. That is what it takes to hand one value over to another program and get one back. It is row by row again, through the back door. Many databases can hand over a thousand values at once to such a rule. Then there are half a million calls, and not 500 million.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "monetdb-x100",
+        "for": "In a test from 2005, a database that goes row by row spent about a tenth of its time on the real work. Small vectors of about 1,000 values, which fit the processor’s cache, avoid that"
+      }
+    ]
+  }
+}

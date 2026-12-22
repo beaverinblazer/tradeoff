@@ -1,0 +1,44 @@
+{
+  "id": "final-already-cooked",
+  "card": "compare",
+  "decision": 62,
+  "cases": [
+    {
+      "domain": "logistics",
+      "text": "At four in the afternoon, a warehouse tells a haulier how many pallets go out at night. The haulier sends eleven trucks. At six, two hand scanners come back from a corner without signal, and the number goes up. The right one is sent at once. Three trucks are missing."
+    },
+    {
+      "domain": "events",
+      "text": "An organiser reports 800 guests for a dinner. The caterer buys, and cooks from noon on. In the afternoon the sales of a second office arrive. It had been without a connection since the day before. Now it is 950, and the caterer gets a message in the same minute."
+    }
+  ],
+  "choices": [
+    {
+      "id": "acted-before-correction",
+      "text": "The correction came quickly, and somebody had long acted on the first number"
+    },
+    {
+      "id": "nobody-was-told",
+      "text": "The number was changed, and those who worked with it weren’t told"
+    },
+    {
+      "id": "counted-in-wrong-day",
+      "text": "What came late was counted for the wrong day"
+    },
+    {
+      "id": "waited-too-long",
+      "text": "They waited for the last ones, and so the number came too late"
+    }
+  ],
+  "key": {
+    "answer": "acted-before-correction",
+    "why": "Both corrections were right, quick and sent to the right place. It didn’t help, because trucks had been sent and dinners cooked. A number that may still change is good for somebody who can change along with it. So don’t only ask how quickly we can correct. Ask when the reader stops being able to. Until then something like “at least 800, one office is missing” would have been worth more than either number.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dataflow-model",
+        "for": "One can never be sure to have seen all the data. How much to wait, and if a result is corrected later, is a trade between right, early and cheap, and it differs from use to use"
+      }
+    ]
+  }
+}

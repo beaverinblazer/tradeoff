@@ -1,0 +1,23 @@
+{
+  "id": "work-now-or-work-later",
+  "area": "data-that-flows",
+  "title": "Work when writing, or when reading",
+  "text": "Every answer takes work, and one can do it at two times: when something changes, or when somebody asks. An index, a finished page and a sum that is always kept up to date all move work to the moment of writing. Then reading is quick. In return each change costs more, also for answers that nobody will ever ask for.\nNeither is right by itself. It depends on how often something is read before it changes. And there is a way between: keep ready what is often asked for, and work out the rest when somebody wants it.",
+  "decisions": [
+    31,
+    32
+  ],
+  "sources": [
+    {
+      "source": "noria-2018",
+      "for": "Noria works out the answers when something is written, so that reading is fast. It keeps ready only what is often asked, and makes the rest when somebody wants it"
+    },
+    {
+      "source": "azure-materialized-view",
+      "for": "A view made for one kind of question can be thrown away and built again from the original. It may be a little behind"
+    }
+  ],
+  "ddia": [
+    13
+  ]
+}

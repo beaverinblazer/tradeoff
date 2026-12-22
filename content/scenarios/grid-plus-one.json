@@ -1,0 +1,36 @@
+{
+  "id": "grid-plus-one",
+  "card": "note",
+  "note": "mostly-empty-grids",
+  "domain": "documents",
+  "text": "A grid says which of a million words are in which of 300,000 documents, and how often. Almost all cells are zero and aren’t stored. A formula takes the logarithm of each cell. The logarithm of zero doesn’t exist, so somebody adds 1 to every cell beforehand.",
+  "choices": [
+    {
+      "id": "all-cells-filled",
+      "text": "No cell is zero any more, so all of them have to be stored"
+    },
+    {
+      "id": "only-the-filled",
+      "text": "Only the cells that are stored change, and it stays as small as it was"
+    },
+    {
+      "id": "one-more-row",
+      "text": "It grows by one row and one column"
+    }
+  ],
+  "key": {
+    "answer": "all-cells-filled",
+    "why": "300 billion cells were empty, and now there is a 1 in each. Whatever was small about this grid is gone. It is a small sum with a large effect, and it often happens by accident. First the logarithm of 1 plus the value, only for cells that are stored: that gives the same, for the logarithm of 1 is 0. Then the empty ones stay empty.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "pandas-sparse",
+        "for": "Only the values that differ from one chosen value, such as “missing” or 0, are stored. In its example, 320 KB become a few hundred bytes"
+      },
+      {
+        "source": "scipy-sparse-tutorial",
+        "for": "Only the places where there is data are recorded, each with its value; all others count as zero"
+      }
+    ]
+  }
+}

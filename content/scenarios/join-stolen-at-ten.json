@@ -1,0 +1,32 @@
+{
+  "id": "join-stolen-at-ten",
+  "card": "note",
+  "note": "which-price-does-the-order-meet",
+  "domain": "payments",
+  "text": "A program checks each payment against a table of stolen cards. It always asks for what was valid at the time of the payment, as it learnt to do with prices. At 10:00 a woman reports that her card was stolen. At 10:05 a payment comes in that a shop had made with this card at 9:58, without a connection. The goods are still in the shop.",
+  "choices": [
+    {
+      "id": "lets-it-through",
+      "text": "The payment goes through, for at 9:58 the card wasn’t on the list"
+    },
+    {
+      "id": "stops-it",
+      "text": "The payment is stopped, for the card is on the list by now"
+    },
+    {
+      "id": "asks-both",
+      "text": "The payment waits, for the two times contradict each other"
+    }
+  ],
+  "key": {
+    "answer": "lets-it-through",
+    "why": "By the rule for prices, that is right, and here it is a pity. Nobody wants to know what we knew at 9:58. We want to know if the card is stolen, and now we know it. With a price, what counted then is what was agreed. With a suspicion, the newest knowledge counts. So “then or now” isn’t a question for the tool, but one for each table.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "flink-joins",
+        "for": "A join by the time of the event takes the value that was valid then, one by the present takes the newest. If two streams are joined without a limit in time, both sides have to be remembered for ever"
+      }
+    ]
+  }
+}

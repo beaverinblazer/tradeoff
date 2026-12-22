@@ -1,0 +1,36 @@
+{
+  "id": "again-march-twice",
+  "card": "note",
+  "note": "working-out-the-past-again",
+  "domain": "energy",
+  "text": "Each night a job adds the day’s consumption of every customer to the total of the month. For March, the formula was wrong. The team puts it right, and lets the job run once more over the 31 days of March. What do the totals for March say then?",
+  "choices": [
+    {
+      "id": "both-together",
+      "text": "The wrong and the right consumption, added together"
+    },
+    {
+      "id": "the-right-one",
+      "text": "The right consumption, for the last run counts"
+    },
+    {
+      "id": "the-wrong-one",
+      "text": "The wrong consumption, for March is closed"
+    }
+  ],
+  "key": {
+    "answer": "both-together",
+    "why": "The job does what it does every night: it adds. But the wrong March is already in the total. A job that says “the total for March is …” could run as often as one likes. One that says “plus …” can’t. So first set March to zero, or better: write the job so that it always makes a whole month and puts it in the place of the old one.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "airflow-backfill",
+        "for": "A job is run again for days in the past, several at a time if one likes, and one says what happens to runs that are already there"
+      },
+      {
+        "source": "dbt-incremental-models",
+        "for": "If the formula changes, old and new rows no longer fit together. Then the table is built again from all the data, and what is made from it too"
+      }
+    ]
+  }
+}

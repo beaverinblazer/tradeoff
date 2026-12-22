@@ -1,0 +1,32 @@
+{
+  "id": "plan-thirty-rounds",
+  "card": "note",
+  "note": "the-whole-plan-at-once",
+  "domain": "video",
+  "text": "A job works out which films resemble each other. It goes over the same 200 GB thirty times, and each round begins with the result of the last. On the old system, each round reads the 200 GB from the disks. Together, the machines have 600 GB of memory. What helps this job most?",
+  "choices": [
+    {
+      "id": "keep-in-memory",
+      "text": "To read the 200 GB once, and keep them in memory for all rounds"
+    },
+    {
+      "id": "more-copies",
+      "text": "To put more copies of the 200 GB on the disks, so that they are read faster"
+    },
+    {
+      "id": "write-each-round",
+      "text": "To write down each round’s result, so that a failure costs one round"
+    }
+  ],
+  "key": {
+    "answer": "keep-in-memory",
+    "why": "Thirty times 200 GB are 6 TB of reading, for data that doesn’t change. The memory has room for it three times. More copies on the disks would make each of the thirty readings somewhat faster, and there would still be thirty. To write down a result now and then makes sense in a long job, but it makes it safer, not faster.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "spark-rdd-2012",
+        "for": "Between two MapReduce jobs, everything goes to shared storage, with copies. If one engine sees all the steps, it can keep results in memory and work out a lost part again from what it was made of. For work that goes over the same data again and again, that was up to 20 times as fast"
+      }
+    ]
+  }
+}
