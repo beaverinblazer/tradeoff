@@ -25,7 +25,9 @@ in one go, so everything ships finished: content, tests, docs.
   episode screen; `app/src/decisions/` the list of decisions and their pages, `app/src/growth/` the
   progress screen; `app/src/sessions/` has the AI sessions: prompts, result codes and screens;
   `app/src/progress/` saves, exports and imports the learner's log, and only ever
-  adds to it. `tools/`: the deploy script, the site check and their tests. `mise.toml` and
+  adds to it. `app/worker/` is the service worker that keeps the app on the device, and
+  `app/src/offline/` the page's side of it; read the README's "Offline and new versions" before
+  changing either. `tools/`: the deploy script, the site check and their tests. `mise.toml` and
   `./tradeoff`: every command.
 
 ## Hard rules
@@ -89,7 +91,8 @@ in one go, so everything ships finished: content, tests, docs.
   `./tradeoff check`, pushes onto `main` (`git push origin HEAD:main`; a rejected push means merge
   again; never force), comments and closes the issue. No pull requests unless the owner asks.
 - **Deploying**: the site changes only when the coordinator runs `./tradeoff deploy` in the clone,
-  on the owner's word.
+  on the owner's word. A bad release is undone by reverting it on `main` and deploying again, never by
+  a rollback in Cloudflare (README, "Undoing a bad release").
 - **Cleaning up**: once an issue is on `main`, the coordinator archives its sessions and deletes
   their merged branches, after checking that nothing in them is uncommitted or missing from `main`.
 - Commits: small, Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`) with the issue

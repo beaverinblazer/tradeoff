@@ -25,7 +25,7 @@ async function checked(
   return new Response(bytes, { headers });
 }
 
-/** From an earlier version when it did not change, else from the network. */
+/** From a copy that is here, this version's or an earlier one's, else from the network. */
 async function find(release: Release, path: string): Promise<Response> {
   for (const name of await ours()) {
     const kept = await (await caches.open(name)).match(path);
@@ -47,7 +47,6 @@ async function find(release: Release, path: string): Promise<Response> {
 export async function download(release: Release): Promise<void> {
   const cache = await caches.open(nameOf(release));
   const add = async (path: string) => {
-    if (await cache.match(path)) return;
     await cache.put(path, await find(release, path));
   };
   try {
