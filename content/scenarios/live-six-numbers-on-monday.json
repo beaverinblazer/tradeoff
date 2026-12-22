@@ -33,7 +33,7 @@
       },
       {
         "source": "postgres-materialized-views",
-        "for": "A sum that is worked out every night and read from a table: not current, and often that is enough"
+        "for": "A sum that is worked out every night and read from a table: not current, and sometimes that is enough"
       }
     ]
   }

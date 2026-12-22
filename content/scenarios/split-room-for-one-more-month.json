@@ -33,7 +33,7 @@
       },
       {
         "source": "mongodb-sharding",
-        "for": "A question that names the key goes to one machine; one without it goes to all of them"
+        "for": "A question that names the key goes to the one or few machines that hold it; one without it goes to all of them"
       }
     ]
   }

@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "s3-presigned-upload",
-        "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
+        "for": "A client can send a file to the storage itself, with a permission that our server hands out for one file name and a limited time"
       },
       {
         "source": "s3-multipart-upload",

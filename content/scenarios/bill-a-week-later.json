@@ -41,7 +41,7 @@
       },
       {
         "source": "aws-s3-storage-classes",
-        "for": "Storage that is cheap to keep costs something each time it is read"
+        "for": "Storage that is cheap to keep mostly costs something each time it is read"
       }
     ]
   }

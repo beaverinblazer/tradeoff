@@ -33,7 +33,7 @@
     "sources": [
       {
         "source": "microsoft-overreliance",
-        "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+        "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes may be harder to notice"
       },
       {
         "source": "anthropic-usage-policy",

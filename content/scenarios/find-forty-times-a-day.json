@@ -29,7 +29,7 @@
       },
       {
         "source": "dynamodb-global-indexes",
-        "for": "Each write to the table costs a write to the index too"
+        "for": "Each write that touches the index costs a write there too"
       }
     ]
   }

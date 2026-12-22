@@ -41,7 +41,7 @@
     },
     {
       "source": "one-agent-equal-budget",
-      "for": "The case for one agent: with the same budget it does as well"
+      "for": "The case for one agent: with the same budget it does as well or better at questions of several steps"
     },
     {
       "source": "why-multi-agent-fails",

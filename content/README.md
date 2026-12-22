@@ -90,6 +90,10 @@ page, the ladder, the cards, and last the episodes with their diagram. Then go t
 - Do the sums of each `why` again on paper: a day has about 100,000 seconds, and growth adds up quickly.
 - What is said of a source stays inside what it says. "About six hours" and "about 50 cases" are better
   than a number the page doesn't have.
+- Hold a `for` sentence against the visible claim it carries, also after making it narrower: what the page
+  no longer covers needs another source, or goes.
+- A document with tracked changes (a position of the EU's Council or Parliament, a draft law) is read as an
+  image, page by page. In its extracted text, what was struck out stands there as if it were still valid.
 
 **Cards**
 

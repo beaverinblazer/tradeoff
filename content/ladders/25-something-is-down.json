@@ -50,7 +50,7 @@
     },
     {
       "source": "stripe-low-level-errors",
-      "for": "After a lost connection nobody knows whether a payment was made, so it can’t be guessed"
+      "for": "After a lost connection you may not know whether a payment was made, so don’t guess"
     },
     {
       "source": "aws-avoiding-fallback",

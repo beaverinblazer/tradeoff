@@ -33,7 +33,7 @@
       },
       {
         "source": "s3-presigned-upload",
-        "for": "Sending straight to the storage is there for clients that should not go through our servers"
+        "for": "A client without rights of its own can send a file straight to the storage, with a permission made for it"
       }
     ]
   }

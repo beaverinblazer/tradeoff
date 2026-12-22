@@ -36,7 +36,7 @@
       },
       {
         "source": "azure-multitenant-storage",
-        "for": "Out of a shared database, one customer is restored by restoring all of it beside the live one and picking out the rows"
+        "for": "Out of a shared database, one customer can be restored by restoring all of it beside the live one and picking out the rows"
       }
     ]
   }

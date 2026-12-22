@@ -11,7 +11,7 @@
     },
     {
       "source": "dynamodb-global-indexes",
-      "for": "An index with a key of its own is brought up to date a little later, and every write to the table costs a write there too"
+      "for": "An index with a key of its own is brought up to date a little later, and every write that touches it costs a write there too"
     },
     {
       "source": "vitess-vindexes",

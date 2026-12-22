@@ -13,7 +13,7 @@
     "sources": [
       {
         "source": "mdn-http-caching",
-        "for": "A copy in a browser stays until its time is up, unless the browser comes back and is told to clear everything"
+        "for": "A copy in a browser stays until its time is up, unless the person reloads, or the browser comes back and is told to clear everything"
       },
       {
         "source": "mdn-http-caching",

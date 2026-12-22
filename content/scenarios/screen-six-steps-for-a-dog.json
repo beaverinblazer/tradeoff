@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "webdev-rendering",
-        "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and is then quick, also on later visits"
+        "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and later clicks and visits can then be quick"
       }
     ]
   }

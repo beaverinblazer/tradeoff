@@ -13,7 +13,7 @@
     "sources": [
       {
         "source": "anthropic-context-engineering",
-        "for": "Fetch what changes, and note what stands nowhere else"
+        "for": "Data that is fetched when needed isn’t outdated, and notes keep what the conversation would lose"
       }
     ]
   }

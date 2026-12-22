@@ -32,11 +32,11 @@
     "sources": [
       {
         "source": "w3c-time-zones",
-        "for": "Future events should keep local time and zone, because the rules can change"
+        "for": "Future events need their time zone, because its rules can change"
       },
       {
         "source": "rfc-5545",
-        "for": "Local time with a zone, for events tied to a place"
+        "for": "Local time with a zone, as calendars exchange it"
       }
     ]
   }

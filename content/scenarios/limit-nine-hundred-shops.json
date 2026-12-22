@@ -13,7 +13,7 @@
     "sources": [
       {
         "source": "aws-fairness",
-        "for": "Limits can have several levels, for example for a customer and for each of its own users"
+        "for": "Limits can have several levels, for example for a customer and for each of its tables"
       }
     ]
   }

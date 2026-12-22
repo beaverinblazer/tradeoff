@@ -33,7 +33,7 @@
       },
       {
         "source": "android-notification-permission",
-        "for": "From Android 13 on, notifications are off until the person allows them"
+        "for": "From Android 13 on, a newly installed app can send no notifications until the person allows them"
       }
     ]
   }

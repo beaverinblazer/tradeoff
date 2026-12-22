@@ -136,7 +136,7 @@
   "sources": [
     {
       "source": "gitlab-2017",
-      "for": "The regular backups had been failing unnoticed, because nobody had the job of testing them"
+      "for": "The regular backups had been failing, the mails about it never arrived, and nobody had the job of testing them"
     },
     {
       "source": "postgres-continuous-archiving",

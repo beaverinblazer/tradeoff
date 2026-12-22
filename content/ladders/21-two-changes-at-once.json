@@ -40,7 +40,7 @@
     },
     {
       "source": "postgres-constraints",
-      "for": "A rule the database keeps by itself, as long as it looks at one row"
+      "for": "Rules that the database keeps by itself, such as a check on a row, or that nothing is there twice"
     },
     {
       "source": "rfc-9110",

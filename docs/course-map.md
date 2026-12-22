@@ -72,7 +72,7 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 | Note | Concept note with practice | Practice, for example |
 | --- | --- | --- |
 | N17 | What a full cache throws away ([Redis](https://redis.io/docs/latest/develop/reference/eviction/)) | A nightly report reads everything once: what does it push out of the cache? |
-| N18 | What a health check should test ([AWS Builders' Library](https://aws.amazon.com/builders-library/implementing-health-checks/)) | The check also asks the shared database, which is slow today: how many servers leave at once? |
+| N18 | What a health check should test ([AWS Builders' Library](https://builder.aws.com/content/3Ev53O39izHCtWLzp4XU6t8PC1O/implementing-health-checks)) | The check also asks the shared database, which is slow today: how many servers leave at once? |
 | N19 | How a request finds a healthy region ([Google SRE book, ch. 19](https://sre.google/sre-book/load-balancing-frontend/)) | A region dies, and the old address lives on in caches: who is still sent there? |
 
 ### Unit 4: Storing data
@@ -1110,7 +1110,7 @@ and answer keys must find a source for each one they use.
 - **Sources:**
   - [AWS Builders' Library: safe retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) (docs): the caller's id is saved in the same transaction as the change.
   - [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests) (docs): the first answer is saved and replayed; v1 keys may go after 24 hours (2026).
-  - [Kafka: design](https://kafka.apache.org/41/design/design/) (docs): at most once, at least once, exactly once.
+  - [Kafka: design](https://kafka.apache.org/44/design/design/) (docs): at most once, at least once, exactly once.
 - **DDIA:** chapters 8, 12, 13.
 
 ### 24. A call got no answer in time. What do we do?
@@ -1230,7 +1230,7 @@ and answer keys must find a source for each one they use.
 - **Keep in mind:** a common answer uses both: machines decide inside a region, a person between regions.
 - **Sources:**
   - [GitHub, October 2018](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/) (postmortem): a 43-second cut set off an automatic failover, then about 24 hours of degraded service.
-  - [etcd: failures](https://etcd.io/docs/v3.5/op-guide/failures/) (docs): a new leader is elected by itself; without a majority, writes stop.
+  - [etcd: failures](https://etcd.io/docs/latest/op-guide/failures/) (docs): a new leader is elected by itself; without a majority, writes stop.
   - [PostgreSQL: failover](https://www.postgresql.org/docs/current/warm-standby-failover.html) (docs): PostgreSQL does not detect a dead primary, and the old one must be told.
 - **DDIA:** chapters 6, 9, 10.
 

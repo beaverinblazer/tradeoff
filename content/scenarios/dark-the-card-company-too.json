@@ -33,7 +33,7 @@
       },
       {
         "source": "aws-availability-dependencies",
-        "for": "What a system can’t work without limits how reliable it can be"
+        "for": "On paper, what a system can’t work without limits how reliable it can be"
       }
     ]
   }

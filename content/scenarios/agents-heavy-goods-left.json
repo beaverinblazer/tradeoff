@@ -41,7 +41,7 @@
       },
       {
         "source": "cognition-multi-agents",
-        "for": "Choices that are made side by side clash"
+        "for": "Choices that are made side by side easily clash"
       }
     ]
   }

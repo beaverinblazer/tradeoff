@@ -27,8 +27,8 @@
         "for": "Check what goes into a memory, and keep people’s memories apart"
       },
       {
-        "source": "gdpr-17",
-        "for": "Stored data about a person can be demanded"
+        "source": "gdpr",
+        "for": "Articles 15 and 16: people can get a copy of what is stored about them, and have what is wrong corrected"
       }
     ],
     "accepted": [

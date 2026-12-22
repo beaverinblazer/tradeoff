@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "aws-lambda-async-errors",
-        "for": "Work that nobody waits for is kept in a queue and tried again for hours"
+        "for": "Work that nobody waits for is kept in a queue, and tried again for hours if there was no room for it"
       }
     ]
   }

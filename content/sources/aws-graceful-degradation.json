@@ -1,7 +1,7 @@
 {
   "id": "aws-graceful-degradation",
   "title": "AWS Well-Architected: Implement graceful degradation",
-  "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html",
+  "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp01.html",
   "kind": "docs",
   "opened": "2026-12-22"
 }

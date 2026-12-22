@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "owasp-automated-threats",
-        "for": "Bots that use a page as it was meant to be used, such as buying up tickets"
+        "for": "Bots that use a page as it was meant to be used, such as buying up what is scarce"
       }
     ]
   }

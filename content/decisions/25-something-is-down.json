@@ -136,7 +136,7 @@
   "sources": [
     {
       "source": "aws-graceful-degradation",
-      "for": "Show the rest when one part is missing, or an older answer, and say so; keep such paths simple and tested"
+      "for": "Show the rest when one part is missing, or an older answer; keep such paths simple and tested"
     },
     {
       "source": "aws-avoiding-fallback",

@@ -23,7 +23,7 @@
       },
       {
         "source": "prometheus-instrumentation",
-        "for": "Numbers can’t be split by customer when there are thousands"
+        "for": "Whoever would split a number into more than a hundred groups should look for another way"
       }
     ]
   }
