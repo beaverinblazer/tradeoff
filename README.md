@@ -147,6 +147,36 @@ version made from the contents of every file, and the list of the files with a h
 The dev server has no worker. To try one, run `./tradeoff build` and `./tradeoff preview`; the browser
 then keeps that build for `localhost:4173` until you clear its site data.
 
+## Reports from learners
+
+A learner can report a wrong or unclear item: a folded “Report a problem” stands under every answered card,
+at each part of an episode, on a decision's page, at each concept note and in an AI session, and on the
+back-up page there is one about the app. It opens an email in their own mail program, which they finish and
+send themselves; without one they copy the address and the text. The email names the item, the kind of screen
+and the app's version, and nothing about the learner. `app/src/report/` has all of it.
+
+**Setting the address.** Reports are off until there is one: the app then says nothing about them, and the
+build says `reports: no address in app/src/report/address.ts`.
+
+1. Make a new mail address for this alone, or a forwarding address that can be switched off. Never a personal
+   one: everybody can read it in the app and in this repository.
+2. Put it between the quotes in `app/src/report/address.ts`, commit it to `main` and deploy (below). The build
+   says where reports go, and stops at something that is not an address.
+3. On the live site, open Back up, then “Report a problem” at its end, and send yourself one.
+
+**Reading a report.** Its `About` line has the item: `card <id>` is `content/scenarios/<id>.json`, and an episode
+or a note is found by its id the same way. The version is the one in the live page's `<meta name="version">`,
+unless the learner still had an older one. Whoever reads reports sees the sender's address: keep it out of
+issues and commits.
+
+**When it gets spam.** First let the mail service filter it: every real report has `Tradeoff:` in its subject,
+though one copied by hand may have only the `About:` line. If that is not enough, make another address, set it
+and deploy, and switch the old one off some weeks later, since an app that was not opened meanwhile still shows
+it. To stop reports altogether, set the address to `''` and deploy.
+
+With `./tradeoff dev` running, the preview pages show it with a made-up address, for example
+<http://localhost:5173/preview/cards.html>.
+
 ## Undoing a bad release
 
 1. Revert the bad commit on `main` (`git revert <commit>`), and deploy. That is an update like any other.

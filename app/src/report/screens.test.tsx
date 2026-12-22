@@ -254,8 +254,7 @@ describe('where a problem can be reported', () => {
 });
 
 describe('a report', () => {
-  const box = () =>
-    screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'The text of the email' });
+  const box = () => screen.getByRole<HTMLTextAreaElement>('textbox', { name: /with this text:$/ });
   const status = () => reports()[0]?.querySelector('[role="status"]')?.textContent;
   const showCard = () => {
     document.head.insertAdjacentHTML('beforeend', '<meta name="version" content="abc123">');
@@ -284,7 +283,7 @@ describe('a report', () => {
 
   it('says that whoever reads it sees the learner’s mail address', () => {
     showCard();
-    expect(reports()[0]?.textContent).toContain('Whoever reads it sees your mail address.');
+    expect(reports()[0]?.textContent).toContain('Whoever reads it sees your mail address');
   });
 
   it('without a mail program, the address and the same text can be copied', async () => {

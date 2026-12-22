@@ -30,34 +30,34 @@ export function ReportProblem({ about }: { about: Reported | undefined }) {
   };
   return (
     <details class="report">
-      <summary>
+      <summary class="ask">
         Report a problem<span class="unseen"> with {about ? nameOf(about) : 'the app'}</span>
       </summary>
-      <p>
-        This opens an email in your mail program. Write what is wrong or unclear, and send it
-        yourself. Whoever reads it sees your mail address. It says what it is about and the app’s
-        version, and nothing about your answers or your progress.
-      </p>
-      <p>
-        <a class="button" href={mailLink(address, letter)}>
-          Open the email
-        </a>
-      </p>
-      <p>
-        If nothing opens, write to <strong>{address}</strong> from where you read your mail, with
-        this text:
-      </p>
-      <label for={id}>The text of the email</label>
-      <textarea id={id} readOnly rows={6} value={letter.text} />
-      <p class="copies">
-        <button type="button" class="button" onClick={() => void copy('address', address)}>
-          Copy the address
-        </button>
-        <button type="button" class="button" onClick={() => void copy('text', letter.text)}>
-          Copy the text
-        </button>
-      </p>
-      <p role="status">{said}</p>
+      <div class="letter">
+        <p>
+          This opens an email in your mail program: write what is wrong or unclear, and send it.
+          Whoever reads it sees your mail address, but nothing about your answers or your progress.
+        </p>
+        <p>
+          <a class="button" href={mailLink(address, letter)}>
+            Open the email
+          </a>
+        </p>
+        <label for={id}>
+          If nothing opens, write to <strong>{address}</strong> from where you read your mail, with
+          this text:
+        </label>
+        <textarea id={id} readOnly rows={5} value={letter.text} />
+        <p class="copies">
+          <button type="button" class="button" onClick={() => void copy('address', address)}>
+            Copy the address
+          </button>
+          <button type="button" class="button" onClick={() => void copy('text', letter.text)}>
+            Copy the text
+          </button>
+        </p>
+        <p role="status">{said}</p>
+      </div>
     </details>
   );
 }

@@ -1,5 +1,7 @@
 /* The way to report a problem. It stands in cards and on pages with looks of their own, so each rule
-   names .report as well and wins over theirs. */
+   names .report as well and wins over theirs. Buttons are the back-up page's. */
+@import '../progress/progress.css';
+
 .report {
   color: var(--muted);
   font-size: var(--text-small);
@@ -7,7 +9,7 @@
 }
 
 /* Not a flex box, which would lose the arrow that says it opens. */
-.report > summary {
+.report .ask {
   width: fit-content;
   min-height: var(--touch);
   padding: 12px 0;
@@ -15,8 +17,14 @@
   cursor: pointer;
 }
 
-.report p {
-  margin: 0 0 var(--space-2);
+.report .letter {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.report .letter p {
+  margin: 0;
 }
 
 .report .button {
@@ -28,15 +36,11 @@
   color: var(--text);
 }
 
-.report label {
-  display: block;
-  margin-bottom: var(--space-1);
-}
-
 .report textarea {
   display: block;
   width: 100%;
-  margin-bottom: var(--space-2);
+  /* All of it in view, where the browser knows how; elsewhere it scrolls. */
+  field-sizing: content;
   border: 1px solid var(--muted);
   border-radius: var(--radius);
   background: var(--surface);
@@ -52,7 +56,7 @@
   gap: var(--space-2);
 }
 
-.report > summary:focus-visible,
+.report .ask:focus-visible,
 .report .button:focus-visible,
 .report textarea:focus-visible {
   outline: 2px solid var(--accent);
