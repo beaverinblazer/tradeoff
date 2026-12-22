@@ -18,7 +18,7 @@ Twelve services now stand behind the gateway. At lunch 15,000 requests a second 
 
 ### 6.2 The stolen phone
 
-At 14:05 a courier in Riga reports a stolen phone, and support closes the account. The thief goes on taking orders until the shift ends at 22:00. While we look for the reason, someone brings another company's report.
+At 14:05 a courier in Riga reports a stolen phone, and support closes the account. The thief goes on taking orders until the shift ends at 22:00.
 
 - **Ladder:** 92, steps 3–4
 - **Exercise (outage):** CircleCI, December 2022. Strangers use keys that customers had stored there. The company's own staff sign in with a password and a second factor, and no password was guessed. How did the intruder get in? *Answer:* malware on one laptop copied a session that was already signed in. *Postmortem:* [CircleCI, 2023](https://circleci.com/blog/jan-4-2023-incident-report/).
@@ -30,7 +30,7 @@ At 14:05 a courier in Riga reports a stolen phone, and support closes the accoun
 Forty couriers got a message: “Your pay is waiting, sign in here.” The page looked exactly like ours, and nine of them typed in their password and the code from their phone. All couriers have a recent phone.
 
 - **Ladder:** 43, steps 1–4
-- **Exercise (fork):** What do we change for couriers: longer passwords, a code by SMS as well, or a key in the phone that only answers our own address? *Answer:* the key in the phone. *Reason:* there is nothing left to type into the wrong page.
+- **Exercise (fork):** What do we change for couriers: a key in the phone instead of the password, a longer password, or a code by SMS as well? *Answer:* the key in the phone. *Reason:* it only answers our own address, so there is nothing left to type into the wrong page.
 - **Diagram:** adds the false page, between the courier and the sign-in.
 - **Notes:** N36
 
@@ -43,12 +43,12 @@ A restaurant in Narva opens its sales report and sees the Friday of a competitor
 - **Diagram:** adds the sales report service and its table.
 - **Notes:** N35
 
-### 6.5 Five times the same line
+### 6.5 Still there on Monday
 
-Cashiers may no longer see customers' phone numbers. The rule was changed the same day in the order service and in the back office. A week later, three other services still show the numbers.
+Cashiers may no longer see customers' phone numbers. On Friday the rule was changed in the order service and in the back office. On Monday three other services still show the numbers.
 
 - **Ladder:** 44, steps 4–5
-- **Exercise (fork):** What do we do so that the next change happens once: check it at the gateway, remind the five teams, or write the rules in one place that all five ask? *Answer:* one place that all five ask. *Reason:* the same rule lives in five copies, and the gateway knows nothing about single fields.
+- **Exercise (fork):** What do we change: check it at the gateway, keep one set of rules that all five ask, or give each service a test for its own copy? *Answer:* one set of rules that all five ask. *Reason:* the same rule lives in five copies, and the gateway knows nothing about single fields.
 - **Diagram:** adds the five services, each with its own copy of the rules.
 - **Notes:** N40
 
@@ -57,16 +57,16 @@ Cashiers may no longer see customers' phone numbers. The rule was changed the sa
 Someone in Tampere owns nine restaurants. The bookkeeper should see two of them, with their orders, invoices and staff, and nothing of the other seven. Today a bookkeeper sees everything the owner sees.
 
 - **Ladder:** 46, steps 1–4
-- **Exercise (fork):** How do we write this down: a new role called “bookkeeper of two”, a rule about the time and the country, or a link between this person and these two restaurants? *Answer:* a link between the person and the two restaurants. *Reason:* the right follows from what belongs to what.
+- **Exercise (fork):** How do we write this down: a role of its own, “bookkeeper of two”, a rule that compares the person's data with the restaurant's, or a link from the person to each of the two? *Answer:* a link from the person to each of the two. *Reason:* the right follows from what belongs to what.
 - **Diagram:** adds the owner, the nine restaurants and the bookkeeper.
 - **Notes:** N38
 
 ### 6.7 The chain's server calls
 
-The pizza chain's server wants to fetch its orders from outside. Before we answer, someone brings a report from a careful company.
+The pizza chain's server wants to fetch its orders from outside. How will we know that it is really theirs?
 
 - **Ladder:** 47, steps 1–2
-- **Exercise (outage):** Cloudflare, November 2023. An intruder reads the company's internal wiki and its bug list. Weeks before, another company, which looked after its sign-ins, had been broken into, and the keys that leaked there were meant to be replaced. How did the intruder get in? *Answer:* with one token and three accounts for programs, which had not been replaced because they were thought to be unused. *Postmortem:* [Cloudflare, 2023](https://blog.cloudflare.com/thanksgiving-2023-security-incident/).
+- **Exercise (outage):** Cloudflare, November 2023. An intruder reads the company's internal wiki and its bug list. Weeks before, another company, which looked after its sign-ins, had been broken into. How did the intruder get in? *Answer:* with one token and three accounts for programs. They had leaked in that break-in, and nobody had replaced them, because they were thought to be unused. *Postmortem:* [Cloudflare, 2023](https://blog.cloudflare.com/thanksgiving-2023-security-incident/).
 - **Diagram:** adds the pizza chain's server, outside.
 - **Notes:** N32
 - **Beside the table:** step 1 is a look back: one small system and one team, as in year 1.
@@ -76,7 +76,7 @@ The pizza chain's server wants to fetch its orders from outside. Before we answe
 The service that makes small photos uses a free library, and last night somebody took that library over. The service sits in the same private network as forty others, and one of those pays the couriers.
 
 - **Ladder:** 47, steps 3–4
-- **Exercise (fork):** What would have kept the photo service away from the pay: a better wall around the network, one password that all services share, or proof from each service of who it is? *Answer:* proof from each service. *Reason:* the intruder is already inside, so being inside may not be enough.
+- **Exercise (fork):** Any of the forty may be next. What do we ask of a service that calls another: that it is inside our network, that it has a short-lived identity of its own, or that it knows the secret key of the service it calls? *Answer:* a short-lived identity of its own. *Reason:* the intruder is already inside, and with forty callers nobody can replace the keys quickly.
 - **Diagram:** adds the photo service and the pay service, in one network.
 - **Notes:** N34, N37
 
@@ -102,19 +102,19 @@ The payment provider is slow today. The phone app tries up to three times when i
 
 ### 7.2 One minute, five hours
 
-On Sunday the network between two rooms failed for a minute. Some services needed an hour to come back, and nobody understands why. A cloud provider once had the same kind of morning.
+On Sunday the network between two rooms failed for a minute. Some services needed an hour to come back, and nobody understands why.
 
 - **Ladder:** 24, steps 3–5
-- **Exercise (outage):** Amazon DynamoDB, September 2015. After a short network fault, more than half of the requests fail for hours, and the team can't even add new machines. What kept it down? *Answer:* the storage servers had all lost their lists at once and asked for them again and again. The lists had grown so long that the answers came too late, and each late answer led to another request. *Postmortem:* [Amazon, 2015](https://aws.amazon.com/message/5467D2/).
+- **Exercise (outage):** Amazon DynamoDB, September 2015. After a short network fault, more than half of the requests fail for hours, and the team can't even add new machines. What kept it down? *Answer:* many storage servers asked at the same moment for the lists of what they keep. The lists had grown so long that the answers came too late, so the servers asked again, and took no requests meanwhile. *Postmortem:* [Amazon, 2015](https://aws.amazon.com/message/5467D2/).
 - **Diagram:** adds the menu service, with its three equal copies.
 - **Notes:** N43
 
 ### 7.3 Half a page
 
-The menu service is down for ten minutes. Restaurants change their menus once or twice a day, and the last menus we saw are still in the app's memory. At the moment every customer gets a white page.
+The menu service is down for ten minutes. Restaurants change their menus once or twice a day. At the moment every customer gets a white page.
 
 - **Ladder:** 25, steps 1–3
-- **Exercise (fork):** What should people see: an error, the page without a menu, or the menu from a few minutes ago with a note that says so? *Answer:* the menu from a few minutes ago. *Reason:* it is nearly always still true. Experts split here: some don't trust a second path that is hardly ever used.
+- **Exercise (fork):** What should people see: the last menu we have, marked as old; an error that says what is wrong; or the page without its menu? *Answer:* the last menu we have. *Reason:* it is nearly always still true. Experts split here: some don't trust a second path that is hardly ever used.
 - **Diagram:** adds the page with its three parts: the menu, “people also ordered” and the payment.
 - **Notes:** N44
 
@@ -123,7 +123,7 @@ The menu service is down for ten minutes. Restaurants change their menus once or
 It is Friday, and the payment provider is down. Somebody remembers a second provider: the contract was signed two years ago, and the last payment went through it a year ago. “Shall we switch over?”
 
 - **Ladder:** 25, steps 4–5
-- **Exercise (fork):** Do we switch now, tell people clearly that paying doesn't work, or take the orders and hope to charge them tomorrow? *Answer:* tell people clearly. *Reason:* nobody knows whether the other path still works, and this is the worst hour to find out.
+- **Exercise (fork):** Do we switch now, take the orders and charge them tomorrow, or tell people clearly that paying doesn't work? *Answer:* tell people clearly. *Reason:* nobody knows whether the other path still works, and this is the worst hour to find out.
 - **Diagram:** adds the second provider.
 - **Notes:** none
 
@@ -138,29 +138,29 @@ Since Monday the search answers slowly. Most of the requests come from thousands
 
 ### 7.6 A year, please
 
-A partner's program has asked for a report over a whole year, eighty times in one minute. The gateway lets every partner make a hundred calls a minute. The database is at its limit, and lunch is getting slow for everyone.
+A partner's program has asked for a report over a whole year, eighty times in one minute. Nobody has broken a rule. The database is at its limit, and lunch is getting slow for everyone.
 
 - **Ladder:** 26, steps 3–4
-- **Exercise (flaw):** Tap the part whose limit was kept and still didn't help. *Answer:* the gateway, which counts calls and not what they cost.
-- **Diagram:** adds the partner and the report service.
+- **Exercise (flaw):** Tap the part where one more limit would have helped. *Answer:* the report service, the only one that knows what a report costs.
+- **Diagram:** adds the partner and the report service. Every part now shows its limit: the edge has one for each address, the gateway 100 calls a minute for each partner, the services have none.
 - **Notes:** N41
 
-### 7.7 Something for everyone
+### 7.7 Eight seconds at noon
 
-It is 12:00, and every machine we have is running. The page that picks dishes for each person takes eight seconds, and people leave after four. Last month, one group saw only the ten best sellers of their city, and it ordered just as much.
+It is 12:00, and every machine we have is running. The page that picks dishes for each person takes eight seconds, and people leave after four. In last month's trial 31 people in 100 ordered when they saw their own picks, 31 when they saw the city's best sellers, and 24 when they saw an empty space.
 
 - **Ladder:** 27, steps 1–4
-- **Exercise (fork):** What do we do for the next hour: let people wait in line, turn half of them away, or show everyone the best sellers? *Answer:* show the best sellers. *Reason:* it costs almost nothing to make, and people order as much.
+- **Exercise (fork):** What do we do for the next hour: let people wait in line, show everyone the best sellers, or turn half of them away? *Answer:* show the best sellers. *Reason:* it costs almost nothing to make, and people order as much.
 - **Diagram:** adds the service that picks dishes.
 - **Notes:** none
 
 ### 7.8 Why did the menus stop?
 
-The payment provider took thirty seconds for each answer. After five minutes no menu opened either, though menus have nothing to do with paying. The order system has 400 workers, and each one does whatever comes next.
+The payment provider took thirty seconds for each answer. After five minutes no menu opened either, though menus have nothing to do with paying.
 
 - **Ladder:** 48, steps 1–4
 - **Exercise (flaw):** Tap the part through which the trouble reached the menus. *Answer:* the 400 workers that all kinds of work share.
-- **Diagram:** adds the workers, between the gateway and everything else.
+- **Diagram:** adds the order system's 400 workers, as one box between the gateway and everything else.
 - **Notes:** none
 - **Beside the table:** step 1, one small city, is a look back to year 1.
 
@@ -183,18 +183,18 @@ The firm we bought has a hundred orders a day, three engineers and an order serv
 - **Diagram:** adds the computer under the desk.
 - **Notes:** N46
 
-### 8.2 The box under the stairs
+### 8.2 Four more for the cluster
 
-The Lisbon firm also bought a route planner, long ago. It wants a whole machine for itself and an old version of the operating system. Our sixty services run on one cluster, and the team that looks after the cluster would like to see everything there.
+Our sixty services run on one cluster, and the team that looks after it would like to see everything there. Four more programs are on its list for this month.
 
 - **Ladder:** 50, step 5
-- **Exercise (fork):** Where does the old planner go: into the cluster, onto a machine of its own, or into functions? *Answer:* a machine of its own. *Reason:* it was made for a system that it doesn't share.
-- **Diagram:** adds the cluster and the old planner.
+- **Exercise (flaw):** Tap the program that we should keep out of the cluster. *Answer:* the route planner from Lisbon, which was made for a whole machine and a system of its own.
+- **Diagram:** adds the cluster and the four programs, each with what it needs: the invoices (an hour each night), the photos (more machines at some times than at others), the search (a disk that keeps its index) and the route planner that came with the firm in Lisbon (every core it finds, and an operating system from 2012).
 - **Notes:** none
 
 ### 8.3 A small change at lunch
 
-On Tuesday a new version took the discounts away in all seven countries, and we noticed after forty minutes. The change was one line long. We are not the first to whom this happened.
+On Tuesday a new version took the discounts away in all seven countries, and we noticed after forty minutes. The change was one line long.
 
 - **Ladder:** 36, steps 1–3
 - **Exercise (outage):** Cloudflare, July 2019. At 13:42 one small rule changes. Minutes later, machines all over the world are fully busy, and a large part of the web shows errors for 27 minutes. No attack is found. What happened? *Answer:* checking some texts against the new rule took enormous work, and it had been sent to every machine at the same moment. *Postmortem:* [Cloudflare, 2019](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/).
@@ -207,16 +207,16 @@ On Tuesday a new version took the discounts away in all seven countries, and we 
 Lisbon gets our order system in place of its own. With a hundred orders a day, a fault that hits one order in fifty would show only twice before evening. If something is wrong, Lisbon wants to be back where it was within a minute.
 
 - **Ladder:** 36, steps 4–5
-- **Exercise (fork):** How does the new version reach Lisbon: one machine after another, to a few customers first, or as a second full system beside the first, with a switch between them? *Answer:* a second full system with a switch. *Reason:* there are too few orders to compare, and the way back must be instant.
+- **Exercise (fork):** How does the new version reach Lisbon: as a second full system with a switch, one machine after another, or to a few customers first? *Answer:* as a second full system with a switch. *Reason:* there are too few orders to compare, and the way back must be instant.
 - **Diagram:** adds Lisbon's own servers.
 - **Notes:** N45
 
 ### 8.5 A few hundred milliseconds
 
-We want to add one small rule to the table of orders. On a copy of the database it took a few hundred milliseconds. Another company was just as sure.
+We want to add one small rule to the table of orders. On a copy of the database it took a few hundred milliseconds. “So nobody will notice,” says somebody.
 
 - **Ladder:** 51, steps 1–4
-- **Exercise (outage):** GoCardless, 2015. A change to a table, tried out before on a copy, starts on the live database. For fifteen seconds every request to the company times out, and then all is well again. What happened? *Answer:* the change waited for a lock behind a slow query, and every other query waited behind the change. *Postmortem:* [GoCardless, 2015](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/).
+- **Exercise (outage):** GoCardless, 2015. A change to two empty tables, which nobody expects to take any time, starts on the live database. For fifteen seconds requests to the company time out, and then all is well again. What happened? *Answer:* the change waited for a lock behind a slow query, and every other query waited behind the change. *Postmortem:* [GoCardless, 2015](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/).
 - **Diagram:** adds the table of orders, which the old and the new version both use.
 - **Notes:** N48
 
@@ -271,16 +271,16 @@ Last night the phone rang twenty times for the person on duty. Twenty times a se
 The kitchen had one portion of soup left, and two people ordered it. Now the screen says −1. The order service reads the number, takes one off and saves the result.
 
 - **Ladder:** 21, steps 1–2
-- **Exercise (fork):** What do we change: read the number twice, let the database take one off in a single step if there is one left, or give each customer a turn? *Answer:* let the database do it in a single step. *Reason:* then nothing can happen between reading and saving.
+- **Exercise (fork):** What do we change: check when saving that nothing has changed, and if so start again; let the database take one off in a single step, if one is left; or hold the row while the service works? *Answer:* a single step. *Reason:* the whole rule fits into it, so nothing can happen in between, and nobody has to wait or start again.
 - **Diagram:** adds the two arrows, read and save, for both customers.
 - **Notes:** N51, N53
 
 ### 9.2 Everyone wants the same bun
 
-A video made one burger famous, and dozens of orders for it arrive in the same second. One of the proposals: each order holds the burger's row until it is saved, for 50 milliseconds, and everyone else waits.
+A video made one burger famous, and dozens of orders for it arrive in the same second. One of the proposals: each order holds the burger's row until it is saved, for 5 milliseconds, and everyone else waits.
 
 - **Ladder:** 21, steps 3–5
-- **Exercise (estimate):** With this proposal, how many orders a second can one burger take at most? *Answer:* 20 (18 to 22).
+- **Exercise (estimate):** With this proposal, how many orders a second can one burger take at most? *Answer:* 200 (180 to 220).
 - **Diagram:** adds the crowd of orders for one row.
 - **Notes:** N54, N55
 
@@ -289,7 +289,7 @@ A video made one burger famous, and dozens of orders for it arrive in the same s
 A customer paid, and then the kitchen closed early. The money is with the card provider, the order is in our database, and the kitchen belongs to another team. No single database holds all three.
 
 - **Ladder:** 22, steps 1–2
-- **Exercise (fork):** Two teams and an outside provider take part, and all of them want to stay independent. Do we put everything into one database, hold all three until everyone says yes, or let each step tell the next, with a way to undo each one? *Answer:* each step tells the next, with a way to undo it. *Reason:* the provider can't join our transaction.
+- **Exercise (fork):** Two teams and an outside provider take part, and all of them want to stay independent. Do we put everything into one database, let each step start the next and be undone if needed, or hold all three until everyone says yes? *Answer:* each step starts the next, and can be undone. *Reason:* the provider can't join our transaction.
 - **Diagram:** adds the card provider and the kitchen service.
 - **Notes:** none
 
@@ -298,13 +298,13 @@ A customer paid, and then the kitchen closed early. The money is with the card p
 Placing an order has grown to six steps, and each one starts the next. A customer calls: “I have paid, and nothing has happened for an hour.” Support asks four teams, and each one says that its step is done.
 
 - **Ladder:** 22, steps 3–5
-- **Exercise (fork):** What do we add: more text in the logs of all six steps, one part that knows the plan and calls each step in turn, or a rule that no step may take longer than a minute? *Answer:* one part that knows the plan. *Reason:* today nobody can see the whole of it.
+- **Exercise (fork):** What do we add: more text in the logs of all six steps, a rule that no step may take longer than a minute, or one part that knows the plan and calls each step? *Answer:* one part that knows the plan. *Reason:* today nobody can see the whole of it.
 - **Diagram:** adds three more steps, each with an arrow to the next.
 - **Notes:** N56
 
 ### 9.5 Pressed once, paid twice
 
-Last night 214 customers paid twice, and all of them say that they pressed once. The phone app had heard nothing for ten seconds and had tried again. Another company's customers had a worse night.
+Last night 214 customers paid twice, and all of them say that they pressed once. The phone app had heard nothing for ten seconds and had tried again.
 
 - **Ladder:** 23, steps 1–3
 - **Exercise (outage):** Twilio, July 2013. Customers' cards are charged again and again, while their balance stays at zero. Every single charge was correct for what the billing system knew. What did it not know? *Answer:* that it had already charged. The store of balances had come back empty after a restart and refused every write, so each payment was taken and never noted. *Postmortem:* [Twilio, 2013](https://www.twilio.com/en-us/blog/company/communications/billing-incident-post-mortem-breakdown-analysis-and-root-cause-html).
@@ -334,7 +334,7 @@ Every night a program works out what each restaurant earned and writes it into a
 There are ten places in the delivery slot at 18:00. Fourteen people chose it and typed in their card number for three minutes, and four of them got an apology at the end.
 
 - **Ladder:** 49, steps 1–4
-- **Exercise (fork):** What do we do with the ten places: check them when the payment arrives, keep a place for some minutes for whoever chose it, or take all fourteen and apologise? *Answer:* keep a place for some minutes. *Reason:* people need time to pay, and a promise broken at the end costs us the customer.
+- **Exercise (fork):** What do we do with the ten places: keep a place for some minutes for whoever chose it, check them when the payment arrives, or take all fourteen and apologise? *Answer:* keep a place for some minutes. *Reason:* people need time to pay, and a promise broken at the end costs us the customer.
 - **Diagram:** adds the slot with its ten places.
 - **Notes:** none
 

@@ -12,7 +12,7 @@ How to read this, and the company's numbers over time: [README](README.md).
 Someone in Berlin searches for “pizza near me” and taps on our result. A window asks them to install an app of seventy megabytes before they may see the menu. Two out of three go back to the search.
 
 - **Ladder:** 53, steps 1–4
-- **Exercise (fork):** What should that tap open: the installed app, a large program that runs in the browser, or a finished page from our server? *Answer:* a finished page from our server. *Reason:* they came to read one menu, and the first second decides.
+- **Exercise (fork):** What should that tap open: the installed app, a finished page from our server, or an app that runs in the browser? *Answer:* a finished page from our server. *Reason:* they came to read one menu, and the first second decides.
 - **Diagram:** adds the search result, with its arrow to our page.
 - **Notes:** N60, N64
 
@@ -21,16 +21,16 @@ Someone in Berlin searches for “pizza near me” and taps on our result. A win
 A courier hands over a dinner in a cellar kitchen and has to confirm it. There is no signal, the button turns grey, and the next dinner gets cold in the bag.
 
 - **Ladder:** 54, steps 1–4
-- **Exercise (fork):** What should the button do down there: wait for a signal, show the address again, or take the confirmation and pass it on later? *Answer:* take it and pass it on later. *Reason:* the dinner has been handed over, whatever the server thinks of it.
+- **Exercise (fork):** What should the button do down there: wait for a signal, show the saved order but change nothing, or take the confirmation and pass it on later? *Answer:* take it and pass it on later. *Reason:* the dinner has been handed over, whatever the server thinks of it.
 - **Diagram:** adds what the courier's phone keeps for itself.
 - **Notes:** N63
 
-### 10.3 Three hundred changes a second
+### 10.3 A hundred changes a second
 
-It is match night. A counter on the office wall shows how many free pizzas are left, and thirty people watch it. When the match begins, it changes 300 times a second. “Tomorrow we put it into the app,” says somebody, “for a million people.”
+It is match night. A counter on the office wall shows how many free pizzas are left, and thirty people watch it. When the match begins, it changes 100 times a second. “Tomorrow we put it into the app,” says somebody, “for a million people.”
 
 - **Ladder:** 55, steps 1–2
-- **Exercise (estimate):** If each change goes to each watcher, how many messages a second would we send tomorrow? *Answer:* about 300 million (250 to 350 million).
+- **Exercise (estimate):** If each change goes to each watcher, how many messages a second would we send tomorrow? *Answer:* about 100 million (80 to 120 million).
 - **Diagram:** adds the counter, with the thirty screens.
 - **Notes:** N61
 
@@ -39,7 +39,7 @@ It is match night. A counter on the office wall shows how many free pizzas are l
 Tomorrow has come. A million people want to see how many free pizzas are left, everyone sees the same number, and nobody minds if it is five seconds old.
 
 - **Ladder:** 55, steps 3–4
-- **Exercise (fork):** How does the number reach them: we send every change to every phone, we send each phone a summary once a second, or the phones fetch one common copy every few seconds? *Answer:* the phones fetch one common copy. *Reason:* the number is the same for all, and a little age does no harm.
+- **Exercise (fork):** How does the number reach them: the phones fetch one common copy every few seconds, we send each phone a summary once a second, or we send every change to every phone? *Answer:* the phones fetch one common copy. *Reason:* the number is the same for all, and a little age does no harm.
 - **Diagram:** replaces the thirty screens with a million phones.
 - **Notes:** N65
 
@@ -48,7 +48,7 @@ Tomorrow has come. A million people want to see how many free pizzas are left, e
 A well-known chef cooks for our app, and the film lasts forty minutes. People watch it on the tram home, and at every tunnel the picture stops. At home on a large screen it looks poor.
 
 - **Ladder:** 56, steps 1–4
-- **Exercise (fork):** How do we offer the film: as one file in the best quality, as one file in a middling quality, or cut into short pieces, each in several qualities? *Answer:* in short pieces, each in several qualities. *Reason:* the connection changes on the way, and then the next piece can change too.
+- **Exercise (fork):** How do we offer the film: as one file in the best quality, as one file in a middling quality, or in short pieces of several qualities? *Answer:* in short pieces of several qualities. *Reason:* the connection changes on the way, and then the next piece can change too.
 - **Diagram:** adds the film, in the file storage, and the viewer on the tram.
 - **Notes:** none
 
@@ -73,10 +73,10 @@ We asked restaurants for large photos of all their dishes, and thousands of them
 
 ### 11.1 Something warm without milk
 
-A customer types “something warm without milk” and gets a warm milk drink. A soup that would have been perfect doesn't have one of these words in its name. We tried a language model on 500 such wishes, and it understood our menus well.
+A customer types “something warm without milk” and gets a warm milk drink. A soup that would have been perfect doesn't have one of these words in its name.
 
 - **Ladder:** 57, steps 1–2
-- **Exercise (fork):** What should this box compare: the words, what the words mean, or how often a dish is ordered? *Answer:* what the words mean. *Reason:* people describe a wish, and the menu calls it something else.
+- **Exercise (fork):** What should this box compare: the words, what the words mean, or how often a dish is ordered? *Answer:* what the words mean. *Reason:* people describe a wish, and the menu calls it something else. A test with 500 such wishes showed that a language model understands our menus.
 - **Diagram:** adds the three languages in which people ask.
 - **Notes:** N66, N70
 
@@ -85,7 +85,7 @@ A customer types “something warm without milk” and gets a warm milk drink. A
 Regulars type “214”, the number of their favourite noodles. Since the last change they get 208 and 241 first, which the search finds “similar”. Wishes in whole sentences work better than ever.
 
 - **Ladder:** 57, steps 3–4
-- **Exercise (fork):** Do we go back to comparing words, tell people to stop typing numbers, or ask in both ways and join the two lists? *Answer:* ask in both ways and join the lists. *Reason:* the same box gets exact numbers and vague wishes, and each way fails at one of them.
+- **Exercise (fork):** Do we go back to comparing words, ask in both ways and join the two lists, or train the model on our own menus? *Answer:* ask in both ways and join the lists. *Reason:* the same box gets exact numbers and vague wishes, and each way fails at one of them.
 - **Diagram:** adds the index of meanings, beside the search box.
 - **Notes:** N68
 
@@ -94,7 +94,7 @@ Regulars type “214”, the number of their favourite noodles. Since the last c
 The app shows the restaurants nearest to you. In year 1 it measured the distance to all 300 and sorted them. The code is still the same, but now there are 30,000 restaurants, and 2,000 people ask each second.
 
 - **Ladder:** 58, steps 1–2
-- **Exercise (estimate):** How many distances does it work out in one second? *Answer:* 60 million (55 to 65 million).
+- **Exercise (estimate):** One processor core works out 5 million distances a second. How many cores do nothing else? *Answer:* 12 (11 to 13), for 60 million distances a second.
 - **Diagram:** adds the map, with the restaurants on it.
 - **Notes:** none
 
@@ -103,7 +103,7 @@ The app shows the restaurants nearest to you. In year 1 it measured the distance
 When an order is ready, we look for the couriers nearby. At the peak there are 80,000 of them, and each one's position is new every second. The table of positions is busy putting its own index in order.
 
 - **Ladder:** 58, steps 3–4
-- **Exercise (fork):** How do we keep the positions: in the same kind of index as the addresses, as a plain list that we measure each time, or under the name of the small square of the map they are in? *Answer:* under the name of the square. *Reason:* a new position is then only one cheap write, and rough is good enough to begin with.
+- **Exercise (fork):** How do we keep the positions: in the same kind of index as the addresses, as a plain list that we measure each time, or under the name of their square on the map? *Answer:* under the name of the square. *Reason:* a new position is then only one cheap write, and rough is good enough to begin with.
 - **Diagram:** adds the couriers' positions to the map.
 - **Notes:** N69
 
@@ -121,7 +121,7 @@ Customers can now follow restaurants. Today a chain with three million followers
 A restaurant in Kraków asks why it is on page four. The list is sorted by distance alone. Yet we know that speed and opening hours matter to people too, and the owner has a right to a clear answer.
 
 - **Ladder:** 59, steps 1–4
-- **Exercise (fork):** What should sort the list: distance alone, a sum of three things whose weights we choose, or a model that learns from what people tap? *Answer:* a sum of three things with weights we choose. *Reason:* we know what matters, and we can explain it.
+- **Exercise (fork):** What should sort the list: distance alone, a score with weights we choose, or a model that learns from what people tap? *Answer:* a score with weights we choose. *Reason:* we know what matters, and we can explain it.
 - **Diagram:** adds the step that puts the results in order.
 - **Notes:** N67
 
@@ -149,17 +149,17 @@ Every write from Johannesburg still goes to the database in the north and back, 
 A voucher is good for one dinner. Someone used the same one in the north and in the south within a second, and both regions said yes. Each of them had a list of vouchers of its own.
 
 - **Ladder:** 16, steps 3–4
-- **Exercise (fork):** Who may cross out a voucher: both regions, any copy that is awake, or one place for all of them? *Answer:* one place for all of them. *Reason:* only one place can see that it was used already.
+- **Exercise (fork):** Who may cross out a voucher: one place for all of them, both regions, or any copy that is awake? *Answer:* one place for all of them. *Reason:* only one place can see that it was used already.
 - **Diagram:** adds the two lists of vouchers.
 - **Notes:** N72
 
 ### 12.3 Eleven dinners
 
-At 03:00 the machine with the northern orders burned out. Its copy in the next building took over, but it was a second behind: eleven people had paid for dinners that nobody knew about. A few milliseconds more for each order would hurt no one.
+At 22:00 the machine with the northern orders burned out. Its copy in the next building took over, but it was a second behind: eleven people had paid for dinners that nobody knew about. The next building is one millisecond away.
 
 - **Ladder:** 17, steps 1–4
-- **Exercise (fork):** What do we change: copy more often, tell the customer “paid” only once the next building has the order too, or make a full copy every night? *Answer:* tell the customer only once the next building has it. *Reason:* whatever we have confirmed must exist in two places.
-- **Diagram:** adds the copy in the next building, which nobody waits for.
+- **Exercise (fork):** What do we change: make a full copy every hour, keep one more copy in the south, or wait for the next building before we say “paid”? *Answer:* wait for the next building. *Reason:* whatever we have confirmed must exist in two places.
+- **Diagram:** adds the copy in the next building.
 - **Notes:** N71, N79
 
 ### 12.4 Where is my order?
@@ -171,13 +171,13 @@ A customer pays, opens “My orders”, and the new order isn't there. Three sec
 - **Diagram:** adds the page “My orders”, with its arrow from the copy.
 - **Notes:** N77
 
-### 12.5 No nuts, please
+### 12.5 Some seconds behind
 
-A customer writes “no nuts” into the notes and orders ten seconds later. The kitchen's screen still shows the old note. The cook doesn't ask again.
+The kitchen's screen shows four things from a copy that is some seconds behind: the photo of the dish, its ratings, the portions left and the customer's note. The order itself checks the portions once more.
 
 - **Ladder:** 18, steps 3–4
-- **Exercise (flaw):** Two things on the kitchen's screen may be some seconds old, and one may not. Tap the arrow that has to change. *Answer:* the arrow from the copy to the allergy note.
-- **Diagram:** adds the kitchen's screen, with the note, the photo of the dish and the number of ratings.
+- **Exercise (flaw):** Tap the arrow that has to change. *Answer:* the arrow from the copy to the customer's note. It may say “no nuts” since ten seconds ago, and the cook doesn't ask again.
+- **Diagram:** adds the kitchen's screen, with an arrow from the copy to each of the four.
 - **Notes:** N76
 
 ### 12.6 A basket for the family
@@ -185,7 +185,7 @@ A customer writes “no nuts” into the notes and orders ten seconds later. The
 A family fills one basket on two phones. On the train both phones lose the signal for a while. One adds a curry, the other a cake, and afterwards only the cake is there.
 
 - **Ladder:** 28, steps 1–3
-- **Exercise (fork):** What should happen when the two phones are back: the later basket wins, both baskets are joined by a rule, or the family is asked? *Answer:* both are joined by a rule. *Reason:* two people added two things, and neither wanted to take the other's away.
+- **Exercise (fork):** What should happen when the two phones are back: both baskets are joined by a rule, the later basket wins, or the family is asked? *Answer:* both are joined by a rule. *Reason:* two people added two things, and neither wanted to take the other's away.
 - **Diagram:** adds the two phones and their basket.
 - **Notes:** N73
 
@@ -194,17 +194,17 @@ A family fills one basket on two phones. On the train both phones lose the signa
 A courier's dot jumps back across the river and forward again. Only the courier's phone writes the position, and every position carries the phone's own time.
 
 - **Ladder:** 28, steps 4–5
-- **Exercise (outage):** Cloudflare, New Year's night 2017. Exactly at midnight, on a few machines around the world, some lookups of names begin to fail. In the program, a length of time that can't be less than zero has become negative. What happened? *Answer:* an extra second was put into the clocks that night, and the program took for granted that a clock never goes back. *Postmortem:* [Cloudflare, 2017](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/).
+- **Exercise (outage):** Cloudflare, New Year's night 2017. Exactly at midnight, on a few machines around the world, some lookups of names begin to fail. The program stops with an error about a number below zero. What happened? *Answer:* an extra second was put into the clocks that night, and the program took for granted that a clock never goes back. *Postmortem:* [Cloudflare, 2017](https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/).
 - **Diagram:** adds the courier's phone, with its arrow to the position.
 - **Notes:** N74, N83
 
 ### 12.8 Forty-three seconds
 
-At 04:00 the leader of the northern orders stops answering. Its nearest copy is in the south and some seconds behind. The person on duty has a finger over the button, and we think of a night at another company.
+At 04:00 the leader of the northern orders stops answering. So does its copy in the next building: a digger has cut the cable to both. The copy that is left is in the south, some seconds behind. The person on duty has a finger over the button.
 
 - **Ladder:** 30, steps 1–2
 - **Exercise (outage):** GitHub, October 2018. The link between two sites is cut for 43 seconds. After that, for more than 24 hours, people see old data and pages that don't fit together. What happened in those 43 seconds? *Answer:* a program made the far copy the new leader, though it did not yet have the last writes, and then both sides had something that the other did not. *Postmortem:* [GitHub, 2018](https://blog.github.com/news-insights/company-news/oct21-post-incident-analysis/).
-- **Diagram:** adds the switch between the leader and the copy, and the person on duty.
+- **Diagram:** adds the copy in the south, the switch and the person on duty.
 - **Notes:** N75, N82
 
 ### 12.9 A minute at most
@@ -229,14 +229,14 @@ The north now has three copies of the orders in three buildings, all of them up 
 
 ### 13.1 The south grows up
 
-Like Tallinn long ago, the south began with one database for everything. Its machine is nearly full of writes, and four out of five of them are couriers' positions. No page and no report ever reads a position together with anything else.
+Like Tallinn long ago, the south began with one database for everything. It has grown fast, and its machine is nearly full of writes.
 
 - **Ladder:** 19, steps 1–2
-- **Exercise (fork):** What do we do in the south: buy the next larger machine, move the positions out, or cut all tables into pieces? *Answer:* move the positions out. *Reason:* most of the writes go with them, and nothing else is joined to them.
-- **Diagram:** adds the positions, the orders and the accounts inside the one database.
+- **Exercise (fork):** What do we do in the south: buy the next larger machine, move the positions out, or cut all tables into pieces? *Answer:* move the positions out. *Reason:* most of the writes go with them, and no page reads them together with anything else.
+- **Diagram:** adds the tables inside the one database, each with its writes a second: the couriers' positions 12,000, the orders 1,500, the accounts 300. The pages have arrows to the tables they read: the map to the positions, “My orders” to the orders and the accounts.
 - **Notes:** none
 
-### 13.2 Months, not years
+### 13.2 The largest machine there is
 
 In the north the orders alone cause 14,000 writes a second at lunch. The largest machine we can sensibly buy takes 20,000. Orders grow by 60% a year.
 
@@ -248,19 +248,19 @@ In the north the orders alone cause 14,000 writes a second at lunch. The largest
 
 ### 13.3 Which drawer?
 
-The northern orders will be spread over sixteen machines. Nearly every page we have asks for the orders of one restaurant: its kitchen screen, its back office, its report. No restaurant has even one order in a thousand.
+The northern orders will be spread over sixteen machines. The pages that read most are the kitchen's screen, the back office and the monthly report. No restaurant has even one order in a thousand.
 
 - **Ladder:** 20, step 1
-- **Exercise (fork):** What decides on which machine an order lies: its day, its own number, or its restaurant? *Answer:* its restaurant. *Reason:* then nearly every question goes to one machine.
+- **Exercise (fork):** What decides on which machine an order lies: its day, its customer, its restaurant, or its own number? *Answer:* its restaurant. *Reason:* all three pages ask about one restaurant, so nearly every question goes to one machine.
 - **Diagram:** adds four of the sixteen machines, and the restaurant's screen.
 - **Notes:** N86
 
 ### 13.4 A fifth of everything
 
-The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing.
+The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing. Each of them takes 2,000 writes a second.
 
 - **Ladder:** 20, steps 2–5
-- **Exercise (fork):** What do we do with this one customer: give it the largest machine there is, spread everybody's orders by chance, or split its orders once more, by place? *Answer:* split its orders once more. *Reason:* no single machine is large enough for it, and the others are fine as they are.
+- **Exercise (fork):** What do we do with this one customer: split its orders once more, by place; give it a machine of its own, like the others; or spread everybody's orders by chance? *Answer:* split its orders once more. *Reason:* a fifth of 14,000 writes a second is more than one machine takes, and the other customers are fine as they are.
 - **Diagram:** adds the pizza chain, all of whose arrows end at one machine.
 - **Notes:** N85
 
@@ -273,12 +273,12 @@ We now sell our ordering software to others. The first customers are two thousan
 - **Diagram:** adds the cafés' ordering software, with three cafés.
 - **Notes:** none
 
-### 13.6 A name on the wrong list
+### 13.6 How long until we are back?
 
-Eighty restaurant groups have joined, and their data is kept further apart than that of the cafés. Now we want to tidy up a small extra program that nobody uses any more, for all of them at once. First we read what such an evening can turn into.
+Eighty restaurant groups have joined. One of them asks before it signs: “If you lose everything of ours, and only ours, how long until we have it back?” We look for somebody who had to find out.
 
 - **Ladder:** 60, steps 3–4
-- **Exercise (outage):** Atlassian, April 2022. Within half an hour, 775 customers lose access to everything they have with the company. It takes up to two weeks until the last ones have their data back. What happened? *Answer:* a script that should have removed one small app got the numbers of whole customers, and removed those. Bringing back some customers out of shared stores was slow work by hand. *Postmortem:* [Atlassian, 2022](https://www.atlassian.com/engineering/post-incident-review-april-2022-outage).
+- **Exercise (outage):** Atlassian, April 2022. Within half an hour, 775 customers lose access to everything they have with the company. It takes up to two weeks until the last ones have their data back. What happened? *Answer:* a script that should have removed one small app got the numbers of whole customers, and removed those. Bringing back some customers out of shared stores was slow work by hand. *Postmortem:* [Atlassian, 2022](https://www.atlassian.com/blog/how-we-build/post-incident-review-april-2022-outage).
 - **Diagram:** adds the restaurant groups, each with a database.
 - **Notes:** none
 - **Beside the table:** three thousand groups (step 3) are a what-if. In the story there are eighty.
@@ -293,7 +293,7 @@ Eighty restaurant groups have joined, and their data is kept further apart than 
 **When:** the second half of year 9. 3.5 million orders a day, 440 in the busiest second.
 **Diagram:** *Dinner time*. It starts with the northern region, the southern region and the customers of both.
 
-### 14.1 Dinner time
+### 14.1 Dark at 18:40
 
 At 18:40 the whole northern region goes dark, and it stays dark for three hours. Hundreds of thousands of dinners are not ordered. The next morning the question is on the table: what do we want next time? A few minutes without orders would be bearable, and so would losing the last seconds.
 
@@ -304,10 +304,10 @@ At 18:40 the whole northern region goes dark, and it stays dark for three hours.
 
 ### 14.2 Both at once
 
-“We have two regions now,” says the plan, “and both will never fail at the same time.” Someone puts a report next to it.
+“We have two regions now,” says the plan, “and both will never fail at the same time.”
 
 - **Ladder:** 35, steps 3–4
-- **Exercise (outage):** Datadog, March 2023. Within minutes the same service fails in five regions, at several cloud providers, on different continents. The regions were built to stand alone. What did they have in common? *Answer:* an automatic update of the operating system, which reached all of them in the same hour and broke the network between their programs. *Postmortem:* [Datadog, 2023](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/).
+- **Exercise (outage):** Datadog, March 2023. Within the hour the same service fails in five regions, at several cloud providers, on different continents. The regions were built to stand alone. What did they have in common? *Answer:* an automatic update of the operating system, which reached all of them between six and seven in the morning and broke the network between their programs. *Postmortem:* [Datadog, 2023](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/).
 - **Diagram:** adds the third region that the plan asks for.
 - **Notes:** none
 
@@ -329,13 +329,13 @@ The monthly bill for running everything has risen from €650,000 to €910,000 
 - **Diagram:** adds the bill, with a part for each box.
 - **Notes:** none
 
-### 14.5 Between the houses
+### 14.5 A third of the bill
 
-A third of the bill is now traffic between the three data centres of one region. Machines are cheap there, and so is storage; what we pay for is every byte that goes from one house to the next. Each server reads each menu from one store, wherever that store stands.
+A third of the bill is now traffic. Our region stands in three buildings: inside a building traffic is free, and from one to the next every byte costs.
 
 - **Ladder:** 63, steps 4–5
-- **Exercise (flaw):** Tap the arrow that costs us most. *Answer:* the arrow from the servers in one house to the menu store in another.
-- **Diagram:** adds the three houses, with the servers in each and the menu store in one.
+- **Exercise (flaw):** Tap the arrow that costs us most. *Answer:* the arrow from the servers in one building to the menu store in another.
+- **Diagram:** adds the three buildings, and on each arrow its traffic in a month: from the servers to the cache in their own building 40,000 terabytes, to the one menu store 14,000, from the orders to their copies 1,000.
 - **Notes:** none
 
 ### AI sessions of unit 14

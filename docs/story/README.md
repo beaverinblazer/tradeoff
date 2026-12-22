@@ -93,6 +93,11 @@ Rules that the outline keeps, and the finished episodes must too:
 
 - No title, story or diagram names the answer of its exercise or of a later step. The company's
   present way of doing something may be one of the options; the story never says that it is right.
+- A wrong option is one that wins in another case, taken from the map where it has one. The right one
+  is not clearly longer than the others, and its place varies: of the 76 forks it is first in 24, second in
+  30, and third in 22.
+- A fact that settles the exercise stands on the diagram, among others of its kind, or in the
+  explanation after the answer. The story doesn't point at it.
 - A real outage is told by its symptoms. The company's name is given, its cause only in the answer.
   “Postmortem” is the report it rests on; all of them were opened on 2026-12-22.
 - One exercise an episode, four ladder steps at most, and three notes at most.
@@ -134,7 +139,7 @@ its new fork comes from outside the map.
 | 5 | 7 | 4 | 18 | 6 | 4 | 1 | 1 | 1 | 2 |
 | 6 | 8 | 5 | 21 | 10 | 4 | 1 | 1 | 2 | 2 |
 | 7 | 8 | 5 | 22 | 4 | 4 | 2 | 1 | 1 | 2 |
-| 8 | 9 | 6 | 26 | 6 | 4 | 0 | 1 | 4 | 2 |
+| 8 | 9 | 6 | 26 | 6 | 3 | 1 | 1 | 4 | 2 |
 | 9 | 8 | 5 | 23 | 9 | 4 | 1 | 1 | 2 | 2 |
 | 10 | 6 | 5 | 20 | 6 | 4 | 1 | 1 | 0 | 2 |
 | 11 | 6 | 4 | 16 | 5 | 4 | 0 | 2 | 0 | 2 |
@@ -147,7 +152,7 @@ its new fork comes from outside the map.
 | 18 | 7 | 5 | 21 | 5 | 5 | 1 | 1 | 0 | 2 |
 | 19 | 3 | 0 | 0 | 0 | 1 | 1 | 1 | 0 | 2 |
 | 20 | 5 | 5 | 19 | 0 | 4 | 1 | 0 | 0 | 2 |
-| **All** | 138 | 87 | 373 | 118 | 77 | 17 | 24 | 20 | 40 |
+| **All** | 138 | 87 | 373 | 118 | 76 | 18 | 24 | 20 | 40 |
 
 The checkpoints come after 45, 91 and 133 of the 138 episodes: a third, two thirds, and everything
 but the closing unit.

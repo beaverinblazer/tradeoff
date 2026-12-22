@@ -12,7 +12,7 @@ How to read this, and the company's numbers over time: [README](README.md).
 You join six weeks before the opening, to lead the design reviews. One of the three engineers puts a drawing with three boxes on the table and asks: “Can we go live with this?”
 
 - **Ladder:** none. This episode teaches the skill: how to run a design review. Read before you meet; ask what it is for and what may never go wrong; find the riskiest assumption; leave the design with its owner; write down what was decided and why.
-- **Exercise (fork):** You have ten minutes. Which question comes first: which language it is written in, how many orders are expected and what may never go wrong, why the drawing has only one server, or whether you may read the code? *Answer:* how many orders, and what may never go wrong. *Reason:* every other answer depends on it.
+- **Exercise (fork):** You have ten minutes. Which question comes first: why there is only one server, who gets the call when it breaks at night, or what may never go wrong and for how many orders? *Answer:* what may never go wrong, and for how many orders. *Reason:* every other answer depends on it.
 - **Diagram:** the three boxes, as drawn.
 - **Notes:** N1, N2
 
@@ -37,7 +37,7 @@ A year later there are 1,600 orders a day, sixteen times as many as at the start
 
 ### 1.4 Cold soup in Kadriorg
 
-Couriers choose their own way, and the soup arrives cold. Three proposals lie on the table: write a route planner, pay a company that offers one, or install a free one on our own server. We plan routes as every delivery company does, and the six of us are busy.
+Couriers choose their own way, and the soup arrives cold. Three proposals lie on the table: write a route planner, pay a company that offers one, or install a free one on our own server. We need routes, and the six of us are busy.
 
 - **Ladder:** 2, steps 1–2
 - **Exercise (fork):** Which of the three, for now? *Answer:* pay for the one on offer. *Reason:* it is needed, but it is not what customers choose us for.
@@ -75,16 +75,16 @@ The page with sales figures broke on Friday evening, and nobody in the office no
 
 ### 1.8 Four nines on paper
 
-Restaurants now take their orders on that page, and the new plan promises 99.99%. On the drawing the page needs the application, the database and a partner's payment system. The partner's contract says 99.9%.
+Restaurants now take their orders on that page, and the new plan promises 99.99%. On the drawing the page needs the application, the database and a partner's payment system.
 
 - **Ladder:** 34, steps 3–4
 - **Exercise (flaw):** Tap the part that makes the promise impossible, however well we work. *Answer:* the partner's payment system.
-- **Diagram:** adds the partner's payment system, which the page waits for.
+- **Diagram:** adds the partner's payment system, which the page waits for. Every part now shows how much of the time it works: the application 99.995%, the database 99.995%, the partner 99.9%.
 - **Notes:** N5
 
 ### AI sessions of unit 1
 
-- After 1.4, **challenge drill**: someone pitches a page for party orders, built from the first day for every city in Europe. You have 90 seconds for your best question. Decision 1.
+- After 1.4, **challenge drill**: someone pitches gift cards, from the first day in every currency of Europe. You have 90 seconds for your best question. Decision 1.
 - After 1.8, **boss fight**: *The plan for Tartu*. Hidden flaws: it is built for a load that nobody has measured (1), it replaces the rented route planner with our own, with nobody to look after it (2), and it promises more than the partner it depends on (34).
 
 ## Unit 2: APIs
@@ -121,16 +121,16 @@ On Monday two things change in the order API: an order can carry a note for the 
 
 ### 2.4 A request from the courier team
 
-The program that hands orders to couriers reads a list from our application, and nobody else does. The two people who look after both programs want to turn the list's format round completely, and they can release both on the same afternoon.
+One list of our application has a single reader: the program that hands orders to couriers. The same two people look after both programs, and they want to turn the list's format round completely.
 
 - **Ladder:** 4, steps 3–4
-- **Exercise (fork):** Do we only add to the old format, offer a second version beside it, or change both programs on that afternoon? *Answer:* change both together. *Reason:* every caller is ours, and all of them can move at once.
+- **Exercise (fork):** Do we only add to the old format, offer a second version beside it, or change both at once? *Answer:* change both at once. *Reason:* every caller is ours, and all of them can move at once.
 - **Diagram:** adds the program that hands orders to couriers.
 - **Notes:** none
 
 ### 2.5 Anything new? Anything new?
 
-The pizza chain's tills ask us every five seconds whether there is a new order. The chain has twelve tills and about 300 orders a day.
+The pizza chain's tills ask us every five seconds, day and night, whether there is a new order. The chain has twelve tills and about 300 orders a day.
 
 - **Ladder:** 5, steps 1–4
 - **Exercise (estimate):** How many times a day do the twelve tills ask? *Answer:* about 200,000 (190,000 to 220,000), for 300 orders.
@@ -159,7 +159,7 @@ In a busy kitchen someone reads down the list of today's orders and turns the pa
 
 ### 3.1 One tired server
 
-The application runs on fifteen servers. Two small programs of ours, one for the couriers and one for messages to customers, call it all day over a few connections that they never close. Three servers sweat, and twelve have nothing to do.
+The application runs on fifteen servers. Two small programs of ours, one for the couriers and one for messages to customers, call it all day over a few connections that they never close. Three servers sweat, and twelve have hardly anything to do.
 
 - **Ladder:** 9, steps 1–2
 - **Exercise (fork):** What should the balancer share out: new connections, single requests in turn, or everything about one restaurant to one server? *Answer:* single requests in turn. *Reason:* a few connections that stay open all day carry all of the calls.
@@ -168,7 +168,7 @@ The application runs on fifteen servers. Two small programs of ours, one for the
 
 ### 3.2 Healthy or not?
 
-Some requests now take fifty times as long as others, and one broken server answers fastest of all. While we argue about who decides that a server is well, someone brings the story of a much larger company.
+Some requests now take fifty times as long as others, and one broken server answers fastest of all. We argue about who decides that a server is well.
 
 - **Ladder:** 9, steps 3–5
 - **Exercise (outage):** Facebook, October 2021. Suddenly nobody in the world can find the company's addresses. Its machines are still running, but many of its own tools don't work either. What happened? *Answer:* a maintenance command cut the links between the data centres, and the name servers, which could no longer reach them, judged themselves ill and took themselves off the internet. *Postmortem:* [Facebook, 2021](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/).
@@ -177,10 +177,10 @@ Some requests now take fifty times as long as others, and one broken server answ
 
 ### 3.3 Slow at three in the morning
 
-The page that lists Tallinn's restaurants takes three seconds. It takes three seconds at three in the morning too, when nobody else is there. For each visit the database reads the whole table of opening hours.
+The page that lists Tallinn's restaurants takes three seconds. It takes three seconds at three in the morning too, when nobody else is there.
 
 - **Ladder:** 6, steps 1–3
-- **Exercise (fork):** What helps first: keeping the finished page for a while, a second copy of the database, or a change inside the database? *Answer:* a change inside the database: an index. *Reason:* one visitor alone is slow, so the crowd is not the cause.
+- **Exercise (fork):** What helps first: an index in the database, keeping the finished page for a while, or a second copy of the database? *Answer:* an index. *Reason:* one visitor alone is slow, so the crowd is not the cause.
 - **Diagram:** adds the page that lists a city's restaurants.
 - **Notes:** none
 
@@ -195,11 +195,11 @@ The page now shows how long each restaurant needed on average this month. To sho
 
 ### 3.5 Photos, baskets and forty zones
 
-A customer in Riga fills a basket, taps once more, and the basket is empty. The drawing shows where three things are kept: photos of dishes, open baskets and the list of our 40 delivery zones.
+Each of our fifteen servers keeps three things to itself: all the photos of dishes, the baskets that customers have begun there, and the list of our 40 delivery zones. A customer's next tap may reach any server.
 
 - **Ladder:** 7, steps 1–4
-- **Exercise (flaw):** Tap the part that explains the empty basket. *Answer:* the baskets, which are kept in the memory of one server.
-- **Diagram:** adds the photos on our servers' disks, the baskets inside server 2 and the zones in the database.
+- **Exercise (flaw):** Tap the one of the three that will go wrong for somebody today. *Answer:* the baskets: the next server has never seen this one.
+- **Diagram:** adds the photos, the baskets and the zones inside each server.
 - **Notes:** none
 
 ### 3.6 The soup that was gone
@@ -207,7 +207,7 @@ A customer in Riga fills a basket, taps once more, and the basket is empty. The 
 Menus are kept ready for five minutes. At 11:58 a restaurant in Riga crosses out its soup, and until 12:03 people go on ordering it. Every change to a menu goes through our own back office.
 
 - **Ladder:** 8, steps 1–2
-- **Exercise (fork):** The restaurant wants the soup gone at once. Do we keep menus for a shorter time, take away the copy at the moment of the change, or give each menu a new name? *Answer:* take away the copy at the moment of the change. *Reason:* we see every change, so nobody has to guess when.
+- **Exercise (fork):** The restaurant wants the soup gone at once. Do we keep menus for a shorter time, give each menu a new name, or take away the copy at the moment of the change? *Answer:* take away the copy at the moment of the change. *Reason:* we see every change, so nobody has to guess when.
 - **Diagram:** adds the copies of menus that all servers use.
 - **Notes:** none
 
@@ -254,7 +254,7 @@ Fourteen new customers all use their voucher for a first order. They share three
 The page of a small café in Turku has eleven dishes. To find them, the database reads the whole table: 400,000 dishes, about 200 bytes each.
 
 - **Ladder:** 11, steps 1–3
-- **Exercise (estimate):** How many megabytes does the database read to show eleven dishes? *Answer:* about 80 (70 to 90).
+- **Exercise (estimate):** The disk reads 1 GB a second. How many such pages a second can it serve at most? *Answer:* about 12 (10 to 14), since each page reads 80 MB.
 - **Diagram:** adds the café's page, with its arrow to the dishes.
 - **Notes:** none
 - **Beside the table:** ten million dishes (step 2) are more than the company ever has: about 3.3 million at the end.
@@ -264,18 +264,18 @@ The page of a small café in Turku has eleven dishes. To find them, the database
 Every new dish waits until somebody has looked at it. All day two people open the list of waiting dishes: about 400 of the 400,000. The list is slow, and many other things are written to this table.
 
 - **Ladder:** 11, steps 4–5
-- **Exercise (fork):** What do we give this list: nothing, an index over the state of all dishes, or an index that holds only the waiting ones? *Answer:* only the waiting ones. *Reason:* the question is always the same and concerns one dish in a thousand.
+- **Exercise (fork):** What do we give this list: an index of the waiting dishes only, an index over the state of all dishes, or nothing? *Answer:* an index of the waiting dishes only. *Reason:* the question is always the same and concerns one dish in a thousand.
 - **Diagram:** adds the list of waiting dishes.
 - **Notes:** none
 - **Beside the table:** stock counts that change thousands of times a second (step 4) are more than the company reaches: about a thousand, in year 9.
 
-### 4.5 The price last Tuesday
+### 4.5 A receipt from last Tuesday
 
-A customer paid €9 last Tuesday. Today the receipt in the app says €11, and the customer is angry. On Wednesday the restaurant raised its price.
+On Tuesday somebody paid for a dinner, and the receipt is in the app. It looks everything up at the moment it is opened: the restaurant's name, the photo of the dish, its price. “Nothing is stored twice,” says the team, and is proud of it.
 
 - **Ladder:** 42, steps 1–4
-- **Exercise (flaw):** Tap the arrow that makes old receipts change. *Answer:* the arrow from the receipt to the dish's price of today.
-- **Diagram:** adds the receipt, with its arrows to the order, the restaurant's name and the dish's price.
+- **Exercise (flaw):** Tap the arrow that will one day bring us a customer who is angry, and right. *Answer:* the arrow from the receipt to the dish's price of today.
+- **Diagram:** adds the receipt, with its arrows to the order, the restaurant's name, the photo and the price.
 - **Notes:** none
 
 ### 4.6 A dot every second
@@ -301,7 +301,7 @@ For three hours on Friday, a pizzeria in Tampere sold its margherita for €0.90
 When a bag is damaged, the courier writes a report, and the database gives it the next number. In a car park under Helsinki there is no signal, so there is no number and no report.
 
 - **Ladder:** 90, steps 1–2
-- **Exercise (outage):** Basecamp, November 2018. In the morning everything turns read-only: for hours people can look at their work, but nobody can save anything new. What happened? *Answer:* a table's ids had reached the largest number that their column can hold. *Postmortem:* [Basecamp, 2018](https://signalvnoise.com/svn3/update-on-basecamp-3-being-stuck-in-read-only-as-of-nov-8-922am-cst/).
+- **Exercise (outage):** Basecamp, November 2018. In the morning everything turns read-only: for hours people can look at their work, but nobody can save anything new. What happened? *Answer:* a table's ids had reached the largest number that their column can hold. *Postmortem:* [Basecamp, 2018](https://signalvnoise.com/svn3/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/).
 - **Diagram:** adds the courier's report, made on the phone, with its photo.
 - **Notes:** N23
 
@@ -338,7 +338,7 @@ When someone orders, the order part calls the kitchen, the couriers, the message
 About once in 50,000 orders, a customer has paid, the order is in our database, and nobody cooks it. Each time, the order part was restarted just after it had saved the order.
 
 - **Ladder:** 13, steps 3–5
-- **Exercise (fork):** What do we change: try the announcement three times, announce the order first and save it afterwards, or write the announcement into the same database in the same step and send it on from there? *Answer:* write it in the same step. *Reason:* then either both are there, or neither is.
+- **Exercise (fork):** What do we change: try the announcement three times, save it together with the order and send it on from there, or announce the order first and save it afterwards? *Answer:* save it together with the order. *Reason:* then either both are there, or neither is.
 - **Diagram:** adds the queue between the order part and the others.
 - **Notes:** N25, N26
 
@@ -365,7 +365,7 @@ There are six teams now, and one release a week. If one team's part is not ready
 At 17:40 every kitchen screen in Finland goes blank. That afternoon another of our teams had renamed one field in the messages about orders. We write all these messages ourselves, and we keep them for a year.
 
 - **Ladder:** 15, steps 1–4
-- **Exercise (fork):** What stops the next blank screen: a rule in the handbook, a description of the messages in the code that every build is checked against, or a separate system that every message must pass? *Answer:* a description in the code. *Reason:* all the writers are ours, so the check can stop the mistake before it is released.
+- **Exercise (fork):** What stops the next blank screen: a rule in the handbook that everyone signs, a description in the code that every build is checked against, or a separate system that every message must pass? *Answer:* a description in the code. *Reason:* all the writers are ours, so the check can stop the mistake before it is released.
 - **Diagram:** adds the message with its fields, between the order service and the kitchen screen.
 - **Notes:** none
 
@@ -374,7 +374,7 @@ At 17:40 every kitchen screen in Finland goes blank. That afternoon another of o
 We are replacing the old program, and today's question is the part that works out couriers' pay: thirty rules, some of which only the old code knows. A wrong sum costs a courier the rent, and working out a sum pays nobody yet.
 
 - **Ladder:** 39, steps 1–3
-- **Exercise (fork):** How does the new part take over: on one Sunday, one city after another, or by working out every sum beside the old one until they agree? *Answer:* beside the old one until they agree. *Reason:* the old sums are right, and working them out twice does no harm.
+- **Exercise (fork):** How does the new part take over: by working beside the old one until the sums agree, on one Sunday, or one city after another? *Answer:* beside the old one until they agree. *Reason:* the old sums are right, and working them out twice does no harm.
 - **Diagram:** adds the gateway, the old program and the pay slips it makes.
 - **Notes:** N27
 
