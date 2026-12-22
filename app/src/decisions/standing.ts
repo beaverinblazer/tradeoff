@@ -1,6 +1,6 @@
 // What of the course a learner may see: which decisions are open, and when the others come.
 import type { Course, Decision, Note } from '@tradeoff/content/schema';
-import type { CourseContent } from '../course.ts';
+import type { Content } from '../content/content.ts';
 import { episodesDone, placesOf } from '../schedule/boxes.ts';
 import type { LocalDay } from '../schedule/days.ts';
 import { deckOf } from '../schedule/deck.ts';
@@ -30,7 +30,7 @@ export interface Standing {
   noteState: (note: Note) => NoteState;
 }
 
-export function standingOf(content: CourseContent, saved: History, today: LocalDay): Standing {
+export function standingOf(content: Content, saved: History, today: LocalDay): Standing {
   const deck = deckOf(content);
   const history = believable(saved, today);
   const places = placesOf(deck, history);

@@ -1,5 +1,6 @@
 // The app with a made-up course of the real size and learners at different points of it, to look at
-// the decisions and the progress screen in the dev server; not part of the build. It saves nothing.
+// the decisions and the progress screen in the dev server; not part of the build. Nothing
+// is saved unless a card is answered on Today.
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { App } from '../src/App.tsx';
@@ -40,18 +41,21 @@ const LEARNERS: Record<string, () => History> = {
     ),
 };
 
-/** A store that was never opened, so nothing reaches the browser's storage. */
+/** A store that is never opened and hears no other tab, which would make it save what it holds. */
 function storeWith(history: History) {
   const store = new ProgressStore();
+  store.close();
   store.state = { ...store.state, ready: true, loaded: true, history };
   return store;
 }
+
+const content = Promise.resolve(course);
 
 function Preview() {
   const [store, setStore] = useState(() => storeWith(upToToday(learnerAfter(3).history)));
   return (
     <>
-      <App key={store.state.history} store={store} content={course} />
+      <App key={store.state.history} store={store} content={content} />
       <footer class="screen">
         {Object.entries(LEARNERS).map(([name, history]) => (
           <button

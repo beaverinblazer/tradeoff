@@ -1,0 +1,62 @@
+// The app on the made-up course, with a button for the next day, in the dev server; not part of the
+// build. It writes to the dev server's own site data.
+import { render } from 'preact';
+import { App } from '../src/App.tsx';
+import { fixtureContent } from '../src/content/fixture.ts';
+import { DATABASE } from '../src/progress/database.ts';
+import { ProgressStore } from '../src/progress/store.ts';
+import '../src/tokens.css';
+import '../src/app.css';
+
+/** How many days this page is ahead of the clock. */
+const KEY = 'preview-days-ahead';
+const ahead = Number(localStorage.getItem(KEY) ?? 0);
+const RealDate = Date;
+globalThis.Date = class extends RealDate {
+  constructor(...given: [] | [string | number | Date]) {
+    if (given.length > 0) {
+      super(...(given as [string]));
+      return;
+    }
+    super();
+    // By the calendar, so that a clock change does not move the hour.
+    this.setDate(this.getDate() + ahead);
+  }
+} as DateConstructor;
+
+const root = document.getElementById('app');
+if (!root) throw new Error('the preview page has no #app');
+const store = new ProgressStore();
+void store.load();
+const content = Promise.resolve(fixtureContent());
+
+const actions: Record<string, () => void> = {
+  'Next day': () => {
+    localStorage.setItem(KEY, String(ahead + 1));
+    location.reload();
+  },
+  'A month later': () => {
+    localStorage.setItem(KEY, String(ahead + 30));
+    location.reload();
+  },
+  'Delete everything': () => {
+    localStorage.clear();
+    indexedDB.deleteDatabase(DATABASE).onsuccess = () => {
+      location.reload();
+    };
+  },
+};
+
+render(
+  <>
+    <App store={store} content={content} />
+    <footer class="screen">
+      {Object.entries(actions).map(([name, act]) => (
+        <button key={name} type="button" onClick={act}>
+          {name}
+        </button>
+      ))}
+    </footer>
+  </>,
+  root,
+);

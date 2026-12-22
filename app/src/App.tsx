@@ -1,6 +1,9 @@
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
-import type { CourseContent } from './course';
+import { CourseGate } from './content/CourseGate';
+import type { Content } from './content/content';
+import { DayRun } from './day/DayRun';
+import { Today } from './day/Today';
 import { Decisions } from './decisions/Decisions';
 import { Growth } from './growth/Growth';
 import { Backup } from './progress/Backup';
@@ -9,26 +12,35 @@ import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
 import { detailFromHash, routeFromHash } from './routes';
 
-function Today() {
-  return (
-    <>
-      <h1>Today</h1>
-      <p class="empty">Your decisions for today will appear here.</p>
-    </>
-  );
-}
-
 interface ScreenProps {
   store: ProgressStore;
-  content: CourseContent;
+  /** The course, once it has loaded; a screen that needs it goes inside a CourseGate. */
+  content: Promise<Content | undefined>;
   /** Which one of the screen's things the address names. */
   detail: string | undefined;
 }
 
 const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
-  today: Today,
-  decisions: Decisions,
-  progress: Growth,
+  today: ({ store, content }) => (
+    <CourseGate content={content} title="Today">
+      {(course) => <Today content={course} store={store} />}
+    </CourseGate>
+  ),
+  day: ({ store, content }) => (
+    <CourseGate content={content} title="Today">
+      {(course) => <DayRun content={course} store={store} />}
+    </CourseGate>
+  ),
+  decisions: ({ store, content, detail }) => (
+    <CourseGate content={content} title="Decisions">
+      {(course) => <Decisions content={course} store={store} detail={detail} />}
+    </CourseGate>
+  ),
+  progress: ({ store, content }) => (
+    <CourseGate content={content} title="Progress">
+      {(course) => <Growth content={course} store={store} />}
+    </CourseGate>
+  ),
   backup: Backup,
 };
 
@@ -48,6 +60,8 @@ function useHash(onChange: () => void): string {
       onChange();
     };
     addEventListener('hashchange', follow);
+    // A screen may have led on before anybody listened.
+    setHash(location.hash);
     return () => {
       removeEventListener('hashchange', follow);
     };

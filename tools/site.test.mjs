@@ -58,6 +58,10 @@ test('a hashed script and stylesheet in assets/ are allowed', () => {
   assert.deepEqual(siteProblems(built, publicDir), []);
 });
 
+test("the deploy's version file is allowed at the top of the build", () => {
+  assert.deepEqual(siteProblems(site({ ...good, 'version.txt': 'abc\n' }), publicDir), []);
+});
+
 test('a stray file anywhere in the build is refused, each by name', () => {
   const strays = [
     '.DS_Store',
@@ -76,4 +80,11 @@ test('a stray file anywhere in the build is refused, each by name', () => {
       stray,
     );
   }
+});
+
+test('made-up content in the app is refused', () => {
+  const built = site({ ...good, 'assets/files-DZnCfw3m.js': 'var a="FIXTURE: a shop"' });
+  assert.deepEqual(siteProblems(built, publicDir), [
+    'assets/files-DZnCfw3m.js holds made-up content, which is only for tests and the dev server',
+  ]);
 });

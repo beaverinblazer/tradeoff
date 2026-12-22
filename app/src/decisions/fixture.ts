@@ -1,7 +1,7 @@
 // FIXTURE: a made-up course of the real one's size, and learners in the middle of it. Its first
 // decision is as full as the fullest one planned. None of it is course content.
-import { type CardKind, Course, Decision, Episode, Note, Source } from '@tradeoff/content/schema';
-import type { CourseContent } from '../course.ts';
+import { Course, Decision, Episode, Note, Scenario, Source } from '@tradeoff/content/schema';
+import type { Content } from '../content/content.ts';
 import { addDays } from '../schedule/days.ts';
 import { deckOf } from '../schedule/deck.ts';
 import { Learner } from '../schedule/fixture.ts';
@@ -332,23 +332,40 @@ const episodes = [
   ...range(3).map((n) => episode(`closing-${n}`, CLOSING, 10 + n)),
 ];
 
-const KINDS: readonly Exclude<CardKind, 'note' | 'compare'>[] = [
-  'fork',
-  'fork',
-  'shift',
-  'ask',
-  'price',
-  'fork',
-  'messy',
-];
-const card = (decision: number, n: number) => ({
-  id: `d-${decision}-${n}`,
-  decision,
-  card: pick(KINDS, n - 1),
-  domain: `domain-${n}`,
-});
+const made = {
+  id: 'fixture',
+  decision: FULLEST,
+  domain: 'domain-1',
+  text: 'FIXTURE: a shop has ten menus, two people and one server.',
+};
+const answer = { answer: 'A', why: 'FIXTURE', cost: 'FIXTURE', whatFlips: 'FIXTURE' };
+const key = { ...answer, runs: ['A', 'A', 'A'], sources: cite(1) };
+const fork = {
+  ...made,
+  card: 'fork',
+  reasons: [
+    { id: 'first', text: 'FIXTURE: the menus are read again and again' },
+    { id: 'second', text: 'FIXTURE: nobody has measured anything' },
+  ],
+  key: { ...key, reason: 'first', decidedBy: ['ten menus'] },
+};
+const messy = {
+  ...made,
+  card: 'messy',
+  constraints: ['ten menus', 'two people', 'one server'],
+  key,
+};
 
-export const course: CourseContent = {
+/** Six forks and a messy case for each decision. */
+const card = (decision: number, n: number) =>
+  Scenario.parse({
+    ...(n === 7 ? messy : fork),
+    id: `d-${decision}-${n}`,
+    decision,
+    domain: `domain-${n}`,
+  });
+
+export const course: Content = {
   course: Course.parse({
     units: UNITS.map((title, i) => ({
       number: i + 1,
@@ -359,6 +376,9 @@ export const course: CourseContent = {
     tests: { weekZero: [], final: ['test-90', 'test-1'] },
   }),
   domains: [],
+  ladders: [],
+  diagrams: [],
+  sessions: [],
   decisions,
   notes,
   sources,

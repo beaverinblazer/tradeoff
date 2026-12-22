@@ -1,6 +1,5 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
-import { emptyCourse } from '../course.ts';
 import { after, course, testCard, upToFinalTest } from '../decisions/fixture.ts';
 import { ProgressStore } from '../progress/store.ts';
 import type { Learner } from '../schedule/fixture.ts';
@@ -56,7 +55,7 @@ describe('how far the course is', () => {
   });
 
   it('says so plainly when there is no course yet', () => {
-    expect(show(after(), emptyCourse)).toContain('There is no course here yet');
+    expect(show(after(), { ...course, episodes: [] })).toContain('There is no course here yet');
   });
 });
 

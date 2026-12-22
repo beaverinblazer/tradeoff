@@ -1,6 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
-import { emptyCourse } from '../course.ts';
 import type { Learner } from '../schedule/fixture.ts';
 import { DecisionsView } from './Decisions.tsx';
 import {
@@ -80,7 +79,9 @@ describe('the list', () => {
   });
 
   it('says so plainly when the course has no decisions yet', () => {
-    expect(show(after(), undefined, emptyCourse)).toContain('There are no decisions here yet.');
+    expect(show(after(), undefined, { ...course, decisions: [] })).toContain(
+      'There are no decisions here yet.',
+    );
   });
 });
 

@@ -1,9 +1,10 @@
 import type { ComponentChildren } from 'preact';
-import type { CourseContent } from '../course.ts';
+import type { Content } from '../content/content.ts';
+import { useToday } from '../day/useDay.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
-import { type LocalDay, localDay } from '../schedule/days.ts';
+import type { LocalDay } from '../schedule/days.ts';
 import { type History, believable } from '../schedule/history.ts';
 import { type SoFar, soFar } from './course.ts';
 import { FORGIVEN, daysLearned, streakOf } from './days.ts';
@@ -108,7 +109,7 @@ function FigureView({ title, about, bars, meaning }: Figure) {
 }
 
 interface GrowthProps {
-  content: CourseContent;
+  content: Content;
   history: History;
   today: LocalDay;
 }
@@ -134,13 +135,14 @@ export function GrowthView({ content, history, today }: GrowthProps) {
   );
 }
 
-export function Growth({ store, content }: { store: ProgressStore; content: CourseContent }) {
+export function Growth({ store, content }: { store: ProgressStore; content: Content }) {
   const { ready, history } = useProgress(store);
+  const today = useToday();
   return (
     <div class="growth">
       <h1>Progress</h1>
       {ready ? (
-        <GrowthView content={content} history={history} today={localDay(new Date())} />
+        <GrowthView content={content} history={history} today={today} />
       ) : (
         <p class="empty">Opening your progress…</p>
       )}

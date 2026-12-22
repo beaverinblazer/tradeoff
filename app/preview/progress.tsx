@@ -2,7 +2,7 @@
 // the dev server; not part of the build. It writes to the dev server's own site data.
 import { render } from 'preact';
 import { App } from '../src/App.tsx';
-import { emptyCourse } from '../src/course.ts';
+import { loadContent } from '../src/content/load.ts';
 import { VERSION } from '../src/progress/log.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
@@ -14,6 +14,7 @@ const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
 const store = new ProgressStore();
 void store.load();
+const content = loadContent();
 
 /** Made-up answers a minute apart, the last one now. */
 const answers = (count: number) => {
@@ -68,7 +69,7 @@ const actions: Record<string, () => void> = {
 
 render(
   <>
-    <App store={store} content={emptyCourse} />
+    <App store={store} content={content} />
     <footer class="screen">
       {Object.entries(actions).map(([name, act]) => (
         <button key={name} type="button" onClick={act}>

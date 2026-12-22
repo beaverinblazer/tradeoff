@@ -206,7 +206,7 @@ export const price = made('price', 'fixture-price', {
   ...place,
   option: 'B',
   choices: [
-    { id: 'again', text: 'Reading old changes again' },
+    { id: 'again', text: 'Going back to last month' },
     { id: 'now', text: 'Knowing at once that the others have it' },
     { id: 'order', text: 'Adding a fifth service later' },
   ],

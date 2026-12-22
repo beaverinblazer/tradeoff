@@ -8,8 +8,9 @@ about a company that grows from one server to millions of users, and AI sessions
 design reviews, teach-backs) that run in the chat app you already have: Claude or ChatGPT.
 No account, no API key; your progress stays in your browser.
 
-Planned home: <https://tradeoffapp.pages.dev>. Status: the app shell is built (a name, a placeholder
-Today screen, the decisions, the progress screen and the back-up page); the content and features follow. The live site is the
+Planned home: <https://tradeoffapp.pages.dev>. Status: the app runs a whole day (reviews, messy
+case, episode, new decisions), has a page for each decision and a progress screen, and keeps and
+backs up progress; the content and the other features follow. The live site is the
 [device test](docs/proofs/README.md#device-test) at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
@@ -61,16 +62,35 @@ build.
 `app/src/cards/` is one component, `Card`, for all seven kinds of card. What a card asks
 (`question.ts`), how it is graded (`grade.ts`) and what it says after the answer (`feedback.ts`) are
 pure functions. Made-up cards to answer: <http://localhost:5173/preview/cards.html>, or one of them
-with its id, as in `cards.html#fixture-ask`.
+with its id, as in `cards.html#fixture-ask`. Under `Card` is `Asked`, the question with its keys,
+focus and feedback; an episode's exercise and its ladder steps are asked through it too.
+
+`app/src/episode/` is the episode screen. `parts.ts` has its parts, questions and grading as pure
+functions; `place.ts` keeps where the learner is in it, in local storage, apart from the log.
+
+`app/src/day/` is Today (`#/today`) and the running day (`#/day`). `day.ts` says, as a pure function,
+what the day holds, how far it is and what comes next; it is worked out again from the log after each
+answer, so nothing about the day itself is saved. `answered.ts` keeps the card whose answer is still on
+the screen, in local storage, for a reload. `sessions.ts` is where the AI sessions plug in:
+which one is due, and its screen. With `./tradeoff dev` running,
+<http://localhost:5173/preview/day.html> is the app on the made-up course, with buttons for the next
+day, a month later and a fresh start.
 
 `app/src/decisions/` is the list of decisions and the page of each, `app/src/growth/` the progress
-screen. Both take the course (`CourseContent` in `app/src/course.ts`), the log and the day; `App`
-hands every screen the same course, which is empty until it is loaded from `content/`. What may be
-seen is decided in `standing.ts`. A made-up course of the real size, with learners at four points of
-it: <http://localhost:5173/preview/course.html#/decisions/1>, and `#/decisions` or `#/progress`.
+screen. Both take the course, the log and the day. What may be seen is decided in `standing.ts`. A
+made-up course of the real size, with learners at four points of it:
+<http://localhost:5173/preview/course.html#/decisions/1>, and `#/decisions` or `#/progress`.
 
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.
+
+`app/src/content/` is the one place the app gets the course from. `loadContent()` fetches it in a
+chunk of its own, after the shell is drawn, and reads every item with its schema. `App` hands the
+promise to each screen; one that needs the course goes inside a `CourseGate`, which says so while it
+loads, when `content/` is still empty and when loading failed. What it gives, a `Content`, is also
+the scheduler's content and the cards' `library`. `fixture.ts` there is a small made-up course that
+passes the content check, for tests and preview pages; the site check refuses a build with any made-up
+text in it.
 
 ## Deploying
 
@@ -83,13 +103,24 @@ CLOUDFLARE_API_TOKEN=...
 CLOUDFLARE_ACCOUNT_ID=...
 ```
 
+To see what would be sent (the commit and the files), with no token and nothing sent:
+
+```bash
+./tradeoff deploy --dry-run
+```
+
 Then, on the owner's word, from the clone:
 
 ```bash
 ./tradeoff deploy
 ```
 
-It runs the checks, then builds the checked-out `main` for itself (never an older build), checks the
-build, and publishes `app/dist` as the `main` branch. It refuses any other branch, an uncommitted
-change and a missing `.env`, and publishes nothing if the build or its check fails. Every worktree
-of the clone reads the same `.env`.
+It runs `./tradeoff check`, builds the checked-out `main` for itself (never an older build), writes
+the commit into the build as `version.txt`, checks the build and publishes `app/dist` as the `main`
+branch. It then asks `https://tradeoffapp.pages.dev/version.txt`, up to ten times, until it serves
+that commit, and fails if it never does: the upload has happened by then, so look at the site.
+
+It sends nothing from another branch, with an uncommitted change, when `main` differs from `main` on
+`origin`, when the checks, the build or its check fail, or without the `.env`. It looks at the
+checkout again just before the upload, so a change made while it was checking and building stops it
+too. A dry run holds the same rules, but needs no `.env`. Every worktree of the clone reads the same `.env`.

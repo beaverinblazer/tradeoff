@@ -1,15 +1,30 @@
-// How wide text is, without a browser to measure it: guesses a little on the wide side.
+// How wide text is, without a browser to measure it: what a phone draws, or a little more.
 
-/** A character's width as a share of the font size, in the semi-bold system fonts. */
-const share = (char: string): number => {
-  if (!/[ -~]/.test(char)) return 1;
-  if (/[ijlI.,:;'|!]/.test(char)) return 0.3;
-  if (/[frt()[\]/ -]/.test(char)) return 0.38;
-  if (/[a-eksvxyzJL]/.test(char)) return 0.59;
-  if (/[wCDGHNOQU&@%]/.test(char)) return 0.78;
-  if (/[mMW]/.test(char)) return 0.94;
-  return 0.66;
+/**
+ * What a browser draws for each character from space to ~, in hundredths of the font size, with
+ * kerning off: the widest of iPhone's font (SF, semi-bold) and Android's (Roboto, semi-bold and
+ * bold), rounded up.
+ */
+// prettier-ignore
+const ASCII = [
+  26, 34, 54, 66, 66, 100, 73, 33, 41, 41, 48, 66, 33, 48, 33, 38, //  !"#$%&'()*+,-./
+  67, 58, 63, 65, 67, 65, 67, 59, 67, 67, 33, 33, 66, 66, 66, 54, // 0123456789:;<=>?
+  92, 71, 68, 73, 74, 61, 59, 75, 77, 30, 58, 69, 58, 89, 76, 78, // @ABCDEFGHIJKLMNO
+  66, 78, 68, 66, 65, 75, 70, 99, 71, 69, 67, 41, 43, 41, 66, 61, // PQRSTUVWXYZ[\]^_
+  50, 58, 64, 58, 64, 59, 39, 63, 62, 27, 27, 58, 28, 91, 61, 61, // `abcdefghijklmno
+  63, 63, 42, 55, 39, 61, 57, 82, 56, 58, 56, 41, 28, 41, 66, // pqrstuvwxyz{|}~
+];
+
+/** The same, for the marks and accented letters that writing in English brings along. */
+// prettier-ignore
+const OTHERS: Readonly<Record<string, number>> = {
+  '‘': 33, '’': 33, '“': 52, '”': 52, '–': 64, '—': 90, '…': 90, '→': 100, '←': 100, '×': 66,
+  '€': 68, '−': 66, '≈': 66, '≤': 66, '≥': 66, é: 59, ó: 61, õ: 61, ä: 58, ö: 61, ü: 61,
 };
+
+/** A character's width as a share of the font size; one not measured counts as a whole one. */
+const share = (char: string): number =>
+  (ASCII[char.charCodeAt(0) - 32] ?? OTHERS[char] ?? 100) / 100;
 
 export const widthOf = (text: string, size: number): number =>
   Array.from(text).reduce((sum, char) => sum + share(char) * size, 0);

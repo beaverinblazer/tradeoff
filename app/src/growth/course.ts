@@ -1,5 +1,5 @@
 // How far the learner is in the course, in numbers and words.
-import type { CourseContent } from '../course.ts';
+import type { Content } from '../content/content.ts';
 import { standingOf } from '../decisions/standing.ts';
 import { episodesDone } from '../schedule/boxes.ts';
 import type { LocalDay } from '../schedule/days.ts';
@@ -17,7 +17,7 @@ export interface SoFar {
   decisions: { open: number; settled: number; all: number };
 }
 
-export function soFar(content: CourseContent, saved: History, today: LocalDay): SoFar {
+export function soFar(content: Content, saved: History, today: LocalDay): SoFar {
   const deck = deckOf(content);
   const done = episodesDone(believable(saved, today));
   const next = deck.episodes.find(({ id }) => !done.has(id));

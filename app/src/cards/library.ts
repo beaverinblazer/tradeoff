@@ -9,7 +9,7 @@ export interface Library {
 }
 
 /** Anything named in the content exists: the content check refuses the rest. */
-function found<T>(item: T | undefined, what: string): T {
+export function found<T>(item: T | undefined, what: string): T {
   if (item === undefined) throw new Error(`the content has no ${what}`);
   return item;
 }
@@ -40,6 +40,10 @@ export const optionOf = (decision: Decision, id: string) =>
     decision.options.find((option) => option.id === id),
     `option ${id} in decision ${decision.number}`,
   );
+
+/** An option as the learner sees it, by its letter: "B. Queue". */
+export const optionNames = (decision: Decision) => (id: string) =>
+  `${id}. ${optionOf(decision, id).name}`;
 
 /** The day a card's fast-moving content was last checked. */
 export const checkedOn = (scenario: Scenario, library: Library): string | undefined =>

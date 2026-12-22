@@ -1,12 +1,13 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/preact';
+import { render as draw } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
-import { emptyCourse } from './course';
 import { course } from './decisions/fixture';
 import { ProgressStore } from './progress/store';
 import { detailFromHash, routeFromHash } from './routes';
 
 const store = new ProgressStore();
+const none = Promise.resolve(undefined);
 
 afterEach(() => {
   cleanup();
@@ -16,14 +17,25 @@ afterEach(() => {
 
 describe('app shell', () => {
   it('shows the name and a Today screen with its heading', () => {
-    render(<App store={store} content={emptyCourse} />);
+    render(<App store={store} content={none} />);
     expect(screen.getByRole('link', { name: 'Tradeoff' })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Today');
   });
 
+  it('follows a screen that leads on before the shell listens', async () => {
+    history.replaceState(null, '', '#/backup');
+    // Drawn without waiting for the shell's effects; then the address changes, with no event left.
+    draw(<App store={store} content={none} />, document.body);
+    history.replaceState(null, '', '#/today');
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Today');
+    });
+    draw(null, document.body);
+  });
+
   it('follows the hash to another screen, from its top, and the focus goes with it', async () => {
     const scroll = vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
-    render(<App store={store} content={emptyCourse} />);
+    render(<App store={store} content={none} />);
     location.hash = '#/backup';
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Back up');
@@ -40,9 +52,11 @@ describe('the address', () => {
     const ready = new ProgressStore();
     ready.state = { ...ready.state, ready: true };
     location.hash = '#/decisions/1';
-    render(<App store={ready} content={course} />);
+    render(<App store={ready} content={Promise.resolve(course)} />);
     const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
-    expect(heading()).toBe('FIXTURE: how do we make reads fast for hot data?');
+    await waitFor(() => {
+      expect(heading()).toBe('FIXTURE: how do we make reads fast for hot data?');
+    });
     location.hash = '#/decisions/2';
     await waitFor(() => {
       expect(heading()).toBe('FIXTURE: one application or several services?');

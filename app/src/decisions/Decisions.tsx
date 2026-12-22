@@ -1,15 +1,16 @@
 import type { Course } from '@tradeoff/content/schema';
-import type { CourseContent } from '../course.ts';
+import type { Content } from '../content/content.ts';
+import { useToday } from '../day/useDay.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
-import { type LocalDay, localDay } from '../schedule/days.ts';
+import type { LocalDay } from '../schedule/days.ts';
 import type { History } from '../schedule/history.ts';
 import { DecisionPage } from './DecisionPage.tsx';
 import { type Listed, standingOf } from './standing.ts';
 import './decisions.css';
 
 interface DecisionsProps {
-  content: CourseContent;
+  content: Content;
   history: History;
   today: LocalDay;
   /** The number of one decision, as the address has it; the list without it. */
@@ -61,7 +62,7 @@ function UnitPart({
   );
 }
 
-function List({ course, listed }: { course: CourseContent['course']; listed: readonly Listed[] }) {
+function List({ course, listed }: { course: Content['course']; listed: readonly Listed[] }) {
   const open = listed.filter(({ isOpen }) => isOpen).length;
   // Where the learner is: the first unit with something still to open.
   const current = listed.find(({ isOpen }) => !isOpen)?.unit;
@@ -117,10 +118,11 @@ export function Decisions({
   ...props
 }: Pick<DecisionsProps, 'content' | 'detail'> & { store: ProgressStore }) {
   const { ready, history } = useProgress(store);
+  const today = useToday();
   return (
     <div class="decisions">
       {ready ? (
-        <DecisionsView {...props} history={history} today={localDay(new Date())} />
+        <DecisionsView {...props} history={history} today={today} />
       ) : (
         <>
           <h1>Decisions</h1>

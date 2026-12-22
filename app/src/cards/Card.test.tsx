@@ -112,7 +112,10 @@ describe('what a card reports', () => {
     tap('radio', 'C. Event log');
     tap('radio', /read again/);
     tap('button', 'Low');
-    expect(onAnswer).toHaveBeenCalledExactlyOnceWith({ result: 'partial', confidence: 'low' });
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith(
+      { result: 'partial', confidence: 'low' },
+      { picks: ['C'], reason: expect.any(String) as string },
+    );
     const planned = { topic: 13, scenario: fork.id, card: 'fork', part: 'review' } as const;
     const [given] = there(onAnswer.mock.calls[0]);
     const { answers } = recordAnswer(emptyHistory(), { ...planned, ...given }, new Date());
