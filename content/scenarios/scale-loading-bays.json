@@ -21,7 +21,7 @@
   "key": {
     "answer": "B",
     "why": "If the two shops stay, the system is full in five months. If they leave, a third of the trucks is gone, but at a quarter more every three months it is back after half a year, and the system is full in about ten. So their answer changes when it is full, not whether. A new design takes eight months, which is too long to wait and see. Ten times today lasts for two and a half years or more.",
-    "cost": "If the two shops leave, much of the new room stands empty for a year longer. And one day the system must be replaced all the same.",
+    "cost": "If the two shops leave, much of the new room stands empty for half a year longer. And one day the system must be replaced all the same.",
     "whatFlips": "If the two shops brought nearly all of the trucks, or a new design took two weeks, their answer in spring would be worth waiting for.",
     "reason": "growth-outweighs",
     "decidedBy": [
