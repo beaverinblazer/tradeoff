@@ -1,0 +1,40 @@
+{
+  "id": "limit-ninety-seconds-each",
+  "card": "fork",
+  "decision": 26,
+  "domain": "platform",
+  "text": "A platform runs its customers’ little programs. There are 500 places, and a program keeps its place until it is done. Every customer may start 5,000 programs a minute. One of them starts 4,000 a minute, which take 50 milliseconds each. Another starts only 300, but each of them waits for a slow bank and takes 90 seconds. Since that one joined, all others have often been told that there is no place free.",
+  "reasons": [
+    {
+      "id": "holds-a-place",
+      "text": "What is short is a place, and one start can keep it for a moment or for a minute and a half"
+    },
+    {
+      "id": "starts-most",
+      "text": "The one who starts 4,000 a minute uses most of it, so the allowed number has to come down"
+    },
+    {
+      "id": "turn-away-early",
+      "text": "The sooner a start is refused, the less it costs, so refuse it before it comes in"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "holds-a-place",
+    "why": "Count places, not starts. 4,000 programs a minute for 50 milliseconds each keep about three places busy. 300 a minute for 90 seconds each keep 450 of the 500. So the quiet one takes nearly everything. No number of starts is fair to both: at 5,000 it stops neither, and at 300 it stops the wrong one. Give each customer a number of programs that may run at the same time.",
+    "cost": "The limit sits deep inside, so a refused program has already come all the way. And somebody has to explain it to the customer.",
+    "whatFlips": "If all programs took about the same time, the number of starts would say the same thing, and it could be counted earlier.",
+    "decidedBy": ["takes 90 seconds", "take 50 milliseconds each"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-throttling",
+        "for": "A no has to be cheap; what is counted should be what is really short"
+      },
+      {
+        "source": "aws-fairness",
+        "for": "Calls that cost more need a limit of their own"
+      }
+    ]
+  }
+}

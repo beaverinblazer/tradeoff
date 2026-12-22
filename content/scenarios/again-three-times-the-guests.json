@@ -1,0 +1,20 @@
+{
+  "id": "again-three-times-the-guests",
+  "card": "shift",
+  "decision": 24,
+  "domain": "stays",
+  "text": "A page asks each host’s calendar service whether a room is free. One question in 500 gets lost on the way. If nothing comes, the page asks once or twice more, with a short pause of random length. The service can answer 3,000 questions a second and gets 1,000.",
+  "option": "B",
+  "newFact": "It is August. Three times as many guests are looking, and the service has been given three times as many servers.",
+  "key": {
+    "answer": "same",
+    "why": "One question in 500 still gets lost, and the service is still a third busy. So a second try helps as often as before and does as little harm. There are three times as many second tries, but also three times as much room for them. What counts is why the answer is missing and whether there is room, not how many people ask.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "Trying again is good for rare, short faults, and makes an overloaded side worse"
+      }
+    ]
+  }
+}

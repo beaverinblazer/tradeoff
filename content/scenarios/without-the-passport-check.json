@@ -1,0 +1,63 @@
+{
+  "id": "without-the-passport-check",
+  "card": "ask",
+  "decision": 25,
+  "domain": "stays",
+  "text": "Before somebody can book a home for the first time, another company compares their passport with their face. “And if that company is down?” – “Then we leave the check out and let people book. The rest of the page works fine.” That is all you are told.",
+  "questions": [
+    {
+      "id": "bad-guest-gets-key",
+      "text": "What happens if somebody books who would have failed the check?",
+      "worth": 3,
+      "why": "If a stranger with a false name gets a key, the check is no extra. It may be the reason why hosts trust the site."
+    },
+    {
+      "id": "check-before-arrival",
+      "text": "Can the check be done later, before the guest gets the key?",
+      "worth": 3,
+      "why": "Then nothing is left out, only moved. Most guests arrive days after they book, and the booking can wait for its check."
+    },
+    {
+      "id": "make-it-fail",
+      "text": "Can somebody bring about that the check doesn’t answer?",
+      "worth": 2,
+      "why": "If so, whoever has a false passport will wait for that hour, or cause it. It matters if the check is really left out."
+    },
+    {
+      "id": "how-often-down",
+      "text": "How often is the other company down, and for how long?",
+      "worth": 1,
+      "why": "It says how much the answer is worth. But whether a stranger gets a key doesn’t depend on it."
+    },
+    {
+      "id": "cheaper-company",
+      "text": "Is there a company that does the check for less?",
+      "worth": 0,
+      "why": "It would be down now and then as well."
+    },
+    {
+      "id": "how-many-first",
+      "text": "How many guests book for the first time each day?",
+      "worth": 0,
+      "why": "A few or many: what one of them could do with the key stays the same."
+    }
+  ],
+  "key": {
+    "why": "“The rest works without it” is right for an extra. A check is something else: when it is missing, the page looks as good as ever, and that is the trouble. So ask what it protects, and whether it can be made up for in time.",
+    "runs": [
+      ["bad-guest-gets-key", "check-before-arrival"],
+      ["bad-guest-gets-key", "check-before-arrival"],
+      ["check-before-arrival", "bad-guest-gets-key"]
+    ],
+    "sources": [
+      {
+        "source": "aws-graceful-degradation",
+        "for": "Show the rest when a part that isn’t needed is missing"
+      },
+      {
+        "source": "azure-circuit-breaker",
+        "for": "While a service is down, answer with an error, an older or default value, or another way, depending on the case"
+      }
+    ]
+  }
+}

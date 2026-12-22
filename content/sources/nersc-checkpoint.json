@@ -1,0 +1,7 @@
+{
+  "id": "nersc-checkpoint",
+  "title": "NERSC: Checkpoint and restart of long jobs",
+  "url": "https://docs.nersc.gov/development/checkpoint-restart/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

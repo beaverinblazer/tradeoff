@@ -1,0 +1,36 @@
+{
+  "id": "count-bucket-of-sixty",
+  "card": "note",
+  "note": "ways-to-count-for-a-limit",
+  "domain": "platform",
+  "text": "On a platform each customer has a bucket for 60 coins. A call takes one coin, and ten new ones drop in every second. A program that has slept all night wakes up and sends 40 calls a second, without a pause.",
+  "choices": [
+    {
+      "id": "first-two-seconds",
+      "text": "All its calls get through for two seconds, and after that about one in four"
+    },
+    {
+      "id": "refused-at-once",
+      "text": "Most of its calls are refused from the first second, because 40 is more than ten"
+    },
+    {
+      "id": "for-six-seconds",
+      "text": "All its calls get through for six seconds, until ten a second have filled 60"
+    }
+  ],
+  "key": {
+    "answer": "first-two-seconds",
+    "why": "Every second 40 coins go out and ten come in, so the bucket loses 30. A full one with 60 is empty after two seconds. From then on there are ten coins a second for 40 calls. If that is too generous for you, make the bucket smaller. The pace has nothing to do with it.",
+    "runs": ["first-two-seconds", "first-two-seconds", "first-two-seconds"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "A bucket that fills at a steady rate and allows a short burst; a limit divided among several servers"
+      },
+      {
+        "source": "azure-throttling",
+        "for": "Counting per fixed minute lets a burst through where two minutes meet; moving windows and buckets; counters on several servers have to agree"
+      }
+    ]
+  }
+}

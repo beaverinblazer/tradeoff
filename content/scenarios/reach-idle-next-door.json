@@ -1,0 +1,37 @@
+{
+  "id": "reach-idle-next-door",
+  "card": "price",
+  "decision": 48,
+  "domain": "energy",
+  "text": "A company with car chargers has ten machines for its bills and ten others for steering the chargers. Since then a big day for one has never slowed down the other. On the first of the month the bills take until the evening, and customers call and ask where theirs is. The machines that steer the chargers are a tenth busy on that day.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "steering-waits",
+      "text": "That the chargers can always be steered, even on the first of the month"
+    },
+    {
+      "id": "room-next-door",
+      "text": "That one kind of work can use the other one’s empty room"
+    },
+    {
+      "id": "bills-twice",
+      "text": "That each bill is made once and not twice"
+    },
+    {
+      "id": "one-team",
+      "text": "That a new version for the bills can go out without the chargers noticing"
+    }
+  ],
+  "key": {
+    "answer": "room-next-door",
+    "why": "Nine machines’ worth of room stands idle next door, and the bills may not have it. With all twenty in one pool they would be done soon after lunch. That is the price of every separation: the peaks can’t be evened out any more. Some let the bills borrow a few machines, which can be taken back at once. It helps, and it is one more thing that can go wrong.",
+    "runs": ["room-next-door", "room-next-door", "room-next-door"],
+    "sources": [
+      {
+        "source": "azure-bulkhead",
+        "for": "A pool for each kind of work or customer keeps one of them from using up all the room, and leaves some of it idle"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "again-four-seconds-for-a-record",
+  "card": "fork",
+  "decision": 24,
+  "domain": "clinics",
+  "text": "A doctor opens a patient’s record, and it comes from one of two equal computers, usually in 40 milliseconds. Three records in 100 take four seconds. It happens on both computers, and each time with other patients: open the same record again, and it is there at once. Both are a fifth busy, and no question has ever got lost. After five seconds without an answer, the program asks anew. A doctor opens 60 records a day.",
+  "reasons": [
+    {
+      "id": "ask-sooner-anew",
+      "text": "After a second without an answer the question is lost, so the program should ask anew much sooner"
+    },
+    {
+      "id": "busy-at-times",
+      "text": "Both computers are too busy at times, and more questions would slow them down further"
+    },
+    {
+      "id": "only-this-time",
+      "text": "It is slow only this once, so the other computer would be done by now"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "only-this-time",
+    "why": "The slowness is neither in the record nor in one of the computers. It is bad luck, and the other one will hardly have it in the same moment: three in 100 times three in 100 is about one in 1,000. So if nothing has come after 100 milliseconds, ask the other one too, and take whichever answers first. That is three more questions in 100, and both computers are a fifth busy. The five seconds never help here: the slow answer comes after four.",
+    "cost": "Three more questions in 100, and one answer in each pair is thrown away.",
+    "whatFlips": "If only the thickest records took four seconds, they would do so on both computers. Then the second question would only be more work.",
+    "decidedBy": ["each time with other patients", "Both are a fifth busy"],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "tail-at-scale",
+        "for": "A second request to another copy after a short wait makes the slowest answers much faster for a few per cent more load, if the slowness isn’t in the request itself"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "arrived-on-a-quiet-line",
+  "card": "note",
+  "note": "what-a-connection-promises",
+  "domain": "logistics",
+  "text": "In a harbour a crane keeps a connection to the office open all day. It speaks only when it moves a container. Nobody has changed any setting. Since two o’clock nothing has come, and the office’s screen says “connected”.",
+  "choices": [
+    {
+      "id": "cannot-tell",
+      "text": "The crane may be standing still, or the line may be cut"
+    },
+    {
+      "id": "line-is-fine",
+      "text": "The line is fine, because a cut would have been noticed at once"
+    },
+    {
+      "id": "crane-is-off",
+      "text": "The crane has been switched off, or it would have said something"
+    }
+  ],
+  "key": {
+    "answer": "cannot-tell",
+    "why": "A connection isn’t a wire that hums. If nobody sends anything, nothing crosses it, and neither side learns that it is cut. By default nobody checks. So let the crane say “still here” twice a minute. Then silence begins to mean something.",
+    "runs": ["cannot-tell", "cannot-tell", "cannot-tell"],
+    "sources": [
+      {
+        "source": "rfc-9293",
+        "for": "What a TCP connection promises: bytes in order and without gaps while it lasts; when it gives up; that checks on a quiet line are optional and off by default"
+      }
+    ]
+  }
+}

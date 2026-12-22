@@ -1,0 +1,36 @@
+{
+  "id": "count-at-the-full-hour",
+  "card": "note",
+  "note": "ways-to-count-for-a-limit",
+  "domain": "public",
+  "text": "400 offices ask a state’s register, each up to 900 times an hour. The count starts again at zero with every full hour. By the last quarter many offices have used it up. Their programs wait until the count starts anew and then carry on at once.",
+  "choices": [
+    {
+      "id": "hundred-a-second",
+      "text": "The register never gets more than 100 questions a second"
+    },
+    {
+      "id": "last-quarter-busy",
+      "text": "The last quarter of each hour is the hardest for the register"
+    },
+    {
+      "id": "full-hour-rush",
+      "text": "At every full hour the register gets far more than the average"
+    }
+  ],
+  "key": {
+    "answer": "full-hour-rush",
+    "why": "400 times 900 is 360,000 an hour, and that is 100 a second. But only on average. All those who were waiting are let go in the same second, so the limit itself makes the rush it was meant to prevent. A count that starts at a different minute for each office would help, or a bucket that fills up slowly.",
+    "runs": ["full-hour-rush", "full-hour-rush", "full-hour-rush"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "A bucket that fills at a steady rate and allows a short burst; a limit divided among several servers"
+      },
+      {
+        "source": "azure-throttling",
+        "for": "Counting per fixed minute lets a burst through where two minutes meet; moving windows and buckets; counters on several servers have to agree"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "one-minute-five-hours",
+  "unit": 7,
+  "place": 2,
+  "title": "One minute, five hours",
+  "story": "On Sunday the network between two of our rooms failed for a minute. One minute, then it was back. Some of our services needed an hour to come back, and nobody understands why. The cable is fine. The machines are fine.\n\n“Perhaps they were offended,” says Marek.\n\nLiis thinks about it for a while and then puts a report on the table. A much larger company once had such a Sunday too.",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Amazon DynamoDB, 20 September 2015. Thousands of companies keep their data in this service. At two on a Sunday morning, the network inside one region is disturbed for a short time, and soon it is well again. But now more than half of all requests to the database fail. The team wants to add machines, and even that doesn’t work. It takes about five hours until everything is as it was. What kept it down?",
+    "choices": [
+      {
+        "id": "copying-back",
+        "text": "Many storage servers had lost data in the disturbance and had to copy it back from the others"
+      },
+      {
+        "id": "asked-again",
+        "text": "Many storage servers asked for their lists at once, got them too late, and asked again"
+      },
+      {
+        "id": "half-the-lines",
+        "text": "Half of the lines had stayed broken unnoticed, so half of the requests never arrived"
+      },
+      {
+        "id": "taken-back",
+        "text": "A new version had gone out that night and had to be taken back, one server after the other"
+      }
+    ],
+    "key": {
+      "answer": "asked-again",
+      "why": "Each storage server needs a list of what it keeps, and gets it from one small service. After the disturbance, many of them asked for theirs in the same moment. Over the months the lists had grown long, so the answers came later than the servers were willing to wait. So they took no requests, and asked again. The small service was so busy with it that nobody could even give it more machines. Only when the team held back the questions for a while was there room to add some. The network had been ill for minutes. The rest of the night was second tries."
+    },
+    "postmortem": "dynamodb-2015"
+  },
+  "ladder": {
+    "decision": 24,
+    "steps": [3, 4, 5]
+  },
+  "notes": ["what-a-connection-promises"]
+}

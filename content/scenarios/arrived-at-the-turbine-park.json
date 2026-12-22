@@ -1,0 +1,36 @@
+{
+  "id": "arrived-at-the-turbine-park",
+  "card": "note",
+  "note": "what-a-connection-promises",
+  "domain": "energy",
+  "text": "A wind turbine sends its reading once an hour. Last night its network software noted that every byte had been confirmed by the other side. In the morning the reading of three o’clock is missing from the database.",
+  "choices": [
+    {
+      "id": "lost-after-all",
+      "text": "The line lost the reading after it had been confirmed"
+    },
+    {
+      "id": "never-reached-program",
+      "text": "The reading reached the machine and got lost before it was stored"
+    },
+    {
+      "id": "turbine-is-wrong",
+      "text": "The note must be wrong, because confirmed bytes are in the database"
+    }
+  ],
+  "key": {
+    "answer": "never-reached-program",
+    "why": "The bytes were confirmed by the other machine, as soon as it had them. The program there still had to read them, understand them and store them, and at three o’clock it may just have been starting anew. If the turbine wants to be sure, the program itself has to answer, after storing: “I have the reading of three o’clock.”",
+    "runs": ["never-reached-program", "never-reached-program", "never-reached-program"],
+    "sources": [
+      {
+        "source": "end-to-end-arguments",
+        "for": "That a message was delivered is not what a program needs to know: only the program at the other end can say that the work is done"
+      },
+      {
+        "source": "rfc-9293",
+        "for": "What a TCP connection promises: bytes in order and without gaps while it lasts; when it gives up; that checks on a quiet line are optional and off by default"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "part-of-it-works",
+  "area": "failure-and-overload",
+  "title": "Part of it works, part of it doesn’t",
+  "text": "One computer usually works or doesn’t. A system of a hundred computers nearly always does both: something in it is broken, slow or cut off, and the rest goes on. And no part of it can see the whole.\nA large calculation can make it easy for itself. If one computer fails, all stop, and they go on from the last state that was saved. A shop can’t say “everybody stop”. So for each part ask beforehand: what do the others do while it is missing?",
+  "decisions": [25],
+  "sources": [
+    {
+      "source": "aws-distributed-challenges",
+      "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+    },
+    {
+      "source": "nersc-checkpoint",
+      "for": "Long calculations save their state from time to time and go on from there after a failure"
+    }
+  ],
+  "ddia": [9]
+}

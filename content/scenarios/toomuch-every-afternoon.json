@@ -1,0 +1,36 @@
+{
+  "id": "toomuch-every-afternoon",
+  "card": "fork",
+  "decision": 27,
+  "domain": "platform",
+  "text": "On a platform for programmers a search looks through all the code of a company. It can do 2,000 searches a second. Every afternoon, for four hours, 3,000 come in. 1,200 of them are from programs that check code by themselves. If one gets no answer within thirty seconds, it stops and comes back at night. The others are people who sit and wait. If the search only looked at the newest files, it could do 4,000 a second, but it would miss four results in ten.",
+  "reasons": [
+    {
+      "id": "new-files-do",
+      "text": "With only the newest files, all 3,000 get an answer, and most of what they look for is there"
+    },
+    {
+      "id": "come-back-anyway",
+      "text": "The programs come back at night anyway, and without them there is room for everyone who waits"
+    },
+    {
+      "id": "night-is-empty",
+      "text": "At night there is so much room that everything left over from the day can be done"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "come-back-anyway",
+    "why": "3,000 less 1,200 are 1,800, and 2,000 can be done. So if the programs hear “not now” straight away, every person gets a full answer. For the programs it changes little: they come back at night. If everything had to wait instead, 1,000 a second would be left over for four hours, about 14 million, and people don’t wait until night. And a search that misses four in ten sends people looking for something that they already have.",
+    "cost": "Checks that were to run in the afternoon run at night, so some mistakes are found half a day later.",
+    "whatFlips": "If all 3,000 were people, nobody would be the obvious one to send away. Then fewer results for everyone would be worth a thought.",
+    "decidedBy": ["it stops and comes back at night", "it would miss four results in ten"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-load-shedding",
+        "for": "Refuse early what is too much, the least important first, and don’t work on what is already too late"
+      }
+    ]
+  }
+}

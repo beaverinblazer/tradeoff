@@ -1,0 +1,7 @@
+{
+  "id": "azure-sharding",
+  "title": "Azure Architecture Center: Sharding pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

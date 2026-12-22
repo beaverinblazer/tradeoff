@@ -1,0 +1,7 @@
+{
+  "id": "azure-circuit-breaker",
+  "title": "Azure Architecture Center: Circuit breaker pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

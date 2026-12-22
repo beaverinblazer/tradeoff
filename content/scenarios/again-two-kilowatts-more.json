@@ -1,0 +1,24 @@
+{
+  "id": "again-two-kilowatts-more",
+  "card": "shift",
+  "decision": 24,
+  "domain": "energy",
+  "text": "A company tells car chargers from afar how fast to charge: “Charge at 11 kilowatts.” If a charger doesn’t confirm within two seconds, it gets the same command again, at most three times. Often it was only the confirmation that got lost. One cable feeds the whole street.",
+  "option": "B",
+  "newFact": "The commands now say: “Charge 2 kilowatts faster than now.” Each has a number, and a charger that gets the same number again only confirms it again.",
+  "key": {
+    "answer": "same",
+    "why": "“2 faster” said three times would be 6, and with a few hundred cars the street’s cable would soon be too thin. But the charger knows the number. It has done this command already, so it changes nothing and only says so once more. So a second try does as little harm as with “Charge at 11”, and helps as often. All tries of one command have to carry the same number, and that is easy to get wrong.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "Trying again is not safe where the call changes something, unless a repeated call has no further effect"
+      },
+      {
+        "source": "aws-distributed-challenges",
+        "for": "When a time limit passes, the caller can’t know whether the work was done"
+      }
+    ]
+  }
+}
