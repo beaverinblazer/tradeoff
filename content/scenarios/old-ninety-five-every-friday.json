@@ -1,0 +1,32 @@
+{
+  "id": "old-ninety-five-every-friday",
+  "card": "note",
+  "note": "models-grow-old",
+  "domain": "community",
+  "text": "A model finds advertising among the posts in an app for clubs. Each Friday the team tests it with the same 1,000 posts from the year before last. Each Friday 95 in 100 are right. But the clubs complain more and more about posts that offer “a small side income”, a kind that nobody knew two years ago.",
+  "choices": [
+    {
+      "id": "old-posts-old-news",
+      "text": "From this number nobody can tell if the model still does well"
+    },
+    {
+      "id": "clubs-exaggerate",
+      "text": "The model is as good as ever, and the clubs notice it more"
+    },
+    {
+      "id": "forgets-slowly",
+      "text": "The model forgets what it has learned, and has to be reminded of it"
+    }
+  ],
+  "key": {
+    "answer": "old-posts-old-news",
+    "why": "The model is the same, and the 1,000 posts are the same, so it’s always 95. That only shows that nothing has broken. What has changed is the advertising, and it isn’t in the test. A model doesn’t forget, it just learns nothing new. Take some posts of last week each time, have somebody mark them, and see what it makes of those.",
+    "runs": ["old-posts-old-news", "old-posts-old-news", "old-posts-old-news"],
+    "sources": [
+      {
+        "source": "google-ml-monitoring",
+        "for": "A model gets worse slowly, as the world moves away from what it learned, or suddenly, when what it is fed changes; count its age, and compare what it sees now with what it learned from"
+      }
+    ]
+  }
+}

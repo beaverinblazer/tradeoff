@@ -1,0 +1,31 @@
+{
+  "id": "run-the-client-with-the-clause",
+  "card": "messy",
+  "decision": 69,
+  "domain": "platform",
+  "text": "300 programmers would like a model that proposes the next lines of code. 140 of them work for one client, whose contract says: no line of our code may reach anybody else. With a provider’s model, people in the trial accepted 34 of 100 proposals, and with one that anybody may run 27. One small enough for their laptops got 9. The provider takes €20 a person each month. Machines for all 300 would cost €9,000 a month. The tools team has time to look after one way, not two. The client’s contract runs for three more years.",
+  "constraints": [
+    "no line of our code may reach anybody else",
+    "accepted 34 of 100 proposals",
+    "with one that anybody may run 27",
+    "has time to look after one way, not two",
+    "One small enough for their laptops got 9"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The clause settles it for 140 people: no provider. For the other 160, the provider’s model would be better and cheaper: 34 instead of 27, for €3,200. But there is time for only one way. So it’s either a good tool for 160 and none for 140, or a fairly good one for all 300. In proposals that are used, 300 people with 27 in 100 get far more out of it than 160 with 34. And a tool that half the house may not use is a quarrel each week about who may work on what. The one on the laptops would keep the clause too, and needs no machines. But with 9 in 100, people soon switch it off.",
+    "cost": "€9,000 a month instead of €3,200, and seven proposals in a hundred less for 160 people.",
+    "whatFlips": "If only ten people worked for that client, the others should have the better one.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      },
+      {
+        "source": "openai-your-data",
+        "for": "What is sent to the API isn’t used for training by default, and is kept for up to 30 days to look for abuse"
+      }
+    ]
+  }
+}

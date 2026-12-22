@@ -1,0 +1,54 @@
+{
+  "decision": 65,
+  "setting": "What the company knows about customers and couriers in the EU. Each step is another use that somebody would like to make of it.",
+  "steps": [
+    {
+      "change": "Customers have given us their addresses for a delivery. Now we want to plan next week’s routes with them.",
+      "best": "A",
+      "why": "It is the same thing one step further: food comes to these doors. Nobody would be surprised, and nothing can happen to anybody because of it. So we may, but not in silence. It belongs on the page that says what we do with addresses, and somebody writes down why it fits.",
+      "youPay": "Saying so openly, and writing down why it fits."
+    },
+    {
+      "change": "A city wants to know how many meals go to each of its large districts.",
+      "best": "C",
+      "why": "The question is about districts, so the answer doesn’t need one address. Totals tell the city all it asked, as long as nobody can be found in them. A district with three orders is left out, and also a second one, or one could subtract.",
+      "youPay": "Less detail, and small numbers that have to be hidden."
+    },
+    {
+      "change": "Now it is about people one by one: offers that are built from what each of them has ordered so far. Whoever says no still gets everything else.",
+      "best": "B",
+      "why": "What somebody eats says a lot: when they are at home, how many they are, sometimes what illness they have. Nobody gave us an address for that. But some will like such offers, and a no costs them nothing. So we ask, and we take the no.",
+      "youPay": "Many will say no, and some change their mind later."
+    },
+    {
+      "change": "The people are our couriers. Their routes would show who has become slower, and we decide who gets which shift.",
+      "best": "D",
+      "why": "They were told that routes are for complaints, and this could cost them their income. Asking doesn’t help: whoever needs our shifts can’t freely say no. An EU law on platform work says of such a yes that it can’t be taken as free (Directive 2024/2831, recital 39). The countries had to bring it into their own law by 2 December 2026.",
+      "youPay": "We don’t learn it."
+    },
+    {
+      "change": "A sauce is being called back, for there may be glass in it. We could look up who ordered it last week, and call them.",
+      "best": "A",
+      "why": "Orders are kept so that people get what they ordered, and that it is safe to eat belongs to that. Everybody in this list would want the call. To ask first would take days, and a total doesn’t eat. It is about single persons, and still it fits. So it isn’t the list of names that decides, but what it does to those on it.",
+      "youPay": "Saying afterwards what we did, and why."
+    }
+  ],
+  "sources": [
+    {
+      "source": "gdpr",
+      "for": "Article 6(4): what to look at before a new use: how close it is to the first one, the context, the kind of data, what it can do to people, and what protects them"
+    },
+    {
+      "source": "anonymisation-opinion",
+      "for": "Totals can be anonymous if nobody can be picked out, linked or worked out from them; making them is itself a use of personal data"
+    },
+    {
+      "source": "nist-de-identifying",
+      "for": "Small numbers in a table can point at a person and are hidden; two tables compared, or a total minus the rest, can bring them back"
+    },
+    {
+      "source": "platform-work-directive",
+      "for": "Recital 39 and Articles 7 to 10: a yes from people who work through a platform can’t be taken as free, and what such programs may record and decide about them has limits; to be national law by 2 December 2026"
+    }
+  ]
+}

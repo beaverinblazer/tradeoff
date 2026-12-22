@@ -1,0 +1,32 @@
+{
+  "id": "box-three-hundred-questions",
+  "note": "where-the-agents-code-runs",
+  "domain": "video",
+  "text": "An agent tidies up the films of a TV station, with commands that it writes itself. Before each one it asks the archivist: “May I?” That is 300 times a day, and by now the yes comes without a look up from the coffee. Now the agent runs in a box. What stays in the box, it may do without asking. Four of five commands do. For the others it still asks, and to look at one properly takes a minute.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "an-hour-is-left",
+      "text": "About an hour of questions is left, and for that somebody can take the time"
+    },
+    {
+      "id": "no-more-questions",
+      "text": "No questions are left, because the box holds everything"
+    },
+    {
+      "id": "less-safe",
+      "text": "It has become less safe, because 240 commands are no longer looked at"
+    }
+  ],
+  "key": {
+    "answer": "an-hour-is-left",
+    "why": "A fifth of 300 is 60, and at a minute each that is an hour a day. Before, it would have been five hours, and so nobody did it. The 240 commands weren’t looked at before either, only answered. Now a wall stands where the yes was, and the look goes to what leaves the box.",
+    "runs": ["an-hour-is-left", "an-hour-is-left", "an-hour-is-left"],
+    "sources": [
+      {
+        "source": "anthropic-sandboxing",
+        "for": "In one firm the box took away most of the questions, and made the work safer"
+      }
+    ]
+  }
+}

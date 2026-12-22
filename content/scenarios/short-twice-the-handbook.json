@@ -1,0 +1,28 @@
+{
+  "id": "short-twice-the-handbook",
+  "card": "shift",
+  "decision": 70,
+  "domain": "documents",
+  "text": "A program for shared documents has a helper that explains the program. With each question it sends the whole handbook along, 25 pages. There are 50,000 questions a month, and the answers are good.",
+  "option": "A",
+  "newFact": "The handbook has grown to 50 pages, and the answers are as good as before. And the provider now takes only half the price for text that is the same from one question to the next.",
+  "key": {
+    "answer": "same",
+    "why": "Twice as many pages, and each for half the price: a question costs what it did before. 50 pages can still be read whole, and nothing has to be found first. If it were 5,000, half the price wouldn’t help, and what stands in the middle would be overlooked. So keep an eye on the size, and leave it as it is.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "anthropic-prompt-caching",
+        "for": "A long beginning that stays the same can be kept ready between calls, and then costs a tenth or less to read again"
+      },
+      {
+        "source": "anthropic-contextual-retrieval",
+        "for": "A small collection, of up to about 500 pages in 2024, can go along whole; a piece cut out of a document may no longer say what it is about"
+      },
+      {
+        "source": "lost-in-the-middle",
+        "for": "Models use a long prompt unevenly, and worst what stands in its middle"
+      }
+    ]
+  }
+}

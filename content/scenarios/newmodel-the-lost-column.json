@@ -1,0 +1,36 @@
+{
+  "id": "newmodel-the-lost-column",
+  "card": "note",
+  "note": "when-the-model-changes",
+  "domain": "documents",
+  "text": "A program has a model turn letters into tables. It calls it by the name that the provider gives to its newest one. Since Thursday, every eighth table has lost a column. Nobody in the team has changed anything. On Monday, 97 of the team’s 100 saved letters came out right, and today, with the same letters, it is 86.",
+  "choices": [
+    {
+      "id": "ask-for-a-version",
+      "text": "The program should call one exact version, and change it only after a test"
+    },
+    {
+      "id": "harder-letters",
+      "text": "The letters have become harder since Thursday, and need better instructions"
+    },
+    {
+      "id": "replace-the-letters",
+      "text": "The saved letters are too old, and have to be replaced by new ones"
+    }
+  ],
+  "key": {
+    "answer": "ask-for-a-version",
+    "why": "The same 100 letters, the same program, and eleven fewer are right. So it can’t be the letters. What is left is the one thing that somebody else can change: which model answers to that name. With an exact version the change would have waited until the team was ready. The saved letters have done just what they are for.",
+    "runs": ["ask-for-a-version", "ask-for-a-version", "ask-for-a-version"],
+    "sources": [
+      {
+        "source": "chatgpt-behavior-changing",
+        "for": "The same hosted model, asked under the same name in March and June 2023, behaved quite differently in some tasks"
+      },
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Keep cases that worked before, and run them on each change, so that you see what has got worse"
+      }
+    ]
+  }
+}

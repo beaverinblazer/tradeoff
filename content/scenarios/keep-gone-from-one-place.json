@@ -1,0 +1,44 @@
+{
+  "id": "keep-gone-from-one-place",
+  "decision": 33,
+  "card": "compare",
+  "cases": [
+    {
+      "domain": "assistant",
+      "text": "A company’s assistant talks to the customers of 200 shops. Each conversation is erased after 30 days, as promised. If something goes wrong, the whole conversation is also written into the list of faults. That list is kept for two years."
+    },
+    {
+      "domain": "clinics",
+      "text": "A patient has moved away and asks a clinic to remove the phone number. It is done the same day. In March, the clinic had given its patients’ numbers to a firm that sends reminders. In May the patient gets one."
+    }
+  ],
+  "choices": [
+    {
+      "id": "a-second-place",
+      "text": "It was taken out in one place, and it still lay in another"
+    },
+    {
+      "id": "outside-firm",
+      "text": "Another firm had got the data, and did with it what it wanted"
+    },
+    {
+      "id": "when-it-breaks",
+      "text": "Something had gone wrong, and so more was written down than usual"
+    },
+    {
+      "id": "asked-for-it",
+      "text": "The person had asked for it, and the answer came too late"
+    }
+  ],
+  "key": {
+    "answer": "a-second-place",
+    "why": "Both kept their word in the place they were thinking of. But data travels: into lists of faults, into exports, to firms that help. So before anybody promises 30 days, somebody has to draw where the data goes. The job then needs the whole drawing, and the firm outside needs a letter that says: this one too.",
+    "runs": ["a-second-place", "a-second-place", "a-second-place"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Articles 5 and 17: no more than the purpose needs and no longer, and that a legal duty to keep something comes before a wish to have it erased"
+      }
+    ]
+  }
+}

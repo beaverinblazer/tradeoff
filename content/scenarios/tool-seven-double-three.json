@@ -1,0 +1,44 @@
+{
+  "id": "tool-seven-double-three",
+  "card": "fork",
+  "decision": 67,
+  "domain": "stays",
+  "text": "On a site for holiday homes, guests and hosts may exchange telephone numbers only after the booking. Until then, whatever looks like one is blacked out, and each message has to arrive at once. 200,000 come in a month, and 2 in 100 have a number in them. A program that looks for rows of digits finds 90 in 100 of these numbers. A language model finds 99, also “oh seven, double three”. In messages without a number, the program blacks out something harmless once in 1,000, and the model once in 100, however the team words its instructions: “two rooms, three nights, four adults”. One guest in ten who gets a number books without the site. One in ten who gets a message with a hole gives up. Nobody has ever marked which messages have a number in them.",
+  "reasons": [
+    {
+      "id": "only-a-model-reads",
+      "text": "“Oh seven, double three” is language, and only a model understands that"
+    },
+    {
+      "id": "holes-weigh-more",
+      "text": "What is blacked out for nothing loses more bookings than the numbers that slip through"
+    },
+    {
+      "id": "learn-the-tricks",
+      "text": "People will think of new tricks, so it needs something that goes on learning"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "holes-weigh-more",
+    "decidedBy": [
+      "2 in 100 have a number in them",
+      "the program blacks out something harmless once in 1,000, and the model once in 100",
+      "One in ten who gets a message with a hole gives up"
+    ],
+    "why": "99 against 90 sounds clear. But only 4,000 messages have a number in them, and 196,000 have none. The program misses 400 numbers and makes 196 holes. The model misses 40 and makes 1,960 holes. One in ten of each is a lost booking: 60 with the program, and 200 with the model. When nearly all messages are harmless, a small mistake with the harmless ones weighs more than a large one with the others. A small model could learn it, but from what? Nobody has marked any messages. What the program finds is worth keeping, for some day it may be a beginning.",
+    "cost": "400 numbers a month slip through, and some guests book without the site.",
+    "whatFlips": "If the model too made a hole only once in 1,000, it would lose about 24 bookings a month, and the program 60.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "nist-ai-risk-framework",
+        "for": "Ways without AI must be weighed when the risk is managed"
+      }
+    ]
+  }
+}

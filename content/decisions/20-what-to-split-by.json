@@ -124,6 +124,10 @@
     {
       "decision": 58,
       "why": "Cells of a map are one thing to split by. That one asks how to find what is near, also when everything lies on one machine."
+    },
+    {
+      "decision": 33,
+      "why": "If data is split by date, a whole month is quickly deleted. That is a pleasant side of a key, and no reason to choose one."
     }
   ],
   "keepInMind": [

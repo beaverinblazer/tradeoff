@@ -100,6 +100,18 @@
     {
       "decision": 44,
       "why": "There, somebody checks if this may be done at all, by a person or by an agent. Here the agent is allowed to, and the question is if it should ask first."
+    },
+    {
+      "decision": 66,
+      "why": "That one asks what a machine may decide about a person. Here it is about what a program does for us without asking."
+    },
+    {
+      "decision": 72,
+      "why": "That one is about what a model says to a person. Here it is about what it does."
+    },
+    {
+      "decision": 76,
+      "why": "There, somebody from outside tries to steer the agent with a text. A limit still holds then, but it doesn’t keep a secret that the agent may read and send."
     }
   ],
   "keepInMind": [

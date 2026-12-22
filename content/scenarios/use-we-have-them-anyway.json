@@ -1,0 +1,63 @@
+{
+  "id": "use-we-have-them-anyway",
+  "decision": 65,
+  "domain": "public",
+  "card": "ask",
+  "text": "“We have everybody’s address anyway,” says a town. “So we can use the list for this too.” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-can-happen",
+      "text": "What is “this”, and what can it do to somebody on the list?",
+      "worth": 3,
+      "why": "A letter about new bins and a visit from an inspector are both “this”. It decides most of all."
+    },
+    {
+      "id": "what-was-said",
+      "text": "What were people told when they gave their address?",
+      "worth": 3,
+      "why": "That is the first use, and everything is measured against it. What was close to it may fit, and what they would never have thought of doesn’t."
+    },
+    {
+      "id": "how-many-or-who",
+      "text": "Would it be enough to know how many live in each street?",
+      "worth": 2,
+      "why": "Often it would, and then no address is needed. But first one has to know what it is for."
+    },
+    {
+      "id": "how-old",
+      "text": "How old are the addresses in the list?",
+      "worth": 1,
+      "why": "Old ones send letters to the wrong door. That matters once it is clear that letters may be sent."
+    },
+    {
+      "id": "which-program",
+      "text": "In which program does the list lie?",
+      "worth": 0,
+      "why": "It can be read or exported from any of them."
+    },
+    {
+      "id": "who-had-the-idea",
+      "text": "Who had the idea?",
+      "worth": 0,
+      "why": "The answer would be the same if somebody else had had it."
+    }
+  ],
+  "key": {
+    "why": "“Anyway” says that it is easy, and nobody had asked that. Two answers settle nearly everything: what people gave it for, and what the new use can do to them. If the two are close and nothing much can happen, tell people and do it.",
+    "runs": [
+      ["what-was-said", "what-can-happen"],
+      ["what-can-happen", "what-was-said"],
+      ["what-was-said", "what-can-happen"]
+    ],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 6(4): what to look at before a new use: how close it is to the first one, the context, the kind of data, what it can do to people, and what protects them"
+      },
+      {
+        "source": "gdpr",
+        "for": "Article 5: data is collected for a stated purpose and not used in a way that doesn’t fit it; statistics with safeguards count as fitting"
+      }
+    ]
+  }
+}

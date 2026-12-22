@@ -1,0 +1,143 @@
+{
+  "number": 68,
+  "unit": 17,
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "question": "Which size of model does this work need?",
+  "options": [
+    {
+      "id": "A",
+      "name": "The largest model",
+      "winsWhen": "We don’t know yet what is possible, only the largest passes our tests, or there is too little to do for a saving to matter.",
+      "costs": "The highest price and the longest wait, for easy questions too.",
+      "givenAwayBy": [
+        "largest model",
+        "most capable model",
+        "strongest model",
+        "frontier model",
+        "flagship"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A small model",
+      "winsWhen": "Our own tests show that it is good enough, and number or speed matters.",
+      "costs": "The rare hard case goes wrong, and testing again whenever something changes.",
+      "givenAwayBy": [
+        "small model",
+        "smaller model",
+        "mini model",
+        "lightweight model",
+        "distilled"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A small one first, and the large one for the hard cases",
+      "winsWhen": "Most cases are easy, we can tell cheaply which are not, and there are enough of them to pay for the sorting.",
+      "costs": "Two models and the check between them, and a longer wait for whoever is passed on.",
+      "givenAwayBy": [
+        "cascade",
+        "router",
+        "escalates",
+        "two-tier",
+        "small one first",
+        "passed on to the large"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What an answer costs",
+      "values": {
+        "A": "The most",
+        "B": "The least",
+        "C": "A little, and now and then the most"
+      }
+    },
+    {
+      "name": "How long people wait",
+      "values": {
+        "A": "The longest",
+        "B": "The shortest",
+        "C": "Short for most, longest for the hard cases"
+      }
+    },
+    {
+      "name": "A hard case",
+      "values": {
+        "A": "As good as it gets",
+        "B": "Often wrong, and it sounds just as sure",
+        "C": "Good, if the check notices it"
+      }
+    },
+    {
+      "name": "What to test again after a change",
+      "values": {
+        "A": "One model",
+        "B": "One model",
+        "C": "Two models and the check"
+      }
+    },
+    {
+      "name": "What you must have first",
+      "values": {
+        "A": "Nothing: it shows what is possible",
+        "B": "Tests of your own",
+        "C": "Tests, and a sign that tells hard from easy"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How does each one do on your own cases?",
+    "What does a wrong answer cost, next to a dearer one?",
+    "How many answers a month, and how quickly?",
+    "Can you tell a hard case, before or after the first try?",
+    "How long may the model think? With many models that is a second dial, beside the size."
+  ],
+  "whatFlips": [
+    "If a small one passes the tests, it takes the place of the largest.",
+    "If the check can no longer tell hard cases from easy ones, go back to one model for all.",
+    "If a small one fails in a part that can be told beforehand, only that part needs the large one."
+  ],
+  "confusedWith": [
+    {
+      "decision": 69,
+      "why": "That one is about where the model runs, and who runs it. Here it is about how large it has to be."
+    }
+  ],
+  "keepInMind": [
+    "Vendors advise two ways to begin: with the largest, to see what is possible, or with a small one, for simple work in great numbers. Either way, your own tests decide where it ends.",
+    "Count what a wrong answer costs too. The price of the model is often the smaller of the two.",
+    "Names and prices change every few months. The tests stay, and tell you if the next one is good enough."
+  ],
+  "lens": {
+    "questions": [
+      "Which cases did you test with, and where do they come from?",
+      "What does it cost when it is wrong?",
+      "What does the small one do when it doesn’t know?",
+      "When was this last tried with a newer model?"
+    ],
+    "warningSigns": [
+      "The model was chosen from a published ranking.",
+      "The largest does everything, and nobody has tried another one.",
+      "There is a check between two models, and nobody has counted what it lets through.",
+      "The saving was worked out without the wrong answers."
+    ],
+    "strongAnswer": "“We took 400 real questions and marked what a good answer is. The small one got 96 right and the large one 98, and a wrong one costs us a mail. So we take the small one. The 400 run again whenever a model or a prompt changes.”"
+  },
+  "sources": [
+    {
+      "source": "openai-agents-guide",
+      "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+    },
+    {
+      "source": "anthropic-choosing-a-model",
+      "for": "Beginning with a fast, cheap model and moving up only for proven gaps is as sound a way as beginning with the most capable; tests of your own matter most"
+    },
+    {
+      "source": "frugal-gpt",
+      "for": "Asking a cheap model first can save much; learning when to pass a question on needs examples with a right answer that are like the real questions"
+    }
+  ]
+}

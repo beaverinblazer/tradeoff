@@ -1,0 +1,34 @@
+{
+  "id": "decide-the-money-for-rent",
+  "decision": 66,
+  "domain": "public",
+  "card": "messy",
+  "text": "An office pays 60,000 households money for their rent. Each month a program marks 500 of them as probably wrong. It is mistaken in 80 of these, equally often for all groups of people. A clerk then has 25 minutes with the whole file and decides if the money stops. In a test with made-up cases, the clerks noticed one in three of the program’s mistakes. Whoever loses the money wrongly gets it back after six weeks. In place of the program, there could be two rules that everybody can read. They would mark 350, and be mistaken in 30. €40,000 a month would then be paid out that shouldn’t be.",
+  "constraints": [
+    "It is mistaken in 80 of these",
+    "A clerk then has 25 minutes with the whole file",
+    "the clerks noticed one in three of the program’s mistakes",
+    "€40,000 a month would then be paid out"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The program finds more: 420 cases a month in which the money really shouldn’t flow, against 320 with the rules. That is worth €40,000. But it also marks 80 households by mistake, and the clerks, with the whole file and 25 minutes, find one mistake in three. So 53 households a month go without rent money for six weeks, for nothing. With the rules and the same clerks it would be 20. A city can carry €40,000 more easily than 33 households can carry six weeks. And whoever gets a letter can read for themselves which rule it was, and object on the same day. To put a person behind the program was a good idea. The test shows that here it holds back too little.",
+    "cost": "€40,000 a month that is paid out wrongly, and rules that some will learn to get round.",
+    "whatFlips": "If the clerks found nine mistakes in ten, 8 households would be hit with the program and 3 with the rules. Then the €40,000 would speak for the program, with a person who decides.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 22: a serious decision may be left to a program alone only where a contract needs it, with a clear yes, or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      },
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      },
+      {
+        "source": "flaws-of-human-oversight",
+        "for": "A review of 41 policies: the evidence suggests that people can’t do the watching that is expected of them, and that the rule gives a false sense of security"
+      }
+    ]
+  }
+}

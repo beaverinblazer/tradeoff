@@ -1,0 +1,56 @@
+{
+  "decision": 70,
+  "setting": "A helper that answers the questions of our restaurants.",
+  "steps": [
+    {
+      "change": "It doesn’t know our refund rules, which are three pages long.",
+      "best": "A",
+      "why": "Three pages fit into every question, and then nothing can be overlooked by a search. If a rule changes, somebody changes the text, and the next answer is right. Training would teach it the rules of today, and it would mix them up with those of tomorrow.",
+      "youPay": "Three pages sent along with every question."
+    },
+    {
+      "change": "It also has to know the house rules of 40,000 restaurants.",
+      "best": "B",
+      "why": "Those are tens of thousands of pages, and no question needs more than two of them. So our program looks up the page of the restaurant that is asking, and sends it along. The search is a new place where something can go wrong: if the page isn’t found, the model answers all the same.",
+      "youPay": "A search that can miss the right page."
+    },
+    {
+      "change": "The facts are right now. Trained on 2,000 disputes that our support team has decided, it also judges as the team does. In May the provider switches this model off. The next one again decides one dispute in four in another way, also with similar cases beside it. It can be trained too.",
+      "best": "C",
+      "why": "It is the old trouble with a new model. No fact is missing, so there is nothing to look up. Similar cases beside the question were tried again, and that was right: one day they may be enough. This time they aren’t. The 2,000 decided disputes are still there, and some newer ones. So train the next model on them, while the old one still answers, and compare the two with disputes that were kept back. The habit belongs to us, and the model is only borrowed.",
+      "youPay": "Training again when the model changes."
+    },
+    {
+      "change": "Next it gets the opening hours wrong. They change every day somewhere.",
+      "best": "B",
+      "why": "That is a fact again, and one that is old tomorrow. A model that has learned opening hours would tell last month’s, and sound sure. They are in our database, by the number of the restaurant. That is the most reliable kind of looking up: it finds the right line or none.",
+      "youPay": "A search that can miss, or a line that somebody forgot to change."
+    }
+  ],
+  "sources": [
+    {
+      "source": "openai-llm-accuracy",
+      "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+    },
+    {
+      "source": "retrieval-augmented-generation",
+      "for": "Text that is looked up made answers more factual than the model’s memory alone, and it can be kept up to date"
+    },
+    {
+      "source": "lost-in-the-middle",
+      "for": "Models use a long prompt unevenly, and worst what stands in its middle"
+    },
+    {
+      "source": "fine-tuning-new-knowledge",
+      "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+    },
+    {
+      "source": "google-model-tuning",
+      "for": "Begin with the prompt; train on a hundred to some thousands of good examples when a task is unusual and prompting isn’t enough"
+    },
+    {
+      "source": "openai-deprecations",
+      "for": "A trained model ends with the model it is based on"
+    }
+  ]
+}

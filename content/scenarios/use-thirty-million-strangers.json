@@ -1,0 +1,43 @@
+{
+  "id": "use-thirty-million-strangers",
+  "decision": 65,
+  "domain": "community",
+  "card": "fork",
+  "text": "Whoever joins an app for clubs can let it look into the address book of their phone, to see which friends are there already. 900,000 members did. Since then, 30 million numbers of other people lie in the app, with names such as “Mum”, “Kati plumber” or “don’t pick up”. Most of them have never heard of it. The team would like to write to all of them: “Kristjan is here already. Would you like to come too?” About one in 40 would join, and each member brings €2 a year. “It’s only a question,” says the team, “and everybody can say no.”",
+  "reasons": [
+    {
+      "id": "question-is-the-use",
+      "text": "To put the question to them, one has to use their numbers first"
+    },
+    {
+      "id": "can-say-no",
+      "text": "Everybody can say no, and whoever does so isn’t written to again"
+    },
+    {
+      "id": "new-members",
+      "text": "New members would be a gain, also for the clubs that have too few of them today"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "question-is-the-use",
+    "why": "Asking first is right where people have given us something. These people have given the app nothing. Their friends did, and it wasn’t theirs to give. So the question would come too late: by the time somebody says no, their number has been used and the friend named. €1.5 million a year don’t change that. What works: the app helps Kristjan to write the invitation, and Kristjan sends it, from one friend to another. For that the app needs no numbers at all, and the 30 million can go.",
+    "cost": "750,000 members, or at least that quick way to get them.",
+    "whatFlips": "If the 30 million had left their numbers themselves, to hear when friends join, writing to them would be what they gave them for.",
+    "decidedBy": [
+      "30 million numbers of other people lie in the app",
+      "Most of them have never heard of it"
+    ],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 6(4): what to look at before a new use: how close it is to the first one, the context, the kind of data, what it can do to people, and what protects them"
+      },
+      {
+        "source": "edpb-consent",
+        "for": "A yes is free only if a no has no bad consequences; for staff that is rarely so"
+      }
+    ]
+  }
+}

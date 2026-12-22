@@ -1,0 +1,44 @@
+{
+  "id": "memory-what-is-a-kilowatt-hour",
+  "card": "fork",
+  "decision": 77,
+  "domain": "energy",
+  "text": "On a page about saving electricity, people send a photo of their bill, from any company in the country, and ask what the numbers mean. An assistant explains it to them. After eight minutes or so they understand, and leave. The page has 50,000 visitors a month, and of a hundred, twelve come back within a year, nearly always with a new bill. “If it knew that they heat with wood, they wouldn’t have to say so again,” says a programmer. That takes each of them a minute. In a trial, a note in the visitor’s own browser was nearly always gone by the next bill. To sign in takes a minute too: 8 in 100 did, and one in four of those came back within the year, once. Whoever stores something about visitors must be able to show it to them and delete it.",
+  "reasons": [
+    {
+      "id": "eight-minutes",
+      "text": "After eight minutes the matter is settled, and 88 don’t come back"
+    },
+    {
+      "id": "many-return",
+      "text": "Twelve in a hundred come back, and in a year these are many people"
+    },
+    {
+      "id": "numbers-exist",
+      "text": "The numbers on a bill stand in some system already"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Nobody has to be remembered who doesn’t want it, so look only at those who do. Four of them sign in, a minute each, and one comes back and saves a minute. So even they lose more time than they gain. A note in the browser would cost them nothing, but it is gone when the next bill comes. And the page keeps 4,000 more people in its memory every month, whom it must protect, show and delete. The numbers of the bill do stand in a system, but in that of a power company, and there are many of those. So the bill comes as a photo, and the conversation ends when it ends.",
+    "cost": "6,000 people a month say once more that they heat with wood.",
+    "whatFlips": "If most people came back each month to compare, one minute of signing in would be paid back by the second bill.",
+    "reason": "eight-minutes",
+    "decidedBy": [
+      "of a hundred, twelve come back within a year",
+      "one in four of those came back within the year, once",
+      "After eight minutes or so they understand, and leave"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "anthropic-context-engineering",
+        "for": "Keep what the task needs, and nothing more"
+      },
+      {
+        "source": "gdpr-17",
+        "for": "What is stored about people can be demanded back or erased"
+      }
+    ]
+  }
+}

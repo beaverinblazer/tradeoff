@@ -1,0 +1,155 @@
+{
+  "number": 74,
+  "unit": 18,
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "question": "One agent or several?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One agent does it all",
+      "winsWhen": "Each step builds on the ones before, or one agent with enough time does it as well.",
+      "costs": "One thing after another, and all of it has to fit into one memory.",
+      "givenAwayBy": ["one agent", "single agent", "single-agent", "alone", "one after another"]
+    },
+    {
+      "id": "B",
+      "name": "A leading agent that shares the parts out to helpers",
+      "winsWhen": "The parts don’t depend on each other, there is much to read and little to change, and the answer is worth several times the price.",
+      "costs": "Several times the tokens, and nobody has read everything.",
+      "givenAwayBy": [
+        "helpers",
+        "multi-agent",
+        "subagents",
+        "sub-agents",
+        "orchestrator",
+        "swarm",
+        "lead agent",
+        "share out"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "One agent works, and a second one checks the result",
+      "winsWhen": "A missed mistake is dear, and a look without any memory of the work finds what the first agent passes over.",
+      "costs": "A second run each time, and remarks that aren’t all right.",
+      "givenAwayBy": [
+        "second agent",
+        "checker",
+        "reviewer",
+        "fresh eyes",
+        "clean context",
+        "verifier",
+        "double-check"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who changes things",
+      "values": {
+        "A": "One",
+        "B": "Best nobody: helpers read and report",
+        "C": "One. The other only says what it sees"
+      }
+    },
+    {
+      "name": "What it costs",
+      "values": {
+        "A": "The least",
+        "B": "Several times as much",
+        "C": "One more run, and time for the remarks"
+      }
+    },
+    {
+      "name": "How long it takes",
+      "values": {
+        "A": "All parts, one after the other",
+        "B": "About as long as the longest part",
+        "C": "A little longer than one"
+      }
+    },
+    {
+      "name": "Who knows everything",
+      "values": {
+        "A": "The agent, until its memory is full",
+        "B": "Nobody: the leader sees only reports",
+        "C": "The first knows how it came about, the second only what is there"
+      }
+    },
+    {
+      "name": "How it goes wrong",
+      "values": {
+        "A": "It forgets what it read at the start",
+        "B": "Choices that don’t fit each other",
+        "C": "The second always finds something"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Does one part need what another part finds out?",
+    "How much there is to read, and if it fits into one memory.",
+    "What the answer is worth, against several times the price.",
+    "Can one agent do as well, if it gets the same money?"
+  ],
+  "whatFlips": [
+    "If the helpers’ results don’t fit together, several agents become one again.",
+    "If one agent mixes up at the end what it read at the start, and time is short, one becomes several.",
+    "If a mistake that gets through turns out to be dear, one agent gets a second one that checks."
+  ],
+  "confusedWith": [
+    {
+      "decision": 73,
+      "why": "That one asks if the work needs an agent at all. If you know the parts beforehand, code can hand them out, and no agent has to lead."
+    }
+  ],
+  "keepInMind": [
+    "Let only one agent change things. Several that read are easy, and several that write get in each other’s way.",
+    "Compare at the same price. Several agents often do better because more was spent, and one agent can spend more too.",
+    "Give each helper a clear part and a form for its report. Otherwise two do the same, and one part is left out."
+  ],
+  "lens": {
+    "questions": [
+      "Which part could begin without knowing anything of the others?",
+      "What does one agent achieve for the same money?",
+      "Who puts the results together, and what does that one never get to see?",
+      "How many of the checker’s last twenty remarks were right?"
+    ],
+    "warningSigns": [
+      "Five agents with the names of professions, and nobody has tried it with one.",
+      "Two agents change the same thing at the same time.",
+      "“Four times as fast”, and not a word about the bill.",
+      "Nobody has tested it with one agent for the same money."
+    ],
+    "strongAnswer": "“The forty suppliers have nothing to do with each other, and one agent mixes them up after about ten. So it hands them out, and each helper fills in the same form. That costs €30 instead of €8, twice a year. The contract at the end is written by one agent alone.”"
+  },
+  "contested": {
+    "why": "Nearly all agree that several agents which change things at the same time are fragile. They split on how much several gain elsewhere. Anthropic, which sells models, found that a leader with helpers did 90% better than one agent at broad research, for about 15 times the tokens of a chat (its own test, 2025). A paper from 2026 gave both the same amount of thinking, and then one agent did as well or better, at questions that take several steps. A second paper compared 260 set-ups (2026). It found up to 81% better results where a task falls into parts, and up to 70% worse ones where each step builds on the last. So one side shares out whatever can be shared, and the other tries one agent with more time first. One of our cards stands on this line, the one with the questions from parliament."
+  },
+  "sources": [
+    {
+      "source": "anthropic-multi-agent-research",
+      "for": "Helpers are good at broad reading in parts that don’t depend on each other; about 15 times the tokens of a chat (2025)"
+    },
+    {
+      "source": "scaling-agent-systems",
+      "for": "Large gains where a task falls into parts, large losses where steps build on each other (2026)"
+    },
+    {
+      "source": "one-agent-equal-budget",
+      "for": "With the same budget for thinking, one agent does as well or better at questions of several steps; several catch up when one can’t use its memory well"
+    },
+    {
+      "source": "why-multi-agent-fails",
+      "for": "Why several agents fail: poor design, agents that don’t fit together, weak checks"
+    },
+    {
+      "source": "claude-code-best-practices",
+      "for": "A look by an agent that hasn’t seen how the work was done; and that it always finds something (one vendor’s advice)"
+    },
+    {
+      "source": "cognition-multi-agents",
+      "for": "What one firm sees in use: several agents may think, but only one should write"
+    }
+  ]
+}

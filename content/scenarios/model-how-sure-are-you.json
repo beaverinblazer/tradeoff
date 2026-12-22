@@ -1,0 +1,32 @@
+{
+  "id": "model-how-sure-are-you",
+  "card": "note",
+  "note": "how-a-language-model-answers",
+  "domain": "documents",
+  "text": "A program answers questions about contracts. The team has told the model to write “sure” or “not sure” under each answer. A lawyer then checks 200 answers. Under 180 it says “sure”, and 27 of these are wrong. Under 20 it says “not sure”, and 3 of these are wrong.",
+  "choices": [
+    {
+      "id": "tells-nothing",
+      "text": "This word doesn’t help to find the wrong answers"
+    },
+    {
+      "id": "read-the-unsure",
+      "text": "The lawyer should read the 20, and the others can go out as they are"
+    },
+    {
+      "id": "sure-is-riskier",
+      "text": "Most mistakes are among the sure ones, so “sure” is a sign of danger"
+    }
+  ],
+  "key": {
+    "answer": "tells-nothing",
+    "why": "27 of 180 is 15 in a hundred, and 3 of 20 is 15 in a hundred as well. Whether the model calls itself sure or not, just as many are wrong. There are more mistakes among the sure ones only because there are more of them. So here the word is decoration. Other signs may be better, such as whether the sentence that it quotes really stands in the contract.",
+    "runs": ["tells-nothing", "tells-nothing", "tells-nothing"],
+    "sources": [
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+      }
+    ]
+  }
+}

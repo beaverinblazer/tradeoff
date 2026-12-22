@@ -1,0 +1,44 @@
+{
+  "id": "strangers-grandmothers-lullaby",
+  "card": "fork",
+  "decision": 76,
+  "domain": "video",
+  "text": "A video site gets fourteen letters a day from strangers: “That is mine, take it down.” Once it was a grandmother’s lullaby, once a tattoo on a shoulder. An agent reads the letter, watches the video, opens the private notes that its maker has left with the site, takes the video down if the letter is right, and writes to both sides. In one case of four, only these notes showed that the stranger was wrong. A maker whose video is gone earns nothing that day. A form with ten fields was tried. Of the last hundred letters, 35 would have fitted. One clerk has three hours a day for this. To go through a case takes twelve minutes.",
+  "reasons": [
+    {
+      "id": "all-can-be-read",
+      "text": "No two are alike, and all of them can be read before anything happens"
+    },
+    {
+      "id": "form-for-some",
+      "text": "What fits the ten fields can go through them, and that is a beginning"
+    },
+    {
+      "id": "makers-notes",
+      "text": "The private notes are what makes it dangerous, so it must do without them"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Fourteen times twelve minutes are two hours and forty-eight minutes, so the clerk’s three hours are just enough. The agent does the searching and proposes an answer, and nothing is taken down or sent before the clerk has read it. The ten fields would take a third of the cases and leave the difficult ones, for a lot of work. And without the maker’s notes, one case in four would go to a stranger who is wrong, because the letter would be the only voice in it.",
+    "cost": "Nearly three hours of a clerk each day, and hardly a minute to spare.",
+    "whatFlips": "Thirty letters a day would be six hours. The clerk would begin to nod them through, and the third that fits the form would have to go that way.",
+    "reason": "all-can-be-read",
+    "decidedBy": [
+      "fourteen letters a day",
+      "Of the last hundred letters, 35 would have fitted",
+      "One clerk has three hours a day for this"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "agents-rule-of-two",
+        "for": "With all three things together, a person’s approval or another reliable check"
+      },
+      {
+        "source": "injection-design-patterns",
+        "for": "A person’s yes is worth something only while it isn’t asked for too often"
+      }
+    ]
+  }
+}

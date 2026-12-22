@@ -1,0 +1,7 @@
+{
+  "id": "owasp-unbounded-consumption",
+  "title": "OWASP: LLM10:2025 Unbounded Consumption",
+  "url": "https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

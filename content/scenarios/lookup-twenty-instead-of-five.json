@@ -1,0 +1,36 @@
+{
+  "id": "lookup-twenty-instead-of-five",
+  "card": "note",
+  "note": "why-looking-things-up-fails",
+  "domain": "logistics",
+  "text": "An assistant explains customs rules to truckers. It gets five pieces for each question. In a test the right piece was among them for 80 of 100 questions, and 74 of 100 answers were right. Now it gets twenty pieces. The right one is there for 95 of 100, and 71 answers are right.",
+  "choices": [
+    {
+      "id": "found-more-used-less",
+      "text": "More was found, and less of what was found was used"
+    },
+    {
+      "id": "search-got-worse",
+      "text": "The search has become worse, since fewer answers are right"
+    },
+    {
+      "id": "fifty-would-do",
+      "text": "With fifty pieces the right one is nearly always there, and the answers get better again"
+    }
+  ],
+  "key": {
+    "answer": "found-more-used-less",
+    "why": "With five pieces, 74 of 80 were used well, which is more than nine in ten. With twenty it’s 71 of 95, or three in four. So the search does find more, but the right piece now stands somewhere among nineteen others, and gets overlooked. Fifty would make that worse. It may help to fetch twenty, sort them once more, and hand on the best five.",
+    "runs": ["found-more-used-less", "found-more-used-less", "found-more-used-less"],
+    "sources": [
+      {
+        "source": "lost-in-the-middle",
+        "for": "More passages don’t always help: models overlook what stands in the middle of a long text"
+      },
+      {
+        "source": "ragas",
+        "for": "Three things can be looked at apart: were the right passages found, does the answer keep to them, and does it answer the question"
+      }
+    ]
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "id": "where-the-agents-code-runs",
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "title": "Where the agent’s code runs",
+  "text": "An agent that may run commands can reach whatever the machine under it can reach: every file, every key, every address. So let it work in a closed box, a sandbox: it sees one folder and only the addresses on a list. The system holds the walls, also for programs that the agent starts itself.\nBoth walls are needed. With an open network, it can send out what lies in the folder. With an open disk, it can change something that later runs outside the box. And keys stay outside: a program at the door adds them to a request when it is allowed.",
+  "decisions": [75, 76],
+  "sources": [
+    {
+      "source": "anthropic-sandboxing",
+      "for": "Both walls, for files and for the network; they hold for started programs too, and keys stay outside (one product, 2025)"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "id": "size-the-bill-is-too-high",
+  "card": "ask",
+  "decision": 68,
+  "domain": "assistant",
+  "text": "“Our assistant costs too much,” says a team that answers customers of a furniture shop. “We’d like to switch to the small model. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "own-questions",
+      "text": "How did the small one do with a few hundred of your own questions?",
+      "worth": 3,
+      "why": "Without that, nobody knows what would get worse. With it, the matter is half decided."
+    },
+    {
+      "id": "ranking",
+      "text": "Where does the small one stand in the published rankings?",
+      "worth": 0,
+      "why": "The rankings are about other people’s questions."
+    },
+    {
+      "id": "what-is-saved",
+      "text": "How many answers a month are there, and what does one cost now?",
+      "worth": 3,
+      "why": "If it’s €80 a month, the work of testing costs more than the saving. If it’s €80,000, it is worth a week of everybody’s time."
+    },
+    {
+      "id": "tell-the-hard-ones",
+      "text": "Can you tell which questions are hard?",
+      "worth": 2,
+      "why": "If the small one does well in most, this could be the way to have both. But first one has to know how well it does."
+    },
+    {
+      "id": "since-when",
+      "text": "Since when has the present one been in use?",
+      "worth": 0,
+      "why": "That is easy to answer, and nothing follows from it."
+    }
+  ],
+  "key": {
+    "why": "Two numbers decide: what is saved, and what gets worse. The team has named neither. “Too much” may be €80, and “small” may be good enough or not. A few hundred of their own questions show that in a day.",
+    "runs": [
+      ["what-is-saved", "own-questions"],
+      ["own-questions", "what-is-saved"],
+      ["own-questions", "what-is-saved"]
+    ],
+    "sources": [
+      {
+        "source": "anthropic-choosing-a-model",
+        "for": "Beginning with a fast, cheap model and moving up only for proven gaps is as sound a way as beginning with the most capable; tests of your own matter most"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+      }
+    ]
+  }
+}

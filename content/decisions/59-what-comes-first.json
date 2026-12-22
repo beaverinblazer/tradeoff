@@ -120,6 +120,10 @@
     {
       "decision": 40,
       "why": "That one decides when a list is made. This one decides its order."
+    },
+    {
+      "decision": 67,
+      "why": "That one asks whether a job needs a model at all. Here the job is to put a list in order, and a model is one of three ways."
     }
   ],
   "keepInMind": [

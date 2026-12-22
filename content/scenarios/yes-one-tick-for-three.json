@@ -1,0 +1,36 @@
+{
+  "id": "yes-one-tick-for-three",
+  "note": "really-agreeing",
+  "domain": "assistant",
+  "text": "Whoever uses an assistant ticks one box at the beginning: “I agree that my questions are answered, used to improve the assistant, and passed on to partners.” Without the tick nothing works. 80,000 people have ticked it. A partner asks how many have agreed that their questions are passed on.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "nobody-knows",
+      "text": "Nobody knows, for people couldn’t agree to one of the three alone"
+    },
+    {
+      "id": "eighty-thousand",
+      "text": "80,000, for it stood there in plain words before they ticked"
+    },
+    {
+      "id": "nearly-eighty",
+      "text": "A little under 80,000, for a few people will have overlooked it"
+    }
+  ],
+  "key": {
+    "answer": "nobody-knows",
+    "why": "People wanted an answer, and for that they had to tick the rest too. So the 80,000 say how many wanted an assistant. For an answer one needs no tick at all: that is what they came for. The other two are questions of their own, with a box each, and without them the assistant still works. After that, the partner’s question has an answer. It will be a smaller number, and a true one.",
+    "runs": ["nobody-knows", "nobody-knows", "nobody-knows"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 7: a yes must be as easy to take back as to give. Recital 42: it isn’t free if a no has a bad consequence. Recital 43: nor if separate purposes can’t be answered one by one"
+      },
+      {
+        "source": "edpb-consent",
+        "for": "A yes is free only if one can say no without a bad consequence, and to each purpose by itself; for staff only where nothing hangs on it"
+      }
+    ]
+  }
+}

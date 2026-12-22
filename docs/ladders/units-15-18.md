@@ -58,7 +58,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Couriers' routes: they settle complaints for a month, and after that only totals matter | **B** keep for a time we set, then delete or summarise | A job that finds every copy, and questions we can no longer answer | GDPR, Article 5 |
-| 2 | Invoices: the law wants every detail for seven years, and a customer asks us to remove theirs now | **A** keep it as long as the law says | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17 |
+| 2 | Invoices: the law wants them kept for seven years, and a customer asks us to remove theirs now | **A** keep it as long as the law says | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17; Estonian Accounting Act, § 12 |
 | 3 | Customers' birth dates: “they may be useful one day” | **C** don't collect | An idea that comes later starts with no data | GDPR, Article 5 |
 | 4 | A birth date is now needed for orders with alcohol, until the order is handed over | ↩ **B** keep for a time we set, then delete | A job that finds every copy | GDPR, Article 5 |
 
@@ -71,7 +71,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Addresses that customers gave us for a delivery, used again to plan next week's routes | **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
 | 2 | A city wants to know how many meals go to each large district | **C** only totals | Less detail, and small numbers hidden | Working Party: anonymisation; NIST SP 800-188 |
 | 3 | The use is about people one by one: offers built from what each person ordered. Whoever says no still gets everything else | **B** ask first | Many will say no, and may change their mind | GDPR Article 6(4) |
-| 4 | The people are our couriers: their routes would show who is getting slow, and we decide who gets shifts | **D** don't | We don't learn it | GDPR recital 43; GDPR Article 6(4) |
+| 4 | The people are our couriers: their routes would show who is getting slow, and we decide who gets shifts | **D** don't | We don't learn it | GDPR recital 43; Directive (EU) 2024/2831 on platform work, recital 39 |
 | 5 | The use is to call customers who ordered a dish that can make them ill | ↩ **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
 
 ### 66. May a machine decide this about a person?
@@ -81,7 +81,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Who gets a voucher of 5 euros for a late meal | **A** the machine decides | Some wrong answers, and a way to object | GDPR Article 22, only for where the line is |
-| 2 | Closing a courier's account, which ends their income | **B** it suggests, a person decides | People with the time, the facts and the power to say no | GDPR Article 22; Working Party: automated decisions |
+| 2 | Closing a courier's account, which ends their income | **B** it suggests, a person decides | People with the time, the facts and the power to say no | GDPR Article 22; Working Party: automated decisions; Directive (EU) 2024/2831, Article 10 |
 | 3 | The score used for this can't be explained or shown to be fair, and predicting something else doesn't cure it | **C** no score at all | Open rules, and more work by hand | Obermeyer et al.; Green, 2022 |
 | 4 | What is decided is only which support message is read first | ↩ **A** the machine decides | Some people wait longer than they should | GDPR Article 22, only for where the line is |
 
@@ -108,7 +108,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | Working out a refund from a table of eight rules; the same case must always give the same sum | **A** ordinary code | Every new rule is written by hand | Google, Rules of Machine Learning |
+| 1 | Working out refunds from the tables of eleven countries, 140 rules in all, of which about ten change each month; the same case must still give the same sum | **A** ordinary code | Every change is entered by hand | Google, Rules of Machine Learning |
 | 2 | Sorting complaints in free text, in four languages. There are no examples yet, and a person notices a wrong label | **C** a large language model | A price for each message, and answers that vary | [Anthropic: ticket routing](https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing); [GPT-3, 2020](https://arxiv.org/abs/2005.14165) |
 | 3 | There are now 200,000 sorted examples and one fixed list of labels, volume is high, and someone will look after a model | **B** a small trained model | Fresh examples and new training, for as long as it runs | Hidden Technical Debt in Machine Learning Systems |
 | 4 | Customers now tick what went wrong instead of writing it. The label decides a payment that must be right every time, and the rules fit on one page | ↩ **A** ordinary code | Every new rule is written by hand | NIST AI Risk Management Framework |
@@ -132,7 +132,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | We want the strongest models, and load goes up and down | **A** hosted | A price for each call, and a model that is retired on the provider's date | OpenAI, API deprecations |
+| 1 | We want the strongest models, most of which can only be called, and load goes up and down | **A** hosted | A price for each call, and a model that is retired on the provider's date | OpenAI, API deprecations |
 | 2 | A new contract says that no message may reach an outside provider. A weaker model, which anyone may use, passes our tests for this | **B** our own servers | Machines to keep busy, and upgrades | Cost-benefit of on-premise LLM deployment |
 | 3 | Couriers need short phrases translated in a cellar with no connection. An even weaker model passes our tests for that | **C** on the user's device | A weaker model, and a large download | Chrome for Developers, Client-side AI |
 | 4 | The next feature is used a few hundred times a day, and its texts may go to a provider under its terms | ↩ **A** hosted | A price for each call, and a model that is retired on the provider's date | Cost-benefit of on-premise LLM deployment; OpenAI, API deprecations |
@@ -145,7 +145,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 | --- | --- | --- | --- | --- |
 | 1 | It doesn't know our refund rules, which are three pages long | **A** all in the prompt | Three pages sent with every question | OpenAI, Optimizing LLM accuracy |
 | 2 | It also needs the house rules of 40,000 restaurants | **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Lost in the Middle |
-| 3 | The facts are right now, but it still doesn't judge disputes the way our support team does, however we explain it. We have 2,000 answers from that team | **C** train them in | Training again when the model changes | OpenAI, Optimizing LLM accuracy |
+| 3 | The facts are right now, and trained on 2,000 decided disputes it judges as our support team does. The provider switches this model off. The next one again decides one dispute in four in another way, also with similar cases in the prompt, and it can be trained too | **C** train it in again | Training again when the model changes | OpenAI, Optimizing LLM accuracy; OpenAI, API deprecations |
 | 4 | What it lacks is facts again: opening hours, which change every day | ↩ **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? |
 
 ### 71. Who judges whether the AI's answers are good enough to release?
@@ -165,8 +165,8 @@ Moves fast: these six carry the map's dates for 67 to 72.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A draft of a menu text, which the restaurant's owner reads and changes | **A** nothing, but marked as made by AI | A silly draft now and then | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai), only for the reverse: the risk rises when mistakes are hard to see |
-| 2 | An answer straight to a customer that names a refund. A sum that isn't in our table can be recognised | **B** an automatic check | A safe standard answer when the check says no | Moffatt v. Air Canada (essay only); [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer |
+| 1 | A first draft of the text for a restaurant's page, which only its owner sees, and rewrites before anything goes online | **A** nothing, but marked as made by AI | A silly draft now and then | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai), only for the reverse: the risk rises when mistakes are hard to see |
+| 2 | An answer straight to a customer that names a refund. A sum that isn't in our table can be recognised | **B** an automatic check | A safe standard answer when the check says no | [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), only for who pays for a wrong answer; [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer |
 | 3 | An answer in free text about allergies: a mistake is dangerous and hard to see. There are ten a day, and a cook has time for them | **C** a person | Waiting, and the time of someone who knows | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai); [Anthropic: usage policy](https://www.anthropic.com/legal/aup) |
 | 4 | Such answers may now only repeat lines, word for word, from the ordered dish's own list of ingredients | ↩ **B** an automatic check | A safe standard answer more often | [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer; OWASP LLM05:2025 |
 
@@ -193,10 +193,10 @@ Moves fast: these five carry the map's dates for 73 to 77.
 | --- | --- | --- | --- | --- |
 | 1 | Rewrite one restaurant's menu, where each change relies on the ones before | **A** one agent | It does one thing after another, within one memory | Anthropic, multi-agent research system; Cognition |
 | 2 | Compare the food rules of twenty cities: independent parts, a lot to read, nothing to change, and an answer that is worth much | **B** a leader with helpers | About 15 times the tokens of a chat (2025) | Anthropic, multi-agent research system |
-| 3 | Change the pay rules in our code: again each change relies on the ones before, and a missed mistake is costly | **C** a separate checker | A second run, and remarks that are not all right | Cognition (essay only); [Claude Code: best practices](https://code.claude.com/docs/en/best-practices), only as a vendor's advice. The evidence is weak: a [2026 preprint](https://arxiv.org/html/2603.12123v2) found no clear gain over one review in the same session |
+| 3 | Change the pay rules in our code: again each change relies on the ones before, and a missed mistake is costly | **C** a separate checker | A second run, and remarks that are not all right | [Claude Code: best practices](https://code.claude.com/docs/en/best-practices), only as a vendor's advice. The evidence is weak: a [2026 preprint](https://arxiv.org/html/2603.12123v2) found no clear gain over one review in the same session |
 | 4 | Plan one city's launch. Helpers tried it, and their choices don't fit together | ↩ **A** one agent | It does one thing after another, within one memory | Anthropic, multi-agent research system; Why Do Multi-Agent LLM Systems Fail? |
 
-**Split:** step 2. One side reports large gains for broad reading. The other finds the gains over one agent often small, and stays with **A**.
+**Split:** step 2. One side reports large gains for broad reading. The other finds that one agent does as well with the same tokens, and stays with **A**. What speaks for the helpers is mostly time.
 
 ### 75. What may the agent do without asking a person?
 
@@ -217,7 +217,7 @@ Moves fast: these five carry the map's dates for 73 to 77.
 | --- | --- | --- | --- | --- |
 | 1 | It sums up public reviews for our staff. The worst a planted line can do is a poor summary | **D** filter and watch | A silly summary now and then | Meta, Agents Rule of Two |
 | 2 | It should now thank reviewers by email. It was given everything we know about them, their orders included | **A** take something away: the orders | A thank-you that knows nothing about the order | Meta, Agents Rule of Two |
-| 3 | It must answer questions about orders by email: strangers' text, private data and sending, thousands of times a day. What each message asks for fits a short form, and a poorer answer now and then is acceptable | **B** keep the reader apart | Some questions it can no longer answer | Design Patterns; CaMeL |
+| 3 | It must answer questions about orders by email: strangers' text, private data and sending, thousands of times a day. Half of the people can't get into the app; where a link and a sign-in would do, taking the data away is better still. What each message asks for fits a short form, and a poorer answer now and then is acceptable | **B** keep the reader apart | Some questions it can no longer answer | Design Patterns; CaMeL |
 | 4 | The questions are now disputes that fit no form, fifteen a day | **C** a person approves | A person reads each one before it goes out | Meta, Agents Rule of Two |
 | 5 | There are 900 a day, more than anyone can read. Most fit a form after all, and the rest may get a poorer answer | ↩ **B** keep the reader apart | Some disputes it can no longer answer | Design Patterns; Anthropic, Claude Code auto mode (from 75) |
 

@@ -1,0 +1,36 @@
+{
+  "id": "cap-letters-and-list",
+  "note": "what-a-run-may-cost",
+  "domain": "energy",
+  "text": "An agent moves 200 customers to a new tariff, one after the other. For each it first changes the tariff and then writes a letter. A run may take one hour. After an hour it is stopped, in the middle of customer 131. On Monday somebody starts it again from the beginning.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "hundred-thirty-twice",
+      "text": "130 people get a second letter, and one may never have got a first"
+    },
+    {
+      "id": "goes-on",
+      "text": "It goes on with customer 131, because the others are done"
+    },
+    {
+      "id": "no-limit-next",
+      "text": "Without the limit nothing would have happened, so it must go"
+    }
+  ],
+  "key": {
+    "answer": "hundred-thirty-twice",
+    "why": "The limit was right, and nobody had thought about what comes after it. A stop can come between any two steps, so between the tariff and the letter too. Whoever sets a limit also needs a list: what is done, for whom, and what was just under way. Then a new start goes on where the old one ended. Without one it stops near customer 131 again, and the last seventy never get their turn. A machine that breaks down would have done the same, limit or not.",
+    "runs": ["hundred-thirty-twice", "hundred-thirty-twice", "hundred-thirty-twice"],
+    "sources": [
+      {
+        "source": "anthropic-long-running-agents",
+        "for": "Write down after each part what is done, so that the next run can go on"
+      },
+      {
+        "source": "claude-agent-loop",
+        "for": "A run that reaches its limit ends without a result"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "decide-a-call-and-a-place",
+  "decision": 66,
+  "domain": "clinics",
+  "card": "shift",
+  "text": "A program works out which patients will probably forget their appointment. Those get a call the day before. It is right 93 times in 100. Whoever is called for nothing says thank you.",
+  "option": "A",
+  "newFact": "The same number now also decides who loses their place on the list for an operation, because they probably wouldn’t come. By now the program is right 97 times in 100.",
+  "key": {
+    "answer": "much-less",
+    "why": "A call too many costs a thank you. A place on the list costs months, and perhaps health. That the program has become better changes little: of 1,000 people whom it picks, 30 would now lose something that a call can’t give back. So the same program with the same number is right for the one and wrong for the other. It is what hangs on it that decides, and not how often it is right.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 22: a serious decision may be left to a program alone only where a contract needs it, with a clear yes, or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      },
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      }
+    ]
+  }
+}

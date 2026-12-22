@@ -1,0 +1,32 @@
+{
+  "id": "newmodel-sixty-days",
+  "card": "note",
+  "note": "when-the-model-changes",
+  "domain": "clinics",
+  "text": "A provider writes that a clinic’s model will be switched off in 60 days, as its terms allow. The clinic’s team knows how it goes from last time. Testing the next model took two weeks, rewording the instructions three weeks, and one had to be done after the other. Then a board of doctors had to agree. It meets every six weeks.",
+  "choices": [
+    {
+      "id": "before-the-mail",
+      "text": "To be sure of it, the team has to begin before such a mail comes"
+    },
+    {
+      "id": "begin-today",
+      "text": "If the team begins on the day of the mail, it is sure to be ready in time"
+    },
+    {
+      "id": "ask-for-more",
+      "text": "The provider will wait until the clinic is ready"
+    }
+  ],
+  "key": {
+    "answer": "before-the-mail",
+    "why": "Two and three weeks are 35 days, and that leaves 25. The board meets every 42 days. If it happens to meet within the 25, all is well, and that is a little more often than not. If it has met the day before, it takes 77 days in all. On the last day, requests to the old model simply fail, and nobody plans a clinic’s work around luck. So test the next model as soon as there is one, or ask the board for a shorter way when only the version changes.",
+    "runs": ["before-the-mail", "before-the-mail", "before-the-mail"],
+    "sources": [
+      {
+        "source": "anthropic-deprecations",
+        "for": "At least 60 days’ notice before a model is switched off; requests to it fail afterwards; test the next one well before"
+      }
+    ]
+  }
+}

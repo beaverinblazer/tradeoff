@@ -1,0 +1,24 @@
+{
+  "id": "good-points-overnight",
+  "card": "shift",
+  "decision": 71,
+  "domain": "documents",
+  "text": "A program sums up long reports. Before each release, a second model gives 3,000 summaries points, with a guide that two editors have written. In spring the editors marked 200 of the same summaries, and agreed with it in 88 of 100.",
+  "option": "B",
+  "newFact": "The provider has replaced the model that gives the points by a newer one. The same 3,000 summaries, not a word changed, now get 86 points on average instead of 78.",
+  "key": {
+    "answer": "less",
+    "why": "Not one summary has got better, and yet there are eight points more. So the ruler has changed and not the thing that is measured. The new judge may be the better one. But the 88 in 100 was about the old one, and nobody knows what the new one’s marks are worth. An afternoon with the editors and the 200 summaries would tell. Until then, its points can’t be compared with anything, least of all with last month’s.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      },
+      {
+        "source": "llm-as-a-judge",
+        "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+      }
+    ]
+  }
+}

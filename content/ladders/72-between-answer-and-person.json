@@ -1,0 +1,48 @@
+{
+  "decision": 72,
+  "setting": "Texts that the helper writes.",
+  "steps": [
+    {
+      "change": "An owner doesn’t know how to begin the text for their restaurant’s page, and presses “Give me a start”. Only the owner sees what comes, and rewrites most of it before anything goes online.",
+      "best": "A",
+      "why": "The reader is the owner, and nobody knows the place better. If the draft praises a terrace that doesn’t exist, the owner laughs and strikes it out. A check in between, or a person of ours, would only cost time and know less. What the owner must know is that a machine wrote it, so that it really gets read. For the guests, the owner is the person who approves. The question here is what has to stand in front of the owner, and that is nothing.",
+      "youPay": "A silly draft now and then."
+    },
+    {
+      "change": "An answer that goes straight to a customer and names a refund. Which sums are possible stands in our table, and a sum that isn’t in it can be recognised.",
+      "best": "B",
+      "why": "The customer can’t see that a sum is wrong, and what we have promised we pay. But a program can see it: it is in the table for this case, or it isn’t. If not, the customer gets a sentence that is always right: “We’re looking into it and will write today.” A person for each answer would find no more than the program does.",
+      "youPay": "The safe sentence, now and then, for an answer that was right."
+    },
+    {
+      "change": "An answer in free text about allergies. A mistake is dangerous and hard to see. There are ten a day, and a cook who knows the kitchen has time to read them.",
+      "best": "C",
+      "why": "The guest can’t see the mistake, and it can put somebody in hospital. No program recognises it either, because it lies in what the answer leaves out. A cook sees it. Ten a day can really be read. That holds as long as it is ten, and as long as it’s a cook.",
+      "youPay": "Guests wait, and it takes the time of somebody who knows."
+    },
+    {
+      "change": "Such answers may now only repeat lines, word for word, from the list of ingredients of the dish that was ordered. The kitchen keeps this list up to date.",
+      "best": "B",
+      "why": "The answer is no longer free text. Whether a line stands in the list of this dish, word for word, a program can see at once, and it never gets tired. If there is no fitting line, the guest is told to call the kitchen. What this check can’t see is whether the list is right. That is the cook’s work now, once for each dish and not once for each question.",
+      "youPay": "“Please call the kitchen”, more often than before."
+    }
+  ],
+  "sources": [
+    {
+      "source": "microsoft-overreliance",
+      "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+    },
+    {
+      "source": "aws-automated-reasoning",
+      "for": "An answer that contradicts the rules is written again, and if that fails, a safe standard answer goes out; a check covers only what it could read"
+    },
+    {
+      "source": "anthropic-usage-policy",
+      "for": "For advice on health, law or money, this provider demands that a qualified person reviews it before it is given"
+    },
+    {
+      "source": "owasp-output-handling",
+      "for": "What a model writes has to be checked before another system uses it, like the input of any user"
+    }
+  ]
+}

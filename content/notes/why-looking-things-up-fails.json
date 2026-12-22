@@ -1,0 +1,22 @@
+{
+  "id": "why-looking-things-up-fails",
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "title": "Why an answer is wrong although it was looked up",
+  "text": "A program searches for the right pages, puts some pieces of them in front of a model, and the model answers. That can go wrong in three places. The right page wasn’t found. Or it was found, but cut in the wrong place: “This doesn’t hold on Sundays”, and nobody knows what doesn’t. Or it was all there, and the model overlooked it or added something of its own.\nFrom outside all three look the same: a friendly, wrong answer. But each needs another cure. So save the pieces with each answer, and with a wrong one first look whether the right sentence was among them.",
+  "decisions": [70],
+  "sources": [
+    {
+      "source": "ragas",
+      "for": "Three things can be looked at apart: were the right passages found, does the answer keep to them, and does it answer the question"
+    },
+    {
+      "source": "anthropic-contextual-retrieval",
+      "for": "A piece cut out of a document may no longer say what it is about; pieces that carry their context are found more often"
+    },
+    {
+      "source": "lost-in-the-middle",
+      "for": "More passages don’t always help: models overlook what stands in the middle of a long text"
+    }
+  ]
+}

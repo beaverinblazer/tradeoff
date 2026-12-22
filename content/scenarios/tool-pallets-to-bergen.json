@@ -1,0 +1,44 @@
+{
+  "id": "tool-pallets-to-bergen",
+  "card": "fork",
+  "decision": 67,
+  "domain": "logistics",
+  "text": "A freight company quotes prices for pallets: by weight, size, distance and season. The price list has 31 rules on two pages. In one afternoon a colleague gave both pages to a language model. In a trial it got 1,994 of 2,000 prices right. It could even read “about as big as a fridge”. To put the list into a program that asks for the four numbers, a programmer would need four weeks, about €7,000. The company sends out 1,500 quotes a day, and has to keep to each. A wrong one costs it €25 on average.",
+  "reasons": [
+    {
+      "id": "afternoon-is-enough",
+      "text": "It took an afternoon instead of four weeks, and 1,994 of 2,000 is as good as a clerk"
+    },
+    {
+      "id": "six-come-back",
+      "text": "The price list is written down, and six mistakes in 2,000 come back every day"
+    },
+    {
+      "id": "enough-to-learn",
+      "text": "At 1,500 quotes a day, there are soon enough examples to learn the prices from"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "six-come-back",
+    "decidedBy": [
+      "The price list has 31 rules on two pages",
+      "1,994 of 2,000",
+      "A wrong one costs it €25 on average"
+    ],
+    "why": "Six in 2,000 sounds like nothing. At 1,500 quotes a day it is four or five wrong ones, and about €110. After some nine weeks the mistakes have cost as much as the four weeks of work, and they go on. The list already says what is right, so there is nothing to guess and nothing to learn. If people want to write about fridges, a model can read the size out of their words, and the program works out the price.",
+    "cost": "€7,000 and four weeks, and a programmer again whenever the list changes.",
+    "whatFlips": "At 30 quotes a day, the mistakes would cost about €2 a day, and the program wouldn’t pay for itself in years.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "nist-ai-risk-framework",
+        "for": "Ways without AI must be weighed when the risk is managed"
+      }
+    ]
+  }
+}

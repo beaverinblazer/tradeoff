@@ -1,0 +1,48 @@
+{
+  "id": "short-why-the-build-broke",
+  "card": "fork",
+  "decision": 70,
+  "domain": "platform",
+  "text": "When the build of a program breaks, a model writes three lines about why. That happens 3 million times a month in this company. The large model does it well, with eleven pages of instructions that it needs nearly whole each time. That costs €33,000 a month. The small one of the same provider would cost a tenth, and gets half of them wrong with the same pages. Programmers have marked 6,000 of the good answers as right. The provider lets customers train the small one with them. A trial with 1,000 was as good as the large one in 94 of 100.",
+  "reasons": [
+    {
+      "id": "six-thousand-good-ones",
+      "text": "One narrow task, very often, and 6,000 good answers from which the cheaper one can learn it"
+    },
+    {
+      "id": "pages-that-fit",
+      "text": "Eleven pages are too many, and only those that fit the error should go along"
+    },
+    {
+      "id": "large-one-works",
+      "text": "The large one does it well, and nobody should mend what works"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "six-thousand-good-ones",
+    "decidedBy": [
+      "€33,000 a month",
+      "that it needs nearly whole each time",
+      "have marked 6,000 of the good answers as right"
+    ],
+    "why": "The large model knows how, and it has shown it 6,000 times. The small one needs exactly that: the same task, again and again, with the right answer. It doesn’t have to become wise, only good at three lines about builds. The trial says that it nearly is, for €3,300 a month or a little more. To send fewer pages would help if most weren’t needed, but they are. And the large one that works costs €30,000 a month more than one that nearly does.",
+    "cost": "Six in a hundred that aren’t as good, and training again when the errors change or the model ends.",
+    "whatFlips": "If it happened 3,000 times a month, the large one would cost €33, and nobody would train anything.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-model-customization",
+        "for": "A small model can be trained for a task on the good answers of a larger one"
+      },
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "google-model-tuning",
+        "for": "Begin with the prompt; train on a hundred to some thousands of good examples when a task is unusual and prompting isn’t enough"
+      }
+    ]
+  }
+}

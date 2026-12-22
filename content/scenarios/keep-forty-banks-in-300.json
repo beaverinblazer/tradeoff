@@ -1,0 +1,20 @@
+{
+  "id": "keep-forty-banks-in-300",
+  "decision": 33,
+  "domain": "assistant",
+  "card": "shift",
+  "text": "An assistant answers the customers of 300 firms. Each conversation is kept for 30 days, so that mistakes can be found, and then it is erased. The firms like it that way, and one of them has printed it on its door.",
+  "option": "B",
+  "newFact": "40 of the 300 are banks. From January, a law wants banks to keep each talk in which they gave advice about money, for five years. A program is to pick out these talks before the 30 days are over. In a trial it overlooked one in ten.",
+  "key": {
+    "answer": "less",
+    "why": "For 260 firms nothing changes, and they still like it. For the 40 banks, the clock alone no longer does it. Somebody has to tell advice from a question about opening hours, and whatever is overlooked is erased on day 30, against the law. So the banks will want to keep more than they must, or have people look too. To keep all talks of all 300 for five years would be easy, and wrong. A set time still fits most of the case, only no longer all of it.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Articles 5 and 17: no more than the purpose needs and no longer, and that a legal duty to keep something comes before a wish to have it erased"
+      }
+    ]
+  }
+}

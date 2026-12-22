@@ -1,0 +1,37 @@
+{
+  "id": "keep-the-wrong-day-in-june",
+  "decision": 33,
+  "domain": "public",
+  "card": "price",
+  "text": "A city’s page answers questions about support for rent and heating. It has never saved who asks. In June it turns out that for three weeks the page had named the wrong last day for heating money. By its counter, 4,100 people had read it. The city puts the right day on the page and into the newspaper. In September, 600 people stand at the desk, eleven days too late.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "write-to-them",
+      "text": "That it can write to the people who read the wrong day"
+    },
+    {
+      "id": "how-many-read",
+      "text": "That it knows how many people have read a page"
+    },
+    {
+      "id": "found-soon",
+      "text": "That a mistake on the page is noticed before the last day"
+    },
+    {
+      "id": "nobody-learns",
+      "text": "That nobody can find out who has asked about heating money"
+    }
+  ],
+  "key": {
+    "answer": "write-to-them",
+    "why": "The city knows that it was 4,100, and not who. So it can only call into the square and hope. That is the price, and it had been small for years. The other side is still true: a list of everybody who can’t pay for heating is something that nobody should be able to steal. There is something in between: whoever wants to can leave an address and hear if something changes.",
+    "runs": ["write-to-them", "write-to-them", "write-to-them"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 5: no more data than the purpose needs, and none for longer than it needs; a known person may be kept only as long as that"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "strangers-key-under-the-frog",
+  "card": "price",
+  "decision": 76,
+  "domain": "stays",
+  "text": "Guests write to a site for holiday homes. One part of the program reads the letter and fills in five fields: booking, wish, old date, new date, number of guests. A second part sees the bookings and answers, and never gets the letter itself. A guest writes: “My father has died. Could we come in June instead? And is the key still under the frog?” The answer comes in ten seconds: “Your new date is 14 June. We wish you a wonderful holiday!”",
+  "option": "B",
+  "choices": [
+    {
+      "id": "whatever-has-no-field",
+      "text": "Answering to anything for which there is no field"
+    },
+    {
+      "id": "others-bookings",
+      "text": "Keeping one guest’s booking out of another’s letter"
+    },
+    {
+      "id": "at-any-hour",
+      "text": "Answering at once, at night and on Sundays too"
+    },
+    {
+      "id": "own-words",
+      "text": "That guests may write in their own words"
+    }
+  ],
+  "key": {
+    "answer": "whatever-has-no-field",
+    "why": "The date is right, it was quick, and the letter was in the guest’s own words. But the father and the frog had no field. The second part couldn’t be kind about something that it never heard of. That is the same wall that keeps a stranger’s tricks out, and it can’t tell a trick from a father. So let the first part tick a sixth field: “there is more in this letter”. Then a person reads it.",
+    "runs": ["whatever-has-no-field", "whatever-has-no-field", "whatever-has-no-field"],
+    "sources": [
+      {
+        "source": "injection-design-patterns",
+        "for": "What a request must fit into, and what is lost if it doesn’t"
+      },
+      {
+        "source": "injection-by-design",
+        "for": "Some tasks can no longer be done"
+      }
+    ]
+  }
+}
