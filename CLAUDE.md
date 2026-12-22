@@ -14,6 +14,8 @@ in one go, so everything ships finished: content, tests, docs.
   the closing unit.
 - `docs/ladders/`: an outline of each decision's ladder, a few files by unit; the controls' ladders are
   apart, in `controls.md`.
+- `docs/story/`: the course as one story, an outline of every episode and AI session, a few files by
+  unit; its README has the company's numbers over time, which every episode must fit.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
   test page, served as it is; `app/preview/` has made-up examples for the dev server, not built);
   `app/src/schedule/` decides what comes back when, as pure functions. `tools/`: the deploy script,

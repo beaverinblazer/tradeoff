@@ -113,7 +113,7 @@ The [course map](course-map.md) fixes the exact decisions, their numbers and the
 
 **What moves fast is taught as the lasting choice,** not this month's product, above all in AI. Such content carries the date it was last checked, and is checked again when that is more than six months ago.
 
-**The story.** You join a made-up food-delivery company as the person who leads its design reviews, and it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes, analytics, and later AI support and agents. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story. Some of its beats:
+**The story.** You join a made-up food-delivery company as the person who leads its design reviews, and it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes, analytics, and later AI support and agents. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story. All episodes and AI sessions are outlined in [`docs/story/`](story/README.md). Some of its beats:
 
 - Launch on one server; estimate what breaks at 100×; how to run a design review.
 - Restaurants want an API; a change breaks the old mobile app.
