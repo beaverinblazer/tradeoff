@@ -24,12 +24,12 @@
   ],
   "key": {
     "answer": "nobody-sends",
-    "why": "To renew the name is a change, and two of five can’t confirm one. So the 30 seconds run out, and the first machine has to stop, although nothing is wrong with it. The second can’t put its name there either, for the same reason. Whatever needs leave from the small store stands still with it. Ten minutes don’t matter for invoices. Where they do, the store’s machines belong in three buildings, so that hardly anything takes three of them at once.",
+    "why": "To renew the name is a change, and two of five can’t confirm one. So after 30 seconds without a renewal the first machine has to stop by its own clock, although nothing is wrong with it. The second can’t put its name there either, for the same reason. Whatever needs leave from the small store stands still with it. Ten minutes don’t matter for invoices. Where they do, the store’s machines belong in three buildings, so that hardly anything takes three of them at once.",
     "runs": ["nobody-sends", "nobody-sends", "nobody-sends"],
     "sources": [
       {
         "source": "etcd-failures",
-        "for": "A new leader is chosen without a person; without a majority nothing is written"
+        "for": "Without a majority nothing is written, and so nothing is renewed"
       },
       {
         "source": "chubby-paper",

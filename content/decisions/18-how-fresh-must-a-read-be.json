@@ -62,7 +62,7 @@
       "values": {
         "A": "On any copy",
         "B": "On a copy that has my last change",
-        "C": "On the leader, or by asking several"
+        "C": "On a leader that has made sure it still leads"
       }
     },
     {

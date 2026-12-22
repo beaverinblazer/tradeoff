@@ -4,7 +4,7 @@
   "decision": 16,
   "domain": "events",
   "option": "C",
-  "text": "The organisers of a festival share one page with the times of all concerts. Five machines keep it. Whichever is awake takes a change, and of two changes to the page the one with the later time counts. Since spring no change has been refused, not even while two machines were being repaired. On Monday Ida moves the choir to six o’clock and reads “Saved”. A colleague has had the page open since noon and adds a sponsor. In the evening the choir is back at five.",
+  "text": "The organisers of a festival share one page with the times of all concerts. Five machines keep it. Whichever is awake takes a change, and if two machines have different changes, the one with the later time counts. Since spring no change has been refused, not even while two machines were being repaired. On Monday at 17:02 Ida moves the choir to six o’clock, on one machine, and reads “Saved”. In the same second a colleague moves it to seven, on another machine, and reads “Saved” too. In the evening the page says seven, and Ida stands there at six with forty singers.",
   "choices": [
     {
       "id": "stays-saved",
@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "stays-saved",
-    "why": "Nobody made a mistake. Ida’s change was taken and confirmed, and then a page with a later time came and took its place, with the old hour in it. That is the deal: no change is refused, so none can be told that somebody else was there first. In the end all five machines agree, on the page without Ida’s change.",
+    "why": "Neither machine knew of the other’s change, so each said yes, and both meant it. When they compared, the later time counted, and Ida’s change was gone, though it had been confirmed. With one leader, the second change would have come after the first, and the colleague could have read: “Ida has just moved this.” Here no change is refused, so nobody can be told that somebody else was there first. In the end all five machines agree, on seven.",
     "runs": ["stays-saved", "stays-saved", "stays-saved"],
     "sources": [
       {

@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "raft-paper",
-        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+        "for": "What a machine has said yes to must be on its disk before it answers, and still be there when it comes back"
       }
     ]
   }

@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "raft-paper",
-        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+        "for": "What isn’t on a majority yet may be passed on or overwritten by the next leader"
       }
     ]
   }

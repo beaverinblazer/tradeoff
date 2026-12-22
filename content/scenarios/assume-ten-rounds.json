@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "raft-paper",
-        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+        "for": "Being right must not depend on timing; only getting on may"
       }
     ]
   }

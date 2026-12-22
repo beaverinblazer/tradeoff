@@ -15,11 +15,11 @@
   "choices": [
     {
       "id": "seen-together",
-      "text": "Each step is allowed by itself, and only somebody who saw both could have said no"
+      "text": "Each step is allowed alone, and only somebody who saw both could say no"
     },
     {
       "id": "one-is-gone",
-      "text": "Both sides changed the same record, and one of the changes has got lost"
+      "text": "Both sides changed the same record, and one of the two changes has got lost"
     },
     {
       "id": "compare-more-often",

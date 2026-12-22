@@ -14,10 +14,6 @@
       {
         "source": "etcd-failures",
         "for": "A new leader is chosen without a person; without a majority nothing is written"
-      },
-      {
-        "source": "gce-live-migration",
-        "for": "A machine that is moved stands still for a moment, and then its clock jumps forward"
       }
     ]
   }

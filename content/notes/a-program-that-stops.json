@@ -2,7 +2,7 @@
   "id": "a-program-that-stops",
   "area": "correctness-and-agreement",
   "title": "A program that stops and doesn’t notice",
-  "text": "A program can stand still for many seconds: because it is tidying up its memory, because its machine is being moved, or because the laptop was closed. It doesn’t notice. When it goes on, it does the next line as if no time had gone by.\nSo whatever it has just checked may no longer be true. A right that was good for ten seconds has run out, and somebody else has it. To check once more right before makes the gap smaller, but it doesn’t close it. It is closed only where the work arrives: there, somebody must be able to say no.",
+  "text": "A program can stand still, for a moment or for many seconds: because it is tidying up its memory, because its machine is being moved, or because the laptop was closed. It doesn’t notice. When it goes on, it does the next line as if no time had gone by.\nSo whatever it has just checked may no longer be true. A right that was good for ten seconds has run out, and somebody else has it. To check once more right before makes the gap smaller, but it doesn’t close it. It is closed only where the work arrives: there, somebody must be able to say no.",
   "decisions": [29, 30],
   "sources": [
     {
@@ -15,7 +15,7 @@
     },
     {
       "source": "etcd-why",
-      "for": "Made for a few gigabytes that many machines must agree on, not for a program’s data"
+      "for": "Both sides measure the time with clocks of their own, so a permit that runs out doesn’t by itself keep two from working"
     }
   ],
   "ddia": [9]

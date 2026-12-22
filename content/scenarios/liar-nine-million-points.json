@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "byzantine-generals",
-        "for": "With machines that may say anything, more than two thirds must be honest"
+        "for": "With messages that aren’t signed, more than two thirds must be honest"
       }
     ]
   }

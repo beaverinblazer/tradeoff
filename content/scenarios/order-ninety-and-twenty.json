@@ -14,8 +14,8 @@
       "text": "The numbers can’t tell, because no message has passed between the two"
     },
     {
-      "id": "same-time",
-      "text": "Both were at the same time, since there was no message"
+      "id": "by-name",
+      "text": "The names decide, as they do when two numbers are equal, and A comes before B"
     },
     {
       "id": "a-first",
@@ -24,7 +24,7 @@
   ],
   "key": {
     "answer": "cannot-tell",
-    "why": "A’s high number only shows that A was busy. Step 20 in B may have been last night, and step 90 in A a week ago. The numbers are made for one thing: what builds on something else comes after it. Where nothing builds on anything, they still put all into one order, but it means nothing.",
+    "why": "A’s high number only shows that A was busy. Step 20 in B may have been last night, and step 90 in A a week ago. The numbers are made for one thing: what builds on something else comes after it. Here neither knew of the other. The numbers, and the names behind them, would still put all steps into one order, but it says nothing about which was first.",
     "runs": ["cannot-tell", "cannot-tell", "cannot-tell"],
     "sources": [
       {

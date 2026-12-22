@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 17,
   "domain": "community",
-  "text": "An app for sports clubs has its database in Frankfurt and a copy in Singapore. The trip there and back takes 170 milliseconds. Three million messages a day are written. Each counts as sent once Frankfurt has it, and about a second later Singapore has it too. A year ago the machine in Frankfurt burned out, and the last 600 messages were gone, although their writers had read “Sent”. “Never again,” wrote the clubs. In a trial, every message waited for Singapore as well, and two writers in a thousand gave up. A copy in Frankfurt would cost €6,500 a month. All the clubs together pay €12,000.",
+  "text": "An app for sports clubs has its database in Frankfurt and a copy in Singapore. The trip there and back takes 170 milliseconds. Three million messages a day are written. Each counts as sent once Frankfurt has it, and about a second later Singapore has it too. A year ago the machine in Frankfurt burned out, and the last 600 messages were gone, although their writers had read “Sent”. “Never again,” wrote the clubs. In a trial, every message waited for Singapore as well, and two writers in a thousand gave up. A copy in Frankfurt would cost €6,500 a month. All the clubs together pay €12,000 a month.",
   "reasons": [
     {
       "id": "waiting-loses-more",
@@ -24,7 +24,7 @@
     "decidedBy": ["the last 600 messages were gone", "two writers in a thousand gave up"],
     "why": "Two in a thousand of three million are 6,000 messages, every day. The fire took 600, once. So waiting for Singapore loses more before lunch than the crash did. A copy in Frankfurt would work well, and it would eat half of what the clubs pay, for 600 messages every few years. It is better to say honestly what happened, and to ask the writers to send them again.",
     "cost": "Some hundred messages, if the machine burns again, and their writers have read “Sent”.",
-    "whatFlips": "If the messages were orders worth €50 each, a copy in Frankfurt would soon be cheap.",
+    "whatFlips": "If the 600 had been orders worth €1,000 each, one fire would have cost €600,000. A copy in Frankfurt costs €78,000 a year.",
     "runs": ["A", "A", "A"],
     "sources": [
       {

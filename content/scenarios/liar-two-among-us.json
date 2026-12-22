@@ -3,7 +3,7 @@
   "card": "note",
   "note": "machines-that-lie",
   "domain": "payments",
-  "text": "Some banks want to keep one common list of who owes whom how much. Each bank runs one machine. They think it possible that up to two of these machines are tampered with and say different things to different banks. The honest ones should still agree.",
+  "text": "Some banks want to keep one common list of who owes whom how much. Each bank runs one machine. They think it possible that up to two of these machines are tampered with and say different things to different banks. The messages between them aren’t signed. The honest ones should still agree.",
   "choices": [
     {
       "id": "five",
@@ -24,12 +24,12 @@
   ],
   "key": {
     "answer": "seven",
-    "why": "More than two thirds must be honest. With six, four honest ones are exactly two thirds, and that isn’t enough. With seven, five are honest. Five banks would do if the two could only fall silent. But a liar does more harm than a dead one: it can tell each of the others something else.",
+    "why": "More than two thirds must be honest. With six, four honest ones are exactly two thirds, and that isn’t enough. With seven, five are honest. Five banks would do if the two could only fall silent. But a liar does more harm than a dead one: it can tell each of the others something else. Signatures that nobody can forge would change the sum, as long as the messages arrive in time.",
     "runs": ["seven", "seven", "seven"],
     "sources": [
       {
         "source": "byzantine-generals",
-        "for": "With machines that may say anything, more than two thirds must be honest"
+        "for": "With messages that aren’t signed, more than two thirds must be honest"
       }
     ]
   }

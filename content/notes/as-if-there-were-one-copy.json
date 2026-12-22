@@ -2,12 +2,16 @@
   "id": "as-if-there-were-one-copy",
   "area": "correctness-and-agreement",
   "title": "As if there were only one copy",
-  "text": "Some data behaves as if there were one copy only, however many there are. As soon as a write is confirmed, everybody sees it. And as soon as one reader has seen the new value, no later reader sees the old one. In books this is called linearizable.\nFew things need it: a name that only one may have, a lock, the last seat. And cases in which somebody hears of the new value in another way, and then looks. It costs a trip for each read, to the leader or to a majority. For all the rest, a copy that is some seconds behind is enough.",
+  "text": "Some data behaves as if there were one copy only, however many there are. As soon as a write is confirmed, everybody sees it. And as soon as one reader has seen the new value, no later reader sees the old one. In books this is called linearizable.\nFew things need it: a name that only one may have, a lock, the last seat. And cases in which somebody hears of the new value in another way, and then looks. It costs each read a trip: before the leader answers, it usually asks a majority whether it still leads. For all the rest, a copy that is some seconds behind is enough.",
   "decisions": [18, 16],
   "sources": [
     {
       "source": "etcd-guarantees",
       "for": "What it means that a read always gives the newest confirmed value, and that this costs a round of asking"
+    },
+    {
+      "source": "raft-paper",
+      "for": "A leader may have been replaced without knowing it, so it asks a majority before it answers a read"
     },
     {
       "source": "dynamodb-read-consistency",
