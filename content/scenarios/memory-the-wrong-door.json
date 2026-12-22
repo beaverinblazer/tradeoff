@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 77,
   "domain": "clinics",
-  "text": "On a screen in a large clinic, an assistant tells patients which room to go to, 4,000 times in ten hours. The plan that the nurses keep changes about 25 times a day. The assistant answers at once, because it reads the plan early in the morning and keeps its own list. With that, 500 people a day stood before the wrong door. Since it reads the plan every hour, it is 50. Each of them loses a quarter of an hour. To read the whole plan costs €3. To ask the plan about one room takes two seconds and costs a cent.",
+  "text": "On a screen in a large clinic, an assistant tells patients which room to go to, 4,000 times in ten hours. The plan that the nurses keep changes about 25 times a day. The assistant answers at once, because it reads the plan early in the morning and keeps its own list. With that, 500 people a day stood before the wrong door. Since it reads the plan every hour, it is 50. Each of them loses a quarter of an hour. To read the whole plan costs €3. To ask the plan about one room takes four seconds and costs a cent, and in the morning people queue before the screen.",
   "reasons": [
     {
       "id": "plan-knows",
@@ -11,7 +11,7 @@
     },
     {
       "id": "at-once",
-      "text": "Patients want an answer at once, and not after two seconds"
+      "text": "Patients stand in a queue, so each answer must come at once"
     },
     {
       "id": "more-often",
@@ -20,11 +20,15 @@
   ],
   "key": {
     "answer": "C",
-    "why": "4,000 questions at a cent are €40 a day, and nobody stands before a wrong door. The hourly list costs €30, and 50 people lose a quarter of an hour each. Every five minutes would still send four or so to the wrong door, and cost €360. The list can only come near to what the plan simply knows. Two seconds are hardly noticed by somebody who is looking for a room.",
-    "cost": "Two seconds for each patient, and if the plan can’t be reached, there is no answer at all.",
+    "why": "4,000 questions at a cent are €40 a day, and nobody stands before a wrong door. The hourly list costs €30, and 50 people lose a quarter of an hour each. Every five minutes would still send four or so to the wrong door, and cost €360. The list can only come near to what the plan simply knows. And the queue? Four seconds for 4,000 people are four and a half hours in all. The fifty at the wrong door lose twelve and a half.",
+    "cost": "Four seconds for each patient, and if the plan can’t be reached, there is no answer at all.",
     "whatFlips": "If the plan changed once a month, the assistant’s own list would be right nearly always, and at once.",
     "reason": "plan-knows",
-    "decidedBy": ["changes about 25 times a day", "it is 50", "takes two seconds and costs a cent"],
+    "decidedBy": [
+      "changes about 25 times a day",
+      "it is 50",
+      "takes four seconds and costs a cent"
+    ],
     "runs": ["C", "C", "C"],
     "sources": [
       {
