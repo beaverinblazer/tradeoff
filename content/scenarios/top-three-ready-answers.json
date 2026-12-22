@@ -1,0 +1,44 @@
+{
+  "id": "top-three-ready-answers",
+  "card": "fork",
+  "decision": 59,
+  "domain": "assistant",
+  "text": "Clerks in 60 companies answer messages from customers. For each message a program finds some forty ready answers and offers three of them. The clerk takes one or writes a new one. 2.4 million of these choices are saved each month, with eighty facts about each message, and the companies have agreed to their use. Today the three with the most words in common are offered, and clerks take one in 41 cases of 100. A score from six of the facts got to 49. Since then, twenty other mixtures have been tried, and none got past 50. Four people look after the program.",
+  "reasons": [
+    {
+      "id": "more-than-six",
+      "text": "Far more facts are there than anybody can weigh, with many choices to learn from"
+    },
+    {
+      "id": "six-are-known",
+      "text": "Six facts are known to help, and everybody can see how they are added up"
+    },
+    {
+      "id": "clerk-has-the-say",
+      "text": "The clerk chooses in the end, so a plain order of the three is good enough"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "more-than-six",
+    "decidedBy": [
+      "2.4 million of these choices are saved",
+      "with eighty facts about each message",
+      "none got past 50"
+    ],
+    "why": "By hand it went from 41 to 49, and then it stood still. Nobody can guess how eighty facts work together, but 2.4 million choices a month show it. And here nobody has to explain an order: the clerk sees three answers and takes one, or none. There are four people to look after it, which is the part that is often forgotten.",
+    "cost": "Part of the four people’s time, for good. And an answer that is never offered is never chosen, so the program can’t learn that it was good.",
+    "whatFlips": "If only one small company used it, with some hundred choices a month, the six facts would be as far as one could get.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier"
+      },
+      {
+        "source": "hidden-technical-debt",
+        "for": "A model costs care all the time, and it can influence what it will learn from later"
+      }
+    ]
+  }
+}

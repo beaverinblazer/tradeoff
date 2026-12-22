@@ -1,0 +1,44 @@
+{
+  "id": "top-nobody-has-chosen-yet",
+  "card": "compare",
+  "decision": 59,
+  "cases": [
+    {
+      "domain": "stays",
+      "text": "On Monday a site for holiday homes opens in its first country outside Europe, with 900 homes. No guest has ever looked for one there. At home, a model with sixty signals puts the homes in order."
+    },
+    {
+      "domain": "assistant",
+      "text": "Tomorrow a program for clerks gets a new button, which proposes what to do next: call, refund, wait, and nine others. The team has been arguing for two days about which of the twelve should be on top."
+    }
+  ],
+  "choices": [
+    {
+      "id": "nothing-chosen-yet",
+      "text": "Nobody has chosen anything there yet, so nobody knows what matters"
+    },
+    {
+      "id": "other-place",
+      "text": "What is right in one place may be wrong in another"
+    },
+    {
+      "id": "too-few-to-sort",
+      "text": "There are so few to choose from that the order hardly matters"
+    },
+    {
+      "id": "argue-for-days",
+      "text": "Those who have to decide can’t agree on the weights"
+    }
+  ],
+  "key": {
+    "answer": "nothing-chosen-yet",
+    "why": "The other country is only in the first, and the twelve only in the second. In both, it begins tomorrow or on Monday, and there is no choice yet that could be learned from or argued with. So begin with something plain, such as the nearest or the alphabet, and save from the first hour what is shown and what is chosen. In some weeks the quarrel will settle itself.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier"
+      }
+    ]
+  }
+}

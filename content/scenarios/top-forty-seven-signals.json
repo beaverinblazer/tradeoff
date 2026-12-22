@@ -1,0 +1,40 @@
+{
+  "id": "top-forty-seven-signals",
+  "card": "fork",
+  "decision": 59,
+  "domain": "video",
+  "text": "A video site sorts its suggestions by a score that has grown for four years and now adds up 47 signals. To change one number takes three weeks of trying, and of the last nine changes seven were taken back. When somebody asks why a film is on top, the team says: “We can’t really tell.” One day last year a mistake sorted everything by date, and people watched a third less. 300 million films are chosen each month, and each choice is saved with what stood around it. Three people have the time to look after whatever comes next.",
+  "reasons": [
+    {
+      "id": "outgrown",
+      "text": "The score has outgrown its makers, and there is plenty to learn from"
+    },
+    {
+      "id": "must-explain",
+      "text": "People ask why a film is on top, so the order must have reasons that can be named"
+    },
+    {
+      "id": "back-to-one",
+      "text": "If nobody understands an order, it is best to go back to a single rule"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "outgrown",
+    "decidedBy": ["seven were taken back", "each choice is saved", "Three people have the time"],
+    "why": "A score by hand has one great advantage: somebody can say why. At 47 signals that is gone, and only its trouble is left. How much each signal should count can be found out from 300 million choices a month, again and again. One rule would be simple, and the day last year showed what it costs. What makes it possible at all is the three people.",
+    "cost": "The three people, for good. And a list that learns from what it has itself put on top.",
+    "whatFlips": "If nobody had time to look after it, it would be better to throw most signals out and keep a score of five.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier"
+      },
+      {
+        "source": "hidden-technical-debt",
+        "for": "A model costs care all the time, and it can influence what it will learn from later"
+      }
+    ]
+  }
+}

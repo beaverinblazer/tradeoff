@@ -1,0 +1,40 @@
+{
+  "id": "top-on-page-four",
+  "card": "fork",
+  "decision": 59,
+  "domain": "stays",
+  "text": "A site has 35,000 holiday homes and sorts them by five things, among them the price and how soon a host answers. By law it must tell hosts what mainly decides their place. 1,500 hosts a month ask about theirs, and support can answer that in five minutes. Two million bookings a year are saved. In a test, a program that had learned from them brought in €30,000 a month more. But for each host who asked, a programmer then needed an hour to find out why the home stood where it did. An hour costs €40, for support as for programmers.",
+  "reasons": [
+    {
+      "id": "answers-cost",
+      "text": "Many ask about their place, and five things can be explained"
+    },
+    {
+      "id": "much-to-learn",
+      "text": "Two million bookings show better than five things what guests want"
+    },
+    {
+      "id": "one-is-clearest",
+      "text": "An order by price alone is the easiest to explain to a host"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "answers-cost",
+    "decidedBy": ["support can answer that in five minutes", "a programmer then needed an hour"],
+    "why": "1,500 answers of five minutes cost €5,000 a month. At an hour each they cost €60,000. So the learned order brings €30,000 and costs €55,000 more. It isn’t that nobody may ever explain a model: here it is simply too dear. Price alone would be clear to everybody, and would throw away four things that are known to matter.",
+    "cost": "€30,000 a month that the other order would bring in, and five weights to defend.",
+    "whatFlips": "If only a hundred hosts a month asked, their hours would cost €4,000, and the learned order would pay.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "eu-platform-ranking",
+        "for": "The duty of platforms to say what mainly decides the order"
+      },
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier"
+      }
+    ]
+  }
+}
