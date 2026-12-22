@@ -33,7 +33,7 @@
   "key": {
     "answer": "side-by-side",
     "why": "In one of the two hardly anything is written, in the other quite a lot, but no more than an ordinary disk can take. What they share is the reading: names from Ma to Me, shelves from 12 to 16, and a person who waits. If the rows are kept in order on the same pages, they come in one go.",
-    "runs": ["side-by-side", "side-by-side", "side-by-side"],
+    "runs": [],
     "sources": [
       {
         "source": "myrocks",

@@ -9,7 +9,7 @@
   "key": {
     "answer": "more",
     "why": "As long as the rows changed all the time, the database had to look into the table for nearly every concert, and the three extra columns were wasted. Now the rows are at rest. The page can be answered from the index alone, and that is what it was built for. The team should leave it as it is, and measure again.",
-    "runs": ["more", "more", "more"],
+    "runs": [],
     "sources": [
       {
         "source": "postgres-covering-index",

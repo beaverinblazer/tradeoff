@@ -1,0 +1,32 @@
+{
+  "id": "grow-only-the-number",
+  "card": "note",
+  "note": "tables-that-only-grow",
+  "domain": "payments",
+  "text": "A payment company has cut its table of payments into sixty pieces, one for each month. Every piece has its own index of payment numbers. A customer calls, and support looks for a payment by its number. When it was, the customer doesn’t know.",
+  "choices": [
+    {
+      "id": "all-sixty",
+      "text": "The database has to look into all sixty pieces"
+    },
+    {
+      "id": "straight-to-it",
+      "text": "The database goes straight to the right piece, for it knows where each number is"
+    },
+    {
+      "id": "as-before",
+      "text": "It takes as long as before, since from outside it is still one table"
+    }
+  ],
+  "key": {
+    "answer": "all-sixty",
+    "why": "The table is cut by month, and the question names no month. So the number may be in any of the pieces, and the database asks sixty indexes instead of one. For one phone call that is fine. If most questions came like this, the cut would do more harm than good.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-partitioning",
+        "for": "A large table in pieces: a piece is dropped far faster than its rows are deleted, and a question opens only the pieces it names"
+      }
+    ]
+  }
+}

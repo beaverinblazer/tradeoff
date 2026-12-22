@@ -1,0 +1,32 @@
+{
+  "id": "files-tiny-signatures",
+  "card": "note",
+  "note": "files-and-their-rows",
+  "domain": "logistics",
+  "text": "For each delivery, a parcel service keeps the signature as a small picture of about 6 KB. There are 3,000 a day. The pictures are kept beside the database, and about twice a week one is missing when a customer asks.",
+  "choices": [
+    {
+      "id": "fits-in-the-row",
+      "text": "The signatures could stand in the row, and then none would go missing"
+    },
+    {
+      "id": "never-in-a-database",
+      "text": "They have to stay where they are, since a database is no place for pictures"
+    },
+    {
+      "id": "needs-backup",
+      "text": "The store for files needs a backup, and then none would go missing"
+    }
+  ],
+  "key": {
+    "answer": "fits-in-the-row",
+    "why": "6 KB is little more than a long email, and 3,000 a day are 18 MB. In the row, the delivery and its signature are saved in one step: both or neither. A backup brings back what has been there. But these pictures go missing because one of the two steps fails.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "blob-or-not",
+        "for": "Measurements from 2006: small files are better off in the database, large ones beside it, and what it takes to keep the two in step"
+      }
+    ]
+  }
+}

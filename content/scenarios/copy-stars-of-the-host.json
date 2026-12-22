@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "slow-and-seldom",
-      "text": "Fetching them is the slow part, and they hardly ever change"
+      "text": "Fetching them host by host is the slow part, and they hardly ever change"
     },
     {
       "id": "one-true-number",
@@ -29,7 +29,7 @@
       "The whole search takes 310",
       "change about twice a month"
     ],
-    "runs": ["B", "B", "B"],
+    "runs": [],
     "sources": [
       {
         "source": "mongodb-duplicate-data",

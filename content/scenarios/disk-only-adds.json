@@ -38,11 +38,7 @@
   ],
   "key": {
     "why": "“Slow” can mean two opposite things here. An engine that appends trades slower reads for cheaper writes. So one must know which of the two hurts, and what the reads look like. For an app in which most people read, it is quite possibly the wrong way round.",
-    "runs": [
-      ["reads-or-writes", "what-is-read"],
-      ["reads-or-writes", "what-is-read"],
-      ["reads-or-writes", "what-is-read"]
-    ],
+    "runs": [],
     "sources": [
       {
         "source": "myrocks",

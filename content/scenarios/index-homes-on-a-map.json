@@ -29,7 +29,7 @@
       "every map means 200 more reads",
       "changes something about twice a month"
     ],
-    "runs": ["C", "C", "C"],
+    "runs": [],
     "sources": [
       {
         "source": "postgres-covering-index",

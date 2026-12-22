@@ -25,7 +25,7 @@
     "whatFlips": "If there were quarrels every week about what a page had promised, a list of changes would be worth its 6 TB.",
     "reason": "hardly-asked",
     "decidedBy": ["Last year, support was asked three times"],
-    "runs": ["A", "A", "A"],
+    "runs": [],
     "sources": [
       {
         "source": "azure-event-sourcing",

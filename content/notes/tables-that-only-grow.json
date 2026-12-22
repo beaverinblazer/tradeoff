@@ -1,0 +1,13 @@
+{
+  "id": "tables-that-only-grow",
+  "area": "storing-data",
+  "title": "Tables that only grow",
+  "text": "A table that gets new rows every day and never loses any becomes hard to look after. To remove the rows of one old month, the database must find and touch each of them.\nSo very large tables are cut into pieces, most often by time, such as one for each month. From outside they still look like one table. A question that names March opens only the piece for March. And a month that nobody needs any more goes in one go, in a second instead of a night. But it helps only if the questions name what the table is cut by, and if whole pieces can go.",
+  "decisions": [41],
+  "sources": [
+    {
+      "source": "postgres-partitioning",
+      "for": "A large table in pieces: a piece is dropped far faster than its rows are deleted, and a question opens only the pieces it names"
+    }
+  ]
+}

@@ -28,7 +28,7 @@
       "the amount is worked out from the child’s weight",
       "if the amount in March was too much"
     ],
-    "runs": ["C", "C", "C"],
+    "runs": [],
     "sources": [
       {
         "source": "helland-outside-inside",

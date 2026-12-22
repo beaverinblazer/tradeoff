@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "That is a serious hole, but no kind of id has made it, and none closes it. The program must ask, each time, if this person may read this document. Random ids only make it harder to stumble into the hole: ids stand in emails and in logs. They are as good a choice as before, for the old reasons. The work is somewhere else.",
-    "runs": ["same", "same", "same"],
+    "runs": [],
     "sources": [
       {
         "source": "rfc-9562",

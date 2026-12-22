@@ -25,7 +25,7 @@
     "whatFlips": "If it were asked ten times a week, 40 seconds in the rain would cost less than one more system.",
     "reason": "unknown-steps",
     "decidedBy": ["sometimes over 4 steps and sometimes over 60", "asked 900 times an hour"],
-    "runs": ["E", "E", "E"],
+    "runs": [],
     "sources": [
       {
         "source": "azure-data-store-models",

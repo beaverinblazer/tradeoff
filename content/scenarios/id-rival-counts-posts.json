@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 90,
   "domain": "community",
-  "text": "An app for clubs shows the id of each post in its address. A rival noted the newest id every Monday, and told the newspapers how slowly the app was growing. There are 4 billion posts, all in one database, and 6,000 new ones a second. The index over the ids has long been larger than the memory. Beside each post stands the minute in which it was written.",
+  "text": "An app for clubs shows the id of each post in its address. A rival noted the newest id every Monday, and told the newspapers how slowly the app was growing. There are 50 billion posts, all in one database, and 1,000 new ones a second. The index over the ids has long been larger than the memory. Beside each post stands the minute in which it was written.",
   "reasons": [
     {
       "id": "side-by-side",
@@ -20,16 +20,16 @@
   ],
   "key": {
     "answer": "C",
-    "why": "A number in a row is out, since the rival can read from it how many posts there are. A fully random id would tell nothing. But then each new post is written somewhere else in an index that doesn’t fit into memory, 6,000 times a second. An id that begins with the time puts new ones side by side. It gives away only when the post was written, and that stands beside it.",
+    "why": "A number in a row is out, since the rival can read from it how many posts there are. A fully random id would tell nothing. But then each new post is written somewhere else in an index that doesn’t fit into memory, 1,000 times a second. An id that begins with the time puts new ones side by side. It gives away only when the post was written, and that stands beside it.",
     "cost": "Every id takes 16 bytes, and shows when the post was made.",
     "whatFlips": "If the app didn’t show when a post was written, and members wanted it that way, the id would have to be fully random.",
     "reason": "side-by-side",
     "decidedBy": [
       "told the newspapers how slowly the app was growing",
-      "6,000 new ones a second",
+      "1,000 new ones a second",
       "stands the minute in which it was written"
     ],
-    "runs": ["C", "C", "C"],
+    "runs": [],
     "sources": [
       {
         "source": "rfc-9562",

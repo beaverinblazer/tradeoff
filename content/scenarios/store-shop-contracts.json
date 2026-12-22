@@ -28,7 +28,7 @@
       "a question that nobody has asked before",
       "its fees and tonight’s payout must change with it, or none of the three may"
     ],
-    "runs": ["A", "A", "A"],
+    "runs": [],
     "sources": [
       {
         "source": "azure-data-store-models",

@@ -1,0 +1,32 @@
+{
+  "id": "triples-two-festivals",
+  "card": "note",
+  "note": "facts-in-three-parts",
+  "domain": "events",
+  "text": "Two festivals put what they know about bands into one heap of facts. One calls a band “Kai and the Boats”. At the other, the same band is number 4471.",
+  "choices": [
+    {
+      "id": "two-bands",
+      "text": "For the heap these are two bands, until a fact says that they are the same"
+    },
+    {
+      "id": "joined-by-members",
+      "text": "The heap sees that they are one, because the names of the members are the same"
+    },
+    {
+      "id": "tables-first",
+      "text": "The festivals must agree on one table for bands before they can put anything together"
+    }
+  ],
+  "key": {
+    "answer": "two-bands",
+    "why": "No table is needed: every fact fits into the heap as it is. But facts hang together only where they use the same name for a thing. If one says “Kai and the Boats” and the other “4471”, nothing meets. One more fact, that the two are the same, can join them.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rdf-primer",
+        "for": "Facts in three parts, names that hold everywhere, and joining facts from different sources"
+      }
+    ]
+  }
+}

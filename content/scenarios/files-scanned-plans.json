@@ -1,0 +1,32 @@
+{
+  "id": "files-scanned-plans",
+  "card": "note",
+  "note": "files-and-their-rows",
+  "domain": "public",
+  "text": "A building office has scanned its old plans, 200,000 of them with 20 MB each, and put them into the rows of its database. Everything else in there takes 5 GB. Until now the nightly backup took two minutes.",
+  "choices": [
+    {
+      "id": "mostly-old-plans",
+      "text": "Nearly all of what each full backup copies is plans that never change"
+    },
+    {
+      "id": "only-the-rows",
+      "text": "The backup takes about as long as before, for the number of rows is the same"
+    },
+    {
+      "id": "plans-left-out",
+      "text": "The plans aren’t in the backup, so they need one of their own"
+    }
+  ],
+  "key": {
+    "answer": "mostly-old-plans",
+    "why": "200,000 times 20 MB are 4 TB, eight hundred times all the rest. Whatever is in a row is copied with it, tonight and every night. Beside the database, the plans would need to be copied only once. But then the office would have to see to it that rows and files stay in step.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "blob-or-not",
+        "for": "Measurements from 2006: small files are better off in the database, large ones beside it, and what it takes to keep the two in step"
+      }
+    ]
+  }
+}

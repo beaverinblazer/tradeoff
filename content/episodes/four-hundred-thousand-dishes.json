@@ -1,0 +1,25 @@
+{
+  "id": "four-hundred-thousand-dishes",
+  "unit": 4,
+  "place": 3,
+  "title": "Four hundred thousand dishes",
+  "story": "A small café in Turku has eleven dishes. Its page has become slow, and the owner has already taken two photos away to help.\n\nIt isn’t the photos. To find the eleven dishes, our database goes through all the dishes we have, from the first to the last: 400,000, about 200 bytes each. Then it returns with a cinnamon bun, a salmon soup and nine others. “At least it’s thorough,” says Marek.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "The disk reads 1 GB a second. How many pages like this one can it serve each second, at most?",
+    "unit": "pages a second",
+    "key": {
+      "low": 10,
+      "high": 14,
+      "why": "400,000 dishes of 200 bytes are 80 MB, and all of it for one café. 1 GB divided by 80 MB is about 12. At lunch we get 6,000 requests a second. The database would have most of its dishes in memory, so it isn’t quite as bad as that. But it goes through all of them each time, and for the soup alone it need not have opened more than eleven."
+    }
+  },
+  "ladder": {
+    "decision": 11,
+    "steps": [1, 2, 3]
+  }
+}

@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "900 trucks with 600 parcels each are 540,000 writes. Twice a day, that is nothing. Every minute, it is 9,000 writes a second, for times that hardly anybody has looked at before the next one comes. The time belongs to the truck, and each parcel can say on which truck it is. If the lists get slow, there are cheaper cures.",
-    "runs": ["much-less", "much-less", "much-less"],
+    "runs": [],
     "sources": [
       {
         "source": "mongodb-duplicate-data",

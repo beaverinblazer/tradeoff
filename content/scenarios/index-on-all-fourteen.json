@@ -26,7 +26,7 @@
   "key": {
     "answer": "quick-saving",
     "why": "Each new permit is now written in fifteen places: the table and fourteen indexes. On a quiet Tuesday nobody feels that. With 80,000 applications it is more than a million writes, for columns that no clerk ever searches by. An index is up to date as soon as the row is saved, so searches also find what is new.",
-    "runs": ["quick-saving", "quick-saving", "quick-saving"],
+    "runs": [],
     "sources": [
       {
         "source": "postgres-indexes",

@@ -1,0 +1,32 @@
+{
+  "id": "triples-how-cold",
+  "card": "note",
+  "note": "facts-in-three-parts",
+  "domain": "clinics",
+  "text": "A group of clinics keeps what it knows about medicines as facts of three parts. Now there is a new source, and it also says how cold each medicine must be kept. When the heap was set up, nobody had thought of that.",
+  "choices": [
+    {
+      "id": "go-in-as-they-are",
+      "text": "The new facts can go in as they are"
+    },
+    {
+      "id": "all-need-one",
+      "text": "First, every medicine needs a temperature"
+    },
+    {
+      "id": "new-column",
+      "text": "First, the heap needs another column"
+    }
+  ],
+  "key": {
+    "answer": "go-in-as-they-are",
+    "why": "“Insulin – is kept at – 2 to 8 degrees” is one more fact of three parts, like all the others. There is no column that would have to be added, and no medicine must have one. That is the strong side of the heap. The weak side: nothing tells you which medicines have no temperature yet.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rdf-primer",
+        "for": "Facts in three parts, names that hold everywhere, and joining facts from different sources"
+      }
+    ]
+  }
+}

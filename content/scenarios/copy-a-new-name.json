@@ -25,7 +25,7 @@
     "whatFlips": "If the old name could be seen for another hour without hurting anybody, copies would be a fair trade.",
     "reason": "same-minute",
     "decidedBy": ["nobody may come across the old one again, from the minute it is changed"],
-    "runs": ["A", "A", "A"],
+    "runs": [],
     "sources": [
       {
         "source": "mongodb-duplicate-data",

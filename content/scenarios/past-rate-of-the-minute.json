@@ -25,7 +25,7 @@
     "whatFlips": "If the bank kept its rates for only a month, we would have to write them down ourselves.",
     "reason": "bank-keeps-it",
     "decidedBy": ["only the bank’s own list counts", "Each payment keeps the rate it was made at"],
-    "runs": ["A", "A", "A"],
+    "runs": [],
     "sources": [
       {
         "source": "azure-event-sourcing",

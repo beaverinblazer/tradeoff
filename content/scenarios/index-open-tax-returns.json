@@ -25,7 +25,7 @@
     "whatFlips": "In autumn, when only 50,000 returns are still open, an index over just those would save nearly all of the reading.",
     "reason": "most-rows",
     "decidedBy": ["7 million of the 9 million returns"],
-    "runs": ["A", "A", "A"],
+    "runs": [],
     "sources": [
       {
         "source": "postgres-partial-index",

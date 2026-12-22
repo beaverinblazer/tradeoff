@@ -15,7 +15,7 @@
     "why": "90,000 times 1 KB is 90 MB. It would fit into memory many times over, and that is the trap: it can be done, but what for? 20 milliseconds are quick enough, and an ordinary database needs two or three. At its usual setting, a store in memory may lose the last second, and that could be the very change that blows the fuse. 800 changes a second are no trouble for pages that are changed where they stand.",
     "cost": "A whole page is written for each small change, and the map is a few milliseconds slower than it could be.",
     "whatFlips": "If the map had to answer within one millisecond, one would keep the states in memory, and pay for a disk write on every change.",
-    "runs": ["A", "A", "A"],
+    "runs": [],
     "sources": [
       {
         "source": "redis-persistence",

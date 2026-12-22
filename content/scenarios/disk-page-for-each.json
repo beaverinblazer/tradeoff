@@ -29,7 +29,7 @@
       "A page has 8 KB and is written whole",
       "can write 500 MB a second"
     ],
-    "runs": ["B", "B", "B"],
+    "runs": [],
     "sources": [
       {
         "source": "myrocks",

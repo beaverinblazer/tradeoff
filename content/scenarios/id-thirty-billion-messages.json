@@ -1,9 +1,9 @@
 {
-  "id": "id-three-billion-messages",
+  "id": "id-thirty-billion-messages",
   "card": "price",
   "decision": 90,
   "domain": "community",
-  "text": "An app for clubs gives all its new messages fully random ids. Phones make them without asking anybody, and nobody can read anything from them. There are 3 billion messages, and 5,000 new ones each second.",
+  "text": "An app for clubs gives all its new messages fully random ids. Phones make them without asking anybody, and nobody can read anything from them. There are 30 billion messages, and 1,000 new ones each second.",
   "option": "B",
   "choices": [
     {
@@ -25,8 +25,8 @@
   ],
   "key": {
     "answer": "side-by-side",
-    "why": "Each new id belongs somewhere else in the index. So 5,000 times a second the database fetches another part of it, changes one line and writes it back. In a small table nobody notices. With 3 billion rows, the index no longer fits into memory, and the disk has to do it. An id that begins with the time would avoid that, and would show when a message was made. That two phones make the same one is so unlikely that nobody needs to plan for it.",
-    "runs": ["side-by-side", "side-by-side", "side-by-side"],
+    "why": "Each new id belongs somewhere else in the index. So 1,000 times a second the database fetches another part of it, changes one line and writes it back. In a small table nobody notices. With 30 billion rows, the index no longer fits into memory, and the disk has to do it. An id that begins with the time would avoid that, and would show when a message was made. That two phones make the same one is so unlikely that nobody needs to plan for it.",
+    "runs": [],
     "sources": [
       {
         "source": "rfc-9562",

@@ -1,0 +1,32 @@
+{
+  "id": "links-first-day-of-training",
+  "card": "note",
+  "note": "things-and-links",
+  "domain": "community",
+  "text": "A sports club draws its members and its courses as points, and “trains in” as links between them. Many members train in three or four courses. Now the club would also like to know since when.",
+  "choices": [
+    {
+      "id": "on-the-link",
+      "text": "The date belongs to the link, between a member and a course"
+    },
+    {
+      "id": "on-the-member",
+      "text": "The date belongs to the member, who has one first day in the club"
+    },
+    {
+      "id": "own-point",
+      "text": "Each date becomes a point, or else nobody can search for it"
+    }
+  ],
+  "key": {
+    "answer": "on-the-link",
+    "why": "“Since when?” has no answer for a member alone, nor for a course alone. It has one for the two together, and the link is what stands for that. In ordinary tables it would be a column in the table that says who trains where.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sql-server-graph",
+        "for": "Points and links, both with facts of their own; a relational database can do whatever a graph database can"
+      }
+    ]
+  }
+}

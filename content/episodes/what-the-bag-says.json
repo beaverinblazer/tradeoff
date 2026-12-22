@@ -1,0 +1,53 @@
+{
+  "id": "what-the-bag-says",
+  "unit": 4,
+  "place": 9,
+  "title": "What the bag says",
+  "story": "Phones now make their reports themselves, signal or no signal. And there is something new: the courier has a small printer. If a bag is damaged, a label goes on it with the id of the report. With that id, the customer can ask us what happened, and we find the report.\n\nUntil then the bag stands in the hallway. Neighbours read what stands in hallways. They needn’t learn at which minute somebody’s dinner fell down the stairs, says Liis. They have probably heard it anyway, says Marek.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 9
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Which kind of id do the reports get now?",
+    "choices": [
+      {
+        "id": "next-number",
+        "text": "The next number"
+      },
+      {
+        "id": "carries-the-time",
+        "text": "A random one that begins with the time"
+      },
+      {
+        "id": "random",
+        "text": "A fully random one"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "strangers-read-it",
+        "text": "Strangers read it, and it must not tell them when"
+      },
+      {
+        "id": "made-without-signal",
+        "text": "Phones make it where there is no signal, so they can’t ask for one"
+      },
+      {
+        "id": "read-out-loud",
+        "text": "Customers read it to us on the phone, so it should be short"
+      }
+    ],
+    "key": {
+      "answer": "random",
+      "reason": "strangers-read-it",
+      "why": "The next number is out, because in the car park there is nobody to ask for it. That still leaves two, and a phone can make both alone. One of them begins with the time, down to the millisecond, for everybody who knows how to read it. So it’s the fully random one. In a very large table it would make writing slower, but bags don’t fall that often. Customers will have a long id to read out. If they complain, a pattern on the label that a phone can scan helps more than an id with the time in it.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 90,
+    "steps": [3, 4, 5]
+  }
+}

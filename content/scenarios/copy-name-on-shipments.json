@@ -38,11 +38,7 @@
   ],
   "key": {
     "why": "The team has measured the list, and perhaps not the lookup. So first: is that the slow part? Then: what happens when a name changes? That has two sides, how late a copy may be, and if old shipments should follow the change at all. Any two of these three questions make a good beginning.",
-    "runs": [
-      ["how-much-time", "change-and-late"],
-      ["how-much-time", "change-and-late"],
-      ["how-much-time", "change-and-late"]
-    ],
+    "runs": [],
     "sources": [
       {
         "source": "mongodb-duplicate-data",

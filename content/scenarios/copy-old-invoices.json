@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "That the address is in the invoice also makes it quick to show. But this isn’t why it is there. The invoice must say where it was sent, whether one person reads it or a thousand. If speed had been the reason, more readers would speak for it. The reason is what was true that day, and that hasn’t changed.",
-    "runs": ["same", "same", "same"],
+    "runs": [],
     "sources": [
       {
         "source": "helland-outside-inside",

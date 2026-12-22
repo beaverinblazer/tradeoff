@@ -26,7 +26,7 @@
   "key": {
     "answer": "forget-the-old",
     "why": "A table could be brought into the new form once, and that would be the end of it. Here five years of “paid” without a currency will be read again each time a balance is worked out from the start. So the program has to know both forms from now on, and next year perhaps three. To see who did what, on any day, is exactly what this way of storing is good at.",
-    "runs": ["forget-the-old", "forget-the-old", "forget-the-old"],
+    "runs": [],
     "sources": [
       {
         "source": "azure-event-sourcing",

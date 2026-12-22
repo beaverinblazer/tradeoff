@@ -26,7 +26,7 @@
   "key": {
     "answer": "everywhere-at-once",
     "why": "2 million posts have to be changed, and that takes a while. Until it is done, some say “Chess Club North” and others “Chess and Cake”, sometimes on the same page. For a chess club that may be fine. And if the job stops in the middle, something must notice. The posts still know their club by its number, so they can all be found.",
-    "runs": ["everywhere-at-once", "everywhere-at-once", "everywhere-at-once"],
+    "runs": [],
     "sources": [
       {
         "source": "mongodb-duplicate-data",

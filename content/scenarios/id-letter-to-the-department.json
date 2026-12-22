@@ -29,7 +29,7 @@
       "a list shows who comes and goes",
       "seldom more than two people in the building"
     ],
-    "runs": ["B", "B", "B"],
+    "runs": [],
     "sources": [
       {
         "source": "rfc-9562",

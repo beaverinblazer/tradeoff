@@ -33,7 +33,7 @@
   "key": {
     "answer": "agreed-that-day",
     "why": "The fee and the rules both have a newest version, and in both cases it is the wrong one to look at. The shop agreed to 1.4%, and the guest agreed to rules without that line. If contract and booking keep what was agreed, both questions are answered in a minute, whoever turns out to be right.",
-    "runs": ["agreed-that-day", "agreed-that-day", "agreed-that-day"],
+    "runs": [],
     "sources": [
       {
         "source": "helland-outside-inside",

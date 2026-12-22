@@ -33,7 +33,7 @@
   "key": {
     "answer": "nobody-to-ask",
     "why": "One of them makes 900 records a second, the other twelve a day. The photos are waiting only in the cow shed. What both have in common is the missing line: the record begins now, and the database that could count is out of reach. So the device must make an id by itself, one that will still be the only one of its kind in the evening.",
-    "runs": ["nobody-to-ask", "nobody-to-ask", "nobody-to-ask"],
+    "runs": [],
     "sources": [
       {
         "source": "rfc-9562",

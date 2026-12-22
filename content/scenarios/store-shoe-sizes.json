@@ -15,7 +15,7 @@
     "why": "Each wish has a store that does it best, and three stores would mean three kinds of night call. So ask which wish can’t be bent. That is the one step for appointment, invoice and plasters. The other two are small enough: the odd fields go into one column as a document, and the database’s own search is good enough for nurses who scroll. 40 GB fit anywhere.",
     "cost": "The search is plain, and nobody checks what a clinic writes into its own fields.",
     "whatFlips": "If patients searched too, and gave up because the right note is on the third page, a search engine could earn its upkeep.",
-    "runs": ["A", "A", "A"],
+    "runs": [],
     "sources": [
       {
         "source": "azure-data-store-models",

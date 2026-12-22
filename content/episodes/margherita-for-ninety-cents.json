@@ -1,0 +1,53 @@
+{
+  "id": "margherita-for-ninety-cents",
+  "unit": 4,
+  "place": 7,
+  "title": "Margherita for ninety cents",
+  "story": "On Friday between six and nine, a pizzeria in Tampere sold its margherita for €0.90. It sold 412 of them. The queue of couriers reached the tram stop.\n\n“Who did that?” asks the owner on Saturday. “It wasn’t me, and my nephew says it wasn’t him.” We look. The database knows that a margherita costs €9.00. It can’t say that it ever cost anything else. This is the third such letter this month.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we keep from now on?",
+    "choices": [
+      {
+        "id": "price-only",
+        "text": "The price as it is, and nothing more"
+      },
+      {
+        "id": "price-and-list",
+        "text": "The price as it is, and a list of its changes"
+      },
+      {
+        "id": "changes-only",
+        "text": "Only the changes, and the price is worked out from them"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "who-and-when",
+        "text": "People ask who changed it and when, and nobody works out old prices again"
+      },
+      {
+        "id": "read-all-day",
+        "text": "The page needs the price of now, and it is read all day long"
+      },
+      {
+        "id": "sum-of-changes",
+        "text": "A price is the sum of its changes, so these are what really happened"
+      }
+    ],
+    "key": {
+      "answer": "price-and-list",
+      "reason": "who-and-when",
+      "why": "The owner wants a name and a time. For that, each change needs one line: who, when, and what it was before. It is written in the same step as the new price, so the two can’t tell different stories. The page goes on reading the price as it is. We could also keep only the changes. But then the price of a margherita has to be worked out before anybody can order one, and all we would get for it is a past that can be worked out again. Nobody has asked for that. (It was the nephew.)",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 12,
+    "steps": [1, 2, 3, 4]
+  }
+}

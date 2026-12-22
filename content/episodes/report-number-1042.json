@@ -1,0 +1,43 @@
+{
+  "id": "report-number-1042",
+  "unit": 4,
+  "place": 8,
+  "title": "Report number 1042",
+  "story": "When a bag gets wet or falls down the stairs, the courier writes a report on the phone, with a photo. Our database gives it the next number. The last one was 1042: a goulash, over four floors.\n\nThe deepest car park in Helsinki has no signal. A courier stands there next to what was a birthday cake, and the phone says “Waiting for a number”. While we think about that, Liis tells us about another number, and how it stopped a whole company.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Basecamp, 9 November 2018. The company makes a program in which teams keep their messages, tasks and files. At 7:21 in the morning, everything can still be read, but nobody can save anything any more. Almost everything that people do there also adds a row to one very busy table, which notes who did what. It takes nearly five hours until people can work again. What happened?",
+    "choices": [
+      {
+        "id": "disk-full",
+        "text": "The disk was full, because that one table had grown so large"
+      },
+      {
+        "id": "ids-ran-out",
+        "text": "The ids in that table had reached the largest number that fits into their column"
+      },
+      {
+        "id": "table-locked",
+        "text": "One long query had locked that table, and all the others waited for it"
+      },
+      {
+        "id": "second-copy",
+        "text": "The main database had failed, and its copy could only be read"
+      }
+    ],
+    "key": {
+      "answer": "ids-ran-out",
+      "why": "The table gave each new row the next number, and the column could hold no number above 2,147,483,647. When that one was used up, no more rows could be added. And because nearly everything adds a row there, nearly everything stood still. The team knew that the room was running out and was already working on it, but had misjudged how fast. The cure was a larger column. The numbers in such a column go up to about nine quintillion, so that will do for a while. To look once a month how far your largest id has come takes a minute."
+    },
+    "postmortem": "basecamp-2018"
+  },
+  "ladder": {
+    "decision": 90,
+    "steps": [1, 2]
+  },
+  "notes": ["files-and-their-rows"]
+}

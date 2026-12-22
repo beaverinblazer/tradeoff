@@ -1,0 +1,26 @@
+{
+  "id": "a-dot-every-second",
+  "unit": 4,
+  "place": 6,
+  "title": "A dot every second",
+  "story": "Customers can now watch their courier on a map, as a small dot. They love the dot. One of them has written to ask why it stood in front of a bakery for four minutes.\n\nSo that the dot can move, each courier’s phone sends its position every second. On average 2,000 couriers are on the road, twelve hours a day. A position is tiny: who, where, when. 50 bytes. “That’s nothing,” says Marek.",
+  "diagram": {
+    "id": "what-we-store",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "How many gigabytes of positions come in on one day?",
+    "unit": "GB a day",
+    "key": {
+      "low": 3.5,
+      "high": 5,
+      "why": "2,000 couriers, one position a second, 12 hours of 3,600 seconds: that is 86 million positions. With 50 bytes each, about 4.3 GB. Marek is right about each of them. But it is as much in one day as all our dishes take fifty times over, and tomorrow there will be another one. It is also 2,000 writes a second, while the busiest second of lunch brings 15 orders. Nobody reads most of it ever again."
+    }
+  },
+  "ladder": {
+    "decision": 41,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["tables-that-only-grow"]
+}

@@ -15,7 +15,7 @@
     "why": "Medicines, accidents, ten years: that sounds like the strongest solution there is. But the question is only who changed what, and the past is read, never worked out again. So the list as it holds now, and a history that is written in the same step. If the changes were the only source, twenty old forms of an entry would have to stay readable after ten years, and there is the laundry too.",
     "cost": "Each change is written twice, in one step, and the history grows for ten years.",
     "whatFlips": "If a new rule had to be applied to all the lists of past years, one would need the changes themselves as the source.",
-    "runs": ["B", "B", "B"],
+    "runs": [],
     "sources": [
       {
         "source": "sql-server-temporal",

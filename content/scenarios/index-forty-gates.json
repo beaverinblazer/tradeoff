@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "3,000 a second sounds like a reason for an index. But an index makes one read shorter, and this one can’t get any shorter: forty rows fit on a single page, and the database has to fetch at least one page in any case. If the many reads ever become a problem, the finished list can be kept for a second and shown to every screen. That is another decision.",
-    "runs": ["same", "same", "same"],
+    "runs": [],
     "sources": [
       {
         "source": "postgres-index-usage",
