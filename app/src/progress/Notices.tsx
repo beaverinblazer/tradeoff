@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { ReloadButton } from '../offline/ReloadButton.tsx';
 import { sizeOf } from './log.ts';
+import { lastCopy } from './reminder.ts';
 import type { ProgressStore } from './store.ts';
 import { useProgress } from './useProgress.ts';
 import { NEWER_AND_UNSAVED, PROBLEMS, counted, dayInWords, whatIsIn } from './words.ts';
@@ -23,6 +24,7 @@ const leave = () => document.querySelector('main')?.focus();
 export function Notices({ store, onBackup }: { store: ProgressStore; onBackup: boolean }) {
   const { problem, unsaved, unreadable, memo, history } = useProgress(store);
   const isNewlyUnreadable = unreadable > (memo.toldUnreadable ?? 0);
+  const copy = lastCopy(memo);
   const isLosing = sizeOf(unsaved) > 0;
   // Then the copy comes before the reload.
   const losesOnReload = isLosing && problem === 'newer';
@@ -79,8 +81,8 @@ export function Notices({ store, onBackup }: { store: ProgressStore; onBackup: b
         {!problem && !onBackup && store.isExportDue() && (
           <Notice>
             <p>
-              {memo.exported
-                ? `Your last copy of your progress is from ${dayInWords(memo.exported.on)}.`
+              {copy
+                ? `Your last copy of your progress is from ${dayInWords(copy.on)}.`
                 : `Your progress (${counted(history.answers.length, 'answer')} so far) is only in this browser.`}{' '}
               Export a copy when it suits you.
             </p>

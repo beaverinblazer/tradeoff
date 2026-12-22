@@ -86,7 +86,7 @@ export class ProgressStore {
   async import(log: History): Promise<number> {
     const { added } = await add(log);
     this.set({ history: join(this.state.history, log) });
-    this.tellOtherTabs();
+    this.remember({ ...this.state.memo, imported: { on: today(), entries: sizeOf(log) } });
     // It read nothing: if the log was gone, or something was not saved before, this puts it right.
     await this.sync(true);
     return added;

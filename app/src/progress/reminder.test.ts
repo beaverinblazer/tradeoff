@@ -7,6 +7,7 @@ import {
   QUIET_FOR,
   REMIND_AFTER,
   REMIND_AFTER_IF_KEPT,
+  REMIND_FIRST_AFTER,
   isExportDue,
   mayAskToKeep,
   readMemo,
@@ -21,9 +22,20 @@ const log = answers(0, 5);
 const FIRST = '2026-12-01';
 
 describe('the export reminder', () => {
-  it('comes 14 days after the first entry when nothing was exported yet', () => {
-    expect(isExportDue(log, {}, false, addDays(FIRST, REMIND_AFTER - 1))).toBe(false);
-    expect(isExportDue(log, {}, false, addDays(FIRST, REMIND_AFTER))).toBe(true);
+  it('first comes 4 days after the first entry, before Safari may clear it after a week', () => {
+    expect(REMIND_FIRST_AFTER).toBe(4);
+    expect(isExportDue(log, {}, false, addDays(FIRST, REMIND_FIRST_AFTER - 1))).toBe(false);
+    expect(isExportDue(log, {}, false, addDays(FIRST, REMIND_FIRST_AFTER))).toBe(true);
+  });
+
+  it('does not come after an import, whose file is a copy, until that is old and something is new', () => {
+    const on = '2027-02-01';
+    const all = { imported: { on, entries: 5 } };
+    expect(isExportDue(log, all, false, on)).toBe(false);
+    expect(isExportDue(log, all, false, '2028-01-01')).toBe(false);
+    const more = { exported: { on: FIRST, entries: 1 }, imported: { on, entries: 4 } };
+    expect(isExportDue(log, more, false, addDays(on, REMIND_AFTER - 1))).toBe(false);
+    expect(isExportDue(log, more, false, addDays(on, REMIND_AFTER))).toBe(true);
   });
 
   it('comes 14 days after the last export', () => {

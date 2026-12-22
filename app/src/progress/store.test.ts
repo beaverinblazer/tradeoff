@@ -215,6 +215,16 @@ describe('two open tabs', () => {
     });
   });
 
+  it('share that an import was made, whose file is a copy', async () => {
+    const [one, other] = [await openTab(), await openTab()];
+    await one.record(answer(0));
+    await one.import(answers(0, 3));
+    expect(one.isExportDue()).toBe(false);
+    await vi.waitFor(() => {
+      expect(other.state.memo.imported?.entries).toBe(3);
+    });
+  });
+
   it('share that an export was made', async () => {
     const [one, other] = [await openTab(), await openTab()];
     await one.record(answer(0));
