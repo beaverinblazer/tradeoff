@@ -21,7 +21,7 @@ Every morning somebody asks the orders database a question that nobody has asked
 Two teams ask for numbers that are “always up to date”. One wants to stop a stolen card before it pays again. The other wants a map with the orders of each district, for the meeting at nine in the morning.
 
 - **Ladder:** 31, steps 3–4
-- **Exercise (fork):** How do we make the map: from every order as it comes, by asking the orders database each time, or from last night's copy? *Answer:* from last night's copy. *Reason:* nobody does anything with it before nine, and a program that runs all day must be looked after all day.
+- **Exercise (fork):** How do we make the map: from every order as it comes, by asking the orders database each time, or from the analysts' store, which gets the orders every three hours? *Answer:* from the analysts' store. *Reason:* nobody does anything with it before nine, and a program that runs day and night must be looked after day and night.
 - **Diagram:** adds the two teams, one with the cards and one with the map.
 - **Notes:** N89, N100
 
@@ -36,10 +36,10 @@ Someone asks for a cluster of twenty machines to work out last month's delivery 
 
 ### 15.4 Every photo once more
 
-All our photos lie in the file storage: 200 terabytes. A new program of ours looks at every photo once, to find plates that are cut off at the edge. One machine gets through 3 terabytes a day.
+All our photos lie in the file storage: 200 terabytes. A new program of ours looks at every photo once, to find plates that are cut off at the edge. One machine gets through 3 terabytes a day, the largest one through 24, and the result is due in five days.
 
 - **Ladder:** 61, steps 3–4
-- **Exercise (fork):** What runs this job: the largest machine we can rent, many machines that each take a share, or the analysts' store? *Answer:* many machines that each take a share. *Reason:* one machine would need two months, every photo stands alone, and the analysts' store can't run a program of our own.
+- **Exercise (fork):** What runs this job: the largest machine we can rent, many machines that each take a share, or the analysts' store? *Answer:* many machines that each take a share. *Reason:* even the largest machine would need more than eight days, every photo stands alone, and the analysts' store can't run a program of our own.
 - **Diagram:** adds the file storage with the photos.
 - **Notes:** N94, N95, N96
 
@@ -82,7 +82,7 @@ Couriers are paid each Friday for the week before. Some phones were in cellars a
 ### AI sessions of unit 15
 
 - After 15.4, **teach-back**: explain in two minutes to somebody who wants “everything live” when that is worth it. Decision 31.
-- After 15.8, **boss fight**: *Numbers for every restaurant*. Hidden flaws: a cluster for a job that one machine does over lunch (61), a second copy that our own code keeps in step and nobody compares (32), and a final bill made from a total that still changes (62).
+- After 15.8, **boss fight**: *Numbers for every restaurant*. Hidden flaws: a cluster for a job that one machine does in minutes (61), a second copy that our own code keeps in step and nobody compares (32), and a final bill made from a total that still changes (62).
 
 ## Unit 16: Personal data
 
