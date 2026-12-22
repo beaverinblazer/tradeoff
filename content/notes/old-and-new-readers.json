@@ -1,0 +1,22 @@
+{
+  "id": "old-and-new-readers",
+  "area": "apis",
+  "title": "How old and new programs still understand each other",
+  "text": "New programs write what old ones read, and the other way round. In JSON, an old program can skip a field that it doesn’t know, if it was written that way. In Protobuf each field has a number. Old programs skip numbers they don’t know, and a number once used must never get another meaning.\nIn Avro, the reader also gets the writer’s description, and fields are matched by name. If a field is missing that the reader expects, there must be a default value, or reading fails.",
+  "decisions": [4],
+  "sources": [
+    {
+      "source": "protobuf-proto3",
+      "for": "Old programs skip fields that they don’t know, and a field’s number must never be used for something else"
+    },
+    {
+      "source": "protobuf-json",
+      "for": "Large whole numbers are sent as text, because many programs silently lose their last digits"
+    },
+    {
+      "source": "avro-specification",
+      "for": "Fields are matched by name; one that the reader expects and the writer didn’t send needs a default value, or reading fails"
+    }
+  ],
+  "ddia": [5]
+}

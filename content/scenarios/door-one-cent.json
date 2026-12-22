@@ -1,0 +1,32 @@
+{
+  "id": "door-one-cent",
+  "card": "note",
+  "note": "one-front-door-or-several",
+  "domain": "events",
+  "text": "A ticket seller has one service in front for the app and another for the website. Each works out the booking fee for its screen. Since the rule changed, the app says €4.35 and the website €4.36.",
+  "choices": [
+    {
+      "id": "fee-goes-behind",
+      "text": "The fee should be worked out in one place behind the two"
+    },
+    {
+      "id": "agree-on-rounding",
+      "text": "The two teams should agree on how to round, and test it"
+    },
+    {
+      "id": "one-door-again",
+      "text": "The two services should become one again, so that nothing exists twice"
+    }
+  ],
+  "key": {
+    "answer": "fee-goes-behind",
+    "why": "What the fee is doesn’t depend on the screen. How it is shown does. If each front service has the rules of the business in it, they drift apart, this time by a cent. An agreement on rounding would last until the next rule. The two doors themselves may stay, for what really differs.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-backends-for-frontends",
+        "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and isn’t worth it if all apps ask for the same"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "the-partner-programme",
+  "number": 7,
+  "kind": "boss-fight",
+  "title": "The partner programme",
+  "unit": 2,
+  "after": "the-order-that-was-there-twice",
+  "decisions": [4, 5, 91],
+  "persona": "You are a cheerful engineer in a food delivery company, and the partner programme is your idea. You have worked on it for four months. You like people, you like partners, and you say “they are all very happy” when a question gets close.",
+  "case": "From March, any company can connect its programs to our orders: tills, stock lists, bookkeeping. It is JSON over HTTP, with thirty clear pages about it. Forty partners have tried it since autumn, and a year from now we expect 400.\nFacts, if I ask:\n- What changes in March: orders get a field for allergies, and “total” will contain the delivery fee. Until now it didn’t. The name stays, “so nobody has to change anything”. If I ask who was told: it was in the newsletter. If I ask what partners do with “total”: most add the delivery fee to it, some send it to the tax office.\n- How partners hear of new orders: each asks us once a second. If I ask for numbers: a partner has about 50 orders a day, and 400 partners would ask 400 times a second. Our servers get 400 requests a second at lunch today, from everybody. If I ask about the partners’ side: about 350 of the 400 will have a server that can be reached, the others only a till.\n- How they get all their orders for the bookkeeping: every night, from the first order to the last, a hundred to a page, by page number. If I ask how long: the largest partner has 700,000 orders. The first page takes 20 milliseconds, the last one three seconds, and all of it until about five in the morning. If I ask whether the numbers agree: “Mostly. Some orders are there twice.”\n- Two people look after it.",
+  "hiddenFlaws": [
+    "From March, “total” contains the delivery fee, and the name stays. Nothing will fail, but partners will add the fee twice or report a wrong sum. A field that gets a new meaning needs a new name beside the old one, or a new version, and the old one goes on until the partners have moved.",
+    "Every partner asks once a second: 86,400 questions a day for about 50 orders. With 400 partners that alone is as much as our whole lunch today. Partners with a server can be called when there is an order. The rest can ask more seldom.",
+    "Every night, each partner reads all its orders again, by page number. The late pages get slower and slower, and new orders push others onto the next page, so some come twice. Whoever wants everything should get a file made in the background, or only what came after the last order they have."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which must be settled before March"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Does it scale?”",
+        "Asks for one number or one example",
+        "Asks what partners do with a field, or how many questions find something",
+        "Asks for both, and uses the answers in the next question"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against partners as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one of the parts which way fits, and why",
+        "Does that for two parts, with what each way costs and what would change it"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ],
+  "version": 1
+}

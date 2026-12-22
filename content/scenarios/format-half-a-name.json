@@ -1,0 +1,36 @@
+{
+  "id": "format-half-a-name",
+  "card": "note",
+  "note": "text-and-binary-formats",
+  "domain": "energy",
+  "text": "A meter sends six numbers in JSON, 180 bytes in all. About 130 of them are names, such as “consumption_since_midnight”. The company thinks about a packed format, in which each name is a small number.",
+  "choices": [
+    {
+      "id": "short-but-blind",
+      "text": "The messages shrink to a third or so, and without the description nobody can read them"
+    },
+    {
+      "id": "short-and-readable",
+      "text": "The messages shrink to a third or so, and anybody can still read them with a normal editor"
+    },
+    {
+      "id": "hardly-shorter",
+      "text": "The messages stay nearly as long, because the six numbers themselves are what takes up the room"
+    }
+  ],
+  "key": {
+    "answer": "short-but-blind",
+    "why": "Without the 130 bytes of names, about 50 are left. The names haven’t disappeared, though. They stand in a description that both ends must have, and so must whoever wants to look into a message at night. For millions of meters that is a good trade, for one a day it isn’t.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+      },
+      {
+        "source": "protobuf-json",
+        "for": "Large whole numbers are sent as text, because many programs silently lose their last digits"
+      }
+    ]
+  }
+}

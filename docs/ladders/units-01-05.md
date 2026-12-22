@@ -74,7 +74,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | An order needs a note for the courier; leaving it out is harmless | **A** only add | Fields that stay for ever | Google AIP-180 |
-| 2 | The price must change its meaning: it now includes tax. An old till that reads it must not go on as if nothing had happened | **B** a new version, the old one kept | Two versions to run, test and one day end | Google AIP-180; Stripe: versioning |
+| 2 | All seven amounts in an order change their meaning: they now include tax. An old till must not go on as if nothing had happened (a single price could be put beside the old one) | **B** a new version, the old one kept | Two versions to run, test and one day end | Google AIP-180; Stripe: versioning |
 | 3 | The same change, in a part that only two of our own services call, and we can release both at once | **C** change both together | Two releases that must go out as one | [Microsoft: service versioning](https://learn.microsoft.com/en-us/dotnet/framework/wcf/service-versioning), only for the reverse: it can't be done with callers we don't control |
 | 4 | A partner's till has started to call that part too | ↩ **B** a new version | Two versions again, for one caller | Stripe: versioning |
 

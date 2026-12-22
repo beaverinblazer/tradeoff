@@ -1,0 +1,17 @@
+{
+  "id": "one-front-door-or-several",
+  "area": "apis",
+  "title": "One front door, or one for each kind of app",
+  "text": "A phone wants little, a large screen wants a lot, and both ask the same program. One way out: a small service in front for each kind of app. It gathers what its app needs and cuts it to size, and the people who make the app can change it themselves.\nIt costs more services to run, one more step on the way, and some code that exists twice. If all the apps ask for nearly the same, one door is enough. What every app needs, such as the check who is calling, stays in one place, and so do the rules of the business.",
+  "decisions": [3],
+  "sources": [
+    {
+      "source": "azure-backends-for-frontends",
+      "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and isn’t worth it if all apps ask for the same"
+    },
+    {
+      "source": "azure-service-api-design",
+      "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+    }
+  ]
+}

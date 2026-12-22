@@ -1,0 +1,159 @@
+{
+  "id": "who-talks-to-us",
+  "title": "Who talks to us",
+  "boxes": [
+    {
+      "id": "phone",
+      "label": "Phone app",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "application",
+      "label": "Our application",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "database",
+      "label": "Database",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "till",
+      "label": "Pizza chain’s till",
+      "kind": "external",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "website",
+      "label": "Website",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 2
+    },
+    {
+      "id": "courier-app",
+      "label": "Couriers’ app",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 2
+    },
+    {
+      "id": "kitchen-screen",
+      "label": "Kitchen screen",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 2
+    },
+    {
+      "id": "old-app",
+      "label": "Old phone app",
+      "kind": "client",
+      "column": 1,
+      "row": 2,
+      "from": 3
+    },
+    {
+      "id": "hand-out",
+      "label": "Program for couriers",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 4
+    },
+    {
+      "id": "chain-server",
+      "label": "Chain’s new server",
+      "kind": "external",
+      "column": 2,
+      "row": 3,
+      "from": 5
+    },
+    {
+      "id": "back-office",
+      "label": "Back office",
+      "kind": "client",
+      "column": 0,
+      "row": 3,
+      "from": 6
+    }
+  ],
+  "arrows": [
+    {
+      "id": "phone-asks",
+      "start": "phone",
+      "end": "application",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "saves",
+      "start": "application",
+      "end": "database",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "till-asks",
+      "start": "till",
+      "end": "application",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "website-asks",
+      "start": "website",
+      "end": "application",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "couriers-ask",
+      "start": "courier-app",
+      "end": "application",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "kitchen-asks",
+      "start": "kitchen-screen",
+      "end": "application",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "old-app-asks",
+      "start": "old-app",
+      "end": "application",
+      "kind": "waits",
+      "from": 3
+    },
+    {
+      "id": "ready-orders",
+      "start": "hand-out",
+      "end": "application",
+      "kind": "waits",
+      "from": 4
+    },
+    {
+      "id": "office-asks",
+      "start": "back-office",
+      "end": "application",
+      "kind": "waits",
+      "from": 6
+    }
+  ]
+}

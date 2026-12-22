@@ -1,0 +1,32 @@
+{
+  "id": "door-four-checks",
+  "card": "note",
+  "note": "one-front-door-or-several",
+  "domain": "clinics",
+  "text": "A program for clinics has four services in front: for doctors, patients, laboratories and the office. Each checks by itself who is calling. A weakness is found in that check. Two of the four are repaired the same day, the third after a week, and the fourth has been forgotten.",
+  "choices": [
+    {
+      "id": "check-in-one-place",
+      "text": "A check that all four need belongs in one place that every call goes through"
+    },
+    {
+      "id": "list-of-four",
+      "text": "A list of the four services should hang on the wall, so that none is forgotten again"
+    },
+    {
+      "id": "no-check-in-front",
+      "text": "The four services in front should let everybody in and leave the check to nobody in particular"
+    }
+  ],
+  "key": {
+    "answer": "check-in-one-place",
+    "why": "A service for one kind of app should hold only what is special about that app. Who is calling has to be checked for all of them in the same way, and the next weakness is sure to come. In one place, it is repaired once. A list is better than nothing, until there is a fifth service.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-backends-for-frontends",
+        "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and isn’t worth it if all apps ask for the same"
+      }
+    ]
+  }
+}

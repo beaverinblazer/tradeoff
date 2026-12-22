@@ -1,0 +1,53 @@
+{
+  "id": "a-request-from-the-courier-team",
+  "unit": 2,
+  "place": 4,
+  "title": "A request from the courier team",
+  "story": "There is a list in our application that says which orders are ready. The log shows a single reader: the program that hands orders to couriers. In two years the list has grown strange. It gives the street first, then the city, and at the very end the order it is all about. Now the format is to be turned round completely.\n\n“We must ask whoever reads it,” says Marek. That is Marek. Together with Liis, Marek looks after the list, and the two of them look after the program that reads it as well. It is Tuesday. On Tuesdays few people order.",
+  "diagram": {
+    "id": "who-talks-to-us",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How do we bring in the new format?",
+    "choices": [
+      {
+        "id": "beside-the-old",
+        "text": "We put the new form beside the old fields and leave those alone"
+      },
+      {
+        "id": "second-list",
+        "text": "We offer a second list in the new form and keep the old one for some months"
+      },
+      {
+        "id": "both-at-once",
+        "text": "We change the list and its reader on the same evening"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "one-pair-of-hands",
+        "text": "There is one reader, and those who write the list can change it too"
+      },
+      {
+        "id": "who-else-reads",
+        "text": "In two years somebody else may have begun to read the list"
+      },
+      {
+        "id": "adding-is-safe",
+        "text": "What is only added has never broken a program that was there before"
+      }
+    ],
+    "key": {
+      "answer": "both-at-once",
+      "reason": "one-pair-of-hands",
+      "why": "The careful ways are there for readers that we can’t change. This one we can, and the log shows no other. So Liis and Marek change both programs on Tuesday evening, let the couriers wait for a minute, and look at the first ten orders. Then the strange list is gone. The other two ways would work too. But they leave something behind that will still lie there in two years, and then somebody has to find out who needs it.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 4,
+    "steps": [3, 4]
+  }
+}

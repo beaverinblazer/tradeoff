@@ -1,0 +1,32 @@
+{
+  "id": "job-forty-thousand-ask",
+  "card": "note",
+  "note": "answer-now-work-later",
+  "domain": "public",
+  "text": "On the last evening, 40,000 people send off their tax return. Working one out takes about an hour. The programs of all of them now ask once a second: “Ready yet?” The servers have hardly any time left for the tax.",
+  "choices": [
+    {
+      "id": "say-when",
+      "text": "The first answer should also say when it is worth asking again"
+    },
+    {
+      "id": "more-servers",
+      "text": "The servers that answer “not yet” should get more machines"
+    },
+    {
+      "id": "refuse-questions",
+      "text": "The servers should give no answer to anybody who asks too early"
+    }
+  ],
+  "key": {
+    "answer": "say-when",
+    "why": "The programs aren’t rude. Nobody told them that it takes an hour. With “ask again in thirty minutes”, 40,000 questions a second become about twenty, and nothing has to be bought. To stay silent makes it worse, since a program that gets no answer mostly asks once more.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-async-request-reply",
+        "for": "For long work, answer “accepted” at once, with an address where the caller can see how it is going"
+      }
+    ]
+  }
+}

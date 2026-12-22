@@ -1,0 +1,32 @@
+{
+  "id": "job-running-since-morning",
+  "card": "note",
+  "note": "answer-now-work-later",
+  "domain": "platform",
+  "text": "Large tests run as jobs, and each job has a page. Since nine in the morning one of them has said “running”. It is now six in the evening. The machine it ran on was switched off at ten.",
+  "choices": [
+    {
+      "id": "when-last-heard",
+      "text": "The page needs the time at which the job last gave a sign of life"
+    },
+    {
+      "id": "percent-done",
+      "text": "The page needs the share that is done, so that people know how long to wait"
+    },
+    {
+      "id": "no-status",
+      "text": "The page should show nothing until the job has reached its end"
+    }
+  ],
+  "key": {
+    "answer": "when-last-heard",
+    "why": "“Running” is only the last thing that somebody wrote there. With “last heard of at 9:58” next to it, everybody sees what has happened. A share of 40% would have stood there all day just as calmly. Better still, something looks every few minutes for jobs that have gone quiet and marks them as failed.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-async-request-reply",
+        "for": "For long work, answer “accepted” at once, with an address where the caller can see how it is going"
+      }
+    ]
+  }
+}

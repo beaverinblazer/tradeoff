@@ -1,0 +1,36 @@
+{
+  "id": "readers-strict-tax-program",
+  "card": "note",
+  "note": "old-and-new-readers",
+  "domain": "public",
+  "text": "A tax office sends its answers in JSON and adds a field: the clerk’s phone number. It tells nobody, since a new field is harmless. One tax adviser’s program was written to be strict: it accepts only the fields on its list.",
+  "choices": [
+    {
+      "id": "adviser-stands-still",
+      "text": "That program stands still from now on, though the office only added something"
+    },
+    {
+      "id": "skipped-by-json",
+      "text": "That program skips the new field, because JSON is made that way"
+    },
+    {
+      "id": "only-the-phone",
+      "text": "That program works as before, and only the phone number is missing"
+    }
+  ],
+  "key": {
+    "answer": "adviser-stands-still",
+    "why": "That a new field gets skipped is no law of nature. In JSON, whoever writes the reading program decides it. So the office should say from the first day: “Skip what you don’t know.” Then this program would be wrong and not the office. It would still be kind to write before adding.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-service-versioning",
+        "for": "Whoever doesn’t control the callers can’t change them all at once; adding is safe only if they skip what they don’t know"
+      },
+      {
+        "source": "protobuf-json",
+        "for": "Large whole numbers are sent as text, because many programs silently lose their last digits"
+      }
+    ]
+  }
+}

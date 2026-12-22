@@ -1,0 +1,32 @@
+{
+  "id": "door-for-the-watch",
+  "card": "note",
+  "note": "one-front-door-or-several",
+  "domain": "community",
+  "text": "A sports app gets a version for watches. The program behind it answers every app with 200 kilobytes. The watch shows four lines of it. Each change to the shared answer has to be agreed with three other teams, and that takes weeks.",
+  "choices": [
+    {
+      "id": "own-small-door",
+      "text": "The watch’s team puts a small service in front that turns the long answer into four lines"
+    },
+    {
+      "id": "cut-for-all",
+      "text": "The shared answer should be cut to four lines, because short answers are good for everybody"
+    },
+    {
+      "id": "watch-takes-all",
+      "text": "The watch should take all of it and show four lines, because then nothing has to be agreed"
+    }
+  ],
+  "key": {
+    "answer": "own-small-door",
+    "why": "To cut the shared answer would take the other apps’ data away. And 200 kilobytes for four lines cost the watch time and battery. In a service of its own, the team can decide on Tuesday and have it on Wednesday. Its price: one more service that somebody must look after.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-backends-for-frontends",
+        "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and isn’t worth it if all apps ask for the same"
+      }
+    ]
+  }
+}
