@@ -1,0 +1,7 @@
+{
+  "id": "postgres-multicolumn-index",
+  "title": "PostgreSQL: Multicolumn indexes",
+  "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

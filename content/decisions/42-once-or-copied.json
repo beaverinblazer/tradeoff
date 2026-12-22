@@ -1,0 +1,123 @@
+{
+  "number": 42,
+  "unit": 4,
+  "area": "storing-data",
+  "question": "Do we store a fact once, or copy it to where it is read?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Once, in one place (normalised)",
+      "winsWhen": "The fact changes, many records point to it, and fetching it is quick enough.",
+      "costs": "One more step on every read.",
+      "givenAwayBy": ["normalised", "normalized", "single source of truth"]
+    },
+    {
+      "id": "B",
+      "name": "Copied to each reader, and kept up to date (denormalised)",
+      "winsWhen": "It is read far more often than it changes, fetching it is the slow part, and you can say how late a copy may be.",
+      "costs": "One change becomes many writes, and something must repair the copy that was missed.",
+      "givenAwayBy": ["denormalised", "denormalized", "duplicate", "fan-out"]
+    },
+    {
+      "id": "C",
+      "name": "Copied once, and never changed again (a snapshot)",
+      "winsWhen": "The record must show how it was then: the price that was agreed, the address it went to.",
+      "costs": "It never follows a correction. A mistake needs an entry of its own.",
+      "givenAwayBy": ["snapshot", "frozen", "immutable"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "After a change",
+      "values": {
+        "A": "Everybody sees the new value at once",
+        "B": "The new value arrives bit by bit",
+        "C": "Old records keep the old value, on purpose"
+      }
+    },
+    {
+      "name": "What a read costs",
+      "values": {
+        "A": "One more step",
+        "B": "Nothing more",
+        "C": "Nothing more"
+      }
+    },
+    {
+      "name": "What a change costs",
+      "values": {
+        "A": "One write",
+        "B": "One write for each copy",
+        "C": "Nothing, for records that exist already"
+      }
+    },
+    {
+      "name": "What can go wrong",
+      "values": {
+        "A": "The lookup gets slow",
+        "B": "A copy is missed, and nobody notices",
+        "C": "The value was wrong on the day it was copied"
+      }
+    },
+    {
+      "name": "What it is for",
+      "values": {
+        "A": "One truth",
+        "B": "Speed",
+        "C": "The past"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Should an old record follow the change, or show what was true on its day?",
+    "How often is it read, and how often does it change?",
+    "How many copies would there be, and can that number grow without end?",
+    "Is the lookup really the slow part? Has somebody measured it?"
+  ],
+  "whatFlips": [
+    "“The receipt must not change” moves any choice to a value that is copied once and stays.",
+    "A copied value that begins to change all day moves copies back to one place.",
+    "A measurement that shows the lookup to be the slow part moves one place to copies, if they may be a little late.",
+    "A change that must be seen everywhere at the same moment moves copies back to one place."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "A cache may be thrown away at any time and filled again. A copied field is part of the record, and somebody has to keep it right."
+    },
+    {
+      "decision": 12,
+      "why": "That keeps every change. Here a record keeps one moment, and that is often all it needs."
+    }
+  ],
+  "keepInMind": [
+    "The price on an old order is not a copy of today’s price. It is a fact of its own, and only looks like the same one.",
+    "Before you copy for speed, write down how late a copy may be, and what repairs the one that was missed."
+  ],
+  "lens": {
+    "questions": [
+      "If this changes tomorrow, what should last year’s records say?",
+      "How much of the page’s time is the lookup?",
+      "How many copies has the largest customer?",
+      "What finds the copy that was missed?"
+    ],
+    "warningSigns": [
+      "“Nothing is stored twice,” said with pride, and a receipt that shows today’s price.",
+      "Copies for speed, and nobody has measured the lookup.",
+      "Copies that are kept right by “whoever changes it, please think of the others”.",
+      "Nobody knows if a difference between two places is a mistake or the past."
+    ],
+    "strongAnswer": "“The order keeps the price that was agreed, for good. The restaurant’s name stays in one place, because the lookup is 2 of the 90 milliseconds. If it ever becomes the slow part, we copy the name, let it be an hour late, and compare all copies once a night.”"
+  },
+  "sources": [
+    {
+      "source": "mongodb-duplicate-data",
+      "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+    },
+    {
+      "source": "helland-outside-inside",
+      "for": "What is kept under a fixed version always reads the same, however late it is read"
+    }
+  ],
+  "ddia": [3]
+}

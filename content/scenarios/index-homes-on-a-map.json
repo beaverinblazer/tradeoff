@@ -1,0 +1,44 @@
+{
+  "id": "index-homes-on-a-map",
+  "card": "fork",
+  "decision": 11,
+  "domain": "stays",
+  "text": "A map shows the holiday homes in one part of a town, each with its price and number of beds. It is opened 12,000 times a second and shows about 200 homes. An index by map square finds the 200 in no time. But the row of each home is long, with rules and descriptions, and each lies somewhere else on the disk. So every map means 200 more reads. A host changes something about twice a month.",
+  "reasons": [
+    {
+      "id": "small-often-still",
+      "text": "Two small values are wanted all the time, and the rows hardly ever change"
+    },
+    {
+      "id": "found-at-once",
+      "text": "The right homes are found in no time, so the index is doing its job already"
+    },
+    {
+      "id": "few-of-many",
+      "text": "A map shows only a few homes out of very many"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Finding the homes isn’t the trouble. Fetching them is: 12,000 maps with 200 homes each are 2.4 million reads a second, for two small numbers. If price and beds are in the index, the database has all it needs once it has found the home. That works because a row is left in peace for two weeks at a time.",
+    "cost": "The index grows, and each new price is written there too.",
+    "whatFlips": "If prices changed every few minutes, the database would have to look into the table again, and the larger index would be for nothing.",
+    "reason": "small-often-still",
+    "decidedBy": [
+      "each with its price and number of beds",
+      "every map means 200 more reads",
+      "changes something about twice a month"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "postgres-covering-index",
+        "for": "An index can also hold the columns a query returns, which pays only while the table changes slowly"
+      },
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      }
+    ]
+  }
+}

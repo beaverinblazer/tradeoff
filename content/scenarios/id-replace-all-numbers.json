@@ -1,0 +1,57 @@
+{
+  "id": "id-replace-all-numbers",
+  "card": "ask",
+  "decision": 90,
+  "domain": "documents",
+  "text": "“All our tables have plain numbers as ids. We’d like to replace them with random ones. Is that all right?” That is all a team tells you.",
+  "questions": [
+    {
+      "id": "who-makes-them",
+      "text": "Who makes new records: one database, or several places by themselves?",
+      "worth": 3,
+      "why": "One database can count. Several places that can’t ask each other need ids that each can make alone."
+    },
+    {
+      "id": "who-sees-them",
+      "text": "Who gets to see the ids, and what could they learn from them?",
+      "worth": 3,
+      "why": "If strangers see them, a number tells how many there are, and some ids tell when. If only colleagues do, that is no reason to change."
+    },
+    {
+      "id": "how-many-tables",
+      "text": "How many tables are there?",
+      "worth": 1,
+      "why": "It says how much work the change would be, but not if it is a good one."
+    },
+    {
+      "id": "which-library",
+      "text": "Which library would make the random ids?",
+      "worth": 0,
+      "why": "A detail for the day after the decision."
+    },
+    {
+      "id": "how-to-print",
+      "text": "How would you show such a long id on a page?",
+      "worth": 0,
+      "why": "That can be solved either way, and people often needn’t see it at all."
+    }
+  ],
+  "key": {
+    "why": "To change every id is a lot of work, so there should be a reason. There are two good ones: records are made in more than one place, or strangers see ids that tell them too much. Perhaps it holds for one table out of forty. After these two, ask how large that table is, because then the kind of random id matters.",
+    "runs": [
+      ["who-makes-them", "who-sees-them"],
+      ["who-makes-them", "who-sees-them"],
+      ["who-makes-them", "who-sees-them"]
+    ],
+    "sources": [
+      {
+        "source": "rfc-9562",
+        "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+      },
+      {
+        "source": "owasp-idor",
+        "for": "Numbers in a row tell how many there are and in which order they came; whatever an id looks like, the program must check who may see the record"
+      }
+    ]
+  }
+}

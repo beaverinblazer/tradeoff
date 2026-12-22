@@ -1,0 +1,43 @@
+{
+  "id": "past-pallet-88",
+  "card": "fork",
+  "decision": 12,
+  "domain": "logistics",
+  "text": "A warehouse charges its customers for each pallet and hour. Between the racks, scanners often have no signal, and some reports arrive a day late: “Pallet 88 left at 14:10 yesterday.” Then everything since 14:10 was wrong: the free places, the stock and the bill. People correct about 200 such sums a day by hand. A team of nine looks after this program and nothing else, and three of them have built ledgers for a bank.",
+  "reasons": [
+    {
+      "id": "worked-out-again",
+      "text": "A late report changes the past, and all that follows must be worked out again"
+    },
+    {
+      "id": "who-moved-it",
+      "text": "Customers want to know who moved their pallet, and at what time"
+    },
+    {
+      "id": "where-is-it-now",
+      "text": "What counts is where a pallet is now, and a late report can put that right"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "A list of changes would show that the number was wrong, and who put it right. It wouldn’t put it right. If the reports themselves are what is stored, each with its own time, a late one is simply put in its place, and stock and bill are worked out again from there. That is a lot of machinery. Here it replaces 200 corrections a day, and there are nine people who can carry it.",
+    "cost": "What a report looked like in the first year must stay readable for ever, and rebuilding takes time.",
+    "whatFlips": "If reports came late only twice a month, a history and a correction by hand would cost far less than all this.",
+    "reason": "worked-out-again",
+    "decidedBy": [
+      "Then everything since 14:10 was wrong",
+      "People correct about 200 such sums a day by hand"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "fowler-event-sourcing",
+        "for": "The case for events as the source: rebuild the state, ask what it was, and work it out again after a correction"
+      },
+      {
+        "source": "azure-event-sourcing",
+        "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+      }
+    ]
+  }
+}

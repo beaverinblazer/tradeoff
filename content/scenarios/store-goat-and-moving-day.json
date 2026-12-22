@@ -1,0 +1,44 @@
+{
+  "id": "store-goat-and-moving-day",
+  "card": "compare",
+  "decision": 10,
+  "cases": [
+    {
+      "domain": "stays",
+      "text": "When a guest books a house, its calendar must close, the payment must be noted and the host’s share must be written down. Every house has its own odd fields, from “sauna” to “goat”."
+    },
+    {
+      "domain": "energy",
+      "text": "A family moves out. With one click its contract for electricity ends, the next family’s begins, and the last bill is made. A contract is always opened by its number."
+    }
+  ],
+  "choices": [
+    {
+      "id": "odd-fields",
+      "text": "The fields differ from one record to the next"
+    },
+    {
+      "id": "all-or-none",
+      "text": "Several records must change, or none of them"
+    },
+    {
+      "id": "by-number",
+      "text": "Each record is only ever fetched by its number"
+    },
+    {
+      "id": "too-many",
+      "text": "More comes in each second than one machine can write"
+    }
+  ],
+  "key": {
+    "answer": "all-or-none",
+    "why": "The goat is a detail of the houses, and the number a detail of the contracts. What both share is a click that touches three records. If only two of the three are changed, a paid house is still free, or two families pay for the same lamp. Tables change all of them in one step.",
+    "runs": ["all-or-none", "all-or-none", "all-or-none"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      }
+    ]
+  }
+}

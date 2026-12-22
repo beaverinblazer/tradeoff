@@ -1,0 +1,36 @@
+{
+  "id": "copy-name-of-the-club",
+  "card": "fork",
+  "decision": 42,
+  "domain": "community",
+  "text": "In an app for clubs, each of 40 million posts shows the name of its club. Clubs change their names about 300 times a day, and the largest has 2 million posts. A page with twenty posts takes 90 milliseconds. Somebody has measured where they go: 58 for the posts, 30 for the pictures, 2 for the names. The team wants to write the name into every post, so that the page gets quicker.",
+  "reasons": [
+    {
+      "id": "two-of-ninety",
+      "text": "Fetching the names takes hardly any of the time"
+    },
+    {
+      "id": "read-far-more",
+      "text": "Posts are read far more often than clubs change their names"
+    },
+    {
+      "id": "as-it-was-called",
+      "text": "A post should show what the club was called when it was written"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The names are read far more often than they change, and that is why copies are tempting. But the most they could win is 2 of 90 milliseconds. The price: one change of name in the largest club becomes 2 million writes, and somebody must find the posts that were missed. Look at the posts and the pictures first.",
+    "cost": "Two milliseconds on every page.",
+    "whatFlips": "If fetching the names took 60 of the 90 milliseconds, and an old name for an hour did no harm, copies would be right.",
+    "reason": "two-of-ninety",
+    "decidedBy": ["58 for the posts, 30 for the pictures, 2 for the names"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "mongodb-duplicate-data",
+        "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+      }
+    ]
+  }
+}

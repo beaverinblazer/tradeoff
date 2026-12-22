@@ -1,0 +1,152 @@
+{
+  "number": 11,
+  "unit": 4,
+  "area": "storing-data",
+  "question": "Which index does this query need?",
+  "options": [
+    {
+      "id": "A",
+      "name": "No new index",
+      "winsWhen": "The table is small, the query wants a large part of it, or it is asked so rarely that it can wait.",
+      "costs": "The whole table is read each time, and one day it may have grown.",
+      "givenAwayBy": ["no index", "without an index", "sequential scan", "full table scan"]
+    },
+    {
+      "id": "B",
+      "name": "An index on the columns it filters by, in the right order",
+      "winsWhen": "It picks a few rows out of many, and does so often.",
+      "costs": "A little more work on every write, and the row itself must still be fetched.",
+      "givenAwayBy": ["composite index", "multicolumn index", "B-tree", "filter columns"]
+    },
+    {
+      "id": "C",
+      "name": "An index that also holds what it returns (covering)",
+      "winsWhen": "It is asked very often, returns only a few columns, and the table changes slowly.",
+      "costs": "A larger index, and no gain for rows that have just changed.",
+      "givenAwayBy": ["covering", "covering index", "index-only", "index-only scan"]
+    },
+    {
+      "id": "D",
+      "name": "An index over only some of the rows (partial)",
+      "winsWhen": "It always asks for the same small part of the table, and you know that part today.",
+      "costs": "It helps no other question, and somebody must notice when the part has grown.",
+      "givenAwayBy": ["partial", "partial index", "filtered index"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it reads",
+      "values": {
+        "A": "The whole table",
+        "B": "A few places in the index, then each row",
+        "C": "Only the index, as long as the rows are at rest",
+        "D": "A very small index, then each row"
+      }
+    },
+    {
+      "name": "What each write costs",
+      "values": {
+        "A": "Nothing more",
+        "B": "One more place to write",
+        "C": "One more place, and a larger one",
+        "D": "Nothing for rows outside the part"
+      }
+    },
+    {
+      "name": "How large it is",
+      "values": {
+        "A": "Nothing",
+        "B": "Small next to the table",
+        "C": "Larger with every column in it",
+        "D": "Often tiny"
+      }
+    },
+    {
+      "name": "Which questions it helps",
+      "values": {
+        "A": "None",
+        "B": "All that begin with its first column",
+        "C": "That one, and all that B would help",
+        "D": "Only questions about that part"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The table has grown, and nobody noticed",
+        "B": "A new filter skips its first column",
+        "C": "The table begins to change all day",
+        "D": "The small part is no longer small"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How many rows does the query want, out of how many?",
+    "How often is it asked, and who waits for the answer?",
+    "How often do the rows change, and how many indexes does each write keep up already?",
+    "Which columns are always given?"
+  ],
+  "whatFlips": [
+    "A filter that leaves out the first column of an index needs another order, or another index.",
+    "A table that begins to change all day moves an index with everything in it back to a plain one.",
+    "A query that is asked twice a year moves any index to none, if the table is written to all day.",
+    "A small part that grows into half of the table moves an index over some rows to a plain one."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "First ask if an index is the cure at all. A crowd or a large sum needs something else."
+    },
+    {
+      "decision": 10,
+      "why": "If no index can serve the question, it may belong in another kind of store."
+    },
+    {
+      "decision": 41,
+      "why": "That is about how every write reaches the disk, not about what is indexed."
+    }
+  ],
+  "keepInMind": [
+    "Try it with the real data. With a hundred test rows, the database won’t use any index at all.",
+    "Look now and then which indexes are never used, and take them away. Each of them slows down every write.",
+    "Two columns in one index are not the same as two indexes. Put first what is always given."
+  ],
+  "lens": {
+    "questions": [
+      "How many rows does it read, and how many does it return?",
+      "Which indexes are on this table already, and which of them are used?",
+      "How many times a second is this table written to?",
+      "What does the query plan say with the real data?"
+    ],
+    "warningSigns": [
+      "An index on every column, “to be on the safe side”.",
+      "An index on a column that has only two values, one of them in nearly every row.",
+      "It was tried out on a laptop with a hundred rows.",
+      "Nobody can say which query an index is for."
+    ],
+    "strongAnswer": "“The page wants 80 rows out of 400,000, by restaurant, 50 times a second. So one index by restaurant, and it adds one more write to a table that changes twice a second. The report that runs once a month gets none. It may take its four minutes.”"
+  },
+  "sources": [
+    {
+      "source": "postgres-indexes",
+      "for": "An index finds rows without going through the whole table, and adds work to every change"
+    },
+    {
+      "source": "postgres-multicolumn-index",
+      "for": "The order of the columns counts: an index helps most when the first ones are given"
+    },
+    {
+      "source": "postgres-covering-index",
+      "for": "An index can also hold the columns a query returns, which pays only while the table changes slowly"
+    },
+    {
+      "source": "postgres-partial-index",
+      "for": "An index over part of the rows; one for a value that most rows have would not be used"
+    },
+    {
+      "source": "postgres-index-usage",
+      "for": "For a very small table nothing is quicker than reading it, and only real data shows which index is used"
+    }
+  ],
+  "ddia": [4]
+}

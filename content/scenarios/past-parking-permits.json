@@ -1,0 +1,20 @@
+{
+  "id": "past-parking-permits",
+  "card": "shift",
+  "decision": 12,
+  "domain": "public",
+  "text": "A town keeps a table of parking permits: who has one, for which street and which car. When something changes, the new value takes the place of the old one. The pages are quick and the table is small.",
+  "option": "A",
+  "newFact": "From May, people can object when their permit is changed. The town must then show who changed it, when, and what it said before.",
+  "key": {
+    "answer": "much-less",
+    "why": "It was fine as long as nobody asked. Now there is a duty to answer, and what was there before is gone at the moment of the change. No quick page makes up for that. The table can stay as it is, with a second one beside it that takes each change in the same step. From the first change in May, that is, for the past can’t be written afterwards.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "sql-server-temporal",
+        "for": "A table with a history table beside it: every earlier version of a row, and from when to when it held"
+      }
+    ]
+  }
+}

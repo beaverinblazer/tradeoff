@@ -1,0 +1,34 @@
+{
+  "id": "store-shoe-sizes",
+  "card": "messy",
+  "decision": 10,
+  "domain": "clinics",
+  "text": "Three programmers write software for 60 small clinics. Each clinic wants its own fields in a patient’s record: the foot clinic notes the shoe size, the sleep clinic the pillow. Nurses search the notes by words, about 2,000 times a day, and scroll until they see what they need. An appointment, its invoice and the stock of plasters must change in one step. All of it together is 40 GB. When something stops at night, one of the three gets the call.",
+  "constraints": [
+    "Each clinic wants its own fields",
+    "Nurses search the notes by words",
+    "must change in one step",
+    "one of the three gets the call"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Each wish has a store that does it best, and three stores would mean three kinds of night call. So ask which wish can’t be bent. That is the one step for appointment, invoice and plasters. The other two are small enough: the odd fields go into one column as a document, and the database’s own search is good enough for nurses who scroll. 40 GB fit anywhere.",
+    "cost": "The search is plain, and nobody checks what a clinic writes into its own fields.",
+    "whatFlips": "If patients searched too, and gave up because the right note is on the third page, a search engine could earn its upkeep.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "postgres-json",
+        "for": "A table can also hold documents of varied form, and a change locks the whole row"
+      },
+      {
+        "source": "postgres-text-search",
+        "for": "A relational database has a text search of its own, which can also sort by how well a text fits"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "disk-only-adds",
+  "card": "ask",
+  "decision": 41,
+  "domain": "community",
+  "text": "“Our database is too slow,” says a team that runs an app for clubs. “We’d like to move to an engine that only appends. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "reads-or-writes",
+      "text": "What is slow, the reading or the writing?",
+      "worth": 3,
+      "why": "Appending makes writes cheaper. If reads are slow, it may well make things worse."
+    },
+    {
+      "id": "what-is-read",
+      "text": "Are single rows read or long lists, and who notices a slow one?",
+      "worth": 3,
+      "why": "Long lists in order are what such an engine is worst at, and the merging makes some reads slow. It depends on who waits."
+    },
+    {
+      "id": "how-much-growth",
+      "text": "How much data is added each month?",
+      "worth": 1,
+      "why": "It says something about the disk space such an engine could save, but the team’s trouble is speed."
+    },
+    {
+      "id": "which-engine",
+      "text": "Which engine do you have in mind?",
+      "worth": 0,
+      "why": "That comes once we know that this kind helps at all."
+    },
+    {
+      "id": "how-to-move",
+      "text": "How would you move the data across?",
+      "worth": 0,
+      "why": "A good question for later. So far there is no reason to move."
+    }
+  ],
+  "key": {
+    "why": "“Slow” can mean two opposite things here. An engine that appends trades slower reads for cheaper writes. So one must know which of the two hurts, and what the reads look like. For an app in which most people read, it is quite possibly the wrong way round.",
+    "runs": [
+      ["reads-or-writes", "what-is-read"],
+      ["reads-or-writes", "what-is-read"],
+      ["reads-or-writes", "what-is-read"]
+    ],
+    "sources": [
+      {
+        "source": "myrocks",
+        "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+      }
+    ]
+  }
+}

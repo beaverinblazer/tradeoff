@@ -1,0 +1,7 @@
+{
+  "id": "myrocks",
+  "title": "MyRocks: LSM-Tree Database Storage Engine Serving Facebook’s Social Graph (2020)",
+  "url": "https://www.vldb.org/pvldb/vol13/p3217-matsunobu.pdf",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}

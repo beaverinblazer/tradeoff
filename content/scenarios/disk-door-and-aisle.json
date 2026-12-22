@@ -1,0 +1,44 @@
+{
+  "id": "disk-door-and-aisle",
+  "card": "compare",
+  "decision": 41,
+  "cases": [
+    {
+      "domain": "community",
+      "text": "A sports club has 60,000 members. At the entrance, a screen shows them by surname, and whoever is on duty scrolls through a page of names. About a hundred members join or leave in a week."
+    },
+    {
+      "domain": "logistics",
+      "text": "A picker’s screen shows the next forty goods along an aisle, shelf by shelf. The picker walks on as soon as they are there. The stock changes 300 times a second."
+    }
+  ],
+  "choices": [
+    {
+      "id": "side-by-side",
+      "text": "Somebody waits for rows that stand next to each other"
+    },
+    {
+      "id": "hardly-written",
+      "text": "Next to nothing is ever written"
+    },
+    {
+      "id": "changes-all-day",
+      "text": "Hundreds of changes come in every second"
+    },
+    {
+      "id": "space-costs",
+      "text": "What costs most is the space on the disk"
+    }
+  ],
+  "key": {
+    "answer": "side-by-side",
+    "why": "In one of the two hardly anything is written, in the other quite a lot, but no more than an ordinary disk can take. What they share is the reading: names from Ma to Me, shelves from 12 to 16, and a person who waits. If the rows are kept in order on the same pages, they come in one go.",
+    "runs": ["side-by-side", "side-by-side", "side-by-side"],
+    "sources": [
+      {
+        "source": "myrocks",
+        "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+      }
+    ]
+  }
+}

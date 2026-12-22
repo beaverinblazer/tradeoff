@@ -1,0 +1,44 @@
+{
+  "id": "id-five-billion-steps",
+  "card": "fork",
+  "decision": 90,
+  "domain": "payments",
+  "text": "Each step of a payment becomes a row, 5 billion so far, all written by one database. Nine other tables point to these rows. Their id never leaves the company: shops see another one. A colleague comes back from a talk. “Numbers in a row can be guessed,” the speaker said, “so give everything a random id.” Such an id takes 16 bytes, and the present one 8.",
+  "reasons": [
+    {
+      "id": "stays-inside",
+      "text": "One database makes them all, and nobody outside ever sees one"
+    },
+    {
+      "id": "can-be-guessed",
+      "text": "An id that can be guessed is an open door, and that has to be closed first"
+    },
+    {
+      "id": "runs-out",
+      "text": "With 5 billion rows, a number will soon run out"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The speaker was right about ids that strangers see. These they don’t see. And one database can count without asking anybody. A random id would cost 8 more bytes in ten places for each row, about 400 GB, and new rows would land all over the index. Can the number run out? With 4 bytes it would have, long ago, at 2.1 billion. With 8 bytes there is room for more than anybody will ever pay.",
+    "cost": "If a second database has to write payments one day, the ids must change first.",
+    "whatFlips": "If shops saw these ids, two of them a month apart would tell how much business the company does.",
+    "reason": "stays-inside",
+    "decidedBy": ["all written by one database", "Their id never leaves the company"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "owasp-idor",
+        "for": "Numbers in a row tell how many there are and in which order they came; whatever an id looks like, the program must check who may see the record"
+      },
+      {
+        "source": "rfc-9562",
+        "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+      },
+      {
+        "source": "basecamp-2018",
+        "for": "What happens when the ids of a busy table reach the largest number their column can hold"
+      }
+    ]
+  }
+}

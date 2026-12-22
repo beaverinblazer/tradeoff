@@ -1,0 +1,7 @@
+{
+  "id": "owasp-idor",
+  "title": "OWASP: Insecure direct object reference",
+  "url": "https://community.owasp.org/attacks/insecure_direct_object_reference",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

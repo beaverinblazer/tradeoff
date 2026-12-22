@@ -1,0 +1,57 @@
+{
+  "id": "copy-name-on-shipments",
+  "card": "ask",
+  "decision": 42,
+  "domain": "logistics",
+  "text": "The list of shipments is too slow for a freight company. “We’d like to write the customer’s name into every shipment, so we needn’t fetch it. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "how-much-time",
+      "text": "How much of the list’s time goes into fetching the names?",
+      "worth": 3,
+      "why": "If it is 3 of 400 milliseconds, the copies win nothing. If it is 300, they are worth talking about."
+    },
+    {
+      "id": "change-and-late",
+      "text": "How often does a name change, and how late may the list show it?",
+      "worth": 3,
+      "why": "Copies pay when changes are rare and a late one does no harm. If the list must be right at once, they don’t fit."
+    },
+    {
+      "id": "old-shipments",
+      "text": "When a customer takes a new name, what should last year’s shipments show?",
+      "worth": 3,
+      "why": "If they must show the old name, this isn’t about speed at all: the name belongs to the shipment for good."
+    },
+    {
+      "id": "how-much-disk",
+      "text": "How much more disk would the copies take?",
+      "worth": 0,
+      "why": "A name is some twenty bytes. The disk is hardly ever what makes copies expensive."
+    },
+    {
+      "id": "how-many-shipments",
+      "text": "How many shipments are there?",
+      "worth": 1,
+      "why": "It says how much work the first copying would be, but not if copies are right."
+    }
+  ],
+  "key": {
+    "why": "The team has measured the list, and perhaps not the lookup. So first: is that the slow part? Then: what happens when a name changes? That has two sides, how late a copy may be, and if old shipments should follow the change at all. Any two of these three questions make a good beginning.",
+    "runs": [
+      ["how-much-time", "change-and-late"],
+      ["how-much-time", "change-and-late"],
+      ["how-much-time", "change-and-late"]
+    ],
+    "sources": [
+      {
+        "source": "mongodb-duplicate-data",
+        "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+      },
+      {
+        "source": "helland-outside-inside",
+        "for": "What is kept under a fixed version always reads the same, however late it is read"
+      }
+    ]
+  }
+}

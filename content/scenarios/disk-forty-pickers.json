@@ -1,0 +1,40 @@
+{
+  "id": "disk-forty-pickers",
+  "card": "fork",
+  "decision": 41,
+  "domain": "logistics",
+  "text": "In a warehouse, the table of stock changes 200 times a second. The pickers’ lists read it 9,000 times a second, each time a whole aisle, shelf by shelf. When a list comes late, forty people stand still. The table is 600 GB large. A salesman offers another engine that would need only half of that. The disk costs about €80 a month for each 1,000 GB.",
+  "reasons": [
+    {
+      "id": "aisles-on-time",
+      "text": "Whole aisles are read all day, and every single one must be on time"
+    },
+    {
+      "id": "half-the-disk",
+      "text": "The same data would need half the space, and that is money saved each month"
+    },
+    {
+      "id": "all-at-hand",
+      "text": "600 GB fit into a very large machine, and then nothing could be late"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The salesman may well be right about the half. It saves 300 GB, or €24 a month. Forty people who stand still cost that much in about two minutes. And standing still is the price of such engines: an aisle is put together from several places, and now and then the tidying gets in the way. 200 changes a second are no trouble for pages that are changed where they stand. Memory for 600 GB would work, at many times the price of the disk.",
+    "cost": "600 GB instead of 300, and a whole page written for each small change.",
+    "whatFlips": "If changes came a hundred times as often, the disk might not keep up, and one would have to put up with some late lists.",
+    "reason": "aisles-on-time",
+    "decidedBy": ["each time a whole aisle, shelf by shelf", "forty people stand still"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "myrocks",
+        "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+      },
+      {
+        "source": "rocksdb-space",
+        "for": "On the same work at Facebook, a store that appends and merges took less than half the disk space of one that updates pages"
+      }
+    ]
+  }
+}

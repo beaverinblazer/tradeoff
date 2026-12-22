@@ -1,0 +1,41 @@
+{
+  "id": "store-mothers-day",
+  "card": "price",
+  "decision": 10,
+  "domain": "payments",
+  "text": "A payment company has moved 900 million payments into a store that finds any of them by its number in two milliseconds. The shops’ pages have never been so quick. In June the marketing people call: “How much did florists take in on Mother’s Day?”",
+  "option": "C",
+  "choices": [
+    {
+      "id": "unplanned",
+      "text": "That a question nobody thought of can simply be asked"
+    },
+    {
+      "id": "one-breaks",
+      "text": "That a payment can still be found when one of the machines breaks"
+    },
+    {
+      "id": "to-the-cent",
+      "text": "That an amount which was saved is still right to the cent when it is read back"
+    },
+    {
+      "id": "new-field",
+      "text": "That a payment can get a new field without weeks of planning"
+    }
+  ],
+  "key": {
+    "answer": "unplanned",
+    "why": "The store knows each payment by its number, and nothing else. Florists and Mother’s Day are no key, so somebody would have to read all 900 million. Such a store is usually fine with broken machines and new fields; those are often the reasons to choose it. For the marketing people there must be a second copy, made for questions.",
+    "runs": ["unplanned", "unplanned", "unplanned"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "bigtable",
+        "for": "A store made for very large size: rows found by their key, no full relational model, and no general transactions across rows"
+      }
+    ]
+  }
+}

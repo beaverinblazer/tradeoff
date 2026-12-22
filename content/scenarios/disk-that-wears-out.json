@@ -1,0 +1,24 @@
+{
+  "id": "disk-that-wears-out",
+  "card": "shift",
+  "decision": 41,
+  "domain": "platform",
+  "text": "A platform team chooses a store for the results of all builds. An ordinary number of rows comes in, and any engine could take them. They are changed a few times and read now and then. One candidate only ever adds new data at the end, and merges it in the background.",
+  "option": "B",
+  "newFact": "The machines will have cheap flash disks, and these wear out with every byte that is written. In a test, an engine that rewrites a whole page for each small change used up a year of their life in nine weeks.",
+  "key": {
+    "answer": "more",
+    "why": "Until now nothing spoke for or against either kind. Now each byte that is written has a price. An engine that merges writes its data more than once too, but in large pieces, and mostly far less than a whole page for each small change. That was one of the reasons for Facebook to move. The team should still measure it with its own builds.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "myrocks",
+        "for": "What each way costs: a small change rewrites a whole page in one; in the other, reading ranges is slower and merging can cause stalls"
+      },
+      {
+        "source": "rocksdb-space",
+        "for": "On the same work at Facebook, a store that appends and merges took less than half the disk space of one that updates pages"
+      }
+    ]
+  }
+}

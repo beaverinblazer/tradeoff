@@ -1,0 +1,44 @@
+{
+  "id": "id-rival-counts-posts",
+  "card": "fork",
+  "decision": 90,
+  "domain": "community",
+  "text": "An app for clubs shows the id of each post in its address. A rival noted the newest id every Monday, and told the newspapers how slowly the app was growing. There are 4 billion posts, all in one database, and 6,000 new ones a second. The index over the ids has long been larger than the memory. Beside each post stands the minute in which it was written.",
+  "reasons": [
+    {
+      "id": "side-by-side",
+      "text": "So many new rows should land side by side, and the time is shown anyway"
+    },
+    {
+      "id": "tell-nothing",
+      "text": "A stranger should be able to read nothing at all from an id"
+    },
+    {
+      "id": "one-database",
+      "text": "One database makes all the posts, so it can also hand out the ids"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "A number in a row is out, since the rival can read from it how many posts there are. A fully random id would tell nothing. But then each new post is written somewhere else in an index that doesn’t fit into memory, 6,000 times a second. An id that begins with the time puts new ones side by side. It gives away only when the post was written, and that stands beside it.",
+    "cost": "Every id takes 16 bytes, and shows when the post was made.",
+    "whatFlips": "If the app didn’t show when a post was written, and members wanted it that way, the id would have to be fully random.",
+    "reason": "side-by-side",
+    "decidedBy": [
+      "told the newspapers how slowly the app was growing",
+      "6,000 new ones a second",
+      "stands the minute in which it was written"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "rfc-9562",
+        "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+      },
+      {
+        "source": "owasp-idor",
+        "for": "Numbers in a row tell how many there are and in which order they came; whatever an id looks like, the program must check who may see the record"
+      }
+    ]
+  }
+}

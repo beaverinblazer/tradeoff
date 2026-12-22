@@ -1,0 +1,40 @@
+{
+  "id": "copy-stars-of-the-host",
+  "card": "fork",
+  "decision": 42,
+  "domain": "stays",
+  "text": "A search shows 50 holiday homes, each with its host’s name and stars. Both come from another system, which answers for one host at a time and takes 5 milliseconds each. The whole search takes 310. There are 3,000 searches a second. A host has three homes on average, and never more than 200. The stars change about twice a month, and hosts look at them every morning.",
+  "reasons": [
+    {
+      "id": "slow-and-seldom",
+      "text": "Fetching them is the slow part, and they hardly ever change"
+    },
+    {
+      "id": "one-true-number",
+      "text": "The stars change, so there should be only one place that has them"
+    },
+    {
+      "id": "stars-that-day",
+      "text": "The search should show the stars a host had when the home was listed"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "50 times 5 is 250 of the 310 milliseconds, spent on numbers that change twice a month. If name and stars stand with each home, a search takes about 60. A change then means three writes on average, and never more than 200. Hosts look every morning, so a copy that comes some minutes later is early enough. It must come, though: once a night, a job should compare all homes with the hosts’ own system.",
+    "cost": "Each change is written once for every home, and a job must find the homes that were missed.",
+    "whatFlips": "If one host could have 100,000 homes, or if stars changed every minute, the writes would cost more than the reads save.",
+    "reason": "slow-and-seldom",
+    "decidedBy": [
+      "takes 5 milliseconds each",
+      "The whole search takes 310",
+      "change about twice a month"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "mongodb-duplicate-data",
+        "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+      }
+    ]
+  }
+}

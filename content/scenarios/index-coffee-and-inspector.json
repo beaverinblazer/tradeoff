@@ -1,0 +1,44 @@
+{
+  "id": "index-coffee-and-inspector",
+  "card": "compare",
+  "decision": 11,
+  "cases": [
+    {
+      "domain": "platform",
+      "text": "A log takes in 9,000 lines a second. About twice a month, after something odd has happened, a programmer looks for the lines of one machine, and gets a coffee in the meantime."
+    },
+    {
+      "domain": "clinics",
+      "text": "Each time somebody opens a patient’s record, a row is written, about 25 a second. Four times a year an inspector asks who has opened a certain one. The answer is due within a week."
+    }
+  ],
+  "choices": [
+    {
+      "id": "pays-all-year",
+      "text": "Every write would pay for a question that is hardly ever asked"
+    },
+    {
+      "id": "thousands-a-second",
+      "text": "Thousands of new rows come in each second"
+    },
+    {
+      "id": "days-of-time",
+      "text": "The person who asks doesn’t need the answer until next week"
+    },
+    {
+      "id": "most-rows",
+      "text": "The question is about most of the rows, so all of them must be read"
+    }
+  ],
+  "key": {
+    "answer": "pays-all-year",
+    "why": "Both questions want a few rows out of a great many, and an index would find them at once. But it would have to be kept up day and night, for two dozen questions a year or for four. A coffee is cheaper. The number of new rows differs a lot between the two, and so does the time there is. What is the same is how rarely somebody asks.",
+    "runs": ["pays-all-year", "pays-all-year", "pays-all-year"],
+    "sources": [
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      }
+    ]
+  }
+}

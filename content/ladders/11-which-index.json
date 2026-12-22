@@ -1,0 +1,54 @@
+{
+  "decision": 11,
+  "setting": "The table with the dishes of all restaurants. It changes slowly.",
+  "steps": [
+    {
+      "change": "The table has 200 rows. A page asks for the dishes of one restaurant.",
+      "best": "A",
+      "why": "200 rows fit into a few pages on the disk. To read them all is about as quick as opening an index to find out where they are. A small table is like a small kitchen: you don’t need a map to find the salt.",
+      "youPay": "Every row is read each time, and nobody notices."
+    },
+    {
+      "change": "The table now has ten million rows. Each page still asks for the dishes of one restaurant.",
+      "best": "B",
+      "why": "Eighty rows are wanted, and ten million are read to find them. An index by restaurant leads straight to the eighty.",
+      "youPay": "A little more work each time a dish is written."
+    },
+    {
+      "change": "This query is now asked far more often than any other, and it wants only the name and the price.",
+      "best": "C",
+      "why": "The index finds the eighty dishes at once, but then the database fetches eighty rows for two small columns each. If name and price are in the index as well, it can stop there. That works because dishes seldom change: for a row that has just changed, the database looks into the table anyway.",
+      "youPay": "A larger index, and a gain that lasts only while the table changes slowly."
+    },
+    {
+      "change": "The number of portions left moves into this table, and now rows change thousands of times a second.",
+      "best": "B",
+      "why": "A row that has just changed must be looked at in the table, whatever the index holds. So the extra columns save nothing any more, and still have to be written. A plain index by restaurant does the same for less.",
+      "youPay": "Each read goes to the table again."
+    },
+    {
+      "change": "Another query: the few dishes that wait for approval, one in a thousand. It is always this one question.",
+      "best": "D",
+      "why": "An index of only those rows is a thousand times smaller. And a dish that has been approved long ago can change its price without touching it.",
+      "youPay": "It helps no other question."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-index-usage",
+      "for": "For a very small table nothing is quicker than reading it, and only real data shows which index is used"
+    },
+    {
+      "source": "postgres-indexes",
+      "for": "An index finds rows without going through the whole table, and adds work to every change"
+    },
+    {
+      "source": "postgres-covering-index",
+      "for": "An index can also hold the columns a query returns, which pays only while the table changes slowly"
+    },
+    {
+      "source": "postgres-partial-index",
+      "for": "An index over part of the rows; one for a value that most rows have would not be used"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "postgres-partitioning",
+  "title": "PostgreSQL: Table partitioning",
+  "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

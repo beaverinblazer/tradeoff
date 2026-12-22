@@ -1,0 +1,68 @@
+{
+  "decision": 10,
+  "setting": "The company’s data. Each step looks at another kind of data, or at another question about it.",
+  "steps": [
+    {
+      "change": "Orders. Each one points to a customer, to dishes and to a payment, and they must change together.",
+      "best": "A",
+      "why": "An order is hardly a thing of its own. It is mostly links to other things, and a payment without its order is a phone call. Tables can change all of them in one step, and can answer the question that somebody will think of next year.",
+      "youPay": "A change of form needs planning, and all writes go to one machine."
+    },
+    {
+      "change": "Now the couriers’ positions: tens of thousands of new ones a second, and always read by the courier’s number.",
+      "best": "C",
+      "why": "That is more than one machine likes to write. And nobody asks anything clever about a position. They ask: where is courier 4,071? If the key is always known, the data can be spread over many machines by that key.",
+      "youPay": "No putting together with other data, and no question we didn’t plan for."
+    },
+    {
+      "change": "Now menus: many millions of them, from all over the world, too many for one machine. Each is read and saved whole, nearly every field differs, and each request names its restaurant.",
+      "best": "B",
+      "why": "A sushi menu and a kebab menu share little more than the prices. Each is opened as a whole, and changed as a whole. So keep it as a whole, and spread the menus over machines by restaurant. If they fitted on one machine, a column for documents in our tables would do.",
+      "youPay": "Questions across all menus are hard, and nothing checks the fields for us."
+    },
+    {
+      "change": "The same menus, but people search them by words and want the best match first. We tried the database’s own search, and it falls short.",
+      "best": "D",
+      "why": "To find “something with mushrooms” is a craft of its own: word endings, typing mistakes, and which of 900 dishes comes first. A search engine does only that. The menus stay where they are, and it gets a copy.",
+      "youPay": "A second copy to keep in step, and one more system."
+    },
+    {
+      "change": "Now accounts that are linked by shared cards and addresses. Fraud checks follow those links all day long, and nobody knows for how many steps.",
+      "best": "E",
+      "why": "Friend of a friend of a card. Each step is easy in tables, but nobody can say how many there will be, and it is asked all day. A store made of points and links makes such questions short to write, and often quicker.",
+      "youPay": "One more kind of store, and few people who know it well."
+    },
+    {
+      "change": "The same question about shared cards, but it is asked twice a month.",
+      "best": "A",
+      "why": "A database made of tables can follow links too, with a query that calls itself. It is harder to write and slower to run. But twice a month somebody can wait a minute, and nobody has to look after another system on the other 28 days.",
+      "youPay": "A slow and difficult query, now and then."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-data-store-models",
+      "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+    },
+    {
+      "source": "bigtable",
+      "for": "A store made for very large size: rows found by their key, no full relational model, and no general transactions across rows"
+    },
+    {
+      "source": "postgres-json",
+      "for": "A table can also hold documents of varied form, and a change locks the whole row"
+    },
+    {
+      "source": "postgres-text-search",
+      "for": "A relational database has a text search of its own, which can also sort by how well a text fits"
+    },
+    {
+      "source": "sql-server-graph",
+      "for": "A relational database can do whatever a graph database can; the graph one makes some questions easier to write"
+    },
+    {
+      "source": "postgres-recursive",
+      "for": "A query can follow links to any depth, and must be kept from going in circles"
+    }
+  ]
+}

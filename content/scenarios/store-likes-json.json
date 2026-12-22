@@ -1,0 +1,57 @@
+{
+  "id": "store-likes-json",
+  "card": "ask",
+  "decision": 10,
+  "domain": "assistant",
+  "text": "A team builds an assistant that can move bookings. It wants to take the bookings out of their tables and put them into a document store, “because the model likes JSON”. “Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "which-questions",
+      "text": "What is this data asked, and is it always one booking by its number?",
+      "worth": 3,
+      "why": "If reports go across all bookings, documents make each of them hard. If every read is one booking by its number, documents could do."
+    },
+    {
+      "id": "change-together",
+      "text": "What has to change in the same step as a booking?",
+      "worth": 3,
+      "why": "If a room, a payment and a booking change together, tables do it in one step. In a document store you may have to build that yourself."
+    },
+    {
+      "id": "how-many",
+      "text": "How many bookings are there?",
+      "worth": 1,
+      "why": "Only an extreme number matters here. One machine can hold many millions of bookings."
+    },
+    {
+      "id": "which-product",
+      "text": "Which document store do you have in mind?",
+      "worth": 0,
+      "why": "That comes later. First we need to know if any of them fits."
+    },
+    {
+      "id": "how-long",
+      "text": "How long would the move take?",
+      "worth": 0,
+      "why": "It is worth knowing once there is a reason to move at all."
+    }
+  ],
+  "key": {
+    "why": "What the model likes is a matter of a few lines: a program can hand it a booking in any form. How data is stored depends on what it is asked, and on what must change with it. Those two answers decide, and the team has given neither.",
+    "runs": [
+      ["which-questions", "change-together"],
+      ["which-questions", "change-together"],
+      ["which-questions", "change-together"]
+    ],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "postgres-json",
+        "for": "A table can also hold documents of varied form, and a change locks the whole row"
+      }
+    ]
+  }
+}

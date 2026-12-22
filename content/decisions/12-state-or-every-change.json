@@ -1,0 +1,131 @@
+{
+  "number": 12,
+  "unit": 4,
+  "area": "storing-data",
+  "question": "Do we keep only the current state, or every change?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Only what holds now (current state)",
+      "winsWhen": "Nobody will ask how it came to be, or somebody else keeps the past already.",
+      "costs": "The past is gone.",
+      "givenAwayBy": ["current state", "overwrite", "overwritten"]
+    },
+    {
+      "id": "B",
+      "name": "What holds now, and a list of its changes (history table)",
+      "winsWhen": "People ask who changed what and when, but the program works with what holds now.",
+      "costs": "A second table, written in the same step as the first, that grows for ever.",
+      "givenAwayBy": ["history table", "audit log", "audit trail", "temporal table", "change log"]
+    },
+    {
+      "id": "C",
+      "name": "Only the changes, and the rest is worked out from them (event sourcing)",
+      "winsWhen": "The past must be worked out again, often under new rules, and the team can carry the extra work.",
+      "costs": "Old forms of events to support for ever, slow rebuilding, and it is hard to erase one person.",
+      "givenAwayBy": ["event sourcing", "event-sourced", "event store", "replay", "CQRS"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What you can ask about the past",
+      "values": {
+        "A": "Nothing",
+        "B": "Who, when and what it was",
+        "C": "Everything, and also “what if the rule had been another?”"
+      }
+    },
+    {
+      "name": "What the program reads",
+      "values": {
+        "A": "The state",
+        "B": "The state",
+        "C": "A state that was worked out from the events, often a little late"
+      }
+    },
+    {
+      "name": "When the form of the data changes",
+      "values": {
+        "A": "Change the table",
+        "B": "Change both tables",
+        "C": "Every old form must stay readable"
+      }
+    },
+    {
+      "name": "Erasing one person",
+      "values": {
+        "A": "One place",
+        "B": "Two places",
+        "C": "Hard: events are not meant to be changed"
+      }
+    },
+    {
+      "name": "What it asks of the team",
+      "values": {
+        "A": "Nothing special",
+        "B": "To write both in the same step",
+        "C": "Practice, and patience, for years"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Who asks about the past, and what do they want to know?",
+    "Is the past only read, or must it be worked out again?",
+    "Must the history be complete, or is it enough if it helps?",
+    "How often will the form of the events change?",
+    "Who will still understand the first year’s events in the tenth?"
+  ],
+  "whatFlips": [
+    "“We must be able to say who changed it” moves only the current state to a history beside it.",
+    "Rules that change backwards, or reports that come late, move a history to events as the source.",
+    "A team that shrinks to two moves events as the source back to a history, if somebody can still do it."
+  ],
+  "confusedWith": [
+    {
+      "decision": 42,
+      "why": "A receipt needs one moment, not all of them. One value that was copied and stays can be all the history you need."
+    }
+  ],
+  "keepInMind": [
+    "Whoever writes the history must do it in the same step as the change. Otherwise the two will differ one day.",
+    "It needn’t be the same everywhere. A ledger can keep every event while the opening hours beside it keep none.",
+    "Separate forms for writing and for reading often come together with events. They can be used without them."
+  ],
+  "lens": {
+    "questions": [
+      "Who has asked about the past in the last year, and what?",
+      "Has anything ever been worked out again under other rules?",
+      "What happens to the events of the first year when their form changes?",
+      "What do we do when a person asks us to erase their data?"
+    ],
+    "warningSigns": [
+      "Every change is kept “because we may need it one day”.",
+      "Events as the source for the whole system, and nobody in the team has done it before.",
+      "The history is written by another program, a little later.",
+      "The question was who changed a price, and the answer is a new way to build everything."
+    ],
+    "strongAnswer": "“Restaurants ask who changed a price, about twice a week. Nobody works out old prices again. So we keep the price, and write each change into a second table in the same step. For the couriers’ pay it’s different: there the rules change backwards, and we have looked at events for that part alone.”"
+  },
+  "contested": {
+    "why": "Microsoft’s guide says that most systems don’t need events as the source. Martin Fowler calls accounting a strong case for them. Square’s ledger only ever adds entries, but keeps the balances beside them, which is close to a history. So experts split on whether even a ledger needs the full pattern."
+  },
+  "sources": [
+    {
+      "source": "azure-event-sourcing",
+      "for": "A full history, at a high price: hard to move to or from, old event forms to support, slow to rebuild, hard to erase a person from; most systems don’t need it"
+    },
+    {
+      "source": "sql-server-temporal",
+      "for": "A table with a history table beside it: every earlier version of a row, and from when to when it held"
+    },
+    {
+      "source": "fowler-event-sourcing",
+      "for": "The case for events as the source: rebuild the state, ask what it was, and work it out again after a correction"
+    },
+    {
+      "source": "square-books",
+      "for": "A ledger whose entries are only ever added, with the balances stored beside them"
+    }
+  ],
+  "ddia": [3, 12]
+}

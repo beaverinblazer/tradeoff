@@ -1,0 +1,43 @@
+{
+  "id": "index-names-at-the-door",
+  "card": "fork",
+  "decision": 11,
+  "domain": "events",
+  "text": "At the door of a concert hall, the staff type the first letters of a name and see the guest’s seat, and whether the ticket has been used. The table holds 300 million tickets for 90,000 concerts. An old index has all names in order, and 3 million of them begin with “Mar”. The list shows only three small columns. Between seven and eight, every ticket for tonight is scanned, and its row changes.",
+  "reasons": [
+    {
+      "id": "few-of-many",
+      "text": "A few rows out of millions are wanted, and these rows are changing right now"
+    },
+    {
+      "id": "three-columns",
+      "text": "Only three small columns are shown, so the table itself needn’t be opened at all"
+    },
+    {
+      "id": "tonight-only",
+      "text": "Only the concerts of tonight are ever asked for"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The old index has the right column, but in the wrong place: it finds 3 million people called Mar-something, at all concerts there ever were. With the concert first and the name second, it goes straight to the dozen who are at the door. Why not put the three columns into it too? Because “used” changes for each of these rows at that very hour. The database would look into the table anyway, and write more for nothing.",
+    "cost": "One more index to keep up with every ticket sold, and it is of no use to anybody who looks for a name across all concerts.",
+    "whatFlips": "If the list were read all year, and tickets didn’t change after the sale, it would pay to put seat and name into the index as well.",
+    "reason": "few-of-many",
+    "decidedBy": [
+      "300 million tickets for 90,000 concerts",
+      "every ticket for tonight is scanned, and its row changes"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-multicolumn-index",
+        "for": "The order of the columns counts: an index helps most when the first ones are given"
+      },
+      {
+        "source": "postgres-covering-index",
+        "for": "An index can also hold the columns a query returns, which pays only while the table changes slowly"
+      }
+    ]
+  }
+}

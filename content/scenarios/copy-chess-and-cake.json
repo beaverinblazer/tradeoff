@@ -1,0 +1,37 @@
+{
+  "id": "copy-chess-and-cake",
+  "card": "price",
+  "decision": 42,
+  "domain": "community",
+  "text": "An app for clubs writes the name of the club into each of its posts, so that pages open quickly. The largest club has 2 million posts. On Sunday it changes its name from “Chess Club North” to “Chess and Cake”.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "everywhere-at-once",
+      "text": "That a new name can be seen everywhere at once"
+    },
+    {
+      "id": "old-pages-quick",
+      "text": "That a page of old posts opens as quickly as one of new posts"
+    },
+    {
+      "id": "all-of-a-club",
+      "text": "That all the posts of one club can still be found, whatever it is called"
+    },
+    {
+      "id": "without-the-clubs",
+      "text": "That a post can be shown with its name while the list of clubs can’t be read"
+    }
+  ],
+  "key": {
+    "answer": "everywhere-at-once",
+    "why": "2 million posts have to be changed, and that takes a while. Until it is done, some say “Chess Club North” and others “Chess and Cake”, sometimes on the same page. For a chess club that may be fine. And if the job stops in the middle, something must notice. The posts still know their club by its number, so they can all be found.",
+    "runs": ["everywhere-at-once", "everywhere-at-once", "everywhere-at-once"],
+    "sources": [
+      {
+        "source": "mongodb-duplicate-data",
+        "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+      }
+    ]
+  }
+}

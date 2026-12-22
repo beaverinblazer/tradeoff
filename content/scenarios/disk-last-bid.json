@@ -1,0 +1,20 @@
+{
+  "id": "disk-last-bid",
+  "card": "shift",
+  "decision": 41,
+  "domain": "events",
+  "text": "At an online auction of old concert posters, everyone wants to see a new bid at once. The bids are kept in memory, and once a second the new ones are written to disk. An auction lasts ten minutes, and all bids together are a few megabytes.",
+  "option": "C",
+  "newFact": "A new contract with the auction house says that no bid may be lost once the bidder has read “Accepted”.",
+  "key": {
+    "answer": "less",
+    "why": "Up to a second of bids can be lost in a crash, and now each of them is a broken contract. That doesn’t rule memory out: it can write every bid to disk before it says “Accepted”. But then it waits for the disk like any other store, and gives away a good part of its speed. The small size and the quick reads still speak for it.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "redis-persistence",
+        "for": "Data kept in memory with a log on disk can lose the last second of writes; a disk write for every change is safe and very slow"
+      }
+    ]
+  }
+}

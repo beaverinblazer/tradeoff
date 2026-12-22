@@ -1,0 +1,46 @@
+{
+  "decision": 90,
+  "setting": "The reports about deliveries that went wrong. Staff and couriers read them.",
+  "steps": [
+    {
+      "change": "One database hands out the ids, and only our own staff see them.",
+      "best": "A",
+      "why": "Report 1042 comes after report 1041. It is short, a person can say it on the phone, and the one database never gives out the same number twice. It also tells how many reports there are, but only to people who know that anyway.",
+      "youPay": "One place must hand them out, and the number tells how many there are."
+    },
+    {
+      "change": "Couriers’ phones now make reports too, with no connection. There are many millions of them, and it does no harm if the id shows the time.",
+      "best": "C",
+      "why": "A phone in a car park can’t ask for the next number. So it makes an id by itself, long and random enough that no two are alike. If the id begins with the time, new ones land next to each other in the index, and a large table stays quick to write.",
+      "youPay": "Whoever sees the id can read when it was made."
+    },
+    {
+      "change": "The id is now printed where strangers read it, and they must not learn when the report was made.",
+      "best": "B",
+      "why": "The time is written into the first part of the id, for anybody who knows how to read it. So it has to go. A fully random id says nothing at all.",
+      "youPay": "Slower writes and a larger index."
+    },
+    {
+      "change": "The id is no longer printed for strangers.",
+      "best": "C",
+      "why": "Only couriers and staff see it now, and they know when it happened. So there is no reason left to scatter new rows all over the index.",
+      "youPay": "Whoever sees the id can read when it was made."
+    },
+    {
+      "change": "Now the records are our delivery zones. Our own staff add them, in one database, and nobody else sees the id.",
+      "best": "A",
+      "why": "There are forty zones, and one place where they are made. “Zone 17” can be said, typed and remembered. All that the long ids are good for isn’t needed here.",
+      "youPay": "One place must hand them out."
+    }
+  ],
+  "sources": [
+    {
+      "source": "rfc-9562",
+      "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+    },
+    {
+      "source": "owasp-idor",
+      "for": "Numbers in a row tell how many there are and in which order they came; whatever an id looks like, the program must check who may see the record"
+    }
+  ]
+}

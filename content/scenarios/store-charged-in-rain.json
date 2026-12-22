@@ -1,0 +1,24 @@
+{
+  "id": "store-charged-in-rain",
+  "card": "shift",
+  "decision": 10,
+  "domain": "energy",
+  "text": "400,000 car chargers report every ten seconds how much current flows. The reports are spread over twelve machines, and stored by charger and time. The app and the bills always ask for one charger and one stretch of time.",
+  "option": "C",
+  "newFact": "From spring, an authority may ask any question about all chargers together, and wants an answer within two days. The first one has come already: “How much was charged on rainy days, by town?”",
+  "key": {
+    "answer": "less",
+    "why": "40,000 reports a second still have to be written, and the app still asks for one charger at a time, so the choice keeps its ground. But a store that is read by key can’t answer the first question, or the next one. It now needs a helper: a copy of the data for such questions, in a store that is made for them. Two days are enough for that.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-data-store-models",
+        "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      },
+      {
+        "source": "bigtable",
+        "for": "A store made for very large size: rows found by their key, no full relational model, and no general transactions across rows"
+      }
+    ]
+  }
+}

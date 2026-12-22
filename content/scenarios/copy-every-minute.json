@@ -1,0 +1,20 @@
+{
+  "id": "copy-every-minute",
+  "card": "shift",
+  "decision": 42,
+  "domain": "logistics",
+  "text": "A freight company has 900 trucks on the road, each with about 600 parcels. Customers see for each parcel when it will arrive. The time is stored with every parcel, so that their lists open quickly. When a truck reports a new time, all of its parcels are changed. That happens twice a day.",
+  "option": "B",
+  "newFact": "The trucks get new devices, and now report a new time every minute.",
+  "key": {
+    "answer": "much-less",
+    "why": "900 trucks with 600 parcels each are 540,000 writes. Twice a day, that is nothing. Every minute, it is 9,000 writes a second, for times that hardly anybody has looked at before the next one comes. The time belongs to the truck, and each parcel can say on which truck it is. If the lists get slow, there are cheaper cures.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "mongodb-duplicate-data",
+        "for": "A copy next to the reader saves the lookup and pays when changes are rare; frequent changes of copies cost a lot"
+      }
+    ]
+  }
+}

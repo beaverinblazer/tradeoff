@@ -1,0 +1,44 @@
+{
+  "id": "copy-fee-and-vase",
+  "card": "compare",
+  "decision": 42,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "A shop asks why it pays 1.4% for each payment. New shops have paid 1.1% since May. The fee was agreed when it signed, and applies until the contract ends."
+    },
+    {
+      "domain": "stays",
+      "text": "A vase is broken, and a host wants €80. “Damage must be paid,” say the house rules. The host added that line last week, says the guest, who had booked in March."
+    }
+  ],
+  "choices": [
+    {
+      "id": "agreed-that-day",
+      "text": "What counts is what both sides said yes to on that day"
+    },
+    {
+      "id": "newcomers-only",
+      "text": "There are two values at the same time, one for newcomers and one for the others"
+    },
+    {
+      "id": "changed-last-week",
+      "text": "It was changed only a few days ago, so not everybody has seen it"
+    },
+    {
+      "id": "newest-for-all",
+      "text": "Everybody should see the newest one, so it belongs in one place"
+    }
+  ],
+  "key": {
+    "answer": "agreed-that-day",
+    "why": "The fee and the rules both have a newest version, and in both cases it is the wrong one to look at. The shop agreed to 1.4%, and the guest agreed to rules without that line. If contract and booking keep what was agreed, both questions are answered in a minute, whoever turns out to be right.",
+    "runs": ["agreed-that-day", "agreed-that-day", "agreed-that-day"],
+    "sources": [
+      {
+        "source": "helland-outside-inside",
+        "for": "What is kept under a fixed version always reads the same, however late it is read"
+      }
+    ]
+  }
+}
