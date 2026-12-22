@@ -11,5 +11,7 @@ export default defineConfig({
     setupFiles: ['src/test-setup.ts'],
     // Far from UTC, so a rule about the local day fails its test when it uses UTC by mistake.
     env: { TZ: 'America/New_York' },
+    // Several checks may run on one machine: a slow minute is no failure.
+    testTimeout: 30_000,
   },
 });

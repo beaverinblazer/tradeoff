@@ -138,6 +138,27 @@ learner is "you", and leads the reviews.
 
 And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is better.
 
+**And from the reviews of units 1 to 4**
+
+11. The one fact that decides a card is in its text, not only in its `why`, and so is the fact that rules out
+    each other option. Write it down for each card and ladder step, and look for it in the text.
+12. Give the losing side a real number too: "€50,000 a month", not "sales are against it". It is the easiest
+    way to a card that makes you stop. Work out what the rejected option could do at its best.
+13. Tell what people did, not why. A survey or a quote that states the reason gives the answer away. In a price
+    card, let something happen that makes the cost felt.
+14. Of a note's four cards at least one has to be worked out, by a number or by a claim that is wrong and
+    sounds right. It never uses the note's own numbers.
+15. Twins hide in the sum and in the shape of a decision, not in the words. Compare those, within the unit and
+    with the units on `main`.
+16. Do the sums of `why`, `cost`, `whatFlips` and the last ladder step once more. The mistakes were there.
+17. An average is not a limit: where a card turns on overload, say what comes in and what one server can take.
+    And "never", "at once" or "nobody can" is rarely what the source says.
+18. In a shift, the new fact covers exactly what the reasoning covers, and the old harm stands on the card.
+19. In a flaw exercise, say "box" or "arrow" if only one of them is fully right.
+20. After any change of a card's text: blind runs again, the longest choice counted again, and the unit
+    searched for the same claim elsewhere.
+21. A contested decision has a card on which good engineers really split, or its page says why the cards don't.
+
 **The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
 a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.
 
