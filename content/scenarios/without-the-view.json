@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 25,
   "domain": "events",
-  "text": "A ticket page shows for every seat a photo of the view from there. The photos come from another company, whose service is down for some hours every month. On one such evening 96 people bought where otherwise 100 would have, so about €5,000 didn’t come in. The hall was rebuilt in summer, and the stage is now on the other side. Last year’s photos are still on a disk. In spring a man who had seen no photo sat behind a pillar and wanted his money back.",
+  "text": "A ticket page shows for every seat a photo of the view from there. The photos come from another company, whose service is down for some hours every month. On one such evening, of every 100 people who usually buy only 96 did, so about €5,000 didn’t come in. The hall was rebuilt in summer, and the stage is now on the other side. Last year’s photos are still on a disk. In spring a man who had seen no photo sat behind a pillar and wanted his money back.",
   "reasons": [
     {
       "id": "old-photos",
@@ -25,7 +25,7 @@
     "cost": "About €5,000 on such an evening, and now and then somebody behind a pillar.",
     "whatFlips": "If the hall had not been rebuilt, last year’s photos would still be right, and showing them would bring the €5,000 back.",
     "decidedBy": [
-      "96 people bought where otherwise 100 would have",
+      "of every 100 people who usually buy only 96 did",
       "the stage is now on the other side"
     ],
     "runs": ["B", "B", "B"],

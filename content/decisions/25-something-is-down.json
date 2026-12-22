@@ -95,6 +95,14 @@
     {
       "decision": 24,
       "why": "That one is about whether to go on trying. This one is about what people see once we have stopped."
+    },
+    {
+      "decision": 27,
+      "why": "There everything works, and there is too much to do. Here something is broken, and we work round it."
+    },
+    {
+      "decision": 48,
+      "why": "That one is about how many people a failure reaches. This one is about what those people see."
     }
   ],
   "contested": {
