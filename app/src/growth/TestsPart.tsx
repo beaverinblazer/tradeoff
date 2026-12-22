@@ -1,14 +1,21 @@
 // Both tests side by side, on the progress screen and at the end of the final test.
+import type { ComponentChildren } from 'preact';
 import type { TestResults } from '../schedule/figures.ts';
 import { Row, shareOf } from './Row.tsx';
 import { testsFigure } from './tests.ts';
 import './growth.css';
 
-export function TestsPart({ results }: { results: TestResults }) {
-  const { sides, meaning, about } = testsFigure(results);
+interface TestsPartProps {
+  results: TestResults;
+  /** The questions with their answers, or when they come. */
+  children?: ComponentChildren;
+}
+
+export function TestsPart({ results, children }: TestsPartProps) {
+  const { title: heading, sides, meaning, about } = testsFigure(results);
   return (
     <section>
-      <h2>The first test and the final test</h2>
+      <h2>{heading}</h2>
       {meaning.map((sentence) => (
         <p key={sentence}>{sentence}</p>
       ))}
@@ -25,6 +32,7 @@ export function TestsPart({ results }: { results: TestResults }) {
         </div>
       ))}
       <p class="aside">{about}</p>
+      {children}
     </section>
   );
 }

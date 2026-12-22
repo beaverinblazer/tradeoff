@@ -8,10 +8,11 @@ about a company that grows from one server to millions of users, and AI sessions
 design reviews, teach-backs) that run in the chat app you already have: Claude or ChatGPT.
 No account, no API key; your progress stays in your browser.
 
-Planned home: <https://tradeoffapp.pages.dev>. Status: the app runs a whole day (reviews, messy
+The app is at <https://tradeoffapp.pages.dev>. Status: the course is complete, from the first episode
+to the closing unit, with a test before it and one at its end. The app runs a whole day (reviews, messy
 case, episode, new decisions), has a page for each decision and a progress screen, keeps and backs up
-progress, runs offline and can be installed; the content and the other features follow. The live site
-is the [device test](docs/proofs/README.md#device-test) at `/device-test/`.
+progress, runs offline and can be installed. The [device test](docs/proofs/README.md#device-test) from
+before the app was built is still at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
 - Tests run before building: [`docs/proofs/`](docs/proofs/README.md)
@@ -93,8 +94,9 @@ them with a made-up course:
 <http://localhost:5173/preview/sessions.html>.
 
 `app/src/decisions/` is the list of decisions and the page of each, `app/src/growth/` the progress
-screen. Both take the course, the log and the day. What may be seen is decided in `standing.ts`. A
-made-up course of the real size, with learners at four points of it:
+screen. Both take the course, the log and the day. What may be seen is decided in `standing.ts`; when the tests' answers
+may be read, in `app/src/schedule/final-test.ts`. A
+made-up course of the real size, with learners at five points of it:
 <http://localhost:5173/preview/course.html#/decisions/1>, and `#/decisions` or `#/progress`.
 
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
@@ -210,7 +212,8 @@ Neither touches anyone's progress. What not to do:
   without `sw.js`.** A browser keeps the worker it has when the new one is missing, so its learners would
   stay on the bad version for good. The site check refuses such a build.
 - Don't go back to before a raised `VERSION` of the progress log (`app/src/progress/log.ts`): the older app
-  can't open the newer log, and says so. Fix forward instead.
+  can't open the newer log, and has no day for a learner until the site goes forward again. It is at 3. So a
+  revert leaves that file and `app/src/schedule/history.ts` as they are, and takes back the rest.
 
 ## Deploying
 

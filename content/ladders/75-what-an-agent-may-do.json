@@ -30,7 +30,7 @@
   "sources": [
     {
       "source": "owasp-excessive-agency",
-      "for": "Fewest rights, checks in the other system, a person for high-impact acts"
+      "for": "Fewest rights, a check of each act outside the model, a person for high-impact acts; those that are easy to undo may go alone"
     },
     {
       "source": "openai-agents-guide",

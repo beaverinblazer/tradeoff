@@ -84,6 +84,25 @@ export function Sources({ sources, title, checked }: SourcesProps) {
   );
 }
 
+/** What there is to read about an answer, under whatever stands over it. */
+export function FeedbackBody({ feedback }: { feedback: Omit<Feedback, 'result'> }) {
+  const { contested, groups, sources, sourcesTitle, checked } = feedback;
+  return (
+    <>
+      {contested !== undefined && (
+        <div class="contested">
+          <h4>Experts split on this one</h4>
+          <p>{contested}</p>
+        </div>
+      )}
+      {groups.map((group, i) => (
+        <GroupView key={i} {...group} />
+      ))}
+      <Sources sources={sources} title={sourcesTitle} checked={checked} />
+    </>
+  );
+}
+
 interface EndProps {
   /** Takes the focus when the card is answered. */
   headingRef: RefObject<HTMLHeadingElement | null>;
@@ -120,7 +139,7 @@ export function FeedbackView({
   children,
   ...end
 }: EndProps & { feedback: Feedback; children?: ComponentChildren }) {
-  const { result, contested, groups, sources, sourcesTitle, checked } = feedback;
+  const { result } = feedback;
   const heading = (
     <>
       <Sign result={result} />
@@ -129,16 +148,7 @@ export function FeedbackView({
   );
   return (
     <AnsweredCard {...end} heading={heading}>
-      {contested !== undefined && (
-        <div class="contested">
-          <h4>Experts split on this one</h4>
-          <p>{contested}</p>
-        </div>
-      )}
-      {groups.map((group, i) => (
-        <GroupView key={i} {...group} />
-      ))}
-      <Sources sources={sources} title={sourcesTitle} checked={checked} />
+      <FeedbackBody feedback={feedback} />
       {children}
     </AnsweredCard>
   );

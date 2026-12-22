@@ -6,6 +6,7 @@ import { Card } from '../cards/Card.tsx';
 import { found } from '../cards/library.ts';
 import type { Content } from '../content/content.ts';
 import { aboutMinutes } from '../day/day.ts';
+import { TestAnswers } from '../growth/TestAnswers.tsx';
 import { TestsPart } from '../growth/TestsPart.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
@@ -67,7 +68,14 @@ function Test({ which, content, store }: TestProps) {
           </p>
         ) : (
           <div class="growth">
-            <TestsPart results={testResults(deck, store.state.history)} />
+            <TestsPart results={testResults(deck, store.state.history)}>
+              <TestAnswers
+                content={content}
+                deck={deck}
+                history={store.state.history}
+                today={today}
+              />
+            </TestsPart>
             <p>The last unit is open now. You find this again on the progress screen.</p>
           </div>
         )}
@@ -94,7 +102,7 @@ function Test({ which, content, store }: TestProps) {
         scenario={scenario}
         library={content}
         hidesAnswer
-        onAnswer={(answer) => {
+        onAnswer={(answer, { picks, reason }) => {
           const part = PARTS[which];
           // Another tab may have answered it meanwhile.
           const isKnown = store.state.history.answers.some(
@@ -102,7 +110,10 @@ function Test({ which, content, store }: TestProps) {
           );
           if (isKnown) return;
           const asked = { topic: topicOf(scenario), scenario: next, card: scenario.card, part };
-          void store.record(recordAnswer(emptyHistory(), { ...asked, ...answer }, new Date()));
+          const chosen = { picks: [...picks], ...(reason === undefined ? {} : { reason }) };
+          void store.record(
+            recordAnswer(emptyHistory(), { ...asked, ...answer, ...chosen }, new Date()),
+          );
         }}
         onNext={() => {
           setAt(now());

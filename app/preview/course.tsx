@@ -4,7 +4,13 @@
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { App } from '../src/App.tsx';
-import { course, learnerAfter, testCard, upToFinalTest } from '../src/decisions/fixture.ts';
+import {
+  afterTheCourse,
+  course,
+  learnerAfter,
+  testCard,
+  upToFinalTest,
+} from '../src/decisions/fixture.ts';
 import { ProgressStore } from '../src/progress/store.ts';
 import { ReportTo } from '../src/report/ReportProblem.tsx';
 import { type LocalDay, addDays, localDay } from '../src/schedule/days.ts';
@@ -40,6 +46,7 @@ const LEARNERS: Record<string, () => History> = {
     upToToday(
       upToFinalTest().answers(testCard('test-90', 90)).answers(testCard('test-1', 1)).history,
     ),
+  'After the course': () => upToToday(afterTheCourse().history),
 };
 
 /** A store that is never opened and hears no other tab, which would make it save what it holds. */

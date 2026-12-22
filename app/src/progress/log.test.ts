@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { type History, type Scoring, emptyHistory, recordSession } from '../schedule/history.ts';
 import { readFile } from './file.ts';
 import { answer, answers, everyKind, minute } from './fixture.ts';
-import { append, join, keyOf, readLog, sizeOf, without } from './log.ts';
+import { VERSION, append, join, keyOf, readLog, sizeOf, without } from './log.ts';
 
 /** Every other entry of each list, starting at the first or the second. */
 const half = (log: History, start: 0 | 1): History => {
@@ -92,6 +92,34 @@ describe('a log saved by version 1, before sessions had scores', () => {
   it('is read whole from its file too', async () => {
     const file = new File([JSON.stringify({ app: 'tradeoff', version: 1, ...saved })], 'old.json');
     expect(await readFile(file)).toEqual({ log: saved, unreadable: 0 });
+  });
+});
+
+describe('what was chosen in a test', () => {
+  const when = { at: '2026-12-01T09:00:00.000Z', day: '2026-12-01' };
+  const right = { result: 'right', confidence: 'medium' };
+  const entry = { ...when, topic: 1, scenario: 'fixture-0', card: 'fork', ...right };
+  const read = (answer: object) => readLog({ answers: [answer] });
+
+  it('is read back, and a log saved by version 2, without it, is read whole', () => {
+    for (const part of ['final-test', 'week-zero-test']) {
+      const old = { ...entry, part };
+      for (const answer of [old, { ...old, picks: ['A'], reason: 'first' }]) {
+        expect(read(answer)).toEqual({
+          log: { ...emptyHistory(), answers: [answer] },
+          unreadable: 0,
+        });
+      }
+    }
+  });
+
+  it('raised the version, for a build of version 2 can’t read an answer that holds a choice', () => {
+    expect(VERSION).toBeGreaterThanOrEqual(3);
+  });
+
+  it('is kept for the tests only, and a reason only with a choice', () => {
+    expect(read({ ...entry, part: 'review', picks: ['A'] }).unreadable).toBe(1);
+    expect(read({ ...entry, part: 'final-test', reason: 'first' }).unreadable).toBe(1);
   });
 });
 

@@ -185,6 +185,44 @@ function marksOf(scenario: Scenario, { picks }: Given): Feedback['marks'] {
   };
 }
 
+/** The best answer alone, for a card whose own answer is not known. */
+function bestGroups(scenario: Scenario, library: Library): Group[] {
+  if (scenario.card === 'ask') return askGroups(scenario, []);
+  if (scenario.card === 'shift') {
+    const { answer, why } = scenario.key;
+    return [
+      { title: `The best answer: ${DIRECTIONS[answer]}`, rows: [{ label: 'Why', text: why }] },
+    ];
+  }
+  const { key, nameOf, reasons = [] } = askedOn(scenario, { picks: [] }, library);
+  const others = key.accepted.map(({ answer }) => nameOf(answer));
+  return [
+    {
+      title: `The best answer: ${nameOf(key.answer)}`,
+      rows: [
+        ...caseRows(key, reasons.find(({ id }) => id === key.reason)?.text),
+        ...(others.length === 0 ? [] : [{ label: 'Also holds', text: others.join('; ') }]),
+      ],
+    },
+  ];
+}
+
+/** What a card says when it is read again, with the learner's answer where that is known. */
+export function readAgain(
+  scenario: Scenario,
+  given: Given | undefined,
+  library: Library,
+): Omit<Feedback, 'result'> {
+  if (given) return feedbackOf(scenario, given, library);
+  return {
+    contested: scenario.key.contested?.why,
+    groups: bestGroups(scenario, library),
+    marks: marksOf(scenario, { picks: [] }),
+    sources: sourcesOf(scenario.key.sources, library),
+    checked: checkedOn(scenario, library),
+  };
+}
+
 export function feedbackOf(scenario: Scenario, given: Given, library: Library): Feedback {
   const result = grade(scenario, given);
   const groups =

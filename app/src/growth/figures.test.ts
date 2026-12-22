@@ -88,6 +88,12 @@ describe('the memorisation gap', () => {
     expect(met(70, 85).meaning).toMatch(/15 points better.*Up to 15 is normal/);
   });
 
+  it('says that a few points more on seen scenarios are to be expected', () => {
+    for (const again of [70, 80, 90]) {
+      expect(met(70, again).about).toMatch(/A few points more .* are to be expected/);
+    }
+  });
+
   it('about the same, or better on new ones, is said to be no memorising', () => {
     expect(met(80, 85).meaning).toMatch(/about as well on scenarios you had never seen/);
     expect(met(80, 75).meaning).toMatch(/about as well on scenarios you had never seen/);

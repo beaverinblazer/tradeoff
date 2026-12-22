@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "owasp-unbounded-consumption",
-        "for": "Limits against bills without end"
+        "for": "Limits on rounds, time and cost for each run, against bills without end"
       },
       {
         "source": "claude-agent-loop",

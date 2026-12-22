@@ -1,7 +1,7 @@
 import type { Session } from '@tradeoff/content/schema';
 import { cleanup, render, screen, waitFor } from '@testing-library/preact';
 import { describe, expect, it } from 'vitest';
-import { after, course, testCard, upToFinalTest } from '../decisions/fixture.ts';
+import { after, afterTheCourse, course, testCard, upToFinalTest } from '../decisions/fixture.ts';
 import { ProgressStore } from '../progress/store.ts';
 import type { Learner } from '../schedule/fixture.ts';
 import { type History, emptyHistory, recordSession } from '../schedule/history.ts';
@@ -179,7 +179,97 @@ describe('the scores of the AI sessions', () => {
 
   it('leave out a session that is no longer in the course, and one dated far ahead', () => {
     const gone = scored(emptyHistory(), undefined, 22, [1, 2, 2, 1]);
-    expect(showLog(scored(gone, boss, 30, [1, 2, 2, 1]))).not.toContain('points');
+    expect(showLog(scored(gone, boss, 30, [1, 2, 2, 1]))).not.toMatch(/\d points/);
+  });
+});
+
+describe('the questions of the final test with their answers', () => {
+  const LATER = 'Once every episode is done, the progress screen also has the questions';
+  const tested = () =>
+    upToFinalTest().answers(testCard('test-90', 90)).answers(testCard('test-1', 1));
+  const closing = () => course.episodes.filter(({ unit }) => unit === 20).map(({ id }) => id);
+  const folded = () => [...document.querySelectorAll('.test-answers details.card')];
+
+  it('stay closed after the final test, and it is said when they open', () => {
+    const text = show(tested());
+    expect(text).toContain(LATER);
+    expect(text).not.toMatch(/The best answer|with the answers/);
+    expect(folded()).toHaveLength(0);
+  });
+
+  it('stay closed until the last episode of the closing unit is done', () => {
+    expect(show(tested().does(...closing().slice(0, -1)))).toContain(LATER);
+    cleanup();
+    expect(show(tested().does(...closing()))).not.toContain(LATER);
+    expect(folded()).toHaveLength(2);
+  });
+
+  it('stay closed to an imported log that holds the closing unit and not the course before it', () => {
+    const one = after(...closing())
+      .answers(testCard('test-90', 90))
+      .answers(testCard('test-1', 1));
+    expect(show(one)).toContain(LATER);
+    expect(folded()).toHaveLength(0);
+  });
+
+  it('are folded after the course, each with the learner’s answer, the best one and why', () => {
+    const text = show(afterTheCourse());
+    expect(text).toContain('2 questions of the final test, with the answers');
+    expect(document.querySelector<HTMLDetailsElement>('.test-answers')?.open).toBe(false);
+    const [taught, control] = folded().map((one) => one.textContent);
+    expect(taught).toMatch(/Not right.*You chose.*Write-through.*Your reason/);
+    expect(taught).toMatch(/The best answer: A\. Cache-aside.*Why/);
+    expect(control).toMatch(/Right.*You chose.*Cache-aside.*Why/);
+    expect(control).not.toMatch(/The best answer/);
+    expect(document.querySelectorAll('.test-answers button.next')).toHaveLength(0);
+  });
+
+  it('answered before choices were saved, each says how good it was, and shows the best one', () => {
+    show(tested().does(...closing()));
+    const [taught] = folded().map((one) => one.textContent);
+    expect(taught).toContain('Your answer was right. Which one it was is not saved');
+    expect(taught).toMatch(/The best answer: A\. Cache-aside.*The reason that decides it.*Why/);
+    expect(taught).not.toContain('You chose');
+  });
+
+  it('a choice that is no longer on the card is said to be gone', () => {
+    const chosen = { ...testCard('test-90', 90), picks: ['Z'], reason: 'first' };
+    show(
+      upToFinalTest()
+        .answers(chosen)
+        .does(...closing()),
+    );
+    const control = folded()[1]?.textContent;
+    expect(control).toContain('Your answer was right. The one you chose is no longer on the card.');
+    expect(control).toContain('The best answer');
+  });
+
+  it('each names its domain while folded, for two may ask the same', () => {
+    show(afterTheCourse());
+    const summaries = folded().map((one) => one.querySelector('summary')?.textContent);
+    expect(summaries[1]).toMatch(/control 90\? · FIXTURE 1$/);
+  });
+
+  it('a question that is new since the test is said to have no answer', () => {
+    show(
+      upToFinalTest()
+        .answers(testCard('test-90', 90))
+        .does(...closing()),
+    );
+    const [taught] = folded().map((one) => one.textContent);
+    expect(taught).toContain('You did not answer this question.');
+    expect(taught).toContain('The best answer');
+  });
+
+  it('a card that has changed since says that it would count differently', () => {
+    const chosen = { ...testCard('test-90', 90), picks: ['A'], reason: 'first' };
+    show(
+      upToFinalTest()
+        .answers(chosen, 'wrong')
+        .does(...closing()),
+    );
+    const control = folded()[1]?.textContent;
+    expect(control).toContain('Your answer was not right. The card has changed since');
   });
 });
 

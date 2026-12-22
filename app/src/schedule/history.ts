@@ -1,6 +1,6 @@
 // What the learner did: a log, and all that is saved for the scheduler. When a topic is next due is
 // worked out from it (boxes.ts), so two devices' logs are joined by putting them together.
-import { CodeNumber, Day, Slug } from '@tradeoff/content/schema';
+import { CodeNumber, Day, OptionId, Slug } from '@tradeoff/content/schema';
 import { z } from 'zod';
 import { type LocalDay, addDays, localDay } from './days.ts';
 import type { AnswerKind } from './rules.ts';
@@ -20,6 +20,9 @@ export type Confidence = z.output<typeof Confidence>;
 /** The part of the day a card belongs to, or the test it is in. */
 export const Part = z.enum(['review', 'new', 'messy', 'week-zero-test', 'final-test']);
 export type Part = z.output<typeof Part>;
+
+export const isTest = ({ part }: { part: Part }) =>
+  part === 'week-zero-test' || part === 'final-test';
 
 /** What a line of a scoring guide was worth. */
 export const Score = z.int().min(0).max(4);
@@ -68,6 +71,13 @@ export const Answer = z
     part: Part,
     result: Result,
     confidence: Confidence,
+    /** In a test, what was chosen, to be read again at the end; version 2 saved none. */
+    picks: z
+      .array(z.union([OptionId, Slug]))
+      .min(1)
+      .max(2)
+      .optional(),
+    reason: Slug.optional(),
     ...Scoring.partial().shape,
   })
   .refine(
@@ -76,7 +86,13 @@ export const Answer = z
       return given === 0 || (given === 4 && card === 'defend');
     },
     { error: 'only a Defend has scores, and then with all that goes with them' },
-  );
+  )
+  .refine(({ part, picks }) => picks === undefined || isTest({ part }), {
+    error: 'only a test keeps what was chosen',
+  })
+  .refine(({ picks, reason }) => reason === undefined || picks !== undefined, {
+    error: 'a reason goes with a choice',
+  });
 export type Answer = z.output<typeof Answer>;
 
 const session = { ...when, session: CodeNumber, weak: z.array(CodeNumber) };
@@ -161,6 +177,3 @@ export function believable({ answers, episodes, sessions }: History, today: Loca
     sessions: sessions.filter(isNear),
   };
 }
-
-export const isTest = ({ part }: Pick<Answer, 'part'>) =>
-  part === 'week-zero-test' || part === 'final-test';

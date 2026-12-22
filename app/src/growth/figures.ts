@@ -89,7 +89,7 @@ function memorisation(history: History, today: LocalDay): Figure {
   };
   return {
     title: 'Do you judge, or remember?',
-    about: `Scenarios that came back in the last ${SEEN_DAYS} days, against new ones of the same decisions, whenever you first met them. ${HALF}`,
+    about: `Scenarios that came back in the last ${SEEN_DAYS} days, against new ones of the same decisions, whenever you first met them. A few points more on the ones you had seen are to be expected, and no sign of remembering. ${HALF}`,
     bars,
     meaning:
       fresh === undefined || again === undefined

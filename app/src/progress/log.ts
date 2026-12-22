@@ -3,7 +3,7 @@ import type { z } from 'zod';
 import { History, emptyHistory, inOrder } from '../schedule/history.ts';
 
 /** The version of what is saved and exported. A change to an entry's shape raises it. */
-export const VERSION = 2;
+export const VERSION = 3;
 
 /** The lists of the log; each is a store in the database and a list in the file. */
 export const LISTS = History.keyof().options;

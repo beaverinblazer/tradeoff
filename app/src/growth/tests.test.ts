@@ -19,7 +19,7 @@ const results = (first: Sides, final: Sides, whole = final): TestResults => ({
 const wordsOf = (one: TestResults) => testsFigure(one).meaning.join(' ');
 
 const TO_THE_COURSE = 'points to the course';
-const CANT_TELL = 'too small to tell from chance';
+const CANT_TELL = 'these tests can’t tell what the course added';
 
 describe('what both tests say', () => {
   it('tells how each side moved, in answers and not in percent', () => {
@@ -149,6 +149,109 @@ describe('what both tests say', () => {
   });
 });
 
+describe('every combination of up, down and level', () => {
+  /** What each sentence claims of how the two sides moved. */
+  const CLAIMS: Record<string, (t: number, c: number, beyond: number) => boolean> = {
+    'You stayed where you were on both,': (t, c) => t === 0 && c === 0,
+    'You gained as much on both,': (t, c, beyond) => t > 0 && c > 0 && beyond === 0,
+    'You did worse on both, by as much,': (t, c, beyond) => t < 0 && c < 0 && beyond === 0,
+    'You gained on both.': (t, c) => t > 0 && c > 0,
+    'You did worse on both.': (t, c) => t < 0 && c < 0,
+    'You gained on both, and more on the rest.': (t, c, beyond) => t > 0 && c > 0 && beyond < 0,
+    'You gained more on what the course taught': (t, c, beyond) => t > 0 && c > 0 && beyond > 0,
+    'You gained on what the course taught and not on the rest': (t, c) => t > 0 && c <= 0,
+    'You gained on the rest and not on what the course taught.': (t, c) => c > 0 && t <= 0,
+    'You held what the course taught, and not the rest.': (t, c) => t === 0 && c < 0,
+    'You held the rest, and not what the course taught.': (t, c) => c === 0 && t < 0,
+    'You held what the course taught better than the others.': (t, c, beyond) =>
+      t <= 0 && beyond > 0,
+    'What the course taught you held better than the rest,': (t, c, beyond) => t <= 0 && beyond > 0,
+    'You did not gain more on what the course taught,': (t, c, beyond) => beyond < 0,
+    'of the taught ones right before the course, so there was little left': (t) => t >= 0,
+  };
+  const SIZES = [
+    { taught: 1, controls: 1, step: 0.5 },
+    { taught: 2, controls: 3, step: 0.5 },
+    { taught: 5, controls: 5, step: 0.5 },
+    { taught: 10, controls: 5, step: 1 },
+    { taught: 10, controls: 10, step: 1 },
+  ];
+  const range = (to: number, step: number) =>
+    Array.from({ length: to / step + 1 }, (_, i) => i * step);
+
+  /** Each way both tests can go, with its words but the first sentence, which only counts. */
+  function* everyWay() {
+    for (const { taught, controls, step } of SIZES) {
+      for (const t1 of range(taught, step)) {
+        for (const t2 of range(taught, step)) {
+          for (const c1 of range(controls, step)) {
+            for (const c2 of range(controls, step)) {
+              const one = results(
+                { taught: tally(t1, taught), controls: tally(c1, controls) },
+                { taught: tally(t2, taught), controls: tally(c2, controls) },
+              );
+              // In whole numbers, for fractions would make two equal gains differ.
+              const beyond = (t2 - t1) * controls - (c2 - c1) * taught;
+              const way = `${t1} to ${t2} of ${taught}, ${c1} to ${c2} of ${controls}`;
+              const words = testsFigure(one).meaning.slice(1).join(' ');
+              yield {
+                t: t2 - t1,
+                c: c2 - c1,
+                beyond,
+                words,
+                way,
+                t1,
+                t2,
+                c1,
+                c2,
+                taught,
+                controls,
+              };
+            }
+          }
+        }
+      }
+    }
+  }
+
+  it('says one thing of how both sides moved, and it is true', () => {
+    const said = new Set<string>();
+    for (const { t, c, beyond, words, way } of everyWay()) {
+      const claims = Object.entries(CLAIMS).filter(([claim]) => words.includes(claim));
+      if (claims.length !== 1) expect.fail(`${way}: ${claims.length} claims in “${words}”`);
+      for (const [claim, holds] of claims) {
+        said.add(claim);
+        if (!holds(t, c, beyond)) expect.fail(`${way}: “${words}”`);
+      }
+    }
+    expect([...said].sort()).toEqual(Object.keys(CLAIMS).sort());
+  });
+
+  it('never calls a gain chance where it does not credit the course', () => {
+    for (const { t, words, way } of everyWay()) {
+      const isBlamed = words.includes('chance') && !words.includes(TO_THE_COURSE);
+      if (t > 0 && isBlamed && !words.includes('did not gain more')) {
+        expect.fail(`${way}: “${words}”`);
+      }
+    }
+  });
+
+  it('says “all” only of all, and “nearly all” only of nine in ten or more', () => {
+    for (const one of everyWay()) {
+      const { words, way } = one;
+      const match = /(nearly all|all) of the (others|taught ones) right( before)?/.exec(words);
+      if (!match) continue;
+      const [, much, side, before] = match;
+      const [points, of] =
+        side === 'others'
+          ? [before ? one.c1 : one.c2, one.controls]
+          : [before ? one.t1 : one.t2, one.taught];
+      const isTrue = much === 'all' ? points === of : points < of && points >= 0.9 * of;
+      if (!isTrue) expect.fail(`${way}: “${words}”`);
+    }
+  });
+});
+
 describe('what can’t be compared', () => {
   const none = sides(0, 0, 0);
 
@@ -166,6 +269,27 @@ describe('what can’t be compared', () => {
     const one = results(sides(1, 1, 3), sides(3, 1, 3), sides(4, 2));
     expect(wordsOf(one)).toContain('Only the 6 questions with an answer in both tests');
     expect(wordsOf(results(sides(1, 1), sides(3, 1)))).not.toContain('Only the');
+  });
+
+  it('who had fewer questions in the first test also sees the whole final test', () => {
+    const one = results(sides(1, 1, 3), sides(3, 1, 3), sides(4, 2));
+    const whole =
+      'In the whole final test you had right: 4 of 5 on the decisions the course taught, and 2 of 5 on those it had not mentioned.';
+    expect(wordsOf(one)).toContain(whole);
+    expect(wordsOf(results(sides(1, 1), sides(3, 1)))).not.toContain('whole final test');
+  });
+
+  it('one question is one, with the word that goes with it', () => {
+    const first = { taught: tally(1, 1), controls: tally(0, 0) };
+    const text = wordsOf(results(first, first, sides(4, 2)));
+    expect(text).toContain('Only the 1 question with an answer in both tests is compared.');
+  });
+
+  it('the heading names a first test only where there was one', () => {
+    expect(testsFigure(results(none, none, sides(4, 2))).title).toBe('The final test');
+    expect(testsFigure(results(sides(1, 1), sides(3, 1))).title).toBe(
+      'The first test and the final test',
+    );
   });
 
   it('with one side missing in the first test it draws no conclusion about the course', () => {
