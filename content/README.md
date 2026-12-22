@@ -50,17 +50,8 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
   `course.json` use them: nothing taught may name them, and neither may a mock review. The check sees
   references, not hints in the wording.
 - **Diagrams** are placed by hand on a grid of `column` and `row`; the app routes the arrows and
-  leaves out rows and columns that are empty at a step. More than three columns and more than three
-  rows at the same step is refused: a phone has room for three boxes side by side, and the app turns
-  the grid on its side if need be.
-  - Three columns fit a phone only with short words, which is not checked: the longest words of the
-    three columns together have about 27 letters, or nine each. A label can break at a space or after
-    a hyphen, never inside a word. An arrow that has to go round the outside takes room too. What
-    does not fit scrolls sideways.
-  - An arrow's label stays on its arrow where it fits. On a phone with three columns, nearly every
-    label on a sideways arrow becomes a number, even a short one, with the text under the diagram.
-  - A box with arrows on all four sides leaves no way round it: another arrow may run behind a label
-    there. Place the boxes differently, or draw fewer arrows.
+  leaves out rows and columns that are empty at a step. [Checking a diagram](#checking-a-diagram) says
+  how to see one and what is refused.
 - **The audience** is never a job title. "As a manager, …", "you are the tech lead" and "the learner
   is an engineer" are refused everywhere. "For tech leads:", "a guide for managers" and "engineers
   must know" are refused in text that teaches, but allowed where a scene is told or
@@ -70,6 +61,30 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 - **Give-aways** have [their own part](#wording-that-gives-the-answer-away) below.
 
 Not checked: whether the course is complete.
+
+## Checking a diagram
+
+1. `./tradeoff check:content` lays out every step of every diagram as the app does on a phone 360px
+   wide, and refuses one that would have to be scrolled sideways. It names the file, the steps, how
+   many px too wide they are and the boxes that set each column's width.
+2. `./tradeoff dev`, then <http://localhost:5173/preview/diagram.html>: the diagrams in
+   `diagrams/` come first, step by step. Make the window 360px wide (or use the browser's device
+   toolbar) to see them as on a phone. The page is for the dev server only and is not built.
+
+What makes a diagram fit:
+
+- A phone has room for about three boxes side by side, with short words: the longest words of three
+  columns together have about 27 letters, or nine each. A label can break at a space or after a
+  hyphen, never inside a word. The app draws the grid on its side if that fits and it does not fit
+  as written, so then it is the rows that stand side by side.
+- An arrow that has to go round the outside takes room too.
+- An arrow's label stays on its arrow where it fits. On a phone with three columns, nearly every
+  label on a sideways arrow becomes a number, even a short one, with the text under the diagram.
+- A box with arrows on all four sides leaves no way round it: another arrow may run behind a label
+  there. Place the boxes differently, or draw fewer arrows.
+
+The check knows the letter widths of iPhone's and Android's own fonts at the learner's default text
+size. Larger text, or another font, can still make a diagram scroll inside its frame.
 
 ## Wording that gives the answer away
 

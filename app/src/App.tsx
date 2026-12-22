@@ -1,43 +1,75 @@
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { CourseGate } from './content/CourseGate';
+import type { Content } from './content/content';
+import { DayRun } from './day/DayRun';
+import { Today } from './day/Today';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
-import { routeFromHash } from './routes';
+import { detailFromHash, routeFromHash } from './routes';
+import { DefendScreen } from './sessions/DefendScreen';
+import { SessionScreen } from './sessions/SessionScreen';
+import { Sessions } from './sessions/Sessions';
 
-function Today() {
-  return (
-    <>
-      <h1>Today</h1>
-      <p class="empty">Your decisions for today will appear here.</p>
-    </>
-  );
+interface ScreenProps {
+  store: ProgressStore;
+  /** The course, once it has loaded; a screen that needs it goes inside a CourseGate. */
+  content: Promise<Content | undefined>;
+  /** Which one of the screen's things the address names. */
+  detail: string | undefined;
 }
 
-const screens: Record<Route, (props: { store: ProgressStore }) => JSX.Element> = {
-  today: Today,
+const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
+  today: ({ store, content }) => (
+    <CourseGate content={content} title="Today">
+      {(course) => <Today content={course} store={store} />}
+    </CourseGate>
+  ),
+  day: ({ store, content }) => (
+    <CourseGate content={content} title="Today">
+      {(course) => <DayRun content={course} store={store} />}
+    </CourseGate>
+  ),
+  session: ({ store, content, detail }) => (
+    <CourseGate content={content} title="AI session">
+      {(course) => <SessionScreen number={Number(detail)} course={course} store={store} />}
+    </CourseGate>
+  ),
+  sessions: ({ store, content }) => (
+    <CourseGate content={content} title="AI sessions">
+      {(course) => <Sessions course={course} store={store} />}
+    </CourseGate>
+  ),
+  defend: ({ store, content }) => (
+    <CourseGate content={content} title="Defend your choice">
+      {(course) => <DefendScreen course={course} store={store} />}
+    </CourseGate>
+  ),
   backup: Backup,
 };
 
-/** The screen the hash names, followed as it changes. */
-function useRoute(onChange: () => void): Route {
-  const [route, setRoute] = useState(() => routeFromHash(location.hash));
+/** The address's hash, followed as it changes. */
+function useHash(onChange: () => void): string {
+  const [hash, setHash] = useState(() => location.hash);
   useEffect(() => {
     const follow = () => {
-      setRoute(routeFromHash(location.hash));
+      setHash(location.hash);
       onChange();
     };
     addEventListener('hashchange', follow);
+    // A screen may have led on before anybody listened.
+    setHash(location.hash);
     return () => {
       removeEventListener('hashchange', follow);
     };
   }, [onChange]);
-  return route;
+  return hash;
 }
 
 /** The shell: the name, the messages about progress, and the screen the hash names. */
-export function App({ store }: { store: ProgressStore }) {
+export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
   useEffect(() => guardUnsaved(store), [store]);
   const main = useRef<HTMLElement>(null);
   // The keyboard and a screen reader start at the new screen, and it shows from its top.
@@ -45,7 +77,8 @@ export function App({ store }: { store: ProgressStore }) {
     main.current?.focus();
     scrollTo(0, 0);
   });
-  const route = useRoute(startAtTop);
+  const hash = useHash(startAtTop);
+  const route = routeFromHash(hash);
   const Screen = screens[route];
   return (
     <div class="shell">
@@ -61,7 +94,7 @@ export function App({ store }: { store: ProgressStore }) {
       </header>
       <main class="screen" ref={main} tabIndex={-1}>
         <Notices store={store} onBackup={route === 'backup'} />
-        <Screen store={store} />
+        <Screen store={store} content={content} detail={detailFromHash(hash)} />
       </main>
     </div>
   );

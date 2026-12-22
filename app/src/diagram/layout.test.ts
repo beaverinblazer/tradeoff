@@ -18,6 +18,7 @@ import {
   LABEL,
   type Layout,
   NOTE,
+  PHONE,
   type PlacedArrow,
   type Point,
   TOUCH,
@@ -25,8 +26,6 @@ import {
 } from './layout.ts';
 import { widthOf } from './text.ts';
 
-/** What a page has: a phone 360px wide, and the desk. */
-const PHONE = 328;
 const DESK = 608;
 
 const ids = ({ boxes, arrows }: Layout) => [...boxes, ...arrows].map(({ part }) => part.id);
@@ -362,6 +361,11 @@ describe('width', () => {
     expect(at('b0').x).toBeLessThan(at('b5').x);
     expect(at('b0').y).toBe(at('b5').y);
     expect(at('b0').y).toBeLessThan(at('b1').y);
+  });
+
+  it('it says when the grid is drawn on its side', () => {
+    expect(layout(line, 1, PHONE).turned).toBe(true);
+    expect(layout(line, 1, DESK).turned).toBe(false);
   });
 
   it('a grid too wide both ways keeps its size, to be scrolled the shorter way', () => {

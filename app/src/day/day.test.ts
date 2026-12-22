@@ -1,0 +1,192 @@
+// @vitest-environment node
+import type { Session } from '@tradeoff/content/schema';
+import { describe, expect, it } from 'vitest';
+import { found } from '../cards/library.ts';
+import { fixtureContent } from '../content/fixture.ts';
+import { deckOf } from '../schedule/deck.ts';
+import {
+  type Answer,
+  type History,
+  emptyHistory,
+  recordAnswer,
+  recordEpisode,
+  recordSession,
+} from '../schedule/history.ts';
+import { type Day, aboutMinutes, dayOf, totals } from './day.ts';
+
+const content = fixtureContent();
+const deck = deckOf(content);
+const [boss] = content.sessions;
+const session = found(boss, 'session');
+
+/** An hour of a day in December. */
+const at = (day: number, hour = 9) => new Date(2026, 11, day, hour);
+const answer = (more: Partial<Answer>): Omit<Answer, 'at' | 'day'> => ({
+  topic: 13,
+  scenario: 'fixture-fork',
+  card: 'fork',
+  part: 'review',
+  result: 'right',
+  confidence: 'medium',
+  ...more,
+});
+/** The first two episodes are done: 13 has been open since the second. */
+const begun = (): History =>
+  recordEpisode(recordEpisode(emptyHistory(), 'fixture-lunch', at(1)), 'fixture-weak-point', at(2));
+const day = (history: History, now: Date) => dayOf(content, deck, history, now);
+const ids = (history: History, now: Date) => day(history, now).parts.map(({ id }) => id);
+const part = (history: History, now: Date, id: string) =>
+  day(history, now).parts.find((one) => one.id === id);
+
+describe('what the day holds', () => {
+  it('comes in order: reviews, messy case, episode, new decisions', () => {
+    const history = recordAnswer(begun(), answer({}), at(2));
+    expect(ids(history, at(5))).toEqual(['reviews', 'episode', 'new']);
+    expect(day(history, at(5)).next?.part).toBe('reviews');
+    // 13 is mastered after four rights, each when it is due, and today is before its next review.
+    let mastered = begun();
+    for (const [i, on] of [2, 3, 6, 13].entries()) {
+      mastered = recordAnswer(mastered, answer({ scenario: `fixture-price-${i}` }), at(on));
+    }
+    expect(ids(mastered, at(15))).toEqual(['messy', 'episode', 'new']);
+    expect(day(mastered, at(15)).next?.part).toBe('messy');
+  });
+
+  it('holds what the episode will open, before it is open', () => {
+    const first = day(emptyHistory(), at(1));
+    expect(first.parts.map(({ id, left }) => [id, left])).toEqual([
+      ['episode', 1],
+      ['new', 2],
+    ]);
+    expect(totals(first).secondsLeft).toBe(6 * 60 + 2 * 15);
+    expect(first.next).toMatchObject({ part: 'episode', episode: { id: 'fixture-lunch' } });
+    const after = day(recordEpisode(emptyHistory(), 'fixture-lunch', at(1)), at(1));
+    expect(after.parts.map(({ id, done, left }) => [id, done, left])).toEqual([
+      ['episode', 1, 0],
+      ['new', 0, 2],
+    ]);
+    expect(after.next?.part).toBe('new');
+  });
+
+  it('names a review that comes back after a wrong answer, and no other', () => {
+    const next = (result: 'right' | 'wrong') => {
+      let history = begun();
+      for (const scenario of ['fixture-fork', 'fixture-shift']) {
+        history = recordAnswer(history, answer({ scenario }), at(2));
+      }
+      expect(day(history, at(5)).next).toMatchObject({ part: 'reviews', isAgain: false });
+      history = recordAnswer(history, answer({ scenario: 'fixture-price', result }), at(5));
+      return day(history, at(5)).next;
+    };
+    expect(next('wrong')).toMatchObject({ part: 'reviews', isAgain: true });
+    expect(next('right')).not.toMatchObject({ isAgain: true });
+  });
+
+  it('counts what is done today in its own part: a messy case as one, a Defend and a test in none', () => {
+    let history = begun();
+    for (const one of [
+      answer({}),
+      answer({ card: 'messy', scenario: 'fixture-messy' }),
+      answer({ part: 'new', card: 'note', topic: 'fixture-log', scenario: 'fixture-note' }),
+      answer({ card: 'defend' }),
+      answer({ part: 'final-test' }),
+    ]) {
+      history = recordAnswer(history, one, at(5));
+    }
+    expect(part(history, at(5), 'reviews')?.done).toBe(1);
+    expect(part(history, at(5), 'messy')?.done).toBe(1);
+    expect(part(history, at(5), 'new')?.done).toBe(1);
+    expect(totals(day(history, at(5))).secondsDone).toBe(30 + 60 + 15);
+    expect(totals(day(history, at(6))).done).toBe(0);
+  });
+});
+
+describe('an AI session that is due', () => {
+  /** The day of a course whose one session follows the second episode. */
+  const withSession = (history: History, now: Date, more: Partial<Session> = {}, putOff = {}) => {
+    const one: Session = { ...session, after: 'fixture-weak-point', ...more };
+    const course = { ...content, sessions: [one] };
+    return dayOf(course, deckOf(course), history, now, putOff);
+  };
+  const idsOf = ({ parts }: Day) => parts.map(({ id }) => id);
+
+  it('takes the place of the episode, and of what that would open', () => {
+    expect(ids(begun(), at(5))).toContain('episode');
+    const due = withSession(begun(), at(5));
+    expect(idsOf(due)).not.toContain('episode');
+    expect(due.parts.find(({ id }) => id === 'session')).toMatchObject({
+      left: 1,
+      secondsLeft: 15 * 60,
+    });
+    expect(due.next).toMatchObject({ part: 'session', session: { number: session.number } });
+  });
+
+  it('waits for another day once an episode was done', () => {
+    expect(idsOf(withSession(begun(), at(2)))).not.toContain('session');
+  });
+
+  it('leaves the episode its place when it is put off', () => {
+    const day5 = withSession(begun(), at(5), {}, { [session.number]: '2026-12-05' });
+    expect(idsOf(day5)).toContain('episode');
+    expect(idsOf(day5)).not.toContain('session');
+  });
+
+  it('stands for the day’s episode once it is done', () => {
+    const history = recordSession(begun(), session.number, [], at(5));
+    const after = withSession(history, at(5));
+    expect(idsOf(after)).not.toContain('episode');
+    expect(after.parts.find(({ id }) => id === 'session')).toMatchObject({ done: 1, left: 0 });
+    expect(idsOf(withSession(history, at(6)))).toContain('episode');
+  });
+
+  it('is not of a day on which only its code came again', () => {
+    const scoring = { scores: [1], chat: 'claude', prompt: '1.1', source: 'code' } as const;
+    const paste = (history: History, on: number) =>
+      recordSession(history, session.number, [], at(on), { ...scoring, scores: [1] });
+    const again = withSession(paste(paste(begun(), 5), 6), at(6));
+    expect(idsOf(again)).not.toContain('session');
+    expect(idsOf(again)).toContain('episode');
+  });
+
+  it('that is a mock review is extra: the episode follows it', () => {
+    const mock = { kind: 'mock-review', checkpoint: 1 } as const;
+    const due = withSession(begun(), at(5), mock);
+    expect(idsOf(due)).toEqual(expect.arrayContaining(['session', 'episode']));
+    expect(idsOf(due).indexOf('session')).toBeLessThan(idsOf(due).indexOf('episode'));
+    expect(due.next?.part).toBe('session');
+    expect(due.parts.find(({ id }) => id === 'session')).toMatchObject({ secondsLeft: 30 * 60 });
+    const history = recordSession(begun(), session.number, [], at(5));
+    expect(withSession(history, at(5), mock).next?.part).toBe('episode');
+  });
+});
+
+describe('the end of the course', () => {
+  /** Every episode but the last ones, and the one AI session. */
+  const all = (but: number) =>
+    deck.episodes
+      .slice(0, deck.episodes.length - but)
+      .reduce(
+        (history, { id }, i) => recordEpisode(history, id, at(i + 1)),
+        recordSession(emptyHistory(), session.number, [], at(1)),
+      );
+
+  it('says that the closing unit waits for the final test', () => {
+    expect(day(all(1), at(20)).waitsForTest).toBe(true);
+    expect(ids(all(1), at(20))).not.toContain('episode');
+    expect(day(all(2), at(20)).waitsForTest).toBe(false);
+  });
+
+  it('is there when every episode is done', () => {
+    expect(day(all(1), at(20)).isCourseDone).toBe(false);
+    expect(day(all(0), at(20)).isCourseDone).toBe(true);
+  });
+});
+
+it('a time is told in whole minutes, and never as none', () => {
+  expect([10, 60, 100, 900].map(aboutMinutes)).toEqual([
+    'about 1 minute',
+    'about 1 minute',
+    'about 2 minutes',
+    'about 15 minutes',
+  ]);
+});

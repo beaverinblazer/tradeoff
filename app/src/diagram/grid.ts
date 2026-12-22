@@ -35,6 +35,8 @@ export interface Way {
 }
 
 export interface Grid {
+  /** Whether columns became rows. */
+  turned: boolean;
   /** The cell of each box, by its id. */
   cells: Map<string, Cell>;
   ways: Way[];
@@ -154,6 +156,7 @@ function arrange(
   const narrowest = (id: string) =>
     Math.max(BOX_MIN, longestWord(labels.get(id) ?? '', LABEL.size) + BOX_SIDES);
   return {
+    turned,
     cells,
     ways,
     tracks,

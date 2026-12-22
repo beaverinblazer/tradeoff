@@ -7,7 +7,7 @@ const rule = rulesOf(css);
 
 describe('the cards’ styles', () => {
   it('everything that is tapped is at least a touch target tall', () => {
-    for (const tapped of ['.choice', '.cost input', 'button', 'summary', '.sources a']) {
+    for (const tapped of ['.choice', '.typed input', 'button', 'summary', '.sources a']) {
       expect(rule(`.card ${tapped}`), tapped).toContain('min-height: var(--touch)');
     }
   });

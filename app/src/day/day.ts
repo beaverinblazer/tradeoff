@@ -1,0 +1,171 @@
+// The learner's day: what it holds, what of it is done, and what comes next. Worked out from the log
+// every time, so that leaving and coming back needs nothing else.
+import type { Episode, Session } from '@tradeoff/content/schema';
+import { found } from '../cards/library.ts';
+import type { Content } from '../content/content.ts';
+import { episodeName } from '../episode/parts.ts';
+import { episodesDone } from '../schedule/boxes.ts';
+import { type LocalDay, localDay } from '../schedule/days.ts';
+import type { Deck } from '../schedule/deck.ts';
+import {
+  type Answer,
+  type History,
+  isTest,
+  recordEpisode,
+  sessionsOnce,
+} from '../schedule/history.ts';
+import { type PlannedCard, planDay } from '../schedule/plan.ts';
+import { EPISODE_SECONDS, SECONDS } from '../schedule/rules.ts';
+import type { PutOff } from '../schedule/sessions.ts';
+
+/** One thing to do. */
+export type Step =
+  | {
+      part: 'reviews' | 'messy' | 'new';
+      card: PlannedCard;
+      /** A review that comes back, because its last answer today was wrong. */
+      isAgain: boolean;
+    }
+  | { part: 'session'; session: Session }
+  | { part: 'episode'; episode: Episode };
+
+export interface DayPart {
+  id: Step['part'];
+  title: string;
+  /** Cards, or 1 for an episode or a session. */
+  done: number;
+  left: number;
+  secondsDone: number;
+  secondsLeft: number;
+}
+
+export interface Day {
+  day: LocalDay;
+  /** In the order they come; only those with something in them. */
+  parts: readonly DayPart[];
+  next: Step | undefined;
+  /** How many Defends may still follow an answer today. */
+  defends: number;
+  /** The next episode is behind the final test. */
+  waitsForTest: boolean;
+  /** Every episode is done. */
+  isCourseDone: boolean;
+}
+
+const secondsOf = (cards: readonly Pick<Answer, 'card'>[]) =>
+  cards.reduce((sum, { card }) => sum + SECONDS[card], 0);
+
+/** The part of the day an answer was given in. A Defend is extra, and in none. */
+function partOf({ card, part }: Answer): DayPart['id'] | undefined {
+  if (card === 'defend') return undefined;
+  if (card === 'messy') return 'messy';
+  return part === 'new' ? 'new' : 'reviews';
+}
+
+/** `putOff`: the AI sessions the learner has put off. */
+export function dayOf(
+  content: Content,
+  deck: Deck,
+  history: History,
+  now: Date,
+  putOff: PutOff = {},
+): Day {
+  const day = localDay(now);
+  const plan = planDay(deck, history, day, putOff);
+  const done = episodesDone(history);
+  const episodeOf = (id: string) =>
+    found(
+      content.episodes.find((episode) => episode.id === id),
+      `episode "${id}"`,
+    );
+
+  const answers = history.answers.filter((answer) => answer.day === day && !isTest(answer));
+  const episodes = deck.episodes.filter(({ id }) => done.get(id)?.day === day);
+  const numbers = new Set(
+    sessionsOnce(history.sessions).flatMap((one) => (one.day === day ? one.session : [])),
+  );
+  const sessions = content.sessions.filter(({ number }) => numbers.has(number));
+  const session = content.sessions.find(({ number }) => number === plan.session);
+  const episode = plan.episode === undefined ? undefined : episodeOf(plan.episode);
+  // What the episode will open is part of the day before it is open.
+  const fresh = episode
+    ? planDay(deck, recordEpisode(history, episode.id, now), day, putOff).fresh
+    : plan.fresh;
+
+  const cards = (id: DayPart['id'], title: string, left: readonly PlannedCard[]): DayPart => {
+    const given = answers.filter((answer) => partOf(answer) === id);
+    return {
+      id,
+      title,
+      done: given.length,
+      left: left.length,
+      secondsDone: secondsOf(given),
+      secondsLeft: secondsOf(left),
+    };
+  };
+  const whole = (id: DayPart['id'], title: string, seconds: number, isDone: boolean): DayPart => ({
+    id,
+    title,
+    done: isDone ? 1 : 0,
+    left: isDone ? 0 : 1,
+    secondsDone: isDone ? seconds : 0,
+    secondsLeft: isDone ? 0 : seconds,
+  });
+  const sessionPart = (one: Session, isDone: boolean) =>
+    whole(
+      'session',
+      `AI session: ${one.title}`,
+      deck.sessions.find(({ number }) => number === one.number)?.seconds ?? 0,
+      isDone,
+    );
+  const episodePart = (one: Episode, isDone: boolean) =>
+    whole('episode', `${episodeName(one)}: ${one.title}`, EPISODE_SECONDS, isDone);
+
+  const parts = [
+    cards('reviews', 'Reviews', plan.reviews),
+    cards('messy', 'Messy case', plan.messy ? [plan.messy] : []),
+    ...sessions.map((one) => sessionPart(one, true)),
+    ...(session ? [sessionPart(session, false)] : []),
+    ...episodes.map(({ id }) => episodePart(episodeOf(id), true)),
+    ...(episode ? [episodePart(episode, false)] : []),
+    cards('new', 'New decisions', fresh),
+  ].filter((part) => part.done + part.left > 0);
+
+  const step = (part: 'reviews' | 'messy' | 'new', card: PlannedCard | undefined) =>
+    card && {
+      part,
+      card,
+      isAgain:
+        part === 'reviews' &&
+        answers.findLast(({ topic }) => topic === card.topic)?.result === 'wrong',
+    };
+  return {
+    day,
+    parts,
+    next:
+      step('reviews', plan.reviews[0]) ??
+      step('messy', plan.messy) ??
+      (session && { part: 'session', session }) ??
+      (episode && { part: 'episode', episode }) ??
+      step('new', plan.fresh[0]),
+    defends: plan.defends,
+    waitsForTest: plan.finalTest.length > 0,
+    isCourseDone: deck.episodes.every(({ id }) => done.has(id)),
+  };
+}
+
+const sum = (parts: readonly DayPart[], of: (part: DayPart) => number) =>
+  parts.reduce((total, part) => total + of(part), 0);
+
+export const totals = ({ parts }: Pick<Day, 'parts'>) => ({
+  done: sum(parts, ({ done }) => done),
+  left: sum(parts, ({ left }) => left),
+  secondsDone: sum(parts, ({ secondsDone }) => secondsDone),
+  secondsLeft: sum(parts, ({ secondsLeft }) => secondsLeft),
+});
+
+/** "about 9 minutes": never none, for there is still something. */
+export function aboutMinutes(seconds: number): string {
+  const minutes = Math.max(Math.round(seconds / 60), 1);
+  return `about ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
+}

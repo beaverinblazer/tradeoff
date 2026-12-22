@@ -1,4 +1,5 @@
 // The part of a card that is read once it is answered.
+import type { Source } from '@tradeoff/content/schema';
 import type { ComponentChildren, RefObject } from 'preact';
 import { type Feedback, type Group, RESULT_WORDS, type Row } from './feedback.ts';
 import { Sign } from './Sign.tsx';
@@ -46,6 +47,33 @@ function GroupView({ title, rows, isFolded = false }: Group) {
 const dayInWords = (day: string) =>
   new Date(`${day}T00:00:00Z`).toLocaleDateString('en-GB', { dateStyle: 'long', timeZone: 'UTC' });
 
+interface SourcesProps {
+  sources: readonly Source[];
+  title?: string | undefined;
+  checked: string | undefined;
+}
+
+/** What a claim rests on, each opened in a new tab, and when fast-moving content was last checked. */
+export function Sources({ sources, title, checked }: SourcesProps) {
+  if (sources.length === 0) return null;
+  return (
+    <div class="sources">
+      <h4>{title ?? (sources.length === 1 ? 'Source' : 'Sources')}</h4>
+      <ul>
+        {sources.map(({ id, title: name, url }) => (
+          <li key={id}>
+            <a href={url} target="_blank" rel="noreferrer">
+              {name}
+              <span class="unseen"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      {checked !== undefined && <p class="hint">Last checked on {dayInWords(checked)}.</p>}
+    </div>
+  );
+}
+
 interface EndProps {
   /** Takes the focus when the card is answered. */
   headingRef: RefObject<HTMLHeadingElement | null>;
@@ -78,7 +106,7 @@ export function FeedbackView({
   children,
   ...end
 }: EndProps & { feedback: Feedback; children?: ComponentChildren }) {
-  const { result, contested, groups, sources, checked } = feedback;
+  const { result, contested, groups, sources, sourcesTitle, checked } = feedback;
   const heading = (
     <>
       <Sign result={result} />
@@ -96,20 +124,7 @@ export function FeedbackView({
       {groups.map((group, i) => (
         <GroupView key={i} {...group} />
       ))}
-      <div class="sources">
-        <h4>{sources.length === 1 ? 'Source' : 'Sources'}</h4>
-        <ul>
-          {sources.map(({ id, title, url }) => (
-            <li key={id}>
-              <a href={url} target="_blank" rel="noreferrer">
-                {title}
-                <span class="unseen"> (opens in a new tab)</span>
-              </a>
-            </li>
-          ))}
-        </ul>
-        {checked !== undefined && <p class="hint">Last checked on {dayInWords(checked)}.</p>}
-      </div>
+      <Sources sources={sources} title={sourcesTitle} checked={checked} />
       {children}
     </AnsweredCard>
   );

@@ -112,8 +112,10 @@ describe('what a card reports', () => {
     tap('radio', 'C. Event log');
     tap('radio', /read again/);
     tap('button', 'Low');
-    expect(onAnswer).toHaveBeenCalledOnce();
-    expect(onAnswer.mock.calls[0]?.[0]).toEqual({ result: 'partial', confidence: 'low' });
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith(
+      { result: 'partial', confidence: 'low' },
+      { picks: ['C'], reason: expect.any(String) as string },
+    );
     const planned = { topic: 13, scenario: fork.id, card: 'fork', part: 'review' } as const;
     const [given] = there(onAnswer.mock.calls[0]);
     const { answers } = recordAnswer(emptyHistory(), { ...planned, ...given }, new Date());
@@ -395,7 +397,7 @@ describe('what goes on after a card', () => {
     show(messy, { more });
     expect(more).not.toHaveBeenCalled();
     answerByTouch(messy);
-    expect(more).toHaveBeenCalledWith({ picks: ['A'], cost: 'a broker' }, 'medium');
+    expect(more).toHaveBeenCalledWith({ picks: ['A'], cost: 'a broker' });
     expect(screen.getByLabelText('more')).toBeTruthy();
   });
 

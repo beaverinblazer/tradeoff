@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { RESULT_WORDS } from '../cards/feedback.ts';
 import { decisionOf, optionOf } from '../cards/library.ts';
+import { answered } from '../day/answered.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { type ChatApp, emptyHistory, recordAnswer } from '../schedule/history.ts';
@@ -27,9 +28,9 @@ interface DefendScreenProps {
   store: ProgressStore;
 }
 
-const ToToday = ({ says }: { says: string }) => (
-  <a class="button" href="#/today">
-    {says}
+const GoOn = () => (
+  <a class="button" href="#/day">
+    Go on with today
   </a>
 );
 
@@ -51,7 +52,7 @@ export function DefendScreen({ course, store }: DefendScreenProps) {
         <h1>Defend your choice</h1>
         <p>There is no choice to defend just now. Some cards offer it once you have answered.</p>
         <p>
-          <ToToday says="Go on with today" />
+          <GoOn />
         </p>
       </>
     );
@@ -94,6 +95,8 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
     } as const;
     void store.record(recordAnswer(emptyHistory(), answer, new Date()));
     changeMemo({ defend: undefined });
+    // The card it came from is done with: the day goes on after it.
+    answered.forget();
     setSaved({ scores, isOwnReport: source === 'self' });
     return true;
   };
@@ -112,7 +115,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
           isOwnReport={saved.isOwnReport}
         />
         <p>
-          <ToToday says="Go on with today" />
+          <GoOn />
         </p>
       </div>
     );
@@ -163,7 +166,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
           class="button"
           onClick={() => {
             changeMemo({ defend: undefined });
-            location.hash = '#/today';
+            location.hash = '#/day';
           }}
         >
           Leave it

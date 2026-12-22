@@ -2,6 +2,7 @@
 import { type ContentFile, type Problem, type Rule, readContent } from './content.ts';
 import { audience } from './rules/audience.ts';
 import { controls } from './rules/controls.ts';
+import { diagramFit } from './rules/diagram-fit.ts';
 import { freshness } from './rules/freshness.ts';
 import { giveAway } from './rules/give-away.ts';
 import { practice } from './rules/practice.ts';
@@ -24,6 +25,7 @@ const RULES: readonly Rule[] = [
   prompts,
   cardPrompts,
   giveAway,
+  diagramFit,
 ];
 
 /**

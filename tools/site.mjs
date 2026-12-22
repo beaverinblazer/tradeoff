@@ -1,5 +1,5 @@
-// What a build must hold to be published: its pages are there, nothing else is, and the device
-// test page is the committed file, byte for byte.
+// What a build must hold to be published: its pages are there, nothing else is, nothing in it is
+// made up, and the device test page is the committed file, byte for byte.
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 
@@ -10,10 +10,15 @@ const DEVICE_TEST = 'device-test/index.html';
 // source map or a test file left in app/public, is refused.
 export const ALLOWED = [
   /^index\.html$/,
+  // The commit the build was made from, written by the deploy.
+  /^version\.txt$/,
   /^device-test\/index\.html$/,
   // Bundled assets, named by their contents.
   /^assets\/[\w.-]+-[\w-]{8}\.(js|css)$/,
 ];
+
+/** Every made-up item says so in its text. */
+const MADE_UP = 'FIXTURE';
 
 const filesIn = (dir) =>
   readdirSync(dir, { recursive: true, encoding: 'utf8' })
@@ -29,6 +34,9 @@ export function siteProblems(site, publicDir) {
   }
   for (const file of filesIn(site)) {
     if (!ALLOWED.some((pattern) => pattern.test(file))) problems.push(`unexpected: ${file}`);
+    if (file.startsWith('assets/') && readFileSync(join(site, file), 'utf8').includes(MADE_UP)) {
+      problems.push(`${file} holds made-up content, which is only for tests and the dev server`);
+    }
   }
   if (existsSync(join(site, DEVICE_TEST))) {
     const built = readFileSync(join(site, DEVICE_TEST));

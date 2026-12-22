@@ -21,6 +21,9 @@ import { longestWord, widthOf, wrap } from './text.ts';
 
 export { LABEL, TOUCH } from './grid.ts';
 
+/** What a diagram has on a phone 360px wide: that, less the screen's sides. */
+export const PHONE = 328;
+
 export interface Point {
   x: number;
   y: number;
@@ -49,6 +52,8 @@ export interface PlacedArrow extends Placed {
 export interface Layout {
   width: number;
   height: number;
+  /** Whether the content's grid is drawn on its side, its rows as columns. */
+  turned: boolean;
   boxes: PlacedBox[];
   arrows: PlacedArrow[];
 }
@@ -201,6 +206,7 @@ export function layout(diagram: Diagram, step: number, room: number): Layout {
   return {
     width: sum(widths) + 2 * MARGIN.x,
     height: sum(heights) + 2 * MARGIN.y,
+    turned: grid.turned,
     boxes: boxes.map((part) => {
       const cell = cellOf(part.id);
       return {

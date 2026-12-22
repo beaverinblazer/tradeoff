@@ -7,6 +7,7 @@ import { contestedFork, fork, library, messy } from '../src/cards/fixture.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
 import { useProgress } from '../src/progress/useProgress.ts';
+import type { Confidence } from '../src/schedule/history.ts';
 import { addDays, localDay } from '../src/schedule/days.ts';
 import { deckOf } from '../src/schedule/deck.ts';
 import { emptyHistory, recordAnswer, recordEpisode } from '../src/schedule/history.ts';
@@ -51,6 +52,7 @@ function FakeToday() {
   const cards = [fork, messy, contestedFork];
   const card = cards[at % cards.length] ?? fork;
   const part = 'review';
+  const [confidence, setConfidence] = useState<Confidence>('medium');
   const next = deck.episodes.find(({ id }) => !history.episodes.some((one) => one.episode === id));
   return (
     <>
@@ -95,19 +97,20 @@ function FakeToday() {
         key={at}
         scenario={card}
         library={library}
-        onAnswer={(answer) =>
+        onAnswer={(answer) => {
+          setConfidence(answer.confidence);
           void store.record(
             recordAnswer(
               emptyHistory(),
               { topic: card.decision, scenario: card.id, card: card.card, part, ...answer },
               new Date(),
             ),
-          )
-        }
+          );
+        }}
         onNext={() => {
           setAt((now) => now + 1);
         }}
-        more={(given, confidence) => (
+        more={(given) => (
           <AfterCard
             scenario={card}
             library={library}

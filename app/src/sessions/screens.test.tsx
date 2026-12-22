@@ -299,7 +299,7 @@ describe('the session’s screen', () => {
     const plan = () => planDay(deckOf(course), store.state.history, TODAY, readMemo().putOff);
     expect(plan()).toMatchObject({ session: 2, episode: undefined });
     fireEvent.click(button('Not now'));
-    expect(location.hash).toBe('#/today');
+    expect(location.hash).toBe('#/day');
     expect(plan()).toMatchObject({ session: undefined, episode: 'fixture-rain' });
     expect(store.state.history).toEqual(log);
     unmount();
@@ -545,7 +545,7 @@ describe('from a card', () => {
     const { store } = await show(defend);
     fireEvent.click(button('Leave it'));
     expect(readMemo().defend).toBeUndefined();
-    expect(location.hash).toBe('#/today');
+    expect(location.hash).toBe('#/day');
     expect(store.state.history).toEqual(emptyHistory());
   });
 
