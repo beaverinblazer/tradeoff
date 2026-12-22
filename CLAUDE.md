@@ -12,6 +12,7 @@ in one go, so everything ships finished: content, tests, docs.
   it. `tools/content/`: the content check and its rules.
 - `docs/course-map.md`: the decisions the course teaches, by number, and the 5 controls it keeps for
   the closing unit.
+- `docs/domains.md`: the 12 domains practice scenarios are set in, and which fit each decision.
 - `docs/ladders/`: an outline of each decision's ladder, a few files by unit; the controls' ladders are
   apart, in `controls.md`.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
