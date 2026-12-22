@@ -295,7 +295,7 @@ A customer paid, and then the kitchen closed early. The money is with the card p
 
 ### 9.4 Where is it stuck?
 
-Placing an order has grown to six steps, and each one starts the next. A customer calls: “I have paid, and nothing has happened for an hour.” Support asks four teams, and each one says that its step is done.
+Placing an order has grown to six steps, and each one starts the next. A customer calls: “I have paid, and nothing has happened for an hour.” Support asks one team after another. The first two say that their step is done, and the third is at lunch.
 
 - **Ladder:** 22, steps 3–5
 - **Exercise (fork):** What do we add: more text in the logs of all six steps, a rule that no step may take longer than a minute, or one part that knows the plan and calls each step? *Answer:* one part that knows the plan. *Reason:* today nobody can see the whole of it.
@@ -322,7 +322,7 @@ A streaming platform adds up what each restaurant earned, and its makers promise
 
 ### 9.7 Two files for Tuesday
 
-Every night a program works out what each restaurant earned and writes it into a file. It runs on several machines, so that one may fail. On Tuesday morning the file held Monday's numbers again, although the right ones had been there at night.
+Every night a program works out what each restaurant earned and writes it into a file. It runs on several machines, so that one may fail. On Tuesday morning the file was an early one, without the corrections of the night, although the right one had been there.
 
 - **Ladder:** 29, steps 1–4
 - **Exercise (outage):** Amazon DynamoDB, October 2025. The address of a whole region's database suddenly points to nothing, and the system that looks after addresses can't repair it. Several workers there do the same job, so that one may fail. What happened? *Answer:* a worker that had been very slow wrote its old plan over the newer one, and another worker then cleared the old plan away. *Postmortem:* [Amazon, 2025](https://aws.amazon.com/message/101925/).

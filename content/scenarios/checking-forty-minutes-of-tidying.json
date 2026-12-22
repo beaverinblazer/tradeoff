@@ -3,7 +3,7 @@
   "card": "note",
   "note": "checking-at-the-end",
   "domain": "documents",
-  "text": "A company’s database runs at “serializable”, with a hundred short changes a second. Every Sunday a job goes through all documents, reads and changes most of them, and needs forty minutes in one single transaction. Three Sundays in a row it has been thrown out shortly before the end.",
+  "text": "A company’s PostgreSQL database runs at “serializable”, with a hundred short changes a second. Every Sunday a job goes through all documents, reads and changes most of them, and needs forty minutes in one single transaction. Three Sundays in a row it has been thrown out shortly before the end.",
   "choices": [
     {
       "id": "many-small-parts",

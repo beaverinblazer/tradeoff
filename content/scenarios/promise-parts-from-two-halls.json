@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 49,
   "domain": "logistics",
-  "text": "A firm sells spare parts from two warehouses that share one stock, 900 orders a day. Three times a month the line between them is down for an hour. If both go on selling, one order in 500 from that hour is promised twice. It then comes a day later, with a voucher for €10. If they stop, the firm loses €6,000 in the hour. One order in 150 comes late anyway, because somebody has miscounted a shelf. Thirty orders a day are for hospitals. Their contract says that what was confirmed comes, or the firm pays €20,000.",
+  "text": "A firm sells spare parts from two warehouses that share one stock, 900 orders a day. Three times a month the line between them is down for an hour. If both go on selling, one order in 500 from that hour is promised twice. It then comes a day later, with a voucher for €10. If they stop, the firm loses €6,000 in the hour. One order in 150 comes late anyway, because somebody has miscounted a shelf. What goes to hospitals is counted twice. Thirty orders a day are for hospitals. Their contract says that what was confirmed comes, or the firm pays €20,000.",
   "constraints": [
     "one order in 500 from that hour is promised twice",
     "the firm loses €6,000 in the hour",
@@ -12,9 +12,9 @@
   ],
   "key": {
     "answer": "C",
-    "why": "In such an hour there are at most about a hundred orders. One in 500 of them is a voucher for €10 once in five such hours. Against that stand €6,000 each time. And shelves are miscounted three times as often as that, so the firm needs vouchers and apologies in any case. The hospitals are another matter: with €20,000 for one broken promise, somebody goes to the shelf and puts the part aside before the yes. That’s about three orders in the hour. The rule needn’t be the same for everybody.",
+    "why": "In such an hour there are at most about a hundred orders. One in 500 of them is a voucher for €10 once in five such hours. Against that stand €6,000 each time. And shelves are miscounted three times as often as that, so the firm needs vouchers and apologies in any case. For the hospitals it is about €120 an hour on average, still far less than €6,000. But it comes as €20,000 at once, and there are only about three such orders. So somebody goes to the shelf and puts the part aside before the yes.",
     "cost": "Now and then a customer waits a day longer, and there are two ways to say yes that people must know.",
-    "whatFlips": "If half of all orders came from hospitals, or if the line were down all day, the two should share out the stock beforehand, and each sell only its own part.",
+    "whatFlips": "If a stop cost the firm only €100 an hour, it should stop. And if the line were down for days, the two should share out the stock beforehand, and each sell only its own part.",
     "runs": ["C", "C", "C"],
     "sources": [
       {

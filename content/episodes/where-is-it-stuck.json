@@ -3,7 +3,7 @@
   "unit": 9,
   "place": 4,
   "title": "Where is it stuck?",
-  "story": "An order now goes through six steps: it is saved, it is paid, the kitchen hears of it, a courier is booked, the customer gets a receipt, and the restaurant’s account is brought up to date. When a step is done, it starts the next. Six teams have built that, and each is proud of its step.\n\nA customer calls: “I have paid, and nothing has happened for an hour.” Support asks four teams. All four look into their logs, find the order and a line that says “done”, with the time to the millisecond. “So everything is done,” says Marek. “Except the dinner.”",
+  "story": "An order now goes through six steps: it is saved, it is paid, the kitchen hears of it, a courier is booked, the customer gets a receipt, and the restaurant’s account is brought up to date. When a step is done, it starts the next. Six teams have built that, and each is proud of its step.\n\nA customer calls: “I have paid, and nothing has happened for an hour.” Support calls one team after another. The first two look into their logs, find the order and a line that says “done”, with the time to the millisecond. The third team is at lunch. “So everything is done,” says Marek. “Except the dinner.”",
   "diagram": {
     "id": "one-order-many-hands",
     "step": 4
@@ -42,7 +42,7 @@
     "key": {
       "answer": "one-with-the-plan",
       "reason": "nobody-sees-all",
-      "why": "The order was lost between two steps. One was done, and the next never heard of it. So all four logs are right, and more words in them would be right too. No step took longer than a minute either: the one that is missing never began. What we lack is somebody who knows that after the fourth comes the fifth. One part that has the plan calls each step, writes down what is done, sees at once that nothing is happening, and knows what must be undone. With three steps that would have been too much. With six it is a relief, for support most of all.",
+      "why": "The order was lost between two steps. The payment was done, and the kitchen never heard of it. So both logs are right, and more words in them would be right too. No step took longer than a minute either: the one that is missing never began. What we lack is somebody who knows that after the second step comes the third. One part that has the plan calls each step, writes down what is done, sees at once that nothing is happening, and knows what must be undone. With three steps that would have been too much. With six it is a relief, for support most of all.",
       "runs": ["one-with-the-plan", "one-with-the-plan", "one-with-the-plan"]
     }
   },

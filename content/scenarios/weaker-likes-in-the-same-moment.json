@@ -3,7 +3,7 @@
   "card": "note",
   "note": "what-weaker-isolation-lets-through",
   "domain": "community",
-  "text": "Under a photo of the choir stands a number of hearts. Two people tap in the same moment. For each tap, the database gets one statement: add one to the number in this row. It is at its usual setting.",
+  "text": "Under a photo of the choir stands a number of hearts. Two people tap in the same moment. For each tap, the database gets one statement: add one to the number in this row. It is PostgreSQL, at its usual setting.",
   "choices": [
     {
       "id": "both-count",

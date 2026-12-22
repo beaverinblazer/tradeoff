@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 29,
   "domain": "energy",
-  "text": "A battery as large as a gym takes in cheap power and sells it when it is dear. One program tells it what to do, and a second one stands by. The first holds a lock that runs out after three seconds. About once a month a program stands still, for up to forty seconds. In March the other had long taken over when the first woke up and sent the order it had ready. That cost €6,000. If a program dies, the battery must have a new order within ten seconds. The battery has a small computer of its own.",
+  "text": "A battery as large as a gym takes in cheap power and sells it when it is dear. One program tells it what to do, and a second one stands by. The first holds a lock that runs out after three seconds. Now and then a program stands still, for up to forty seconds. Four times last year the other had long taken over when the first woke up and sent the order it had ready. Each time cost about €6,000. If a program dies, the battery must have a new order within ten seconds. The battery has a small computer of its own, and to change its program costs €40,000, once.",
   "reasons": [
     {
       "id": "battery-can-tell",
@@ -23,7 +23,7 @@
     "reason": "battery-can-tell",
     "decidedBy": ["for up to forty seconds", "must have a new order within ten seconds"],
     "why": "A limit of a minute would outlast the sleep. But if a program dies, the battery would wait a minute for its next order, and it may wait ten seconds. So the limit has to be shorter than the longest sleep, and one of them will wake up too late again. The battery can protect itself: each lock comes with a higher number, each order brings it along, and an order with a lower number than the last is refused.",
-    "cost": "The battery’s own program has to be changed, and every order must bring its number.",
+    "cost": "€40,000 for the battery’s own program, which two years without such an order pay back. And every order must bring its number.",
     "whatFlips": "If a wrong order cost a few cents, the lock alone would do.",
     "runs": ["C", "C", "C"],
     "sources": [

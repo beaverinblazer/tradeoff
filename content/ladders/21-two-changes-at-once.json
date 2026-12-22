@@ -15,9 +15,9 @@
       "youPay": "Now and then an order does its sum twice."
     },
     {
-      "change": "A video has made one dish famous. At lunch, dozens of orders for it arrive in the same second. The sum takes 2 milliseconds.",
+      "change": "A video has made one dish famous. At lunch, dozens of orders for it arrive in the same second. The sum takes 5 milliseconds.",
       "best": "B",
-      "why": "Now nearly every order would find the row changed, start again, and find it changed again. In a queue each does its sum once. At 2 milliseconds each, one row can serve up to 500 orders a second, and dozens are far below that.",
+      "why": "Now nearly every order would find the row changed, start again, and find it changed again. In a queue each does its sum once. At 5 milliseconds each, one row can serve up to 200 orders a second, and dozens are far below that.",
       "youPay": "The orders for this dish wait in line. And an order that holds two dishes can block another one."
     },
     {

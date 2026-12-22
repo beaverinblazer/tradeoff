@@ -22,7 +22,7 @@
     "answer": "C",
     "reason": "both-inside",
     "decidedBy": ["reads the last half minute again", "writes the sums back to the platform"],
-    "why": "The mistake comes in between two steps: the sum is written, but not yet how far the program has read. As both lie in the platform, it can save them together, and after a restart the program goes on exactly where the sums end. To remember 430 million numbers would work too, and would build again what the platform can do. That it is only a curve didn’t help Belgium.",
+    "why": "The mistake comes in between two steps: the sum is written, but not yet how far the program has read. As both lie in the platform, it can save them together, and after a restart the program goes on exactly where the sums end. To remember only the numbers of the last half minute would be enough, and that’s 150,000. But they’d have to be saved in one step with the sums, and that is just what the platform does already. That it is only a curve didn’t help Belgium.",
     "cost": "It holds only as far as the platform reaches. And the sums appear a little later, when a group of them is finished.",
     "whatFlips": "If the program itself called the banks to stop the cards, that call would lie outside, and would need a key.",
     "runs": ["C", "C", "C"],

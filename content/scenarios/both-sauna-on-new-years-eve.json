@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 21,
   "domain": "stays",
-  "text": "A holiday village has twelve saunas. A family books one for a full hour: in the app, at the desk or on the tablet by the door. The program looks through the evening’s bookings, and if it finds none for that sauna and that hour, it adds one. On New Year’s Eve two families in towels stood in front of sauna 7. Most people look at the evening for some minutes before they choose. The desk would like nobody else to get into an evening while somebody is choosing.",
+  "text": "A holiday village has twelve saunas. A family books one for a full hour: in the app, at the desk or on the tablet by the door. The program looks through the evening’s bookings, and if it finds none for that sauna and that hour, it adds one. On New Year’s Eve two families in towels stood in front of sauna 7. Since then the evening is closed for everybody else while a family chooses, and no sauna has been given twice. Choosing takes four minutes on average. Between four and six, about sixty families want to book.",
   "reasons": [
     {
       "id": "one-of-each",
@@ -22,7 +22,7 @@
     "answer": "A",
     "reason": "one-of-each",
     "decidedBy": ["for a full hour", "if it finds none for that sauna and that hour"],
-    "why": "The program reads a whole evening, but the rule is small: this sauna and this hour, once. The database can promise that by itself, whichever of the three ways a booking comes in. People can look as long as they like. If two press in the same second, one of them reads “just taken”. To close the evening while somebody chooses would stop two families, and all the others too.",
+    "why": "The program reads a whole evening, but the rule is small: this sauna and this hour, once. The database can promise that by itself, whichever of the three ways a booking comes in. To close the evening keeps the rule too. But sixty families at four minutes each need 240 minutes, and from four to six there are 120. To begin again whenever the evening has changed is no better, for in four minutes two others have booked. This way people can look as long as they like. If two press in the same second, one reads “just taken”.",
     "cost": "Whoever is second learns it only after pressing, and has to choose again.",
     "whatFlips": "If a family could book any stretch of time, from 18:10 to 19:40, two bookings could overlap without being equal, and one unique value would no longer be enough.",
     "runs": ["A", "A", "A"],

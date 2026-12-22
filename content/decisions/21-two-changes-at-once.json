@@ -137,7 +137,8 @@
   "keepInMind": [
     "Reading fresh data doesn’t help by itself. Between your read and your save, somebody else can save too.",
     "“We use transactions” is not an answer yet. At their usual setting, many databases let two transactions read the same number and both save.",
-    "Whichever you choose, somebody will be refused, wait or start again. Decide what the person sees then."
+    "Whichever you choose, somebody will be refused, wait or start again. Decide what the person sees then.",
+    "Serializable keeps a rule only if every program that changes the rows uses it. One old program at the usual setting is a hole."
   ],
   "lens": {
     "questions": [
@@ -170,6 +171,10 @@
     {
       "source": "rfc-9110",
       "for": "A change that is made only if the version is still the one that was read"
+    },
+    {
+      "source": "postgres-applevel-consistency",
+      "for": "Serializable protects the data only if all that write use it"
     }
   ],
   "ddia": [8]

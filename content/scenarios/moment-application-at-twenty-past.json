@@ -3,7 +3,7 @@
   "card": "note",
   "note": "reading-from-one-moment",
   "domain": "public",
-  "text": "A backup of an agency’s database runs from 2:00 to 3:00. At 2:20 somebody sends in an application, and at 2:40 changes it. At 2:50 the backup reads the table of applications. At noon the disk breaks, and the backup is brought back.",
+  "text": "Every night an agency exports its PostgreSQL database, table by table, in one single transaction at “repeatable read”. Tonight that runs from 2:00 to 3:00. At 2:20 somebody sends in an application, and at 2:40 changes it. At 2:50 the export reads the table of applications. At noon the disk breaks, and the export is all there is.",
   "choices": [
     {
       "id": "not-there-at-all",
@@ -24,7 +24,7 @@
   ],
   "key": {
     "answer": "not-there-at-all",
-    "why": "The backup shows the moment at which it began, 2:00, and at that moment there was no application. When the table is read makes no difference. That is good, for all tables fit together. It also means that a backup is as old as its beginning, not its end.",
+    "why": "The export shows the moment at which it began, 2:00, and at that moment there was no application. When the table is read makes no difference. That is good, for all tables fit together. It also means that such an export is as old as its beginning. A copy of the database’s files is different: it is good only from its end on.",
     "runs": ["not-there-at-all", "not-there-at-all", "not-there-at-all"],
     "sources": [
       {
@@ -34,6 +34,10 @@
       {
         "source": "postgres-transaction-isolation",
         "for": "Later questions of the same transaction don’t see what was changed after it began"
+      },
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy of the files can’t be brought back to a time at which it was still being made"
       }
     ]
   }

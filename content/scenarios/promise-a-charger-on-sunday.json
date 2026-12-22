@@ -4,7 +4,7 @@
   "decision": 49,
   "domain": "energy",
   "option": "A",
-  "text": "Drivers can book one of 3,000 car chargers for the evening. Before every yes, the site looks into one list that is kept in one place. Since it does so, no charger has been promised to two drivers. On Sunday afternoon the machine with the list was repaired, which took fifty minutes. The chargers were all in order, and half of them were free.",
+  "text": "Drivers can book one of 3,000 car chargers for the evening. Before every yes, the site looks into one list that is kept in one place. Since it does so, no charger has been promised to two drivers. On Sunday afternoon, drivers stood beside free chargers, and for fifty minutes the site answered “Please try again later”. On the first floor of the firm, somebody was changing a part in one machine.",
   "choices": [
     {
       "id": "goes-on-without",
@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "goes-on-without",
-    "why": "If only one place may say yes, there is no yes without it. For fifty minutes nobody could book, although 1,500 chargers stood there free. That’s the other side of “never twice”. The firm could say: during such an hour we say yes all the same, and whoever finds the charger taken gets the next one and a free charge. It would then have to apologise now and then.",
+    "why": "If only one place may say yes, there is no yes without it. The list was in the machine on the first floor, and for fifty minutes nobody could book, although chargers stood there free. That’s the other side of “never twice”. The firm could say: during such an hour we say yes all the same, and whoever finds the charger taken gets the next one and a free charge. It would then have to apologise now and then.",
     "runs": ["goes-on-without", "goes-on-without", "goes-on-without"],
     "sources": [
       {

@@ -12,7 +12,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The friends are rare, so it looks enough to notice them when saving. But then the second band is closed already, and beginning again doesn’t open it. To mark the ticket first, in one step, stops the friends. It also stops the hundred guests whose machine jams: their ticket is used, and they have no band. If the gate holds the ticket’s row while the band is closed, the second gate waits two seconds and reads “used”. After a jam the row is let go, and the ticket is as good as before. Nobody else waits, for each ticket has a row of its own.",
+    "why": "The friends are rare, so it looks enough to notice them when saving. But then the second band is closed already, and beginning again doesn’t open it. To mark the ticket first, in one step, stops the friends. It also stops the hundred guests whose machine jams: their ticket is used, and they have no band. If the gate holds the ticket’s row while the band is closed, the second gate waits two seconds and reads “used”. After a jam the row is let go, and the ticket is as good as before. Nobody else waits, for each ticket has a row of its own. A row may be held here, because the machine always ends after two seconds, and there are never more than twenty.",
     "cost": "Each gate keeps a connection to the database open while its machine works. And if it breaks off right after closing the band, the ticket still counts as unused.",
     "whatFlips": "If a person had to put the band on and press a button, a row could be held for minutes, and nobody should do that.",
     "accepted": [

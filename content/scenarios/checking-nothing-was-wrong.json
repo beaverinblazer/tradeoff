@@ -3,7 +3,7 @@
   "card": "note",
   "note": "checking-at-the-end",
   "domain": "payments",
-  "text": "At “serializable”, a payment is thrown out. A programmer spends a day on it: which other change was in the way? In the end it’s clear that the two hadn’t touched the same shop, and that both would have been fine in any order. “So the database has a bug,” says the programmer.",
+  "text": "In PostgreSQL, at “serializable”, a payment is thrown out. A programmer spends a day on it: which other change was in the way? In the end it’s clear that the two hadn’t touched the same shop, and that both would have been fine in any order. “So the database has a bug,” says the programmer.",
   "choices": [
     {
       "id": "to-be-on-the-safe-side",

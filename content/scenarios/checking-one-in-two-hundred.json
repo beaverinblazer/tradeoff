@@ -3,7 +3,7 @@
   "card": "note",
   "note": "checking-at-the-end",
   "domain": "community",
-  "text": "A club app has 300 changes a second, each of 20 milliseconds. At “serializable”, one in 200 is thrown out and runs again. Somebody on the team is worried: “We do everything twice!” The proposal is to go back to holding rows, in which each change waits 3 milliseconds on average.",
+  "text": "A club app has 300 changes a second, each of 20 milliseconds. In PostgreSQL, at “serializable”, one in 200 is thrown out and runs again. Somebody on the team is worried: “We do everything twice!” The proposal is to go back to holding rows, in which each change waits 3 milliseconds on average.",
   "choices": [
     {
       "id": "tenth-of-a-millisecond",

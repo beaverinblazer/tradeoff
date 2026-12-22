@@ -3,7 +3,7 @@
   "card": "note",
   "note": "what-weaker-isolation-lets-through",
   "domain": "payments",
-  "text": "At the usual setting, a program adds up all accounts in two questions: first the names from A to M, then from N to Z. Together they should make €80 million. Between the two, €50,000 go from Zeta Ltd to Berta Ltd.",
+  "text": "In PostgreSQL, at the usual setting, a program adds up all accounts in two questions: first the names from A to M, then from N to Z. Together they should make €80 million. Between the two, €50,000 go from Zeta Ltd to Berta Ltd.",
   "choices": [
     {
       "id": "too-little",

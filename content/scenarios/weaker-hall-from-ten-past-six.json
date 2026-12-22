@@ -3,7 +3,7 @@
   "card": "note",
   "note": "what-weaker-isolation-lets-through",
   "domain": "events",
-  "text": "A hall is let by the minute. The program looks if any booking overlaps, and if none does, adds its own. Two people press in the same second: one wants 18:10 to 19:40, the other 19:00 to 21:00. The database is at “repeatable read”.",
+  "text": "A hall is let by the minute. The program looks if any booking overlaps, and if none does, adds its own. Two people press in the same second: one wants 18:10 to 19:40, the other 19:00 to 21:00. The database is PostgreSQL, at “repeatable read”.",
   "choices": [
     {
       "id": "both-get-it",
@@ -24,7 +24,7 @@
   ],
   "key": {
     "answer": "both-get-it",
-    "why": "Each sees the evening as it was when it began, and it was empty. Each adds a row of its own, so they don’t meet on any row, and nothing fails. The unchanging picture is just what hides the other booking. At “serializable” the database would throw one of them out.",
+    "why": "Each sees the evening as it was when it began, and it was empty. Each adds a row of its own, so they don’t meet on any row, and nothing fails. The unchanging picture is just what hides the other booking. At “serializable” the database would throw one of them out. It can also be given a rule that refuses overlapping times.",
     "runs": ["both-get-it", "both-get-it", "both-get-it"],
     "sources": [
       {
@@ -34,6 +34,10 @@
       {
         "source": "postgres-transaction-isolation",
         "for": "What only serializable rules out"
+      },
+      {
+        "source": "postgres-constraints",
+        "for": "A rule that refuses rows which overlap"
       }
     ]
   }

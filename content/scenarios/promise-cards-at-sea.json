@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 49,
   "domain": "payments",
-  "text": "A ferry is at sea for three hours, without a line to any bank. Only the bank can say if a card is good. On trips when the bar took cards all the same and sent the payments from the port, one in 250 was refused afterwards. A trip has about 400 of them, €14 each. On trips when the bar took only cash, it sold for €3,300 instead of €5,600. Guests may leave the ship as soon as it is in port, and nobody can find them again.",
+  "text": "A ferry is at sea for three hours, without a line to any bank. Only the bank can say if a card is good. Last year the bar took cards all the same on 700 trips, and sent the payments from the port. Some were refused, €15,700 in all, and nobody will ever pay that back, says the treasurer. On such a trip the bar sells for €5,600. On trips when it took only cash, it was €3,300. Guests may leave the ship as soon as it is in port, and nobody can find them again.",
   "reasons": [
     {
       "id": "small-loss",
@@ -21,8 +21,8 @@
   "key": {
     "answer": "C",
     "reason": "small-loss",
-    "decidedBy": ["one in 250 was refused afterwards", "it sold for €3,300 instead of €5,600"],
-    "why": "Of 400 payments one or two are refused, at €14 each: about €22 a trip. To avoid that, the bar would give up €2,300. Nobody will bring back the €22, and nobody has to: here, to make it good means that the bar carries the loss itself. To wait for the port helps only as long as the guests are still there, and they leave at once.",
+    "decidedBy": ["€15,700 in all", "On trips when it took only cash, it was €3,300"],
+    "why": "€15,700 on 700 trips are about €22 a trip. To avoid that, the bar would give up €2,300 a trip, more than a million and a half a year. Nobody will bring back the €22, and nobody has to: here, to make it good means that the bar carries the loss itself. To wait for the port helps only as long as the guests are still there, and they leave at once.",
     "cost": "About €22 a trip, and a rule for how much one card may buy.",
     "whatFlips": "If the ship also sold watches for €2,000, one bad card would cost more than a whole evening of cash. Those should wait for the bank.",
     "runs": ["C", "C", "C"],

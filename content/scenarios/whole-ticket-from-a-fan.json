@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 22,
   "domain": "events",
-  "text": "A site lets fans sell concert tickets to each other. For each sale it holds the buyer’s money at the bank, cancels the old ticket, has the organiser make a new one, takes the money and pays the seller. Held money can be let go for seven days. A new ticket can’t be cancelled. The organiser’s system is down for an hour every week and says no to one sale in fifty. The site’s own three programs are looked after by two people, who would like to have as few parts as possible. A hundred times a day a fan writes: “Where is my ticket?”",
+  "text": "A site lets fans sell concert tickets to each other. For each sale it holds the buyer’s money at the bank, cancels the old ticket, has the organiser make a new one, takes the money and pays the seller. Held money can be let go for seven days. A cancelled ticket can be made good again, as long as there is no new one. A new ticket can’t be cancelled. The organiser’s system is down for an hour every week and says no to one sale in fifty. The site’s own three programs are looked after by two people, who would like to have as few parts as possible. A hundred times a day a fan writes: “Where is my ticket?”",
   "constraints": [
     "A new ticket can’t be cancelled",
     "down for an hour every week",
@@ -13,7 +13,7 @@
   "key": {
     "answer": "C",
     "why": "The bank and the organiser are other companies. They won’t come into our database, and they won’t hold anything open for us. So it has to be a row of steps, and what to do next depends on how far it got. Before the new ticket is made, everything can be taken back. After it, nothing can, and the rest must be tried until it works. One part that knows this, and writes down each step, also answers the hundred fans. As the three programs belong to the same two people, it can live in one of them.",
-    "cost": "That part must be built well: it has to go on after a crash where it had stopped. And buyers read “paid” some time before they have a ticket.",
+    "cost": "That part must be built well: it has to go on after a crash where it had stopped. And buyers read “your money is held” some time before they have a ticket.",
     "whatFlips": "If the site only passed on the buyer’s name, with no money in between, two steps would be left, and the first could start the second.",
     "runs": ["C", "C", "C"],
     "sources": [

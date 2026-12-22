@@ -3,7 +3,7 @@
   "card": "note",
   "note": "waiting-for-each-other",
   "domain": "energy",
-  "text": "An old database works by holding everything that is read or written until the end, at its strictest setting. A new report reads all 300,000 contracts in one transaction, which takes four minutes. “It only reads,” says its author, “so it won’t disturb anybody.” On an ordinary morning, 50 contracts a minute are changed.",
+  "text": "An old database works by holding everything that is read or written until the end, at its strictest setting. A new report reads all 300,000 contracts in one transaction, which takes four minutes. It begins with the newest ones, and nearly all changes are made to those. “It only reads,” says its author, “so it won’t disturb anybody.” On an ordinary morning, 50 contracts a minute are changed.",
   "choices": [
     {
       "id": "changes-pile-up",
@@ -24,7 +24,7 @@
   ],
   "key": {
     "answer": "changes-pile-up",
-    "why": "Here a reader keeps others from changing what it has read, until it is done. In four minutes that’s nearly every contract. 50 a minute for four minutes: up to 200 changes stand in line. The sum will be right for it. In a database that keeps old versions, the author would have been right.",
+    "why": "Here a reader keeps others from changing what it has read, until it is done. The newest contracts are read in the first seconds, and stay held for four minutes. At 50 changes a minute, about 200 stand in line by then. The sum will be right for it. In a database that keeps old versions, the author would have been right.",
     "runs": ["changes-pile-up", "changes-pile-up", "changes-pile-up"],
     "sources": [
       {

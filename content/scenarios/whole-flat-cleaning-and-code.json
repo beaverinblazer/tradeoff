@@ -35,6 +35,16 @@
         "source": "azure-saga",
         "for": "Steps that are finished one by one, and undone by further steps if a later one fails"
       }
+    ],
+    "accepted": [
+      {
+        "answer": "C",
+        "reason": "somebody-leads",
+        "decidedBy": ["The cleaning plan is full about once a week"],
+        "why": "With one part that leads, support can always say how far a booking is, and the way back is in one place.",
+        "cost": "A fourth service to build and to run, for three steps and one no a week.",
+        "whatFlips": "If nobody wants to own the fourth service, each step should start the next."
+      }
     ]
   }
 }

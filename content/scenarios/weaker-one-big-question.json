@@ -3,7 +3,7 @@
   "card": "note",
   "note": "what-weaker-isolation-lets-through",
   "domain": "energy",
-  "text": "One single question adds up the use of 900,000 meters and takes two minutes. Readings come in all the while. The database is at its usual setting. A colleague wants a stricter one for this report, “or it mixes old numbers with new ones”.",
+  "text": "One single question adds up the use of 900,000 meters and takes two minutes. Readings come in all the while. The database is PostgreSQL, at its usual setting. A colleague wants a stricter one for this report, “or it mixes old numbers with new ones”.",
   "choices": [
     {
       "id": "already-one-moment",

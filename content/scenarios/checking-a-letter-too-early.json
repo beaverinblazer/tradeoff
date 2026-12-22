@@ -3,7 +3,7 @@
   "card": "note",
   "note": "checking-at-the-end",
   "domain": "public",
-  "text": "At “serializable”, a program of the tax office reads all payments of a citizen, works out what is still owed, and sends an email with the sum. Then it saves that the email was sent. At that moment the database says: thrown out, please run again.",
+  "text": "In PostgreSQL, at “serializable”, a program of the tax office reads all payments of a citizen, works out what is still owed, and sends an email with the sum. Then it saves that the email was sent. At that moment the database says: thrown out, please run again.",
   "choices": [
     {
       "id": "may-never-have-been-true",

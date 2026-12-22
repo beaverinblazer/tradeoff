@@ -8,7 +8,7 @@
   "newFact": "On Friday the offer will be on television. For some minutes, 600 people a second will press.",
   "key": {
     "answer": "same",
-    "why": "600 times half a millisecond is 300 milliseconds. So the row is busy for less than a third of each second, and hardly anybody has to wait. Fifteen times as many people sounds like a new design, but the rule is still one number in one row. At about 2,000 a second it would be time to think again.",
+    "why": "600 times half a millisecond is 300 milliseconds. So the row is busy for less than a third of each second, and hardly anybody has to wait. Fifteen times as many people sounds like a new design, but the rule is still one number in one row. At 2,000 a second the row would be busy all the time, and well before that one should think again.",
     "runs": ["same", "same", "same"],
     "sources": [
       {

@@ -99,7 +99,7 @@
   ],
   "whatFlips": [
     "A pause that is longer than the time limit breaks a lock, whatever the limit is.",
-    "A target that takes everything rules the rising number out. Then the repeat itself must be made harmless.",
+    "A target that takes everything rules the rising number out. Then make the repeat itself harmless, or save the record first and act after.",
     "A result that becomes one row moves a lock to a rule in the database."
   ],
   "confusedWith": [
@@ -115,7 +115,8 @@
   "keepInMind": [
     "A worker can’t feel that it has slept. To check the lock again just before writing makes the gap smaller and doesn’t close it.",
     "The known quarrel is about Redlock, one way to build such a lock over several machines, and not about this choice. Redis’s own page now advises a rising number where correctness counts (2026).",
-    "A longer time limit has a price too: if the worker dies, nobody starts before it is over."
+    "A longer time limit has a price too: if the worker dies, nobody starts before it is over.",
+    "If the target can’t refuse anything, save the record first and act after. Then nothing goes out twice. But if the worker dies in between, nothing goes out at all, and a person has to look."
   ],
   "lens": {
     "questions": [

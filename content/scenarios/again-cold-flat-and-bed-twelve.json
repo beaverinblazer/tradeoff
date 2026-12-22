@@ -1,0 +1,44 @@
+{
+  "id": "again-cold-flat-and-bed-twelve",
+  "card": "compare",
+  "decision": 23,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "A phone tells the heating of a flat: “19 degrees”. The line is down, so the phone goes on trying. Twenty minutes later somebody at home turns the knob to 22. Then the line is back, and in the evening the flat is cold."
+    },
+    {
+      "domain": "clinics",
+      "text": "A doctor’s tablet sends: “Bed 12: no potassium.” It gets no answer, and then its battery is empty. At night another doctor writes: “Bed 12: potassium, 20 a day.” In the morning the tablet is charged again, and the record says “none”."
+    }
+  ],
+  "choices": [
+    {
+      "id": "older-wins",
+      "text": "An old message arrives after a newer one and takes its place"
+    },
+    {
+      "id": "adds-twice",
+      "text": "Each message adds something, so a second one adds it twice"
+    },
+    {
+      "id": "repeat-or-wish",
+      "text": "Nobody can tell a repeat from a second wish that looks the same"
+    },
+    {
+      "id": "nobody-sees-it",
+      "text": "A machine carries it out, and no person sees it first"
+    }
+  ],
+  "key": {
+    "answer": "older-wins",
+    "why": "Both messages say how things should be, so the same one can come twice and change nothing. But that holds only as long as nobody has said something newer in between. The heating goes back to 19, and the record to “none”. So send a number or the time of the wish along, and refuse whatever is older than what is there. Nothing is added up here. And only the heating acts without a person.",
+    "runs": ["older-wins", "older-wins", "older-wins"],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "A repeat can arrive late, after somebody else has changed the same thing"
+      }
+    ]
+  }
+}

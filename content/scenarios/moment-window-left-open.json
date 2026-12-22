@@ -3,7 +3,7 @@
   "card": "note",
   "note": "reading-from-one-moment",
   "domain": "platform",
-  "text": "On Friday at six, a programmer opens a transaction at “repeatable read”, looks at one row, and goes home with the window open. In a busy table, 500 rows a second are changed, about 1 KB each. On Monday at six in the morning, 60 hours later, somebody looks at the disk.",
+  "text": "On Friday at six, a programmer opens a transaction in PostgreSQL, at “repeatable read”, looks at one row, and goes home with the window open. In a busy table, 500 rows a second are changed, about 1 KB each. On Monday at six in the morning, 60 hours later, somebody looks at the disk.",
   "choices": [
     {
       "id": "hundred-gigabytes",
