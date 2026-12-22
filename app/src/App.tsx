@@ -12,10 +12,11 @@ import { Notices } from './progress/Notices';
 import { Privacy } from './progress/Privacy';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
-import { detailFromHash, routeFromHash, titleFromHash } from './routes';
+import { detailFromHash, routeFromHash, titleFromHash, titled } from './routes';
 import { DefendScreen } from './sessions/DefendScreen';
 import { SessionScreen } from './sessions/SessionScreen';
 import { Sessions } from './sessions/Sessions';
+import { Missing } from './title';
 
 interface ScreenProps {
   store: ProgressStore;
@@ -116,7 +117,8 @@ export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
     scrollTo(0, 0);
   });
   const hash = useHash(startAtTop);
-  const title = titleFromHash(hash);
+  const [missing, setMissing] = useState<string>();
+  const title = missing === undefined ? titleFromHash(hash) : titled(missing);
   // Before the focus moves to the new screen.
   useLayoutEffect(() => {
     document.title = title;
@@ -143,7 +145,9 @@ export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
       </header>
       <main class="screen" ref={main} tabIndex={-1}>
         <Notices store={store} onBackup={route === 'backup'} />
-        <Screen store={store} content={content} detail={detailFromHash(hash)} />
+        <Missing.Provider value={setMissing}>
+          <Screen store={store} content={content} detail={detailFromHash(hash)} />
+        </Missing.Provider>
       </main>
       <footer class="foot">
         <a href="#/privacy" {...(route === 'privacy' ? { 'aria-current': 'page' } : {})}>

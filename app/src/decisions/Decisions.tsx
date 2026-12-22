@@ -5,6 +5,7 @@ import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import type { LocalDay } from '../schedule/days.ts';
 import type { History } from '../schedule/history.ts';
+import { useMissing } from '../title.ts';
 import { DecisionPage } from './DecisionPage.tsx';
 import { type Listed, standingOf } from './standing.ts';
 import './decisions.css';
@@ -86,6 +87,19 @@ function List({ course, listed }: { course: Content['course']; listed: readonly 
   );
 }
 
+function Unknown() {
+  useMissing('No such decision');
+  return (
+    <>
+      <p class="back">
+        <a href="#/decisions">All decisions</a>
+      </p>
+      <h1>No such decision</h1>
+      <p>The address names a decision that is not in the list.</p>
+    </>
+  );
+}
+
 /** The list of all decisions by unit, or the page of one. */
 export function DecisionsView({ content, history, today, detail }: DecisionsProps) {
   const standing = standingOf(content, history, today);
@@ -102,15 +116,7 @@ export function DecisionsView({ content, history, today, detail }: DecisionsProp
   const one = listed.find(({ decision }) => String(decision.number) === detail);
   if (one) return <DecisionPage one={one} standing={standing} library={content} />;
   // A control is answered for in the same words as a number that no decision has.
-  return (
-    <>
-      <p class="back">
-        <a href="#/decisions">All decisions</a>
-      </p>
-      <h1>No such decision</h1>
-      <p>The address names a decision that is not in the list.</p>
-    </>
-  );
+  return <Unknown />;
 }
 
 export function Decisions({

@@ -58,7 +58,8 @@ Entries are only ever added; nothing changes or deletes one. With `./tradeoff de
 <http://localhost:5173/preview/progress.html> has buttons that record made-up answers, damage an
 entry or pretend a newer version saved the log.
 
-`app/src/routes.ts` has every address and its title; a new screen gets both there, and its line in
+`app/src/routes.ts` has every address and its title (a screen that finds nothing there names the tab itself, with
+`useMissing` in `app/src/title.ts`); a new screen gets both there, and its line in
 `IS_BUSY` in `app/src/offline/updates.ts`.
 
 `app/src/diagram/` draws a diagram from its content at a step. With `./tradeoff dev` running,

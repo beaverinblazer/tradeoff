@@ -63,6 +63,44 @@ describe('the title', () => {
   });
 });
 
+describe('the title of what isn’t there', () => {
+  const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
+  const goes = async (to: string, title: string) => {
+    location.hash = to;
+    await waitFor(() => {
+      expect(document.title).toBe(`${title} · Tradeoff`);
+    });
+  };
+
+  it('names no session or decision, and the next screen has its own again', async () => {
+    vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
+    const ready = new ProgressStore();
+    ready.state = { ...ready.state, ready: true };
+    location.hash = '#/decisions/999';
+    render(<App store={ready} content={Promise.resolve(course)} />);
+    await goes('#/decisions/999', 'No such decision');
+    expect(heading()).toBe('No such decision');
+    await goes('#/decisions/1', 'Decision 1');
+    await goes('#/decisions/998', 'No such decision');
+    await goes('#/session/999', 'No such AI session');
+    await goes('#/backup', 'Back up');
+    ready.close();
+  });
+
+  it('is the same for a decision that is kept for the closing unit, so it gives nothing away', async () => {
+    vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
+    const closing = course.course.units.find(({ kind }) => kind === 'closing')?.number;
+    const kept = course.decisions.find(({ unit }) => unit === closing)?.number;
+    expect(kept).toBeDefined();
+    const ready = new ProgressStore();
+    ready.state = { ...ready.state, ready: true };
+    location.hash = `#/decisions/${kept}`;
+    render(<App store={ready} content={Promise.resolve(course)} />);
+    await goes(`#/decisions/${kept}`, 'No such decision');
+    ready.close();
+  });
+});
+
 describe('an address that nothing is at', () => {
   it('says so, and leads to Today', () => {
     location.hash = '#/foo';

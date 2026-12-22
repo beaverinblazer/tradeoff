@@ -41,6 +41,8 @@ const NAMES: Record<Route, string> = {
   unknown: 'No such page',
 };
 
+export const titled = (name: string) => `${name} · Tradeoff`;
+
 /** What the tab, the history and a screen reader call the screen a hash names. */
 export function titleFromHash(hash: string): string {
   const route = routeFromHash(hash);
@@ -53,7 +55,7 @@ export function titleFromHash(hash: string): string {
         : route === 'test' && isTestName(detail)
           ? `The ${detail} test`
           : NAMES[route];
-  return `${name} · Tradeoff`;
+  return titled(name);
 }
 
 /** An address beside the app's own page, for which the site answers with that page: "/foo". */

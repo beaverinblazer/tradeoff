@@ -17,6 +17,7 @@ import {
   sessionsOnce,
 } from '../schedule/history.ts';
 import { waitingSessions } from '../schedule/sessions.ts';
+import { useMissing } from '../title.ts';
 import type { CodeResult, Expected } from './code.ts';
 import { type SessionCourse, decisionsOf } from './course.ts';
 import { HandOff } from './HandOff.tsx';
@@ -50,13 +51,17 @@ const Elsewhere = ({ says }: { says: string }) => (
   </>
 );
 
+function Unknown() {
+  useMissing('No such AI session');
+  return <Elsewhere says="There is no such session." />;
+}
+
 /** Another session is another screen: nothing of the last one stays. */
 export function SessionScreen({ number, course, store }: SessionScreenProps) {
   const { ready, history: saved } = useProgress(store);
   const deck = useMemo(() => deckOf(course), [course]);
   const session = course.sessions.find((one) => one.number === number);
-  const unknown = <Elsewhere says="There is no such session." />;
-  if (!session) return unknown;
+  if (!session) return <Unknown />;
   const isClosing = deck.episodes.some(({ id, closing }) => closing && id === session.after);
   if (!ready) {
     return (
@@ -73,7 +78,7 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
   const isWaiting = waitingSessions(deck, history).some((one) => one.number === number);
   if (done.length === 0 && !isWaiting) {
     // Before the final test, not even a title tells what the closing unit is about.
-    if (isClosing && !isFinalTestOver(deck, saved, today)) return unknown;
+    if (isClosing && !isFinalTestOver(deck, saved, today)) return <Unknown />;
     const after = course.episodes.find(({ id }) => id === session.after);
     return <Elsewhere says={`This session comes after the episode “${after?.title ?? ''}”.`} />;
   }
