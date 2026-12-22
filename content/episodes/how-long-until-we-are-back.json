@@ -1,0 +1,42 @@
+{
+  "id": "how-long-until-we-are-back",
+  "unit": 13,
+  "place": 6,
+  "title": "How long until we are back?",
+  "story": "After the cafés came the large ones: eighty groups of restaurants, each with a database of its own. The eighty-first would like to sign, but it has a question first. “If you lose everything of ours, and only ours, how long until we have it back?”\n\n“We won’t lose it,” says Marek. That isn’t what they asked. Liis looks for a company that had to find out.",
+  "diagram": {
+    "id": "too-much-for-one",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Atlassian, 5 April 2022. More than 200,000 customers plan their work and write their documents with the company’s programs. On a Tuesday morning, 775 of them can’t get to anything any more, one after the other, within 23 minutes. For everybody else all is well, also for those whose data lies on the same machines. No alarm goes off. The first to report it is a customer. The cause is found within the hour after that, and still the last of the 775 have to wait until 18 April. What happened?",
+    "choices": [
+      {
+        "id": "wrong-numbers",
+        "text": "A script that should have removed one old app from them was given the numbers of their whole sites"
+      },
+      {
+        "id": "broken-storage",
+        "text": "The storage under their data broke, and the newest backups turned out to be damaged too"
+      },
+      {
+        "id": "strangers",
+        "text": "Strangers had got hold of a key, and deleted one customer after another with it"
+      },
+      {
+        "id": "new-version",
+        "text": "A new version could not read the data of these customers, and had to be taken back for each of them"
+      }
+    ],
+    "key": {
+      "answer": "wrong-numbers",
+      "why": "The script had been read by a second person, and it had worked for 30 customers. But then the list held the numbers of whole sites, not of the small app, and the program that deletes takes both, without asking. For the watching machines it was ordinary work, so they kept quiet. It was no attack, and the backups were good: hardly anybody lost more than five minutes. Why two weeks, then? The data of one customer lay among that of many others, in many stores. To turn a whole store back was practised, and so was one customer. Hundreds at once were not. The first way had about 70 steps for each batch."
+    },
+    "postmortem": "atlassian-2022"
+  },
+  "ladder": {
+    "decision": 60,
+    "steps": [3, 4]
+  }
+}

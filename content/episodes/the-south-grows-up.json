@@ -1,0 +1,53 @@
+{
+  "id": "the-south-grows-up",
+  "unit": 13,
+  "place": 1,
+  "title": "The south grows up",
+  "story": "Johannesburg began the way Tallinn did: one database, and everything in it. That was right for a while. Now the south has 300,000 orders a day, and at lunch its database takes 13,800 changes a second. The machine can take 15,000.\n\n“The next larger one takes 20,000,” says Marek. “We could have it on Thursday.” At the speed of the south, that would be enough for half a year. Liis has asked what all these changes are, and has put the numbers on the picture.",
+  "diagram": {
+    "id": "too-much-for-one",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we do in the south?",
+    "choices": [
+      {
+        "id": "larger-machine",
+        "text": "Buy the next larger machine"
+      },
+      {
+        "id": "positions-out",
+        "text": "Give the couriers’ positions a store of their own"
+      },
+      {
+        "id": "cut-everything",
+        "text": "Cut all the tables into pieces, and spread them over several machines"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "nearly-all-and-alone",
+        "text": "They are nearly all of the changes, and no page reads them together with the rest"
+      },
+      {
+        "id": "thursday",
+        "text": "It is done by Thursday, and nothing in the program has to change"
+      },
+      {
+        "id": "will-grow",
+        "text": "The south will go on growing, so in the end no single machine will do"
+      }
+    ],
+    "key": {
+      "answer": "positions-out",
+      "reason": "nearly-all-and-alone",
+      "why": "12,000 of the 13,800 changes are dots on a map. Without them, the database has 1,800 a second to do, and room for more than two years. Nothing gets harder, since no page ever put a dot beside an order. The positions don’t need such a careful store either: only the newest counts, and a second later there is a newer one. The larger machine would be here on Thursday and full in half a year, mostly of dots. And it is true that the south goes on growing. But to cut everything up is months of work, and after that a price on every day.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 19,
+    "steps": [1, 2]
+  }
+}

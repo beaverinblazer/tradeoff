@@ -1,0 +1,54 @@
+{
+  "id": "a-fifth-of-everything",
+  "unit": 13,
+  "place": 4,
+  "title": "A fifth of everything",
+  "story": "Do you remember the pizza chain with twelve places? It has bought two other chains, and now it runs all its places under one account. For our split, that is one restaurant. A very hungry one: it makes a fifth of all northern orders.\n\nWe have sixteen machines, and each takes 2,000 changes a second. Together they have 14,000 to do at lunch. Fifteen of them are fine. The sixteenth is glowing. “Now we know in which drawer the pizza is,” says Marek.",
+  "diagram": {
+    "id": "too-much-for-one",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we do with this one customer?",
+    "choices": [
+      {
+        "id": "split-once-more",
+        "text": "Split its orders once more, by the place that cooks them"
+      },
+      {
+        "id": "own-machine",
+        "text": "Give it a machine of its own, like the other sixteen"
+      },
+      {
+        "id": "all-by-chance",
+        "text": "Spread everybody’s orders by chance"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "too-much-for-one",
+        "text": "It has more to do than one of our machines can take"
+      },
+      {
+        "id": "others-in-peace",
+        "text": "Then the others on its machine are left in peace"
+      },
+      {
+        "id": "no-surprise",
+        "text": "Then no customer can ever surprise us like this again"
+      }
+    ],
+    "key": {
+      "answer": "split-once-more",
+      "reason": "too-much-for-one",
+      "why": "A fifth of 14,000 is 2,800, and a machine takes 2,000. So a machine of its own would glow just the same, only alone. The others would be left in peace, that is true, but the pizza would still be late. If its orders are split once more, by place, each kitchen still finds its own on one machine. Only the chain’s head office has to gather them, and it does that once a month. To spread everybody by chance would help too. But then 34,000 kitchens would have to ask all the machines, because of one customer.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 20,
+    "steps": [2, 3, 4, 5]
+  },
+  "notes": ["one-record-everybody-changes"]
+}

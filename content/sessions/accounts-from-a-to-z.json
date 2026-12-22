@@ -1,0 +1,43 @@
+{
+  "id": "accounts-from-a-to-z",
+  "number": 28,
+  "kind": "challenge-drill",
+  "title": "Accounts from A to Z, and two more",
+  "version": 1,
+  "unit": 13,
+  "after": "a-fifth-of-everything",
+  "decisions": [20, 19],
+  "persona": "You are three people, one after the other, each from another company and proud of a new design. All three are full of energy and like short answers. They are honest: what they don’t know, they say.",
+  "pitches": [
+    "We deliver food, and our accounts have outgrown one machine. So we split them by the first letter of the customer’s email: 26 letters, 26 machines. A goes to A, B goes to B. “A child could find an account!”\nIf I ask:\n- At lunch we look up 20,000 accounts a second. One machine takes 2,000. “So we have more than twice what we need.”\n- Every lookup begins with the whole email.\n- If I ask how even the letters are: nobody has counted. “Q will have a quiet life.”\n- Only if I ask who looks up the most, or how the busiest addresses begin: companies that order lunch for everybody. They make a quarter of all lookups, and nearly all of them write from “info@”.",
+    "On our site people look up garden plants: when to cut a rose, and what eats it. In spring our database is at 95%. So we will spread all plants over eight machines. Three people do it in five months, and then we can grow for ever, like ivy.\nIf I ask:\n- We have the largest machine there is.\n- Only if I ask what it is busy with, or how much is read and written: 9,000 reads a second and 40 changes.\n- If I ask how fresh a page must be: “A rose from yesterday is still a rose.”\n- If I ask what else we tried: nothing.\n- If I ask what the pages ask for: half of them are lists, such as “all plants for shade”.",
+    "We carry parcels for shops. Our parcels are spread over twelve machines by the parcel’s number, mixed well first. The fullest machine has one percent more than the emptiest. “We have framed the chart.”\nIf I ask:\n- Together the twelve are busy enough: we really need them.\n- Only if I ask what people look at most, or what the pages ask for: a shop’s list of its parcels of today, 3,000 times a second. A single parcel is looked up 100 times a second.\n- If I ask how such a list is made: it asks all twelve machines and puts the answers together. On Mondays it takes four seconds, “because one of the twelve is always having a bad day”.\n- If I ask about the largest shop: it has one parcel in a hundred."
+  ],
+  "hiddenFlaws": [
+    "The accounts: letters are not even, and neither are customers. A quarter of 20,000 lookups begin with “info@”, so machine I gets 5,000 a second and takes 2,000, while Q has nothing to do. Every lookup has the whole email. If that is mixed by a hash, it still leads to one machine, and the load is even.",
+    "The plants: it is reading that fills the machine, 9,000 reads against 40 changes. Copies of the database or a cache take that away in weeks, and a page may be a day old. Eight machines cost five months, and each list of plants for shade would have to ask all of them.",
+    "The parcels: they lie evenly, and nobody asks for them that way. A shop’s list is wanted thirty times as often as a single parcel, and each one asks twelve machines and waits for the slowest. Split by shop, a list needs one machine, and the largest shop is small enough for that."
+  ],
+  "guide": [
+    {
+      "dimension": "The best question",
+      "scores": [
+        "No question, or a lecture",
+        "A question about a detail that changes nothing",
+        "A fair question about cost or time, but not about what the machines have to do",
+        "Asks what fills the machines, who asks the most, or what the pages ask for",
+        "Asks one of these so clearly that the plan can’t go on without an answer"
+      ]
+    },
+    {
+      "dimension": "What you made of the answer",
+      "scores": [
+        "No second question",
+        "Changes the subject",
+        "Asks for more of the same",
+        "Uses the answer: goes on to what one machine then gets, or how many a page must ask",
+        "Uses it, and says which answer would change the plan, without drawing a new one"
+      ]
+    }
+  ]
+}

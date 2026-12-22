@@ -1,0 +1,59 @@
+{
+  "id": "software-for-everyone",
+  "number": 29,
+  "kind": "boss-fight",
+  "title": "Software for everyone",
+  "version": 1,
+  "unit": 13,
+  "after": "how-long-until-we-are-back",
+  "decisions": [19, 20, 60],
+  "persona": "You are an experienced engineer in a food delivery company, and you have designed the data for the ordering software that it sells to others. You helped to split the company’s own orders over sixteen machines, and you are proud of it. You like to be ready early. When something sounds bad, you say “but there is room for that”.",
+  "case": "We sell our ordering software to other restaurants: 2,000 small cafés and 80 groups of restaurants. In the new design all of them move to one new home, built the way we built our own. The work begins on Monday: four people, five months.\nFacts, if I ask:\n- The orders go to sixteen small machines. If I ask what one of them takes: 900 changes a second. “Together that is 14,400!”\n- If I ask how much there is to do: about 1,300 changes a second at lunch, for all customers together. It grows by 2% a month. If I ask where the data is today, or about one larger machine: one that takes 15,000 a second can be rented from tomorrow.\n- If I ask how the orders are divided: by day. Monday goes to machine 1, Tuesday to machine 2, and so on, and after sixteen days it begins again. “So each machine can rest for fifteen days.” If I ask where the orders of this lunch go: all to today’s machine.\n- The pages mostly ask for one customer’s orders, of today or of a month.\n- All customers share the same tables. Each row has the name of its customer, and the database refuses a question that names none. That part was tested, and it works.\n- If I ask what has been promised to customers, or what the contracts say: a caterer for hospitals, one of the 80, has signed that its data lies in a database of its own. “But there is a name on every row.” The other contracts say nothing about it.\n- The nightly backups are sound.",
+  "hiddenFlaws": [
+    "All customers together make 1,300 changes a second, less than a tenth of what one machine takes. At 2% a month it would be full in about ten years. So sixteen parts are five months of work now and a price on every day after, for a wall that is far away.",
+    "Split by day, all orders of this lunch go to one of the sixteen: 1,300 changes a second for a machine that takes 900, while fifteen rest. And a customer’s month lies on all of them. Split by customer, the work would be shared out, and a page would find all it needs in one place.",
+    "The caterer for hospitals has signed for a database of its own, and gets rows in the same tables as everybody else. A name on every row keeps others from looking in, but it is not what the contract says. One customer apart, and the rest together, would keep the promise."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be settled before Monday"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Will it scale?”",
+        "Asks for one number or one promise",
+        "Asks what one machine takes and what it gets, or what a customer was promised",
+        "Asks for two of these, and works one of them out with the numbers"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against many machines as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one part what fits here, and why another way would not",
+        "Does that for two parts, with what each costs and what would change it"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

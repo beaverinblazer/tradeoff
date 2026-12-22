@@ -1,0 +1,596 @@
+{
+  "id": "too-much-for-one",
+  "title": "Too much for one",
+  "boxes": [
+    {
+      "id": "map",
+      "label": "Map",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "my-orders",
+      "label": "My orders",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "positions",
+      "label": "Positions: 12,000 writes a second",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "orders-south",
+      "label": "Orders: 1,500 writes a second",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "accounts-south",
+      "label": "Accounts: 300 writes a second",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "south-machine",
+      "label": "One machine in the south",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "customers",
+      "label": "Customers",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "order-service",
+      "label": "Order service",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "south-database",
+      "label": "Database in the south",
+      "kind": "store",
+      "column": 0,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "north-orders",
+      "label": "Orders in the north: 14,000 writes a second",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen’s screen",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "back-office",
+      "label": "Back office",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "bill",
+      "label": "Monthly bill",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "machine-1",
+      "label": "Machine 1",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "machine-2",
+      "label": "Machine 2",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "machine-3",
+      "label": "Machine 3",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "machine-16",
+      "label": "Machine 16",
+      "kind": "store",
+      "column": 2,
+      "row": 3,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "pizza-one",
+      "label": "Pizza in Riga",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "pizza-two",
+      "label": "Pizza in Berlin",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "pizza-three",
+      "label": "Pizza in Porto",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "first",
+      "label": "Machine 1",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "glowing",
+      "label": "Machine 2",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "third",
+      "label": "Machine 3",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "sixteenth",
+      "label": "Machine 16",
+      "kind": "store",
+      "column": 1,
+      "row": 3,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "others",
+      "label": "Other kitchens",
+      "kind": "client",
+      "column": 2,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "cafe-one",
+      "label": "Café in Tartu",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "cafe-two",
+      "label": "Café in Riga",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "cafe-three",
+      "label": "Café in Brno",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "software",
+      "label": "Ordering software",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "group-1",
+      "label": "Group 1",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 6
+    },
+    {
+      "id": "group-2",
+      "label": "Group 2",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "group-80",
+      "label": "Group 80",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 6
+    },
+    {
+      "id": "database-1",
+      "label": "Database 1",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 6
+    },
+    {
+      "id": "database-2",
+      "label": "Database 2",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "database-80",
+      "label": "Database 80",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 6
+    },
+    {
+      "id": "cafes",
+      "label": "2,000 cafés",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 6
+    },
+    {
+      "id": "cafes-tables",
+      "label": "Cafés’ tables",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 6
+    }
+  ],
+  "arrows": [
+    {
+      "id": "map-positions",
+      "start": "map",
+      "end": "positions",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "mine-orders",
+      "start": "my-orders",
+      "end": "orders-south",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "mine-accounts",
+      "start": "my-orders",
+      "end": "accounts-south",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "positions-machine",
+      "start": "positions",
+      "end": "south-machine",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "orders-machine",
+      "start": "orders-south",
+      "end": "south-machine",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "accounts-machine",
+      "start": "accounts-south",
+      "end": "south-machine",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "customers-order",
+      "start": "customers",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "to-south",
+      "start": "order-service",
+      "end": "south-database",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "to-north",
+      "start": "order-service",
+      "end": "north-orders",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "kitchen-asks",
+      "start": "kitchen",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "office-asks",
+      "start": "back-office",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "bill-asks",
+      "start": "bill",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "to-1",
+      "start": "order-service",
+      "end": "machine-1",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "to-2",
+      "start": "order-service",
+      "end": "machine-2",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "to-3",
+      "start": "order-service",
+      "end": "machine-3",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "to-16",
+      "start": "order-service",
+      "end": "machine-16",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "riga-pizza",
+      "start": "pizza-one",
+      "end": "glowing",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "berlin-pizza",
+      "start": "pizza-two",
+      "end": "glowing",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "porto-pizza",
+      "start": "pizza-three",
+      "end": "glowing",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "others-1",
+      "start": "others",
+      "end": "first",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "others-2",
+      "start": "others",
+      "end": "glowing",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "others-3",
+      "start": "others",
+      "end": "third",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "others-16",
+      "start": "others",
+      "end": "sixteenth",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "tartu-orders",
+      "start": "cafe-one",
+      "end": "software",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "riga-orders",
+      "start": "cafe-two",
+      "end": "software",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "brno-orders",
+      "start": "cafe-three",
+      "end": "software",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "one-asks",
+      "start": "group-1",
+      "end": "software",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "two-asks",
+      "start": "group-2",
+      "end": "software",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "eighty-asks",
+      "start": "group-80",
+      "end": "software",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "to-database-1",
+      "start": "software",
+      "end": "database-1",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "to-database-2",
+      "start": "software",
+      "end": "database-2",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "to-database-80",
+      "start": "software",
+      "end": "database-80",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "cafes-ask",
+      "start": "cafes",
+      "end": "software",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "to-cafes-tables",
+      "start": "software",
+      "end": "cafes-tables",
+      "kind": "waits",
+      "from": 6
+    }
+  ]
+}
