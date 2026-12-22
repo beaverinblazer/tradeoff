@@ -1,0 +1,53 @@
+{
+  "id": "three-tired-servers",
+  "unit": 3,
+  "place": 1,
+  "title": "Three tired servers",
+  "story": "Riga and Vilnius have opened, and lunch has become a rush. Our application now runs on fifteen servers, with a balancer in front that shares out the work. Three of the servers sweat. The other twelve have hardly anything to do. “We should give those three a holiday,” says Marek.\n\nYou look at who is calling. Phones come and go. But two small programs of our own, one for the couriers and one for messages to customers, call the application all day long. In the morning they open three connections, and in the evening it is still the same three.",
+  "diagram": {
+    "id": "one-lunch",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What should the balancer share out?",
+    "choices": [
+      {
+        "id": "new-connections",
+        "text": "New connections, each to the next server"
+      },
+      {
+        "id": "single-requests",
+        "text": "Single requests, each to the next server"
+      },
+      {
+        "id": "by-restaurant",
+        "text": "Restaurants, each with a server of its own"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "few-stay-open",
+        "text": "A few connections stay open all day, and most of the calls go through them"
+      },
+      {
+        "id": "data-at-hand",
+        "text": "A server that always gets the same restaurant has its data at hand"
+      },
+      {
+        "id": "twelve-are-free",
+        "text": "Whoever arrives next can be sent to the twelve that have nothing to do"
+      }
+    ],
+    "key": {
+      "answer": "single-requests",
+      "why": "The balancer gave three connections to three servers in the morning, and that was fair. Since then it has had nothing left to share out, because nobody opens a new one. The calls go through the old ones, thousands of them, to the same three servers. So it has to look inside and hand out each call by itself. A server for each restaurant would even out the restaurants, but one large chain could tire a server again. And nothing here says that the data at hand would help.",
+      "reason": "few-stay-open",
+      "runs": ["single-requests", "single-requests", "single-requests"]
+    }
+  },
+  "ladder": {
+    "decision": 9,
+    "steps": [1, 2]
+  }
+}

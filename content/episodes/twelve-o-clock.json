@@ -1,0 +1,42 @@
+{
+  "id": "twelve-o-clock",
+  "unit": 3,
+  "place": 7,
+  "title": "Twelve o’clock",
+  "story": "The pizza chain has an offer: two for one, today, from 12:00. At noon sharp the chain puts the offer into its menu, and a hundred thousand phones buzz.\n\nAt 12:02 the database stops answering. No pizza, no soup, not even in Vilnius, where the chain has no restaurant. “Who has released something?” asks Marek. Nobody has. It is the same program as yesterday, and yesterday was a quiet day.",
+  "diagram": {
+    "id": "one-lunch",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Slack, February 2022. In the morning many people can’t open the app. One part of the database gets far more questions than usual. A small helper program is being upgraded, on a quarter of the machines at a time. The first two quarters, the week before, went well. What happened?",
+    "choices": [
+      {
+        "id": "long-weekend",
+        "text": "After a long weekend many more people than ever opened the app in the same hour"
+      },
+      {
+        "id": "chatty-helper",
+        "text": "The new version of the helper had a mistake and asked the database again and again"
+      },
+      {
+        "id": "empty-caches",
+        "text": "The upgrade kept replacing full cache servers with empty ones, and what was missing had to come from the database"
+      },
+      {
+        "id": "dead-machine",
+        "text": "A machine of the database had died during the upgrade, and the others had to do its work as well"
+      }
+    ],
+    "key": {
+      "answer": "empty-caches",
+      "why": "Each time the helper restarted on a cache server, that server was taken for lost, and an empty one took its place. So more and more answers were missing from the cache, just as the busiest hour of the day began. One of the questions was a costly one: for a single missing answer, every part of the database had to be asked. Soon it was too busy to answer at all. And without answers, the cache couldn’t fill up again. Slack had to let fewer people in, until it could. A cache doesn’t only make things quick. It also holds back a crowd that the database has never met."
+    },
+    "postmortem": "slack-2022"
+  },
+  "ladder": {
+    "decision": 8,
+    "steps": [3, 4, 5]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "healthy-label-printer",
+  "card": "note",
+  "note": "what-a-health-check-asks",
+  "domain": "logistics",
+  "text": "A program for warehouses does twenty different things. One of them, printing labels, needs a partner’s service. A colleague wants the health check to ask that service as well: “If we can’t print, we aren’t healthy.”",
+  "choices": [
+    {
+      "id": "other-nineteen",
+      "text": "When the partner is down, the other nineteen things will be gone too"
+    },
+    {
+      "id": "labels-sooner",
+      "text": "When the partner is down, labels will be printed on another server"
+    },
+    {
+      "id": "partner-notices",
+      "text": "When the partner is down, the check will bring the service back sooner"
+    }
+  ],
+  "key": {
+    "answer": "other-nineteen",
+    "why": "The colleague is right that something is wrong then. But the check has only one answer for the whole server: in or out. It would turn a problem with labels into a problem with everything. Show “no labels at the moment”, and leave the server in.",
+    "runs": ["other-nineteen", "other-nineteen", "other-nineteen"],
+    "sources": [
+      {
+        "source": "aws-health-checks",
+        "for": "Checks of the server alone, checks of what it depends on, and why the second kind can take out every server at once"
+      }
+    ]
+  }
+}

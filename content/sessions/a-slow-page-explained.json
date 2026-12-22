@@ -1,0 +1,54 @@
+{
+  "id": "a-slow-page-explained",
+  "number": 8,
+  "kind": "teach-back",
+  "title": "A slow page, explained in two minutes",
+  "version": 1,
+  "unit": 3,
+  "after": "how-fast-is-this-kitchen",
+  "decisions": [6],
+  "persona": "You are a new colleague, bright and curious, in your third week. You know what a database is, and you have heard of caches. On Monday you will stand alone in front of a slow page, so you really want to understand this. If I use a word you couldn’t know, that is a good thing to ask about.\nWhat a full explanation has in it, for you to compare with, never to say: first find out if the page is slow for one visitor alone or only in a crowd, and look at how the database answers the query. One badly served query: an index. The same few things read very often, and a little old is fine: a copy with a time limit. The same, but it must be right on the very next read: a copy changed with every write. A sum over very many rows, always the same: work it out beforehand. Many different quick questions: more copies of the database. Each cure costs something.",
+  "case": "A new colleague will be alone with a slow page on Monday. Explain in about two minutes how you choose the right cure: what you look at first, which cures there are, and how you can tell which one fits. Say what each of them costs, and give an example if it helps. Then the colleague asks up to three questions.\nTalk as you would at the coffee machine. You may look at the page of the decision before you begin, but not while you talk.",
+  "guide": [
+    {
+      "dimension": "Finding the cause first",
+      "scores": [
+        "Names a cure at once",
+        "Says that one should measure, but not what",
+        "Looks at one thing, such as the query or the number of visitors",
+        "Tells one slow query from too many quick ones",
+        "Does that, and says how: one visitor at a quiet hour, and the plan of the query"
+      ]
+    },
+    {
+      "dimension": "Which cure for which cause",
+      "scores": [
+        "One cure for everything",
+        "Several cures, but not when to use them",
+        "Two cures, each with the case it fits",
+        "Three or more, each with its case",
+        "Three or more, and what in the case would change the choice"
+      ]
+    },
+    {
+      "dimension": "What it costs",
+      "scores": [
+        "No cost is mentioned",
+        "Says that nothing is free",
+        "Names the cost of one cure",
+        "Names the costs of two, such as old answers or more work on writes",
+        "Names them for each cure, and says when a cost is too high"
+      ]
+    },
+    {
+      "dimension": "Clear to somebody new",
+      "scores": [
+        "Could not be followed",
+        "Many words that stay unexplained",
+        "The main line is clear, the details are not",
+        "Clear, in plain words or with an example",
+        "Clear, with an example, and the questions are answered simply and correctly"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "the-soup-that-was-gone",
+  "unit": 3,
+  "place": 6,
+  "title": "The soup that was gone",
+  "story": "To spare the database, we keep each menu ready for five minutes. That has worked well since spring.\n\nToday at 11:58 a restaurant in Riga runs out of soup. The cook crosses it out in our back office, the only place where menus are changed. Until 12:03, six people order the soup. The cook writes us a letter. It is short, and we can’t read it out here. Marek suggests half a minute.",
+  "diagram": {
+    "id": "one-lunch",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "The soup should be gone at once. What do we do?",
+    "choices": [
+      {
+        "id": "delete-it",
+        "text": "Take the copy away when the menu is changed"
+      },
+      {
+        "id": "shorter-time",
+        "text": "Keep menus for half a minute, not for five"
+      },
+      {
+        "id": "new-name",
+        "text": "Give a menu a new name at each change"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "see-every-change",
+        "text": "Every change passes through our hands, so we know the moment"
+      },
+      {
+        "id": "five-too-long",
+        "text": "Five minutes are too long at lunch, and half a minute hardly anybody would notice"
+      },
+      {
+        "id": "never-mixed-up",
+        "text": "An old menu could then never be mistaken for the new one"
+      }
+    ],
+    "key": {
+      "answer": "delete-it",
+      "why": "The back office knows to the second when the soup is gone. If it also takes the copy away, the next customer gets the new menu, and nobody has to guess a number of minutes. Half a minute is a smaller mistake at a higher price: now and then somebody still orders the soup, and every menu is read ten times as often. A new name works well for photos. But here every page and every phone would first have to learn it, and to learn it they would have to ask.",
+      "reason": "see-every-change",
+      "runs": ["delete-it", "delete-it", "delete-it"]
+    }
+  },
+  "ladder": {
+    "decision": 8,
+    "steps": [1, 2]
+  }
+}

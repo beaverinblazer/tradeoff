@@ -1,0 +1,36 @@
+{
+  "id": "region-one-dead-server",
+  "card": "note",
+  "note": "finding-a-healthy-region",
+  "domain": "public",
+  "text": "An agency has one region with twenty servers. One of them has died. “We take its address out of the address book,” says a colleague. The other way: the book has a single address, and a balancer stands behind it.",
+  "choices": [
+    {
+      "id": "balancer-at-once",
+      "text": "With the balancer, nobody who comes next is sent to the dead server"
+    },
+    {
+      "id": "same-speed",
+      "text": "Both ways are equally quick, since one line is changed in each"
+    },
+    {
+      "id": "book-is-quicker",
+      "text": "The book is quicker, because the phones then skip the way through the balancer"
+    }
+  ],
+  "key": {
+    "answer": "balancer-at-once",
+    "why": "An address that is out in the world stays there until the last copy has run out, and nobody can call it back. The address of the balancer never changes. Which server stands behind it is decided anew for each connection, here in the house.",
+    "runs": ["balancer-at-once", "balancer-at-once", "balancer-at-once"],
+    "sources": [
+      {
+        "source": "sre-balancing-frontend",
+        "for": "One address in front of many machines, so that machines can come and go without the caller knowing"
+      },
+      {
+        "source": "sre-balancing-frontend",
+        "for": "Answers of the address book are kept on the way, reach one person or thousands, and can’t be called back"
+      }
+    ]
+  }
+}

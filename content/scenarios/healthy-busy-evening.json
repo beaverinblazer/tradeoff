@@ -1,0 +1,32 @@
+{
+  "id": "healthy-busy-evening",
+  "card": "note",
+  "note": "what-a-health-check-asks",
+  "domain": "energy",
+  "text": "It is six in the evening, and everybody plugs in a car. The eight servers of a charging company are so busy that some of them answer the balancer’s check too late. Whoever is late twice is taken out for five minutes.",
+  "choices": [
+    {
+      "id": "fewer-carry-more",
+      "text": "The remaining servers get even more to do, and they will be late as well"
+    },
+    {
+      "id": "rest-helps",
+      "text": "The servers that are out recover, and come back just when they are needed"
+    },
+    {
+      "id": "balances-out",
+      "text": "The load drops, because cars at a missing server simply wait"
+    }
+  ],
+  "key": {
+    "answer": "fewer-carry-more",
+    "why": "The servers aren’t ill, they are busy. Each one that is taken out leaves its work to the others, until those are late too. So a server should answer the check before all its other work. And if many are late at once, sending them away is the wrong cure.",
+    "runs": ["fewer-carry-more", "fewer-carry-more", "fewer-carry-more"],
+    "sources": [
+      {
+        "source": "aws-health-checks",
+        "for": "Taking slow servers out during an overload leaves more work for the others"
+      }
+    ]
+  }
+}

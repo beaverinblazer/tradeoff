@@ -1,0 +1,32 @@
+{
+  "id": "region-half-and-half",
+  "card": "note",
+  "note": "finding-a-healthy-region",
+  "domain": "payments",
+  "text": "A payment company has two data centres, equally large. Its address book names them in turn, so that each gets half of all shops. One large phone company looks the address up once and gives the answer to its 400,000 customers for the next minutes.",
+  "choices": [
+    {
+      "id": "jumps",
+      "text": "The load jumps from one side to the other, since one answer can move 400,000 at once"
+    },
+    {
+      "id": "stays-half",
+      "text": "Each side gets half of the load, because the answers are given in turn"
+    },
+    {
+      "id": "nearer-wins",
+      "text": "Each customer ends up at the nearer side, because the phone company knows where they are"
+    }
+  ],
+  "key": {
+    "answer": "jumps",
+    "why": "The book counts answers and not people. To the book, a phone company with 400,000 customers and a single laptop look the same: one question. So sharing out by address is rough. The fine work needs a balancer that sees every connection.",
+    "runs": ["jumps", "jumps", "jumps"],
+    "sources": [
+      {
+        "source": "sre-balancing-frontend",
+        "for": "Answers of the address book are kept on the way, reach one person or thousands, and can’t be called back"
+      }
+    ]
+  }
+}
