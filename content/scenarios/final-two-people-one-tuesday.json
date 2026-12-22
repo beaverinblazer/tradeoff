@@ -3,7 +3,7 @@
   "card": "price",
   "decision": 62,
   "domain": "energy",
-  "text": "Since spring, a company with car chargers shows each day’s sales on the next morning, and adds whatever comes in later. Everybody likes having the number so early. On Friday the board sits together. One of them printed Tuesday’s number on Wednesday: €41,200. The other looked at it on the way there: €43,900. They talk about it for forty minutes, and then somebody goes and checks the program for mistakes.",
+  "text": "Since spring, a company with wind turbines shows each day’s sales on the next morning, and adds whatever comes in later. Everybody likes having the number so early. On Friday the board sits together. One of them printed Tuesday’s number on Wednesday: €41,200. The other looked at it on the way there: €43,900. They talk about it for forty minutes, and then somebody goes and checks the program for mistakes.",
   "option": "B",
   "choices": [
     {
@@ -16,7 +16,7 @@
     },
     {
       "id": "nothing-left-out",
-      "text": "That chargers which report late are counted in the end"
+      "text": "That turbines which report late are counted in the end"
     },
     {
       "id": "mistake-is-small",

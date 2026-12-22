@@ -3,7 +3,7 @@
   "card": "note",
   "note": "a-result-moves-in",
   "domain": "video",
-  "text": "Every night a job works out new suggestions for 80 million viewers, and writes them over the old ones in the live database, one after another. Last night it stopped after two fifths, because the disk was full. In the morning the team looks at what the viewers see.",
+  "text": "Every night a job works out new suggestions for 80 million viewers, and writes them over the old ones in the live database, one after another, each saved by itself. Last night it stopped after two fifths, because the disk was full. In the morning the team looks at what the viewers see.",
   "choices": [
     {
       "id": "new-and-old",

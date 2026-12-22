@@ -3,19 +3,19 @@
   "unit": 15,
   "place": 7,
   "title": "The screen on the wall",
-  "story": "There is a screen on the wall now, beside the coffee machine. It shows how many orders came in during the last minute. People who only wanted a coffee stand in front of it and wait until it goes up. Marek has a photo of it with 26,000, and shows it to visitors.\n\nIn the busiest minute, 440 orders come in each second. One in a thousand reaches the screen’s program too late: its minute has been counted by then, and the number stays as it is. We have measured that for a month, and it was the same every day.\n\n“So the number is wrong,” says a visitor. “A little,” says Marek, and puts the photo away.",
+  "story": "There is a screen on the wall now, beside the coffee machine. It shows how many orders came in during the last minute. People who only wanted a coffee stand in front of it and wait until it goes up. Marek has a photo of it with 26,000, and shows it to visitors.\n\nIn the busiest minute, 440 orders come in each second. One in a thousand reaches the screen’s program too late: its minute has been counted by then, and the number stays as it is. If the program waited a minute longer, it would be one in ten thousand. We have measured that for a month, and it was the same every day.\n\n“So the number is wrong,” says a visitor. “A little,” says Marek, and puts the photo away.",
   "diagram": {
     "id": "where-the-numbers-come-from",
     "step": 7
   },
   "exercise": {
     "kind": "estimate",
-    "question": "By how many orders is the number for the busiest minute too low?",
+    "question": "If the program waited a minute longer, how many more orders would it count for the busiest minute?",
     "unit": "orders",
     "key": {
-      "low": 24,
-      "high": 30,
-      "why": "440 a second are 26,400 in a minute, and a thousandth of that is about 26. Nobody who stands there with a coffee would do anything else if it said 26,400 and not 26,374. We could wait for the late ones, and then the screen would always show an old minute. Or we could correct it afterwards, and then a number would change that nobody looks at any more. So here it is right to leave them out. But we know that only because somebody has measured it. If it were one in ten, or always the same city, the screen would tell stories."
+      "low": 21,
+      "high": 27,
+      "why": "440 a second are 26,400 in a minute. A thousandth of that is about 26, and a ten-thousandth about 3. So the wait would bring some 24 orders, and the screen would always show an old minute. Nobody who stands there with a coffee would do anything else if it said 26,397 and not 26,374. Or we could correct it afterwards, and then a number would change that nobody looks at any more. So here it is right to leave them out. But we know that only because somebody has measured it. If it were one in ten, or always the same city, the screen would tell stories."
     }
   },
   "ladder": {

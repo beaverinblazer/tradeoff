@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 32,
   "domain": "logistics",
-  "text": "In a storage hall, 60,000 pallets a day get a new place. Whoever drives a forklift finds them through a search with a copy of the list, and a new place must be in it after a few seconds. If a place is wrong there, the driver looks it up at the office, which takes two minutes. To fill the search with everything takes 20 minutes and is done each night. Two people look after all programs. In a test, a write to the search failed about once in 30,000 times. A program that saves each move as a message and passes it on would be three weeks of work. A bought pipeline from the database costs €1,200 a month.",
+  "text": "In a storage hall, 60,000 pallets a day get a new place. Whoever drives a forklift finds them through a search with a copy of the list, and a new place must be in it after a few seconds. If a place is wrong there, the driver looks it up at the office, which takes two minutes. To fill the search with everything takes 20 minutes and is done each night. Two people look after all programs. In a test, a write to the search failed about once in 3,000 times. An hour of a driver and a forklift costs €35. A program that saves each move as a message and passes it on would be three months of work. A bought pipeline from the database costs €1,200 a month.",
   "reasons": [
     {
-      "id": "two-a-day-until-night",
-      "text": "About two wrong places a day, and each only until the night"
+      "id": "until-the-night",
+      "text": "Some twenty wrong places a day, and each only until the night"
     },
     {
       "id": "never-differ",
@@ -20,11 +20,15 @@
   ],
   "key": {
     "answer": "A",
-    "reason": "two-a-day-until-night",
-    "why": "Sixty thousand moves, and one in 30,000 fails: two wrong places a day. Each costs a driver two minutes, and at night they are gone. For four minutes a day, nobody builds something for three weeks or pays €1,200 a month. To fill the search all the time would leave no mistakes, but a pallet that has just been moved would be missing for up to 40 minutes, and there are drivers standing beside it. If the twenty minutes at night were ever dropped, this choice would be wrong on the same day.",
+    "reason": "until-the-night",
+    "why": "Sixty thousand moves, and one in 3,000 fails: twenty wrong places a day. Each costs a driver two minutes, and at night they are gone. That is 40 minutes a day, or about €700 a month. The pipeline costs €1,200, and is one more thing for the two to look after. Three months of work would take years to come back. To fill the search all the time would leave no mistakes, but a pallet that has just been moved would be missing for up to 40 minutes, and there are drivers standing beside it. If the twenty minutes at night were ever dropped, this choice would be wrong on the same day.",
     "cost": "By day the two lists differ in a few places, and nobody knows in which.",
-    "whatFlips": "If filling the search took a week, two wrong places a day would add up to hundreds, and nobody would ever clear them away.",
-    "decidedBy": ["a write to the search failed about once in 30,000 times", "is done each night"],
+    "whatFlips": "If a wrong place cost a driver a quarter of an hour, it would be over €5,000 a month, and the pipeline would be cheap.",
+    "decidedBy": [
+      "a write to the search failed about once in 3,000 times",
+      "which takes two minutes",
+      "is done each night"
+    ],
     "runs": ["A", "A", "A"],
     "sources": [
       {

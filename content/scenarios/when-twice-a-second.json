@@ -1,0 +1,32 @@
+{
+  "id": "when-twice-a-second",
+  "card": "note",
+  "note": "work-now-or-work-later",
+  "domain": "video",
+  "text": "The page of a film shows two things that take some work: a list of films that are like it, and how many people are watching it right now. The list changes about once a month, when somebody rewrites a description. The number changes 300 times a second. The page is opened twice a second. When should the work be done?",
+  "choices": [
+    {
+      "id": "list-early-number-late",
+      "text": "The list when it changes, the number when somebody looks"
+    },
+    {
+      "id": "both-early",
+      "text": "Both whenever they change, for then the page opens at once"
+    },
+    {
+      "id": "both-late",
+      "text": "Both when somebody opens the page, for then neither is ever old"
+    }
+  ],
+  "key": {
+    "answer": "list-early-number-late",
+    "why": "The list is read some five million times before it changes. If it is made once and kept, that is five million times less work. With the number it is the other way round: it changes 150 times between two readers, so 149 of 150 would be worked out for nobody. It is the same page and the same readers. What decides is how often something is read before it is new again. (If the number may be a few seconds old, that is cheaper still.)",
+    "runs": [],
+    "sources": [
+      {
+        "source": "noria-2018",
+        "for": "Noria works out the answers when something is written, so that reading is fast. It keeps ready only what is often asked, and makes the rest when somebody wants it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "job-eight-times-a-month",
+  "card": "fork",
+  "decision": 61,
+  "domain": "payments",
+  "text": "Each month a payment company looks for shops that have grown. It needs all payments of three years, 20 terabytes, and they lie in the analysts’ store. Somebody looks at the answer, changes the question and asks again: eight times, until the list is right. There, each run costs €100. A programmer has read a paper about big jobs, and has written a program that does the same on one rented computer, for €3 a run. To hand out all the payments, the store charges €1,000. Old payments are changed too, and nobody can say which, so everything would have to be fetched anew each month.",
+  "reasons": [
+    {
+      "id": "three-not-a-hundred",
+      "text": "Each run costs €3, and not €100"
+    },
+    {
+      "id": "dear-to-get-out",
+      "text": "To get the payments out costs more than to ask them where they are"
+    },
+    {
+      "id": "too-much-for-one",
+      "text": "Twenty terabytes are more than one computer can manage"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "dear-to-get-out",
+    "why": "Eight runs in the store are €800. Beside it, eight runs are €24, and the €1,000 for getting the payments out come on top. The program is good, and the paper is right: one computer can do a great deal. But the payments lie somewhere else, and the way out is the dear part. There is also a copy of all payments that somebody would have to guard. If they lay in files beside that computer, it would be the other way round.",
+    "cost": "€100 for each run, so whoever has one more idea thinks about it first.",
+    "whatFlips": "From eleven runs a month on the copy is cheaper: €1,033 against €1,100. Then the program would be worth a try.",
+    "decidedBy": [
+      "eight times, until the list is right",
+      "the store charges €1,000",
+      "each run costs €100"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "snowflake-snowpark",
+        "for": "Snowflake also runs programs in Python, Java and Scala, where the data lies, without a cluster beside it"
+      },
+      {
+        "source": "aws-athena-when",
+        "for": "A query for questions in SQL, without machines to look after. A cluster for programs of your own over extremely large data"
+      },
+      {
+        "source": "cost-paper",
+        "for": "Several systems for many machines were slower than one well-written program on one good machine, in its tests of 2015 on graphs"
+      }
+    ]
+  }
+}

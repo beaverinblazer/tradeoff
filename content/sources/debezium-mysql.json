@@ -1,0 +1,7 @@
+{
+  "id": "debezium-mysql",
+  "title": "Debezium: Connector for MySQL",
+  "url": "https://debezium.io/documentation/reference/stable/connectors/mysql.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

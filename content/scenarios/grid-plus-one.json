@@ -3,7 +3,7 @@
   "card": "note",
   "note": "mostly-empty-grids",
   "domain": "documents",
-  "text": "A grid says which of a million words are in which of 300,000 documents, and how often. Almost all cells are zero and aren’t stored. A formula is to take the logarithm of each cell. The logarithm of zero doesn’t exist. So a first program adds 1 to every cell, and hands the grid on to a second one, which takes the logarithms.",
+  "text": "A grid says which of a million words are in which of 300,000 documents, and how often. Almost all cells are zero and aren’t stored. The form in which the grid is kept can leave out zeros, and nothing else. A formula is to take the logarithm of each cell. The logarithm of zero doesn’t exist. So a first program adds 1 to every cell, and hands the grid on to a second one, which takes the logarithms.",
   "choices": [
     {
       "id": "all-cells-filled",

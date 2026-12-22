@@ -148,7 +148,7 @@
     },
     {
       "id": "menu-database",
-      "label": "Main database",
+      "label": "Menu store",
       "kind": "store",
       "column": 0,
       "row": 1,
@@ -192,8 +192,8 @@
       "until": 6
     },
     {
-      "id": "receipts",
-      "label": "Receipts",
+      "id": "thank-you-mails",
+      "label": "Thank-you mails",
       "kind": "service",
       "column": 0,
       "row": 1,
@@ -444,9 +444,9 @@
       "until": 6
     },
     {
-      "id": "to-receipts",
+      "id": "to-thank-you-mails",
       "start": "change-list",
-      "end": "receipts",
+      "end": "thank-you-mails",
       "kind": "does-not-wait",
       "from": 6,
       "until": 6

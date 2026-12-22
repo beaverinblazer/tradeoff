@@ -1,0 +1,32 @@
+{
+  "id": "join-a-batch-called-back",
+  "card": "note",
+  "note": "which-price-does-the-order-meet",
+  "domain": "clinics",
+  "text": "A program reads every sale of a chain of pharmacies. For each it looks up the price, for the books, and whether the maker has called that batch back, so that somebody can ring the customer. Both tables keep what they said on each day. On Tuesday a batch is called back. On Wednesday a pharmacy that had no connection sends its sales of Monday, and one of them is from this batch. As of which day should the program look?",
+  "choices": [
+    {
+      "id": "monday-and-wednesday",
+      "text": "Monday for the price, and Wednesday for the batch"
+    },
+    {
+      "id": "monday-for-both",
+      "text": "Monday for both, since that is when it was sold"
+    },
+    {
+      "id": "wednesday-for-both",
+      "text": "Wednesday for both, since that is when the program hears of it"
+    }
+  ],
+  "key": {
+    "answer": "monday-and-wednesday",
+    "why": "The customer has paid what it cost on Monday, and nothing that happens later changes that. But the medicine was just as bad on Monday, only nobody knew it yet. Whoever looks up what was known then lets the customer go on taking it. So “then or now” isn’t a question for the tool, and not even one for the program. Each table has its own answer: what was agreed counts as it was, and what we have learnt counts as it is.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "flink-joins",
+        "for": "A join by the time of the event takes the value that was valid then, one by the present takes the newest. If two streams are joined without a limit in time, both sides have to be remembered for ever"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "join-typed-in-on-wednesday",
+  "card": "note",
+  "note": "which-price-does-the-order-meet",
+  "domain": "energy",
+  "text": "A company sells heat to 40,000 houses. When a meter reports a day, a program works out at once what it costs. The table keeps every price, each with the day from which it holds. In Ghent a new price holds from Tuesday on. It is typed in on Wednesday at ten. The meters of Ghent had reported their Tuesday at midnight.",
+  "choices": [
+    {
+      "id": "old-price",
+      "text": "Tuesday has the old price, until somebody works it out again"
+    },
+    {
+      "id": "new-price",
+      "text": "Tuesday has the new price, since the table knows from when it holds"
+    },
+    {
+      "id": "no-price",
+      "text": "Tuesday has no price yet, and gets it on Wednesday at ten"
+    }
+  ],
+  "key": {
+    "answer": "old-price",
+    "why": "The table is built with care, and asked at midnight it gave the best answer that it had: the old price. The new one came ten hours later, and the program had long moved on. It doesn’t go back by itself because a table has changed. So there are two times: from when a price holds, and from when we know it. Prices should be typed in before they hold. If that goes wrong, somebody has to work out Tuesday once more.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "flink-joins",
+        "for": "A join by the time of the event takes the value that was valid then, one by the present takes the newest. If two streams are joined without a limit in time, both sides have to be remembered for ever"
+      }
+    ]
+  }
+}

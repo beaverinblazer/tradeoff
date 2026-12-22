@@ -2,7 +2,7 @@
   "id": "it-goes-back-a-little",
   "area": "data-that-flows",
   "title": "A stream program crashes and goes on",
-  "text": "A program that reads events day and night keeps sums in its memory. Every few seconds or minutes, it saves them, together with the place that it has reached. If it crashes, it goes back to the last saved point and reads from there once more.\nIts own sums are right afterwards, because sums and place belong together. That is what is meant by “exactly once”: each event counts once in the sums, even if it was read twice. But whatever the program has sent out since the saved point, it sends again. And it can go back only if the events are still there to be read.",
+  "text": "A program that reads events day and night keeps sums in its memory. Every few seconds or minutes, it saves them, together with the place that it has reached. If it crashes, it goes back to the last saved point and reads from there once more.\nIts own sums are right afterwards, because sums and place belong together. That is what is meant by “exactly once”: each event counts once in the sums, even if it was read twice. But whatever the program has sent out since the saved point, it sends again, unless the receiver holds it back until the next point is saved. And it can go back only if the events are still there to be read.",
   "decisions": [31, 62],
   "sources": [
     {

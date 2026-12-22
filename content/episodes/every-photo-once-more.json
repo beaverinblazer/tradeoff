@@ -3,7 +3,7 @@
   "unit": 15,
   "place": 4,
   "title": "Every photo once more",
-  "story": "A customer has sent us half a pizza. It was a photo from our own page: the plate had been cut off at the edge. (The pizza itself came whole.)\n\nSo two of us have written a program that finds such plates. It has to look at every photo once: 17 million of them, 200 terabytes in the file storage. On Monday the new start page opens, with very large plates. Today is Wednesday.\n\nAn ordinary machine gets through 3 terabytes a day, and the largest that we can rent gets through 24. Machines are paid by the hour, so a few for long or many for a short time cost much the same. The analysts’ store is quick with tables. A program of ours it can’t run.",
+  "story": "A customer has sent us half a pizza. It was a photo from our own page: the plate had been cut off at the edge. (The pizza itself came whole.)\n\nSo two of us have written a program that finds such plates. It has to look at every photo once: 17 million of them, 200 terabytes in the file storage. On Monday the new start page opens, with very large plates. Everybody sees other plates there, so any of them can turn up. Today is Wednesday.\n\nAn ordinary machine gets through 3 terabytes a day, and the largest that we can rent gets through 24. Machines are paid by the hour, so a few for long or many for a short time cost much the same. The analysts’ store is quick with tables. A program of ours it can’t run.",
   "diagram": {
     "id": "where-the-numbers-come-from",
     "step": 4
@@ -42,7 +42,7 @@
     "key": {
       "answer": "many-with-a-share",
       "reason": "each-stands-alone",
-      "why": "200 terabytes at 24 a day are more than eight days: the start page would be a week old. Twenty ordinary machines get through 60 a day, and are done on Saturday. That works so well because no photo has to know of another. If a machine fails, only its share is done again. With the deliveries of last month, one machine was enough, for there nearly everything could be left out. Here nothing can: every photo has to be looked at. And the analysts’ store can’t run the program at all. The price: somebody has to look after twenty machines until Saturday. Then we give them back. A cluster that stays also wants something to do.",
+      "why": "200 terabytes at 24 a day are more than eight days: it would be done on Thursday of next week, and the page opens on Monday. Twenty ordinary machines get through 60 a day, and are done on Saturday. That works so well because no photo has to know of another. If a machine fails, only its share is done again. With the deliveries of last month, one machine was enough, for there nearly everything could be left out. Here nothing can: every photo has to be looked at. And the analysts’ store can’t run the program at all. The price: somebody has to look after twenty machines until Saturday. Then we give them back. A cluster that stays also wants something to do.",
       "runs": ["many-with-a-share", "many-with-a-share", "many-with-a-share"]
     }
   },

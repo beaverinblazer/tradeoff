@@ -3,31 +3,28 @@
   "card": "fork",
   "decision": 62,
   "domain": "platform",
-  "text": "A company’s servers write a line for each request. A program counts, minute by minute, how many of them failed, and rings somebody up if it is more than 5 in 100. One line in 250 comes after its minute has been counted. The team has looked into it for three months: these lines come from all servers alike, on bad days too, and they fail no more often than others. If the program kept each minute open for an hour, so that the late lines could still be added, it would need sixty times the memory, €3,000 a month. Nobody has ever looked at a minute twice.",
+  "text": "A company’s servers write a line for each request. A program counts, minute by minute, how many of them failed, and rings somebody up if it is more than 5 in 100. Some lines come after their minute has been counted. The team has looked into it for three months: these lines come from all servers alike, never more than one in 250, on bad days too. But of the late ones, twice as many have failed. If the program kept each minute open for an hour, so that the late lines could still be added, it would need sixty times the memory, €3,000 a month. Nobody has ever looked at a minute twice.",
   "reasons": [
     {
       "id": "must-be-complete",
       "text": "An alarm can only be trusted if every line has been counted"
     },
     {
-      "id": "no-other-share",
-      "text": "Without the late lines, the share of failures comes out as with them"
+      "id": "nearly-the-same",
+      "text": "With or without the late lines, the share is nearly the same"
     },
     {
-      "id": "memory-is-cheap",
-      "text": "€3,000 a month are little beside a failure that nobody notices"
+      "id": "late-ones-fail",
+      "text": "The late lines are the very ones that the alarm is looking for"
     }
   ],
   "key": {
     "answer": "C",
-    "reason": "no-other-share",
-    "why": "What rings is a share, not a sum. If one line in 250 is missing, and those are like all the others, 5 in 100 stay 5 in 100. The late ones would be added to a minute that is long over, and nobody would be rung up for it. That the team has looked where they come from is what makes this safe. If they came mostly from servers in trouble, just the failures would be missing.",
-    "cost": "Each minute’s count is about 0.4% too low, for good, and somebody must measure now and then if it is still so little.",
-    "whatFlips": "If the late lines came mainly from servers that are failing, the alarm would be blind just when it is needed.",
-    "decidedBy": [
-      "these lines come from all servers alike, on bad days too",
-      "Nobody has ever looked at a minute twice"
-    ],
+    "reason": "nearly-the-same",
+    "why": "What rings is a share, not a sum. Say 5 in 100 of the lines in time have failed, and 10 in 100 of the late ones. With one late line in 250, the share of all is 5.02 in 100, and not 5.00. That the late ones fail twice as often sounds bad, and it moves the alarm by next to nothing, since they are so few. And they would be added to a minute that is long over. That somebody has measured how many there are, on bad days too, is what makes this safe.",
+    "cost": "Each minute’s count is up to 0.4% too low, for good, and somebody must measure now and then if it is still so little.",
+    "whatFlips": "If in a bad minute every third line came late, and most of those had failed, the alarm would be silent just when it is needed.",
+    "decidedBy": ["never more than one in 250, on bad days too", "twice as many have failed"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

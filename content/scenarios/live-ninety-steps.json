@@ -1,11 +1,11 @@
 {
-  "id": "live-forty-times-in-ten-minutes",
+  "id": "live-ninety-steps",
   "card": "compare",
   "decision": 31,
   "cases": [
     {
       "domain": "payments",
-      "text": "Overnight, a payment company goes through all payments of the day. At five in the morning a list comes out. On it is a card that paid 40 times within ten minutes on the day before, at 40 petrol stations. The list is right."
+      "text": "Overnight, a payment company adds up what each shop has paid back to its customers. At five in the morning a list comes out. On it is a shop that paid back €60,000 in one afternoon, in ninety steps, all to the same card. The list is right."
     },
     {
       "domain": "events",
@@ -32,8 +32,8 @@
   ],
   "key": {
     "answer": "right-and-too-late",
-    "why": "Neither list has a mistake in it. After the third payment, or the twentieth refused ticket, somebody could have done something, and at five in the morning nobody can. Here the seconds are worth something, since there is somebody who would act: the card is blocked, a steward walks to gate 7. Without that, the same two lists would be early enough.",
-    "runs": ["right-and-too-late", "right-and-too-late", "right-and-too-late"],
+    "why": "Neither list has a mistake in it. After the tenth step, or the twentieth refused ticket, somebody could have done something, and at five in the morning nobody can. Here the seconds are worth something, since there is somebody who would act: the shop is stopped, a steward walks to gate 7. Without that, the same two lists would be early enough.",
+    "runs": [],
     "sources": [
       {
         "source": "azure-big-data-architectures",

@@ -3,7 +3,7 @@
   "card": "note",
   "note": "who-runs-the-pieces",
   "domain": "video",
-  "text": "A job turns 9,000 films into a new form, on 100 machines. It has run for five hours and is nearly done, with a piece for each film, about three minutes each. Then one of the machines fails for good.",
+  "text": "A job turns 9,000 films into a new form, on 100 machines, with a piece for each film, about three minutes each. Whatever is done is put into the shared storage. All of it takes four and a half hours, and after four and a quarter one of the machines fails for good.",
   "choices": [
     {
       "id": "some-minutes",
@@ -11,7 +11,7 @@
     },
     {
       "id": "another-five-hours",
-      "text": "It has to begin again, for another five hours"
+      "text": "It has to begin again, for another four and a half hours"
     },
     {
       "id": "one-machine-short",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "some-minutes",
-    "why": "What the machine was just doing is lost: a piece of three minutes. The part that hands them out gives it to another machine. The films that are done lie in the shared storage and stay done. With one long program on a single machine, everything would have begun again.",
+    "why": "What the machine was just doing is lost: a piece of three minutes. The part that hands them out gives it to another machine. The films that are done don’t lie on the broken machine, so they stay done. With one long program on a single machine, everything would have begun again.",
     "runs": ["some-minutes", "some-minutes", "some-minutes"],
     "sources": [
       {

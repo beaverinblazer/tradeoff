@@ -12,7 +12,7 @@
   ],
   "key": {
     "answer": "D",
-    "why": "Half an hour sounds as if each change had to be passed on. But the whole list takes three minutes. Make it once in ten minutes: a change then waits ten minutes at the most, plus three, and that is 13 of the 30. And whatever goes wrong, a missed change or a wrong one, is gone with the next round, without anybody having noticed it. To read the database’s own changes would bring them within seconds, from all five systems too. But if it misses some, they are missing until somebody complains, and this Sunday has happened before.",
+    "why": "Half an hour sounds as if each change had to be passed on. But the whole list takes three minutes. Make it once in ten minutes: a change then waits ten minutes at the most, plus three, and that is 13 of the 30. And whatever goes wrong, a missed change or a wrong one, is gone with the next round, without anybody having noticed it. To read the database’s own changes would bring them within seconds, from all five systems too. But if its reader stands still for longer than the list is kept, all has to be copied anew, and one person looks after three apps.",
     "cost": "The same three minutes of work, 144 times a day, mostly for a list that hasn’t changed.",
     "whatFlips": "If the list took two hours to put together, half an hour couldn’t be kept this way.",
     "runs": ["D", "D", "D"],

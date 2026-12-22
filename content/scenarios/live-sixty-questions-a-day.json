@@ -10,8 +10,8 @@
       "text": "A shop may give up today, and last night’s data doesn’t know it"
     },
     {
-      "id": "copies-are-full",
-      "text": "The questions are heavy and new, and even two copies would soon be full"
+      "id": "heavy-and-new",
+      "text": "No two questions are alike, and nearly every one goes through years of payments"
     },
     {
       "id": "one-more-is-easy",
@@ -20,11 +20,15 @@
   ],
   "key": {
     "answer": "B",
-    "reason": "copies-are-full",
-    "why": "Two at a time, 25 minutes each, eight hours: one copy manages 38 questions a day, and two manage 76. So a second copy would do for now, for €18,000 a month in all, with 25 minutes of waiting for each answer. For €11,000 there is a store that is made for reading very much at once, and it has room for the day when the eight are twelve. The price is a night. Whoever studies two years of payments won’t miss it.",
+    "reason": "heavy-and-new",
+    "why": "Two at a time, 25 minutes each, eight hours: one copy manages 38 questions a day, and two manage 76. So a second copy would do, for €18,000 a month in all, with 25 minutes of waiting for each answer. A store that is made for reading very much at once answers in a minute, and costs €11,000. Nothing could be worked out beforehand to help the copies, since no question comes twice. The price is a night. Whoever studies two years of payments won’t miss it.",
     "cost": "Numbers as old as the last load, and one more system that has to be filled every night.",
     "whatFlips": "If they asked ten light questions a day and needed today’s payments in each, the copy they have would be enough.",
-    "decidedBy": ["No two of their questions are alike", "one takes 25 minutes"],
+    "decidedBy": [
+      "No two of their questions are alike",
+      "€9,000 a month, like the first",
+      "€11,000 a month"
+    ],
     "runs": ["B", "B", "B"],
     "sources": [
       {

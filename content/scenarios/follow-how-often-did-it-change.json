@@ -3,11 +3,11 @@
   "card": "note",
   "note": "everything-follows-one-log",
   "domain": "assistant",
-  "text": "A company keeps its price list in a log, so that its assistant and its shop can both follow it. To save room, the log keeps only the last price for each product and forgets the ones before. A new report is to show how often each price has changed this year.",
+  "text": "A company keeps its price list in a log, so that its assistant and its shop can both follow it. To save room, the log is tidied up each night: of every product only the last price stays, and the ones before are forgotten. A new report is to show how often each price has changed this year.",
   "choices": [
     {
       "id": "cannot-from-this",
-      "text": "It can’t be made from this log, not even for last week"
+      "text": "It can’t be made from this log, for only the changes since last night are all in it"
     },
     {
       "id": "from-the-start",

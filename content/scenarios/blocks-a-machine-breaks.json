@@ -3,7 +3,7 @@
   "card": "note",
   "note": "few-large-files",
   "domain": "logistics",
-  "text": "Forty machines hold 300 terabytes of pictures from cameras in warehouses. Each block lies on three of the machines. One night a machine breaks, with 7.5 terabytes on it, and nobody notices until the morning.",
+  "text": "Forty machines hold 100 terabytes of pictures from cameras in warehouses. Each block lies on three of the machines. One night a machine breaks, with 7.5 terabytes on it, and nobody notices until the morning.",
   "choices": [
     {
       "id": "copied-from-others",

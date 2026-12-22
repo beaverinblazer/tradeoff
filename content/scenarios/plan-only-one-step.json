@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "hardly-faster",
-      "text": "It would hardly be faster, for there is nothing between its steps to save"
+      "text": "It would be a little faster at most, for there is nothing between its steps to save"
     },
     {
       "id": "twenty-times",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "hardly-faster",
-    "why": "The twenty times come from jobs that go over the same data many times: read it once, then keep it in memory. This job reads everything once and writes nearly everything once. Both have to be done with any engine. There may be other reasons to change, such as people who know it. This number isn’t one.",
+    "why": "The twenty times come from jobs that go over the same data many times: read it once, then keep it in memory. This job reads everything once and writes nearly everything once. Both have to be done with any engine. In the same test, the first time through the data was only moderately faster. There may be other reasons to change, such as people who know the new one. This number isn’t one.",
     "runs": ["hardly-faster", "hardly-faster", "hardly-faster"],
     "sources": [
       {

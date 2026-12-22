@@ -3,14 +3,14 @@
   "unit": 15,
   "place": 3,
   "title": "How much is a month?",
-  "story": "Somebody asks for a cluster. Twenty machines, to work out where people waited the longest for their dinner last month. “It was 105 million deliveries,” the request says, and it says so twice.\n\n“A hundred and five million,” says Marek, and lets it stand in the room for a while. It does sound like twenty machines.\n\nLiis asks what one needs of a delivery for this. When it was ordered, when it was at the door, in which street, and some more: about 400 bytes. They lie together in the file storage. The rest stays where it is: the photo of the doorbell, the map, and notes such as “beware of the goose”.",
+  "story": "Somebody asks for a cluster. Twenty machines, to work out where people waited the longest for their dinner last month. “It was 105 million deliveries,” the request says, and it says so twice.\n\n“A hundred and five million,” says Marek, and lets it stand in the room for a while. It does sound like twenty machines.\n\nLiis asks what one needs of a delivery for this. When it was ordered, when it was at the door, in which street, and some more. With its photo of the doorbell, a delivery has 2 MB. Without it, but with the map and notes such as “beware of the goose”, it has 12 KB. What Liis has named comes to about 400 bytes, and it lies by itself in the file storage.",
   "diagram": {
     "id": "where-the-numbers-come-from",
     "step": 3
   },
   "exercise": {
     "kind": "estimate",
-    "question": "One machine reads 1 GB a second. How many seconds does it read for the whole month?",
+    "question": "One machine reads 1 GB a second. How many seconds does it read, for what the job needs of the whole month?",
     "unit": "seconds",
     "key": {
       "low": 35,

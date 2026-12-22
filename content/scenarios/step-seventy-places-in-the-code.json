@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 32,
   "domain": "documents",
-  "text": "A program for shared documents has 34 tables, and our analysts want all of them in a store of their own, just as they are, not more than an hour old. Our code changes them in seventy places. About twice a month somebody also puts something right by hand, directly in the database. To copy everything takes five hours. Somebody has worked out what it would cost to write a message in each of the seventy places: €35,000 now, and then a little with each new table. A program that follows the database would be €900 a month, plus one day of an engineer, about €500.",
+  "text": "A program for shared documents has 34 tables, and our analysts want all of them in a store of their own, just as they are, not more than an hour old. Our code changes them in seventy places. About twice a month somebody also puts something right by hand, directly in the database. To copy everything takes five hours. Somebody has worked out what it would cost to write a message in each of the seventy places: €35,000 now, and then a little with each new table. A program that follows the database would be €900 a month, and one day of an engineer each month, about €500.",
   "reasons": [
     {
       "id": "messages-stay",

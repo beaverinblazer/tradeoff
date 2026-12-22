@@ -3,7 +3,7 @@
   "card": "note",
   "note": "the-same-key-the-same-machine",
   "domain": "community",
-  "text": "A job counts the comments for each club: 2 billion in all, on 100 machines. Each machine gets through a million a second. One club, with a very famous goat, has half of all comments. The other clubs are all small. The job is too slow, and somebody orders 100 more machines.",
+  "text": "A job counts the comments for each club: 2 billion in all, on 100 machines. Each machine gets through a million a second. One club, with a very famous goat, has half of all comments. The other clubs are all small. Each comment is sent to the one machine that is in charge of its club, and is counted there. The job is too slow, and somebody orders 100 more machines.",
   "choices": [
     {
       "id": "still-a-thousand",
