@@ -2,6 +2,8 @@
 import type { Source } from '@tradeoff/content/schema';
 import type { ComponentChildren, RefObject } from 'preact';
 import { WhenOffline } from '../offline/WhenOffline.tsx';
+import { ReportProblem } from '../report/ReportProblem.tsx';
+import type { Reported } from '../report/report.ts';
 import { type Feedback, type Group, RESULT_WORDS, type Row } from './feedback.ts';
 import { Sign } from './Sign.tsx';
 
@@ -86,13 +88,16 @@ interface EndProps {
   /** Takes the focus when the card is answered. */
   headingRef: RefObject<HTMLHeadingElement | null>;
   onNext: () => void;
+  /** What the learner can report here. */
+  reported: Reported;
 }
 
-/** What every answered card has: a heading that takes the focus, and the way on. */
+/** What every answered card has: a heading that takes the focus, the way on, and a way to report it. */
 export function AnsweredCard({
   headingRef,
   heading,
   onNext,
+  reported,
   children,
 }: EndProps & { heading: ComponentChildren; children?: ComponentChildren }) {
   return (
@@ -105,6 +110,7 @@ export function AnsweredCard({
         Next
         <kbd aria-hidden="true">Enter</kbd>
       </button>
+      <ReportProblem about={reported} />
     </div>
   );
 }

@@ -4,6 +4,7 @@ import type { ComponentChildren } from 'preact';
 import { type Library, sourcesOf } from '../cards/library.ts';
 import { WhenOffline } from '../offline/WhenOffline.tsx';
 import { dayInWords } from '../progress/words.ts';
+import { ReportProblem } from '../report/ReportProblem.tsx';
 import { type Listed, type Standing, whenItComes } from './standing.ts';
 
 function Part({ title, children }: { title: string; children: ComponentChildren }) {
@@ -165,6 +166,7 @@ function NoteView({ note, library }: { note: Note; library: Library }) {
       <Checked day={note.checked} />
       <Sources citations={note.sources} library={library} />
       <Chapters ddia={note.ddia} />
+      <ReportProblem about={{ kind: 'note', id: note.id, title: note.title }} />
     </details>
   );
 }
@@ -270,6 +272,7 @@ export function DecisionPage({
           </p>
         </>
       )}
+      <ReportProblem about={{ kind: 'decision', id: decision.number, title: decision.question }} />
     </>
   );
 }

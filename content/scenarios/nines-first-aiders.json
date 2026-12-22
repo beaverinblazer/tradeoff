@@ -32,7 +32,7 @@
     "sources": [
       {
         "source": "aws-availability-dependencies",
-        "for": "What a system can’t work without limits what it can promise; what it can do without for a while does not"
+        "for": "On paper, what a system can’t work without limits what it can promise; what it can do without for a while does not"
       },
       {
         "source": "sre-embracing-risk",

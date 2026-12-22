@@ -33,7 +33,7 @@
       },
       {
         "source": "kleppmann-distributed-locking",
-        "for": "Locks that only save work, locks for correctness, and what a pause does to both"
+        "for": "Locks that only save work, locks for correctness, and what a pause does to the second kind"
       },
       {
         "source": "aws-dynamodb-2025",

@@ -172,7 +172,7 @@
     },
     {
       "source": "aws-ec2-prices",
-      "for": "What traffic costs inside a building, and from one to another"
+      "for": "What traffic costs from one building to another; inside one it is free"
     }
   ],
   "ddia": [1]

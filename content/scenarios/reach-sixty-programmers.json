@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "aws-when-cells",
-        "for": "What copies cost: more machines, a layer in front, special tools; worth it only where failures are very dear"
+        "for": "What copies cost: more machines, a layer in front, special tools; not for every system, but worth much for some of the most critical ones"
       },
       {
         "source": "azure-bulkhead",

@@ -1,6 +1,10 @@
 // What is saved, where, and what leaves the browser. Whoever makes the app save or send something
 // else says so here.
+import { useContext } from 'preact/hooks';
+import { ReportTo } from '../report/ReportProblem.tsx';
+
 export function Privacy() {
+  const takesReports = useContext(ReportTo) !== '';
   return (
     <div class="backup">
       <h1>Privacy</h1>
@@ -35,6 +39,13 @@ export function Privacy() {
           take there, the text has your answer in it. A link to a source opens somebody else’s
           website.
         </p>
+        {takesReports && (
+          <p>
+            “Report a problem” opens an email in your own mail program. Nothing goes out unless you
+            send it. Whoever reads it sees your mail address, but nothing about your answers or your
+            progress.
+          </p>
+        )}
       </section>
     </div>
   );

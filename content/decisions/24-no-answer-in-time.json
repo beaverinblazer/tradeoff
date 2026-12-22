@@ -141,7 +141,7 @@
     },
     {
       "source": "aws-lambda-async-errors",
-      "for": "Work that nobody waits for goes into a queue, is tried again for hours, and may be done twice"
+      "for": "Work that nobody waits for goes into a queue, is tried again for hours if there was no room for it, and may be done twice"
     },
     {
       "source": "tail-at-scale",

@@ -6,6 +6,7 @@ import { useState } from 'preact/hooks';
 import { App } from '../src/App.tsx';
 import { course, learnerAfter, testCard, upToFinalTest } from '../src/decisions/fixture.ts';
 import { ProgressStore } from '../src/progress/store.ts';
+import { ReportTo } from '../src/report/ReportProblem.tsx';
 import { type LocalDay, addDays, localDay } from '../src/schedule/days.ts';
 import { type History, emptyHistory } from '../src/schedule/history.ts';
 import '../src/tokens.css';
@@ -75,4 +76,9 @@ function Preview() {
 
 const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
-render(<Preview />, root);
+render(
+  <ReportTo.Provider value="reports@example.com">
+    <Preview />
+  </ReportTo.Provider>,
+  root,
+);

@@ -7,7 +7,7 @@
   "sources": [
     {
       "source": "spark-sql-tuning",
-      "for": "Spark splits pieces that are much larger than the others, and sends a table of up to 10 MB whole to every machine, unless it is set otherwise"
+      "for": "When it brings tables together, Spark can split pieces that are much larger than the others, and sends a table of up to 10 MB whole to every machine, unless it is set otherwise"
     },
     {
       "source": "mapreduce-2004",

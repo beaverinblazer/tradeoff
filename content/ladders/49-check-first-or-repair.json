@@ -30,7 +30,7 @@
   "sources": [
     {
       "source": "coordination-avoidance",
-      "for": "Choosing one certain name that nobody else has can’t be done without asking in one place"
+      "for": "Choosing one certain name that nobody else has can’t be done without asking the other copies"
     },
     {
       "source": "stripe-limited-inventory",

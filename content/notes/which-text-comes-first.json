@@ -11,7 +11,7 @@
     },
     {
       "source": "elastic-rrf",
-      "for": "Results from different lists have scores that don’t belong together"
+      "for": "Lists can be joined even if their scores have nothing to do with each other"
     }
   ],
   "ddia": [4]

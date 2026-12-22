@@ -32,7 +32,7 @@
     "sources": [
       {
         "source": "anthropic-context-engineering",
-        "for": "Notes kept outside the conversation, and data fetched when needed: often the two together"
+        "for": "Notes kept outside the conversation, and data fetched when needed; some agents load a part at the start and fetch the rest"
       },
       {
         "source": "owasp-agent-security",

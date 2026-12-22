@@ -48,7 +48,7 @@
     },
     {
       "source": "aws-lambda-async-errors",
-      "for": "Work nobody waits for: a queue, tries for up to six hours, and sometimes the same event twice"
+      "for": "Work nobody waits for: a queue, tries for up to six hours if there was no room, and sometimes the same event twice"
     },
     {
       "source": "tail-at-scale",

@@ -41,7 +41,7 @@
       },
       {
         "source": "aws-queue-backlogs",
-        "for": "A system can be fully busy with work that has become useless because its caller has given up"
+        "for": "Work that waits in a long queue can be finished too late to be of use to anybody"
       }
     ]
   }

@@ -2,6 +2,7 @@
 // an episode's exercise and a ladder's step are all one of these.
 import type { ComponentChildren, RefObject } from 'preact';
 import { useLayoutEffect, useId, useRef, useState } from 'preact/hooks';
+import type { Reported } from '../report/report.ts';
 import type { Confidence } from '../schedule/history.ts';
 import { AnsweredCard, FeedbackView } from './FeedbackView.tsx';
 import type { Feedback } from './feedback.ts';
@@ -24,6 +25,8 @@ interface CommonProps {
   question: Question;
   /** Undefined: the learner is told only that the answer is in. */
   feedbackOf: (given: Given) => Feedback | undefined;
+  /** What the learner can report once it is answered. */
+  reported: Reported;
   /** The learner has read the answer. */
   onNext: () => void;
   /** More to do once the feedback is there, above Next. */
@@ -45,7 +48,7 @@ export type AskedProps = CommonProps & AnswerProps;
 
 /** Give it a key of its own for each question: nothing of the last one may stay. */
 export function Asked(props: AskedProps) {
-  const { question, feedbackOf, onNext, more, before, intro, drawing } = props;
+  const { question, feedbackOf, reported, onNext, more, before, intro, drawing } = props;
   const [given, setGiven] = useState<Given>(before ?? { picks: [] });
   const [isAnswered, setAnswered] = useState(before !== undefined);
   const feedback = isAnswered ? feedbackOf(given) : undefined;
@@ -81,8 +84,8 @@ export function Asked(props: AskedProps) {
     const { key, target } = event;
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (!(target instanceof Element)) return;
-    // On a link, a button or a text, Enter is that one's own; on the part that is already chosen, it answers.
-    const own = target.closest('a, button, summary, textarea');
+    // On a link, a button, a text or a report, Enter is that one's own; on the part that is already chosen, it answers.
+    const own = target.closest('a, button, summary, textarea, .report');
     const isChosen = own?.getAttribute('aria-pressed') === 'true' && missing === undefined;
     const isEnter = key === 'Enter' && (!own || isChosen);
     if (isAnswered) {
@@ -146,10 +149,15 @@ export function Asked(props: AskedProps) {
         </QuestionForm>
       )}
       {isAnswered && !feedback && (
-        <AnsweredCard headingRef={result} heading="Your answer is in" onNext={onNext} />
+        <AnsweredCard
+          headingRef={result}
+          heading="Your answer is in"
+          reported={reported}
+          onNext={onNext}
+        />
       )}
       {feedback && (
-        <FeedbackView headingRef={result} feedback={feedback} onNext={onNext}>
+        <FeedbackView headingRef={result} feedback={feedback} reported={reported} onNext={onNext}>
           {more?.(given)}
         </FeedbackView>
       )}

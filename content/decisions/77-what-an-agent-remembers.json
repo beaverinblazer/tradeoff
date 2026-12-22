@@ -141,7 +141,7 @@
   "sources": [
     {
       "source": "anthropic-context-engineering",
-      "for": "Shorten long conversations, keep notes outside them for long work, or fetch data when it is needed, above all where it changes"
+      "for": "Shorten long conversations, keep notes outside them for long work, or fetch data when it is needed"
     },
     {
       "source": "memory-injection",
@@ -152,8 +152,8 @@
       "for": "Keep memories of different users apart, check what goes in, and let it run out"
     },
     {
-      "source": "gdpr-17",
-      "for": "People may demand that their data be erased, with some exceptions"
+      "source": "gdpr",
+      "for": "Articles 15 to 17: people can see what is stored about them, have it corrected and, with some exceptions, erased"
     }
   ]
 }

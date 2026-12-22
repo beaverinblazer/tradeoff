@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "google-recommendation-stages",
-        "for": "Three steps: find some hundred candidates among very many, score those, and then adjust the list as a whole"
+        "for": "Three steps: find some hundreds or thousands of candidates among very many, score those, and then adjust the list as a whole"
       }
     ]
   }

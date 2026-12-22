@@ -139,7 +139,7 @@
     },
     {
       "source": "prometheus-instrumentation",
-      "for": "A number may be split only into few groups; whoever needs more should look for another way"
+      "for": "As a rule, a number is split into fewer than ten groups; whoever needs more than a hundred should look for another way"
     },
     {
       "source": "opentelemetry-sensitive-data",

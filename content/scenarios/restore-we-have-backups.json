@@ -50,7 +50,7 @@
       },
       {
         "source": "gitlab-2017",
-        "for": "Several kinds of backup, and nobody had the job of checking that they worked"
+        "for": "Several kinds of backup, and nobody had the job of testing the regular one"
       }
     ]
   }

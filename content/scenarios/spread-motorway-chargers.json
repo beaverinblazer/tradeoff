@@ -32,7 +32,7 @@
     "sources": [
       {
         "source": "microsoft-grpc-performance",
-        "for": "A balancer that shares out connections works for short, separate ones, and sends every call of one long connection to the same server"
+        "for": "A balancer that shares out connections spreads calls that each have their own, and sends every call of one long connection to the same server"
       },
       {
         "source": "kubernetes-grpc-balancing",

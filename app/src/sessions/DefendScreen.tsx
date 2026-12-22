@@ -5,6 +5,7 @@ import { RESULT_WORDS } from '../cards/feedback.ts';
 import { decisionOf, optionOf } from '../cards/library.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
+import { ReportProblem } from '../report/ReportProblem.tsx';
 import { localDay } from '../schedule/days.ts';
 import { type ChatApp, believable, emptyHistory, recordAnswer } from '../schedule/history.ts';
 import type { CodeResult } from './code.ts';
@@ -99,6 +100,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
     return true;
   };
 
+  const report = <ReportProblem about={{ kind: 'defended card', id: scenario.id }} />;
   if (saved) {
     return (
       <div class="session">
@@ -115,6 +117,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
         <p>
           <GoOn />
         </p>
+        {report}
       </div>
     );
   }
@@ -170,6 +173,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
           Leave it
         </button>
       </p>
+      {report}
     </div>
   );
 }

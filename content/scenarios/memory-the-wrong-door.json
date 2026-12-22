@@ -33,7 +33,7 @@
     "sources": [
       {
         "source": "anthropic-context-engineering",
-        "for": "Fetch data when it is needed, where it changes often"
+        "for": "Fetch data when it is needed, so that no outdated copy is used"
       }
     ]
   }

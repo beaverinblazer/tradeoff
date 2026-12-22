@@ -23,7 +23,7 @@
       },
       {
         "source": "buf-breaking",
-        "for": "A check in the build finds a change that old readers or stored messages can’t bear"
+        "for": "A check in the build finds a change that old readers or messages on their way can’t bear"
       },
       {
         "source": "confluent-when-registry",

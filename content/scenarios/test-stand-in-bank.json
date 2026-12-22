@@ -36,7 +36,7 @@
       },
       {
         "source": "swe-book-larger-testing",
-        "for": "It must be compared with the real one now and then"
+        "for": "How to know that it still behaves like the real one: tests of what both have promised, or recorded answers"
       },
       {
         "source": "pact-when-to-use",
