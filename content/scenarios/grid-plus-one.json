@@ -26,10 +26,6 @@
       {
         "source": "pandas-sparse",
         "for": "Only the values that differ from one chosen value, such as “missing” or 0, are stored. In its example, 320 KB become a few hundred bytes"
-      },
-      {
-        "source": "scipy-sparse-tutorial",
-        "for": "Only the places where there is data are recorded, each with its value; all others count as zero"
       }
     ]
   }
