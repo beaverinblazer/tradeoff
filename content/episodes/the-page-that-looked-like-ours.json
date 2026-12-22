@@ -1,0 +1,54 @@
+{
+  "id": "the-page-that-looked-like-ours",
+  "unit": 6,
+  "place": 3,
+  "title": "The page that looked like ours",
+  "story": "“Your pay is waiting, sign in here.” Forty couriers get this message on Thursday evening. The page behind it has our colours, our logo and even our spelling mistake. Nine couriers type in their password, and then the code from their phone. On Friday their pay goes to an account that none of them knows.\n\nWe look at the page together. “It loads faster than ours,” says Marek, with some respect. Liis asks which phones the couriers have. Recent ones, all of them, because our app doesn’t run on the others.",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we change for the couriers?",
+    "choices": [
+      {
+        "id": "key-in-phone",
+        "text": "A key in the phone, instead of the password"
+      },
+      {
+        "id": "longer-password",
+        "text": "A password of at least sixteen characters"
+      },
+      {
+        "id": "text-message",
+        "text": "A code by text message, on top of what we have"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "nothing-to-type",
+        "text": "It answers only our own address, so there is nothing to type into a false page"
+      },
+      {
+        "id": "hard-to-guess",
+        "text": "Whoever wants to get in then has to guess something that can’t be guessed"
+      },
+      {
+        "id": "one-more-step",
+        "text": "With one more step, a thief would have to steal three things and not two"
+      }
+    ],
+    "key": {
+      "answer": "key-in-phone",
+      "reason": "nothing-to-type",
+      "why": "Nobody guessed anything on Thursday. The couriers handed it over themselves, the code too. A password of sixteen characters is typed into the wrong page just as quickly, if with more mistakes, and a third code would have been the third thing they typed in. The key in the phone looks at the address first. If it isn’t ours, it doesn’t answer, however good the colours are. What remains is the day on which a phone is lost: then we have to know the courier by some other way, and that way must not be easier than the front door.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 43,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["bots-with-good-manners"]
+}

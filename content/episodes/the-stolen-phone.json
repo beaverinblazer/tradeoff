@@ -1,0 +1,43 @@
+{
+  "id": "the-stolen-phone",
+  "unit": 6,
+  "place": 2,
+  "title": "The stolen phone",
+  "story": "At 14:05 a courier in Riga reports that the phone is gone, and the jacket too. Support closes the account at once and says something kind.\n\nThe phone goes on working until 22:00, when the shift ends. By then somebody has taken eleven orders with it. Nine have arrived, says the list, and two customers praise the friendly courier. “The proof in the phone was good until the end of the shift,” says Liis. “We wanted it that way.” Nobody says anything for a while. Then Liis tells us about a company that had a second lock on every door.",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "CircleCI, December 2022. The company builds and tests the programs of other companies, and keeps the keys that this takes. At the end of the month a customer reports that a stranger has used one of its keys. Everybody who works at CircleCI signs in with a password and a second factor. The intruder needed neither. How did the intruder get in?",
+    "choices": [
+      {
+        "id": "signed-in-already",
+        "text": "A program on one laptop copied the proof of somebody who was signed in already"
+      },
+      {
+        "id": "false-page",
+        "text": "Somebody typed the password and the second factor into a page that only looked like the real one"
+      },
+      {
+        "id": "old-account",
+        "text": "The account of somebody who had left the company was still open, with a password that others knew"
+      },
+      {
+        "id": "customers-key",
+        "text": "With the key of one customer, it was possible to open the drawers of all the others as well"
+      }
+    ],
+    "key": {
+      "answer": "signed-in-already",
+      "why": "Malware on an engineer’s laptop took the session, the proof that every request shows after signing in. Whoever has that is signed in, from anywhere, and nobody asks for a password again. The virus scanner had noticed nothing. The locks on the door were good, but the thief came with somebody’s visitor’s badge. So ask of every proof: how long is it good for, and how do we end it early? CircleCI then ended all keys and asked its customers to replace theirs. It was a long January."
+    },
+    "postmortem": "circleci-2023"
+  },
+  "ladder": {
+    "decision": 92,
+    "steps": [3, 4]
+  },
+  "notes": ["where-secrets-live", "the-first-day-after-a-break-in"]
+}
