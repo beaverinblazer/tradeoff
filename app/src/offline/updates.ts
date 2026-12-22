@@ -62,7 +62,7 @@ export function keepUpToDate({
   if (!container || !OFFLINE) return () => undefined;
   const mine = versionIn(document);
   let next: string | undefined;
-  let askedAt = Date.now();
+  let askedAt = 0;
 
   const look = async () => {
     if (container.controller) next = await nextVersion().catch(() => undefined);
@@ -74,7 +74,7 @@ export function keepUpToDate({
       await (await register()).update();
       askedAt = Date.now();
     } catch {
-      // Offline, or the download failed: it is asked again later.
+      // Offline, or the download failed: it is asked again later, and the app works on without it.
     }
   };
   const askInTime = () => {
@@ -95,11 +95,8 @@ export function keepUpToDate({
   const timer = setInterval(askInTime, HOUR);
   // A new version may have taken over while this page was loading.
   onChange();
-  // Should it fail, the app works on without it, online; the next opening asks again.
-  void loaded
-    .catch(() => undefined)
-    .then(register)
-    .catch(() => undefined);
+  // The browser asks too when a page opens, but in its own time.
+  void loaded.catch(() => undefined).then(ask);
 
   return () => {
     container.removeEventListener('controllerchange', onChange);

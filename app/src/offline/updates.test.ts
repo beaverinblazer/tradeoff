@@ -167,17 +167,18 @@ describe('an open app', () => {
     expect(workers.asked).toEqual([]);
     load();
     await settle();
-    expect(workers.asked).toEqual(['register /sw.js {"updateViaCache":"none"}']);
+    expect(workers.asked).toEqual(['register /sw.js {"updateViaCache":"none"}', 'update']);
     stop();
     workers.asked = [];
     await start({ loaded: Promise.reject(new Error('no course')) });
-    expect(workers.asked).toHaveLength(1);
+    expect(workers.asked).toHaveLength(2);
   });
 
   const updates = () => workers.asked.filter((one) => one === 'update').length;
 
   it('looks for a new version every hour, and when it is looked at after a week', async () => {
     await start();
+    workers.asked = [];
     await vi.advanceTimersByTimeAsync(HOUR);
     expect(updates()).toBe(1);
     document.dispatchEvent(new Event('visibilitychange'));
@@ -192,6 +193,7 @@ describe('an open app', () => {
 
   it('looks for a new version when it is back online, also after a download that failed', async () => {
     await start();
+    workers.asked = [];
     workers.updating = () => Promise.reject(new TypeError('no network'));
     dispatchEvent(new Event('online'));
     await settle();
