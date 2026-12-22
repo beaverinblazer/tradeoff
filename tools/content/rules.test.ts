@@ -637,6 +637,15 @@ for (const [name, path] of [
     assert.match(found.reason, /^its longest prompt for the chat has \d+ characters; at most 6000/);
   });
 }
+test('a Defend’s prompt is measured by itself: it repeats the words that decide', () => {
+  const text = 'x'.repeat(3000);
+  const path = 'scenarios/fixture-fork.json';
+  const found = problemsAfter(path, { text, 'key.decidedBy': [text], 'key.accepted': [] });
+  assert.deepEqual(
+    found.map(({ file, at }) => [file, at]),
+    [[path, undefined]],
+  );
+});
 test('no prompt names a job title as the learner’s', () => {
   for (const kind of SessionKind.options) {
     const { value } = readFixture(itemWith(BOSS));
