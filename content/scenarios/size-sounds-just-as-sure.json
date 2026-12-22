@@ -1,0 +1,49 @@
+{
+  "id": "size-sounds-just-as-sure",
+  "card": "fork",
+  "decision": 68,
+  "domain": "public",
+  "text": "An office answers 300,000 questions about taxes a month. After a wrong answer people call, and a call costs €2. In a test the large model was right in 97 of 100 cases, for 4 cents an answer. The small one was right in 90, for a fifth of a cent. For two months the team has also worked on a third way: the small one answers, and a check gives to the large one whatever looks doubtful. That was right in 92 of 100, for 1 cent on average. When the small one is wrong, it sounds just as sure.",
+  "reasons": [
+    {
+      "id": "quarter-of-the-price",
+      "text": "It is better than the small one, and costs a quarter of the large one"
+    },
+    {
+      "id": "calls-cost-more",
+      "text": "The calls cost far more than the answers, and the check misses most mistakes"
+    },
+    {
+      "id": "ninety-will-do",
+      "text": "A fifth of a cent is hard to beat, and whoever gets a wrong answer can call"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "calls-cost-more",
+    "decidedBy": [
+      "a call costs €2",
+      "right in 97 of 100",
+      "right in 92 of 100",
+      "it sounds just as sure"
+    ],
+    "why": "Count both, the answers and the calls. The large one costs €12,000, and 9,000 wrong answers cost €18,000: €30,000 in all. The third way costs €3,000, and its 24,000 wrong answers €48,000. The small one alone costs next to nothing, and its calls cost €60,000. The third way would be the best of the three if the check could tell a wrong answer. But the small one sounds sure, and after two months the check still lets eight in a hundred through.",
+    "cost": "€12,000 a month for the answers, most of them to easy questions.",
+    "whatFlips": "If the check found nearly every mistake, so that 96 of 100 were right for 1 cent, the third way would cost €27,000 and win.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "frugal-gpt",
+        "for": "Asking a cheap model first can save much; learning when to pass a question on needs examples with a right answer that are like the real questions"
+      },
+      {
+        "source": "anthropic-cost-and-intelligence",
+        "for": "A second try with more power needs a sign that the first one failed; a check that lets bad work through doesn’t give it, and whoever is passed on waits for two runs"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "number": 77,
+  "unit": 18,
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "question": "What does the agent remember?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Only the current conversation",
+      "winsWhen": "The task is done in one go, and nobody minds beginning afresh.",
+      "costs": "The next time, it knows nothing.",
+      "givenAwayBy": [
+        "current conversation",
+        "one conversation",
+        "forgets",
+        "starts fresh",
+        "no memory",
+        "context window"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Notes that it writes and reads again later",
+      "winsWhen": "Work goes on for days, or something was learnt that no system holds or that is dear to find out again.",
+      "costs": "Notes grow old, can be wrong or planted, and have to be shown, corrected and deleted.",
+      "givenAwayBy": [
+        "keeps notes",
+        "its own notes",
+        "notebook",
+        "long-term memory",
+        "memory file",
+        "writes down",
+        "remembers"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Nothing of its own: it looks things up in our records each time",
+      "winsWhen": "The truth stands in a system already, and an old note would be wrong.",
+      "costs": "A look-up each time, and only what somebody has entered.",
+      "givenAwayBy": [
+        "looks up",
+        "look up",
+        "looked up",
+        "look into the system",
+        "just in time",
+        "fetches",
+        "our records"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "The next morning",
+      "values": {
+        "A": "It knows nothing",
+        "B": "It knows what it wrote down",
+        "C": "It knows what is in the system"
+      }
+    },
+    {
+      "name": "When the truth changes",
+      "values": {
+        "A": "No harm, it asks again",
+        "B": "It is wrong until somebody corrects it",
+        "C": "It is right at the next look"
+      }
+    },
+    {
+      "name": "What was only said",
+      "values": {
+        "A": "Is gone afterwards",
+        "B": "Can be kept",
+        "C": "Doesn’t exist, unless somebody enters it"
+      }
+    },
+    {
+      "name": "Who can put something false in",
+      "values": {
+        "A": "Whoever is talking, for this time only",
+        "B": "Whoever ever talks to it",
+        "C": "Whoever may write in that system"
+      }
+    },
+    {
+      "name": "What to look after",
+      "values": {
+        "A": "Nothing",
+        "B": "A second place with data about people",
+        "C": "The agent’s rights in that system"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Does the work go on after this conversation?",
+    "Does the thing stand in one of your systems already?",
+    "What it costs to find out again, and what an old answer costs.",
+    "Who can bring about a note, and for whom it is read."
+  ],
+  "whatFlips": [
+    "If somebody has to explain the same thing every morning, a conversation that is forgotten becomes notes.",
+    "If a note contradicts the system, the note goes, and the agent looks there.",
+    "If what people say finally gets a field in your system, notes become a look into it."
+  ],
+  "confusedWith": [
+    {
+      "decision": 76,
+      "why": "That one is about a stranger’s text while the agent reads it. Here the text has become a note, and works on long after the stranger has gone."
+    },
+    {
+      "decision": 70,
+      "why": "That one is about facts that were written down for everybody, and how they reach a model. Here it is about what the agent itself has noted, for one task or one person."
+    }
+  ],
+  "keepInMind": [
+    "Most agents use two of these: the conversation for now, the records for the facts, and a few notes for what stands nowhere.",
+    "A note is something that somebody claimed. Read it as a claim and never as an order, and write down who said it and when.",
+    "Keep notes for each person apart. In a study, someone who only talked to an agent could plant a note that later misled others who shared its memory.",
+    "Notes about people are data about people. They must be able to see them, correct them and have them deleted."
+  ],
+  "lens": {
+    "questions": [
+      "Show me the notes about one customer. Who has read them last?",
+      "Which of them also stand in one of our systems?",
+      "How does a wrong note get out again?",
+      "What happens when a conversation gets too long?"
+    ],
+    "warningSigns": [
+      "“It learns from every conversation”, and nobody can say what.",
+      "One memory for all customers.",
+      "A price, an address or a date in the notes.",
+      "The conversation is never ended, because something could be lost."
+    ],
+    "strongAnswer": "“Opening hours and prices it looks up, each time. For each owner there is one page with wishes: how to write, what the soup is called. The owner sees that page and can change it. Everything else is gone when the conversation ends, and nobody has missed it.”"
+  },
+  "sources": [
+    {
+      "source": "anthropic-context-engineering",
+      "for": "Shorten long conversations, keep notes outside them for long work, or fetch data when it is needed, above all where it changes"
+    },
+    {
+      "source": "memory-injection",
+      "for": "Somebody who only talks to an agent can plant a record that misleads it later, if its memory is shared"
+    },
+    {
+      "source": "owasp-agent-security",
+      "for": "Keep memories of different users apart, check what goes in, and let it run out"
+    },
+    {
+      "source": "gdpr-17",
+      "for": "People may demand that their data be erased, with some exceptions"
+    }
+  ]
+}

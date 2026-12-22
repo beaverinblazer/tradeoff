@@ -1,0 +1,32 @@
+{
+  "id": "watch-water-in-the-cellar",
+  "card": "note",
+  "note": "watching-an-ai-at-work",
+  "domain": "public",
+  "text": "“There’s water in my cellar,” people write to a city’s assistant, about 40 in a bad hour. On Sunday the provider of the model was down for two hours. In the window a small wheel went round. In the office a clerk sat at a telephone and could have taken 60 calls an hour, and it hardly rang. A second provider would cost €2,000 a month.",
+  "choices": [
+    {
+      "id": "say-the-number",
+      "text": "When no answer comes, the window should show the telephone number"
+    },
+    {
+      "id": "second-provider",
+      "text": "Only a second provider can help when the first one is down"
+    },
+    {
+      "id": "better-promise",
+      "text": "The provider has to promise that it will not be down again"
+    }
+  ],
+  "key": {
+    "answer": "say-the-number",
+    "why": "What was missing wasn’t a model but a sentence: “Please call this number.” It costs nothing, needs no model, and the clerk can take more calls than come in. Every provider is down now and then, whatever it promises. A second one would help too, if somebody keeps testing it, for €2,000 a month. If 400 people an hour wrote, the clerk would no longer be enough.",
+    "runs": ["say-the-number", "say-the-number", "say-the-number"],
+    "sources": [
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+      }
+    ]
+  }
+}

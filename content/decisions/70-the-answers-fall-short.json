@@ -1,0 +1,161 @@
+{
+  "number": 70,
+  "unit": 17,
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "question": "The model’s answers fall short. Do we put more in the prompt, look things up, or train it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Put everything in the prompt",
+      "winsWhen": "Everything that a question may need is small enough to send along each time.",
+      "costs": "All of it is read, and paid for, with every question.",
+      "givenAwayBy": [
+        "in the prompt",
+        "system prompt",
+        "long context",
+        "context window",
+        "send everything along"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Look up the right parts for each question (retrieval)",
+      "winsWhen": "The material is too large to send along, or changes often, and the right part can be found by a search or in our own database.",
+      "costs": "A search that can miss the right page, and then nobody is told.",
+      "givenAwayBy": [
+        "retrieval",
+        "RAG",
+        "vector database",
+        "look it up",
+        "looks it up",
+        "retrieval-augmented"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Train the model on examples (fine-tuning)",
+      "winsWhen": "The facts are there, but the style, the form or the judgement is still wrong, or a cheaper model has to learn one task; and there are good examples.",
+      "costs": "Good examples, a model that lets itself be trained, and training again when it ends.",
+      "givenAwayBy": [
+        "fine-tune",
+        "fine-tuned",
+        "fine-tuning",
+        "LoRA",
+        "train the model",
+        "trained on examples"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it cures",
+      "values": {
+        "A": "A missing fact",
+        "B": "A missing fact, out of very many",
+        "C": "A way of doing it that can be shown but not described"
+      }
+    },
+    {
+      "name": "When a fact changes",
+      "values": {
+        "A": "Change the text",
+        "B": "Change the page",
+        "C": "Train again, and it may still say the old one"
+      }
+    },
+    {
+      "name": "What a question costs",
+      "values": {
+        "A": "The whole text, each time",
+        "B": "The parts that were found",
+        "C": "The question alone"
+      }
+    },
+    {
+      "name": "Can the answer show where it is from?",
+      "values": {
+        "A": "Yes",
+        "B": "Yes, the page that was found",
+        "C": "No"
+      }
+    },
+    {
+      "name": "When the model is switched off",
+      "values": {
+        "A": "Test again",
+        "B": "Test again",
+        "C": "Train again, if the next one can be trained"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Is a fact missing, or is it the way of doing it?",
+    "How much would have to go along with a question?",
+    "How often does it change?",
+    "Must the answer show where it is from?",
+    "Are there good examples, and may this model be trained at all?"
+  ],
+  "whatFlips": [
+    "If the material outgrows what one can send along, or makes each question too slow or too dear, look things up.",
+    "If a search keeps missing the right part of a small collection, send all of it along.",
+    "If what is missing are facts that change, training is the wrong cure."
+  ],
+  "confusedWith": [
+    {
+      "decision": 57,
+      "why": "That one is about how a search finds things: by words or by meaning. Here it is about whether the model needs a search at all."
+    },
+    {
+      "decision": 77,
+      "why": "That one is about what an agent keeps from its own work, and for how long. Here it is about what we know already, and how the model gets to know it."
+    }
+  ],
+  "keepInMind": [
+    "Read twenty wrong answers first. For each, ask: did it lack a fact, or did it have it and do it wrong?",
+    "Whatever is looked up or sent along: your own code has to make sure that this person may see it, before the model does.",
+    "A few good examples in the prompt often do what training would do, in an afternoon. Try that first.",
+    "Not every model can be trained, and an offer can end. In December 2026, some providers offer it and others don’t."
+  ],
+  "lens": {
+    "questions": [
+      "Show me five wrong answers. What was missing?",
+      "Did the right page go along?",
+      "How many pages are there, and when did one last change?",
+      "What happens to the training when this model is switched off?"
+    ],
+    "warningSigns": [
+      "The model is to be trained so that it knows our prices.",
+      "“We need a vector database”, for a handbook of thirty pages.",
+      "Nobody knows if the right page was found when the answer was wrong.",
+      "There are three sentences in capital letters in the prompt."
+    ],
+    "strongAnswer": "“We read forty wrong answers. In 31, the right page hadn’t been found, so we mend the search. In six it was there and the answer said something else. Three were matters of taste. Training would have helped with those three.”"
+  },
+  "sources": [
+    {
+      "source": "openai-llm-accuracy",
+      "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+    },
+    {
+      "source": "retrieval-augmented-generation",
+      "for": "Text that is looked up made answers more factual than the model’s memory alone, and it can be kept up to date"
+    },
+    {
+      "source": "lost-in-the-middle",
+      "for": "Models use a long prompt unevenly, and worst what stands in its middle"
+    },
+    {
+      "source": "fine-tuning-new-knowledge",
+      "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+    },
+    {
+      "source": "google-model-tuning",
+      "for": "Begin with the prompt; train on a hundred to some thousands of good examples when a task is unusual and prompting isn’t enough"
+    },
+    {
+      "source": "openai-deprecations",
+      "for": "An offer can end: at OpenAI, customers can no longer train a model themselves since 15 December 2026, and a trained model ends with the model it is based on"
+    }
+  ]
+}

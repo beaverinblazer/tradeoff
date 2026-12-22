@@ -126,6 +126,10 @@
     {
       "decision": 79,
       "why": "The database you run may already be able to do both. That one asks if a system of its own is worth its upkeep."
+    },
+    {
+      "decision": 70,
+      "why": "That one asks what a language model needs so that its answers become good: more text along with the question, a search, or training. Here it is about how a search compares."
     }
   ],
   "keepInMind": [

@@ -1,0 +1,44 @@
+{
+  "id": "before-it-looks-all-right",
+  "card": "compare",
+  "decision": 72,
+  "cases": [
+    {
+      "domain": "community",
+      "text": "In an app for people who like to walk, one can take a picture of a mushroom, and a model says what it is. It’s used by people who don’t know mushrooms, for the others needn’t ask."
+    },
+    {
+      "domain": "documents",
+      "text": "A program translates contracts. A small firm rents a hall in Finland and gets the contract in its own language. Nobody there reads Finnish. On page six it now says “may” where it said “must”."
+    }
+  ],
+  "choices": [
+    {
+      "id": "can-kill",
+      "text": "If the answer is wrong, it can cost somebody’s life"
+    },
+    {
+      "id": "cant-see-it",
+      "text": "Whoever gets the answer has no way to see that it is wrong"
+    },
+    {
+      "id": "signed-is-signed",
+      "text": "Once it is signed, it holds for years"
+    },
+    {
+      "id": "only-a-picture",
+      "text": "The model has nothing to go by but a picture"
+    }
+  ],
+  "key": {
+    "answer": "cant-see-it",
+    "why": "The danger and the picture are only in the first case, and the signature only in the second. But both people ask because they can’t judge it themselves. So the answer looks all right, whether it is or not, and a line that it was made by AI helps neither of them. Something has to stand in between that knows more than the reader: a check that recognises the bad cases, or somebody who knows mushrooms or Finnish.",
+    "runs": ["cant-see-it", "cant-see-it", "cant-see-it"],
+    "sources": [
+      {
+        "source": "microsoft-overreliance",
+        "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+      }
+    ]
+  }
+}

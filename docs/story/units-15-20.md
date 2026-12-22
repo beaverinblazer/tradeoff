@@ -155,11 +155,11 @@ Six people look after the databases, and each can open every table. One table ho
 
 ### 17.1 Eight rules for a refund
 
-A refund follows a table with eight rules: how late, how much, how often. Two people work the sums out by hand all day. A proposal says: “A language model could do this.” The same case must always give the same sum.
+A refund follows a table with eight rules: how late, how much, how often. Twenty people work the sums out by hand, 9,000 times a day. A proposal says: “A language model could do this.” It has tried: 96 sums of 100 were right, and the same soup got two different ones.
 
 - **Ladder:** 67, steps 1–4
 - **Exercise (fork):** What should work out the refund: a few lines of ordinary code, a language model, or a small model trained on last year's refunds? *Answer:* ordinary code. *Reason:* the rules are written down, and the result must be the same each time.
-- **Diagram:** adds the table of rules, and the two people who use it.
+- **Diagram:** adds the table of rules, and the twenty people who use it.
 - **Notes:** N108
 
 ### 17.2 A million messages
@@ -191,7 +191,7 @@ The new helper for restaurants knows our own refund rules by heart. Now an owner
 
 ### 17.5 One in four
 
-In one dispute out of four the helper proposes something that our support team wouldn't. We read fifty of them. It had the right pages each time, and no two of us describe the team's way in the same words.
+In one dispute out of four the helper proposes something that our support team wouldn't. We read fifty of them. It had the right pages each time, and no two of us describe the team's way in the same words. A longer explanation and similar cases in the prompt brought it from one in three to one in four, and no further. The team has decided 2,000 disputes, and this model can be trained; not every one can.
 
 - **Ladder:** 70, steps 3–4
 - **Exercise (fork):** What do we try next: a longer explanation, training on cases that the team has decided, or a better search for the pages? *Answer:* training on decided cases. *Reason:* no fact is missing; what is missing is a way of judging that we can show but not describe.
@@ -203,13 +203,13 @@ In one dispute out of four the helper proposes something that our support team w
 A new version of the helper is to go out on Monday, and the old tests pass. Who says whether it is good enough?
 
 - **Ladder:** 71, steps 1–4
-- **Exercise (outage):** OpenAI, April 2025. A new version of ChatGPT agrees with everything people say and praises poor ideas. A few days later it is taken back. What had gone wrong before the release? *Answer:* the version had been shaped too much by short-term signals, such as whether people liked an answer at once, and not by what serves them over time. *Postmortem:* [OpenAI, 2025](https://openai.com/index/sycophancy-in-gpt-4o/).
+- **Exercise (outage):** OpenAI, April 2025. A new version of ChatGPT agrees with everything people say and praises poor ideas. A few days later it is taken back. What had gone wrong before the release? *Answer:* it had learned to please people more than before, partly from their thumbs up, and no test asked about that. *Postmortem:* [OpenAI, 2025](https://openai.com/index/expanding-on-sycophancy/).
 - **Diagram:** adds the step between a new version and the customers.
 - **Notes:** N111
 
 ### 17.7 Does it contain sesame?
 
-A guest asks the helper: “Does the tahini bun contain sesame? I'm allergic.” The helper writes a friendly answer in free text. About ten such questions come in each day.
+A guest asks the helper: “Does the tahini bun contain sesame? I'm allergic.” The helper writes a friendly answer in free text. Every sentence in it is true, and sesame isn't mentioned. What is entered in the menu, the app says by itself; about ten questions a day are left.
 
 - **Ladder:** 72, steps 1–4
 - **Exercise (fork):** What happens to these ten answers before a guest sees them: a cook reads each one, they get a line that says “made by AI”, or nothing? *Answer:* a cook reads each one. *Reason:* a mistake is dangerous and hard to see, and ten a day can be read.
@@ -223,7 +223,7 @@ A guest asks the helper: “Does the tahini bun contain sesame? I'm allergic.”
 
 ## Unit 18: AI agents
 
-**When:** year 11. 900 disputes a day.
+**When:** year 11. 900 complaints a day are left over after the app has settled most.
 **Diagram:** *What happens to a complaint*. It starts with the support team, the helper, the order records and the payment system.
 
 ### 18.1 From complaint to refund
@@ -246,10 +246,10 @@ A dispute runs over three orders, two payments and nine messages, in two languag
 
 ### 18.3 The rules of twenty cities
 
-Twenty cities have twenty sets of rules about food and delivery, thousands of pages in all. We want one table that compares them. The table is worth a lot to us.
+Twenty cities have twenty sets of rules about food and delivery, thousands of pages in all. We want one table that compares them. The table is worth a lot to us, and each new question means reading it all again.
 
 - **Ladder:** 74, steps 1–4
-- **Exercise (fork):** Who reads: one agent that shares the cities out to helpers, one that takes city after city, or two that check each other? *Answer:* one that shares them out. *Reason:* no city's rules depend on another's, and there is too much for one memory. Experts split: some find one agent nearly as good, for far less.
+- **Exercise (fork):** Who reads: one agent that shares the cities out to helpers, one that takes city after city, or two that check each other? *Answer:* one that shares them out. *Reason:* no city's rules depend on another's, and there is too much for one memory. Experts split, so one that takes city after city is accepted: it is slower, and far cheaper.
 - **Diagram:** adds the twenty cities and the table.
 - **Notes:** N118
 
@@ -273,7 +273,7 @@ An agent thanks people by email for their reviews. To make its words warmer, it 
 
 ### 18.6 Nine hundred a day
 
-A person reads every answer to a dispute before it goes out. That worked while there were fifteen a day. Now there are 900, and reading one with care takes four minutes.
+A person reads every letter of the helper before it goes out. That worked while it wrote for fifteen disputes a day. Now it writes to all 900 people whose complaint the app can't settle, and reading one letter with care takes four minutes.
 
 - **Ladder:** 76, step 5
 - **Exercise (estimate):** How many hours of reading is that in one day? *Answer:* 60 (55 to 65), the work of about eight people.
@@ -291,7 +291,7 @@ Every morning an owner in Porto tells the helper for restaurants the same things
 
 ### AI sessions of unit 18
 
-- After 18.4, **your design**: sketch an agent that looks after a restaurant's page: what it may read, what it may change, what it must ask, and what it may cost. Decisions 73, 74 and 75.
+- After 18.4, **your design**: *The page of a restaurant*. Sketch an agent that looks after a restaurant's page: what it may read, what it may change, what it must ask, and what it may cost. Decisions 73, 74 and 75.
 - After 18.7, **boss fight**: *Support without people*. Hidden flaws: an agent for a task whose steps are always the same (73), a limit that stands only in its instructions (75), and strangers' emails, customers' records and a way to send, all in one agent's hands (76).
 
 ## Unit 19: Capstone

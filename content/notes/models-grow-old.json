@@ -1,0 +1,14 @@
+{
+  "id": "models-grow-old",
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "title": "Models grow old",
+  "text": "A model has learned from one stretch of time. Then the world goes on: new dishes, new prices, a new kind of fraud. Nobody changes a line of code, and the guesses get a little worse each month. There is no error, for the model doesn’t know that it’s wrong.\nIt can also happen in one night: somewhere, somebody changes what a number means, minutes to seconds, and the model goes on as if nothing had happened. So note how old the model is. Compare what it is fed today with what it learned from. And test it with fresh cases whose outcome you know, not only with the old ones.",
+  "decisions": [67, 70],
+  "sources": [
+    {
+      "source": "google-ml-monitoring",
+      "for": "A model gets worse slowly, as the world moves away from what it learned, or suddenly, when what it is fed changes; count its age, and compare what it sees now with what it learned from"
+    }
+  ]
+}

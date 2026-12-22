@@ -1,0 +1,32 @@
+{
+  "id": "old-since-the-new-scales",
+  "card": "note",
+  "note": "models-grow-old",
+  "domain": "logistics",
+  "text": "A model guesses how long it takes to load a truck. For two years it was wrong by some minutes. Since Tuesday it has been off by an hour, but only for trucks from three of the nine depots. The model and the program are the same as on Monday. These three depots got new scales on Tuesday.",
+  "choices": [
+    {
+      "id": "look-at-the-weights",
+      "text": "What these depots send to the model has to be looked at first"
+    },
+    {
+      "id": "train-it-again",
+      "text": "After two years the model is too old, and has to be trained with new cases"
+    },
+    {
+      "id": "larger-model",
+      "text": "The model is too small for so many different depots"
+    }
+  ],
+  "key": {
+    "answer": "look-at-the-weights",
+    "why": "A model that grows old gets worse little by little, and for all depots. This came in one night, and at three. Something about what it is fed must have changed, and there are new scales. Perhaps they weigh in pounds, or with the pallet. If it were trained now with these numbers, it would learn the mistake as well.",
+    "runs": ["look-at-the-weights", "look-at-the-weights", "look-at-the-weights"],
+    "sources": [
+      {
+        "source": "google-ml-monitoring",
+        "for": "A model gets worse slowly, as the world moves away from what it learned, or suddenly, when what it is fed changes; count its age, and compare what it sees now with what it learned from"
+      }
+    ]
+  }
+}

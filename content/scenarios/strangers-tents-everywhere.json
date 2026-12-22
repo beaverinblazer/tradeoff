@@ -1,0 +1,43 @@
+{
+  "id": "strangers-tents-everywhere",
+  "card": "fork",
+  "decision": 76,
+  "domain": "community",
+  "text": "Members of a hiking club write 6,000 posts a day, all of them public. An agent reads each one and decides in which of forty regions it appears. It can do nothing else, and sees nothing but the posts. Twice this month a shop wrote a post that got the agent to show its tents in all forty regions. Each time a member had reported it within the hour, and one click put it right. For somebody to look at each post takes ten seconds. To rebuild it so that no post can ever do that again would take two programmers two months.",
+  "reasons": [
+    {
+      "id": "one-click-later",
+      "text": "The worst is tents in the wrong place, until a member clicks"
+    },
+    {
+      "id": "twice-already",
+      "text": "It has already been fooled twice, so something worse will come"
+    },
+    {
+      "id": "outside-text",
+      "text": "Text from outside must never decide what an agent does"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "Ask what the agent could do if a stranger steered it completely. It could show posts in the wrong regions, and nothing else, for it sees no secrets and can’t send anything. So one of the three dangerous things is already gone, and to take away another would leave no sorting. Members notice, and a click helps. To look at 6,000 posts for ten seconds each takes seventeen hours a day. Two months of two programmers are a lot of money against two hours of tents. So stop posts that appear in more than five regions, count what is reported, and leave it at that.",
+    "cost": "Now and then an advertisement stands in the wrong place for an hour.",
+    "whatFlips": "If the agent could also write to the members, or see where they live, tents would be the least of the worries.",
+    "reason": "one-click-later",
+    "decidedBy": [
+      "It can do nothing else, and sees nothing but the posts",
+      "one click put it right"
+    ],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "agents-rule-of-two",
+        "for": "With only one or two of the three things, the worst result stays small"
+      },
+      {
+        "source": "injection-design-patterns",
+        "for": "Every stronger protection costs work and usefulness"
+      }
+    ]
+  }
+}

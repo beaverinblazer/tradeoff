@@ -1,0 +1,48 @@
+{
+  "decision": 71,
+  "setting": "The helper for customers’ messages, before each release.",
+  "steps": [
+    {
+      "change": "It is new, and nobody has written down what a good answer is.",
+      "best": "C",
+      "why": "There is nothing yet that a program or a model could compare with. Two people who know the customers read a hundred answers and argue about them. That sounds slow, and it is. But out of the argument comes the guide that everything later rests on: when to say sorry, what never to promise.",
+      "youPay": "It is slow, and only a small sample gets read."
+    },
+    {
+      "change": "The guide is written. 20,000 answers in free text have to be scored. In a trial, a second model with the guide agreed with the people as often as they agreed with each other.",
+      "best": "B",
+      "why": "20,000 are far too many to read. The second model does it in an hour, and the trial has shown that its marks are worth about as much as a person’s. More can’t be asked. That holds for this guide, this model and these messages. If one of them changes, compare again.",
+      "youPay": "Comparing the judge with people again after every change."
+    },
+    {
+      "change": "People keep finding the same error: the sums in an answer don’t add up. The second model gives such answers good marks. What can be done about this one error?",
+      "best": "A",
+      "why": "Two sums are the same or they aren’t, and a few lines of code see that every time. Models are weak at it, as judges too. So take this one error out of their hands. For the tone, the second model stays. The more often you do this, the less is left over that needs a judgement.",
+      "youPay": "It finds only what somebody has written a check for."
+    },
+    {
+      "change": "The sums are right now. Last week the model that writes the answers was changed for another one, and since then the second model’s marks for tone no longer agree with the people’s.",
+      "best": "C",
+      "why": "Marks that nobody agrees with say nothing, however many there are. It may be that the new one writes in a way that the judge happens to like. So people read again, and find out who is right. Then the guide or the judge is changed, and when the marks agree again, the second model may go on.",
+      "youPay": "It is slow, and only a small sample gets read."
+    }
+  ],
+  "sources": [
+    {
+      "source": "openai-evaluation",
+      "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+    },
+    {
+      "source": "llm-as-a-judge",
+      "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+    },
+    {
+      "source": "nist-generative-ai-profile",
+      "for": "Don’t conclude from narrow tests and single stories how a system will do in real use"
+    },
+    {
+      "source": "anthropic-agent-evals",
+      "for": "Checks in code are quick and cheap, and trip over right answers in another form; a model as judge has to be compared with experts; begin with 20 to 50 cases that really went wrong"
+    }
+  ]
+}

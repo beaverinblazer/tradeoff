@@ -1,0 +1,159 @@
+{
+  "number": 69,
+  "unit": 17,
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "question": "Do we call a hosted model, or run one ourselves?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Call a provider’s model",
+      "winsWhen": "We want the strongest models, load goes up and down, or nobody can run the machines, and we can test again and move when a model is switched off.",
+      "costs": "A price for each call, and a model that ends on the provider’s date.",
+      "givenAwayBy": ["hosted model", "hosted", "model API", "API call", "call a provider"]
+    },
+    {
+      "id": "B",
+      "name": "Run an open model on our own servers",
+      "winsWhen": "Texts may not go to any outside provider, there is enough to do to keep the machines busy, or we must decide when the model changes, and an open model passes our tests.",
+      "costs": "Machines that cost the same when idle, and somebody who looks after them.",
+      "givenAwayBy": [
+        "self-hosted",
+        "self-host",
+        "open model",
+        "open-weight",
+        "open weights",
+        "own servers",
+        "own machines",
+        "on-premise",
+        "on-premises",
+        "GPU",
+        "GPUs"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Run a small model on the user’s device",
+      "winsWhen": "It must work without a connection, or the text should never leave the device, and a model that fits on it passes our tests.",
+      "costs": "A weaker model, a large download, and devices that can’t run it.",
+      "givenAwayBy": [
+        "on-device",
+        "on the device",
+        "on the phone",
+        "edge model",
+        "local model",
+        "in the browser"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who sees the text",
+      "values": {
+        "A": "The provider, under its terms",
+        "B": "Only you",
+        "C": "Only the user"
+      }
+    },
+    {
+      "name": "What you pay for",
+      "values": {
+        "A": "Each call",
+        "B": "The machines, busy or idle",
+        "C": "Nothing for a call; the download once"
+      }
+    },
+    {
+      "name": "How good it can be",
+      "values": {
+        "A": "The strongest there is",
+        "B": "As good as the open ones are",
+        "C": "What fits on the device"
+      }
+    },
+    {
+      "name": "Who decides when the model changes",
+      "values": {
+        "A": "The provider",
+        "B": "You",
+        "C": "You, once the update has arrived"
+      }
+    },
+    {
+      "name": "Without a connection",
+      "values": {
+        "A": "Nothing works",
+        "B": "Nothing works, unless the machine is in the house",
+        "C": "It works"
+      }
+    }
+  ],
+  "whatDecides": [
+    "May the text leave, and what exactly do the rules say?",
+    "Which models pass your own tests?",
+    "How many calls are there, hour by hour?",
+    "Who looks after machines at night?",
+    "What happens on the day the provider switches this model off?"
+  ],
+  "whatFlips": [
+    "If the machines stand idle most of the day, go back to calling a provider.",
+    "If a text may reach no outside party, run a model yourself, or on the device. First read the provider’s terms on training, place and storage: they may be enough.",
+    "If the same version must still answer in five years, only one that you keep yourself will do."
+  ],
+  "confusedWith": [
+    {
+      "decision": 2,
+      "why": "That one asks the same question for any part of a system. Here the part is a model, which gets better every few months and is switched off on somebody else’s date."
+    },
+    {
+      "decision": 68,
+      "why": "That one is about how large the model has to be. A small enough one opens the way to running it yourself."
+    }
+  ],
+  "keepInMind": [
+    "Tests of your own are what makes you free: with them, you can move from one model to the next, wherever it runs.",
+    "Notice differs. In December 2026, OpenAI promises at least six months for its general models, and Anthropic at least 60 days.",
+    "“Open” means that you may run it yourself, under a licence. Read what the licence allows."
+  ],
+  "lens": {
+    "questions": [
+      "What exactly may not leave, and who said so?",
+      "How full would the machines be at three in the morning?",
+      "Has an open model passed your own tests?",
+      "What do you do on the day this model is switched off?"
+    ],
+    "warningSigns": [
+      "“It’s cheaper”, worked out for machines that are always full.",
+      "“The data is sensitive”, and nobody has read the provider’s terms.",
+      "No tests of your own, so no way to move to another model.",
+      "The date on which the model ends is known, and in nobody’s calendar."
+    ],
+    "strongAnswer": "“Our lawyer has read the terms: the texts stay in the EU, aren’t used for training and are gone after thirty days. We have 20,000 calls a day, nearly all in office hours. Machines of our own would be busy a quarter of the time. So we call, and our 300 tests run against two other models each month.”"
+  },
+  "sources": [
+    {
+      "source": "openai-deprecations",
+      "for": "Hosted models are switched off some day; OpenAI promises at least six months’ notice for its general models, unless safety or compliance needs it faster"
+    },
+    {
+      "source": "anthropic-deprecations",
+      "for": "Requests to a model that has been switched off fail; Anthropic gives at least 60 days’ notice, and advises testing the next one well before"
+    },
+    {
+      "source": "on-premise-llm-cost",
+      "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+    },
+    {
+      "source": "chrome-client-side-ai",
+      "for": "A model on the device keeps data local, and is smaller than one on a server; the download is large, and not every device can run it"
+    },
+    {
+      "source": "android-on-device-ai",
+      "for": "A model on the phone works without a connection and sends nothing out; what the phone can do sets its limits"
+    },
+    {
+      "source": "openai-your-data",
+      "for": "What is sent to the API isn’t used for training by default, and is kept for up to 30 days to look for abuse"
+    }
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "number": 67,
+  "unit": 17,
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "question": "Is AI the right tool for this?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Ordinary code",
+      "winsWhen": "The rules can be written down and stay few enough to keep up to date, or the answer must be the same every time.",
+      "costs": "Every new rule is written by hand, and free text stays out of reach.",
+      "givenAwayBy": [
+        "ordinary code",
+        "plain code",
+        "rule engine",
+        "rules engine",
+        "hand-written rules",
+        "hard-coded",
+        "regex",
+        "regular expression"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A model trained for this one task",
+      "winsWhen": "There are many labelled examples, the answer is a number or a label, volume is high, and somebody will keep it fresh.",
+      "costs": "Fresh examples and new training, for as long as it runs.",
+      "givenAwayBy": [
+        "trained for this one task",
+        "classifier",
+        "supervised learning",
+        "machine learning",
+        "custom model",
+        "train our own",
+        "gradient boosting"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A large language model",
+      "winsWhen": "The input is free text or pictures, the tasks vary or examples are few, and a wrong answer gets caught.",
+      "costs": "A price for each question, and answers that vary.",
+      "givenAwayBy": [
+        "LLM",
+        "LLMs",
+        "large language model",
+        "GPT",
+        "generative AI",
+        "GenAI",
+        "chatbot"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What you need to begin",
+      "values": {
+        "A": "Rules that somebody can write down",
+        "B": "Thousands of examples with the right answer",
+        "C": "A description, and some examples to test with"
+      }
+    },
+    {
+      "name": "The same question twice",
+      "values": {
+        "A": "The same answer",
+        "B": "The same answer, until it is trained again",
+        "C": "Perhaps another answer"
+      }
+    },
+    {
+      "name": "One more answer costs",
+      "values": {
+        "A": "Next to nothing",
+        "B": "Next to nothing",
+        "C": "A price, each time"
+      }
+    },
+    {
+      "name": "Why this answer?",
+      "values": {
+        "A": "You can show the rule",
+        "B": "Hard to say",
+        "C": "It gives a reason, which may not be the real one"
+      }
+    },
+    {
+      "name": "When the world changes",
+      "values": {
+        "A": "Somebody writes a new rule",
+        "B": "New examples, and training again",
+        "C": "You change the description, and test again"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Can the rules be written down, and how many are there?",
+    "Must the same case get the same answer every time?",
+    "How many examples with a right answer are there?",
+    "What does a wrong answer do, and who would notice?",
+    "How many answers a day, and how quickly?"
+  ],
+  "whatFlips": [
+    "If one narrow task comes in great numbers and the right answers pile up, a language model gives way to a small model trained for it.",
+    "If an answer must be exact and the same each time, any model gives way to ordinary code.",
+    "If the rules need a new exception every week, code gives way to a model."
+  ],
+  "confusedWith": [
+    {
+      "decision": 59,
+      "why": "That one is about putting a list in order, which is often the first thing a small model is trained for. Here it is about whether a job needs a model at all."
+    },
+    {
+      "decision": 73,
+      "why": "That one asks how freely a model may go about its work. Here it is about whether to use one."
+    }
+  ],
+  "keepInMind": [
+    "They can be combined. A model reads the free text, and code works out what follows from it.",
+    "Try the plain way first, and keep its result. Without it, nobody can say what the model adds.",
+    "A model that is right 98 times in 100 is wrong twice in 100, every day. Work out how many that is."
+  ],
+  "lens": {
+    "questions": [
+      "What would we lose if ordinary code did this?",
+      "Can you show me the rules on one page?",
+      "How many cases did you try, and who said what was right?",
+      "Who notices a wrong answer, and when?"
+    ],
+    "warningSigns": [
+      "A table of rules has been pasted into a prompt.",
+      "“It’s 98% right”, and nobody has worked out how many a day are wrong.",
+      "A model is to be trained, and nobody has been named to look after it next year.",
+      "Nobody has tried the plain way."
+    ],
+    "strongAnswer": "“The model reads the letter and picks out the date, the sum and the reason, for people write as they like. Then forty lines of code decide, because the law has six rules and two neighbours must get the same answer. We tried the model for both parts. It was wrong in 1 case of 60, and nobody could say in which.”"
+  },
+  "sources": [
+    {
+      "source": "google-rules-of-ml",
+      "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+    },
+    {
+      "source": "hidden-technical-debt",
+      "for": "A trained model is quick to build and dear to keep running, year after year"
+    },
+    {
+      "source": "nist-ai-risk-framework",
+      "for": "Ways without AI must be weighed when the risk is managed"
+    },
+    {
+      "source": "few-shot-learners",
+      "for": "A large language model can take on a new task from an instruction and a few examples, without being trained for it"
+    },
+    {
+      "source": "anthropic-glossary",
+      "for": "The same input can get another answer, even with the settings that leave least to chance"
+    }
+  ]
+}

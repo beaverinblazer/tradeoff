@@ -1,0 +1,54 @@
+{
+  "id": "what-ordinary-code-would-do",
+  "number": 36,
+  "kind": "field-mission",
+  "title": "What would ordinary code do?",
+  "version": 1,
+  "unit": 17,
+  "after": "the-house-rules-of-40000-kitchens",
+  "decisions": [67],
+  "persona": "You are an experienced engineer who has put AI into some products and taken it out of others. You are warm and curious, and you never blame the people who built something. What interests you is what the learner asked, what they heard, and what can be concluded from it. You know that “ordinary code couldn’t do this” is often the right answer, and that it is worth more when somebody has tried.",
+  "case": "This week, put one question to a feature with AI in it at work, or to a plan for one: “What would we lose if ordinary code did this?”\nHow to go about it:\n- Choose one thing that an AI does or is to do: sorting mails, reading invoices, answering questions, suggesting something.\n- Think for five minutes first. What goes in, what comes out? For which part could somebody write the rules on one page? Which part couldn’t anybody write down?\n- Then ask somebody who knows it well, at a desk or in a meeting. Say that you are learning to ask such questions. That is true, and it helps. What was it like before? Has a simpler way been tried, and how did it do? How often is the AI wrong, and who notices?\n- Write down three or four sentences: what you asked, what you heard, and what surprised you.\nIf there is no AI at work, take one that you use yourself, such as the one that sorts your mail or your photos, and work out the answers from what you can see.\nThen come back and tell the chat about it. Leave out names of companies, people and customers: “the program for invoices” is enough.",
+  "guide": [
+    {
+      "dimension": "The question",
+      "scores": [
+        "Asked nobody and looked at nothing",
+        "Asked in general whether the AI is good",
+        "Asked what it does and what it was like before",
+        "Asked what would be lost with ordinary code, for this one feature",
+        "Did that, and followed up: what was tried, how often it is wrong, or who notices"
+      ]
+    },
+    {
+      "dimension": "What the answer means",
+      "scores": [
+        "Says nothing about it",
+        "Repeats what was said",
+        "Says which part needs judgement and which doesn’t, without a reason",
+        "Says for one part why rules would be enough, or why they wouldn’t",
+        "Says that, and what a wrong answer leads to there"
+      ]
+    },
+    {
+      "dimension": "Whether it fits",
+      "scores": [
+        "No opinion",
+        "AI is better, or code is better, as a rule",
+        "Says whether it fits here, without a reason",
+        "Says why, from what goes in and what has to come out",
+        "Says that, and what the other way would cost there or lose"
+      ]
+    },
+    {
+      "dimension": "What to ask next",
+      "scores": [
+        "Nothing",
+        "“I would look into it more”",
+        "Names a topic",
+        "Names one question and who could answer it",
+        "Names that, and which answer would change the design"
+      ]
+    }
+  ]
+}
