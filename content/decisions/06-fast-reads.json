@@ -145,6 +145,10 @@
       "why": "An index is one of the cures. That one asks which index."
     },
     {
+      "decision": 19,
+      "why": "Too many reads are no reason to split a database. That one is for writes and data that no single machine can take."
+    },
+    {
       "decision": 42,
       "why": "A cached copy may be thrown away and fetched again. A second field in the record must be kept right."
     }

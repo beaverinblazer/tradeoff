@@ -98,6 +98,10 @@
     {
       "decision": 25,
       "why": "That one is about what people see when a part is down. This one is about how many people see it."
+    },
+    {
+      "decision": 60,
+      "why": "That one keeps customers apart so that each can be seen, moved and brought back alone. Here it only matters that few of them go down together."
     }
   ],
   "keepInMind": [

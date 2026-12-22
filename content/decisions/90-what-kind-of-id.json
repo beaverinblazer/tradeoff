@@ -82,6 +82,10 @@
   ],
   "confusedWith": [
     {
+      "decision": 20,
+      "why": "That one asks what decides on which machine a row lies. If it is the id, then the way ids are made decides whether the machines share the work."
+    },
+    {
       "decision": 23,
       "why": "That one also gives something a name of its own, so that a second try can be recognised. Here it is about how the names of records are made."
     }
