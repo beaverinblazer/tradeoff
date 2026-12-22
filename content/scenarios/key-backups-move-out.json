@@ -1,0 +1,20 @@
+{
+  "id": "key-backups-move-out",
+  "decision": 64,
+  "domain": "platform",
+  "card": "shift",
+  "text": "A firm has a page that says who is on duty tonight, with their private phone numbers and who is ill. The team that looks after the page runs its database as well. The disks encrypt themselves.",
+  "option": "A",
+  "newFact": "From May, another firm keeps the backups. Once a month it starts one of them to see if it works. At the same time, the notes on who is ill move to another program.",
+  "key": {
+    "answer": "less",
+    "why": "As long as the team did everything itself, there was nobody who had the database and not the page. Now there is: whoever starts a backup can open the tables, and the locked disks don’t mind. The most private part has moved out just in time, but the private phone numbers are still there. For those, the storage alone now fits less well. Either the program encrypts the numbers, or the other firm keeps the backups and doesn’t have to open them.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+      }
+    ]
+  }
+}

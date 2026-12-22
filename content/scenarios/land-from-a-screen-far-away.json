@@ -1,0 +1,36 @@
+{
+  "id": "land-from-a-screen-far-away",
+  "note": "where-the-data-may-live",
+  "domain": "documents",
+  "text": "A firm in the EU promises: “Your documents never leave the EU.” The disks stand in Frankfurt and the backups in Dublin. If something is broken at night, a company in another part of the world helps. Its people open the customer’s document on their screen, and close it again. They can’t save anything.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "left-each-night",
+      "text": "The promise is broken each time a document is opened there"
+    },
+    {
+      "id": "nothing-moved",
+      "text": "The promise holds, since no document is ever stored anywhere else"
+    },
+    {
+      "id": "only-if-copied",
+      "text": "The promise would be broken only if somebody there made a photo of the screen"
+    }
+  ],
+  "key": {
+    "answer": "left-each-night",
+    "why": "What somebody reads on a screen has arrived there. The EU’s data protection board says so in as many words, with support as its example. That needn’t be forbidden: there are contracts for it. But “never leave” is not true. One can also change the work: most faults can be found without a document, with an error number, and for the rest somebody in the EU gets up.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "edpb-transfers",
+        "for": "To let a company in another country look at data on a screen, for support for example, is a transfer too; one’s own employee on a trip isn’t"
+      },
+      {
+        "source": "gdpr",
+        "for": "Article 44: personal data may leave the EU only under the conditions of this chapter, also when it is passed on from there once more"
+      }
+    ]
+  }
+}

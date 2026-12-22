@@ -1,0 +1,36 @@
+{
+  "id": "seen-in-ten-years",
+  "note": "being-watched",
+  "domain": "logistics",
+  "text": "Drivers of a freight company have a box in the cab. It has saved every metre since 2019, “to find the way back if something gets lost”. That happens four times a year, always within a week. Now the company is for sale. The buyer’s first question: “Can we see how long each of them stops for lunch?”",
+  "card": "note",
+  "choices": [
+    {
+      "id": "yes-it-can",
+      "text": "It can, because the answer has been lying there since 2019"
+    },
+    {
+      "id": "not-what-for",
+      "text": "It can’t, because the box was put in for something else"
+    },
+    {
+      "id": "only-from-now",
+      "text": "It can see that from now on, if the box gets a new setting"
+    }
+  ],
+  "key": {
+    "answer": "yes-it-can",
+    "why": "The box was for lost freight, and it saved lunches too. What it was for stands on a paper, and the data doesn’t know about it. Whether the buyer may use it is another question, and the drivers would like not to have to ask it. If the company had kept two weeks, as lost freight needs, there would be nothing to see. The best protection against a later owner is that it’s gone.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "conseil-etat-warehouse",
+        "for": "Showing at once that somebody has stood still for ten minutes was allowed; keeping every figure about every worker for 31 days was not"
+      },
+      {
+        "source": "platform-work-directive",
+        "for": "Article 7: a platform may not collect data about people while they aren’t working or offering to work"
+      }
+    ]
+  }
+}

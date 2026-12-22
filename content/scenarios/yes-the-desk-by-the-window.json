@@ -1,0 +1,32 @@
+{
+  "id": "yes-the-desk-by-the-window",
+  "note": "really-agreeing",
+  "domain": "clinics",
+  "text": "A clinic makes a film about itself. A camera will stand at the front desk for two days. All six who work there are asked if they may be in the picture. Two would rather not. They get a desk on the first floor for these two days, with the same work and the same pay. The other four are in the film.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "counts-here",
+      "text": "The yes of the four counts, since nothing happened to the other two"
+    },
+    {
+      "id": "staff-never-can",
+      "text": "The yes of the four doesn’t count, for staff can never say no to an employer"
+    },
+    {
+      "id": "two-must-agree",
+      "text": "The film can’t be made, since all six would have had to agree"
+    }
+  ],
+  "key": {
+    "answer": "counts-here",
+    "why": "A yes to one’s employer is mostly worth little, and it is good that you thought of that. But it isn’t a law of nature. It is about what a no costs, and here it cost two days on the first floor. Two people really said no, and that is the best sign. If the film decided who may stay at the front desk, it would be different. The EU’s data protection board has nearly the same example.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "edpb-consent",
+        "for": "A yes is free only if one can say no without a bad consequence, and to each purpose by itself; for staff only where nothing hangs on it"
+      }
+    ]
+  }
+}

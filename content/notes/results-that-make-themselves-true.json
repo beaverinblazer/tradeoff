@@ -1,0 +1,20 @@
+{
+  "id": "results-that-make-themselves-true",
+  "area": "security-and-privacy",
+  "title": "Results that make themselves true",
+  "text": "A program says where to look. There something is found, because somebody looked. What was found goes back into the program, and it says: look there once more. After a year the numbers prove that it was right, and nobody knows how it is elsewhere.\nIt is the same wherever a guess decides what one gets to see: who gets a loan, what is shown on top. Three things help. Count what was found for each look, and not in all. Look at some places by chance, always. And ask what you would have seen if the guess had been wrong.",
+  "decisions": [
+    66,
+    59
+  ],
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "runaway-feedback-loops",
+      "for": "If one checks where checks have found something, one is sent there again and again, whatever the truth is; what comes in from outside helps, but not enough"
+    }
+  ],
+  "ddia": [
+    14
+  ]
+}

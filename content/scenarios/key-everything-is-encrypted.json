@@ -1,0 +1,59 @@
+{
+  "id": "key-everything-is-encrypted",
+  "decision": 64,
+  "domain": "documents",
+  "card": "ask",
+  "text": "“Don’t worry, with us everything is encrypted,” says a company that would like to keep your firm’s contracts. That is all you are told.",
+  "questions": [
+    {
+      "id": "who-has-the-key",
+      "text": "Who can use the key: the storage, your program, or only we?",
+      "worth": 3,
+      "why": "That is the whole question. The same sentence is true of all three."
+    },
+    {
+      "id": "who-is-kept-out",
+      "text": "Who can’t read our contracts because of it? Your own people too?",
+      "worth": 3,
+      "why": "It turns a word into names. After that, you know whether it is the protection that you need."
+    },
+    {
+      "id": "key-is-lost",
+      "text": "What happens if a key gets lost?",
+      "worth": 2,
+      "why": "If they can help, they have a key. If they can’t, you need a safe place for yours."
+    },
+    {
+      "id": "how-often-new",
+      "text": "How often is there a new key?",
+      "worth": 1,
+      "why": "Good to know, once it is clear whose key it is."
+    },
+    {
+      "id": "how-many-bits",
+      "text": "How many bits does the key have?",
+      "worth": 0,
+      "why": "Enough, nearly always. Nobody breaks it, they fetch it."
+    },
+    {
+      "id": "since-when",
+      "text": "Since when do you encrypt?",
+      "worth": 0,
+      "why": "It says something about the company, and nothing about who can read."
+    }
+  ],
+  "key": {
+    "why": "“Encrypted” says that there is a key, and leaves out who has it. So ask for names. Often it comes out that the disks are locked, which is good, and that everybody in support can still read your contracts.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+      },
+      {
+        "source": "apple-icloud-security",
+        "for": "If only the users’ devices have the keys, not even the company can read the data or bring it back for somebody who has lost everything"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "decide-held-until-the-afternoon",
+  "decision": 66,
+  "domain": "payments",
+  "card": "fork",
+  "text": "A company pays 40,000 shops their takings every evening. A program holds a payment back if it looks like theft. The shop hears of it at once, and if it objects, a person looks, within four hours, also at night. 60 payments a month are held back wrongly. For each, the company gives the shop €50. A proposal wants a person to look before anything is held back. With the people who are there, that takes three hours for each case, and until then the money is on its way. Of the 45 real thefts a month, 10 would be through by then, with €3,000 each. “It is people’s income,” says the proposal.",
+  "reasons": [
+    {
+      "id": "let-go-again",
+      "text": "What was held back wrongly can be let go in the afternoon, and stolen money can’t be fetched back"
+    },
+    {
+      "id": "peoples-income",
+      "text": "It is people’s income, so a person has to look at it first"
+    },
+    {
+      "id": "sixty-mistakes",
+      "text": "With 60 mistakes a month, the program can’t be trusted with payments"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "let-go-again",
+    "why": "The 60 mistakes cost €3,000 a month and four hours of worry each. The three hours before would cost €30,000 a month, and the shops that were robbed would pay it. So it is income, and still not the kind of decision that needs a person first: nothing ends here, it waits. Three things carry this: the shop hears of it at once, somebody is there at night too, and the four hours hold. If one of them goes, it is another decision.",
+    "cost": "60 shops a month that get their money some hours late, for nothing.",
+    "whatFlips": "If the program closed the shop’s account, or if objections lay there for two weeks, a person would have to decide first.",
+    "decidedBy": [
+      "if it objects, a person looks, within four hours, also at night",
+      "10 would be through by then, with €3,000 each"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 22: a serious decision may be left to a program alone only for a contract, with a clear yes or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      },
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      }
+    ]
+  }
+}

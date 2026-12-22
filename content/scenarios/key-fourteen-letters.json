@@ -1,0 +1,43 @@
+{
+  "id": "key-fourteen-letters",
+  "decision": 64,
+  "domain": "community",
+  "card": "fork",
+  "text": "500,000 people write a diary in an app. 9,000 of them a year forget their password, and the app helps them back in. Last year courts sent it 14 letters, and each time it had to hand over a diary. One of them was in the newspaper. After that, 40,000 people left who had each paid €20 a year. One can also build it so that the app’s server passes on only noise. Then whoever forgets the password needs a code that is printed at the beginning. In a test, 1 person in 500 lost the code and the phone in the same year. The phone would then do the searching. That is slower by a second.",
+  "reasons": [
+    {
+      "id": "cant-hand-over",
+      "text": "What the company can’t read, nobody can demand from it"
+    },
+    {
+      "id": "helps-nine-thousand",
+      "text": "A company that can read it can help 9,000 people a year"
+    },
+    {
+      "id": "enough-as-it-is",
+      "text": "The diaries are encrypted on the company’s disks, and that keeps readers out"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "cant-hand-over",
+    "why": "Both ways cost something. 1 in 500 means that 1,000 people a year lose their diary for good, and nobody can help them. On the other side are 40,000 who left, with €800,000 a year, because the diary could be read. People who write a diary have told us what they fear more. No promise, no lock on the disk and no key in the program would have helped against the 14 letters: whoever can read has to hand over. So the key belongs on the phones, and somebody has to work hard on that printed code.",
+    "cost": "1,000 diaries a year that are gone for good, and a support team that can only say how sorry it is.",
+    "whatFlips": "If it were recipes and not diaries, the 1,000 would weigh more than what a court might read.",
+    "decidedBy": [
+      "each time it had to hand over a diary",
+      "40,000 people left who had each paid €20 a year"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "apple-icloud-security",
+        "for": "If only the users’ devices have the keys, not even the company can read the data or bring it back for somebody who has lost everything"
+      },
+      {
+        "source": "apple-legal-process",
+        "for": "What Apple can decrypt, it can be made to hand over; what only the devices can decrypt, it can’t"
+      }
+    ]
+  }
+}

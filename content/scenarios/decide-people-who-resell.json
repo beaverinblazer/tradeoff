@@ -1,0 +1,59 @@
+{
+  "id": "decide-people-who-resell",
+  "decision": 66,
+  "domain": "events",
+  "card": "ask",
+  "text": "“Our program finds people who buy tickets to sell them on, and it closes their accounts,” says a ticket seller. “Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-it-costs-them",
+      "text": "What does somebody lose whose account is closed, and how do they get it back?",
+      "worth": 3,
+      "why": "Tickets for tonight, money, or only a button? And is it put right in an hour or never? The whole answer hangs on it."
+    },
+    {
+      "id": "who-can-say-no",
+      "text": "Does a person look at it, with which facts, and how often do they say no?",
+      "worth": 3,
+      "why": "It tells you who really decides today, whatever the drawing says."
+    },
+    {
+      "id": "what-it-goes-by",
+      "text": "What does it go by, and how often is it wrong?",
+      "worth": 2,
+      "why": "A teacher who buys 30 tickets for a class looks like a trader. It says how many are hit, and only the first question says how hard."
+    },
+    {
+      "id": "how-many-a-day",
+      "text": "How many accounts does it close in a day?",
+      "worth": 1,
+      "why": "It says whether people could look at all of them. If they should, isn’t a matter of number."
+    },
+    {
+      "id": "made-or-bought",
+      "text": "Did they make the program themselves, or buy it?",
+      "worth": 0,
+      "why": "The ticket seller answers for it in both cases."
+    },
+    {
+      "id": "how-quick",
+      "text": "How quickly does it find them?",
+      "worth": 0,
+      "why": "Quick and wrong is not better than slow and wrong."
+    }
+  ],
+  "key": {
+    "why": "How good the program is seems to be the first question, and it is the third. First comes what a mistake does to somebody, and if it can be undone. Then who could stop it. With these two, you know whether the program may close accounts by itself, may only hold back a purchase, or may only point.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 22: a serious decision may be left to a program alone only for a contract, with a clear yes or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      },
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      }
+    ]
+  }
+}

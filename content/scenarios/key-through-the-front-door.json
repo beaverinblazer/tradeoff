@@ -1,0 +1,39 @@
+{
+  "id": "key-through-the-front-door",
+  "decision": 64,
+  "domain": "documents",
+  "card": "fork",
+  "text": "2,000 firms keep their contracts in a program. The disks encrypt themselves. Now a large customer has read about a break-in and wants more. The proposal: the program also makes the text into noise before it goes to the database, with a key that it fetches for each page. Three people would need five months, and the search in the contracts would go, which is used 9,000 times a day. The three have looked up how strangers got in at five similar companies. Four times they had the password of an employee and used the ordinary page. Once it was a hole in the program. The three also run the database, and nobody else can open it.",
+  "reasons": [
+    {
+      "id": "opened-for-them",
+      "text": "Strangers came in where the program opens the texts for whoever is signed in"
+    },
+    {
+      "id": "two-locks",
+      "text": "With two locks, a stranger has to open both to read a contract"
+    },
+    {
+      "id": "customer-may-ask",
+      "text": "Contracts are so valuable that only the customers should have the key"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "opened-for-them",
+    "why": "All five came in through the front door, as somebody who may read. For those the program would fetch the key and open the page, politely, as for everybody. So the second lock stands behind them. Whom would it keep out? Somebody who sees the database and doesn’t have the program. Here that is nobody: the three have both. The five months are better spent at the front door: a second step for signing in, and employees who can’t open all 2,000 firms at once. The large customer deserves this answer too.",
+    "cost": "A large customer has to be told no, and why.",
+    "whatFlips": "If another firm ran the database or kept its backups, there would be somebody whom the second lock keeps out.",
+    "decidedBy": [
+      "used the ordinary page",
+      "The three also run the database, and nobody else can open it"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+      }
+    ]
+  }
+}

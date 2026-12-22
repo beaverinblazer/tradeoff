@@ -1,0 +1,45 @@
+{
+  "id": "decide-the-money-for-rent",
+  "decision": 66,
+  "domain": "public",
+  "card": "messy",
+  "text": "An office pays 60,000 households money for their rent. Each month a program marks 500 of them as probably wrong. It is mistaken in 80 of these, equally often in all parts of the city and for all groups. A clerk then has 25 minutes with the whole file and decides if the money stops. The office has tested its clerks with cases that it had made up: they noticed a little less than half of the program’s mistakes. A household that loses its money wrongly gets it back after six weeks. In place of the program, there could be two rules that everybody can read. They would mark 300, and be mistaken in 30. €60,000 a month would then be paid out that shouldn’t be.",
+  "constraints": [
+    "It is mistaken in 80 of these",
+    "A clerk then has 25 minutes with the whole file",
+    "they noticed a little less than half of the program’s mistakes",
+    "€60,000 a month would then be paid out that shouldn’t be"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The clerks have the file, the time and the right to say no, and it shows: they find nearly half of the mistakes. The program is wrong equally often for everybody, and it finds €60,000 a month that the rules don’t. So the person here isn’t a decoration. But about 44 households a month still lose their money for six weeks, and with that the office can’t be content. It could write to them before it stops anything, and test the clerks again each year.",
+    "cost": "About 44 households a month without their money for six weeks, for nothing.",
+    "whatFlips": "If the clerks had two minutes and noticed one mistake in twenty, only the signature would be left, and the rules would be the better way.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "The test was a good day, and still more than half of the mistakes got through. 44 households a month lose their rent because a program was mistaken and a careful person didn’t see it. With the two rules there are 30 mistakes to find, and with the same clerks about 16 get through. And whoever gets a letter can see for themselves which rule it was, and object the same day.",
+        "cost": "€60,000 a month that is paid out wrongly, and rules that some will learn to get round.",
+        "whatFlips": "If the clerks found nine mistakes in ten, about 8 households a month would be hit, and then the €60,000 would speak for the program."
+      }
+    ],
+    "runs": [],
+    "contested": {
+      "why": "Both sides read the same test. One says: nearly half of the mistakes are found, and with more time it will be more. The other says: more than half get through, although everything was done right, and a signature makes them look correct. The second side pays €60,000 a month and gets rules that people can check for themselves. It depends on what weighs more, money of the city or six weeks without rent, and on whether one believes that the clerks will be as careful in the third year."
+    },
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 22: a serious decision may be left to a program alone only for a contract, with a clear yes or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      },
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      },
+      {
+        "source": "flaws-of-human-oversight",
+        "for": "A review of 41 policies: the evidence suggests that people can’t do the watching that is expected of them, and that the rule gives a false sense of security"
+      }
+    ]
+  }
+}

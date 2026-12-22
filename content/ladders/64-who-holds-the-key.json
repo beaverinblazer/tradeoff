@@ -1,0 +1,48 @@
+{
+  "decision": 64,
+  "setting": "What the company stores about people. Each step is about other data, or about a new need.",
+  "steps": [
+    {
+      "change": "What worries us is a disk that goes missing from the data centre, or an old one that is sold and not wiped.",
+      "best": "A",
+      "why": "Whoever has the disk hasn’t got the key, and so has noise. That costs next to nothing and changes no line in any program. Search and reports work as before, since the storage opens everything for whoever comes in the usual way. And that is also its limit.",
+      "youPay": "It does nothing against somebody who gets in through the program or the database."
+    },
+    {
+      "change": "Six people look after the database. They must not be able to read the couriers’ bank details. The program that pays the couriers reads them once a week.",
+      "best": "B",
+      "why": "For the six, the storage opens every table, for that is their work. So these fields have to be noise before they get to the database. The program that pays has the key, encrypts what it writes and opens what it reads. It needs one account at a time and never searches them.",
+      "youPay": "These fields are hard to search, and there is a key to look after."
+    },
+    {
+      "change": "Couriers want to write to each other in the app, in private. Not even we may be able to read that.",
+      "best": "C",
+      "why": "If our program has the key, we can read it: today nobody does, and in three years somebody has a reason. If only the couriers’ phones have the keys, our server passes on noise. It needs nothing else, for it has nothing to search and nothing to work out.",
+      "youPay": "We can’t help somebody who has lost every phone and the recovery code."
+    },
+    {
+      "change": "Now it is the messages between a customer and a courier during a delivery. If somebody complains, support has to be able to look one up, also when neither of the two sends it in.",
+      "best": "B",
+      "why": "That is another promise: these messages may be read, by support, after a complaint. So we need a key. It lies with the program and not with the database, so that the six still see noise, and the program writes down who opened what. The people who write should know that it is so.",
+      "youPay": "We can read it, and so we can be made to hand it over."
+    }
+  ],
+  "sources": [
+    {
+      "source": "owasp-cryptographic-storage",
+      "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+    },
+    {
+      "source": "mongodb-client-side-encryption",
+      "for": "The program encrypts fields before it sends them, so the database never sees them in the clear"
+    },
+    {
+      "source": "apple-icloud-security",
+      "for": "If only the users’ devices have the keys, not even the company can read the data or bring it back for somebody who has lost everything"
+    },
+    {
+      "source": "apple-legal-process",
+      "for": "What Apple can decrypt, it can be made to hand over; what only the devices can decrypt, it can’t"
+    }
+  ]
+}

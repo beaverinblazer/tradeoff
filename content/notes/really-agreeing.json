@@ -1,0 +1,23 @@
+{
+  "id": "really-agreeing",
+  "area": "security-and-privacy",
+  "title": "Really agreeing",
+  "text": "A yes is worth something if a no was possible. In the EU the law says when that is so (GDPR, Article 7, in force in December 2026): nobody is worse off after a no, each purpose can be answered by itself, and to take a yes back is as easy as to give it.\nWhoever depends on you can hardly say no: staff to their employer, a citizen to an office. It is possible only where nothing at all hangs on the answer. And a page on which “yes” is large and “no” is hidden counts something, but not agreement.",
+  "decisions": [
+    65
+  ],
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "gdpr",
+      "for": "Article 7: a yes must be as easy to take back as to give, and doesn’t count for much if the service is refused without it"
+    },
+    {
+      "source": "edpb-consent",
+      "for": "A yes is free only if one can say no without a bad consequence, and to each purpose by itself; for staff only where nothing hangs on it"
+    }
+  ],
+  "ddia": [
+    14
+  ]
+}

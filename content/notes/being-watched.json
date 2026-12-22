@@ -1,0 +1,28 @@
+{
+  "id": "being-watched",
+  "area": "security-and-privacy",
+  "title": "Being watched",
+  "text": "What is recorded about people for one reason lies there for the next one too. The next one may be somebody else’s: a new owner, a court, a boss in a bad year. And people who know that everything is recorded work for the record, and not always better.\nA court in France drew a line in December 2025. A warehouse may see at once that somebody has stood still for ten minutes. It may not keep every figure about every worker for 31 days without showing what for. So ask three things: what is it for, who sees it, and when is it gone? And does it stop when the work does?",
+  "decisions": [
+    33,
+    65
+  ],
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "conseil-etat-warehouse",
+      "for": "Showing at once that somebody has stood still for ten minutes was allowed; keeping every figure about every worker for 31 days was not"
+    },
+    {
+      "source": "garante-riders",
+      "for": "Riders’ positions were sent on even while they weren’t working"
+    },
+    {
+      "source": "platform-work-directive",
+      "for": "Article 7: a platform may not collect data about people while they aren’t working or offering to work"
+    }
+  ],
+  "ddia": [
+    14
+  ]
+}

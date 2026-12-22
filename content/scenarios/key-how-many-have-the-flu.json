@@ -1,0 +1,41 @@
+{
+  "id": "key-how-many-have-the-flu",
+  "decision": 64,
+  "domain": "clinics",
+  "card": "price",
+  "text": "In a program for 300 clinics, the program itself encrypts the diagnosis before it goes to the database. On a Monday in January the health office asks how many patients have had the flu since Friday, for each district. The program fetches 800,000 records, opens one after the other and counts. On Tuesday at noon the number is there. “We had hoped for Monday,” says the health office.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "database-counts",
+      "text": "That the database can count and sort by the diagnosis"
+    },
+    {
+      "id": "staff-see-noise",
+      "text": "That those who look after the database can’t read a diagnosis"
+    },
+    {
+      "id": "doctor-reads",
+      "text": "That a doctor quickly sees what one patient had"
+    },
+    {
+      "id": "stolen-disk",
+      "text": "That a stolen disk is worth nothing to a thief"
+    }
+  ],
+  "key": {
+    "answer": "database-counts",
+    "why": "A database counts 800,000 rows in about a second, if it can read them. Here it sees 800,000 kinds of noise. So all of them have to travel to the program, and that takes a night. For one patient nobody notices. Before one encrypts a field, one should ask what else is done with it, and not only who reads it. If the health office asks each week, the program could keep a total for each day and district beside it, which says nothing about anybody.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-client-side-encryption",
+        "for": "The program encrypts fields before it sends them, so the database never sees them in the clear"
+      },
+      {
+        "source": "aws-searchable-encryption",
+        "for": "Encrypted fields can be searched for an exact match, and that gives away a little about how often a value occurs"
+      }
+    ]
+  }
+}

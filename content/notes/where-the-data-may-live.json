@@ -1,0 +1,24 @@
+{
+  "id": "where-the-data-may-live",
+  "area": "security-and-privacy",
+  "title": "Where the data may live",
+  "text": "A drawing says where data is stored. The law also asks who can look at it, and from where. If a company in another country opens a customer’s record on its screen, to help with a fault, then the data has gone there, although no file was moved. If your own colleague does so on a trip, it hasn’t.\nIn the EU, the GDPR lets personal data out only under conditions (Article 44, in force in December 2026): the EU has found the other country safe enough, or a contract carries the rules along, also to the next company in line. Other places have rules of their own. So list who can look, and not only where the disks stand.",
+  "decisions": [
+    60,
+    64
+  ],
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "gdpr",
+      "for": "Article 44: personal data may leave the EU only under the conditions of this chapter, also when it is passed on from there once more"
+    },
+    {
+      "source": "edpb-transfers",
+      "for": "To let a company in another country look at data on a screen, for support for example, is a transfer too; one’s own employee on a trip isn’t"
+    }
+  ],
+  "ddia": [
+    1
+  ]
+}

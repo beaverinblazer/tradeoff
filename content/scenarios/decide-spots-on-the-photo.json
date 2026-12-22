@@ -1,0 +1,39 @@
+{
+  "id": "decide-spots-on-the-photo",
+  "decision": 66,
+  "domain": "clinics",
+  "card": "fork",
+  "text": "Patients send photos of spots on their skin, 120 a day. Some have to be seen by a doctor this week, and with most there is no hurry. A program was tried on old photos for which everybody knows by now how it went. Of 1,000 dangerous spots, it overlooked 20. Doctors who saw only the photo overlooked 60. Doctors who saw the photo, the file and the program’s answer overlooked 8. They went against the program in one case of nine, and mostly they were right. That took them two minutes for each photo. For 120 photos a day, it is a doctor’s morning.",
+  "reasons": [
+    {
+      "id": "sees-the-file",
+      "text": "The doctor sees what the program doesn’t, and has the time to say no"
+    },
+    {
+      "id": "better-than-doctors",
+      "text": "The program overlooks fewer than a doctor does, so the doctor can go"
+    },
+    {
+      "id": "somebody-must-sign",
+      "text": "It is about health, so there has to be a doctor’s name under it"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "sees-the-file",
+    "why": "Alone, the program is better than a doctor alone. That is where many stop reading. But nobody has to be alone: together they overlook 8, and not 20. That is worth a morning a day. It works because the doctor sees more than the program and has two minutes, and we know that it works, since they say no in one case of nine. A name under it would be worth nothing. It is the no that counts.",
+    "cost": "A doctor’s morning, every day.",
+    "whatFlips": "If the doctors had ten seconds for each photo and agreed every time, they would add a signature and nothing else.",
+    "decidedBy": [
+      "Doctors who saw the photo, the file and the program’s answer overlooked 8",
+      "two minutes for each photo"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "decide-half-a-minute-more",
+  "decision": 66,
+  "domain": "community",
+  "card": "fork",
+  "text": "300,000 times a day, somebody signs in to an app for clubs. A program gives each time a score. If it is high, the app asks for a code that it sends by mail. That happens 4,000 times a day, and costs people half a minute. In 3,700 of the 4,000 cases it was the right person after all, on holiday or with a new phone. Why the score is high in a single case, nobody can say. The app had tried a rule that everybody could read: new country and new phone. It asked 30,000 times a day, and the thieves had understood it after a week.",
+  "reasons": [
+    {
+      "id": "half-a-minute",
+      "text": "Whoever is wrongly asked types in a code and is in"
+    },
+    {
+      "id": "wrong-so-often",
+      "text": "It is wrong in more than nine cases of ten, so somebody has to look at each"
+    },
+    {
+      "id": "nobody-can-say",
+      "text": "What nobody can explain may not decide anything about people"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "half-a-minute",
+    "why": "Wrong in more than nine cases of ten sounds terrible, until one asks what it costs: half a minute. Then the door is open. Nobody is shut out, and nobody has to write to anyone. A person who looked for two minutes at each of 4,000 cases would need 133 hours a day, and people would wait for longer than the code takes. The rule that everybody can read asked eight times as often and stopped nobody. That the score can’t be explained would weigh much if something hung on it.",
+    "cost": "3,700 people a day who look for a code in their mail, for nothing.",
+    "whatFlips": "If a high score closed the account, the same program would need a person who decides, and reasons that one can name.",
+    "decidedBy": [
+      "costs people half a minute",
+      "it was the right person after all"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 22: a serious decision may be left to a program alone only for a contract, with a clear yes or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      },
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      }
+    ]
+  }
+}

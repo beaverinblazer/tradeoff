@@ -1,0 +1,36 @@
+{
+  "id": "yes-by-letter-only",
+  "note": "really-agreeing",
+  "domain": "community",
+  "text": "To join a running club, one ticks a box in an app: “My times may be shown on the page.” That takes a second. Whoever changes their mind writes a letter to the office, with a signature, and after about three weeks the times are gone. “We take every no seriously,” says the club, which is true.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "as-easy-back",
+      "text": "The way back has to be as easy as the way in, so a box here too"
+    },
+    {
+      "id": "three-weeks-too-long",
+      "text": "The letter is all right, but the times must be gone within a day"
+    },
+    {
+      "id": "yes-is-yes",
+      "text": "Whoever has agreed once has agreed, so the letter is a kindness"
+    }
+  ],
+  "key": {
+    "answer": "as-easy-back",
+    "why": "A box to get in and a letter to get out: that is a door that opens to one side. In the EU the law puts it plainly: as easy to take back as to give. The three weeks aren’t good either, but they aren’t the reason why hardly anybody writes. It is worth the hour that it takes to build. People tick a box more gladly if they know that they can take the tick away.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 7: a yes must be as easy to take back as to give, and doesn’t count for much if the service is refused without it"
+      },
+      {
+        "source": "edpb-consent",
+        "for": "A yes is free only if one can say no without a bad consequence, and to each purpose by itself; for staff only where nothing hangs on it"
+      }
+    ]
+  }
+}
