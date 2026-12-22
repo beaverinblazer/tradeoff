@@ -159,6 +159,24 @@ describe('the scores of the AI sessions', () => {
     );
   });
 
+  it('are folded but for the last five, however many there are', () => {
+    let log = emptyHistory();
+    for (let day = 1; day <= 5; day++) log = scored(log, boss, day, [1, 2, 2, 1], 'self');
+    showLog(log);
+    expect(document.querySelector('details')).toBeNull();
+    cleanup();
+    for (let day = 6; day <= 12; day++) log = scored(log, boss, day, [1, 2, 2, 1], 'self');
+    showLog(log);
+    const folded = document.querySelector('details');
+    expect(folded?.open).toBe(false);
+    expect(folded?.querySelector('summary')?.textContent).toBe('7 earlier sessions');
+    expect(folded?.textContent).toContain(', 7 December 2026');
+    const all = document.body.textContent;
+    expect(all.match(/of 16 points/g)).toHaveLength(12);
+    expect(folded?.textContent).not.toContain(', 8 December 2026');
+    expect(all).toContain(', 8 December 2026');
+  });
+
   it('leave out a session that is no longer in the course, and one dated far ahead', () => {
     const gone = scored(emptyHistory(), undefined, 22, [1, 2, 2, 1]);
     expect(showLog(scored(gone, boss, 30, [1, 2, 2, 1]))).not.toContain('points');

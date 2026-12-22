@@ -66,6 +66,19 @@
   background: var(--accent);
 }
 
+/* Not a flex box, which would lose the arrow that says it opens. */
+.growth summary {
+  min-height: var(--touch);
+  padding: 10px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.growth summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
 /* Colours the system picks for itself would hide the bar. */
 @media (forced-colors: active) {
   .growth .track {

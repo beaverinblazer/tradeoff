@@ -86,17 +86,31 @@ function FigureView({ title, about, bars, meaning }: Figure) {
   );
 }
 
+/** The last sessions stand open; the ones before them are folded. */
+const OPEN_SESSIONS = 5;
+
+const Scores = ({ scores }: { scores: readonly SessionScore[] }) => (
+  <dl>
+    {scores.map(({ id, label, points, most }) => (
+      <Row key={id} label={label} share={shareOf(points, most)}>
+        <strong>{points}</strong> of {most} points
+      </Row>
+    ))}
+  </dl>
+);
+
 function SessionsPart({ scores }: { scores: readonly SessionScore[] }) {
+  const earlier = scores.slice(0, -OPEN_SESSIONS);
   return (
     <section>
       <h2>AI sessions</h2>
-      <dl>
-        {scores.map(({ id, label, points, most }) => (
-          <Row key={id} label={label} share={shareOf(points, most)}>
-            <strong>{points}</strong> of {most} points
-          </Row>
-        ))}
-      </dl>
+      {earlier.length > 0 && (
+        <details>
+          <summary>{counted(earlier.length, 'earlier session')}</summary>
+          <Scores scores={earlier} />
+        </details>
+      )}
+      <Scores scores={scores.slice(-OPEN_SESSIONS)} />
       <p class="aside">{COACHING}</p>
     </section>
   );
