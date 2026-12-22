@@ -21,7 +21,7 @@
       "id": "who-relied-on-it",
       "text": "What does it cost if somebody relies on a wrong answer, and who pays for it?",
       "worth": 3,
-      "why": "If it’s a wrong tip for a beach, nobody pays. If it’s a refund that was promised, probably the agency. A tribunal in Canada has decided that way."
+      "why": "If it’s a wrong tip for a beach, nobody pays. If it’s a refund that was promised, perhaps the agency. A tribunal in Canada decided that way in 2024, in a case without such a line."
     },
     {
       "id": "how-many-read-it",
@@ -49,12 +49,16 @@
         "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
       },
       {
-        "source": "air-canada-chatbot",
-        "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+        "source": "moffatt-air-canada",
+        "for": "An airline had to pay for what its chatbot had told a customer; that the right text stood on another page of its site didn’t help (Canada, a small claim, final decision of 14 February 2024)"
       },
       {
         "source": "eu-ai-act-transparency",
-        "for": "In the EU, people must be told that they are dealing with an AI, unless it is obvious; it applies since 2 August 2026"
+        "for": "People who deal directly with an AI must be told so, unless it is obvious"
+      },
+      {
+        "source": "eu-ai-act-dates",
+        "for": "Article 50, which says so, applies since 2 August 2026"
       }
     ]
   }

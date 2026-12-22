@@ -38,10 +38,6 @@
       {
         "source": "microsoft-overreliance",
         "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
-      },
-      {
-        "source": "eu-ai-act-transparency",
-        "for": "In the EU, people must be told that they are dealing with an AI, unless it is obvious; it applies since 2 August 2026"
       }
     ]
   }

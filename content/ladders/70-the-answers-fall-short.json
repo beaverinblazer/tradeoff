@@ -15,9 +15,9 @@
       "youPay": "A search that can miss the right page."
     },
     {
-      "change": "The facts are right now. But it doesn’t judge disputes the way our support team does, however we explain it, and examples in the prompt helped only a little. We have 2,000 cases that the team has decided, and the model we use can be trained.",
+      "change": "The facts are right now. Trained on 2,000 disputes that our support team has decided, it also judges as the team does. In May the provider switches this model off. The next one again decides one dispute in four in another way, also with similar cases beside it. It can be trained too.",
       "best": "C",
-      "why": "No fact is missing here. What is missing is a feeling for when to be generous, and the team can show it but not describe it. 2,000 decided cases show it. Trained on them, a model picks up the habit. The rules and the house rules still go along, for training is for the way of doing things and not for facts.",
+      "why": "It is the old trouble with a new model. No fact is missing, so there is nothing to look up. Similar cases beside the question were tried again, and that was right: one day they may be enough. This time they aren’t. The 2,000 decided disputes are still there, and some newer ones. So train the next model on them, while the old one still answers, and compare the two with disputes that were kept back. The habit belongs to us, and the model is only borrowed.",
       "youPay": "Training again when the model changes."
     },
     {
@@ -47,6 +47,10 @@
     {
       "source": "google-model-tuning",
       "for": "Begin with the prompt; train on a hundred to some thousands of good examples when a task is unusual and prompting isn’t enough"
+    },
+    {
+      "source": "openai-deprecations",
+      "for": "A trained model ends with the model it is based on"
     }
   ]
 }

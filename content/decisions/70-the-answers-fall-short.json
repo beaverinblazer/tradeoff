@@ -148,6 +148,10 @@
     {
       "source": "google-model-tuning",
       "for": "Begin with the prompt; train on a hundred to some thousands of good examples when a task is unusual and prompting isn’t enough"
+    },
+    {
+      "source": "openai-deprecations",
+      "for": "An offer can end: at OpenAI, customers can no longer train a model themselves since 15 December 2026, and a trained model ends with the model it is based on"
     }
   ]
 }

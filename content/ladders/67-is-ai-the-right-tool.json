@@ -3,10 +3,10 @@
   "setting": "The support team’s work, one job after another.",
   "steps": [
     {
-      "change": "Work out a refund from a table with eight rules. The same case must always give the same sum.",
+      "change": "Work out refunds. Each of our eleven countries has a table of its own now, 140 rules in all, and about ten of them change each month. The same case must still give the same sum.",
       "best": "A",
-      "why": "Eight rules are a page of code. Code works out the same sum for the same case, today and in a year, and you can show which rule it used. A language model would mostly get it right. It would also cost money each time, and one day give two customers different sums for the same cold soup.",
-      "youPay": "Every new rule is written by hand."
+      "why": "140 rules are still written down, and each change comes in writing too. Put them in a table that the code reads, and ten changes a month are ten lines. Then the same case gives the same sum, and you can show which rule it was. A model could read the tables as well and would mostly get it right, and mostly isn’t enough here.",
+      "youPay": "Every change is entered by hand."
     },
     {
       "change": "The next job is to sort complaints by what they are about. They come as free text, in four languages. There are no sorted examples yet, and the person who answers sees at once if a label is wrong.",

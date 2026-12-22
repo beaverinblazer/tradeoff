@@ -155,11 +155,11 @@ Six people look after the databases, and each can open every table. One table ho
 
 ### 17.1 Eight rules for a refund
 
-A refund follows a table with eight rules: how late, how much, how often. Two people work the sums out by hand all day. A proposal says: “A language model could do this.” It has tried: 96 sums of 100 were right, and the same soup got two different ones.
+A refund follows a table with eight rules: how late, how much, how often. Twenty people work the sums out by hand, 9,000 times a day. A proposal says: “A language model could do this.” It has tried: 96 sums of 100 were right, and the same soup got two different ones.
 
 - **Ladder:** 67, steps 1–4
 - **Exercise (fork):** What should work out the refund: a few lines of ordinary code, a language model, or a small model trained on last year's refunds? *Answer:* ordinary code. *Reason:* the rules are written down, and the result must be the same each time.
-- **Diagram:** adds the table of rules, and the two people who use it.
+- **Diagram:** adds the table of rules, and the twenty people who use it.
 - **Notes:** N108
 
 ### 17.2 A million messages

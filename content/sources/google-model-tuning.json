@@ -1,7 +1,7 @@
 {
   "id": "google-model-tuning",
   "title": "Google Cloud: Introduction to tuning",
-  "url": "https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/tune-models",
+  "url": "https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning",
   "kind": "docs",
   "opened": "2026-12-22"
 }

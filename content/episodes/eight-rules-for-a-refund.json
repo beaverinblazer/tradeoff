@@ -3,7 +3,7 @@
   "unit": 17,
   "place": 1,
   "title": "Eight rules for a refund",
-  "story": "A dinner that comes forty minutes late isn’t free, but it is cheaper. How much cheaper stands in a table with eight rules: how late, how much was paid, how often this year. At the end of the support room sit two people who work it out by hand, all day, with the table between them.\n\n“A language model could do this,” says a proposal, and it has tried. In 96 cases of 100 the sum was right. “And in the other four?” asks Liis. In the other four it had been moved. One customer had sent the same cold soup twice, and got €3 the first time and €5 the second. “The second photo was better,” says Marek.",
+  "story": "A dinner that comes forty minutes late isn’t free, but it is cheaper. How much cheaper stands in a table with eight rules: how late, how much was paid, how often this year. Along the wall of the support room sit twenty people who work it out by hand, 9,000 times a day, each with the table in front of them.\n\n“A language model could do this,” says a proposal, and it has tried. In 96 cases of 100 the sum was right. “And in the other four?” asks Liis. In the other four the model had felt sorry for somebody. One customer had sent the same cold soup twice, and got €3 the first time and €5 the second. “The second photo was better,” says Marek.",
   "diagram": {
     "id": "the-helper",
     "step": 1
@@ -36,13 +36,13 @@
       },
       {
         "id": "two-know-it",
-        "text": "The two have worked out thousands of refunds, and that is the best teacher there is"
+        "text": "The twenty have worked out millions of refunds, and that is the best teacher there is"
       }
     ],
     "key": {
       "answer": "ordinary-code",
       "reason": "rules-are-written",
-      "why": "Eight rules, and in each one a number. How late the dinner was and what it cost, our system knows already. A few lines of code work out the rest, today and tomorrow in the same way, and can say which rule it was. 96 of 100 sounds good, until one remembers that the table manages 100. A small model would learn the rules from the examples, together with every slip of the two, and learn them again when rule five changes. People do describe their trouble in a thousand ways, and there a language model may help. But that is the letter, and not the sum. The two people are glad. They would rather talk to customers.",
+      "why": "Eight rules, and in each one a number. How late the dinner was and what it cost, our system knows already. A few lines of code work out the rest, today and tomorrow in the same way, and can say which rule it was. 96 of 100 sounds good, until one remembers that the table manages 100. A small model would learn the rules from the examples, together with every slip of the twenty, and learn them again when rule five changes. People do describe their trouble in a thousand ways, and there a language model may help. But that is the letter, and not the sum. The twenty are glad. They would rather talk to customers.",
       "runs": ["ordinary-code", "ordinary-code", "ordinary-code"]
     }
   },

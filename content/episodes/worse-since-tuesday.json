@@ -31,7 +31,7 @@
     ],
     "key": {
       "answer": "faults-in-serving",
-      "why": "Some requests went to servers that were set up for very long texts. That was the first fault, and it was rare, until an ordinary change in how the work is shared out made it frequent. Whoever had landed there usually stayed there. A wrong setting let words through that didn’t belong, and that is where the Thai came from. And a hidden mistake in a tool that prepares programs for the chips made the choice of the next word go wrong. Together they looked like chance. If the models had been trained again, it would have shown for everybody, and expectations don’t write Thai. The company’s tests had missed it, partly because the models often recover from a slip. So keep some hundred questions of your own, and ask them every day."
+      "why": "Some requests went to servers that were set up for very long texts. That was the first fault, and it was rare, until an ordinary change in how the work is shared out made it frequent. Whoever had landed there usually stayed there. A wrong setting let words through that didn’t belong, and that is where the Thai came from. And a hidden mistake in a tool that prepares programs for the chips made the choice of the next word go wrong. Together they looked like chance. A cheaper model at busy hours would have come and gone with the hour, and not stayed with the same people. The company also says that it never does this. If the models had been trained again, it would have shown for everybody, and expectations don’t write Thai. The company’s tests had missed it, partly because the models often recover from a slip. So keep some hundred questions of your own, and ask them every day."
     },
     "postmortem": "anthropic-2025"
   },

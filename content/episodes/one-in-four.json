@@ -42,7 +42,7 @@
     "key": {
       "answer": "decided-cases",
       "reason": "shown-not-told",
-      "why": "It had the right pages fifty times out of fifty, so a better search has nothing to find. We have explained it, on one page and on four, and we can’t do it better, because we don’t know ourselves how we do it. But we can show it, 2,000 times. That is what training is for: a way of doing things, with many good examples of it. Keep some hundred disputes back to see if it has helped. The rules and the house rules still go along with each question, for they change. And when the provider replaces this model, all of it has to be done again, if the next one can be trained at all.",
+      "why": "It had the right pages fifty times out of fifty, so a better search has nothing to find. We have explained it, on one page and on four, and we can’t do it better, because we don’t know ourselves how we do it. But we can show it, 2,000 times. That is what training is for: a way of doing things, with many good examples of it. Keep some hundred disputes back to see if it has helped. The rules and the house rules still go along with each question, for they change.",
       "runs": ["decided-cases", "decided-cases", "decided-cases"]
     }
   },

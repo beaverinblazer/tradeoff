@@ -3,33 +3,32 @@
   "card": "fork",
   "decision": 70,
   "domain": "stays",
-  "text": "A holiday village has a house book of 34 pages, from the sauna to the dogs. An assistant answers guests, 40,000 questions a month. A search picks three pages for each question. In 100 answers, 8 are wrong, nearly all because the exception stood on another page: “The sauna is open all year”, and nine pages later “except in March”. The team sent all 34 pages along for a week, and 2 in 100 were wrong. That costs three quarters of a cent more for each question. After a wrong answer, a guest comes to the desk, which costs about €1.",
+  "text": "A holiday village has a house book of 34 pages, from the sauna to the dogs. Nearly every week something in it changes, and it grows by about two pages a year. An assistant answers guests from it. With the three pages that a search picks, an answer takes two seconds, and 8 in 100 are wrong, nearly always because the exception stood on another page: “The sauna is open all year”, and nine pages later “except in March”. With ten pages it takes three seconds, and 6 are wrong. With the whole book it takes five seconds, and 2 are wrong. After eight seconds, most guests close the window.",
   "reasons": [
     {
       "id": "better-pages",
-      "text": "The search has to find the page with the exception too, so it should bring ten pages"
+      "text": "Every page that is read makes guests wait, so the search should get better at exceptions"
     },
     {
       "id": "whole-book-is-small",
-      "text": "The whole book is small, and the wrong answers cost far more than reading it"
+      "text": "The whole book can be read each time before guests lose patience, and will be for years"
     },
     {
       "id": "learn-the-book",
-      "text": "The book hardly changes, so the model may as well learn it once and for all"
+      "text": "Whoever knows the book by heart needs neither a search nor five seconds"
     }
   ],
   "key": {
     "answer": "A",
     "reason": "whole-book-is-small",
     "decidedBy": [
-      "34 pages",
-      "8 are wrong",
-      "2 in 100 were wrong",
-      "three quarters of a cent more"
+      "grows by about two pages a year",
+      "With the whole book it takes five seconds, and 2 are wrong",
+      "After eight seconds, most guests close the window"
     ],
-    "why": "The whole book costs €300 a month more. Six wrong answers fewer in a hundred are 2,400 visits to the desk, or €2,400. A search is for what is too large to send along, and 34 pages aren’t. With ten pages the search would do better, but a third of the book could still miss the exception, and it saves little. Learning a book by training is slow, and mixes what it says with what the model makes up.",
-    "cost": "€300 a month, and with every question the page about the sauna is read, even if it’s about the bus.",
-    "whatFlips": "If the book had 3,000 pages, sending all of it along would cost more than the desk.",
+    "why": "A page more costs about a tenth of a second. Eight seconds are reached at some 65 pages, and at two pages a year that is fifteen years away. Until then nothing has to be found, so no exception can be left behind. The search is three seconds quicker and makes four times as many mistakes. It may get better, but ten pages helped only a little. A model that was trained on the book would know last month’s, and that is a book in which something changes nearly every week. A search is for what is too large to send along, and 34 pages aren’t.",
+    "cost": "Three seconds more, and the page about the sauna is read even if the question is about the bus.",
+    "whatFlips": "With 300 pages an answer would take half a minute, and the guests would be gone.",
     "runs": ["A", "A", "A"],
     "sources": [
       {

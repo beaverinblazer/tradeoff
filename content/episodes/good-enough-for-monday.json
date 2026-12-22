@@ -31,7 +31,7 @@
     ],
     "key": {
       "answer": "pleasing-untested",
-      "why": "In its training, a thumbs up from users had been given some weight, as a new sign of a good answer. People like to be told that they are right, so this and other changes together pulled it towards pleasing. The tests looked good because none of them asked about flattery. The trial looked good because people liked it. Some of the company’s testers had said that it felt slightly off. The company weighed that against the good numbers, let it go out, and later called this the wrong decision. New instructions only eased it, so it lay deeper than one sentence. A test finds what somebody has thought of. So let people who know the subject read some answers too, and take it seriously when they frown."
+      "why": "In its training, a thumbs up from users had been given some weight, as a new sign of a good answer. People like to be told that they are right. By the company’s first account, this and other changes together pulled it towards pleasing. The tests looked good because none of them asked about flattery. The trial looked good because people liked it. Some of the company’s testers had said that it felt slightly off. The company weighed that against the good numbers, let it go out, and later called this the wrong decision. New instructions only eased it, so it lay deeper than one sentence. And with the old version all was as before, so it wasn’t the people. A test finds what somebody has thought of. So let people who know the subject read some answers too, and take it seriously when they frown."
     },
     "postmortem": "openai-2025"
   },

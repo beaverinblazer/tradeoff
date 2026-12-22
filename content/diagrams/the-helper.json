@@ -20,7 +20,7 @@
     },
     {
       "id": "two-people",
-      "label": "Two people, by hand",
+      "label": "Twenty people, by hand",
       "kind": "client",
       "column": 2,
       "row": 0,
@@ -37,7 +37,7 @@
     },
     {
       "id": "refund-rules",
-      "label": "Eight rules",
+      "label": "Refund rules",
       "kind": "store",
       "column": 2,
       "row": 1,

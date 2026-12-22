@@ -108,7 +108,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | Working out a refund from a table of eight rules; the same case must always give the same sum | **A** ordinary code | Every new rule is written by hand | Google, Rules of Machine Learning |
+| 1 | Working out refunds from the tables of eleven countries, 140 rules in all, of which about ten change each month; the same case must still give the same sum | **A** ordinary code | Every change is entered by hand | Google, Rules of Machine Learning |
 | 2 | Sorting complaints in free text, in four languages. There are no examples yet, and a person notices a wrong label | **C** a large language model | A price for each message, and answers that vary | [Anthropic: ticket routing](https://platform.claude.com/docs/en/about-claude/use-case-guides/ticket-routing); [GPT-3, 2020](https://arxiv.org/abs/2005.14165) |
 | 3 | There are now 200,000 sorted examples and one fixed list of labels, volume is high, and someone will look after a model | **B** a small trained model | Fresh examples and new training, for as long as it runs | Hidden Technical Debt in Machine Learning Systems |
 | 4 | Customers now tick what went wrong instead of writing it. The label decides a payment that must be right every time, and the rules fit on one page | ↩ **A** ordinary code | Every new rule is written by hand | NIST AI Risk Management Framework |
@@ -132,7 +132,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | We want the strongest models, and load goes up and down | **A** hosted | A price for each call, and a model that is retired on the provider's date | OpenAI, API deprecations |
+| 1 | We want the strongest models, most of which can only be called, and load goes up and down | **A** hosted | A price for each call, and a model that is retired on the provider's date | OpenAI, API deprecations |
 | 2 | A new contract says that no message may reach an outside provider. A weaker model, which anyone may use, passes our tests for this | **B** our own servers | Machines to keep busy, and upgrades | Cost-benefit of on-premise LLM deployment |
 | 3 | Couriers need short phrases translated in a cellar with no connection. An even weaker model passes our tests for that | **C** on the user's device | A weaker model, and a large download | Chrome for Developers, Client-side AI |
 | 4 | The next feature is used a few hundred times a day, and its texts may go to a provider under its terms | ↩ **A** hosted | A price for each call, and a model that is retired on the provider's date | Cost-benefit of on-premise LLM deployment; OpenAI, API deprecations |
@@ -145,7 +145,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 | --- | --- | --- | --- | --- |
 | 1 | It doesn't know our refund rules, which are three pages long | **A** all in the prompt | Three pages sent with every question | OpenAI, Optimizing LLM accuracy |
 | 2 | It also needs the house rules of 40,000 restaurants | **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Lost in the Middle |
-| 3 | The facts are right now, but it still doesn't judge disputes the way our support team does, however we explain it, and similar cases in the prompt helped only a little. We have 2,000 cases that the team has decided, and the model we use can be trained | **C** train them in | Training again when the model changes | OpenAI, Optimizing LLM accuracy |
+| 3 | The facts are right now, and trained on 2,000 decided disputes it judges as our support team does. The provider switches this model off. The next one again decides one dispute in four in another way, also with similar cases in the prompt, and it can be trained too | **C** train it in again | Training again when the model changes | OpenAI, Optimizing LLM accuracy; OpenAI, API deprecations |
 | 4 | What it lacks is facts again: opening hours, which change every day | ↩ **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? |
 
 ### 71. Who judges whether the AI's answers are good enough to release?
@@ -165,8 +165,8 @@ Moves fast: these six carry the map's dates for 67 to 72.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A draft of a menu text, which the restaurant's owner reads and changes | **A** nothing, but marked as made by AI | A silly draft now and then | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai), only for the reverse: the risk rises when mistakes are hard to see |
-| 2 | An answer straight to a customer that names a refund. A sum that isn't in our table can be recognised | **B** an automatic check | A safe standard answer when the check says no | Moffatt v. Air Canada (essay only); [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer |
+| 1 | A first draft of the text for a restaurant's page, which only its owner sees, and rewrites before anything goes online | **A** nothing, but marked as made by AI | A silly draft now and then | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai), only for the reverse: the risk rises when mistakes are hard to see |
+| 2 | An answer straight to a customer that names a refund. A sum that isn't in our table can be recognised | **B** an automatic check | A safe standard answer when the check says no | [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do), only for who pays for a wrong answer; [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer |
 | 3 | An answer in free text about allergies: a mistake is dangerous and hard to see. There are ten a day, and a cook has time for them | **C** a person | Waiting, and the time of someone who knows | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai); [Anthropic: usage policy](https://www.anthropic.com/legal/aup) |
 | 4 | Such answers may now only repeat lines, word for word, from the ordered dish's own list of ingredients | ↩ **B** an automatic check | A safe standard answer more often | [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer; OWASP LLM05:2025 |
 

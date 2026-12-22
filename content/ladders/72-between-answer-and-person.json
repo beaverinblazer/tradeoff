@@ -3,15 +3,15 @@
   "setting": "Texts that the helper writes.",
   "steps": [
     {
-      "change": "A draft for the text about a restaurant on its page. The owner reads it, changes it and puts it online.",
+      "change": "An owner doesn’t know how to begin the text for their restaurant’s page, and presses “Give me a start”. Only the owner sees what comes, and rewrites most of it before anything goes online.",
       "best": "A",
-      "why": "The owner knows the place better than anybody. If the draft praises a terrace that doesn’t exist, the owner laughs and strikes it out. A check in between would only cost time. What the owner must know is that it’s a draft by a machine, so that it really gets read.",
+      "why": "The reader is the owner, and nobody knows the place better. If the draft praises a terrace that doesn’t exist, the owner laughs and strikes it out. A check in between, or a person of ours, would only cost time and know less. What the owner must know is that a machine wrote it, so that it really gets read. For the guests, the owner is the person who approves. The question here is what has to stand in front of the owner, and that is nothing.",
       "youPay": "A silly draft now and then."
     },
     {
       "change": "An answer that goes straight to a customer and names a refund. Which sums are possible stands in our table, and a sum that isn’t in it can be recognised.",
       "best": "B",
-      "why": "The customer can’t see that a sum is wrong, and we will be held to it. But a program can see it: it is in the table for this case, or it isn’t. If not, the customer gets a sentence that is always right: “We’re looking into it and will write today.” A person for each answer would find no more than the program does.",
+      "why": "The customer can’t see that a sum is wrong, and what we have promised we pay. But a program can see it: it is in the table for this case, or it isn’t. If not, the customer gets a sentence that is always right: “We’re looking into it and will write today.” A person for each answer would find no more than the program does.",
       "youPay": "The safe sentence, now and then, for an answer that was right."
     },
     {

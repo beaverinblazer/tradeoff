@@ -7,11 +7,11 @@
   "choices": [
     {
       "id": "before-the-mail",
-      "text": "It can only be done in time if the team begins before such a mail comes"
+      "text": "To be sure of it, the team has to begin before such a mail comes"
     },
     {
       "id": "begin-today",
-      "text": "If the team begins on the day of the mail, 60 days are enough"
+      "text": "If the team begins on the day of the mail, it is sure to be ready in time"
     },
     {
       "id": "ask-for-more",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "before-the-mail",
-    "why": "Two and three weeks are 35 days. If the board has met the day before, six more weeks are needed: 77 days. With luck it is less, but nobody plans a clinic’s work around luck. So test the next model as soon as there is one, or ask the board for a shorter way when only the version changes. On the last day, requests to the old model simply fail.",
+    "why": "Two and three weeks are 35 days, and that leaves 25. The board meets every 42 days. If it happens to meet within the 25, all is well, and that is a little more often than not. If it has met the day before, it takes 77 days in all. On the last day, requests to the old model simply fail, and nobody plans a clinic’s work around luck. So test the next model as soon as there is one, or ask the board for a shorter way when only the version changes.",
     "runs": ["before-the-mail", "before-the-mail", "before-the-mail"],
     "sources": [
       {

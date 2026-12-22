@@ -98,7 +98,7 @@
     "Does it go to a person, or to another system that acts on it?"
   ],
   "whatFlips": [
-    "If the company will be held to what the answer says, “made by AI” isn’t enough.",
+    "If the company has to pay for a wrong answer, a line “made by AI” isn’t enough, for it stops none.",
     "If somebody approves without reading, that is no check any more. Look for something a program can recognise.",
     "If answers may only repeat lines from a list, a program can do what a person did."
   ],
@@ -113,7 +113,7 @@
     }
   ],
   "keepInMind": [
-    "The line “made by AI” doesn’t take the responsibility off the company.",
+    "The line “made by AI” says who wrote it, not whether it is right. In 2024 a Canadian tribunal made an airline pay for what its chatbot had said. There was no such line in that case, so it doesn’t tell what one would change. Ask a lawyer.",
     "What goes on to another system is always checked in code, whoever else has looked at it.",
     "In the EU, people have to be told that they are dealing with an AI, unless that is obvious. That is in Article 50 of the AI Act, and applies since 2 August 2026."
   ],
@@ -146,8 +146,8 @@
       "for": "What a model writes has to be checked before another system uses it, like the input of any user"
     },
     {
-      "source": "air-canada-chatbot",
-      "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+      "source": "moffatt-air-canada",
+      "for": "An airline had to pay for what its chatbot had told a customer; that the right text stood on another page of its site didn’t help (Canada, a small claim, final decision of 14 February 2024)"
     },
     {
       "source": "anthropic-auto-mode",
@@ -155,7 +155,11 @@
     },
     {
       "source": "eu-ai-act-transparency",
-      "for": "In the EU, people must be told that they are dealing with an AI, unless it is obvious; it applies since 2 August 2026"
+      "for": "People who deal directly with an AI must be told so, unless it is obvious"
+    },
+    {
+      "source": "eu-ai-act-dates",
+      "for": "Article 50, which says so, applies since 2 August 2026"
     }
   ]
 }

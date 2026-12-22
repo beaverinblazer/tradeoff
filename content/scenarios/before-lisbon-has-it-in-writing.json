@@ -26,14 +26,14 @@
       "The fees are in a table with 300 lines",
       "takes them half a minute"
     ],
-    "why": "24 answers a day name a wrong fee, and each can cost the difference for a year. A shop can’t see it, or it wouldn’t ask. For the two people it would be 33 hours of comparing a day. But comparing a number with a line in a table is no work for people. A program does it for every answer. If the fee isn’t the right one for this card and this country, the shop gets the line from the table itself. That a machine wrote it wouldn’t have helped in Lisbon.",
+    "why": "24 answers a day name a wrong fee, and each can cost the difference for a year. A shop can’t see it, or it wouldn’t ask. For the two people it would be 33 hours of comparing a day. But comparing a number with a line in a table is no work for people. A program does it for every answer. If the fee isn’t the right one for this card and this country, the shop gets the line from the table itself. A line saying that a machine wrote it wouldn’t have told anybody in Lisbon that 0.9 was wrong.",
     "cost": "Now and then a right answer is held back, because the program didn’t understand which card was meant.",
     "whatFlips": "If there were no table, and each fee was agreed on by letter, somebody would have to look.",
     "runs": ["B", "B", "B"],
     "sources": [
       {
-        "source": "air-canada-chatbot",
-        "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+        "source": "moffatt-air-canada",
+        "for": "An airline had to pay for what its chatbot had told a customer; that the right text stood on another page of its site didn’t help (Canada, a small claim, final decision of 14 February 2024)"
       },
       {
         "source": "aws-automated-reasoning",

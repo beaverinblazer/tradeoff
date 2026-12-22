@@ -33,8 +33,8 @@
         "for": "An answer that contradicts the rules is written again, and if that fails, a safe standard answer goes out; a check covers only what it could read"
       },
       {
-        "source": "air-canada-chatbot",
-        "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+        "source": "moffatt-air-canada",
+        "for": "An airline had to pay for what its chatbot had told a customer; that the right text stood on another page of its site didn’t help (Canada, a small claim, final decision of 14 February 2024)"
       }
     ]
   }
