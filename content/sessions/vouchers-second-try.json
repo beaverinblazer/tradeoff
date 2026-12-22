@@ -3,14 +3,14 @@
   "number": 21,
   "kind": "boss-fight",
   "title": "Vouchers, second try",
-  "version": 1,
+  "version": 2,
   "unit": 9,
   "after": "ten-places-at-six",
   "decisions": [21, 23, 29],
   "persona": "You are a careful senior engineer in a food delivery company, and you have rebuilt its vouchers. The first version was a disaster, not yours, and you like to tell what was wrong with it. You are proud that this time everything is checked. When something sounds bad, you say “but we check that”.",
   "case": "Customers can buy vouchers for friends, and pay for dinners with them. The first version lost money every day. The second goes live on Monday, in all countries. There are 1.2 million orders a day, and about 24,000 of them are paid with a voucher.\nFacts, if I ask:\n- Using a voucher: the service reads the voucher and checks that it hasn’t been used. Then it works out the price, about 40 milliseconds, and marks it as used. If I ask what happens when two orders come with the same voucher at the same time: “We check that first, always.” If I ask about vouchers that many people have: families share them, and one was in a newspaper.\n- Buying one: the app sends the order, and our service charges the card and saves the voucher. If the app hears nothing for eight seconds, it sends it again. If I ask how the service recognises that: it gives each purchase a number of its own when it arrives. If I ask how often the app tries again: about 50 times a day.\n- Each night a job pays the restaurants for vouchers used that day, at the bank. It runs on two machines. Whoever begins takes a lock that runs out after two minutes, and works through a list. If I ask how long the job takes: 90 seconds. If I ask if a machine ever stands still: once in spring, for four minutes, during a backup. If I ask what the bank does with the same payment twice: it pays it.\n- Vouchers run out after three years, and customers get an email a month before. That part is sound.\n- It was tested by one person with 500 vouchers, one after another.",
   "hiddenFlaws": [
-    "The voucher is checked first and marked 40 milliseconds later. Two orders that come together both find it unused, and it counts twice. The check and the change belong into one step: mark it as used, only if it isn’t used yet, and see whether that worked.",
+    "The voucher is checked first and marked 40 milliseconds later. Two orders that come together both find it unused, and it counts twice. The check and the change belong in one step: mark it as used, only if it isn’t used yet, and see whether that worked.",
     "If the app hears nothing, it sends the purchase again, and our service gives it a new number each time it arrives. So it can’t know that both are the same wish, and the card is charged twice. The app must make the number when the customer presses, and send the same one with every try.",
     "The lock runs out after two minutes, but a machine once stood still for four. When it wakes up, it still believes that the lock is its own and goes on paying, while the other machine has begun. A longer lock only makes that rarer. The bank must be able to recognise each payment, or refuse the one that comes too late."
   ],

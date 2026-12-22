@@ -164,7 +164,8 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
 22. **A card that makes one stop sets price against price:** both options cost something, and the text has the
     numbers for both. The runs do a sum without noticing it, so they can't tell how hard a card is. You can.
 23. Look for the cheapest form of each rejected option: a check in front, the same thing done every hour, one
-    more person. If the text doesn't rule it out, a good learner picks it, and is right.
+    more person. If the text doesn't rule it out, a good learner picks it, and is right. When a `why` rejects an
+    option at one setting (every five seconds), try the next one too (every ten).
 24. An accepted answer whose own `whatFlips` is already true in the text can't be accepted.
 25. The exercises of episodes, estimates and outages count when you look for twins, as cards do.
 26. Follow each number through every group, step and person in the text, and say if a sum is for each time or for
@@ -176,6 +177,28 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
 30. An easy shift gets harder by a second half of the new fact that cancels the obvious effect.
 31. Test each hidden flaw of an AI session against every fact of its case. One stray fact can undo it.
 32. A page is one source: look for its address in `sources/` before you write a new file.
+
+**And from the reviews of units 10 to 14**
+
+33. "Not yet" is an option too. Work out when it is full and how long the work takes, and test every "act now"
+    against waiting. "Nobody knows when" fails if the text gives any window: a plan for that window is cheaper.
+34. Hold the winner to the argument that rules out the loser. Often it hits both.
+35. Put the changed number of a `whatFlips` into the sum of the `why`. Every other constraint must still hold.
+36. A price card shows a loss that couldn't happen under the other options.
+37. No reason argues for another choice than its own, and none does the sum for the learner. When you make a wrong
+    one longer, add a detail, not a conclusion.
+38. When a `why` is rewritten, or an answer is accepted later, read it against every choice and reason again. Whoever
+    picked a wrong one reads only that text.
+39. A theorem comes with conditions, and a law with a status. The condition that decides is in the text; the status,
+    from the issuer's own site, is in the sentence the learner reads, with its date.
+40. Test an example against the known weakness of the chosen option, and against the default setting of the source.
+    Search by meaning is bad at "without", and that matters with an allergy.
+41. What the company bought, built or found in an earlier episode is still there. Read the episodes before yours, also
+    those of a unit that is still being written.
+42. The guide of an AI session scores what a move achieves, never one particular move. Play it with a good learner
+    whose design is another one.
+43. A figure or a firm that comes back in a ladder, a card and a session has the same facts everywhere.
+44. Units written at the same time are compared card by card, by shape and not by words, before they are reviewed.
 
 **The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
 a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.
