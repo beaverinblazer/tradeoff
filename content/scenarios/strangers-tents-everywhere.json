@@ -28,7 +28,7 @@
       "It can do nothing else, and sees nothing but the posts",
       "one click put it right"
     ],
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "agents-rule-of-two",

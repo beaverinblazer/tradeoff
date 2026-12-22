@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "For the reading nothing has changed: ten archives, and none of them needs the others. But the scenes hang on each other. If ten helpers wrote one each, the river would have ten beginnings. So the finds can still come from the helpers, and the script should come from one. The choice fits only half of the work now.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "anthropic-multi-agent-research",

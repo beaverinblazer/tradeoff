@@ -33,7 +33,7 @@
   "key": {
     "answer": "written-by-another",
     "why": "The clerk and the programmer meant well, and both asked for something sensible. The words that steered the agent came from elsewhere: from a seller of windows and from the author of a library. That is easily forgotten, because nobody “from outside” ever talked to the agent. Ask who wrote what it reads, and not only who may use it.",
-    "runs": [],
+    "runs": ["written-by-another", "written-by-another", "written-by-another"],
     "sources": [
       {
         "source": "agents-rule-of-two",

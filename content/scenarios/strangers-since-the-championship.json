@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "Twelve answers were two hours. 90 are fifteen hours, or seven and a half for each of the two. It can just be done, if they do nothing else and never have a cold. The second pair of hands makes up for only a small part of what has come in. Tired readers begin to nod. So it is still the right choice while no two letters are alike, but a much tighter one. At 120 it is over.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "agents-rule-of-two",

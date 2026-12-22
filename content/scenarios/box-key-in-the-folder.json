@@ -21,7 +21,7 @@
   "key": {
     "answer": "key-can-leave",
     "why": "The wall around the disk is good, and it is only one of two. Whatever lies in the folder can go to any address, and with the key somebody can open the database from anywhere. The agent need not mean any harm: one page with bad instructions is enough. So the key doesn’t belong in the box, and the box needs a list of the addresses that it may call.",
-    "runs": [],
+    "runs": ["key-can-leave", "key-can-leave", "key-can-leave"],
     "sources": [
       {
         "source": "anthropic-sandboxing",

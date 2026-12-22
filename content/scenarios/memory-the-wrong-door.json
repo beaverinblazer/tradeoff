@@ -25,7 +25,7 @@
     "whatFlips": "If the plan changed once a month, the assistant’s own list would be right nearly always, and at once.",
     "reason": "plan-knows",
     "decidedBy": ["changes about 25 times a day", "it is 50", "takes two seconds and costs a cent"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "anthropic-context-engineering",

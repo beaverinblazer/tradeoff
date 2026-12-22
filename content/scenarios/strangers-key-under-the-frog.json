@@ -26,7 +26,7 @@
   "key": {
     "answer": "whatever-has-no-field",
     "why": "The date is right, it was quick, and the letter was in the guest’s own words. But the father and the frog had no field. The second part couldn’t be kind about something that it never heard of. That is the same wall that keeps a stranger’s tricks out, and it can’t tell a trick from a father. So let the first part tick a sixth field: “there is more in this letter”. Then a person reads it.",
-    "runs": [],
+    "runs": ["whatever-has-no-field", "whatever-has-no-field", "whatever-has-no-field"],
     "sources": [
       {
         "source": "injection-design-patterns",

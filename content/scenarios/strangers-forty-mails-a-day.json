@@ -3,19 +3,19 @@
   "card": "messy",
   "decision": 76,
   "domain": "assistant",
-  "text": "An assistant reads its customer’s mail, knows the calendar and all files, and answers in the customer’s name, about 40 mails a day. People pay for it because they don’t want to think about their mail. In a test, a mail from outside got it to send along a file that wasn’t meant for anybody: 3 times in 1,000 tries. For two weeks each answer was shown to the customer first. On the first day people took half a minute for one, and from the third day on, a second. In another version, the part that reads a mail hands on only a date, a place, and yes or no. It can answer 25 of the 40, and the others stay in the inbox. A competitor does all forty.",
+  "text": "An assistant reads its customer’s mail, knows the calendar and all files, and answers in the customer’s name, about 40 mails a day. People pay for it because they don’t want to think about their mail. In a test, a mail from outside got it to send along a file that wasn’t meant for anybody: 3 times in 1,000 tries. For two weeks each answer was shown to the customer first, and from the third day on, people took a second to say yes. In another version, the part that reads a mail hands on only a date, a place, and yes or no. It can answer 25 of the 40, and the others stay in the inbox. In six or seven of those, somebody asks for a file. A competitor does all forty.",
   "constraints": [
     "don’t want to think about their mail",
     "3 times in 1,000 tries",
-    "from the third day on, a second",
+    "from the third day on, people took a second to say yes",
     "It can answer 25 of the 40",
     "A competitor does all forty"
   ],
   "key": {
     "answer": "B",
-    "why": "Three in a thousand sounds like little, but whoever wants the file can write a thousand mails. And a yes that takes a second is no check. So the mails that are about a date and a place go through the small form, where a stranger’s sentence can’t reach the files. That is 25 of 40 without a thought. The other fifteen wait for the customer, and fifteen that all look different are more likely to be read than forty.",
+    "why": "Three in a thousand sounds like little, but whoever wants the file can write a thousand mails. And a yes that takes a second is no check. So the mails that are about a date and a place go through the small form, where a stranger’s sentence can’t reach the files. That is 25 of 40 without a thought. The other fifteen wait for the customer, and fifteen that all look different are more likely to be read than forty. To take the files away altogether would end the danger too, but then nobody gets a file any more.",
     "cost": "Fifteen mails a day that people have to think about after all, and a competitor who promises more.",
-    "whatFlips": "If only five of the 40 fitted the form, people would stop paying, and another of the three things would have to go: perhaps the files.",
+    "whatFlips": "If only five of the 40 fitted the form, people would stop paying, and the files would have to go instead.",
     "runs": [],
     "sources": [
       {
@@ -34,9 +34,9 @@
     "accepted": [
       {
         "answer": "C",
-        "why": "Not every answer needs a yes, only one with a file or to somebody new. That is perhaps two a day, and two a day are read. The other answers go out alone, and there is nothing in them to steal. So the customer keeps all forty, and the dangerous ones have a person in front of them.",
+        "why": "Not every answer needs a yes, only one with a file in it. That is six or seven a day and not forty, and so few can be read. The other answers go out alone, and there is nothing in them to steal. So the customer keeps all forty, and the dangerous ones have a person in front of them.",
         "cost": "It must be certain which answers are dangerous, for a secret also fits into a plain sentence.",
-        "whatFlips": "If people confirmed these two a day within a second as well, their yes would be worth nothing."
+        "whatFlips": "If people confirmed these seven a day within a second as well, their yes would be worth nothing."
       }
     ]
   }

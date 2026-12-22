@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“It learns” means that something which a customer said will be believed later. So ask who will hear it, and who can take it back. The rest can be asked next week.",
-    "runs": [],
+    "runs": [
+      ["read-for-whom", "out-again"],
+      ["out-again", "read-for-whom"],
+      ["read-for-whom", "out-again"]
+    ],
     "sources": [
       {
         "source": "memory-injection",

@@ -50,7 +50,7 @@
           "why": "One agent can do it as well, if it writes down each city’s row and begins the next one with an empty memory. Then no soup gets mixed up, every row is made in the same way, and it costs a fraction. It takes a day instead of an hour or two, and nobody has said that the table is needed today. Experts split on just this. What speaks for the helpers is mostly time."
         }
       ],
-      "runs": []
+      "runs": ["shares-out", "shares-out", "shares-out"]
     }
   },
   "ladder": {

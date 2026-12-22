@@ -33,7 +33,7 @@
   "key": {
     "answer": "choices-unheard",
     "why": "A ship and a handbook: in both, every part is fine, and the whole is not. Where the heavy goods go and what a button is called are choices, and a choice in one part binds the others. Better instructions would have helped with the heavy goods, once you know about them. The next choice is one that nobody thought of. So whatever hangs together like this goes to one agent.",
-    "runs": [],
+    "runs": ["choices-unheard", "choices-unheard", "choices-unheard"],
     "sources": [
       {
         "source": "why-multi-agent-fails",

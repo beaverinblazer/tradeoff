@@ -16,7 +16,7 @@
     "why": "Fifty of sixty things are lost each day, and most of them are harmless: a daughter, a fear, an hour. So let the assistant keep them, on one page for each patient, with who said it and when. At the next call it asks: “Is four o’clock still better for you?” Then a mistake is noticed before it does harm. That somebody has moved away, or takes a medicine, doesn’t belong there. Such things go to the staff.",
     "cost": "A second place with data about patients, which must be protected, shown on request and corrected. And one wrong line a day.",
     "whatFlips": "If staff could confirm an entry with one click, all sixty would fit into the record, and the assistant would need nothing of its own.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "anthropic-context-engineering",

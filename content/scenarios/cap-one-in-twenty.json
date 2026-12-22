@@ -21,7 +21,7 @@
   "key": {
     "answer": "long-ones-cut",
     "why": "If nineteen of twenty cost at most 40 cents and the average is 50, then the twentieth costs more than €2. So the limit cuts off every long story, after a euro has gone and before there is a result. An average says nothing about the long ones. Look at what the dearest good runs have cost, and set the limit above that. And whatever reaches it goes to a person, together with what has been found.",
-    "runs": [],
+    "runs": ["long-ones-cut", "long-ones-cut", "long-ones-cut"],
     "sources": [
       {
         "source": "owasp-unbounded-consumption",

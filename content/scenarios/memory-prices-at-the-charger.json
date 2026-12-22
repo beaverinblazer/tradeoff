@@ -5,10 +5,10 @@
   "domain": "energy",
   "text": "An assistant tells drivers what it costs to charge at 600 stations. For every question it asks the price system, and it keeps no price for the next one. So far prices have changed once a month.",
   "option": "C",
-  "newFact": "From now on they change every quarter of an hour. And the price system takes three seconds for an answer, and no longer one.",
+  "newFact": "From now on they go up and down with the price of electricity, about forty times a day, and nobody can say when the next change comes. And the price system takes three seconds for an answer, and no longer one.",
   "key": {
     "answer": "more",
-    "why": "While prices changed once a month, one could ask why it didn’t keep them: it would have been wrong for one day in thirty at most, and quicker. Now a price that was right at breakfast is wrong at ten past eight. Three seconds are a nuisance, but a wrong price is a quarrel at the charger. The new fact makes it slower, and leaves no other choice.",
+    "why": "While prices changed once a month, one could ask why it didn’t keep them: it would have been wrong for one day in thirty at most, and quicker. Now a price that was right at breakfast may be wrong five minutes later, and nothing tells the assistant so. Three seconds are a nuisance, but a wrong price is a quarrel at the charger. So looking it up has become slower, and at the same time much harder to replace.",
     "runs": [],
     "sources": [
       {

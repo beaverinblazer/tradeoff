@@ -43,7 +43,7 @@
       "answer": "page-of-wishes",
       "reason": "should-last",
       "why": "Three wishes, and they are the same every morning. The order system knows how much caldo was sold, but nobody has ever entered there that it mustn’t be called soup. A conversation that never ends holds the three sentences as well, somewhere under a year of menus. It gets dearer every day, and one morning it passes over them. A page with three lines is read in a moment. The owner can see it and change it, and that is as important as the page itself. For today’s prices the helper still looks into the system.",
-      "runs": []
+      "runs": ["page-of-wishes", "page-of-wishes", "page-of-wishes"]
     }
   },
   "ladder": {

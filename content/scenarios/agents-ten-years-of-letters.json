@@ -25,7 +25,7 @@
     "whatFlips": "If the papers of ten years no longer fitted into one memory, the second reading would not help, and sharing them out would.",
     "reason": "more-reading",
     "decidedBy": ["read it in the morning", "gave the first version €2.40 as well"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "one-agent-equal-budget",

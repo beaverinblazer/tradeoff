@@ -28,7 +28,7 @@
       "film 6 took for granted what only film 9 explains",
       "Filming begins in three weeks"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "anthropic-multi-agent-research",

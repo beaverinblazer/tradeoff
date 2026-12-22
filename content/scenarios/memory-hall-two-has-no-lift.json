@@ -26,7 +26,7 @@
   "key": {
     "answer": "true-today",
     "why": "It answered at once, in good words, and it knew the house well: the house of last autumn. A note doesn’t notice that the world has changed. The list of rooms knew about the lift in March. So what stands in a list belongs there. And whatever remains in the notes needs a date, so that somebody can ask in spring if it still holds.",
-    "runs": [],
+    "runs": ["true-today", "true-today", "true-today"],
     "sources": [
       {
         "source": "anthropic-context-engineering",

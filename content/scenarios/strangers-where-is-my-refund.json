@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 76,
   "domain": "payments",
-  "text": "“Where is my refund?” people write to a payment company, 9,000 times a day. An agent reads each letter, looks into the payments and writes back. A letter may be about any payment, so it sees them all. 97 of 100 letters want one of four things: the date, the amount, the state or the card. A classifier in front stops letters that try to talk the agent into something. Somebody who knew how it works wrote a hundred such letters, and it stopped 80. About thirty of them really come in each day. If one succeeds, a stranger reads about somebody else’s money. The team could also spend three months building something else.",
+  "text": "“Where is my refund?” people write to a payment company, 9,000 times a day. An agent reads each letter, looks into the payments and writes back. Half of the people write from an address that the company doesn’t know, so the agent can open every payment. 97 of 100 letters want one of four things: the date, the amount, the state or the card. A classifier in front stops letters that try to talk the agent into something. Somebody who knew how it works wrote a hundred such letters, and it stopped 80. About thirty of them really come in each day. If one succeeds, a stranger reads about somebody else’s money. The team could also spend three months building something else.",
   "reasons": [
     {
       "id": "one-of-four",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "20 of 100 get through, and thirty come in each day: that is six strangers a day who may read about somebody else’s money. The classifier will learn, and so will they. Without the payments there would be no answer at all. To read 9,000 letters before they go out would take 150 hours a day, at a minute each. But hardly anything has to pass from a letter to the payments: a number, and one of four words. A part that sees no payments can read that out of the letter, and the part that sees them never gets the letter.",
+    "why": "20 of 100 get through, and thirty come in each day: that is six strangers a day who may read about somebody else’s money. The classifier will learn, and so will they. Without the payments there would be no answer at all. To read 9,000 letters before they go out would take 150 hours a day, at a minute each. But hardly anything has to pass from a letter to the payments: a number, and one of four words. A part that sees no payments can read that out of the letter, and the part that sees them never gets the letter. Its answer goes to the address that was given with the payment.",
     "cost": "Three months of work, and 270 letters a day that want something else and go to a clerk.",
     "whatFlips": "If half of the letters wanted something that nobody can foresee, four fields would answer too few of them.",
     "reason": "one-of-four",

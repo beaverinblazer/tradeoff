@@ -16,7 +16,7 @@
     "why": "One agent for all files leaves 40 hours of gaps to fill, and after an election 80, which the office doesn’t have. With one agent for each file it is about thirteen hours, or 27. The price is one wrong sum a week that is read aloud. But that fault has a pattern, and the office has time left to look for it: let every report name the bridge and who else paid, and let the clerk check exactly that.",
     "cost": "About one doubled bridge a week, until somebody checks for just that.",
     "whatFlips": "If parts of the answers hung together in many ways, and not only through bridges with two payers, nobody could check for all of them, and one agent would have to read everything.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "anthropic-multi-agent-research",

@@ -26,7 +26,7 @@
   "key": {
     "answer": "small-in-each",
     "why": "All letters were read, and quickly. But each helper knew only its own thousand, and four in a thousand are nothing worth mentioning. Forty-eight wet boxes would have been something. The leader could have seen that, but it got only half pages. So ask the helpers for the rare things too, or let the leader send out one more question: who else has a wet box?",
-    "runs": [],
+    "runs": ["small-in-each", "small-in-each", "small-in-each"],
     "sources": [
       {
         "source": "anthropic-multi-agent-research",

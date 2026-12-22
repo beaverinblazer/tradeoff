@@ -29,7 +29,7 @@
       "An agent needs 50 minutes for a port",
       "no port’s answer says anything about the next"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "anthropic-multi-agent-research",

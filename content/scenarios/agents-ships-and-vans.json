@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "Half as many mistakes, each of them twice as dear: what the second look saves is the same as before. It also costs the same as before. If you heard only of the better model, you would think that the check had become a luxury. If you heard only of the ships, you would want two of them. What counts is the number of mistakes times the price of one.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "claude-code-best-practices",

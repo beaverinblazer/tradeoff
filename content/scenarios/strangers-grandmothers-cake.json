@@ -29,7 +29,7 @@
       "Of the last hundred letters, 35 would have fitted",
       "One clerk has three hours a day for this"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "agents-rule-of-two",

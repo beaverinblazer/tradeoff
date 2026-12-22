@@ -21,7 +21,7 @@
   "key": {
     "answer": "a-few-more",
     "why": "The program sees a cost only when it is there. If €4.90 have been spent, all six may be in the middle of an answer, and each of these can still cost 80 cents: that makes nearly €10. There is only one limit for all of them, so €30 it isn’t. If the office can’t spend more than €5, it has to set the limit well below that.",
-    "runs": [],
+    "runs": ["a-few-more", "a-few-more", "a-few-more"],
     "sources": [
       {
         "source": "claude-agent-loop",

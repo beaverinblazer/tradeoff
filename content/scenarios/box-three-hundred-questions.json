@@ -21,7 +21,7 @@
   "key": {
     "answer": "an-hour-is-left",
     "why": "A fifth of 300 is 60, and at a minute each that is an hour a day for the whole team. Before, it would have been five hours, and so nobody did it. The 240 commands were not looked at before either: two seconds are a click. Now a wall stands where the click was, and the look goes to what leaves the box.",
-    "runs": [],
+    "runs": ["an-hour-is-left", "an-hour-is-left", "an-hour-is-left"],
     "sources": [
       {
         "source": "anthropic-sandboxing",

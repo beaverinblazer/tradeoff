@@ -21,7 +21,7 @@
   "key": {
     "answer": "each-was-allowed",
     "why": "9,000 runs of 20 cents are €1,800, and not one of them came near €2. The limit is there for a run that goes round in circles. Here the runs went round in circles, one after the other. A lower limit for each would have changed nothing. A limit for the day would have: at €120, one and a half times a normal day, it would have been over on Saturday afternoon.",
-    "runs": [],
+    "runs": ["each-was-allowed", "each-was-allowed", "each-was-allowed"],
     "sources": [
       {
         "source": "owasp-unbounded-consumption",

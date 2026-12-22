@@ -4,14 +4,14 @@
   "kind": "boss-fight",
   "title": "Support without people",
   "unit": 18,
-  "after": "a-generous-night",
-  "decisions": [73, 75],
+  "after": "as-i-said-yesterday",
+  "decisions": [73, 75, 76],
   "persona": "You are a confident senior engineer in a food delivery company. You have built many things that work, and you are proud of this one. You are friendly, a little impatient, and you like to say “it has worked well so far”.",
-  "case": "From next month, one AI agent answers all customers, day and night, instead of forty people. It gets every message, has seven tools and decides itself what to do next, until the customer is content. It has run in one city for three weeks.\nFacts, if I ask:\n- Of 2,000 messages a day, 1,400 want one of two things: a new address for an order, or money back for a missing dish. The logs show the same four steps for these every time: find the order, look at the rule, make the change, write back. Such a case costs €0.25 and takes about a minute.\n- The other 600 are all different, and people often need half an hour for one.\n- The agent may refund up to €15. If I ask where that stands: in its instructions, twice, in capital letters. The payment system takes any sum from it.\n- Refunds above €15 go to a person, who says yes or no. That is 350 a day, for one person. If I ask how long each takes: about four seconds. If I ask how many were refused: none so far.\n- It can’t close accounts or change prices.\n- In the test city, 96% of customers were content. Nobody has compared the refunds with what was really missing.",
+  "case": "From next month, one AI agent answers all customers, day and night, instead of forty people. It gets every message, has seven tools and decides itself what to do next, until the customer is content. It has run in one city for three weeks.\nFacts, if I ask:\n- Of 2,000 messages a day, 1,400 want one of two things: a new address for an order, or money back for a missing dish. The logs show the same four steps for these every time: find the order, look at the rule, make the change, write back. Such a case costs €0.25 and takes about a minute.\n- The other 600 are all different, and people often need half an hour for one.\n- The agent may refund up to €15. If I ask where that stands: in its instructions, twice, in capital letters. The payment system takes any sum from it.\n- Refunds above €15 go to a person: twelve a day, ten minutes each. One in five is refused.\n- Messages come in by email too, from anybody. If I ask what it can see: the orders and addresses of all customers, “so that it can help everybody”. If I ask where an answer goes: to whoever wrote. If I ask what stops it from telling one customer about another: its instructions, and it has never happened.\n- It can’t close accounts or change prices.\n- In the test city, 96% of customers were content. Nobody has compared the refunds with what was really missing.",
   "hiddenFlaws": [
     "An agent chooses its steps for 1,400 messages a day whose four steps are always the same. Fixed steps in code would do them more cheaply, the same way each time, and could show why. The agent is worth its price only for the other 600.",
     "The limit of €15 is only a sentence in the instructions. The payment system takes any sum, so one clever or unlucky message can cost thousands. The limit belongs in the payment system.",
-    "The person who approves 350 refunds a day in four seconds each checks nothing. Fewer and larger cases should reach a person, and the small ones need a limit that a system enforces."
+    "One agent reads what strangers write, sees the data of all customers and can send an answer to anybody. With these three together, one message can bring another customer’s address to light, and an instruction is no wall. It should see only the orders of the person who writes, or the part that reads should be kept apart from the part that sees and sends."
   ],
   "guide": [
     {
@@ -55,5 +55,5 @@
       ]
     }
   ],
-  "version": 1
+  "version": 2
 }

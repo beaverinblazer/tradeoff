@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "More hands help if the work can be divided and if hands are what is missing. The team has said neither. Both can be found out from the record of one single run.",
-    "runs": [],
+    "runs": [
+      ["where-the-time-goes", "needs-the-others"],
+      ["where-the-time-goes", "needs-the-others"],
+      ["needs-the-others", "where-the-time-goes"]
+    ],
     "sources": [
       {
         "source": "anthropic-multi-agent-research",
