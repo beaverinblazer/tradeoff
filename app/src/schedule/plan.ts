@@ -33,9 +33,9 @@ export type PlannedCard = Pick<Answer, 'topic' | 'scenario' | 'card' | 'part'>;
 export interface Plan {
   reviews: PlannedCard[];
   messy: PlannedCard | undefined;
-  /** The number of the AI session that is due: it takes the episode's place. */
+  /** The number of the AI session that is due. It takes the episode's place, but a mock review is extra. */
   session: number | undefined;
-  /** The next episode, unless an episode or a session was done today, or a session is due. */
+  /** The next episode, unless one or a session in its place was done today, or such a session is due. */
   episode: string | undefined;
   /** Scenarios of the final test still to answer: it comes between the capstone and the closing unit. */
   finalTest: readonly string[];
@@ -264,10 +264,15 @@ export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: Put
     next?.closing && !deck.episodes.some(({ id, closing }) => closing && done.has(id));
   // A session that waits comes before the final test, and before the closing unit.
   const waiting = nextSession(deck, history, today, putOff);
-  const finalTest = isTestDue && !waiting ? deck.finalTest.filter((id) => !tested.has(id)) : [];
-  const hadEpisode = [...done.values(), ...history.sessions].some(({ day }) => day === today);
-  const session = hadEpisode ? undefined : waiting;
-  const episode = hadEpisode || session || finalTest.length > 0 ? undefined : next?.id;
+  const untested = isTestDue ? deck.finalTest.filter((id) => !tested.has(id)) : [];
+  const finalTest = waiting ? [] : untested;
+  const extra = new Set(deck.sessions.flatMap((one) => (one.isExtra ? [one.number] : [])));
+  const hadToday = history.sessions.filter(({ day }) => day === today);
+  const hadEpisode = [...done.values()].some(({ day }) => day === today);
+  const session = hadEpisode || hadToday.length > 0 ? undefined : waiting;
+  const isTaken =
+    hadEpisode || hadToday.some((one) => !extra.has(one.session)) || session?.isExtra === false;
+  const episode = isTaken || untested.length > 0 ? undefined : next?.id;
 
   return {
     reviews,

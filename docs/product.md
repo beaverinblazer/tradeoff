@@ -211,7 +211,7 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 
 **When a session comes** (`app/src/schedule/sessions.ts`):
 
-- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode, and the final test waits for the last session.
+- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. A mock review is extra: its day has its episode too. There is one session a day, and the final test waits for the last one.
 - **It can be put off.** “Not now” lets the next episode come at once. The session stays in the list of AI sessions and comes up again after a week. What was put off is kept in this browser, apart from the log.
 - **It can be done again** from the list, as often as the learner wants.
 

@@ -45,6 +45,8 @@ export interface PlannedSession {
   number: number;
   /** The episode it follows; none for the mock review before the course. */
   after: string | undefined;
+  /** A mock review: its day has an episode too. */
+  isExtra: boolean;
   seconds: number;
 }
 
@@ -138,6 +140,7 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
       .map((session) => ({
         number: session.number,
         after: session.after,
+        isExtra: isMock(session),
         seconds: isMock(session) ? MOCK_REVIEW_SECONDS : SESSION_SECONDS,
       })),
     controls,

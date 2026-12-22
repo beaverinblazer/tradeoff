@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from './days.ts';
 import { Learner, decision, deckWith, episode, forks, later, session } from './fixture.ts';
-import { MOCK_REVIEW_SECONDS, PUT_OFF_DAYS, SESSION_SECONDS } from './rules.ts';
+import { EPISODE_SECONDS, MOCK_REVIEW_SECONDS, PUT_OFF_DAYS, SESSION_SECONDS } from './rules.ts';
 import { waitingSessions } from './sessions.ts';
 
 const DAY = '2026-12-22';
@@ -45,16 +45,32 @@ describe('the AI session that is due', () => {
     const one = learner().does('one').on(day(1)).doesSession().on(day(2)).does('two');
     one.on(day(3));
     expect(one.plan.session).toBe(20);
-    one.doesSession().on(day(4));
+    one.doesSession();
+    expect(one.plan.session).toBeUndefined();
+    one.on(day(4));
     expect(one.plan.session).toBe(30);
   });
 
-  it('the mock review of week 0 comes before the first episode', () => {
+  it('a mock review is extra: its day has its episode, before and after it is done', () => {
     const start = deckWith({ episodes, sessions: [session(5, undefined, 'mock-review')] });
     const one = new Learner(start, DAY);
-    expect(one.plan.session).toBe(5);
-    expect(one.plan.episode).toBeUndefined();
-    expect(one.doesSession().on(day(1)).plan.episode).toBe('one');
+    expect(one.plan).toMatchObject({ session: 5, episode: 'one' });
+    one.doesSession();
+    expect(one.plan).toMatchObject({ session: undefined, episode: 'one' });
+    one.does('one');
+    expect(one.plan).toMatchObject({ session: undefined, episode: undefined });
+  });
+
+  it('a last mock review does not open the closing unit before the final test', () => {
+    const end = deckWith({
+      course: { units: deckUnits, tests: { weekZero: [], final: ['kept'] } },
+      episodes: [episode('last', 1), episode('closing', 1, undefined, 3)],
+      sessions: [session(9, 'last', 'mock-review')],
+    });
+    const one = new Learner(end, DAY).does('last').on(day(1));
+    expect(one.plan).toMatchObject({ session: 9, episode: undefined, finalTest: [] });
+    one.doesSession();
+    expect(one.plan).toMatchObject({ episode: undefined, finalTest: ['kept'] });
   });
 
   it('comes before the final test, which waits for it', () => {
@@ -77,8 +93,8 @@ describe('the AI session that is due', () => {
       sessions: [session(5, undefined, 'mock-review'), session(10, 'one')],
     });
     const one = new Learner(start, DAY);
-    expect(one.plan.seconds).toBe(MOCK_REVIEW_SECONDS);
-    one.doesSession().on(day(1)).does('one').on(day(2));
+    expect(one.plan.seconds).toBe(MOCK_REVIEW_SECONDS + EPISODE_SECONDS);
+    one.doesSession().does('one').on(day(1));
     expect(one.plan.seconds).toBe(SESSION_SECONDS);
   });
 });
