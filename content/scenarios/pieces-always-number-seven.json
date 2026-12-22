@@ -7,11 +7,11 @@
   "choices": [
     {
       "id": "same-everywhere",
-      "text": "It will fail on every machine, until somebody deals with that record"
+      "text": "It will fail on every machine until somebody looks at that record"
     },
     {
       "id": "one-more-try",
-      "text": "It will succeed as soon as it gets to a machine that is in order"
+      "text": "It will succeed as soon as it gets to a machine that is in better order than these three"
     },
     {
       "id": "smaller-pieces",

@@ -7,11 +7,11 @@
   "choices": [
     {
       "id": "forty-rows",
-      "text": "Forty rows are changed, and every old report by town comes out right"
+      "text": "Forty rows are changed, and old reports come out right too"
     },
     {
       "id": "all-their-charges",
-      "text": "Each charge that was made at one of the forty must be changed"
+      "text": "Each single charge that was ever made at one of the forty must be changed"
     },
     {
       "id": "only-from-monday",

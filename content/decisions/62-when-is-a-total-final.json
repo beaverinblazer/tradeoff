@@ -142,7 +142,5 @@
       "for": "Flink drops what comes too late, unless it is told otherwise. It can keep a window open for longer and send an updated result, or put the late ones aside"
     }
   ],
-  "ddia": [
-    12
-  ]
+  "ddia": [12]
 }

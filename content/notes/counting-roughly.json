@@ -3,9 +3,7 @@
   "area": "data-that-flows",
   "title": "Counting roughly",
   "text": "To know how many different people came, one has to remember everybody who was there. Otherwise nobody could tell if the next one is new.\nIf “about” is enough, there is a much smaller way: a record that only keeps traces of those it has seen (HyperLogLog). In Redis it never takes more than 12 KB, for a hundred people or a billion, and is typically off by less than 1%. Two such records can be joined, and whoever is in both counts once. But nobody can read from it who was there.",
-  "decisions": [
-    31
-  ],
+  "decisions": [31],
   "sources": [
     {
       "source": "redis-hyperloglog",

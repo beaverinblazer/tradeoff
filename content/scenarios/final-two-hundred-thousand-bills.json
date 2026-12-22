@@ -24,10 +24,7 @@
     "why": "After one day 12,000 bills would be wrong, and that costs €84,000. After three days it is 1,600, or €11,200. The two days between cost €5,000 and save over €70,000. To wait until the tenth would save another €9,800 and cost €17,500, so that is too long. The bills go out once, on the third day or a day or two later, and the few that are still wrong are put right one by one. Waiting isn’t something one does or doesn’t do. It has a best length, and one can work it out.",
     "cost": "Three days on which nobody has a bill, also those whose meter reported in the first minute.",
     "whatFlips": "If the bill were a page on the phone and not a letter, a correction would cost next to nothing, and it could be shown on the first day.",
-    "decidedBy": [
-      "after three days 0.8%",
-      "A wrong bill costs €7"
-    ],
+    "decidedBy": ["after three days 0.8%", "A wrong bill costs €7"],
     "runs": [],
     "sources": [
       {

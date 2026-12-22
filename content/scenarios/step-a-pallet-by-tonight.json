@@ -24,10 +24,7 @@
     "why": "Sixty thousand moves, and one in 30,000 fails: two wrong places a day. Each costs a driver two minutes, and at night they are gone. For four minutes a day, nobody builds something for three weeks or pays €1,200 a month. To fill the search all the time would leave no mistakes, but a pallet that has just been moved would be missing for up to 40 minutes, and there are drivers standing beside it. If the twenty minutes at night were ever dropped, this choice would be wrong on the same day.",
     "cost": "By day the two lists differ in a few places, and nobody knows in which.",
     "whatFlips": "If filling the search took a week, two wrong places a day would add up to hundreds, and nobody would ever clear them away.",
-    "decidedBy": [
-      "a write to the search failed about once in 30,000 times",
-      "is done each night"
-    ],
+    "decidedBy": ["a write to the search failed about once in 30,000 times", "is done each night"],
     "runs": [],
     "sources": [
       {

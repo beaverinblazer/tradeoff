@@ -3,17 +3,12 @@
   "area": "data-that-flows",
   "title": "A job’s result moves in",
   "text": "Overnight a job has worked out what everybody should see in the morning, millions of rows. If it writes them straight into the live database, the users feel it, for it is the same machine. And if it stops half way, half of it is new and half is old.\nSo the result is built aside, as a finished table or file. Then it is brought over, and in one moment everybody is switched to it. The old one stays for a while. If the new one turns out to be wrong, one switches back and needn’t work anything out again. LinkedIn did it like this for its suggestions.",
-  "decisions": [
-    61,
-    31
-  ],
+  "decisions": [61, 31],
   "sources": [
     {
       "source": "voldemort-read-only",
       "for": "LinkedIn built its nightly results aside, brought them over and switched at once, because loading them into the live store slowed it down. The old version stays for a quick way back"
     }
   ],
-  "ddia": [
-    11
-  ]
+  "ddia": [11]
 }

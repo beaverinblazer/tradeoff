@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "new-and-old",
-      "text": "Some have new suggestions and some old, and nobody has a list of who"
+      "text": "Some have new suggestions, and some have old ones"
     },
     {
       "id": "all-old",
@@ -15,7 +15,7 @@
     },
     {
       "id": "empty",
-      "text": "Three fifths have no suggestions at all"
+      "text": "Three fifths have no suggestions at all, for theirs were still to come"
     }
   ],
   "key": {

@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "yesterdays-prices",
-      "text": "Yesterday’s prices, some moments after somebody switches back"
+      "text": "Yesterday’s prices, once somebody switches back"
     },
     {
       "id": "no-prices",

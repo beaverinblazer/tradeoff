@@ -3,9 +3,7 @@
   "area": "data-that-flows",
   "title": "Grids that are mostly empty",
   "text": "Some methods want their data as a grid: a row for each person, a column for each film, and in each cell a rating. Nearly all cells are empty, for nobody has seen everything.\nSo one uses a form that only notes the cells with something in them: where, and what (sparse). Written out in full, the same grid can be a thousand times as large. And before you calculate with it, ask what an empty cell means. “Not seen” isn’t “no stars”. A method that takes it for a zero learns that people hate whatever they don’t know.",
-  "decisions": [
-    61
-  ],
+  "decisions": [61],
   "sources": [
     {
       "source": "pandas-sparse",
@@ -20,7 +18,5 @@
       "for": "A grid of people and items with missing entries, which the method is to fill in. What people rate and what they merely do are treated in different ways"
     }
   ],
-  "ddia": [
-    3
-  ]
+  "ddia": [3]
 }

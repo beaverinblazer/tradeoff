@@ -15,7 +15,7 @@
     },
     {
       "id": "sum-by-customer",
-      "text": "Add up the costs of the trucks that each customer’s goods were on"
+      "text": "Add up the costs of all the trucks that each customer’s goods were on in that time"
     }
   ],
   "key": {

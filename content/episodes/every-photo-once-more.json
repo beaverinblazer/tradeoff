@@ -1,0 +1,54 @@
+{
+  "id": "every-photo-once-more",
+  "unit": 15,
+  "place": 4,
+  "title": "Every photo once more",
+  "story": "A customer has sent us half a pizza. It was a photo from our own page: the plate had been cut off at the edge. (The pizza itself came whole.)\n\nSo two of us have written a program that finds such plates. It has to look at every photo once: 17 million of them, 200 terabytes in the file storage. On Monday the new start page opens, with very large plates. Today is Wednesday.\n\nAn ordinary machine gets through 3 terabytes a day, and the largest that we can rent gets through 24. Machines are paid by the hour, so a few for long or many for a short time cost much the same. The analysts’ store is quick with tables. A program of ours it can’t run.",
+  "diagram": {
+    "id": "where-the-numbers-come-from",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we let the program run on?",
+    "choices": [
+      {
+        "id": "largest-machine",
+        "text": "The largest machine that we can rent"
+      },
+      {
+        "id": "many-with-a-share",
+        "text": "Many machines, each with a share of the photos"
+      },
+      {
+        "id": "analysts-store",
+        "text": "The analysts’ store, which is there already"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "each-stands-alone",
+        "text": "Every photo stands alone, so the work can be cut up"
+      },
+      {
+        "id": "nothing-to-share-out",
+        "text": "With one machine there is nothing to share out or to collect"
+      },
+      {
+        "id": "nothing-new",
+        "text": "There is nothing new to set up and to look after"
+      }
+    ],
+    "key": {
+      "answer": "many-with-a-share",
+      "reason": "each-stands-alone",
+      "why": "200 terabytes at 24 a day are more than eight days: the start page would be a week old. Twenty ordinary machines get through 60 a day, and are done on Saturday. That works so well because no photo has to know of another. If a machine fails, only its share is done again. With the deliveries of last month, one machine was enough, for there nearly everything could be left out. Here nothing can: every photo has to be looked at. And the analysts’ store can’t run the program at all. The price: somebody has to look after twenty machines until Saturday. Then we give them back. A cluster that stays also wants something to do.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 61,
+    "steps": [3, 4]
+  },
+  "notes": ["few-large-files", "who-runs-the-pieces", "the-whole-plan-at-once"]
+}

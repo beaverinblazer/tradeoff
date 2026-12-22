@@ -3,16 +3,12 @@
   "area": "data-that-flows",
   "title": "Who runs the pieces of a big job",
   "text": "A job for many machines is cut into pieces, and one part hands them out. It sees who is free, and tries to give a piece to a machine near its data. If a machine fails, its pieces are done again elsewhere, and only those. That works because a piece changes nothing that it reads, and its result counts only once it is complete.\nTowards the end, often everybody waits for a few slow machines. So the last pieces are given to a second machine as well, and the first to finish wins. In a test at Google in 2004, sorting took 44% longer without that.",
-  "decisions": [
-    61
-  ],
+  "decisions": [61],
   "sources": [
     {
       "source": "mapreduce-2004",
       "for": "One part hands out the pieces and repeats those of a machine that has failed. The last ones are started twice; without that, sorting took 44% longer. Results only count when they are complete"
     }
   ],
-  "ddia": [
-    11
-  ]
+  "ddia": [11]
 }

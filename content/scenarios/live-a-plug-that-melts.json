@@ -24,10 +24,7 @@
     "why": "The database gets round to each charger once in five minutes, and a plug has two. So even if it did nothing else day and night, it would see about two hot plugs in five in time, and miss the rest. Last year’s plugs cost €240,000. The program costs €84,000 a year, and it sees a hot plug after some seconds. It isn’t cheap, but here seconds are worth something.",
     "cost": "A program that somebody has to look after at night, and an answer for reports that arrive late or not at all.",
     "whatFlips": "If the chargers could switch themselves off when they get hot, nobody would have to watch them from afar.",
-    "decidedBy": [
-      "it melts two minutes later",
-      "that takes five minutes"
-    ],
+    "decidedBy": ["it melts two minutes later", "that takes five minutes"],
     "runs": [],
     "sources": [
       {

@@ -158,11 +158,5 @@
       "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
     }
   ],
-  "ddia": [
-    1,
-    4,
-    11,
-    12,
-    13
-  ]
+  "ddia": [1, 4, 11, 12, 13]
 }

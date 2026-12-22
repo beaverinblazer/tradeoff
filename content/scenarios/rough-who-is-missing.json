@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "no-names-in-it",
-      "text": "The record can’t say who they are, only about how many"
+      "text": "The record can’t say who they are"
     },
     {
       "id": "compare-with-list",

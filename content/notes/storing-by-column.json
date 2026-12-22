@@ -3,17 +3,12 @@
   "area": "data-that-flows",
   "title": "Storing by column",
   "text": "A normal database lays each row down in one piece: name, address, date, and so on. That is good for whoever wants one record. But if somebody wants the sum of one column out of a hundred, it has to read all hundred.\nA store for analysis lays each column down by itself. A question then reads only the columns that it names. And because the values of a column are alike, they can be packed much smaller. The price: whoever wants one whole record, or writes one, has to go to as many places as there are columns.",
-  "decisions": [
-    31,
-    61
-  ],
+  "decisions": [31, 61],
   "sources": [
     {
       "source": "redshift-columnar-storage",
       "for": "Stored by column, a query reads only the blocks of the columns it needs, and each column can be packed in its own way. For reading and writing whole records, rows are better"
     }
   ],
-  "ddia": [
-    4
-  ]
+  "ddia": [4]
 }

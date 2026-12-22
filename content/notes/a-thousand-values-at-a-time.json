@@ -3,16 +3,12 @@
   "area": "data-that-flows",
   "title": "A thousand values at a time",
   "text": "To add up a billion rows, a database can go row by row: fetch one, look up what has to be done, do it, fetch the next. In a test from 2005, only about a tenth of the time of such a database went into the real work.\nDatabases for analysis take about a thousand values of a column at once. What has to be done is looked up once, and then comes a short loop, which a processor runs very fast. Much more than a thousand isn’t better: the values should fit into the small, quick memory inside the processor (the cache).",
-  "decisions": [
-    61
-  ],
+  "decisions": [61],
   "sources": [
     {
       "source": "monetdb-x100",
       "for": "In a test from 2005, a database that goes row by row spent about a tenth of its time on the real work. Small vectors of about 1,000 values, which fit the processor’s cache, avoid that"
     }
   ],
-  "ddia": [
-    4
-  ]
+  "ddia": [4]
 }

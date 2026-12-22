@@ -154,9 +154,5 @@
       "for": "BigQuery can run programs in Python, Java and Scala too, and charges for them in a way of its own"
     }
   ],
-  "ddia": [
-    1,
-    4,
-    11
-  ]
+  "ddia": [1, 4, 11]
 }

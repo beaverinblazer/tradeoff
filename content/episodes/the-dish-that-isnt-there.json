@@ -1,0 +1,54 @@
+{
+  "id": "the-dish-that-isnt-there",
+  "unit": 15,
+  "place": 5,
+  "title": "The dish that isn’t there",
+  "story": "A restaurant in Vilnius asks why nobody ever orders its beetroot soup. It has been on the menu since March, with a lovely photo. We look. On the menu it is. The search has never heard of it.\n\nWhen a dish changes, our code saves it twice: first in the main database, then in the search. “Twice is safer,” somebody has written beside it. Liis picks a hundred dishes by chance and compares. Three of them differ. Since when, nobody can say.\n\nTo fill the search from the beginning now takes a week, since a model has to read every dish. And when a restaurant saves a new dish, it looks for it in the search a minute later, to see how it looks there. They all do that.",
+  "diagram": {
+    "id": "where-the-numbers-come-from",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we change?",
+    "choices": [
+      {
+        "id": "follow-the-list",
+        "text": "Let the search follow the main database’s own list of changes"
+      },
+      {
+        "id": "second-try",
+        "text": "Save twice as before, and try again if the second one fails"
+      },
+      {
+        "id": "fill-each-night",
+        "text": "Fill the search from the beginning, over and over"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "one-way-in",
+        "text": "What gets into the database can then no longer miss the search"
+      },
+      {
+        "id": "second-one-failed",
+        "text": "What is missing was mostly a second save that failed"
+      },
+      {
+        "id": "no-old-mistakes",
+        "text": "What is always made anew doesn’t drag old mistakes along"
+      }
+    ],
+    "key": {
+      "answer": "follow-the-list",
+      "reason": "one-way-in",
+      "why": "Three in a hundred are about 90,000 dishes. To try again helps if the search says no. It doesn’t help if our program is stopped between the two, for then nobody is left to try. And if two changes to a dish overtake each other, both have worked and it is wrong all the same. To fill it over and over was right when it took four minutes. Now each new dish would wait a week. The database writes down every change anyway, in order, and if the search follows that list, it is some seconds behind and misses nothing. Once more, it has to be filled from the beginning. And from now on, let somebody compare a hundred dishes every night, so that next time we don’t hear of it from Vilnius.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 32,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["everything-follows-one-log"]
+}

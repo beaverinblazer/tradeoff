@@ -3,9 +3,7 @@
   "area": "data-that-flows",
   "title": "The same key, the same machine",
   "text": "To add something up for each customer, or to bring two tables together, all rows with the same key must meet on one machine. So a big job sends its rows across the network, and that is often its dearest part (shuffle).\nIf one key has very many rows, they all go to one machine, and the others wait for it. Then one divides this key over several machines, and brings the parts together at the end. If one of two tables is small, there is a better way: send all of it to every machine, and the large one needn’t move at all. Spark does both by itself, up to certain limits.",
-  "decisions": [
-    61
-  ],
+  "decisions": [61],
   "sources": [
     {
       "source": "spark-sql-tuning",
@@ -16,7 +14,5 @@
       "for": "Everything with the same key goes to the same machine. Each machine can add up its own rows before it sends anything"
     }
   ],
-  "ddia": [
-    11
-  ]
+  "ddia": [11]
 }

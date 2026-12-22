@@ -1,0 +1,536 @@
+{
+  "id": "where-the-numbers-come-from",
+  "title": "Where the numbers come from",
+  "boxes": [
+    {
+      "id": "customers",
+      "label": "Customers",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "analysts",
+      "label": "Five analysts",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "orders",
+      "label": "Orders database",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "orders-copy",
+      "label": "Copy for “My orders”",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "card-team",
+      "label": "Team with the stolen cards",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "map-team",
+      "label": "Team with the map",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "platform",
+      "label": "Streaming platform",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "analysts-store",
+      "label": "Analysts’ store",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "deliveries",
+      "label": "105 million deliveries",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "month-job",
+      "label": "The job",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "longest-waits",
+      "label": "Where people waited",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "photos",
+      "label": "File storage: 200 TB of photos",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "plate-program",
+      "label": "Our program",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "cut-plates",
+      "label": "Plates that are cut off",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "restaurants",
+      "label": "Restaurants",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "our-code",
+      "label": "Our code",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "menu-database",
+      "label": "Main database",
+      "kind": "store",
+      "column": 0,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "order-service",
+      "label": "Order service",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "order-tables",
+      "label": "Orders database",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "change-list",
+      "label": "List of changes",
+      "kind": "queue",
+      "column": 1,
+      "row": 2,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "receipts",
+      "label": "Receipts",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "complaints",
+      "label": "Complaints",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "forecast",
+      "label": "Kitchen forecast",
+      "kind": "service",
+      "column": 0,
+      "row": 3,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "weekly-pay-reader",
+      "label": "Weekly pay",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "orders-in-time",
+      "label": "Orders",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "late-orders",
+      "label": "Late orders",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "counter",
+      "label": "Counts each minute",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "screen",
+      "label": "Screen on the wall",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "phones",
+      "label": "Couriers’ phones",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 8
+    },
+    {
+      "id": "phones-in-cellars",
+      "label": "Phones in cellars",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 8
+    },
+    {
+      "id": "week",
+      "label": "Deliveries of the week",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 8
+    },
+    {
+      "id": "pay",
+      "label": "Weekly pay",
+      "kind": "service",
+      "column": 2,
+      "row": 0,
+      "from": 8
+    },
+    {
+      "id": "bank",
+      "label": "Bank",
+      "kind": "external",
+      "column": 2,
+      "row": 1,
+      "from": 8
+    }
+  ],
+  "arrows": [
+    {
+      "id": "new-orders",
+      "start": "customers",
+      "end": "orders",
+      "label": "3.5 million a day",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "questions",
+      "start": "analysts",
+      "end": "orders",
+      "label": "20 a day, 40 minutes each",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "copied",
+      "start": "orders",
+      "end": "orders-copy",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "wants-seconds",
+      "start": "card-team",
+      "end": "orders",
+      "label": "before it pays again",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "wants-glow",
+      "start": "map-team",
+      "end": "orders",
+      "label": "for nine o’clock",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "each-order",
+      "start": "orders",
+      "end": "platform",
+      "label": "each order",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "every-three-hours",
+      "start": "orders",
+      "end": "analysts-store",
+      "label": "every 3 hours",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "job-reads",
+      "start": "month-job",
+      "end": "deliveries",
+      "label": "400 bytes each",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "job-writes",
+      "start": "month-job",
+      "end": "longest-waits",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "program-looks",
+      "start": "plate-program",
+      "end": "photos",
+      "label": "each photo once",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "program-writes",
+      "start": "plate-program",
+      "end": "cut-plates",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "saves-a-dish",
+      "start": "restaurants",
+      "end": "our-code",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "saves-first",
+      "start": "our-code",
+      "end": "menu-database",
+      "label": "first",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "saves-second",
+      "start": "our-code",
+      "end": "search",
+      "label": "then",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "saves-order",
+      "start": "order-service",
+      "end": "order-tables",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "writes-list",
+      "start": "order-tables",
+      "end": "change-list",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "to-receipts",
+      "start": "change-list",
+      "end": "receipts",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "to-complaints",
+      "start": "change-list",
+      "end": "complaints",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "to-forecast",
+      "start": "change-list",
+      "end": "forecast",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "to-pay",
+      "start": "change-list",
+      "end": "weekly-pay-reader",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "in-time",
+      "start": "orders-in-time",
+      "end": "counter",
+      "label": "440 a second",
+      "kind": "does-not-wait",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "too-late",
+      "start": "late-orders",
+      "end": "counter",
+      "label": "1 in 1,000",
+      "kind": "does-not-wait",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "shows",
+      "start": "counter",
+      "end": "screen",
+      "kind": "does-not-wait",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "reported",
+      "start": "phones",
+      "end": "week",
+      "label": "at once",
+      "kind": "does-not-wait",
+      "from": 8
+    },
+    {
+      "id": "reported-late",
+      "start": "phones-in-cellars",
+      "end": "week",
+      "label": "hours or days later",
+      "kind": "does-not-wait",
+      "from": 8
+    },
+    {
+      "id": "adds-up",
+      "start": "pay",
+      "end": "week",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "pays-out",
+      "start": "pay",
+      "end": "bank",
+      "label": "on Friday",
+      "kind": "waits",
+      "from": 8
+    }
+  ]
+}

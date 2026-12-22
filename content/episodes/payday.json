@@ -1,0 +1,54 @@
+{
+  "id": "payday",
+  "unit": 15,
+  "place": 8,
+  "title": "Payday",
+  "story": "Since spring, our couriers have been paid every Friday, for the week up to Sunday. Each delivery counts.\n\nSome phones spend Sunday evening in a cellar, one spent it in a washing machine, and their deliveries reach us hours or days later. Liis has looked at half a year. On Sunday at midnight, three deliveries in a hundred are still missing. On Wednesday evening it is one in ten thousand.\n\nThe bank wants our list by Thursday noon. What it has once paid out, nobody can call back. “Then let’s send the list on Sunday,” says Marek, “and a small one after it whenever something turns up. Then nobody waits.” Something turns up all the time.",
+  "diagram": {
+    "id": "where-the-numbers-come-from",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "When do we work out the pay?",
+    "choices": [
+      {
+        "id": "sunday-midnight",
+        "text": "On Sunday at midnight, with what is there"
+      },
+      {
+        "id": "thursday-once",
+        "text": "Once, on Thursday morning"
+      },
+      {
+        "id": "sunday-and-again",
+        "text": "On Sunday, and again whenever something arrives"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "no-way-back",
+        "text": "What has been paid can’t be put right like a number on a screen"
+      },
+      {
+        "id": "nearly-everything",
+        "text": "Ninety-seven in a hundred are there, and that is nearly everything"
+      },
+      {
+        "id": "as-early-as-possible",
+        "text": "People should know as early as possible what they have earned"
+      }
+    ],
+    "key": {
+      "answer": "thursday-once",
+      "reason": "no-way-back",
+      "why": "Three in a hundred are more than 700,000 deliveries a week, and somebody rode up a hill for each of them. On Thursday about 2,500 are still missing. Those go into the next Friday’s pay, and everybody knows this rule. To pay again whenever something turns up would mean many small transfers, and each of them would have to be exactly right, with no way back. The wait costs nobody a day, for the money goes out on Friday in any case. Couriers should know early what they have earned, that is true. But for that they need a number on their phone, with “not final yet” beside it. That one may change as often as it likes.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 62,
+    "steps": [3, 4]
+  },
+  "notes": ["working-out-the-past-again"]
+}
