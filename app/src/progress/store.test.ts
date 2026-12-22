@@ -112,7 +112,7 @@ describe('saving', () => {
     expect(tab.hasUnsaved).toBe(true);
     await saving;
     expect(tab.hasUnsaved).toBe(false);
-    expect((await readSaved()).answers).toHaveLength(1);
+    expect((await readSaved()).lists.answers).toHaveLength(1);
   });
 
   it('saved means written to disk: the browser is asked for that', async () => {
@@ -234,7 +234,7 @@ describe('a damaged entry', () => {
     expect(tab.state.history).toEqual(answers(0, 3));
     await tab.record(answer(3));
     await tab.import(answers(3, 6));
-    expect((await readSaved()).answers).toContainEqual({ at: 'yesterday', note: 'FIXTURE' });
+    expect((await readSaved()).lists.answers).toContainEqual({ at: 'yesterday', note: 'FIXTURE' });
     expect((await openTab()).state.history).toEqual(answers(0, 6));
   });
 
@@ -333,6 +333,38 @@ describe('when the saved log goes while a tab is open', () => {
     expect((await openTab()).state.history).toEqual(answers(0, 6));
   });
 
+  it.each([
+    ['an export', (tab: ProgressStore) => tab.export()],
+    ['an import', (tab: ProgressStore) => tab.import(answers(0, 2))],
+  ])('%s brings all of it back too', async (_, act) => {
+    const tab = await openTab();
+    await tab.record(answers(0, 5));
+    await wipe();
+    await act(tab);
+    await tab.record(answer(5));
+    expect(tab.hasUnsaved).toBe(false);
+    expect((await readSaved()).lists.answers).toHaveLength(6);
+  });
+
+  it('an import alone brings all of it back', async () => {
+    const tab = await openTab();
+    await tab.record(answers(0, 5));
+    await wipe();
+    await tab.import(answers(0, 2));
+    expect((await readSaved()).lists.answers).toHaveLength(5);
+  });
+
+  it('an open tab brings all of it back when another tab is opened first', async () => {
+    const tab = await openTab();
+    await tab.record(answers(0, 5));
+    await wipe();
+    const later = await openTab();
+    await vi.waitFor(() => {
+      expect(later.state.history).toEqual(answers(0, 5));
+    });
+    expect((await readSaved()).lists.answers).toHaveLength(5);
+  });
+
   it('what a tab holds and a read lacks is saved again', async () => {
     const tab = await openTab();
     await tab.record(answers(0, 5));
@@ -380,7 +412,7 @@ describe('when the browser can’t save', () => {
     await tab.record(answer(0));
     expect(tab.state).toMatchObject({ problem: 'broken', unsaved: answer(0) });
     failing.mockRestore();
-    expect((await readSaved()).answers).toEqual([]);
+    expect((await readSaved()).lists.answers).toEqual([]);
   });
 
   it('an import that works saves what was not saved before', async () => {
@@ -604,5 +636,5 @@ it('an entry is saved under its content, so an equal one is the same record', as
   expect(keyOf(turned)).toBe(keyOf(entry));
   expect(await add(answer(0))).toMatchObject({ added: 1 });
   expect(await add({ ...emptyHistory(), answers: [turned] })).toMatchObject({ added: 0 });
-  expect((await readSaved()).answers).toHaveLength(1);
+  expect((await readSaved()).lists.answers).toHaveLength(1);
 });

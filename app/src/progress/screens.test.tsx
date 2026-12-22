@@ -298,7 +298,7 @@ describe('what the browser keeps', () => {
 
   it('says that a private window forgets everything', async () => {
     await open('#/backup');
-    await says('a private window forgets it when you close it');
+    await says('A private window forgets it when you close it');
   });
 });
 

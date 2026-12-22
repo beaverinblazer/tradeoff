@@ -197,8 +197,9 @@ function KeepingPart({ store }: { store: ProgressStore }) {
         </p>
       )}
       <p>
-        Clearing the browser’s site data deletes your progress, and a private window forgets it when
-        you close it. A file you exported is safe from both.
+        Clearing the browser’s site data deletes your progress, once Tradeoff is closed in every
+        tab: an open tab saves what it holds again. A private window forgets it when you close it. A
+        file you exported is safe from both.
       </p>
     </section>
   );

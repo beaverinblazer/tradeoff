@@ -87,8 +87,8 @@ export class ProgressStore {
     const { added } = await add(log);
     this.set({ history: join(this.state.history, log) });
     this.tellOtherTabs();
-    // The browser can save again, so what it could not save before is tried too.
-    await this.sync(false);
+    // It read nothing: if the log was gone, or something was not saved before, this puts it right.
+    await this.sync(true);
     return added;
   }
 
@@ -100,6 +100,8 @@ export class ProgressStore {
   async export(): Promise<{ name: string; text: string } | undefined> {
     const name = fileName(today());
     const saved = await readSavedByAny().catch(() => undefined);
+    // If the log was gone, reading made an empty one, to be filled again. The file does not wait.
+    void this.sync(true);
     if (!saved || (saved.version !== VERSION && this.hasUnsaved)) {
       const { history } = this.state;
       return sizeOf(history) > 0 ? { name, text: fileText(VERSION, { ...history }) } : undefined;
@@ -163,7 +165,10 @@ export class ProgressStore {
       try {
         const { wasGone } = await this.save();
         if (read || wasGone || !this.state.loaded) {
-          const { log, unreadable } = readLog(await readSaved());
+          const { lists, isNew } = await readSaved();
+          // Another tab may still hold what was in the log before it was gone.
+          if (isNew) this.tellOtherTabs();
+          const { log, unreadable } = readLog(lists);
           this.pending = without(this.state.history, log);
           this.set({ loaded: true, history: join(this.state.history, log), unreadable });
           await this.save();

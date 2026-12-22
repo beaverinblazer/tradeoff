@@ -79,24 +79,31 @@ async function open(version?: number): Promise<Opened> {
   }
 }
 
-async function allIn({ db }: Opened): Promise<{ version: number; lists: RawLists }> {
+/** What is saved, unchecked. */
+interface Saved {
+  version: number;
+  lists: RawLists;
+  isNew: boolean;
+}
+
+async function allIn({ db, isNew }: Opened): Promise<Saved> {
   try {
     const names = [...db.objectStoreNames];
     const stores = db.transaction(names);
     const lists = names.map(
       async (name) => [name, await resultOf(stores.objectStore(name).getAll())] as const,
     );
-    return { version: db.version, lists: Object.fromEntries(await Promise.all(lists)) };
+    return { version: db.version, lists: Object.fromEntries(await Promise.all(lists)), isNew };
   } finally {
     db.close();
   }
 }
 
 /** Everything saved, unchecked. Fails if a newer version saved it. */
-export const readSaved = async (): Promise<RawLists> => (await allIn(await open(VERSION))).lists;
+export const readSaved = async (): Promise<Saved> => allIn(await open(VERSION));
 
 /** Everything saved, unchecked, whichever version saved it. */
-export async function readSavedByAny() {
+export async function readSavedByAny(): Promise<Saved> {
   const opened = await open(VERSION).catch((error: unknown) => {
     if (problemOf(error) === 'newer') return open();
     throw error;
