@@ -1,0 +1,40 @@
+{
+  "id": "keep-how-loud-it-was",
+  "decision": 33,
+  "domain": "stays",
+  "card": "fork",
+  "text": "A site for holiday homes wants to put a small box into 5,000 flats, because of the parties. Neighbours complain 1,100 times a year, and each quarrel that nobody can settle costs the site €250. If the box writes down how loud it was, 5 in 10 are settled. If it keeps the sound for 24 hours, it is 8 in 10. Guests are told about the box before they book. In a test, the loudness bothered nobody. With the sound, 2 guests in 100 booked elsewhere, also when it was kept only while it was loud. The 5,000 flats have 60,000 stays a year, and each brings the site €90.",
+  "reasons": [
+    {
+      "id": "loud-not-said",
+      "text": "What the site needs to know is that it was loud, and not what was said"
+    },
+    {
+      "id": "gone-tomorrow",
+      "text": "After 24 hours the sound is gone, so it can’t harm anybody"
+    },
+    {
+      "id": "more-settled",
+      "text": "The more the box has kept, the more quarrels can be settled"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "loud-not-said",
+    "why": "The sound would settle 330 more quarrels a year, and that is worth €82,500. But 1,200 stays would go elsewhere, and with them €108,000. So the guests have worked out for the site what a law in the EU says too: no more than the purpose needs. The purpose is to show that it was loud at two in the morning. For that a number is enough, with no voice in it.",
+    "cost": "Three quarrels in ten that the sound would have settled stay open, at €250 each.",
+    "whatFlips": "If guests minded the sound as little as the number, the sum would speak for keeping it a day. One would still have to ask who may listen to a living room.",
+    "decidedBy": [
+      "writes down how loud it was, 5 in 10 are settled",
+      "2 guests in 100 booked elsewhere",
+      "each brings the site €90"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 5: no more data than the purpose needs, and none for longer than it needs; a known person may be kept only as long as that"
+      }
+    ]
+  }
+}

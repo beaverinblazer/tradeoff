@@ -1,0 +1,20 @@
+{
+  "id": "keep-disks-for-a-tenth",
+  "decision": 33,
+  "domain": "stays",
+  "card": "shift",
+  "text": "A site for holiday homes keeps the messages between guests and hosts for six months after the stay. They are needed when something is broken: nearly every case is reported within three months, and none has come after five.",
+  "option": "B",
+  "newFact": "Storage costs a tenth of what it did a year ago. And a guest would like to read once more what a host wrote three years ago. It is the first such letter in five years.",
+  "key": {
+    "answer": "same",
+    "why": "The six months never had to do with the price of a disk. They come from the quarrels, and those come as early as ever. One guest in five years is a pity and not a purpose. Cheap storage is the usual way in which six months become six years: nobody decides it, and one day somebody else reads it all.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 5: no more data than the purpose needs, and none for longer than it needs; a known person may be kept only as long as that"
+      }
+    ]
+  }
+}

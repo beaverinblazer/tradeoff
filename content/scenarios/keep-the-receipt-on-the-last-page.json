@@ -1,0 +1,30 @@
+{
+  "id": "keep-the-receipt-on-the-last-page",
+  "decision": 33,
+  "domain": "public",
+  "card": "messy",
+  "text": "A city gives out 90,000 parking permits a year. For each application a scanner makes one file: the lease, the car’s papers, for one in ten a doctor’s letter, and on the last page the receipt. The law wants the receipt for seven years, so the office has always kept the files for seven years. The other pages are needed for three months, in case somebody objects. A program could cut out the receipts, for €60,000. In one file of 200 it would take the wrong page, and then the bank sends the receipt again, for €40. Last spring, for the first time in ten years, strangers copied all the files. Every household in them got a letter, at €1 each.",
+  "constraints": [
+    "The law wants the receipt for seven years",
+    "The other pages are needed for three months",
+    "for €60,000",
+    "Every household in them got a letter, at €1 each"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The law asks for one page, and the office keeps all of them. Cutting costs €60,000 once, and then €18,000 a year for 450 wrong pages. In seven years 630,000 files come together, so the letters alone cost €630,000. Once in ten years, that is €63,000 a year. With only three months of papers it is 22,500 files, and about €2,000. So cutting has paid for itself after about a year and a half, without counting what a doctor’s letter does in the wrong hands. The receipts stay for seven years, and the other pages for three months.",
+    "cost": "€60,000 now, and 450 receipts a year that somebody has to ask the bank for.",
+    "whatFlips": "If the law asked for the papers as well as the receipt, whole files for seven years would be right.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Articles 5 and 17: no more than the purpose needs and no longer, and that a legal duty to keep something comes before a wish to have it erased"
+      },
+      {
+        "source": "estonia-accounting-act",
+        "for": "§ 12: invoices are kept for seven years from the end of the financial year; in force in December 2026"
+      }
+    ]
+  }
+}

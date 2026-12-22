@@ -1,0 +1,39 @@
+{
+  "id": "keep-films-bought-for-good",
+  "decision": 33,
+  "domain": "video",
+  "card": "fork",
+  "text": "Until 2021 a video site sold films, at €11 each, “for as long as the site exists”. Today it only lends them. An old list says who bought which film, and nothing else does. It has 80,000 buyers, and it is used for nothing but this. In May strangers copied a part of it, and some buyers had to explain their taste in films at home. 48,000 buyers haven’t signed in for three years, so the plan is to take them off the list. The site tried that with 1,000 of them. Within a year, 30 came back and wanted to see their films.",
+  "reasons": [
+    {
+      "id": "promised-without-end",
+      "text": "The buyers paid for something without an end, and the list is their only proof"
+    },
+    {
+      "id": "gone-for-three-years",
+      "text": "Whoever hasn’t signed in for three years doesn’t need the films any more"
+    },
+    {
+      "id": "costs-nothing",
+      "text": "A list of this size costs next to nothing, so it may as well stay"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "promised-without-end",
+    "why": "30 in 1,000 are 1,440 of the 48,000, every year, and each of them would stand before a locked door with a film they had paid for. The contract is still open, and it has no end. So the list stays as long as the site. That it is cheap is no reason: cheap lists were copied in May too. What the site can do is guard it better, and leave out what the promise doesn’t need.",
+    "cost": "A list of what 80,000 people like to watch, which has to be guarded for as long as the site exists.",
+    "whatFlips": "If the films had been sold for five years, each entry could go when its five years are over.",
+    "decidedBy": [
+      "“for as long as the site exists”",
+      "An old list says who bought which film, and nothing else does"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 5: no more data than the purpose needs, and none for longer than it needs; a known person may be kept only as long as that"
+      }
+    ]
+  }
+}
