@@ -109,11 +109,11 @@ The city of Brno plans where to build public kitchens. It asks us how many meals
 
 ### 16.3 A chart of couriers
 
-From the routes that couriers rode last year, somebody has made a chart: who has become slower. “We could use this for the shifts.” The couriers were told that their routes are kept to settle complaints.
+From last month's routes, somebody has made a chart: who has become slower. “We could use this for the shifts.” The couriers were told that their routes are kept for a month, to settle complaints. 288 of 300 couriers have said yes; twelve asked what happens if they say no.
 
 - **Ladder:** 65, steps 4–5
-- **Exercise (fork):** May we use the chart: yes, because the data is ours; yes, if the couriers agree; or not at all? *Answer:* not at all. *Reason:* they depend on us for their income, so they can't freely say no, and it was kept for something else.
-- **Diagram:** adds the shift plan, with an arrow from the routes.
+- **Exercise (fork):** May we use the chart: yes, if we tell everybody openly; yes, for those who agree; or not at all? *Answer:* not at all. *Reason:* they depend on us for their income, so they can't freely say no, and it was kept for something else.
+- **Diagram:** adds the chart made from the routes, and the shift plan, with an arrow from the chart.
 - **Notes:** none
 
 ### 16.4 Closed at 03:12
@@ -127,7 +127,7 @@ At 03:12 a program gave a courier a poor score and closed the account. In the mo
 
 ### 16.5 Wherever we look
 
-The program finds most of its “suspicious” couriers in two districts of one city. So more checks were made there, and more was found.
+The program only suggests now, and two people check. It finds most of its “suspicious” couriers in two districts of one city. So more checks were made there, and more was found.
 
 - **Ladder:** 66, steps 3–4
 - **Exercise (flaw):** Tap the arrow that makes the program believe itself. *Answer:* the arrow from what the checks found back to the score.
@@ -136,10 +136,10 @@ The program finds most of its “suspicious” couriers in two districts of one 
 
 ### 16.6 Who can read the bank details?
 
-Six people look after the databases, and each can open every table. One table holds the bank details of all couriers. The disks are encrypted, and the six have never done anything wrong.
+Six people look after the databases, and each can open every table. One table holds the bank details of all couriers. The disks are encrypted, and the six would rather not be able to open that table.
 
 - **Ladder:** 64, steps 1–4
-- **Exercise (fork):** The six should not be able to read these details. Who should hold the key: the disks as today, our own program that pays the couriers, or each courier alone? *Answer:* the program that pays them. *Reason:* it has to read them, and those who look after the database don't.
+- **Exercise (fork):** The six should not be able to read these details. Who should hold the key: the disks as today, the program that pays the couriers, or each courier alone? *Answer:* the program that pays them. *Reason:* it has to read them, and those who look after the database don't.
 - **Diagram:** adds the table with bank details, and the six people.
 - **Notes:** N104
 

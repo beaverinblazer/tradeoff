@@ -58,7 +58,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Couriers' routes: they settle complaints for a month, and after that only totals matter | **B** keep for a time we set, then delete or summarise | A job that finds every copy, and questions we can no longer answer | GDPR, Article 5 |
-| 2 | Invoices: the law wants every detail for seven years, and a customer asks us to remove theirs now | **A** keep it as long as the law says | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17 |
+| 2 | Invoices: the law wants every detail for seven years, and a customer asks us to remove theirs now | **A** keep it as long as the law says | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17; Estonian Accounting Act, § 12 |
 | 3 | Customers' birth dates: “they may be useful one day” | **C** don't collect | An idea that comes later starts with no data | GDPR, Article 5 |
 | 4 | A birth date is now needed for orders with alcohol, until the order is handed over | ↩ **B** keep for a time we set, then delete | A job that finds every copy | GDPR, Article 5 |
 
@@ -71,7 +71,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Addresses that customers gave us for a delivery, used again to plan next week's routes | **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
 | 2 | A city wants to know how many meals go to each large district | **C** only totals | Less detail, and small numbers hidden | Working Party: anonymisation; NIST SP 800-188 |
 | 3 | The use is about people one by one: offers built from what each person ordered. Whoever says no still gets everything else | **B** ask first | Many will say no, and may change their mind | GDPR Article 6(4) |
-| 4 | The people are our couriers: their routes would show who is getting slow, and we decide who gets shifts | **D** don't | We don't learn it | GDPR recital 43; GDPR Article 6(4) |
+| 4 | The people are our couriers: their routes would show who is getting slow, and we decide who gets shifts | **D** don't | We don't learn it | GDPR recital 43; Directive (EU) 2024/2831 on platform work, recital 39 |
 | 5 | The use is to call customers who ordered a dish that can make them ill | ↩ **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
 
 ### 66. May a machine decide this about a person?
@@ -81,7 +81,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Who gets a voucher of 5 euros for a late meal | **A** the machine decides | Some wrong answers, and a way to object | GDPR Article 22, only for where the line is |
-| 2 | Closing a courier's account, which ends their income | **B** it suggests, a person decides | People with the time, the facts and the power to say no | GDPR Article 22; Working Party: automated decisions |
+| 2 | Closing a courier's account, which ends their income | **B** it suggests, a person decides | People with the time, the facts and the power to say no | GDPR Article 22; Working Party: automated decisions; Directive (EU) 2024/2831, Article 10 |
 | 3 | The score used for this can't be explained or shown to be fair, and predicting something else doesn't cure it | **C** no score at all | Open rules, and more work by hand | Obermeyer et al.; Green, 2022 |
 | 4 | What is decided is only which support message is read first | ↩ **A** the machine decides | Some people wait longer than they should | GDPR Article 22, only for where the line is |
 
