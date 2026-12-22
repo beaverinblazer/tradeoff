@@ -107,7 +107,8 @@ test('deploy hides a token the caller had exported from the checks, the build an
   writeEnv();
   const run = deploy({ env: { CLOUDFLARE_API_TOKEN: 'caller-token' } });
   assert.equal(run.status, 0, run.stderr);
-  assert.doesNotMatch(calls().join('\n'), /caller-token/);
+  const blindTo = calls().filter((line) => !line.startsWith('exec wrangler'));
+  assert.deepEqual(blindTo, blind([CHECK, BUILD, SITE_CHECK, asked()]));
 });
 
 test('deploy sends nothing when the checks fail', () => {
