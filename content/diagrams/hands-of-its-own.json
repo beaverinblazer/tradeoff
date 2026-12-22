@@ -65,7 +65,7 @@
       "column": 2,
       "row": 3,
       "from": 2,
-      "until": 6
+      "until": 5
     },
     {
       "id": "new-table",
@@ -214,7 +214,7 @@
       "label": "reads",
       "kind": "waits",
       "from": 2,
-      "until": 6
+      "until": 5
     },
     {
       "id": "looks-up-payments",
