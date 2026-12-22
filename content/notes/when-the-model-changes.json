@@ -1,0 +1,22 @@
+{
+  "id": "when-the-model-changes",
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "title": "When the provider changes the model",
+  "text": "A model that you call can change in two ways. The old one is switched off, with some notice: at one large provider that is at least 60 days, as of December 2026. Or the name stays, and what is behind it changes. In 2023, researchers asked GPT-4 whether numbers were prime. In March it was right in 84 of 100, and in June, under the same name, in 51.\nSo ask for one exact version, if there is one. Keep some hundred questions of your own and run them whenever something changes. And keep a way back: the old version together with the instructions that suited it.",
+  "decisions": [69, 71],
+  "sources": [
+    {
+      "source": "chatgpt-behavior-changing",
+      "for": "The same hosted model, asked under the same name in March and June 2023, behaved quite differently in some tasks"
+    },
+    {
+      "source": "anthropic-deprecations",
+      "for": "At least 60 days’ notice before a model is switched off; requests to it fail afterwards; test the next one well before"
+    },
+    {
+      "source": "anthropic-agent-evals",
+      "for": "Keep cases that worked before, and run them on each change, so that you see what has got worse"
+    }
+  ]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "step-twelve-hundred-streets",
+  "card": "price",
+  "decision": 32,
+  "domain": "stays",
+  "text": "Until May, a site for holiday homes passed on to its partners whatever changed in its database. That was often hard to understand. Since then the program itself writes a clear message whenever a host changes something: “home has a new address”. It is saved together with the change. In July a town renames its streets. A colleague puts 1,200 addresses right, directly in the database. In August guests of the partners stand in the wrong street.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "fixes-by-hand",
+      "text": "That partners also hear of what is done past the program"
+    },
+    {
+      "id": "message-and-change",
+      "text": "That no message is lost when the program stops in between"
+    },
+    {
+      "id": "partners-own-pace",
+      "text": "That a partner who was away for a day can catch up"
+    },
+    {
+      "id": "tables-stay-ours",
+      "text": "That the site can change its tables without asking a partner"
+    }
+  ],
+  "key": {
+    "answer": "fixes-by-hand",
+    "why": "The message is written by the program, and in July the program wasn’t asked. The database had seen all 1,200 changes, and before May the partners would have heard of them. What the site has gained is clear messages and free hands with its tables. In return, from now on there must be only one door, also for repairs. If a colleague has to go through the window, somebody has to write the 1,200 messages.",
+    "runs": ["fixes-by-hand", "fixes-by-hand", "fixes-by-hand"],
+    "sources": [
+      {
+        "source": "debezium-outbox",
+        "for": "An event saved in the same step as the data can’t disagree with it, and other services get an event instead of rows"
+      },
+      {
+        "source": "debezium-features",
+        "for": "Reading the database’s own log catches every change, deletions too, with little delay and without a change to the tables"
+      }
+    ]
+  }
+}

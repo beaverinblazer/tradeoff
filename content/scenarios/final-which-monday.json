@@ -1,0 +1,63 @@
+{
+  "id": "final-which-monday",
+  "card": "ask",
+  "decision": 62,
+  "domain": "logistics",
+  "text": "“Our total for Monday isn’t right,” says a freight company. “On Tuesday it says 8,120 parcels, on Thursday 8,310. When is a day finished?” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-is-done-with-it",
+      "text": "What is done with the number, and can that be put right later?",
+      "worth": 3,
+      "why": "If somebody plans the vans with it, it can change. If somebody is paid by it, perhaps it can’t."
+    },
+    {
+      "id": "how-late-and-how-many",
+      "text": "How many reports come late, and how late?",
+      "worth": 3,
+      "why": "If all but one in a thousand are there after two days, there is an answer to “when”. Without it, any day is a guess."
+    },
+    {
+      "id": "who-reads-it-when",
+      "text": "Who reads the total, and on which day?",
+      "worth": 2,
+      "why": "It shows how early something has to be there. It matters less than what happens then."
+    },
+    {
+      "id": "happened-or-arrived",
+      "text": "Does a parcel count for the day it was delivered or the day its report came?",
+      "worth": 1,
+      "why": "It should be the day it was delivered, and since Monday still grows on Thursday, it probably is."
+    },
+    {
+      "id": "which-tool-adds-up",
+      "text": "Which tool adds up the parcels?",
+      "worth": 0,
+      "why": "With each of them, somebody has to say when a day is over."
+    },
+    {
+      "id": "was-sunday-right",
+      "text": "Was the total for Sunday right?",
+      "worth": 0,
+      "why": "It will have grown in the same way. That is no fault, it’s how late reports look."
+    }
+  ],
+  "key": {
+    "why": "Nothing is broken here: the number isn’t finished, and nobody has said when it is. For that you need two things: what the number is used for, and how late the last ones come.",
+    "runs": [
+      ["what-is-done-with-it", "how-late-and-how-many"],
+      ["what-is-done-with-it", "how-late-and-how-many"],
+      ["how-late-and-how-many", "what-is-done-with-it"]
+    ],
+    "sources": [
+      {
+        "source": "dataflow-model",
+        "for": "One can never be sure to have seen all the data. How much to wait, and if a result is corrected later, is a trade between right, early and cheap, and it differs from use to use"
+      },
+      {
+        "source": "flink-windows",
+        "for": "Flink drops what comes too late, unless it is told otherwise. It can keep a window open for longer and send an updated result, or put the late ones aside"
+      }
+    ]
+  }
+}

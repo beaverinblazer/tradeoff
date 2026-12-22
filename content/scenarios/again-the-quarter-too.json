@@ -1,0 +1,36 @@
+{
+  "id": "again-the-quarter-too",
+  "card": "note",
+  "note": "working-out-the-past-again",
+  "domain": "logistics",
+  "text": "A freight company makes a table for each day from its trips, a table for each month from those, and from the months the report for its bank. On 12 April it corrects a mistake in the daily table for 9 February. The new table for that day is checked and right.",
+  "choices": [
+    {
+      "id": "month-and-bank-wrong",
+      "text": "February and the report for the bank are still wrong"
+    },
+    {
+      "id": "all-right-now",
+      "text": "All of it is right now, since it is all made from the daily tables"
+    },
+    {
+      "id": "months-after-it",
+      "text": "February is right, and only the report for the bank is wrong"
+    }
+  ],
+  "key": {
+    "answer": "month-and-bank-wrong",
+    "why": "The table for February was made on 1 March, from 28 daily tables, and one of them was wrong. Nobody has told it that this one has changed. Made from something means made at some time. So whoever works out one table again must know what hangs on it, and do that again too, in the right order. Some tools draw this chain. Without one, somebody has to know it.",
+    "runs": ["month-and-bank-wrong", "month-and-bank-wrong", "month-and-bank-wrong"],
+    "sources": [
+      {
+        "source": "airflow-backfill",
+        "for": "A job is run again for days in the past, several at a time if one likes, and one says what happens to runs that are already there"
+      },
+      {
+        "source": "dbt-incremental-models",
+        "for": "If the formula changes, old and new rows no longer fit together. Then the table is built again from all the data, and what is made from it too"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "yes-ninety-six-in-a-hundred",
+  "note": "really-agreeing",
+  "domain": "video",
+  "text": "A video site asks 200,000 people if it may pass on what they watch. “Yes” is a large green button. “No” is behind “more settings”, four pages on. 96 in 100 say yes. For a week, 1,000 people see a page on which both buttons look the same. There, 32 in 100 say yes.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "two-in-three",
+      "text": "Of the 192,000 who said yes, about two in three hadn’t wanted to"
+    },
+    {
+      "id": "four-in-a-hundred",
+      "text": "Of the 200,000, about 4 in 100 don’t want it, and the rest do"
+    },
+    {
+      "id": "test-too-small",
+      "text": "With only 1,000 people, the test says nothing about 200,000"
+    }
+  ],
+  "key": {
+    "answer": "two-in-three",
+    "why": "32 in 100 of 200,000 are 64,000. 192,000 pressed the green button. So 128,000 of them said yes to a button, and not to the question: two in three. A thousand people are enough to see a difference as large as that. The site has measured how tired people are after three pages. Whoever builds on these 192,000 will hear from them on the day when they find out.",
+    "runs": ["two-in-three", "two-in-three", "two-in-three"],
+    "sources": [
+      {
+        "source": "edpb-consent",
+        "for": "A yes is free only if one can say no without a bad consequence, and to each purpose by itself; for staff only where nothing hangs on it"
+      }
+    ]
+  }
+}

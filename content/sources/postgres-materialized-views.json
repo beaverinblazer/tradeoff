@@ -1,0 +1,7 @@
+{
+  "id": "postgres-materialized-views",
+  "title": "PostgreSQL: Materialized views",
+  "url": "https://www.postgresql.org/docs/current/rules-materializedviews.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

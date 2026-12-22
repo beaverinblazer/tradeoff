@@ -1,0 +1,36 @@
+{
+  "id": "model-since-the-first-of-october",
+  "card": "note",
+  "note": "how-a-language-model-answers",
+  "domain": "public",
+  "text": "Since 1 October a passport costs €48 instead of €41. The next day a woman asks the office’s assistant and is told €41. She writes that this is wrong. It says that it is sorry, and after that it names €48 each time she asks. In the evening her neighbour asks it the same, on another phone. The assistant is a language model with a friendly instruction, and nothing else.",
+  "choices": [
+    {
+      "id": "send-the-price",
+      "text": "The neighbour will most likely be told €41 again"
+    },
+    {
+      "id": "finds-out-soon",
+      "text": "The neighbour will be told €48, since the assistant has learned that by now"
+    },
+    {
+      "id": "should-hesitate",
+      "text": "The neighbour will be told that the price has changed, but not to what"
+    }
+  ],
+  "key": {
+    "answer": "send-the-price",
+    "why": "It looks as if it had learned something. But all it had was the conversation: what the woman wrote was sent along with each of her next questions. The neighbour begins a new one, and there is no €48 in it. The model itself is what it was, and it learned from texts in which a passport costs €41. So a program has to send along what the office knows today, with each question that needs it. To correct an assistant helps only the one who corrects it.",
+    "runs": ["send-the-price", "send-the-price", "send-the-price"],
+    "sources": [
+      {
+        "source": "anthropic-glossary",
+        "for": "A model writes on from the text in front of it; that text is its working memory; it knows what it was trained on; and it isn’t fully repeatable, even at the setting for the least chance"
+      },
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+      }
+    ]
+  }
+}

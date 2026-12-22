@@ -1,0 +1,158 @@
+{
+  "number": 61,
+  "unit": 15,
+  "area": "data-that-flows",
+  "question": "What runs this big job over our data?",
+  "options": [
+    {
+      "id": "A",
+      "name": "A program on one machine",
+      "winsWhen": "What the job really reads fits on one machine, and it is done in time.",
+      "costs": "If the machine fails, the job begins again. And one day the job may outgrow it.",
+      "givenAwayBy": [
+        "one machine",
+        "single machine",
+        "single node",
+        "one computer",
+        "laptop",
+        "DuckDB",
+        "pandas"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A query where the analysts’ data already lies",
+      "winsWhen": "The data is in the store for analysis anyway, and the store can say or run what the job needs.",
+      "costs": "A price for each run, or for what each run reads, and the limits of what the store can do.",
+      "givenAwayBy": [
+        "query in the warehouse",
+        "warehouse",
+        "a query",
+        "SQL",
+        "BigQuery",
+        "Snowflake",
+        "Snowpark",
+        "stored procedure"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Many machines that share out the files (a cluster)",
+      "winsWhen": "The job is a program of our own over files, and too much for one machine. Or the store can’t run it, or charges too much for it.",
+      "costs": "A cluster that somebody has to look after, and work that is lost on sharing out and bringing together.",
+      "givenAwayBy": [
+        "cluster",
+        "Spark",
+        "Hadoop",
+        "MapReduce",
+        "EMR",
+        "Databricks",
+        "many machines",
+        "share out the files"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Suits",
+      "values": {
+        "A": "Whatever one machine can read in the time there is",
+        "B": "Questions about tables",
+        "C": "Programs of our own over very many files"
+      }
+    },
+    {
+      "name": "Who looks after it",
+      "values": {
+        "A": "Hardly anybody",
+        "B": "Whoever runs the store",
+        "C": "Somebody of ours, also when no job is running"
+      }
+    },
+    {
+      "name": "What a run costs",
+      "values": {
+        "A": "An hour of one machine",
+        "B": "Often a price for what it reads",
+        "C": "Hours of many machines, and the time to start them"
+      }
+    },
+    {
+      "name": "If a machine fails",
+      "values": {
+        "A": "Start again",
+        "B": "You hardly notice",
+        "C": "Only its pieces are done again"
+      }
+    },
+    {
+      "name": "When there is ten times as much",
+      "values": {
+        "A": "A larger machine, up to a point",
+        "B": "Ten times the price, often",
+        "C": "More machines"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How much the job really reads, after everything it doesn’t need is left out.",
+    "Where the data lies today, and what it takes to move it.",
+    "If the store for analysis can say it, or run it.",
+    "When it must be done, and how often it runs.",
+    "Who can look after a cluster."
+  ],
+  "whatFlips": [
+    "When a job no longer fits into its night, one machine isn’t enough.",
+    "A cluster that moves little data is mostly busy with itself: one machine will do.",
+    "If the store charges for each run and the job runs all day, the price moves it elsewhere."
+  ],
+  "confusedWith": [
+    {
+      "decision": 1,
+      "why": "That one asks the same of a whole system: how large will it be? This one asks it of one job."
+    },
+    {
+      "decision": 31,
+      "why": "That one asks where analysis lives, and how fresh the answers are. This one asks who does one large piece of work."
+    }
+  ],
+  "keepInMind": [
+    "How much there is and how much the job reads are two numbers. A thousandth is not rare.",
+    "A store for analysis can often run a program too, not only questions. Ask what it costs there.",
+    "A test on one machine takes an afternoon. Do it before you ask for twenty."
+  ],
+  "lens": {
+    "questions": [
+      "How much of it does the job read?",
+      "How long does one machine need for that?",
+      "Does the data already lie somewhere that can do it?",
+      "When must it be done, and who waits?"
+    ],
+    "warningSigns": [
+      "“We have 80 terabytes”, and nobody says how many of them the job needs.",
+      "A cluster of thirty machines that is a little faster than one.",
+      "Four hours to copy the data, for ten minutes of work.",
+      "A price for each run, and a screen that starts a run every minute."
+    ],
+    "strongAnswer": "“We store 80 terabytes, but this job needs three columns of last month. That is 40 gigabytes, and one machine reads them in under a minute. So: one machine, tonight. The photos are another matter. There we need all of them, with a program of our own, by Monday. So we take twenty machines for three days and then give them back.”"
+  },
+  "sources": [
+    {
+      "source": "cost-paper",
+      "for": "Several systems for many machines were slower than one well-written program on one good machine, in its tests of 2015 on graphs"
+    },
+    {
+      "source": "aws-athena-when",
+      "for": "A query for questions in SQL, without machines to look after. A cluster for programs of your own over extremely large data"
+    },
+    {
+      "source": "snowflake-snowpark",
+      "for": "Snowflake also runs programs in Python, Java and Scala, where the data lies, without a cluster beside it"
+    },
+    {
+      "source": "bigquery-spark-procedures",
+      "for": "BigQuery can run programs in Python, Java and Scala too, and charges for them in a way of its own"
+    }
+  ],
+  "ddia": [1, 4, 11]
+}

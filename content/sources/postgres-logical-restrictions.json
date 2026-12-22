@@ -1,0 +1,7 @@
+{
+  "id": "postgres-logical-restrictions",
+  "title": "PostgreSQL: Restrictions of logical replication",
+  "url": "https://www.postgresql.org/docs/current/logical-replication-restrictions.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

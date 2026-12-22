@@ -1,0 +1,36 @@
+{
+  "id": "when-by-the-quarter-hour",
+  "card": "note",
+  "note": "work-now-or-work-later",
+  "domain": "energy",
+  "text": "A company keeps the consumption of each house ready by the hour, so that every chart opens at once. The single readings, one a minute, are kept too, but no page uses them. Now the charts are to show every quarter of an hour, for the past two years as well.",
+  "choices": [
+    {
+      "id": "worked-out-anew",
+      "text": "All of it must first be worked out anew, from the single readings"
+    },
+    {
+      "id": "divide-by-four",
+      "text": "It can be had at once, if each hour is divided by four"
+    },
+    {
+      "id": "one-more-question",
+      "text": "It can be had at once, since the readings are all there"
+    }
+  ],
+  "key": {
+    "answer": "worked-out-anew",
+    "why": "What was kept ready was the answer to one question, and this is another. An hour divided by four gives four equal quarters, and hides just what people want to see. The readings are there, luckily, but for two years and all houses that is a long job. What is worked out when somebody asks can be asked in another way at any time. That is its advantage, and it is easily forgotten.",
+    "runs": ["worked-out-anew", "worked-out-anew", "worked-out-anew"],
+    "sources": [
+      {
+        "source": "noria-2018",
+        "for": "Noria works out the answers when something is written, so that reading is fast. It keeps ready only what is often asked, and makes the rest when somebody wants it"
+      },
+      {
+        "source": "azure-materialized-view",
+        "for": "A view made for one kind of question can be thrown away and built again from the original. It may be a little behind"
+      }
+    ]
+  }
+}

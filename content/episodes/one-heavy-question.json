@@ -1,0 +1,54 @@
+{
+  "id": "one-heavy-question",
+  "unit": 15,
+  "place": 1,
+  "title": "One heavy question",
+  "story": "Every morning, somebody asks the orders database a question that nobody has asked before. Today it was: “Which streets order soup when it rains?” To answer that, it reads three years of orders, on all sixteen machines. It takes forty minutes, and all that time new orders get slower. (The answer was: all of them, and Kadriorg most of all.)\n\nMarek has tried the next question on the copy behind “My orders”. After that, “My orders” was slow.\n\nThere are five analysts now. Each answer gives them an idea for another question, and together they come to about twenty a day. “We could wish for less rain,” says Marek.",
+  "diagram": {
+    "id": "where-the-numbers-come-from",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Where are such questions answered from now on?",
+    "choices": [
+      {
+        "id": "own-store",
+        "text": "In a store of their own, which gets the orders every few hours"
+      },
+      {
+        "id": "at-night",
+        "text": "In the orders database, but only at night"
+      },
+      {
+        "id": "watch-each-order",
+        "text": "By a program that watches every order as it comes in"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "heavy-and-new",
+        "text": "They are heavy and always new, and the newest hours hardly matter to them"
+      },
+      {
+        "id": "nobody-orders",
+        "text": "At night hardly anybody orders, so the database has time for them"
+      },
+      {
+        "id": "newest-too",
+        "text": "Then the answers always know about the newest orders as well"
+      }
+    ],
+    "key": {
+      "answer": "own-store",
+      "reason": "heavy-and-new",
+      "why": "Three years of rain look the same with or without this morning. So the analysts can have a store of their own, made for reading very much at once, and the orders get their database back. At night there would be peace too. But twenty questions of forty minutes are more than thirteen hours, and whoever has an idea at ten would get the answer the next morning, and then have the next idea. One more copy, or the one that waits for a bad day, would give the orders their peace too. But it is made for finding one order, so the forty minutes would stay. A program that watches every order is quick, but it only knows what it was told to look for, and nobody knows today what tomorrow’s question is. The price: one more system, which somebody has to fill and look after.",
+      "runs": ["own-store", "own-store", "own-store"]
+    }
+  },
+  "ladder": {
+    "decision": 31,
+    "steps": [1, 2]
+  },
+  "notes": ["facts-and-what-describes-them", "storing-by-column"]
+}

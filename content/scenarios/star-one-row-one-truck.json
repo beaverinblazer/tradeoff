@@ -1,0 +1,32 @@
+{
+  "id": "star-one-row-one-truck",
+  "card": "note",
+  "note": "facts-and-what-describes-them",
+  "domain": "logistics",
+  "text": "In a freight company’s store for analysis, one row is one truck on one day: its route, its total weight, its costs. A truck carries goods for up to 30 customers. The boss asks which customer’s goods are the dearest to carry.",
+  "choices": [
+    {
+      "id": "row-too-coarse",
+      "text": "The rows can’t say it, since a truck’s costs aren’t divided by customer"
+    },
+    {
+      "id": "add-a-small-table",
+      "text": "A small table that describes the customers is missing"
+    },
+    {
+      "id": "sum-by-customer",
+      "text": "Add up the costs of all the trucks that each customer’s goods were on in that time"
+    }
+  ],
+  "key": {
+    "answer": "row-too-coarse",
+    "why": "One row is one truck, and the question is about a thirtieth of it. A table of customers doesn’t help, because no row would know which one to point to. And if you add up whole trucks for each customer, the same truck counts up to thirty times. Had one row been one customer’s goods on one truck, both questions would have an answer.",
+    "runs": ["row-too-coarse", "row-too-coarse", "row-too-coarse"],
+    "sources": [
+      {
+        "source": "powerbi-star-schema",
+        "for": "Long tables hold what happened, small ones describe the things involved, and the keys in a row decide how fine a question can be"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "when-the-dearest-goes",
+  "card": "note",
+  "note": "work-now-or-work-later",
+  "domain": "public",
+  "text": "An agency keeps two numbers ready for each town: how many building permits there are, and what the dearest of the buildings will cost. When a permit is added, a small program brings both up to date, without looking at the others. On Thursday, for the first time, a town takes a permit back. What can the small program do?",
+  "choices": [
+    {
+      "id": "one-of-two",
+      "text": "It can change the first at once, but for the second it may need all the others"
+    },
+    {
+      "id": "both-at-once",
+      "text": "It can change both at once, just as it does when a permit is added to them"
+    },
+    {
+      "id": "neither",
+      "text": "It can change neither, and has to go through all the permits of the town again"
+    }
+  ],
+  "key": {
+    "answer": "one-of-two",
+    "why": "One permit fewer: the number goes down by one, and that is all. But if the one that goes was the dearest, which one is it now? The number that was kept ready doesn’t know, for it has forgotten all the others. A number that is kept ready can only follow a change if the old number and the change are enough to make the new one. For a count and a sum they are, in both directions. For the largest and the smallest only when something is added.",
+    "runs": ["one-of-two", "one-of-two", "one-of-two"],
+    "sources": [
+      {
+        "source": "noria-2018",
+        "for": "Whatever is added or taken away travels on as a change to the answers that are kept ready. A count or a maximum needs something remembered, or it has to be worked out from scratch"
+      }
+    ]
+  }
+}

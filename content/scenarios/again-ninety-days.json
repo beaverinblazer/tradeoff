@@ -1,0 +1,36 @@
+{
+  "id": "again-ninety-days",
+  "card": "note",
+  "note": "working-out-the-past-again",
+  "domain": "video",
+  "text": "For 90 days, a site has counted its viewers wrongly. To work one day out again takes 40 minutes. The machines are free from midnight to six, and could do five days at the same time. The days don’t depend on each other. It is Monday. When can it be done?",
+  "choices": [
+    {
+      "id": "two-nights",
+      "text": "After two nights"
+    },
+    {
+      "id": "ten-nights",
+      "text": "After ten nights"
+    },
+    {
+      "id": "sixty-nights",
+      "text": "After about two months"
+    }
+  ],
+  "key": {
+    "answer": "two-nights",
+    "why": "Ninety days of 40 minutes are 60 hours. One after another, that would be ten nights of six hours. Five at a time, it is 12 hours, so two nights. That works because no day needs the result of another. If the job added each day to a running total, the days would have to wait for each other, and it would be the ten.",
+    "runs": ["two-nights", "two-nights", "two-nights"],
+    "sources": [
+      {
+        "source": "airflow-backfill",
+        "for": "A job is run again for days in the past, several at a time if one likes, and one says what happens to runs that are already there"
+      },
+      {
+        "source": "dbt-incremental-models",
+        "for": "If the formula changes, old and new rows no longer fit together. Then the table is built again from all the data, and what is made from it too"
+      }
+    ]
+  }
+}

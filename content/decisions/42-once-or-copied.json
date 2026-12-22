@@ -88,6 +88,10 @@
     {
       "decision": 12,
       "why": "That keeps every change. Here a record keeps one moment, and that is often all it needs."
+    },
+    {
+      "decision": 32,
+      "why": "That one has two stores, so no single step can change both."
     }
   ],
   "keepInMind": [

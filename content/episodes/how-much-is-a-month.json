@@ -1,0 +1,26 @@
+{
+  "id": "how-much-is-a-month",
+  "unit": 15,
+  "place": 3,
+  "title": "How much is a month?",
+  "story": "Somebody asks for a cluster. Twenty machines, to work out where people waited the longest for their dinner last month. “It was 105 million deliveries,” the request says, and it says so twice.\n\n“A hundred and five million,” says Marek, and lets it stand in the room for a while. It does sound like twenty machines.\n\nLiis asks what one needs of a delivery for this. When it was ordered, when it was at the door, in which street, and some more. With its photo of the doorbell, a delivery has 2 MB. Without it, but with the map and notes such as “beware of the goose”, it has 12 KB. What Liis has named comes to about 400 bytes, and it lies by itself in the file storage.",
+  "diagram": {
+    "id": "where-the-numbers-come-from",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "One machine reads 1 GB a second. How many seconds does it read, for what the job needs of the whole month?",
+    "unit": "seconds",
+    "key": {
+      "low": 35,
+      "high": 50,
+      "why": "105 million times 400 bytes are 42 billion bytes, so 42 GB. At 1 GB a second that is 42 seconds. Then something has to be worked out as well, so let it be some minutes. With twenty machines, somebody would first have to share out the work and collect it again, and that takes longer than 42 seconds. “105 million” is a large number of deliveries, and a small amount of data. So before you ask how many machines, ask how much is left once everything is taken away that nobody needs. The goose, for example."
+    }
+  },
+  "ladder": {
+    "decision": 61,
+    "steps": [1, 2]
+  },
+  "notes": ["a-thousand-values-at-a-time", "mostly-empty-grids", "the-same-key-the-same-machine"]
+}

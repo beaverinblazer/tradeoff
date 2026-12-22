@@ -1,0 +1,162 @@
+{
+  "number": 31,
+  "unit": 15,
+  "area": "data-that-flows",
+  "question": "Where do reports and live numbers get computed?",
+  "options": [
+    {
+      "id": "A",
+      "name": "In the main database, or a copy of it",
+      "winsWhen": "The questions are few and light enough, and one more system would be too much. That can be true even if somebody acts on the answer within seconds.",
+      "costs": "Strength that the daily work also needs, and trouble as soon as the questions get heavy.",
+      "givenAwayBy": [
+        "read replica",
+        "replica",
+        "copy of the main database",
+        "production database",
+        "OLTP",
+        "same database"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "In a store for analysis, loaded on a schedule",
+      "winsWhen": "People ask heavy questions that keep changing, and an answer some minutes or hours old is early enough.",
+      "costs": "One more system to fill and look after, and numbers as old as the last load.",
+      "givenAwayBy": [
+        "warehouse",
+        "data warehouse",
+        "store for analysis",
+        "batch",
+        "OLAP",
+        "lakehouse",
+        "BigQuery",
+        "Snowflake",
+        "Redshift",
+        "nightly load"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "All the time, from each event as it comes (stream)",
+      "winsWhen": "Somebody or something acts within seconds, and the answer can’t be had that quickly by asking a database.",
+      "costs": "A program that runs day and night and must be looked after day and night, and events that come late or twice.",
+      "givenAwayBy": [
+        "stream",
+        "streaming",
+        "stream processing",
+        "Flink",
+        "Kafka Streams",
+        "Spark Streaming",
+        "real-time processing",
+        "as it comes"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How old the number is",
+      "values": {
+        "A": "Not at all, or some seconds on a copy",
+        "B": "As old as the last load, plus the time the load takes",
+        "C": "Seconds"
+      }
+    },
+    {
+      "name": "A question nobody has asked before",
+      "values": {
+        "A": "Possible, if it is light",
+        "B": "What it is made for",
+        "C": "A new program, and it knows only what comes from now on, or what was kept"
+      }
+    },
+    {
+      "name": "Harm to the daily work",
+      "values": {
+        "A": "Real, once the questions are heavy",
+        "B": "Only while it loads",
+        "C": "Little"
+      }
+    },
+    {
+      "name": "If it stops at night",
+      "values": {
+        "A": "The whole business has stopped anyway",
+        "B": "It can wait for the morning, mostly",
+        "C": "Somebody has to get up"
+      }
+    },
+    {
+      "name": "Late or corrected data",
+      "values": {
+        "A": "It is simply there",
+        "B": "The next load brings it",
+        "C": "Has to be thought of from the start"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What somebody does with the number, and how soon.",
+    "How heavy the questions are, and if they change.",
+    "What the main database has to do beside them.",
+    "Who looks after one more thing that runs day and night."
+  ],
+  "whatFlips": [
+    "As soon as the questions slow down the daily work, they need a store of their own.",
+    "If nobody acts before the next load, seconds are of no use to anybody.",
+    "If something must be stopped within seconds and the question is heavy, the next load is too late."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "That one makes a page of the product fast. This one asks where people should dig in the data."
+    },
+    {
+      "decision": 10,
+      "why": "That one picks the store in which the product itself keeps its data."
+    },
+    {
+      "decision": 32,
+      "why": "That one asks how the data gets into the second store, and stays right there."
+    },
+    {
+      "decision": 61,
+      "why": "That one asks which machines do one large job. This one asks how fresh the answer has to be."
+    },
+    {
+      "decision": 62,
+      "why": "That one comes afterwards: once a number is worked out as events come in, when is it done?"
+    }
+  ],
+  "keepInMind": [
+    "“Seconds” alone is no reason for a stream. If the question is light, the main database can answer it every few seconds.",
+    "A load needn’t be nightly. Every hour, or every ten minutes, is still a load, and often it ends the discussion.",
+    "Many companies need two of the three, for different numbers. Decide for each number, not for the company."
+  ],
+  "lens": {
+    "questions": [
+      "Who looks at this number, and what do they do next?",
+      "What would be different if it were an hour old?",
+      "How long does the question take, and what does the database do beside it?",
+      "Who gets up if the program stands still at three in the morning?"
+    ],
+    "warningSigns": [
+      "“Real-time”, and nobody can say what happens within that time.",
+      "The heaviest question of the day runs where the orders come in.",
+      "A question from last week, and nobody has kept what it would need.",
+      "A program that runs day and night for a page that is opened on Mondays."
+    ],
+    "strongAnswer": "“The map is for the meeting at nine, so last night’s load is early enough. The stolen cards are something else: there, each minute costs money, and a program looks at every payment as it comes in. So we build one program, not two. And the analysts get a store of their own, because their questions take twenty minutes and change every day.”"
+  },
+  "sources": [
+    {
+      "source": "azure-analytical-processing",
+      "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+    },
+    {
+      "source": "azure-big-data-architectures",
+      "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+    }
+  ],
+  "ddia": [1, 4, 11, 12, 13]
+}

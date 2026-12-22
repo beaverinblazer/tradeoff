@@ -1,0 +1,32 @@
+{
+  "id": "ahead-before-the-first-patient",
+  "card": "note",
+  "note": "predictions-ahead-or-on-request",
+  "domain": "clinics",
+  "text": "In the evening a model writes three lines about each patient who has an appointment the next day. A nurse on the night shift reads them and puts right about two in a hundred. For 3 patients in 100, a new lab result comes in during the night. The doctors begin at eight, and a summary takes twenty seconds.",
+  "choices": [
+    {
+      "id": "those-with-news",
+      "text": "In the morning, only those with a new result have to be done again"
+    },
+    {
+      "id": "when-the-door-opens",
+      "text": "All of them should be written when the patient comes in, so that nothing is old"
+    },
+    {
+      "id": "next-visit",
+      "text": "What comes in at night can wait until the patient’s next visit"
+    }
+  ],
+  "key": {
+    "answer": "those-with-news",
+    "why": "For 97 in 100, nothing has changed since the evening, and somebody has read those. If all were written when the door opens, nobody would have looked at them, and each time the doctor would wait for twenty seconds. For the other three, the new result may be the reason why they are here. So write these again before eight. What has to be known is only which ones they are.",
+    "runs": ["those-with-news", "those-with-news", "those-with-news"],
+    "sources": [
+      {
+        "source": "google-static-dynamic-inference",
+        "for": "Guesses made ahead are cheap and can be checked before anybody sees them, but there is none for what is new; guesses on request work for anything, and need a quick model and more watching"
+      }
+    ]
+  }
+}

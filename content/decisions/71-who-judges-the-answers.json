@@ -1,0 +1,154 @@
+{
+  "number": 71,
+  "unit": 17,
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "question": "Who judges whether the AI’s answers are good enough to release?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Checks in code against known answers",
+      "winsWhen": "The right answer can be checked: a number, a label, a form that has to be kept.",
+      "costs": "It finds only what somebody has written a check for.",
+      "givenAwayBy": [
+        "checks in code",
+        "automatic check",
+        "automated test",
+        "unit test",
+        "exact match",
+        "assertion",
+        "compared by a program"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A second model that scores them against a written guide",
+      "winsWhen": "The answers are free text, there are too many for people, and its marks have been compared with people’s.",
+      "costs": "A judge with habits of its own, to be compared with people again after every change.",
+      "givenAwayBy": [
+        "LLM as a judge",
+        "LLM-as-a-judge",
+        "model as judge",
+        "model-graded",
+        "second model scores",
+        "autograder"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "People who know the subject read a sample",
+      "winsWhen": "It is new, a missed error does great harm, or nobody has yet written down what a good answer is.",
+      "costs": "It is slow and dear, and covers only a small part.",
+      "givenAwayBy": [
+        "human evaluation",
+        "human review",
+        "expert review",
+        "people read a sample",
+        "spot check",
+        "manual review"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it can judge",
+      "values": {
+        "A": "What is exactly right or wrong",
+        "B": "Free text, against a guide",
+        "C": "Anything, also what nobody has thought of"
+      }
+    },
+    {
+      "name": "A thousand answers take",
+      "values": {
+        "A": "Seconds",
+        "B": "Minutes, and a little money",
+        "C": "Days"
+      }
+    },
+    {
+      "name": "What it overlooks",
+      "values": {
+        "A": "Everything without a check",
+        "B": "What the guide doesn’t say, and wrong sums",
+        "C": "What was not in the sample"
+      }
+    },
+    {
+      "name": "Its habits",
+      "values": {
+        "A": "None",
+        "B": "Likes long answers, and its own style",
+        "C": "Gets tired, and two people differ"
+      }
+    },
+    {
+      "name": "What it needs first",
+      "values": {
+        "A": "Known right answers",
+        "B": "A guide, and marks from people to compare with",
+        "C": "People with time"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Can a program tell that an answer is right?",
+    "Has anybody written down what a good answer is?",
+    "How many have to be judged, and how often?",
+    "What does it do if a bad one gets through?",
+    "Do the test cases look like what people really ask?"
+  ],
+  "whatFlips": [
+    "If the second model’s marks no longer agree with people’s, go back to people until they do.",
+    "If people keep finding the same error and a program can recognise it, write a check for it.",
+    "If there is a guide and far too much to read, a second model can take over what people did."
+  ],
+  "confusedWith": [
+    {
+      "decision": 36,
+      "why": "That one lets real users have a new version, a few at a time. This one comes before: is it good enough to be shown to anybody?"
+    },
+    {
+      "decision": 72,
+      "why": "That one is about each single answer, while people are using it. Here it is about a whole version, before it goes out."
+    }
+  ],
+  "keepInMind": [
+    "Most releases use all three: code for what can be counted, a second model for the rest, and people for the guide and for a look at the second model.",
+    "Ask how often two people agree with each other before you complain that a model doesn’t agree with them.",
+    "Keep every bad answer from real use. It is the best test case there is."
+  ],
+  "lens": {
+    "questions": [
+      "Where do the test cases come from?",
+      "Who has read fifty of the answers?",
+      "How often does the judge agree with somebody who knows?",
+      "Which error must never get through, and would these tests notice it?"
+    ],
+    "warningSigns": [
+      "One number for “quality”, and nobody can say what is in it.",
+      "The marks go up every month, and so does the length of the answers.",
+      "The judge has never been compared with a person.",
+      "The team wrote the test questions itself, all on one afternoon."
+    ],
+    "strongAnswer": "“A program checks the sums and the links. A second model marks the tone, and each month two of us mark a hundred of the same answers. When we fell below eighty in a hundred, we stopped using its marks and rewrote the guide.”"
+  },
+  "sources": [
+    {
+      "source": "openai-evaluation",
+      "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+    },
+    {
+      "source": "llm-as-a-judge",
+      "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+    },
+    {
+      "source": "nist-generative-ai-profile",
+      "for": "Don’t conclude from narrow tests and single stories how a system will do in real use"
+    },
+    {
+      "source": "anthropic-agent-evals",
+      "for": "Checks in code are quick and cheap, and trip over right answers in another form; a model as judge has to be compared with experts; begin with 20 to 50 cases that really went wrong"
+    }
+  ]
+}

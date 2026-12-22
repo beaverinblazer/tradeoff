@@ -1,0 +1,32 @@
+{
+  "id": "ahead-five-minutes-ago-in-rome",
+  "card": "note",
+  "note": "predictions-ahead-or-on-request",
+  "domain": "payments",
+  "text": "A bank wants to stop payments with stolen cards. Every night a model gives each card a number of points, from what it was used for in the last year. On Thursday at 14:05 a card pays for a coffee in Tallinn, and at 14:10 for a watch in Rome. It has two points of a hundred, and the payment goes through.",
+  "choices": [
+    {
+      "id": "needs-the-coffee",
+      "text": "Something has to be worked out while the payment is waiting"
+    },
+    {
+      "id": "twice-a-day",
+      "text": "The points have to be worked out more often, at noon as well"
+    },
+    {
+      "id": "poor-model",
+      "text": "The model is no good at recognising stolen cards"
+    }
+  ],
+  "key": {
+    "answer": "needs-the-coffee",
+    "why": "Last night there was no coffee and no watch, and two points were quite right. What gives the thief away is five minutes old. If the points came at noon, the next one would come at two. So something has to look at the last few minutes during the payment, and quickly. The points of the night can go in with it: for the habits of a year, last night is new enough.",
+    "runs": ["needs-the-coffee", "needs-the-coffee", "needs-the-coffee"],
+    "sources": [
+      {
+        "source": "google-static-dynamic-inference",
+        "for": "Guesses made ahead are cheap and can be checked before anybody sees them, but there is none for what is new; guesses on request work for anything, and need a quick model and more watching"
+      }
+    ]
+  }
+}

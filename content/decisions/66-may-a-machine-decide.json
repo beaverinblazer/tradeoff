@@ -1,0 +1,189 @@
+{
+  "number": 66,
+  "unit": 16,
+  "area": "security-and-privacy",
+  "question": "May a machine decide this about a person?",
+  "options": [
+    {
+      "id": "A",
+      "name": "The machine decides, and people can object",
+      "winsWhen": "A wrong answer costs a person little, and it is put right quickly.",
+      "costs": "Some wrong answers every day, and somebody who has to read the objections.",
+      "givenAwayBy": [
+        "decides alone",
+        "fully automatic",
+        "automatic decision",
+        "automated decision",
+        "machine decides",
+        "program decides"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "The machine suggests, and a person decides",
+      "winsWhen": "It is about income, a home, credit or health, and the person who decides has the facts, the time and the power to say no.",
+      "costs": "People for every case, a longer wait, and the danger that they only nod.",
+      "givenAwayBy": [
+        "human in the loop",
+        "human-in-the-loop",
+        "person decides",
+        "human review",
+        "human oversight",
+        "machine suggests"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "No score: decide by open rules, or not at all",
+      "winsWhen": "Nobody can explain the score or show that it is fair, and to let it predict something else doesn’t cure that.",
+      "costs": "More work by hand, and rules that people can read and get round.",
+      "givenAwayBy": ["open rules", "open rule", "no score", "without a score", "published rules"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Until there is an answer",
+      "values": {
+        "A": "A moment",
+        "B": "As long as it takes until somebody has time",
+        "C": "As long as the rule takes to check"
+      }
+    },
+    {
+      "name": "A wrong answer",
+      "values": {
+        "A": "Stands until somebody objects",
+        "B": "Stands if the person nods",
+        "C": "Is the same for everybody, and everybody can see why"
+      }
+    },
+    {
+      "name": "“Why me?”",
+      "values": {
+        "A": "Hard to say, for one case",
+        "B": "The person has to be able to say it",
+        "C": "The rule says it"
+      }
+    },
+    {
+      "name": "Ten times as many cases",
+      "values": {
+        "A": "No matter",
+        "B": "Ten times as many people, or a tenth of the time",
+        "C": "More work, or a rule that a program can check"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "It ends somebody’s income at 03:12",
+        "B": "They approve three hundred an hour",
+        "C": "Somebody has read the rule and stays just under it"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does a wrong answer do to this person, and how long until it is put right?",
+    "What exactly does the score predict, and is it what we care about?",
+    "Can we tell one person why, in two sentences?",
+    "Is it wrong more often for some groups than for others? Has anybody looked?",
+    "Who can say no to it, and how often has that happened?"
+  ],
+  "whatFlips": [
+    "If a loan, a job or an account hangs on it for good, a machine alone is no longer enough.",
+    "If the people who should decide say yes to everything, the machine decides. Then call it that, or give them time and facts.",
+    "If nobody can show that the score is fair, a person behind it doesn’t make it so. Leave it out.",
+    "If it is only about who is served first, and all are served today, the machine may decide."
+  ],
+  "confusedWith": [
+    {
+      "decision": 65,
+      "why": "That one comes first: may this data be used for it at all? A good score made from data that was given for something else is still a wrong one."
+    },
+    {
+      "decision": 67,
+      "why": "That one asks if a model can do the job well. A model can be very good at it, and the decision may still not be its own."
+    },
+    {
+      "decision": 72,
+      "why": "That one is about whoever reads an answer. This one is about somebody who is decided about, and who may never see it."
+    },
+    {
+      "decision": 75,
+      "why": "That one asks what a program may do for us without asking. This one asks what it may decide about somebody."
+    }
+  ],
+  "keepInMind": [
+    "In the EU, the data protection regulation (GDPR, Article 22) lets a program alone decide something serious only where a contract needs it, with a clear yes, or under a law of its own. With a contract or a yes, a person must be there to look at it. It is in force. In December 2026 a reform was being discussed: the Commission and the member states want to say that a contract can need it even if a person could decide as well. Parliament had not decided.",
+    "For people who work through a platform, an EU law goes further: whether an account is restricted or closed, a person decides (Directive 2024/2831, Article 10). The countries had to bring it into their own law by 2 December 2026.",
+    "The EU’s AI Act (Annex III) counts programs that judge people at work, for credit or for support from the state among those with a high risk. Its duties for them begin on 2 December 2027 (as of December 2026).",
+    "A score from another firm that everybody follows is the decision, whatever it is called.",
+    "Elsewhere other laws hold. This page is about the design, and no legal advice."
+  ],
+  "lens": {
+    "questions": [
+      "How often did somebody say no to it last month, and what happened then?",
+      "What does the person see: the number, or the facts too?",
+      "How would somebody find out that it was wrong about them?",
+      "For whom is it wrong most often?"
+    ],
+    "warningSigns": [
+      "“A person looks at it”, and there are three hundred an hour.",
+      "Nobody can say what the score counts, only that it works.",
+      "The only answer to “why” is “the system did it”.",
+      "The results of the checks go back into the score, and nobody has thought about it."
+    ],
+    "strongAnswer": "“Vouchers up to €5 the program gives by itself, and whoever gets none can write to us. Whether an account is closed, a person decides, with the whole file open and twenty minutes for it. They go against the program in one case of nine, and we look at that number each month. If it falls to zero, we’ll have a problem and not a good program.”"
+  },
+  "contested": {
+    "why": "The law in the EU relies on a person who can really overrule the machine. Ben Green has gone through 41 such rules and the research on them: people mostly can’t do that job, and the rule makes faulty programs look safe. The split is not about how bad the harm is. It is about whether the second way protects anybody. It does where people see more than the program, have time, and are known to say no. Where they see the same number and have twenty seconds, the critics are right, and then the third way is the honest one. Our cards don’t split over it: where a person decides, they say what that person gets to see, or how often they say no. With that in hand, little is left to argue about. The argument is about how it will be before anybody has counted."
+  },
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "gdpr",
+      "for": "Article 22: a serious decision may be left to a program alone only where a contract needs it, with a clear yes, or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+    },
+    {
+      "source": "automated-decisions-guidelines",
+      "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+    },
+    {
+      "source": "platform-work-directive",
+      "for": "Article 10: any decision to restrict, suspend or end the account of somebody who works through a platform is taken by a human being; to be national law by 2 December 2026"
+    },
+    {
+      "source": "flaws-of-human-oversight",
+      "for": "A review of 41 policies: the evidence suggests that people can’t do the watching that is expected of them, and that the rule gives a false sense of security"
+    },
+    {
+      "source": "bias-in-a-health-score",
+      "for": "A score that predicted costs in place of need took sick patients for healthier than they were; when it predicted something else, the bias was gone"
+    },
+    {
+      "source": "schufa-2023",
+      "for": "A score by another firm is itself the decision, if those who get it let it play a determining role"
+    },
+    {
+      "source": "garante-riders",
+      "for": "A delivery company closed riders’ accounts by program and sent all of them the same message; in 2024 it was fined €5 million and had to have trained people check such decisions"
+    },
+    {
+      "source": "eu-ai-act",
+      "for": "Annex III: programs that judge people at work, their credit or their right to support count as high-risk"
+    },
+    {
+      "source": "eu-ai-act-delay",
+      "for": "The duties for these programs begin on 2 December 2027"
+    },
+    {
+      "source": "eu-platform-ranking-council",
+      "for": "The member states’ position of 21 October 2026: the right in Article 22 stays, and a decision by a program alone can be necessary for a contract even if a person could take it as well"
+    },
+    {
+      "source": "eu-platform-ranking-parliament",
+      "for": "In December 2026, Parliament was still waiting for its committees’ decision"
+    }
+  ],
+  "ddia": [14]
+}

@@ -1,0 +1,44 @@
+{
+  "decision": 61,
+  "setting": "Jobs that read very much at once. Each step is another job.",
+  "steps": [
+    {
+      "change": "Last month’s delivery times. Once everything is left out that the job doesn’t need, 40 GB are left. It is due tomorrow.",
+      "best": "A",
+      "why": "One machine reads 40 GB in under a minute, and has a whole night for the sums. Twenty machines would first have to be started, told what to do and brought together again. In a paper from 2015, several systems for many machines were slower than one good program on one machine.",
+      "youPay": "If the machine fails, the job begins again. Here that is a minute."
+    },
+    {
+      "change": "Orders for each district and month, over all the years. The analysts ask such questions every day, in the store where these orders lie.",
+      "best": "B",
+      "why": "It would fit on one machine too. But the data would first have to get there, and it already lies in a place that is made for this. The question is five lines long, and nobody has to write, start or look after a program.",
+      "youPay": "A price for each run."
+    },
+    {
+      "change": "200 terabytes of photos lie in the file storage. A program of our own has to look at each of them, and the analysts’ store can’t run it.",
+      "best": "C",
+      "why": "Nothing can be left out this time, and one machine would need months. Each photo stands by itself, so the work can be cut into as many shares as we like. If one of the machines fails, only its share is done again.",
+      "youPay": "A cluster that somebody has to look after."
+    },
+    {
+      "change": "The cluster is there now. Its next job is a program of our own over some old files, and after leaving out the rest it reads 60 GB.",
+      "best": "A",
+      "why": "That the cluster is there is no reason to use it. 60 GB are a minute of reading for one machine, and to share them out would take longer than that. What one job needed says nothing about the next.",
+      "youPay": "If the machine fails, the job begins again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "cost-paper",
+      "for": "Several systems for many machines were slower than one well-written program on one good machine, in its tests of 2015 on graphs"
+    },
+    {
+      "source": "snowflake-snowpark",
+      "for": "Snowflake also runs programs in Python, Java and Scala, where the data lies, without a cluster beside it"
+    },
+    {
+      "source": "aws-athena-when",
+      "for": "A query for questions in SQL, without machines to look after. A cluster for programs of your own over extremely large data"
+    }
+  ]
+}

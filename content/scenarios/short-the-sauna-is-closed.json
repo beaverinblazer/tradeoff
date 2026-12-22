@@ -1,0 +1,48 @@
+{
+  "id": "short-the-sauna-is-closed",
+  "card": "fork",
+  "decision": 70,
+  "domain": "stays",
+  "text": "A holiday village has a house book of 34 pages, from the sauna to the dogs. Nearly every week something in it changes, and it grows by about two pages a year. An assistant answers guests from it. With the three pages that a search picks, an answer takes two seconds, and 8 in 100 are wrong, nearly always because the exception stood on another page: “The sauna is open all year”, and nine pages later “except in March”. With ten pages it takes three seconds, and 6 are wrong. With the whole book it takes five seconds, and 2 are wrong. After eight seconds, most guests close the window.",
+  "reasons": [
+    {
+      "id": "better-pages",
+      "text": "Every page that is read makes guests wait, so the search should get better at exceptions"
+    },
+    {
+      "id": "whole-book-is-small",
+      "text": "The whole book can be read each time before guests lose patience, and will be for years"
+    },
+    {
+      "id": "learn-the-book",
+      "text": "Whoever knows the book by heart needs neither a search nor five seconds"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "whole-book-is-small",
+    "decidedBy": [
+      "grows by about two pages a year",
+      "With the whole book it takes five seconds, and 2 are wrong",
+      "After eight seconds, most guests close the window"
+    ],
+    "why": "A page more costs about a tenth of a second. Eight seconds are reached at some 65 pages, and at two pages a year that is fifteen years away. Until then nothing has to be found, so no exception can be left behind. The search is three seconds quicker and makes four times as many mistakes. It may get better, but ten pages helped only a little. A model that was trained on the book would know last month’s, and that is a book in which something changes nearly every week. Somebody could also move each exception next to its rule, and do so again with every change. All it would save is three seconds. A search is for what is too large to send along, and 34 pages aren’t.",
+    "cost": "Three seconds more, and the page about the sauna is read even if the question is about the bus.",
+    "whatFlips": "With 300 pages an answer would take half a minute, and the guests would be gone.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "anthropic-contextual-retrieval",
+        "for": "A small collection, of up to about 500 pages in 2024, can go along whole; a piece cut out of a document may no longer say what it is about"
+      },
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "fine-tuning-new-knowledge",
+        "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+      }
+    ]
+  }
+}

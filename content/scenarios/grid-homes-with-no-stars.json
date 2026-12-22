@@ -1,0 +1,36 @@
+{
+  "id": "grid-homes-with-no-stars",
+  "card": "note",
+  "note": "mostly-empty-grids",
+  "domain": "stays",
+  "text": "A site wants to suggest holiday homes. It makes a grid of guests and homes, with one to five stars in each cell, and puts a 0 where a guest has given none. On average, a guest has rated four homes out of 90,000. The method learns from all the cells.",
+  "choices": [
+    {
+      "id": "learns-dislike",
+      "text": "It learns that nearly everybody dislikes nearly every home"
+    },
+    {
+      "id": "learns-nothing",
+      "text": "It learns nothing from the zeros, since there are no stars in them"
+    },
+    {
+      "id": "learns-shyness",
+      "text": "It learns which guests don’t like to give stars"
+    }
+  ],
+  "key": {
+    "answer": "learns-dislike",
+    "why": "For the method, a 0 is a number, and it lies below one star. So 89,996 homes look worse to each guest than the worst one that they have ever stayed in. Nothing is broken, and the suggestions are strange. “Not known” needs a sign of its own, and a method that leaves it out or gives it little weight.",
+    "runs": ["learns-dislike", "learns-dislike", "learns-dislike"],
+    "sources": [
+      {
+        "source": "pandas-sparse",
+        "for": "Only the values that differ from one chosen value, such as “missing” or 0, are stored. In its example, 320 KB become a few hundred bytes"
+      },
+      {
+        "source": "spark-collaborative-filtering",
+        "for": "A grid of people and items with missing entries, which the method is to fill in. What people rate and what they merely do are treated in different ways"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "good-the-first-of-may",
+  "card": "fork",
+  "decision": 71,
+  "domain": "documents",
+  "text": "A program reads invoices and fills in a table: who, when, how much, how much tax. Before each release the team wants to know if it has got better. 4,000 old invoices are stored with the row that a bookkeeper typed. Comparing the two rows letter by letter went badly: one right row in ten was called wrong, because “1 May” stood there and not “01.05.”. “A second model wouldn’t stumble over that,” says a colleague. In a trial it didn’t. But of 100 rows with a wrong sum, it let 38 pass.",
+  "reasons": [
+    {
+      "id": "sees-the-meaning",
+      "text": "A date can be written in ten ways, and only something that understands it can judge it"
+    },
+    {
+      "id": "write-dates-one-way",
+      "text": "The right rows are known, and dates can be brought into one form first"
+    },
+    {
+      "id": "read-with-care",
+      "text": "It is about money, so a bookkeeper should look at the rows before each release"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "write-dates-one-way",
+    "decidedBy": [
+      "stored with the row that a bookkeeper typed",
+      "of 100 rows with a wrong sum, it let 38 pass"
+    ],
+    "why": "There is a right answer to each of the 4,000, and somebody has already typed it. What went wrong was the comparing, not the idea. If both dates are brought into the same form first, “1 May” and “01.05.” are equal, and that is an afternoon of work. The second model forgives the date, and also 38 wrong sums in 100. A bookkeeper finds them all, and needs days for it, before every release.",
+    "cost": "An afternoon for the dates, and another one when somebody finds the next way to write a sum.",
+    "whatFlips": "If the program wrote a sentence about each invoice instead of a row, there would be nothing to compare it with.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "llm-as-a-judge",
+        "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+      },
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Checks in code are quick and cheap, and trip over right answers in another form; a model as judge has to be compared with experts; begin with 20 to 50 cases that really went wrong"
+      }
+    ]
+  }
+}

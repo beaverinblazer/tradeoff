@@ -1,0 +1,54 @@
+{
+  "id": "who-can-read-the-bank-details",
+  "unit": 16,
+  "place": 6,
+  "title": "Who can read the bank details?",
+  "story": "Six people look after our databases. They are friendly, they get up at night, and each of them can open every table. In one table are the bank details of all our couriers.\n\n“The disks are encrypted,” says Marek. That is true, and it was a lot of work. Liis asks one of the six to open the table on the big screen. It takes four seconds. There is a silence, and then one of the six says: “We’d rather not be able to do that.”\n\nEvery Friday, a program reads the table and pays the couriers.",
+  "diagram": {
+    "id": "what-we-know",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "The six should not be able to read these numbers. Who should hold the key?",
+    "choices": [
+      {
+        "id": "the-disks",
+        "text": "The disks, as today, but with a longer key"
+      },
+      {
+        "id": "the-pay-program",
+        "text": "The program that pays the couriers"
+      },
+      {
+        "id": "each-courier",
+        "text": "Each courier alone, on their own phone"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "has-to-read",
+        "text": "It has to read them every Friday, and the six never do"
+      },
+      {
+        "id": "their-account",
+        "text": "It is the courier’s account, so nobody else should be able to read it"
+      },
+      {
+        "id": "against-thieves",
+        "text": "It keeps everybody out who has no business in the data centre"
+      }
+    ],
+    "key": {
+      "answer": "the-pay-program",
+      "reason": "has-to-read",
+      "why": "The disks keep out a thief who carries one of them away. The six don’t carry anything away, they open the table, and for them the disk opens everything, with a long key as with a short one. If only the couriers had the key, far more than 100,000 phones would have to be awake on Friday morning, or nobody gets paid. So the program that pays encrypts the numbers before they go to the database, and only it can open them. The six see noise, and sleep better. We pay for it: nobody can search for half an account number any more, and the key needs a safe place, with a copy that isn’t in the same database. And against somebody who takes over the pay program itself, it doesn’t help.",
+      "runs": ["the-pay-program", "the-pay-program", "the-pay-program"]
+    }
+  },
+  "ladder": {
+    "decision": 64,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["where-the-data-may-live"]
+}

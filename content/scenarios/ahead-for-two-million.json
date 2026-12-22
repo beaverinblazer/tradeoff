@@ -1,0 +1,32 @@
+{
+  "id": "ahead-for-two-million",
+  "card": "note",
+  "note": "predictions-ahead-or-on-request",
+  "domain": "energy",
+  "text": "Each night a power company has a model work out for all its 2 million customers what they will pay at the end of the year. A guess costs 0.02 cents and takes a twentieth of a second. It needs nothing that is newer than last month. In the app, 50,000 people a day look at it.",
+  "choices": [
+    {
+      "id": "ten-euros-a-day",
+      "text": "Only when somebody looks, it would be €10 a day instead of €400"
+    },
+    {
+      "id": "night-is-cheaper",
+      "text": "At night the machines have nothing to do, so this is the cheaper way"
+    },
+    {
+      "id": "people-would-wait",
+      "text": "Made when somebody looks, people would have to wait for it"
+    }
+  ],
+  "key": {
+    "answer": "ten-euros-a-day",
+    "why": "2 million times 0.02 cents is €400 a night, and only one guess in forty is ever looked at. For the 50,000 it would be €10. A twentieth of a second nobody notices. There is a third way too: nothing here is newer than last month, so once a month would do for all, and costs €400 in thirty days. What is wrong is only every night, for everybody.",
+    "runs": ["ten-euros-a-day", "ten-euros-a-day", "ten-euros-a-day"],
+    "sources": [
+      {
+        "source": "google-static-dynamic-inference",
+        "for": "Guesses made ahead are cheap and can be checked before anybody sees them, but there is none for what is new; guesses on request work for anything, and need a quick model and more watching"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "newmodel-eight-more-are-right",
+  "card": "note",
+  "note": "when-the-model-changes",
+  "domain": "assistant",
+  "text": "A travel agency has 400 saved questions. The model in use gets 368 of them right, and the new one 376. “Eight more, so let’s change,” says a colleague. Somebody puts the answers side by side. The new one gets 38 right that were wrong before. And it gets 30 wrong that were right before, nearly all about cancelling a trip.",
+  "choices": [
+    {
+      "id": "read-the-thirty",
+      "text": "Before the change, somebody has to look at the 30"
+    },
+    {
+      "id": "eight-is-eight",
+      "text": "More are right in all, so the change is an improvement"
+    },
+    {
+      "id": "thirty-too-many",
+      "text": "A model that loses 30 answers is worse, and the change is off"
+    }
+  ],
+  "key": {
+    "answer": "read-the-thirty",
+    "why": "38 more and 30 fewer make eight, and the eight hide both. Whoever cancels a trip will now often get a wrong answer, and for a travel agency that is dear. But it is one subject. Perhaps one sentence in the instructions is enough, and then all 38 are a gain. A total says if two models differ, and only side by side do you see where.",
+    "runs": ["read-the-thirty", "read-the-thirty", "read-the-thirty"],
+    "sources": [
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Keep cases that worked before, and run them on each change, so that you see what has got worse"
+      },
+      {
+        "source": "chatgpt-behavior-changing",
+        "for": "The same hosted model, asked under the same name in March and June 2023, behaved quite differently in some tasks"
+      }
+    ]
+  }
+}

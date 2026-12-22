@@ -1,0 +1,32 @@
+{
+  "id": "watch-all-lights-are-green",
+  "card": "note",
+  "note": "watching-an-ai-at-work",
+  "domain": "video",
+  "text": "A model describes films for people who can’t see them. The team watches three things: whether an answer comes, whether it is an error, and how long it takes. On Wednesday everything is green, and it even goes faster than usual. On Friday somebody writes: “Since Wednesday every film is described in one sentence.”",
+  "choices": [
+    {
+      "id": "count-the-length",
+      "text": "Something about the answers themselves has to be counted too"
+    },
+    {
+      "id": "model-is-quicker",
+      "text": "The model has become quicker, and people have to get used to shorter texts"
+    },
+    {
+      "id": "shorter-alarm",
+      "text": "With an earlier alarm for errors, it would have been noticed on Wednesday"
+    }
+  ],
+  "key": {
+    "answer": "count-the-length",
+    "why": "There was no error: a sentence came, and it came quickly. It even came more quickly because there was less of it. All three lights look at whether the answer arrives, and none at what is in it. The average length would have shown it on Wednesday by noon. That doesn’t say if a description is good. But a number that suddenly jumps is a good reason to read ten of them.",
+    "runs": ["count-the-length", "count-the-length", "count-the-length"],
+    "sources": [
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+      }
+    ]
+  }
+}

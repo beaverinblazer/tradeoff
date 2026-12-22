@@ -1,0 +1,7 @@
+{
+  "id": "redshift-columnar-storage",
+  "title": "Amazon Redshift: Columnar storage",
+  "url": "https://docs.aws.amazon.com/redshift/latest/dg/c_columnar_storage_disk_mem_mgmnt.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "run-down-in-the-hold",
+  "card": "fork",
+  "decision": 69,
+  "domain": "logistics",
+  "text": "In the holds of ships, workers look for damaged crates. They take a photo and say in their own language what they see. A report in English must be there before the crane takes the crate, which is about two minutes later. Down there is no connection, and a shift lasts four hours. The phones belong to the firm, and all are from last year. A model that fits on them got 93 of 100 reports right. The best one that a provider offers got 99. In the evening a clerk reads every report.",
+  "reasons": [
+    {
+      "id": "better-by-six",
+      "text": "99 is better than 93, and a wrong report about a crate can be dear"
+    },
+    {
+      "id": "crates-are-private",
+      "text": "What is in the crates concerns no outsider, so the photos should stay in the firm"
+    },
+    {
+      "id": "before-the-crane",
+      "text": "The report is needed within two minutes, in a place that nothing reaches"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "before-the-crane",
+    "decidedBy": ["about two minutes later", "Down there is no connection", "are from last year"],
+    "why": "Four hours without a connection, and two minutes for a report: whatever has to be asked elsewhere comes too late, from a provider or from the firm itself. So the model has to be where the worker is. That is possible, because all phones are new enough and belong to the firm. Seven reports in a hundred are wrong, and a clerk reads them in the evening, while the crate can still be found. The better model could read them once more when the shift is over.",
+    "cost": "Six reports in a hundred that the provider’s model would have got right, and a large download to every phone.",
+    "whatFlips": "If the crates stood on deck until evening, the photos could wait for a connection, and the better model would do it.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "android-on-device-ai",
+        "for": "A model on the phone works without a connection and sends nothing out; what the phone can do sets its limits"
+      },
+      {
+        "source": "chrome-client-side-ai",
+        "for": "A model on the device keeps data local, and is smaller than one on a server; the download is large, and not every device can run it"
+      }
+    ]
+  }
+}

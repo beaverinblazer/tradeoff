@@ -1,0 +1,24 @@
+{
+  "id": "step-nine-days-and-a-comparison",
+  "card": "shift",
+  "decision": 32,
+  "domain": "stays",
+  "text": "When a host changes a holiday home, the program saves it in the database and right after that in the search. About one time in 10,000 the second one fails. That has never bothered anybody, because each night the search is filled anew, in half an hour.",
+  "option": "A",
+  "newFact": "By now it takes nine days to fill the search, since a model looks at every photo. So that isn’t done any more. Instead, a program goes through both each night, compares every home, and puts right in the search whatever differs. That takes twenty minutes.",
+  "key": {
+    "answer": "same",
+    "why": "Without the nightly filling, each mistake would stay for good, and that would be the end of this way. But the comparison does the same service: what went wrong by day is right again in the morning. It is even better in one respect, for it says how many homes differed. If one night there are 4,000 and not four, somebody hears of it.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Whoever writes to two systems can fail between the two, and then they differ. Events can come twice"
+      },
+      {
+        "source": "azure-materialized-view",
+        "for": "A copy made for certain questions can be thrown away and built anew from the original"
+      }
+    ]
+  }
+}

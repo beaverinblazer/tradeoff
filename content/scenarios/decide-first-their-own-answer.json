@@ -1,0 +1,24 @@
+{
+  "id": "decide-first-their-own-answer",
+  "decision": 66,
+  "domain": "payments",
+  "card": "shift",
+  "text": "A company lends money to small shops. A program suggests yes or no, and an employee decides. Both have the same papers. The employees go against the program in 1 case of 100.",
+  "option": "B",
+  "newFact": "Now the employees read the papers first and write down their own answer, before they see the program’s. That takes two minutes more. Since then they go against it in 9 cases of 100. A second employee agrees with them in two cases of three.",
+  "key": {
+    "answer": "more",
+    "why": "Whoever has read “no” first sees the reasons for a no. That is so with good and careful people too. With an answer of their own on paper, they have something to hold against the program, and in 9 cases of 100 they do. So the person now does what they are there for, and suggesting and deciding are two things again. Two minutes a case are the price. In one case of three they may be mistaken, and so the second look is good to have.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      },
+      {
+        "source": "flaws-of-human-oversight",
+        "for": "A review of 41 policies: the evidence suggests that people can’t do the watching that is expected of them, and that the rule gives a false sense of security"
+      }
+    ]
+  }
+}

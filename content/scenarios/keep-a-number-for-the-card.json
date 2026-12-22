@@ -1,0 +1,43 @@
+{
+  "id": "keep-a-number-for-the-card",
+  "decision": 33,
+  "domain": "payments",
+  "card": "fork",
+  "text": "A program looks for stolen cards. It compares each payment with what the same card has paid before, so it must know which payments belong together. Of 100 stolen cards it finds 62 if it knows the last 13 months, and also 62 if it knows five years. In place of the card’s number it saves another number, always the same for one card. “So there are no people in it,” says the team, “and we can keep it for good.” In a test, four purchases with shop and day were enough to find a certain person again, 9 times out of 10.",
+  "reasons": [
+    {
+      "id": "still-one-person",
+      "text": "It still follows one person, and after 13 months it is no longer of use"
+    },
+    {
+      "id": "no-people-in-it",
+      "text": "With another number in place of the card’s, no person is in it any more"
+    },
+    {
+      "id": "needs-the-past",
+      "text": "Without the past of each card, the program couldn’t find a stolen one"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "still-one-person",
+    "why": "Four purchases, and one knows whose they are. The other number hides the card and not the person. So it is personal data, and that needs an end. The program says where: older than 13 months, the purchases find not one stolen card more. To leave the person out from the start doesn’t work here, because the program compares one card with itself. It does need the past, but only 13 months of it.",
+    "cost": "A job that deletes every night, and nobody can ask any more what happened two years ago.",
+    "whatFlips": "If the program found 70 of 100 with five years, there would be a reason to talk about a longer time.",
+    "decidedBy": [
+      "also 62 if it knows five years",
+      "four purchases with shop and day were enough to find a certain person again"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 5: no more data than the purpose needs, and none for longer than it needs; a known person may be kept only as long as that"
+      },
+      {
+        "source": "anonymisation-opinion",
+        "for": "A number in place of a name doesn’t make data anonymous; totals can be, if nobody can be picked out any more"
+      }
+    ]
+  }
+}

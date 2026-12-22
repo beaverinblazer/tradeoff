@@ -1,0 +1,36 @@
+{
+  "id": "blocks-each-form-by-itself",
+  "card": "note",
+  "note": "few-large-files",
+  "domain": "public",
+  "text": "Each tax form that is sent in is put into the shared storage as a small file, 60,000 a day. A nightly report over the year gets slower and slower. The size of all forms together is modest. The report needs all of them, and forms never change.",
+  "choices": [
+    {
+      "id": "put-together-each-night",
+      "text": "Each night, put the forms of the day together into a few large files"
+    },
+    {
+      "id": "twice-the-machines",
+      "text": "Give the report twice as many machines to work on"
+    },
+    {
+      "id": "one-folder-each",
+      "text": "Put the forms into a folder for each town"
+    }
+  ],
+  "key": {
+    "answer": "put-together-each-night",
+    "why": "By autumn there are more than 15 million files, and the report opens each one. Twice the machines would halve that, until there are twice as many forms. In a few files a day, there is hardly anything left to open. It works so easily because a form never changes. A folder for each town makes the report look in more places, and it needs them all anyway.",
+    "runs": ["put-together-each-night", "put-together-each-night", "put-together-each-night"],
+    "sources": [
+      {
+        "source": "athena-optimize-data",
+        "for": "Many small files make a query slow. One larger file is read faster than many small ones with the same content"
+      },
+      {
+        "source": "hdfs-design",
+        "for": "Made for very large files and much reading in one go, not for quick answers. Files lie in blocks, usually of 128 MB, on several machines each, and one machine keeps the list of all files and blocks in its memory"
+      }
+    ]
+  }
+}

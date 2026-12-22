@@ -1,0 +1,36 @@
+{
+  "id": "land-five-of-seven",
+  "note": "where-the-data-may-live",
+  "domain": "payments",
+  "text": "A payment company draws where its customers’ data lies: seven systems. Five stand in the EU. The sixth sends mails from elsewhere, and there is a contract for that. The seventh collects error messages, elsewhere too: “No customer data, only errors.” In a sample of 500 of these, 40 say who has paid how much. Two million come in each day.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "errors-carry-names",
+      "text": "About 160,000 times a day, a name and an amount go abroad with an error"
+    },
+    {
+      "id": "a-few-by-accident",
+      "text": "A few names go abroad by accident, too few to do anything about"
+    },
+    {
+      "id": "only-the-mails",
+      "text": "Only the sixth system matters, since mails have names and addresses in them"
+    }
+  ],
+  "key": {
+    "answer": "errors-carry-names",
+    "why": "40 in 500 are 8 in 100, and 8 in 100 of two million are 160,000 a day. The system was drawn as “only errors”, because nobody puts a customer into an error on purpose. It happens by itself: the program writes down what it was just doing. So follow the data and not the names of the boxes. Here the names can be taken out before the message leaves, and then the drawing is true.",
+    "runs": ["errors-carry-names", "errors-carry-names", "errors-carry-names"],
+    "sources": [
+      {
+        "source": "edpb-transfers",
+        "for": "To let a company in another country look at data on a screen, for support for example, is a transfer too; one’s own employee on a trip isn’t"
+      },
+      {
+        "source": "gdpr",
+        "for": "Article 44: personal data may leave the EU only under the conditions of this chapter, also when it is passed on from there once more"
+      }
+    ]
+  }
+}

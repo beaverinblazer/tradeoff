@@ -1,0 +1,54 @@
+{
+  "decision": 32,
+  "setting": "The search over menus has a copy of what is in the main database.",
+  "steps": [
+    {
+      "change": "We have 500 restaurants. It takes four minutes to put all their dishes into the search, and if it knows only yesterday’s menu, that is fine.",
+      "best": "D",
+      "why": "A job each night, and the copy is right again, whatever happened by day. No program has to know that there is a copy at all. As long as four minutes are enough and a day may pass, there is nothing simpler.",
+      "youPay": "A copy that is up to a day old."
+    },
+    {
+      "change": "A new dish must now be found within a minute. If something wrong gets in, it may stay there until the next night: the nightly build is still cheap.",
+      "best": "A",
+      "why": "A minute is too short for a job that needs four. So the program that saves the dish puts it into the search as well. Now and then that will fail for one of the two. Then a dish is missing for a day, and at night everything is right again. The nightly build is what makes this way bearable.",
+      "youPay": "Two copies that can differ, and by day nobody notices."
+    },
+    {
+      "change": "Years later, building it anew takes a week. The search turns out to be wrong in many places, and nobody can say since when. By now thirty tables are copied.",
+      "best": "B",
+      "why": "What used to put everything right each night is gone. So every mistake stays, and they add up. The database itself writes a list of all its changes. A program that reads this list misses none, whoever made it, and in the order in which they happened. And nobody has to go through the code for thirty tables.",
+      "youPay": "A pipeline that has to run, and readers that see our tables as they are inside."
+    },
+    {
+      "change": "Now other teams read along. They don’t want rows, they want to know that an order was accepted. And the program that accepts it is ours.",
+      "best": "C",
+      "why": "In the list of changes stands “column 7 is now 3”. What that means, each team would have to find out, and find out again whenever we change a table. So our program saves a message together with the order, in one step: “accepted”. It can’t be missing if the order is there. And our tables can change without anybody hearing of it.",
+      "youPay": "Messages to design, and code in each place where something is accepted."
+    },
+    {
+      "change": "Another copy: the list of our 40 delivery zones, for the map that is printed once a month.",
+      "best": "D",
+      "why": "Forty rows, once a month. A pipeline that follows each change would have hardly anything to do, and would still have to be looked after. Fetch the list when the map is printed.",
+      "youPay": "A copy as old as the last printing."
+    }
+  ],
+  "sources": [
+    {
+      "source": "debezium-features",
+      "for": "Reading the database’s own log catches every change, deletions too, with little delay and without a change to the tables"
+    },
+    {
+      "source": "debezium-outbox",
+      "for": "An event saved in the same step as the data can’t disagree with it, and other services get an event instead of rows"
+    },
+    {
+      "source": "aws-transactional-outbox",
+      "for": "Whoever writes to two systems can fail between the two, and then they differ. Events can come twice"
+    },
+    {
+      "source": "postgres-materialized-views",
+      "for": "A copy that is made anew on a schedule isn’t always current, and sometimes that isn’t needed"
+    }
+  ]
+}

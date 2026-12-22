@@ -1,0 +1,32 @@
+{
+  "id": "model-the-tenth-question",
+  "card": "note",
+  "note": "how-a-language-model-answers",
+  "domain": "assistant",
+  "text": "The assistant of a furniture shop sends everything that has been said so far along with each new question. The provider is paid by the word that the model reads. A customer’s question has about 100 words, and an answer 200. Most people ask one thing. One of them asks ten.",
+  "choices": [
+    {
+      "id": "fourteen-thousand",
+      "text": "For the ten questions, the model reads about 14,500 words in all"
+    },
+    {
+      "id": "three-thousand",
+      "text": "For the ten questions, the model reads about 3,000 words in all"
+    },
+    {
+      "id": "one-thousand",
+      "text": "For the ten questions, the model reads about 1,000 words in all"
+    }
+  ],
+  "key": {
+    "answer": "fourteen-thousand",
+    "why": "For the first question it reads 100 words. For the second it reads the first question, the first answer and the new question: 400. Each time it’s 300 more, and for the tenth 2,800. Together that is 14,500, which is 145 times as much as for one question. 3,000 is what the whole conversation is long. Many providers charge less for what they have just read, but it is read all the same. So long conversations are shortened, or summed up on the way.",
+    "runs": ["fourteen-thousand", "fourteen-thousand", "fourteen-thousand"],
+    "sources": [
+      {
+        "source": "anthropic-glossary",
+        "for": "A model writes on from the text in front of it; that text is its working memory; it knows what it was trained on; and it isn’t fully repeatable, even at the setting for the least chance"
+      }
+    ]
+  }
+}

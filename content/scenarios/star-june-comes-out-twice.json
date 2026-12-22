@@ -1,0 +1,32 @@
+{
+  "id": "star-june-comes-out-twice",
+  "card": "note",
+  "note": "facts-and-what-describes-them",
+  "domain": "stays",
+  "text": "A site for holiday homes has a long table with one row for each booking. To make a report quicker, somebody has added a row at the end of each month: “all of June, €2.1 million”. The next day somebody asks for the sales of the whole year.",
+  "choices": [
+    {
+      "id": "twice-as-much",
+      "text": "It comes out about twice as high as it was"
+    },
+    {
+      "id": "a-little-quicker",
+      "text": "It comes out right, and a little quicker than before"
+    },
+    {
+      "id": "one-row-each",
+      "text": "It comes out right, since each month has a row of its own"
+    }
+  ],
+  "key": {
+    "answer": "twice-as-much",
+    "why": "Now there are two kinds of rows in one table: bookings and months. A sum over all of them counts each booking once by itself and once in its month. Nobody makes a mistake, and it is wrong all the same. Sums that were worked out beforehand are a good idea, in a table of their own.",
+    "runs": ["twice-as-much", "twice-as-much", "twice-as-much"],
+    "sources": [
+      {
+        "source": "powerbi-star-schema",
+        "for": "Long tables hold what happened, small ones describe the things involved, and the keys in a row decide how fine a question can be"
+      }
+    ]
+  }
+}

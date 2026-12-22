@@ -128,6 +128,10 @@
     {
       "decision": 79,
       "why": "That one comes first: do we need another system at all? This one asks who builds and looks after it."
+    },
+    {
+      "decision": 69,
+      "why": "That one asks the same question for a language model, which gets better every few months and is switched off on somebody else’s date."
     }
   ],
   "keepInMind": [

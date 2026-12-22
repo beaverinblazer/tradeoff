@@ -1,0 +1,18 @@
+{
+  "id": "watching-an-ai-at-work",
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "title": "Watching an AI at work",
+  "text": "When an ordinary program breaks, there is an error. When an AI goes wrong, there is a polite answer, on time. So the usual alarms stay quiet, and so do most people: they don’t complain, they go.\nThree things help. Read some answers yourself each week, drawn by chance and not those that somebody sent you. Let code count what can be counted: how long the answers are, how often it says that it doesn’t know, how often a person has to take over. And decide beforehand what people see when the model doesn’t answer at all: a form, a telephone number, a sentence that is always right.",
+  "decisions": [72, 71],
+  "sources": [
+    {
+      "source": "nist-generative-ai-profile",
+      "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+    },
+    {
+      "source": "anthropic-agent-evals",
+      "for": "What users report is rare, and mostly about bad cases; read real runs yourself"
+    }
+  ]
+}

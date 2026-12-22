@@ -1,0 +1,48 @@
+{
+  "id": "agents-heavy-goods-left",
+  "decision": 74,
+  "card": "compare",
+  "cases": [
+    {
+      "domain": "logistics",
+      "text": "Three agents plan how a ship is loaded, each of them one third. All three put the heavy goods on the left, so that the crane has room on the right. Each third is a good plan. The ship would lie on its side."
+    },
+    {
+      "domain": "documents",
+      "text": "Four agents write a handbook, two chapters each. All eight chapters read well. The same button is called “Send”, “Go” and “Deliver”, and chapter 5 is about a menu that chapter 2 has just abolished."
+    }
+  ],
+  "choices": [
+    {
+      "id": "choices-unheard",
+      "text": "Each made sensible choices that the others never heard of"
+    },
+    {
+      "id": "too-much-to-read",
+      "text": "There was more to read than fits into one memory"
+    },
+    {
+      "id": "small-slips",
+      "text": "The slips are small, and a last look would put them right in no time"
+    },
+    {
+      "id": "unclear-task",
+      "text": "They hadn’t been told clearly enough what a good result is"
+    }
+  ],
+  "key": {
+    "answer": "choices-unheard",
+    "why": "A ship and a handbook: in both, every part is fine, and the whole is not. Where the heavy goods go and what a button is called are choices, and a choice in one part binds the others. Better instructions would have helped with the heavy goods, once you know about them. The next choice is one that nobody thought of. So whatever hangs together like this goes to one agent.",
+    "runs": ["choices-unheard", "choices-unheard", "choices-unheard"],
+    "sources": [
+      {
+        "source": "why-multi-agent-fails",
+        "for": "Agents that don’t fit together are a main kind of failure"
+      },
+      {
+        "source": "cognition-multi-agents",
+        "for": "Choices that are made side by side clash"
+      }
+    ]
+  }
+}

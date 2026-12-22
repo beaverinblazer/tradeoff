@@ -1,0 +1,32 @@
+{
+  "id": "column-one-view-at-a-time",
+  "card": "note",
+  "note": "storing-by-column",
+  "domain": "video",
+  "text": "Every view of a film is written into a store by column, one by one as it happens: 3,000 a second, 40 columns each. The store can hardly keep up. On the disk there is only half a megabyte a second.",
+  "choices": [
+    {
+      "id": "collect-first",
+      "text": "Collect some minutes of views, and write them in one go"
+    },
+    {
+      "id": "fewer-machines-more-disk",
+      "text": "Take a larger disk, for this one is full of writing"
+    },
+    {
+      "id": "drop-the-index",
+      "text": "Write them by row number, so that they lie in order"
+    }
+  ],
+  "key": {
+    "answer": "collect-first",
+    "why": "The amount is tiny. But each view goes to 40 places, so there are 120,000 small writes a second. If 100,000 views are written together, each column gets one large piece. That is why such stores are filled in batches. What was written a moment ago often waits somewhere else until there is enough of it.",
+    "runs": ["collect-first", "collect-first", "collect-first"],
+    "sources": [
+      {
+        "source": "redshift-columnar-storage",
+        "for": "Stored by column, a query reads only the blocks of the columns it needs, and each column can be packed in its own way. For reading and writing whole records, rows are better"
+      }
+    ]
+  }
+}

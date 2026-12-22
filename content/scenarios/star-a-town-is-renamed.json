@@ -1,0 +1,32 @@
+{
+  "id": "star-a-town-is-renamed",
+  "card": "note",
+  "note": "facts-and-what-describes-them",
+  "domain": "energy",
+  "text": "A long table has 80 million charges, each with the number of its charger. A small table has the 9,000 chargers, each with its town and its street. On Monday it turns out that 40 chargers are listed under the wrong town.",
+  "choices": [
+    {
+      "id": "forty-rows",
+      "text": "Forty rows are changed, and old reports come out right too"
+    },
+    {
+      "id": "all-their-charges",
+      "text": "Each single charge that was ever made at one of the forty must be changed"
+    },
+    {
+      "id": "only-from-monday",
+      "text": "It can be put right only for charges from Monday on"
+    }
+  ],
+  "key": {
+    "answer": "forty-rows",
+    "why": "The town stands once for each charger, and the charges only point to it. So a correction in the small table holds for the past as well. That is just what you want for a mistake. If the forty had really moved to another town, the old charges should keep the old one, and then a charger needs two rows, each with its time.",
+    "runs": ["forty-rows", "forty-rows", "forty-rows"],
+    "sources": [
+      {
+        "source": "powerbi-star-schema",
+        "for": "Long tables hold what happened, small ones describe the things involved, and the keys in a row decide how fine a question can be"
+      }
+    ]
+  }
+}

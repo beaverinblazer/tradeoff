@@ -1,0 +1,32 @@
+{
+  "id": "grid-plus-one",
+  "card": "note",
+  "note": "mostly-empty-grids",
+  "domain": "documents",
+  "text": "A grid says which of a million words are in which of 300,000 documents, and how often. Almost all cells are zero and aren’t stored. The form in which the grid is kept can leave out zeros, and nothing else. A formula is to take the logarithm of each cell. The logarithm of zero doesn’t exist. So a first program adds 1 to every cell, and hands the grid on to a second one, which takes the logarithms.",
+  "choices": [
+    {
+      "id": "all-cells-filled",
+      "text": "What the second one gets has no zeros left, so every cell is stored"
+    },
+    {
+      "id": "only-the-filled",
+      "text": "Only the cells that are stored change, and it stays as small as it was"
+    },
+    {
+      "id": "one-more-row",
+      "text": "It grows by one row and one column"
+    }
+  ],
+  "key": {
+    "answer": "all-cells-filled",
+    "why": "300 billion cells were empty, and now there is a 1 in each. Whatever was small about this grid is gone. It is a small sum with a large effect, and it often happens by accident. In one step it would have been harmless: take the logarithm of 1 plus the value, only for the cells that are stored. For the others the result would be the logarithm of 1, and that is 0. So they stay empty.",
+    "runs": ["all-cells-filled", "all-cells-filled", "all-cells-filled"],
+    "sources": [
+      {
+        "source": "pandas-sparse",
+        "for": "Only the values that differ from one chosen value, such as “missing” or 0, are stored. In its example, 320 KB become a few hundred bytes"
+      }
+    ]
+  }
+}

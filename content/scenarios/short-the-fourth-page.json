@@ -1,0 +1,45 @@
+{
+  "id": "short-the-fourth-page",
+  "card": "price",
+  "decision": 70,
+  "domain": "clinics",
+  "text": "Before an examination, patients ask a clinic’s assistant what they may eat. It finds three pages out of 900 that fit the question, and answers from them. One patient writes: “May I have tea in the morning?” The three pages say yes, without milk. A fourth page, about people who take the patient’s medicine, says: nothing at all. It wasn’t found. The answer is friendly and clear, and names the three pages.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "can-be-changed",
+      "text": "That a page can be changed today and is right in the next answer"
+    },
+    {
+      "id": "shows-its-pages",
+      "text": "That the answer can show where it comes from"
+    },
+    {
+      "id": "knows-what-it-missed",
+      "text": "That everything which matters is in front of the model"
+    },
+    {
+      "id": "fits-many-pages",
+      "text": "That it works for 900 pages as well as for nine"
+    }
+  ],
+  "key": {
+    "answer": "knows-what-it-missed",
+    "why": "The pages can be changed, the answer names them, and 900 are no trouble. But the model knows only what was found. That a page is missing it can’t see, and so it can’t say so either. The answer sounds complete, and that is the dangerous part. Send what is known about the patient into the search, and test with questions for which the exceptions matter. And where a missed page can harm somebody, don’t let a search have the last word.",
+    "runs": ["knows-what-it-missed", "knows-what-it-missed", "knows-what-it-missed"],
+    "sources": [
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "anthropic-contextual-retrieval",
+        "for": "A small collection, of up to about 500 pages in 2024, can go along whole; a piece cut out of a document may no longer say what it is about"
+      },
+      {
+        "source": "retrieval-augmented-generation",
+        "for": "Text that is looked up made answers more factual than the model’s memory alone, and it can be kept up to date"
+      }
+    ]
+  }
+}

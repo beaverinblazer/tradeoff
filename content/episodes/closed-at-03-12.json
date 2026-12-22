@@ -1,0 +1,54 @@
+{
+  "id": "closed-at-03-12",
+  "unit": 16,
+  "place": 4,
+  "title": "Closed at 03:12",
+  "story": "At 03:12 a program closes a courier’s account. Three meals came late on one evening, two customers complained, and that made a poor score. The message says: “Your account has been closed.”\n\nAt eight the courier wants to go to work and can’t. Support looks it up, twice, and says: “The system did it.” Marek has tried to find out who the system is. It closes about sixty accounts a day in eleven countries, most of them for good reasons, as far as anybody knows. To read such a case takes twenty minutes.",
+  "diagram": {
+    "id": "what-we-know",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How should this go from now on?",
+    "choices": [
+      {
+        "id": "by-day",
+        "text": "The program closes accounts only by day, when support is there to help"
+      },
+      {
+        "id": "a-person-decides",
+        "text": "The program points at a case, and a person with the whole file decides"
+      },
+      {
+        "id": "with-reasons",
+        "text": "The program closes accounts, and tells the courier exactly why"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "ends-income",
+        "text": "It ends somebody’s income, so somebody must be able to say no"
+      },
+      {
+        "id": "awake",
+        "text": "Support has to be awake when it happens, to answer questions"
+      },
+      {
+        "id": "must-know-why",
+        "text": "Whoever loses an account has a right to know the reasons"
+      }
+    ],
+    "key": {
+      "answer": "a-person-decides",
+      "reason": "ends-income",
+      "why": "In the file one can see it at once: that evening a bridge was closed. The program knew three late meals and no bridge. By day it would have been just as wrong, only with somebody there to say sorry. The reasons should be sent in any case, but a wrong reason is still a wrong reason. So a person decides, before anything is closed. Sixty cases of twenty minutes are twenty hours a day, four people with their weekends off, for sixty incomes. An EU law on platform work asks for a human being here too (Directive 2024/2831, Article 10). The countries had to bring it into their own law by 2 December 2026. Experts do split over it. Some have shown how rarely people say no to a machine. So let’s count how often ours do. If it is never, we have only bought a slower program.",
+      "runs": ["a-person-decides", "a-person-decides", "a-person-decides"]
+    }
+  },
+  "ladder": {
+    "decision": 66,
+    "steps": [1, 2]
+  },
+  "notes": []
+}

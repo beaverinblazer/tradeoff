@@ -1942,7 +1942,7 @@ and answer keys must find a source for each one they use.
 | **B.** Look up the relevant parts for each question (retrieval) | The material is too large to send each time; it is found by a search or by asking our own database |
 | **C.** Train the model on examples (fine-tuning) | The facts are there but the style, the format or the judgement is still wrong, or a cheaper model must learn one task; and we have good examples |
 
-- **What decides:** are facts missing, or behaviour; size of the material; how often it changes; must the answer show its source; can we still train and run it when the vendor changes.
+- **What decides:** are facts missing, or behaviour; size of the material; how often it changes; must the answer show its source; may this model be trained at all, and can we still train and run it when the vendor changes.
 - **What flips it:** a collection that outgrows the prompt, or makes each request too slow or dear, moves A to B; a wish for current facts moves C to B; retrieval that keeps missing the right part of a small collection moves B to A.
 - **Easily confused with:** 57 (how the looking up is done); 77 (what it learned while working for us).
 - **Keep in mind:** they are often combined. In A and B alike, our own code must check what this person may see before it reaches the model.
@@ -1952,6 +1952,7 @@ and answer keys must find a source for each one they use.
   - [Lost in the Middle (2023)](https://arxiv.org/abs/2307.03172) (paper): models can miss facts placed in the middle of a long prompt.
   - [Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? (2024)](https://arxiv.org/abs/2405.05904) (paper): training in new facts is slow to take and raises made-up answers.
   - [OpenAI, Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) (docs): separate two problems: missing context (prompt or retrieval) and inconsistent behaviour (fine-tuning).
+  - [OpenAI, API deprecations](https://developers.openai.com/api/docs/deprecations) (docs): an offer to train can end. Customers there can no longer start training themselves since 15 December 2026, and a trained model ends with its base model. Others still offer it, [Google](https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning) among them.
 
 ### 71. Who judges whether the AI's answers are good enough to release?
 
@@ -1980,14 +1981,15 @@ and answer keys must find a source for each one they use.
 | **C.** A person approves it first | A mistake is costly and hard to see, volume is low enough to read each one, and that person has the time and the knowledge to disagree |
 
 - **What decides:** can the reader see a mistake; harm of one; can a program recognise it; volume; delay allowed; does it go to a screen, or to another system that will act on it.
-- **What flips it:** a promise the company will be held to moves A to B or C; approvals given without reading move C to B.
+- **What flips it:** a wrong answer that the company would have to pay for moves A to B or C; approvals given without reading move C to B.
 - **Easily confused with:** 66 (the person the decision is about, who may never see the answer); 71 (a test on many cases before release); 75 (what it does, not what it says).
-- **Keep in mind:** a label that says “made by AI” does not take away the company's responsibility. What goes on to another system is always checked in code.
+- **Keep in mind:** a label that says “made by AI” tells who wrote it, not whether it is right. In 2024 a Canadian tribunal made an airline pay for what its chatbot had said; the decision mentions no such label, so it does not tell what one would change. In the EU, people must be told that they are dealing with an AI, unless it is obvious. What goes on to another system is always checked in code.
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
-  - [Barry Sookman, Moffatt v. Air Canada (2024)](https://barrysookman.com/2024/02/16/moffatt-v-air-canada-a-misrepresentation-by-an-ai-chatbot/) (essay): a tribunal held an airline liable for its website chatbot's wrong statement about fares (BC Civil Resolution Tribunal; the tribunal's own page refused the fetch).
+  - [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do) (law): an airline had to pay for its website chatbot's wrong statement about fares (British Columbia, a small claim, 14 February 2024; the page opens in a browser, and refuses scripts).
   - [OWASP LLM05:2025 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) (docs): model output must be validated before it goes on to other systems.
   - [Anthropic, How we built Claude Code auto mode (2026)](https://www.anthropic.com/engineering/claude-code-auto-mode) (docs): people asked to approve many things stop looking.
+  - [EU AI Act, Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) (law): people must be told that they are dealing with an AI; [Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113) (law): that applies since 2 August 2026.
 
 ### 73. Do we fix the steps, or let the model choose them?
 
@@ -2009,18 +2011,21 @@ and answer keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** One agent | Steps depend on each other, or each change relies on earlier choices |
+| **A.** One agent | Steps depend on each other, each change relies on earlier choices, or one agent with enough time does it as well |
 | **B.** A leading agent that gives parts to helpers | The parts are independent, mostly read and report rather than change things, need much reading, and the answer is worth several times the cost |
 | **C.** One agent works, and another checks it with fresh eyes | A second look from a clean start can find real faults, the first agent can weigh what it says, and a miss is costly |
 
 - **What decides:** do the parts depend on each other; how much each part must read; value of the task against its cost; is there a standard to check against.
-- **What flips it:** helpers that make choices which don't fit together move B to A; a job too large for one agent's memory moves A to B.
+- **What flips it:** helpers that make choices which don't fit together move B to A; a job too large for one agent's memory moves A to B, above all when time is short.
 - **Easily confused with:** 73 (whether an agent is needed at all).
-- **Contested:** Everyone agrees that several agents which each change things are fragile. They split on how much the rest gains. Anthropic reports large gains for broad research, at about 15 times the tokens of a chat (2025). A 2025 study of failures finds that gains over one agent are often small.
+- **Contested:** Everyone agrees that several agents which each change things are fragile. They split on how much the rest gains. Anthropic reports large gains for broad research, at about 15 times the tokens of a chat (2025). A study of 260 set-ups finds anything from +81% to −70%, by the kind of task. Another finds that one agent does as well when it may spend the same tokens (both 2026).
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
   - [Anthropic, How we built our multi-agent research system (2025)](https://www.anthropic.com/engineering/multi-agent-research-system) (docs): helpers win on broad, parallel, high-value research; they used about 15 times the tokens of a chat (approx., 2025) and fit poorly where parts depend on each other.
-  - [Cognition, Multi-Agents: What's Actually Working (2026)](https://cognition.ai/blog/multi-agents-working) (essay): extra agents work when only one of them makes changes; a reviewer with a clean context finds real bugs.
+  - [Cognition, Multi-Agents: What's Actually Working (2026)](https://cognition.com/blog/multi-agents-working) (essay): extra agents work when only one of them makes changes; a reviewer with a clean context finds real bugs.
+  - [Kim et al.: Towards a science of scaling agent systems (2026)](https://arxiv.org/abs/2512.08296) (paper): gains for tasks that fall into independent parts, losses for plans that build up step by step.
+  - [Tran and Kiela: Single agents against several, with the same budget for thinking (2026)](https://arxiv.org/abs/2604.02460) (paper): with the same thinking tokens, one agent matches or beats several.
+  - [Claude Code: Best practices](https://code.claude.com/docs/en/best-practices) (docs): a vendor's advice to have work checked by an agent that hasn't seen how it was made.
   - [Why Do Multi-Agent LLM Systems Fail? (2025)](https://arxiv.org/abs/2503.13657) (paper): failures come from poor design, agents misaligned with each other and weak checking; gains over one agent are often small.
 
 ### 75. What may the agent do without asking a person?
@@ -2066,7 +2071,7 @@ and answer keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** Only the current conversation, shortened when it grows | Tasks are finished in one go, and starting fresh is fine |
-| **B.** Notes that it writes and reads again later | Work goes on over days, or it should learn a person's preferences |
+| **B.** Notes that it writes and reads again later | Work goes on over days, it should learn a person's preferences, or something is dear to find out again |
 | **C.** Nothing of its own: it looks up our records each time | The truth lives in a system already, such as orders or bookings, and an old note would be wrong |
 
 - **What decides:** does work outlive one conversation; is the truth already stored somewhere; who else can write to this memory; harm of an old or planted note; personal data and the duty to delete it.

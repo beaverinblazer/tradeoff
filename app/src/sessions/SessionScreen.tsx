@@ -240,6 +240,11 @@ function Result({
   last: SessionDone;
 }) {
   const weak = course.decisions.filter(({ number }) => last.weak.includes(number));
+  // The scores compare only under the same prompt; the design is the same while the content's part is.
+  const isSameGuide = 'prompt' in last && last.prompt === promptVersion(session.version);
+  const isSameDesign =
+    'prompt' in last ? last.prompt.startsWith(`${session.version}.`) : session.version === 1;
+  const designs = session.pitches.length > 0 ? 'designs' : 'design';
   return (
     <>
       <p>Saved on {dayInWords(last.day)}.</p>
@@ -247,7 +252,7 @@ function Result({
         <Scores
           scores={last.scores}
           guide={session.guide}
-          isSameGuide={last.prompt === promptVersion(session.version)}
+          isSameGuide={isSameGuide}
           isOwnReport={last.source === 'self'}
         />
       )}
@@ -268,12 +273,19 @@ function Result({
       </section>
       {session.hiddenFlaws.length > 0 && (
         <section>
-          <h2>What was wrong with the {session.pitches.length > 0 ? 'designs' : 'design'}</h2>
-          <ul>
-            {session.hiddenFlaws.map((flaw) => (
-              <li key={flaw}>{flaw}</li>
-            ))}
-          </ul>
+          <h2>What was wrong with the {designs}</h2>
+          {isSameDesign ? (
+            <ul>
+              {session.hiddenFlaws.map((flaw) => (
+                <li key={flaw}>{flaw}</li>
+              ))}
+            </ul>
+          ) : (
+            <p>
+              This session has changed since you did it. Do it again to see what is wrong with the{' '}
+              {designs} now.
+            </p>
+          )}
         </section>
       )}
     </>

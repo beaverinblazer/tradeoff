@@ -1,0 +1,7 @@
+{
+  "id": "flink-kafka-connector",
+  "title": "Apache Flink: Kafka connector",
+  "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/connectors/datastream/kafka/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

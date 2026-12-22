@@ -1,0 +1,63 @@
+{
+  "id": "keep-ten-years-for-legal-reasons",
+  "decision": 33,
+  "domain": "payments",
+  "card": "ask",
+  "text": "“We keep everything about our customers for ten years, for legal reasons,” says a company that collects the monthly fees for 900 gyms. That is all you are told.",
+  "questions": [
+    {
+      "id": "which-law",
+      "text": "Which law is it, and which details does it name?",
+      "worth": 3,
+      "why": "Often it names invoices, and somebody has made “everything” of it. For all the rest, the ten years have no ground."
+    },
+    {
+      "id": "last-needed",
+      "text": "What has anybody needed that was older than a year, and what for?",
+      "worth": 3,
+      "why": "This finds the real purpose, and with it the time. If the answer is “nothing”, that is an answer too."
+    },
+    {
+      "id": "where-copies",
+      "text": "Where else does it lie: in reports, in logs, at other firms?",
+      "worth": 2,
+      "why": "It says how much work the deleting will be. It doesn’t say what has to be deleted."
+    },
+    {
+      "id": "what-it-costs",
+      "text": "What does it cost to store all that for ten years?",
+      "worth": 1,
+      "why": "Probably little. That is why nobody has asked. It is no reason, neither for nor against."
+    },
+    {
+      "id": "how-many",
+      "text": "How many people go to these 900 gyms?",
+      "worth": 0,
+      "why": "More people, more harm if it gets out. But the question is the same for one."
+    },
+    {
+      "id": "who-said-so",
+      "text": "Who wrote down the ten years?",
+      "worth": 0,
+      "why": "They have probably left. The rule has to stand without them."
+    }
+  ],
+  "key": {
+    "why": "“For legal reasons” ends most conversations, so begin one there. A law names things: these papers, so many years. Whatever it doesn’t name needs a purpose of its own, and the last time somebody used it shows if there is one.",
+    "runs": [
+      ["which-law", "last-needed"],
+      ["which-law", "last-needed"],
+      ["last-needed", "which-law"]
+    ],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Articles 5 and 17: no more than the purpose needs and no longer, and that a legal duty to keep something comes before a wish to have it erased"
+      },
+      {
+        "source": "schufa-2023",
+        "for": "Private agencies may not keep the note of a settled bankruptcy longer than the public register does"
+      }
+    ]
+  }
+}

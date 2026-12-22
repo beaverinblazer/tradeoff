@@ -1,0 +1,36 @@
+{
+  "id": "watch-ninety-per-cent-thumbs",
+  "card": "note",
+  "note": "watching-an-ai-at-work",
+  "domain": "stays",
+  "text": "Under each answer of a hotel chain’s assistant there are two thumbs. Last month 4 guests in 100 pressed one of them, and 9 of 10 pressed the one that points up. The report says: “90% of our guests are content with the assistant.”",
+  "choices": [
+    {
+      "id": "most-said-nothing",
+      "text": "What 96 guests in 100 think, nobody knows"
+    },
+    {
+      "id": "nine-in-ten-right",
+      "text": "About nine answers in ten are right"
+    },
+    {
+      "id": "ten-in-hundred",
+      "text": "About ten guests in a hundred are unhappy"
+    }
+  ],
+  "key": {
+    "answer": "most-said-nothing",
+    "why": "90% is true for those who pressed something, and that is 4 in 100. People press when they are delighted or cross, and the others put the phone away. A thumb also tells what somebody liked, not what was right: whoever gets a wrong breakfast time in charming words may well press up. Use the thumbs to find cases worth reading, not to count.",
+    "runs": ["most-said-nothing", "most-said-nothing", "most-said-nothing"],
+    "sources": [
+      {
+        "source": "anthropic-agent-evals",
+        "for": "What users report is rare, and mostly about bad cases; read real runs yourself"
+      },
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+      }
+    ]
+  }
+}

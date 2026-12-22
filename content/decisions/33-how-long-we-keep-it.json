@@ -1,0 +1,180 @@
+{
+  "number": 33,
+  "unit": 16,
+  "area": "security-and-privacy",
+  "question": "How long do we keep personal data, and in what form?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Keep it in full for as long as a law or a contract says",
+      "winsWhen": "A law or an open contract asks for it, as with invoices.",
+      "costs": "A pile that has to be guarded for years, and a no to people who want to be erased.",
+      "givenAwayBy": [
+        "as long as the law",
+        "as long as the contract",
+        "for as long as a law",
+        "legal retention",
+        "statutory retention"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Keep it for a time that we set, then delete it or turn it into totals",
+      "winsWhen": "It is of use now, and later at most the totals are.",
+      "costs": "A job that finds every copy, and questions about the past that nobody can answer any more.",
+      "givenAwayBy": [
+        "retention period",
+        "time to live",
+        "TTL",
+        "expiry date",
+        "turn it into totals",
+        "a time that we set",
+        "delete it after",
+        "deleted after"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Don’t collect it, or take the person out before it is saved",
+      "winsWhen": "Nobody can say what it is for, or the purpose doesn’t need the person.",
+      "costs": "An idea that comes later starts without data.",
+      "givenAwayBy": [
+        "not collect",
+        "don’t collect",
+        "never collected",
+        "never saved",
+        "anonymous",
+        "anonymised",
+        "anonymized",
+        "data minimisation"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "If somebody breaks in",
+      "values": {
+        "A": "Everything of many years is there",
+        "B": "What came in lately is there",
+        "C": "There is nothing to find"
+      }
+    },
+    {
+      "name": "A question about the past",
+      "values": {
+        "A": "Answered, down to the last detail",
+        "B": "Answered with totals, or not at all",
+        "C": "Not answered"
+      }
+    },
+    {
+      "name": "“Please erase me”",
+      "values": {
+        "A": "No, and we have to say why",
+        "B": "Yes, in every copy",
+        "C": "There is nothing to erase"
+      }
+    },
+    {
+      "name": "The work",
+      "values": {
+        "A": "Guarding it, and noticing when the time is up",
+        "B": "A job that runs every night and is checked",
+        "C": "A harder talk at the beginning"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "It lies there long after the law has stopped asking",
+        "B": "The job has missed one copy",
+        "C": "A new idea needs last year’s data"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What is it for? Whoever asks for it should be able to say so in one sentence.",
+    "Does a law or an open contract ask for it, and for which part of it?",
+    "When was it last of use, and to whom?",
+    "What would it do to people if strangers had it?",
+    "Do we know every place where a copy lies?"
+  ],
+  "whatFlips": [
+    "If a law begins to ask for it, a time that we set gives way to the time in the law, for just the part that the law names.",
+    "If nobody can name a use any more, stop collecting it. “It may be useful one day” is not a use.",
+    "If the purpose needs only the number of people, or how loud it was, take the person out before saving.",
+    "If the last case that needed it came after three months, a year is too long, whatever the disk costs."
+  ],
+  "confusedWith": [
+    {
+      "decision": 12,
+      "why": "That one asks if the program needs its own past. This one asks how long the past of a person may lie there."
+    },
+    {
+      "decision": 20,
+      "why": "If data is split by date, deleting a whole month is easy. That is a help for the job, and no reason to keep or delete anything."
+    },
+    {
+      "decision": 64,
+      "why": "That one asks who can read what is there. What isn’t there needs no key."
+    },
+    {
+      "decision": 65,
+      "why": "That one is about a new use. A new use doesn’t make the old time longer."
+    },
+    {
+      "decision": 77,
+      "why": "That one asks what an agent should note for its next task, and where. If a note is about a person, this one says how long it may stay."
+    }
+  ],
+  "keepInMind": [
+    "Write three things beside every field: what it is for, until when, and who sees to it.",
+    "A number in place of a name is a protection, and still data about a person.",
+    "Copies are in logs, in exports, in test systems and at other firms too. The time holds for all of them.",
+    "In the EU this rests on the data protection regulation, the GDPR. It is in force, and in December 2026 Parliament had not yet decided on a reform of it. Elsewhere other laws hold.",
+    "This page is about the design. What a law asks for in your case is a question for somebody who knows that law."
+  ],
+  "lens": {
+    "questions": [
+      "What is this field for, and who used it last month?",
+      "Which law says ten years, and which fields does it name?",
+      "How do you know that the job has found every copy?",
+      "What would you miss if you deleted everything that is older than a year?"
+    ],
+    "warningSigns": [
+      "“For legal reasons”, and nobody can name the law.",
+      "A date after which it is deleted, and no job that does it.",
+      "A form that asks for more than anybody reads.",
+      "The name has been replaced by a number, and so “it isn’t personal any more”."
+    ],
+    "strongAnswer": "“We keep the messages for six months, because damage is nearly always reported within three. The invoices we keep for seven years, since the law asks for them, and only them. We don’t ask for the birth date: nothing we do needs it. Each night a job deletes what is due, in five places, and on Monday somebody reads its report.”"
+  },
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "gdpr",
+      "for": "Articles 5 and 17: no more than the purpose needs and no longer, and that a legal duty to keep something comes before a wish to have it erased"
+    },
+    {
+      "source": "anonymisation-opinion",
+      "for": "A number in place of a name doesn’t make data anonymous; totals can be, if nobody can be picked out any more"
+    },
+    {
+      "source": "conseil-etat-warehouse",
+      "for": "To keep every figure about every worker for 31 days, without showing that each is needed so long, broke the rule of keeping only what is necessary"
+    },
+    {
+      "source": "schufa-2023",
+      "for": "Private agencies may not keep the note of a settled bankruptcy longer than the public register does"
+    },
+    {
+      "source": "estonia-accounting-act",
+      "for": "§ 12: invoices are kept for seven years from the end of the financial year; in force in December 2026"
+    },
+    {
+      "source": "eu-platform-ranking-parliament",
+      "for": "In December 2026, the reform that would change the GDPR too was still waiting for a decision of Parliament’s committees"
+    }
+  ],
+  "ddia": [1, 14]
+}

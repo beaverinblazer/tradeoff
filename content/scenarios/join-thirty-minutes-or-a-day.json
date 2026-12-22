@@ -1,0 +1,32 @@
+{
+  "id": "join-thirty-minutes-or-a-day",
+  "card": "note",
+  "note": "which-price-does-the-order-meet",
+  "domain": "stays",
+  "text": "A site wants to know which searches lead to a booking. A program remembers each search until its booking comes, for half an hour at most. There are 2,000 searches a second, 1 KB each. “Some guests sleep on it,” says a colleague. “Let’s make it two days.”",
+  "choices": [
+    {
+      "id": "about-350-gb",
+      "text": "The program then has to remember about 350 GB, and not 4"
+    },
+    {
+      "id": "a-little-more",
+      "text": "The program then has to remember a little more, since most book at once"
+    },
+    {
+      "id": "only-the-booked",
+      "text": "The program only has to remember the searches that were booked"
+    }
+  ],
+  "key": {
+    "answer": "about-350-gb",
+    "why": "Half an hour is 1,800 seconds: 3.6 million searches, 3.6 GB. Two days are 96 times as long: about 350 GB. It remembers all of them, also those that never lead to anything, for it can’t know that beforehand. That may be worth it. But it is a price that somebody should have named before the program runs out of memory at night.",
+    "runs": ["about-350-gb", "about-350-gb", "about-350-gb"],
+    "sources": [
+      {
+        "source": "flink-joins",
+        "for": "A join by the time of the event takes the value that was valid then, one by the present takes the newest. If two streams are joined without a limit in time, both sides have to be remembered for ever"
+      }
+    ]
+  }
+}
