@@ -60,6 +60,8 @@ a:focus-visible {
   max-width: var(--measure);
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);
+  /* An installed app reaches under the phone's home bar. */
+  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
 }
 
 /* It takes the focus when the screen changes, which needs no ring. */

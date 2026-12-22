@@ -1,7 +1,7 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/preact';
+import { act, cleanup, render, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { Content } from './content.ts';
-import { CourseGate } from './CourseGate.tsx';
+import { CourseGate, SLOW_AFTER } from './CourseGate.tsx';
 import { fixtureContent } from './fixture.ts';
 
 afterEach(() => {
@@ -25,6 +25,17 @@ describe('a screen that needs the course', () => {
     show(Promise.resolve(fixtureContent()));
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Today');
     await says(/^\d+ episodes$/);
+  });
+
+  it('says that it is loading, and after a while that a slow connection needs longer', () => {
+    vi.useFakeTimers();
+    show(new Promise(() => undefined));
+    expect(screen.getByRole('status').textContent).toBe('Loading the course…');
+    void act(() => {
+      vi.advanceTimersByTime(SLOW_AFTER);
+    });
+    expect(screen.getByRole('status').textContent).toMatch(/slow connection.*downloaded once/);
+    vi.useRealTimers();
   });
 
   it('says plainly that there is nothing yet when the course is empty', async () => {

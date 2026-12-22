@@ -1,4 +1,5 @@
 import type { ComponentChildren } from 'preact';
+import { ReloadButton } from '../offline/ReloadButton.tsx';
 import { sizeOf } from './log.ts';
 import type { ProgressStore } from './store.ts';
 import { useProgress } from './useProgress.ts';
@@ -38,15 +39,7 @@ export function Notices({ store, onBackup }: { store: ProgressStore; onBackup: b
             <p class="actions">
               {losesOnReload && !onBackup && <BackUpLink />}
               {problem === 'newer' ? (
-                <button
-                  type="button"
-                  class="button"
-                  onClick={() => {
-                    location.reload();
-                  }}
-                >
-                  Reload
-                </button>
+                <ReloadButton text="Reload" />
               ) : (
                 <button
                   type="button"
