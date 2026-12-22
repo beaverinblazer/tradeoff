@@ -3,18 +3,18 @@
   "card": "messy",
   "decision": 20,
   "domain": "documents",
-  "text": "5,000 firms write documents in one program, on 20 machines. A list says which firm lives on which machine, and a firm can be moved in a night. A machine takes 2,500 changes a second. The largest firm makes 900, and after a merger in May it will make 1,800. A machine for this firm alone would cost €1,900 a month and be a quarter idle. Whenever somebody opens a document, the program checks the rights of all folders above it, eleven on average. In that firm this happens 6,000 times a second.",
+  "text": "5,000 firms write documents in one program, on 20 machines. Each firm lies on one of them, and can be moved in a night. A machine takes 2,500 changes a second. The largest firm makes 900, and after a merger in May it will make 1,800. A machine for this firm alone would cost €1,900 a month. Divided by department over the 20, which have room for it, the firm would need none. But whoever opens a document needs the rights of the eleven folders above it, 6,000 times a second in that firm, and these would lie on several machines. For that the program would need four more servers, at €400 a month each, and two people would work on it for a month, €16,000.",
   "constraints": [
-    "a firm can be moved in a night",
     "A machine takes 2,500 changes a second",
-    "after a merger in May it will make 1,800",
-    "the rights of all folders above it, eleven on average"
+    "A machine for this firm alone would cost €1,900 a month",
+    "the rights of the eleven folders above it",
+    "four more servers, at €400 a month each"
   ],
   "key": {
     "answer": "A",
-    "why": "The firm is large, and yet it fits: 1,800 changes on a machine that takes 2,500. So it moves to a machine of its own and stays in one piece. If it were divided further, each opened document would look for its eleven folders on several machines, 6,000 times a second, to save a machine for €1,900. A quarter of idle room is no waste here. It is what the firm can still grow into.",
+    "why": "1,800 changes fit on a machine that takes 2,500, so the firm can stay in one piece, for €1,900 a month. To divide it saves that machine and needs servers for €1,600. The €300 in between pay for €16,000 of work after more than four years. Until then the firm would have a more complicated home, and every opened document would wait for several machines. A quarter of the new machine is idle, and that is no waste. It is what the firm can still grow into.",
     "cost": "€1,900 a month. And at the next merger the same question comes back, with less room.",
-    "whatFlips": "If the firm made 3,000 changes a second after the merger, no machine could hold it, and it would have to be divided by department.",
+    "whatFlips": "If the firm made 3,000 changes a second after the merger, none of these machines could hold it, and it would have to be divided by department.",
     "runs": ["A", "A", "A"],
     "sources": [
       {

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 60,
   "domain": "clinics",
-  "text": "120 clinics use one program, and the rows of all of them lie side by side. About twice a month a clinic imports a wrong file and has to go back to the hour before. Two people then restore a backup of everything next to the live data and pick out what belongs to that clinic. It takes them two days and costs us €2,000. Meanwhile the clinic works on paper, and we pay it €3,000 for each day. To keep all 120 apart would cost €50 a month for each clinic. New columns are added by a script, whether to one place or to many.",
+  "text": "120 clinics use one program, and the rows of all of them lie side by side. About twice a month one clinic has to go back to the hour before, each time for another reason: a wrong file, a wrong button, once a cat on the keyboard. Two people then restore a backup of everything next to the live data and pick out what belongs to that clinic. That takes them two days and costs the company €2,000. Meanwhile the clinic works on paper, and is paid €3,000 for each day. To keep the data of all 120 apart would cost €50 a month for each clinic, and with programs of their own €200. New columns are added by a script, whether to one place or to many.",
   "reasons": [
     {
       "id": "one-goes-back",
@@ -21,12 +21,12 @@
   "key": {
     "answer": "B",
     "reason": "one-goes-back",
-    "why": "Count only the work, and staying together is cheaper: €4,000 a month against €6,000. But the clinic’s two days on paper cost €6,000 each time, and that makes €16,000. If each clinic has a database, one of them goes back an hour, in minutes, and nobody else notices. The script does the rest. A whole system for each would do that as well, but nothing here asks for programs of their own.",
+    "why": "Count only the work, and staying together is cheaper: €4,000 a month against €6,000. But the clinic’s two days on paper cost €6,000 each time, and that makes €16,000. If each clinic has a database, one of them goes back an hour, in minutes, and nobody else notices. The script does the rest. A whole system for each would do that as well, for €24,000, and nothing here asks for programs of their own.",
     "cost": "€6,000 a month, and 120 databases in which every new column has to arrive.",
     "whatFlips": "If a clinic had to go back once a year and not twice a month, two days by hand would be the cheaper way.",
     "decidedBy": [
       "has to go back to the hour before",
-      "we pay it €3,000 for each day",
+      "is paid €3,000 for each day",
       "€50 a month for each clinic"
     ],
     "runs": ["B", "B", "B"],

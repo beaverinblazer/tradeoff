@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 19,
   "domain": "payments",
-  "text": "For its own technicians, a payment company writes down each step of every payment. That makes 9,000 of the 12,000 changes a second in its database, and the machine takes 14,000. Payments grow by a tenth a year. A machine for 28,000 would cost €7,000 a month more, and no line of code would change. A second machine like the present one costs €2,500 a month. Two people would then need two months, €32,000, for three reports that show steps and payments side by side.",
+  "text": "For its own technicians, a payment company writes down each step of every payment. That makes 9,000 of the 12,000 changes a second in its database, and the machine takes 12,500. Payments grow by a tenth a year. A machine for 25,000 would cost €7,000 a month more, and no line of code would change. A second machine like the present one costs €2,500 a month. Two people would then need two months, €32,000, for three reports that show steps and payments side by side.",
   "reasons": [
     {
       "id": "three-in-four",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "B",
     "reason": "three-in-four",
-    "why": "The larger machine costs €4,500 a month more than a second one. After about seven months that has eaten up the €32,000, and payments grow so slowly that either way lasts for years. With the steps gone, the payments have 3,000 changes a second and lots of room. The steps have 9,000 on a machine for 14,000, which is enough for more than four years. To cut up everything by shop would move the payments as well, and they were never the trouble.",
+    "why": "In five months the machine is full, and the move takes two, so something has to happen now. The larger machine costs €4,500 a month more than a second one, and after about seven months that has eaten up the €32,000. With the steps gone, the payments have 3,000 changes a second and lots of room. The steps have 9,000 on a machine for 12,500, which is enough for more than three years. To cut up everything by shop would move the payments as well, and they were never the trouble.",
     "cost": "Two months of work, and a payment and its step are no longer saved in one go. One can be there without the other.",
     "whatFlips": "If a hundred reports needed both instead of three, the larger machine would be the cheaper way.",
     "decidedBy": [

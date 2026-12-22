@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 19,
   "domain": "video",
-  "text": "A video site keeps its films, comments and accounts in one database. In the evening its machine is 95% busy with 22,000 questions a second. The 300 changes alone would keep it 4% busy. The questions are as quick as they will get, and hardly two are alike. Most of them fetch a film together with its comments, in one go. A comment may turn up ten seconds late. Every question names one film. A new machine costs €1,500 a month, whatever it is used for.",
+  "text": "A video site keeps its films, comments and accounts in one database. In the evening its machine is 95% busy with 22,000 questions a second. The 300 changes alone would keep it 4% busy. The questions are as quick as they will get, and hardly two are alike. Most of them fetch a film together with its comments, in one go. A comment may turn up ten seconds late. Every question names one film. To divide all tables by film would keep four people busy for five months. A new machine costs €1,500 a month, whatever it is used for.",
   "reasons": [
     {
       "id": "only-reading",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "A",
     "reason": "only-reading",
-    "why": "What fills this machine is people who read. Three copies of the database, for €4,500 a month, share 22,000 questions with the main one, and each of the four is then about a quarter busy. Dividing everything by film would work too, for each question names its film. But it means moving every table and changing every question, to spare a machine 300 changes that it hardly notices. And with the comments elsewhere, most pages would have to ask twice.",
+    "why": "What fills this machine is people who read. Three copies of the database, for €4,500 a month, share 22,000 questions with the main one, and each of the four is then about a quarter busy. Dividing everything by film would work too, for each question names its film. But it keeps four people busy for five months, to spare a machine 300 changes that it hardly notices. And with the comments elsewhere, most pages would have to ask twice.",
     "cost": "Three more machines, and now and then a comment that takes some seconds to appear.",
     "whatFlips": "If the changes alone kept the machine busy, copies would not help, because each copy has to do all of them.",
     "decidedBy": [

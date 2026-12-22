@@ -9,9 +9,9 @@
       "youPay": "A question about all restaurants has to ask every machine."
     },
     {
-      "change": "A chain of restaurants now makes a fifth of all orders under one account, more than one machine can take.",
+      "change": "A chain of restaurants now makes a fifth of all orders under one account, more than one of these machines can take. They are all alike, so that any spare can take the place of any other.",
       "best": "D",
-      "why": "A machine of its own is not enough for this chain, so its orders are divided once more, by place: first the chain, then the place. For everybody else nothing changes. To scatter all orders by chance would help against the one, and take the quick lists away from all the others.",
+      "why": "Another machine like these is not enough for this chain. A larger one would need a spare of its size as well, for a single customer. So its orders are divided once more, by place: first the chain, then the place. For everybody else nothing changes. To scatter all orders by chance would help against the one, and take the quick lists away from all the others.",
       "youPay": "Whoever wants to see the whole chain has to gather its parts."
     },
     {

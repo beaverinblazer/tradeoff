@@ -1,11 +1,11 @@
 {
-  "id": "by-nine-bored-machines",
+  "id": "by-three-hours-of-the-day",
   "card": "compare",
   "decision": 20,
   "cases": [
     {
       "domain": "payments",
-      "text": "A company keeps its payments on ten machines. The first has numbers up to 100 million, the second those up to 200 million, and so on. The last one has been added in March. It is hot, and the other nine have nothing to do."
+      "text": "A company keeps its payments on six machines. The first has numbers up to 100 million, the second those up to 200 million, and so on. The last one was added in March. It is at its limit every day, and the other five are as quiet as a library."
     },
     {
       "domain": "video",

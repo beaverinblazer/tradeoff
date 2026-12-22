@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "sent-on",
-    "why": "A program may be wrong about the place, as long as the machine isn’t. Machine 3 knows that it no longer has the part, so it answers with an address and not with a number. That costs one more trip, once. To tell every program before each move would take long, and one of them is always asleep.",
+    "why": "A program may be wrong about the place, as long as the machine isn’t. In Redis Cluster, for one, machine 3 knows that it no longer has the part, and it answers with an address and not with a number. That costs one more trip, once. To tell every program before each move would take long, and one of them is always asleep.",
     "runs": ["sent-on", "sent-on", "sent-on"],
     "sources": [
       {

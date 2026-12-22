@@ -1,0 +1,44 @@
+{
+  "id": "split-stars-and-balances",
+  "card": "compare",
+  "decision": 19,
+  "cases": [
+    {
+      "domain": "video",
+      "text": "Viewers give films their stars, and that makes eight in ten of all changes in the database. Every list of films is sorted by these stars, and shows them beside the title."
+    },
+    {
+      "domain": "payments",
+      "text": "Most of the writing is the balance of each shop. It is changed in the same step as the payment itself: either both are saved, or neither."
+    }
+  ],
+  "choices": [
+    {
+      "id": "needed-together",
+      "text": "One table does most of the writing, and the rest needs it all the time"
+    },
+    {
+      "id": "could-move-out",
+      "text": "One table does most of the writing, so it could move out and hardly anybody would notice"
+    },
+    {
+      "id": "read-too-often",
+      "text": "The same rows are read again and again, and copies could take that over"
+    },
+    {
+      "id": "half-a-step",
+      "text": "If only half of a change were saved, a sum of money would be wrong"
+    }
+  ],
+  "key": {
+    "answer": "needed-together",
+    "why": "Both look like the plain case for a database of its own: one table makes most of the changes. But look at who needs it. Every list of films would have to ask two databases, and sort the answers of one by those of the other. And a balance that lives elsewhere can no longer change in one step with its payment. A table moves out easily only if the rest hardly ever asks for it.",
+    "runs": ["needed-together", "needed-together", "needed-together"],
+    "sources": [
+      {
+        "source": "azure-data-partitioning",
+        "for": "Keep together what is read together; changes that cover several parts can’t rely on one transaction"
+      }
+    ]
+  }
+}

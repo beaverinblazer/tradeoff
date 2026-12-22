@@ -10,7 +10,7 @@
   },
   "exercise": {
     "kind": "outage",
-    "symptoms": "Atlassian, 5 April 2022. More than 200,000 customers plan their work and write their documents with the company’s programs. On a Tuesday morning, 775 of them can’t get to anything any more, one after the other, within 23 minutes. For everybody else all is well, also for those whose data lies on the same machines. No alarm goes off. The first to report it is a customer. The cause is found the same morning, and still the last of the 775 have to wait until 18 April. What happened?",
+    "symptoms": "Atlassian, 5 April 2022. More than 200,000 customers plan their work and write their documents with the company’s programs. On a Tuesday morning, 775 of them can’t get to anything any more, one after the other, within 23 minutes. For everybody else all is well, also for those whose data lies on the same machines. No alarm goes off. Their data is gone, the backups can be read, and nobody from outside has been in the systems. The first to report it is a customer. The cause is found the same morning, and still the last of the 775 have to wait until 18 April. What happened?",
     "choices": [
       {
         "id": "wrong-numbers",
@@ -31,7 +31,7 @@
     ],
     "key": {
       "answer": "wrong-numbers",
-      "why": "The script had been read by a second person, and it had worked on 30 sites. But then the list held the numbers of whole sites, not of the small app, and the program that deletes takes both, without asking. For the watching machines it was ordinary work, so they kept quiet. It was no attack, and the backups were good: hardly anybody lost more than five minutes. Why two weeks, then? The data of one customer lay among that of many others, in many stores. To turn a whole store back was practised, and so was one customer. Hundreds at once were not. The first way had about 70 steps for each batch."
+      "why": "The script had been read by a second person, and it had worked on 30 sites. But then the list held the numbers of whole sites, not of the small app, and the program that deletes takes both, without asking. For the watching machines it was ordinary work, so they kept quiet. It was no attack, and the backups were good: for all but 57, no more than five minutes were missing. Why two weeks, then? The data of one customer lay among that of many others, in many stores. To turn a whole store back was practised, and so was one customer. Hundreds at once were not. The first way had about 70 steps for each batch."
     },
     "postmortem": "atlassian-2022"
   },

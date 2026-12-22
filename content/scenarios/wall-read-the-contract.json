@@ -3,15 +3,15 @@
   "card": "fork",
   "decision": 60,
   "domain": "payments",
-  "text": "800 shops use a payment program, and their rows lie side by side. Now a bank wants to join, with a contract of sixty pages. Page 41 has the three demands: no other customer’s data lies in the same store, the bank holds the key to that store, and it can be put back to any minute of the last month. The bank will pay €14,000 a month. “For that we’ll build it the whole program a second time,” says the sales team. That costs €9,000 a month. A second store costs €700.",
+  "text": "800 shops use a payment program, and their rows lie side by side. Now a bank wants to join, for €14,000 a month, with a contract of sixty pages. Page 41: no other customer’s data lies in the same store, the bank holds the key to that store, and it can be put back to any minute of the last month. Page 44: for each hour in which a payment takes longer than two seconds, the bank gets €5,000 back. Last year there were three such hours, on the shops’ busiest Saturdays. A second store costs €700 a month. To run the whole program a second time costs €9,000.",
   "reasons": [
     {
       "id": "only-the-store",
-      "text": "All three demands are about the store, and none about the program"
+      "text": "Page 41 is about the store alone, and page 44 costs less than a second program"
     },
     {
       "id": "pays-for-it",
-      "text": "The bank pays more than a second program costs"
+      "text": "The shops’ busy Saturdays must not slow down the bank"
     },
     {
       "id": "one-in-801",
@@ -21,12 +21,13 @@
   "key": {
     "answer": "B",
     "reason": "only-the-store",
-    "why": "€14,000 pays for either. But read page 41 once more: a store without strangers, a key, and a way back. A database for the bank has all three, for €700. A second program would add nothing that the bank has asked for, and it would need each repair and each new version twice, for years. That the bank can pay for it doesn’t mean that anybody needs it.",
-    "cost": "€700 a month, and every new column has to be added in two places.",
-    "whatFlips": "If page 42 said that no other customer may use the same servers or the same program, a second system would be the only way.",
+    "why": "Page 41 asks for a store without strangers, a key, and a way back. A database for the bank has all three, for €700 a month. Page 44 is about the program, and there a second one would help. But it costs almost €100,000 a year more, and three slow hours cost €15,000. It would also need each repair and each new version twice, for years. So give the bank a store, pay for the bad Saturdays, and see that there are fewer of them.",
+    "cost": "€700 a month, about €15,000 a year for slow hours, and every new column has to be added in two places.",
+    "whatFlips": "With twenty slow hours a year, the bank would get €100,000 back, and a second system would be as cheap.",
     "decidedBy": [
       "no other customer’s data lies in the same store",
-      "the bank holds the key to that store"
+      "the bank gets €5,000 back",
+      "To run the whole program a second time costs €9,000"
     ],
     "runs": ["B", "B", "B"],
     "sources": [

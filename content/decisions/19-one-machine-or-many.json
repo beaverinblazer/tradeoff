@@ -93,7 +93,7 @@
     }
   ],
   "whatDecides": [
-    "Is it reading or writing that fills the machine?",
+    "Is it reading or writing that fills the machine, or old rows that could move out?",
     "In how many months is the largest sensible machine full, and how long does the move take?",
     "Does one table cause most of it, and would that table alone fit a machine for years?",
     "Does nearly every request need the data of one customer only?"

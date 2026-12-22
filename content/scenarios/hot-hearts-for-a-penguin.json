@@ -3,24 +3,24 @@
   "id": "hot-hearts-for-a-penguin",
   "note": "one-record-everybody-changes",
   "domain": "video",
-  "text": "A penguin falls off a rock, and the film gets 1,500 hearts a second. One row can be changed about 200 times a second. The page with the film is opened 6,000 times a second and shows the number of hearts. It may be some seconds old. The team divides the counter into ten.",
+  "text": "A penguin falls off a rock, and the film gets 1,500 hearts a second. One row can be changed about 200 times a second. The page with the film is opened 6,000 times a second and shows the number of hearts. It may be some seconds old. The team divides the counter into eight.",
   "choices": [
     {
       "id": "sum-now-and-then",
-      "text": "The hearts fit now, and one program should add up the ten once a second"
+      "text": "The hearts fit now, and one program should add up the eight once a second"
     },
     {
       "id": "each-page-adds",
-      "text": "The hearts fit now, and each page can add up the ten by itself at no great cost"
+      "text": "The hearts fit now, and each page can add up the eight by itself at no great cost"
     },
     {
       "id": "still-too-many",
-      "text": "Ten are not enough, since each of them still gets 1,500 changes"
+      "text": "Eight are not enough, since each of them still gets 1,500 changes"
     }
   ],
   "key": {
     "answer": "sum-now-and-then",
-    "why": "Each of the ten gets 150 changes a second, and it can take 200. So the writing is solved, and the price has moved to the reading. If every page adds up ten counters, that makes 60,000 reads a second, for a number that may be some seconds old. One program that does it once a second needs ten.",
+    "why": "Each of the eight gets about 190 changes a second, and it can take 200. So the writing just fits, and the price has moved to the reading. If every page adds up eight counters, that makes 48,000 reads a second, for a number that may be some seconds old. One program that does it once a second needs eight.",
     "runs": ["sum-now-and-then", "sum-now-and-then", "sum-now-and-then"],
     "sources": [
       {

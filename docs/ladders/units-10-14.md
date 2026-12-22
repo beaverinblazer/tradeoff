@@ -185,7 +185,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Orders: nearly every request is about one restaurant, and none is huge | **A** customer | A question across restaurants asks every shard | Citus: choosing the column |
-| 2 | One chain now makes a fifth of all orders, too much for one shard | **D** combined key, the chain split further | Reading that chain means gathering its parts | DynamoDB: write sharding |
+| 2 | One chain now makes a fifth of all orders, too much for one of our shards, which are all alike | **D** combined key, the chain split further | Reading that chain means gathering its parts | DynamoDB: write sharding |
 | 3 | Receipts: each is read alone, by its id | **B** hashed id | No reading of neighbours | [MongoDB: hashed sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/) |
 | 4 | A price list by name of dish: read in stretches, from “pizza a” to “pizza z”, and new names land everywhere | **C** range | Some stretches get busy and must be split again | Bigtable: schema design |
 | 5 | The events of each order, read in the order in which they happened. Sorted by time alone, all new ones would land in one place | ↩ **D** combined key: hash the order, sort by time | No stretch of time across all orders | Bigtable: schema design |

@@ -257,7 +257,7 @@ The northern orders will be spread over sixteen machines. The pages that read mo
 
 ### 13.4 A fifth of everything
 
-The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing. Each of them takes 2,000 writes a second.
+The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing. Each of them takes 2,000 writes a second. They are all alike, so that any spare can take the place of any other.
 
 - **Ladder:** 20, steps 2–5
 - **Exercise (fork):** What do we do with this one customer: split its orders once more, by place; give it a machine of its own, like the others; or spread everybody's orders by chance? *Answer:* split its orders once more. *Reason:* a fifth of 14,000 writes a second is more than one machine takes, and the other customers are fine as they are.
