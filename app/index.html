@@ -7,14 +7,30 @@
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
     <meta name="description" content="Learn system design as trade-offs: when and why to choose one design over another.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tradeoff">
+    <meta property="og:title" content="Tradeoff: learn system design as trade-offs">
+    <meta property="og:description" content="A free course in your browser: when and why to choose one design over another, in 15 to 20 minutes a day.">
     <meta name="version" content="dev">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
     <title>Tradeoff</title>
+    <style>
+      /* Here, not in the app's stylesheet, for that may be what does not load. */
+      .late { visibility: hidden; animation: come 0s 8s forwards; }
+      @keyframes come { to { visibility: visible; } }
+    </style>
+    <noscript><style>.waiting { display: none; }</style></noscript>
   </head>
   <body>
-    <div id="app"><p>Loading Tradeoff…</p></div>
+    <div id="app">
+      <div class="waiting">
+        <p>Loading Tradeoff…</p>
+        <p class="late">This takes longer than it should. Check your connection, then <a href="/">load it again</a>.</p>
+      </div>
+      <noscript><p>Tradeoff needs JavaScript, and this browser has it turned off. Turn it on for this site, then <a href="/">load it again</a>.</p></noscript>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
