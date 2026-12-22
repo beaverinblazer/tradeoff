@@ -16,7 +16,7 @@ export const Course = z
     /** Scenarios kept for the tests in week 0 and after the capstone. */
     tests: z.strictObject({ weekZero: z.array(Slug), final: z.array(Slug) }),
   })
-  .superRefine(({ units, domains }, ctx) => {
+  .superRefine(({ units, domains, tests }, ctx) => {
     if (units.some((unit, i) => unit.number !== i + 1)) {
       ctx.addIssue({
         code: 'custom',
@@ -30,6 +30,11 @@ export const Course = z
         path: ['units'],
         message: 'the last unit, and only the last, must be the closing unit',
       });
+    }
+    for (const test of ['weekZero', 'final'] as const) {
+      for (const id of repeated(tests[test])) {
+        ctx.addIssue({ code: 'custom', path: ['tests', test], message: `"${id}" is listed twice` });
+      }
     }
     for (const id of repeated(domains.map((domain) => domain.id))) {
       ctx.addIssue({ code: 'custom', path: ['domains'], message: `"${id}" is listed twice` });

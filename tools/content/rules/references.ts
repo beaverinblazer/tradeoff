@@ -19,40 +19,53 @@ function targets({ course, items }: Content): Record<Target['kind'], Set<number 
 const named = ({ kind, id }: Target) =>
   kind === 'ladder' ? `ladder of decision ${id}` : `${kind} "${id}"`;
 
+/** An answer, with its place. */
+type Placed = [at: string, answer: string];
+
+/** Every answer a key names. */
+const answersOf = (key: { answer: string; accepted: { answer: string }[]; runs: string[] }) => [
+  ['key.answer', key.answer] as Placed,
+  ...key.accepted.map(({ answer }, i): Placed => [`key.accepted[${i}].answer`, answer]),
+  ...key.runs.map((run, i): Placed => [`key.runs[${i}]`, run]),
+];
+
 /** An option named by a ladder or a scenario must be one its decision has. */
 function unknownOptions({ items }: Content): Problem[] {
   const options = new Map(
     items.decisions.map(({ value }) => [value.number, value.options.map((o) => o.id as string)]),
   );
-  const check = (file: string, decision: number, at: string, ids: readonly string[]) =>
-    [...new Set(ids)]
-      .filter((id) => options.has(decision) && !options.get(decision)?.includes(id))
-      .map((id) => problem(file, at, `decision ${decision} has no option ${id}`));
+  const check = (file: string, decision: number, named: readonly Placed[]) =>
+    named
+      .filter(([, id]) => options.has(decision) && !options.get(decision)?.includes(id))
+      .map(([at, id]) => problem(file, at, `decision ${decision} has no option ${id}`));
 
   return [
     ...items.ladders.flatMap(({ file, value }) =>
-      value.steps.flatMap((step, i) =>
-        check(file, value.decision, `steps[${i}].best`, [step.best]),
+      check(
+        file,
+        value.decision,
+        value.steps.map((step, i) => [`steps[${i}].best`, step.best]),
       ),
     ),
     ...items.scenarios.flatMap(({ file, value }) => {
       if (value.card === 'fork' || value.card === 'messy') {
-        const { answer, accepted, runs } = value.key;
-        return check(file, value.decision, 'key', [answer, ...accepted, ...runs]);
+        return check(file, value.decision, answersOf(value.key));
       }
       return value.card === 'shift' || value.card === 'price'
-        ? check(file, value.decision, 'option', [value.option])
+        ? check(file, value.decision, [['option', value.option]])
         : [];
     }),
   ];
 }
 
 /** The parts of the diagram an exercise's answers stand for. */
-function tappedParts({ exercise }: Episode): string[] {
-  if (exercise.kind === 'flaw') {
-    return [exercise.key.answer, ...exercise.key.accepted, ...exercise.key.runs];
-  }
-  return exercise.kind === 'fork' ? exercise.choices.flatMap((choice) => choice.part ?? []) : [];
+function tappedParts({ exercise }: Episode): Placed[] {
+  if (exercise.kind === 'flaw') return answersOf(exercise.key);
+  return exercise.kind === 'fork'
+    ? exercise.choices.flatMap(({ part }, i): Placed[] =>
+        part === undefined ? [] : [[`choices[${i}].part`, part]],
+      )
+    : [];
 }
 
 /** An episode's ladder steps and diagram parts must be there. */
@@ -78,11 +91,17 @@ function unknownSteps({ items }: Content): Problem[] {
     }
     const visible = drawn ? partsAt(drawn, diagram.step) : [];
     if (!diagram || drawn) {
-      for (const part of new Set(tappedParts(value).filter((id) => !visible.includes(id)))) {
-        problems.push(
-          problem(file, 'exercise', `"${part}" is not on the episode's diagram at its step`),
-        );
-      }
+      problems.push(
+        ...tappedParts(value)
+          .filter(([, part]) => !visible.includes(part))
+          .map(([at, part]) =>
+            problem(
+              file,
+              `exercise.${at}`,
+              `"${part}" is not on the episode's diagram at its step`,
+            ),
+          ),
+      );
     }
     return problems;
   });

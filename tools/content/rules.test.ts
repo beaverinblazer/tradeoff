@@ -106,8 +106,8 @@ test('every reference resolves: a card’s note', () => {
 
 for (const [path, changes, at] of [
   ['ladders/13-fixture.json', { 'steps[2].best': 'E' }, 'steps[2].best'],
-  ['scenarios/fixture-fork.json', { 'key.accepted': ['E'] }, 'key'],
-  ['scenarios/fixture-messy.json', { 'key.accepted': ['E'] }, 'key'],
+  ['scenarios/fixture-fork.json', { 'key.accepted[0].answer': 'E' }, 'key.accepted[0].answer'],
+  ['scenarios/fixture-messy.json', { 'key.accepted[0].answer': 'E' }, 'key.accepted[0].answer'],
   ['scenarios/fixture-shift.json', { option: 'E' }, 'option'],
   ['scenarios/fixture-price.json', { option: 'E' }, 'option'],
 ] as const) {
@@ -119,6 +119,19 @@ for (const [path, changes, at] of [
     'decision 13 has no option E',
   );
 }
+
+test('every option a key names is one the decision has', () => {
+  const found = problemsAfter('scenarios/fixture-messy.json', {
+    'key.answer': 'E',
+    'key.runs': ['E', 'E', 'D'],
+    'key.accepted[0].answer': 'D',
+    'key.contested': { why: 'Made-up experts split' },
+  });
+  assert.deepEqual(
+    found.map(({ at }) => at),
+    ['key.answer', 'key.accepted[0].answer', 'key.runs[0]', 'key.runs[1]', 'key.runs[2]'],
+  );
+});
 
 refused(
   'an episode teaches steps its ladder has',
@@ -138,16 +151,34 @@ refused(
   'a part to tap is on the diagram at the episode’s step',
   'episodes/fixture-story.json',
   { 'diagram.step': 1 },
-  'exercise',
+  'exercise.choices[0].part',
   '"cache" is not on the episode\'s diagram at its step',
 );
-refused(
-  'a flaw to tap needs a diagram',
-  'episodes/fixture-flaw.json',
-  { diagram: undefined },
-  'exercise',
-  '"server" is not on the episode\'s diagram at its step',
-);
+for (const [what, changes, parts] of [
+  ['needs a diagram', { diagram: undefined }, ['server', 'app', 'server', 'server', 'server']],
+  [
+    'is on the diagram, as is every answer to it',
+    {
+      'exercise.key.answer': 'x',
+      'exercise.key.accepted[0].answer': 'y',
+      'exercise.key.runs': ['x', 'x', 'y'],
+      'exercise.key.contested': { why: 'Made-up experts split' },
+    },
+    ['x', 'y', 'x', 'x', 'y'],
+  ],
+] as const) {
+  test(`a flaw to tap ${what}`, () => {
+    const places = ['answer', 'accepted[0].answer', 'runs[0]', 'runs[1]', 'runs[2]'];
+    assert.deepEqual(
+      problemsAfter('episodes/fixture-flaw.json', changes),
+      places.map((place, i) => ({
+        file: 'episodes/fixture-flaw.json',
+        at: `exercise.key.${place}`,
+        reason: `"${parts[i] ?? ''}" is not on the episode's diagram at its step`,
+      })),
+    );
+  });
+}
 
 // Controls
 
@@ -209,6 +240,20 @@ test('the closing unit and a control’s own content may refer to controls', () 
     }),
   });
   assert.deepEqual(contentProblems(files, TODAY), []);
+});
+
+test('the practice of a control’s note is the closing unit’s own', () => {
+  const practice = itemWith('scenarios/fixture-note.json', {
+    id: 'fixture-control-practice',
+    note: 'fixture-control',
+  });
+  const files = filesWith({ 'scenarios/fixture-control-practice.json': practice });
+  assert.deepEqual(contentProblems(files, TODAY), []);
+});
+
+test('a note that serves no decision is not a control’s: taught episodes may use it', () => {
+  const changes = { 'notes[0]': 'fixture-topic' };
+  assert.deepEqual(problemsAfter('episodes/fixture-story.json', changes), []);
 });
 
 // Sources
@@ -312,22 +357,14 @@ test('a concept note that serves no decision has practice', () => {
 
 for (const [path, place, text, named] of [
   ['course.json', 'units[0].title', 'Caching for engineering managers', 'engineering managers'],
-  [
-    'decisions/13-fixture.json',
-    'lens.strongAnswer',
-    'As a manager, you ask first.',
-    'As a manager, you',
-  ],
+  ['decisions/13-fixture.json', 'lens.strongAnswer', 'As a manager, ask first.', 'As a manager,'],
   ['notes/fixture-facts.json', 'text', 'What an EM needs from a log.', 'EM'],
-  [
-    'scenarios/fixture-shift.json',
-    'newFact',
-    'You are the tech lead now.',
-    'You are the tech lead',
-  ],
+  ['scenarios/fixture-shift.json', 'newFact', 'You are the tech lead.', 'You are the tech lead'],
+  ['scenarios/fixture-shift.json', 'key.why', 'A tip for managers.', 'tip for managers'],
   ['ladders/13-fixture.json', 'steps[0].why', 'Managers should know this.', 'Managers should know'],
   ['episodes/fixture-story.json', 'story', 'You’re a new CTO.', 'You’re a new CTO'],
   ['diagrams/fixture-shop.json', 'title', 'A lesson for architects', 'lesson for architects'],
+  ['sessions/fixture-boss.json', 'title', 'Managers: read this', 'Managers:'],
   [
     'sessions/fixture-boss.json',
     'case',
@@ -340,9 +377,15 @@ for (const [path, place, text, named] of [
     'The learner is a senior engineer.',
     'learner is a senior engineer',
   ],
+  [
+    'sessions/fixture-boss.json',
+    'persona',
+    'This lesson is for engineering managers.',
+    'engineering managers',
+  ],
 ] as const) {
   refused(
-    `no text names a job title as its audience: ${path} ${place}`,
+    `no text names a job title as its audience: ${path} ${place}: ${text}`,
     path,
     { [place]: text },
     place,
@@ -350,31 +393,82 @@ for (const [path, place, text, named] of [
   );
 }
 
-test('text that names a job title as its audience is found in each of its forms', () => {
+test('no text speaks to the learner by a job title, in a scene either', () => {
   for (const text of [
+    'As a tech lead, ask who pays for it.',
+    'As a manager, start with the numbers.',
+    'The queue is full. As a manager, what do you ask?',
     'What would you, as a manager, ask first?',
+    'What, as a manager, would you ask first?',
     'What do you ask as a staff engineer?',
-    'For tech leads: start here.',
-    'Useful for senior engineers.',
-    'This course is meant for hands-on leads.',
     'You work as a platform engineer at a bank.',
-    'Developers need to understand this.',
+    'You are an EM at a bank.',
   ]) {
-    assert.notEqual(audienceNamed(text), undefined, text);
+    assert.notEqual(audienceNamed(text, 'scene'), undefined, text);
+    assert.notEqual(audienceNamed(text, 'teaches'), undefined, text);
   }
 });
 
-test('people inside a scenario may have a job title', () => {
+test('text that teaches does not say which job title it is for', () => {
   for (const text of [
-    'An internal HR tool lets managers approve time-off requests.',
-    'As a manager approves a request, the payroll system registers it.',
-    'You join as the person who leads its design reviews.',
-    'You are asked by the platform team’s lead engineer to review it.',
-    'The dashboard is for warehouse managers, who open it twice a day.',
-    'The team has six backend engineers and the CTO is wary of new parts.',
-    'You are leading the review: an engineer presents the design.',
-    'You sketch it on paper; the AI reviews it as a principal engineer would.',
+    'For tech leads: start here.',
+    'A guide for managers.',
+    'Managers: read this first.',
+    'Useful for senior engineers.',
+    'This course is meant for hands-on leads.',
+    'Developers need to understand this.',
   ]) {
-    assert.equal(audienceNamed(text), undefined, text);
+    assert.notEqual(audienceNamed(text, 'teaches'), undefined, text);
   }
+});
+
+// Sentences about a scene's own people, each of them close to a form that is refused elsewhere.
+const PEOPLE = [
+  'An internal HR tool lets managers approve time-off requests.',
+  'As a manager approves a request, the payroll system registers it.',
+  'You join as the person who leads its design reviews.',
+  'You are asked by the platform team’s lead engineer to review it.',
+  'The team has six backend engineers and the CTO is wary of new parts.',
+  'You are leading the review: an engineer presents the design.',
+  'You sketch it on paper; the AI reviews it as a principal engineer would.',
+  'Developers must ask the platform team before adding a table.',
+  'Engineers must know within a minute that the queue is full.',
+  'The report is meant for managers at each warehouse.',
+  'The API is written for developers outside the company.',
+  'Drivers see one order. For managers: a list of all of them.',
+  'The engineering manager signs off each release.',
+];
+for (const [path, places] of [
+  ['scenarios/fixture-ask.json', ['text', 'questions[0].text']],
+  ['scenarios/fixture-shift.json', ['newFact']],
+  ['diagrams/fixture-shop.json', ['boxes[0].label']],
+  ['scenarios/fixture-price.json', ['choices[0].text']],
+  ['scenarios/fixture-compare.json', ['cases[0].text']],
+  ['ladders/13-fixture.json', ['setting', 'steps[0].change']],
+  ['episodes/fixture-story.json', ['story', 'exercise.choices[0].text']],
+  ['episodes/fixture-outage.json', ['exercise.symptoms']],
+  ['sessions/fixture-boss.json', ['case', 'hiddenFlaws[0]']],
+] as const) {
+  test(`people in a scene may have a job title: ${path}`, () => {
+    for (const place of places) {
+      for (const text of PEOPLE) {
+        assert.deepEqual(problemsAfter(path, { [place]: text }), [], `${place}: ${text}`);
+      }
+    }
+  });
+}
+
+test('a messy case may quote its own people in its constraints', () => {
+  const people = 'Engineers must know within a minute that the queue is full.';
+  const changes = {
+    text: `${people} One server. No money.`,
+    constraints: [people, 'One server', 'No money'],
+  };
+  assert.deepEqual(problemsAfter('scenarios/fixture-messy.json', changes), []);
+});
+
+test('a scenario may quote its own people in its key', () => {
+  const text = 'Engineers must know within a minute that the queue is full.';
+  const changes = { text, 'key.decidedBy': [text], 'key.accepted[0].decidedBy': [text] };
+  assert.deepEqual(problemsAfter('scenarios/fixture-fork.json', changes), []);
 });

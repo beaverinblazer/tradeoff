@@ -1,8 +1,6 @@
 import { z } from 'zod';
-import { Choices, CodeNumber, Contested, Slug, Text, UnitNumber, choicesOf } from './common.ts';
-import { pickFields, pickProblems } from './key.ts';
-
-const judged = { why: Text, contested: Contested.optional() };
+import { Choices, CodeNumber, Slug, Text, UnitNumber, choicesOf } from './common.ts';
+import { addPickProblems, pickFields } from './key.ts';
 
 /** The episode's crisis: what would you add or change, and why? */
 const StoryFork = z.strictObject({
@@ -11,14 +9,14 @@ const StoryFork = z.strictObject({
   /** What can be tapped: parts of the diagram, or things to add to it. */
   choices: choicesOf(z.strictObject({ id: Slug, text: Text, part: Slug.optional() })),
   reasons: Choices,
-  key: z.strictObject({ ...judged, ...pickFields(Slug), reason: Slug }),
+  key: z.strictObject(pickFields({ answer: Slug, why: Text, reason: Slug })),
 });
 
 /** Tap the weak point: every answer is a part of the diagram. */
 const Flaw = z.strictObject({
   kind: z.literal('flaw'),
   question: Text,
-  key: z.strictObject({ ...judged, ...pickFields(Slug) }),
+  key: z.strictObject(pickFields({ answer: Slug, why: Text })),
 });
 
 /** A number within a range: load, storage or bandwidth. */
@@ -43,26 +41,20 @@ const Outage = z.strictObject({
 export const Exercise = z
   .discriminatedUnion('kind', [StoryFork, Flaw, Estimate, Outage])
   .superRefine((exercise, ctx) => {
-    const problem = (place: string, message: string) => {
-      ctx.addIssue({ code: 'custom', path: ['key', place], message });
-    };
-    if (exercise.kind === 'fork' || exercise.kind === 'flaw') {
-      for (const [place, message] of pickProblems(exercise.key)) problem(place, message);
-    }
     if (exercise.kind === 'fork') {
       const { choices, reasons, key } = exercise;
-      for (const id of new Set([key.answer, ...key.accepted, ...key.runs])) {
-        if (!choices.some((choice) => choice.id === id))
-          problem('answer', `"${id}" is not a choice`);
-      }
-      if (!reasons.some((reason) => reason.id === key.reason)) {
-        problem('reason', `"${key.reason}" is not one of the reasons`);
-      }
+      addPickProblems(key, { answers: choices, reasons }, ctx);
     }
+    // A flaw's answers are parts of the diagram, which is another file.
+    if (exercise.kind === 'flaw') addPickProblems(exercise.key, {}, ctx);
     if (exercise.kind === 'outage') {
       const { choices, key } = exercise;
       if (!choices.some((choice) => choice.id === key.answer)) {
-        problem('answer', `"${key.answer}" is not a choice`);
+        ctx.addIssue({
+          code: 'custom',
+          path: ['key', 'answer'],
+          message: `"${key.answer}" is not a choice`,
+        });
       }
     }
   });
@@ -80,7 +72,15 @@ export const Episode = z.strictObject({
   exercise: Exercise,
   /** The steps of a decision's ladder this episode teaches, counted from 1. */
   ladder: z
-    .strictObject({ decision: CodeNumber, steps: z.array(z.int().min(1)).min(1) })
+    .strictObject({
+      decision: CodeNumber,
+      steps: z
+        .array(z.int().min(1))
+        .min(1)
+        .refine((steps) => steps.every((step, i) => i === 0 || step > (steps[i - 1] ?? 0)), {
+          error: 'must go up, each step once',
+        }),
+    })
     .optional(),
   notes: z.array(Slug).default([]),
 });

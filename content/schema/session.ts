@@ -46,7 +46,7 @@ export const Session = z
     /** Flaws the AI keeps to itself until the learner finds them. */
     hiddenFlaws: z.array(Text).default([]),
     /** The result code carries one score per line, in this order. */
-    guide: z.array(GuideLine).min(4).max(5).optional(),
+    guide: z.array(GuideLine).min(1).max(5).optional(),
   })
   .superRefine((session, ctx) => {
     const problem = (path: string, message: string) => {

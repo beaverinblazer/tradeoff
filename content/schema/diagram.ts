@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { Slug, Text, repeated } from './common.ts';
 
 /** The steps a part is drawn in: from `from` on, up to and including `until` if it has one. */
-const shown = { from: z.int().min(1), until: z.int().min(1).optional() };
+const shown = { from: z.int().min(1), until: z.int().optional() };
 
 const Box = z.strictObject({
   id: Slug,
@@ -37,7 +37,7 @@ export const partsAt = (diagram: Diagram, step: number): string[] =>
 export const stepsOf = (diagram: Diagram): number =>
   Math.max(
     ...[...diagram.boxes, ...diagram.arrows].map((part) =>
-      part.until ? part.until + 1 : part.from,
+      part.until === undefined ? part.from : part.until + 1,
     ),
   );
 
@@ -62,6 +62,18 @@ export const Diagram = z
       });
     };
     check('boxes', boxes);
+    boxes.forEach((box, i) => {
+      const under = boxes
+        .slice(0, i)
+        .find(
+          (other) =>
+            other.column === box.column &&
+            other.row === box.row &&
+            other.from <= lastStep(box) &&
+            box.from <= lastStep(other),
+        );
+      if (under) problem(['boxes', i], `is drawn in the same cell as "${under.id}"`);
+    });
     check('arrows', arrows);
     arrows.forEach((arrow, i) => {
       for (const place of ['start', 'end'] as const) {

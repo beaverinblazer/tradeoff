@@ -31,7 +31,10 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 - **Answer keys** hold what the three independent runs answered. If a run differs from the answer,
   the item needs `contested` with the reason experts split, and the other answer goes in
   `accepted`, for partial credit. For a shift, only another direction counts as differing; for an ask
-  card, only questions worth less.
+  card, only questions worth less; neither has an `accepted` list.
+- **An accepted answer makes its own case.** It has the same fields as the answer itself: why, and
+  on a fork its reason, deciding words, cost and what flips it. A learner who picks it and gives its
+  reason is right about the reason, and a Defend card on it is judged by its own cost.
 - **Quotes.** `decidedBy` and a messy case's `constraints` repeat the scenario's words exactly.
 - **Fast-moving content** has `checked`, the day it was last checked. Decisions and notes in
   `ai-features` and `ai-agents` must have it. It fails once it is more than six months old, even if
@@ -40,8 +43,11 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 - **Controls** are the five decisions of the closing unit. Until then only the tests in
   `course.json` use them: nothing taught may name them, and neither may a mock review. The check sees
   references, not hints in the wording.
-- **The audience** is never a job title ("as a manager, you…", "for tech leads:"). People inside a
-  scenario may have one. An AI session's `persona` speaks to the AI, so there "you" may have one too.
+- **The audience** is never a job title. "As a manager, …", "you are the tech lead" and "the learner
+  is an engineer" are refused everywhere. "For tech leads:", "a guide for managers" and "engineers
+  must know" are refused in text that teaches, but allowed where a scene is told (a scenario's text
+  and choices, a ladder's setting and changes, a story, a session's case), since they can be about its
+  own people. An AI session's `persona` speaks to the AI, so there "you" may have a title.
 
 Not checked: wording that gives an answer away, and whether the course is complete.
 

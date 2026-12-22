@@ -21,7 +21,8 @@ export const CodeNumber = z
   .min(1, 'must be 1 to 99')
   .max(99, 'must be 1 to 99');
 
-export const UnitNumber = z.int().min(1);
+/** A unit's number in course.json, which has them from 1. */
+export const UnitNumber = z.int();
 
 export const OptionId = z.enum(['A', 'B', 'C', 'D', 'E']);
 export type OptionId = z.output<typeof OptionId>;

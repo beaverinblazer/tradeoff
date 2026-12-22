@@ -9,6 +9,7 @@ import {
   OptionId,
   Text,
   UnitNumber,
+  repeated,
 } from './common.ts';
 
 const Option = z.strictObject({
@@ -56,6 +57,18 @@ export const Decision = z
         path: ['options'],
         message: `options must be lettered A, B, C… in order, not ${ids.join(', ')}`,
       });
+    }
+    decision.confusedWith.forEach((other, i) => {
+      if (other.decision === decision.number) {
+        ctx.addIssue({
+          code: 'custom',
+          path: ['confusedWith', i],
+          message: 'a decision is not confused with itself',
+        });
+      }
+    });
+    for (const name of repeated(decision.dimensions.map((dimension) => dimension.name))) {
+      ctx.addIssue({ code: 'custom', path: ['dimensions'], message: `"${name}" is listed twice` });
     }
     decision.dimensions.forEach(({ name, values }, i) => {
       const rated = Object.keys(values).sort();

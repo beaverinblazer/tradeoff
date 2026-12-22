@@ -2,7 +2,16 @@
 // fixture and expects that problem and no other.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { type Changes, type FixturePath, problemsAfter, refused } from './fixture.ts';
+import { Diagram, partsAt, stepsOf } from '../../content/schema/index.ts';
+import {
+  type Changes,
+  type FixturePath,
+  filesWith,
+  itemWith,
+  placesOfObjects,
+  problemsAfter,
+  refused,
+} from './fixture.ts';
 
 function accepted(name: string, path: FixturePath, changes: Changes) {
   test(name, () => {
@@ -17,6 +26,10 @@ const SHIFT = 'scenarios/fixture-shift.json';
 const ASK = 'scenarios/fixture-ask.json';
 const PRICE = 'scenarios/fixture-price.json';
 const COMPARE = 'scenarios/fixture-compare.json';
+const FLAW = 'episodes/fixture-flaw.json';
+const STORY = 'episodes/fixture-story.json';
+const LADDER = 'ladders/13-fixture.json';
+const NOTE = 'notes/fixture-facts.json';
 const DIAGRAM = 'diagrams/fixture-shop.json';
 const BOSS = 'sessions/fixture-boss.json';
 const MOCK = 'sessions/fixture-mock.json';
@@ -102,6 +115,11 @@ for (const [what, path, place] of [
 for (const [name, changes] of [
   ['title', { title: 'Designing Data-Intensive Applications, chapter 5' }],
   ['short name', { title: 'DDIA, chapter 5' }],
+  ['title without a hyphen', { title: 'Designing Data Intensive Applications' }],
+  [
+    'shop page',
+    { url: 'https://www.oreilly.com/library/view/designing-data-intensive-applications/1/' },
+  ],
   ['site', { url: 'https://dataintensive.net/' }],
 ] as const) {
   refused(
@@ -167,28 +185,45 @@ refused(
 refused(
   'the answer is not listed again for partial credit',
   FORK,
-  { 'key.accepted': ['A'] },
+  { 'key.accepted[0].answer': 'A' },
   'key.accepted',
-  '"A" is already the answer',
+  '"A" is listed twice as an answer',
 );
 for (const [what, path, other] of [
   ['messy case', MESSY, 'B'],
   ['price card', PRICE, 'second'],
+] as const) {
+  refused(
+    `a ${what} whose runs disagree is contested`,
+    path,
+    { 'key.runs[2]': other },
+    'key.contested',
+    'the three runs disagree, so the item must be contested',
+  );
+}
+for (const [what, path, other] of [
   ['compare card', COMPARE, 'second'],
   ['note card', 'scenarios/fixture-note.json', 'first'],
 ] as const) {
   refused(
     `a ${what} whose runs disagree is contested`,
     path,
-    { 'key.runs[2]': other, 'key.accepted': [other] },
+    { 'key.runs[2]': other, 'key.accepted[0]': { answer: other, why: 'Made up' } },
     'key.contested',
     'the three runs disagree, so the item must be contested',
   );
 }
 refused(
+  'a flaw whose runs disagree is contested',
+  FLAW,
+  { 'exercise.key.runs[0]': 'app' },
+  'exercise.key.contested',
+  'the three runs disagree, so the item must be contested',
+);
+refused(
   'an exercise whose runs disagree is contested',
   'episodes/fixture-story.json',
-  { 'exercise.key.runs[0]': 'add-queue', 'exercise.key.accepted': ['add-queue'] },
+  { 'exercise.key.runs[0]': 'add-queue' },
   'exercise.key.contested',
   'the three runs disagree, so the item must be contested',
 );
@@ -252,7 +287,7 @@ refused(
   'an ask card’s runs pick two of its questions',
   ASK,
   { 'key.runs[0]': ['worth-3', 'worth-3'] },
-  'key.runs',
+  'key.runs[0]',
   '"worth-3" and "worth-3" are not two of the questions',
 );
 refused(
@@ -276,18 +311,28 @@ for (const [what, path] of [
   ['compare', COMPARE],
   ['note', 'scenarios/fixture-note.json'],
 ] as const) {
-  refused(
-    `a ${what} card’s partial credit goes to one of its choices`,
-    path,
-    { 'key.accepted': ['third'] },
-    'key.accepted',
-    '"third" is not a choice',
-  );
+  test(`every answer a ${what} card’s key names is one of its choices`, () => {
+    const found = problemsAfter(path, {
+      'key.answer': 'third',
+      'key.accepted': [{ answer: 'fourth', why: 'Made up' }],
+      'key.runs': ['third', 'third', 'fifth'],
+    });
+    assert.deepEqual(
+      found.filter(({ reason }) => reason.endsWith('is not a choice')),
+      [
+        { file: path, at: 'key.answer', reason: '"third" is not a choice' },
+        { file: path, at: 'key.accepted[0].answer', reason: '"fourth" is not a choice' },
+        { file: path, at: 'key.runs[0]', reason: '"third" is not a choice' },
+        { file: path, at: 'key.runs[1]', reason: '"third" is not a choice' },
+        { file: path, at: 'key.runs[2]', reason: '"fifth" is not a choice' },
+      ],
+    );
+  });
 }
 refused(
   'choices have different ids',
   PRICE,
-  { 'choices[1].id': 'first' },
+  { 'choices[2]': { id: 'first', text: 'Again' } },
   'choices',
   'two choices have the id "first"',
 );
@@ -304,14 +349,14 @@ refused(
 refused(
   'a story fork’s answer is one of its choices',
   'episodes/fixture-story.json',
-  { 'exercise.key.accepted': ['pray'] },
-  'exercise.key.answer',
+  { 'exercise.key.accepted[0].answer': 'pray' },
+  'exercise.key.accepted[0].answer',
   '"pray" is not a choice',
 );
 refused(
   'a story fork’s choices have different ids',
   'episodes/fixture-story.json',
-  { 'exercise.choices[1].id': 'drop-cache' },
+  { 'exercise.choices[2]': { id: 'drop-cache', text: 'Again' } },
   'exercise.choices',
   'two choices have the id "drop-cache"',
 );
@@ -458,3 +503,216 @@ refused(
   'domains',
   '"payments" is listed twice',
 );
+
+refused(
+  'a test has a scenario once',
+  'course.json',
+  { 'tests.final': ['fixture-fork', 'fixture-fork'] },
+  'tests.final',
+  '"fixture-fork" is listed twice',
+);
+
+// Every accepted answer makes its own case
+
+for (const [what, path, key, fields] of [
+  ['fork', FORK, 'key', ['why', 'reason', 'decidedBy', 'cost', 'whatFlips']],
+  ['messy case', MESSY, 'key', ['why', 'cost', 'whatFlips']],
+  ['price card', PRICE, 'key', ['why']],
+  ['story fork', STORY, 'exercise.key', ['why', 'reason']],
+  ['flaw', FLAW, 'exercise.key', ['why']],
+] as const) {
+  for (const field of fields) {
+    test(`another accepted answer of a ${what} has its own ${field}`, () => {
+      const place = `${key}.accepted[0].${field}`;
+      assert.deepEqual(
+        problemsAfter(path, { [place]: undefined }).map(({ at }) => at),
+        [place],
+      );
+    });
+  }
+}
+refused(
+  'an accepted answer’s reason is one of the reasons',
+  FORK,
+  { 'key.accepted[0].reason': 'third' },
+  'key.accepted[0].reason',
+  '"third" is not one of the reasons',
+);
+refused(
+  'an accepted answer’s deciding words are quoted from the scenario',
+  FORK,
+  { 'key.accepted[0].decidedBy': ['three people'] },
+  'key.accepted[0].decidedBy',
+  '"three people" is not in the scenario\'s text',
+);
+refused(
+  'a quote is letter for letter',
+  FORK,
+  { 'key.decidedBy': ['Ten orders a day'] },
+  'key.decidedBy',
+  '"Ten orders a day" is not in the scenario\'s text',
+);
+accepted('a contested ask card may have runs that pick lesser questions', ASK, {
+  'key.runs[0]': ['worth-3', 'worth-1'],
+  'key.contested': contested,
+});
+
+// Unknown fields, wherever they are
+
+test('a field the schema does not know is refused in every object of every kind', () => {
+  let tried = 0;
+  for (const { path } of filesWith()) {
+    const file = path as FixturePath;
+    for (const place of placesOfObjects(itemWith(file))) {
+      const field = place === '' ? 'contestd' : `${place}.contestd`;
+      const found = problemsAfter(file, { [field]: 'a misspelling' });
+      assert.ok(
+        found.some((problem) => problem.reason.includes('contestd')),
+        `${path} ${field}`,
+      );
+      tried += 1;
+    }
+  }
+  assert.ok(tried > 100, `${tried} objects`);
+});
+
+// Limits: one more, or one less, than fits
+
+const many = <T>(count: number, make: (i: number) => T) =>
+  Array.from({ length: count }, (_, i) => make(i));
+const choice = (i: number) => ({ id: `c-${i}`, text: 'Made up' });
+const option = (i: number) => ({
+  id: 'ABCDEF'[i],
+  name: 'Made up',
+  winsWhen: 'Made up',
+  costs: 'Made up',
+});
+const question = (i: number) => ({ id: `q-${i}`, text: 'Made up?', worth: 2, why: 'Made up' });
+const line = { dimension: 'Made up', scores: ['none', 'little', 'some', 'good', 'strong'] };
+const drill = { kind: 'challenge-drill', hiddenFlaws: [], unit: undefined };
+
+for (const [what, path, place, value, others] of [
+  ['a decision has at least 2 options', DECISION, 'options', many(1, option)],
+  ['a decision has at most 5 options', DECISION, 'options', many(6, option)],
+  ['a decision has a dimension', DECISION, 'dimensions', []],
+  ['a decision says what decides', DECISION, 'whatDecides', []],
+  ['a decision says what flips it', DECISION, 'whatFlips', []],
+  ['the lens has a question', DECISION, 'lens.questions', []],
+  ['the lens has a warning sign', DECISION, 'lens.warningSigns', []],
+  ['a unit number is at least 1', DECISION, 'unit', 0],
+  ['a DDIA chapter is at least 1', DECISION, 'ddia[0]', 0],
+  ['a DDIA chapter is at most 14', NOTE, 'ddia[0]', 15, { ddia: [1] }],
+  ['a list of DDIA chapters is not empty', DECISION, 'ddia', []],
+  [
+    'a ladder has at least 2 steps',
+    LADDER,
+    'steps',
+    [{ change: 'a', best: 'A', why: 'b', youPay: 'c' }],
+  ],
+  ['a card has at least 2 choices', PRICE, 'choices', many(1, choice)],
+  ['a card has at most 6 choices', PRICE, 'choices', many(7, choice)],
+  ['a fork’s key quotes something', FORK, 'key.decidedBy', []],
+  ['an ask card has at least 4 questions', ASK, 'questions', many(3, question)],
+  ['an ask card has at most 6 questions', ASK, 'questions', many(7, question)],
+  ['a question’s worth is at least 0', ASK, 'questions[3].worth', -1],
+  ['a question’s worth is at most 3', ASK, 'questions[0].worth', 4],
+  ['a diagram has a box', DIAGRAM, 'boxes', []],
+  ['a box’s column is at least 0', DIAGRAM, 'boxes[0].column', -1],
+  ['a box’s row is at least 0', DIAGRAM, 'boxes[0].row', -1],
+  ['a part’s first step is at least 1', DIAGRAM, 'boxes[0].from', 0],
+  ['a part’s last step is at least 1', DIAGRAM, 'boxes[0].until', 0],
+  ['an estimate is not below 0', 'episodes/fixture-closing.json', 'exercise.key.low', -1],
+  ['an estimate’s end is not below 0', 'episodes/fixture-closing.json', 'exercise.key.high', -1],
+  ['an episode’s place is at least 1', STORY, 'place', 0],
+  ['an episode’s diagram step is at least 1', STORY, 'diagram.step', 0],
+  ['an episode teaches a ladder step', STORY, 'ladder.steps', []],
+  ['a ladder step is at least 1', STORY, 'ladder.steps[0]', 0],
+  ['ladder steps go up', STORY, 'ladder.steps', [2, 1]],
+  ['a ladder step is taught once in an episode', STORY, 'ladder.steps', [1, 1]],
+  ['a prompt’s version is at least 1', BOSS, 'version', 0],
+  ['a checkpoint is at least 0', MOCK, 'checkpoint', -1],
+  ['a checkpoint is at most 3', MOCK, 'checkpoint', 4],
+  ['a scoring guide is not empty', BOSS, 'guide', [], drill],
+  ['a scoring guide has at most 5 dimensions', BOSS, 'guide', many(6, () => line), drill],
+] as const) {
+  test(what, () => {
+    const found = problemsAfter(path, { ...others, [place]: value });
+    assert.ok(
+      found.some((problem) => problem.at === place),
+      JSON.stringify(found),
+    );
+  });
+}
+accepted('a session other than a boss fight or mock review may have a shorter guide', BOSS, {
+  ...drill,
+  guide: [line],
+});
+accepted('a question about a card needs no guide', BOSS, {
+  ...drill,
+  kind: 'ask-why',
+  guide: undefined,
+});
+test('a course has a unit', () => {
+  const found = problemsAfter('course.json', { units: [] });
+  assert.ok(
+    found.some(({ reason }) => reason.startsWith('Too small')),
+    JSON.stringify(found),
+  );
+});
+
+// Decisions, by name
+
+refused(
+  'a decision is not confused with itself',
+  DECISION,
+  { 'confusedWith[0].decision': 13 },
+  'confusedWith[0]',
+  'a decision is not confused with itself',
+);
+refused(
+  'a dimension is listed once',
+  DECISION,
+  { 'dimensions[1]': { name: 'latency', values: { A: 'a', B: 'b', C: 'c' } } },
+  'dimensions',
+  '"latency" is listed twice',
+);
+
+// Diagrams that change
+
+refused(
+  'two boxes are not drawn in one cell at the same step',
+  DIAGRAM,
+  { 'boxes[1].column': 0 },
+  'boxes[1]',
+  'is drawn in the same cell as "app"',
+);
+accepted('two boxes may share a column', DIAGRAM, { 'boxes[1].column': 0, 'boxes[1].row': 1 });
+for (const [name, first, second] of [
+  ['before', { until: 1 }, { from: 2 }],
+  ['after', { from: 2 }, { until: 1 }],
+] as const) {
+  test(`a box may take the cell of one that is there only ${name}`, () => {
+    const box = { label: 'Made up', kind: 'store', column: 5, row: 5, from: 1 };
+    const boxes = [
+      { ...box, id: 'one', ...first },
+      { ...box, id: 'two', ...second },
+    ];
+    const diagram = { id: 'fixture-swap', title: 'FIXTURE: a swap', boxes };
+    assert.equal(Diagram.safeParse(diagram).success, true);
+  });
+}
+test('a part is drawn from its first step to its last', () => {
+  const diagram = Diagram.parse(itemWith(DIAGRAM, { 'boxes[2].until': 3, 'arrows[1].until': 2 }));
+  const drawn = [1, 2, 3, 4].map((step) => partsAt(diagram, step).join(' '));
+  assert.deepEqual(drawn, [
+    'app server order',
+    'app server cache order read',
+    'app server cache order',
+    'app server order',
+  ]);
+});
+test('a diagram’s last step is where a part last appears or goes', () => {
+  const steps = (changes: Changes) => stepsOf(Diagram.parse(itemWith(DIAGRAM, changes)));
+  assert.equal(steps({}), 2);
+  assert.equal(steps({ 'boxes[2].until': 3, 'arrows[1].until': 3 }), 4);
+});

@@ -28,13 +28,18 @@ const decision = (number: number, unit: number, area = 'apis') => ({
   sources: cite,
 });
 
-const pick = (answer: string, accepted: string[] = []) => ({
+const why = 'A made-up reason';
+
+/** A key whose three runs agree, with other cases that earn partial credit. */
+const pick = (answer: string, accepted: object[] = []) => ({
   answer,
+  why,
   accepted,
   runs: [answer, answer, answer],
-  why: 'A made-up reason',
   sources: cite,
 });
+
+const optionCase = { why, cost: 'Something made up', whatFlips: 'A thousand orders' };
 
 const choices = [
   { id: 'first', text: 'The first' },
@@ -132,9 +137,10 @@ const course = () => ({
     decision: 13,
     setting: 'FIXTURE: a shop',
     steps: ['A', 'B', 'A'].map((best) => ({
+      contested: { why },
       change: 'One more made-up thing',
       best,
-      why: 'A made-up reason',
+      why,
       youPay: 'Something made up',
     })),
     sources: cite,
@@ -145,7 +151,7 @@ const course = () => ({
     steps: ['A', 'B'].map((best) => ({
       change: 'One more made-up thing',
       best,
-      why: 'A made-up reason',
+      why,
       youPay: 'Something made up',
     })),
     sources: cite,
@@ -154,9 +160,8 @@ const course = () => ({
     ...card('fixture-fork', 'fork'),
     reasons: choices,
     key: {
-      ...pick('A', ['B']),
-      cost: 'Something made up',
-      whatFlips: 'A thousand orders',
+      ...pick('A', [{ answer: 'B', ...optionCase, reason: 'second', decidedBy: ['two people'] }]),
+      ...optionCase,
       reason: 'first',
       decidedBy: ['ten orders a day'],
     },
@@ -164,7 +169,7 @@ const course = () => ({
   'scenarios/fixture-messy.json': {
     ...card('fixture-messy', 'messy'),
     constraints: ['ten orders a day', 'two people', 'one server'],
-    key: { ...pick('A'), cost: 'Something made up', whatFlips: 'A thousand orders' },
+    key: { ...pick('A', [{ answer: 'B', ...optionCase }]), ...optionCase },
   },
   'scenarios/fixture-shift.json': {
     ...card('fixture-shift', 'shift'),
@@ -173,7 +178,7 @@ const course = () => ({
     key: {
       answer: 'more',
       runs: ['more', 'much-more', 'more'],
-      why: 'A made-up reason',
+      why,
       sources: cite,
     },
   },
@@ -183,7 +188,7 @@ const course = () => ({
       id: `worth-${worth}`,
       text: 'A made-up question?',
       worth,
-      why: 'A made-up reason',
+      why,
     })),
     key: {
       runs: [
@@ -191,7 +196,7 @@ const course = () => ({
         ['worth-2', 'worth-3'],
         ['worth-3', 'worth-2'],
       ],
-      why: 'A made-up reason',
+      why,
       sources: cite,
     },
   },
@@ -199,7 +204,7 @@ const course = () => ({
     ...card('fixture-price', 'price'),
     option: 'A',
     choices,
-    key: pick('first'),
+    key: pick('first', [{ answer: 'second', why }]),
   },
   'scenarios/fixture-compare.json': {
     id: 'fixture-compare',
@@ -256,7 +261,10 @@ const course = () => ({
         { id: 'add-queue', text: 'Add a queue' },
       ],
       reasons: choices,
-      key: { ...judged('drop-cache'), reason: 'first' },
+      key: {
+        ...judged('drop-cache', [{ answer: 'add-queue', why, reason: 'second' }]),
+        reason: 'first',
+      },
     },
     ladder: { decision: 13, steps: [1, 2] },
     notes: ['fixture-facts'],
@@ -268,7 +276,11 @@ const course = () => ({
     title: 'FIXTURE: the weak point',
     story: 'A made-up paragraph.',
     diagram: { id: 'fixture-shop', step: 1 },
-    exercise: { kind: 'flaw', question: 'What fails first?', key: judged('server') },
+    exercise: {
+      kind: 'flaw',
+      question: 'What fails first?',
+      key: judged('server', [{ answer: 'app', why }]),
+    },
   },
   'episodes/fixture-outage.json': {
     id: 'fixture-outage',
@@ -280,7 +292,7 @@ const course = () => ({
       kind: 'outage',
       symptoms: 'Made-up symptoms',
       choices,
-      key: { answer: 'first', why: 'A made-up reason' },
+      key: { answer: 'first', why },
       postmortem: 'fixture-postmortem',
     },
   },
@@ -325,8 +337,9 @@ const course = () => ({
   },
 });
 
-function judged(answer: string) {
-  return { answer, runs: [answer, answer, answer], why: 'A made-up reason' };
+/** An episode's key: a scenario's without the sources. */
+function judged(answer: string, accepted: object[] = []) {
+  return { answer, why, accepted, runs: [answer, answer, answer] };
 }
 
 export type FixturePath = keyof ReturnType<typeof course>;
@@ -341,6 +354,15 @@ function set(item: unknown, place: string, value: unknown) {
   for (const key of keys) at = at[key] as Record<string, unknown>;
   if (value === undefined) Reflect.deleteProperty(at, last);
   else at[last] = value;
+}
+
+/** The place of every object in an item, the item itself ('') included. */
+export function placesOfObjects(value: unknown, place = ''): string[] {
+  if (typeof value !== 'object' || value === null) return [];
+  const inside = Object.entries(value).flatMap(([key, one]) =>
+    placesOfObjects(one, place === '' ? key : `${place}.${key}`),
+  );
+  return Array.isArray(value) ? inside : [place, ...inside];
 }
 
 /** An item of the fixture, with changes. */
