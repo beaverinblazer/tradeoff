@@ -85,11 +85,11 @@ export const line = diagram(
   NAMES.slice(1).map((name, i) => arrow(NAMES[i] ?? '', name, 'calls')),
 );
 
-/** Five by five: too wide for a phone both ways. */
-export const square = diagram(
-  'five-by-five',
-  NAMES.slice(1).flatMap((column, x) =>
-    NAMES.slice(1).map((row, y) => box(`${column} ${row}`, 'service', [x, y], 1)),
+/** Three by three with very long words: too wide for a phone both ways. */
+export const longWords = diagram(
+  'long-words',
+  ['Recommendations', 'Personalisation', 'Internationalisation'].flatMap((word, x) =>
+    ['one', 'two', 'three'].map((row, y) => box(`${word} ${row}`, 'service', [x, y], 1)),
   ),
-  [arrow('two-two', 'six-six')],
+  [arrow('recommendations-one', 'internationalisation-three')],
 );

@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/pre
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Diagram, type DiagramProps } from './Diagram.tsx';
-import { company, line, shop, square } from './fixture.ts';
+import { company, line, shop, longWords } from './fixture.ts';
 import type { Mark } from './words.ts';
 
 /** The browser telling the diagram its frame changed: jsdom has no layout, so no observer. */
@@ -255,8 +255,8 @@ describe('the room it has', () => {
 
   it('a diagram too wide for it scrolls in a frame the keyboard can reach', () => {
     frameWidth = 328;
-    show({ diagram: square, step: 1 });
-    expect(screen.getByRole('group', { name: 'FIXTURE: five by five' }).tabIndex).toBe(0);
+    show({ diagram: longWords, step: 1 });
+    expect(screen.getByRole('group', { name: 'FIXTURE: long words' }).tabIndex).toBe(0);
     cleanup();
     show();
     expect(screen.queryByRole('group', { name: 'FIXTURE: a shop' })).toBeNull();

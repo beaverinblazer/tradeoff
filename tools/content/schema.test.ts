@@ -707,6 +707,38 @@ for (const [name, first, second] of [
     assert.equal(Diagram.safeParse(diagram).success, true);
   });
 }
+/** Boxes on a diagonal: as many columns as rows. */
+const diagonal = (count: number, last: object) =>
+  Array.from({ length: count }, (_, i) => ({
+    id: `box-${i}`,
+    label: 'Made up',
+    kind: 'store',
+    column: 2 * i,
+    row: 2 * i,
+    from: 1,
+    ...(i === count - 1 ? last : {}),
+  }));
+refused(
+  'a diagram has at most three columns or three rows at a step, to fit a phone',
+  DIAGRAM,
+  { boxes: diagonal(4, { from: 3 }), arrows: [] },
+  'boxes',
+  'at step 3 it has 4 columns and 4 rows: more than 3 of both does not fit a phone',
+);
+for (const [name, boxes] of [
+  ['three columns and three rows, with empty ones between', diagonal(3, {})],
+  ['more than three columns in three rows', diagonal(4, { row: 0 })],
+  ['more than three rows in three columns', diagonal(4, { column: 0 })],
+  [
+    'a fourth column and row once the first ones are gone',
+    diagonal(4, { from: 3 }).map((box, i) => (i === 0 ? { ...box, until: 2 } : box)),
+  ],
+] as const) {
+  test(`a phone has room for ${name}`, () => {
+    const diagram = { id: 'fixture-grid', title: 'FIXTURE: a grid', boxes };
+    assert.equal(Diagram.safeParse(diagram).success, true);
+  });
+}
 test('a part is drawn from its first step to its last', () => {
   const diagram = Diagram.parse(itemWith(DIAGRAM, { 'boxes[2].until': 3, 'arrows[1].until': 2 }));
   const drawn = [1, 2, 3, 4].map((step) => partsAt(diagram, step).join(' '));

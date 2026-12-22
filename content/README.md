@@ -44,10 +44,11 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
   `course.json` use them: nothing taught may name them, and neither may a mock review. The check sees
   references, not hints in the wording.
 - **Diagrams** are placed by hand on a grid of `column` and `row`; the app routes the arrows and
-  leaves out rows and columns that are empty at a step. Keep to three columns or three rows at every
-  step, with short words in the labels: then it fits a phone, turned on its side if need be. A wider
-  one has to be scrolled sideways. A short arrow label stays on its arrow; a long one may become a
-  number with the text in a list under the diagram.
+  leaves out rows and columns that are empty at a step. More than three columns and more than three
+  rows at the same step is refused: a phone has room for three boxes side by side, and the app turns
+  the grid on its side if need be. Keep the words in labels short too, which is not checked: very
+  long ones still make it scroll sideways. A short arrow label stays on its arrow; a long one may
+  become a number with the text in a list under the diagram.
 - **The audience** is never a job title. "As a manager, …", "you are the tech lead" and "the learner
   is an engineer" are refused everywhere. "For tech leads:", "a guide for managers" and "engineers
   must know" are refused in text that teaches, but allowed where a scene is told or

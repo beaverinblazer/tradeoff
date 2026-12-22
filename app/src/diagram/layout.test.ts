@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { partsAt, stepsOf } from '@tradeoff/content/schema';
 import { describe, expect, it } from 'vitest';
-import { arrow, box, company, diagram, event, line, shop, square } from './fixture.ts';
+import { arrow, box, company, diagram, event, line, shop, longWords } from './fixture.ts';
 import {
   type Area,
   LABEL,
@@ -35,7 +35,8 @@ function* generated() {
     return seed % below;
   };
   for (let n = 0; n < 150; n += 1) {
-    const [columns, rows] = [1 + random(4), 1 + random(4)];
+    const columns = 1 + random(4);
+    const rows = 1 + random(columns > 3 ? 3 : 4);
     const names = Array.from({ length: columns * rows }, (_, i) => i).filter(() => random(3) > 0);
     if (names.length === 0) continue;
     const boxes = names.map((i) =>
@@ -50,7 +51,7 @@ function* generated() {
   }
 }
 
-const drawn = [shop, company, line, square, ...generated()].flatMap((item) =>
+const drawn = [shop, company, line, longWords, ...generated()].flatMap((item) =>
   Array.from({ length: stepsOf(item) }, (_, i) => i + 1).flatMap((step) =>
     [PHONE, DESK].map((room) => ({
       name: `${item.id}, step ${step}, ${room} wide`,
@@ -299,15 +300,15 @@ describe('width', () => {
   });
 
   it('a grid too wide both ways keeps its size, to be scrolled the shorter way', () => {
-    expect(layout(square, 1, PHONE).width).toBeGreaterThan(PHONE);
+    expect(layout(longWords, 1, PHONE).width).toBeGreaterThan(PHONE);
     const grid = (columns: number, rows: number) =>
       diagram(
         'a-grid',
         Array.from({ length: columns * rows }, (_, i) =>
-          box(`b${i}`, 'service', [i % columns, Math.floor(i / columns)], 1),
+          box(`Recommendations ${i}`, 'service', [i % columns, Math.floor(i / columns)], 1),
         ),
       );
-    expect(layout(grid(7, 5), 1, PHONE).width).toBe(layout(grid(5, 7), 1, PHONE).width);
+    expect(layout(grid(4, 3), 1, PHONE).width).toBe(layout(grid(3, 4), 1, PHONE).width);
   });
 
   it('a box is as wide as its label’s longest word, and no line is wider than its box', () => {
