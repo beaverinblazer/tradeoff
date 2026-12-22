@@ -1,0 +1,43 @@
+{
+  "id": "a-small-change-at-lunch",
+  "unit": 8,
+  "place": 3,
+  "title": "A small change at lunch",
+  "story": "On Tuesday at noon a new version took the discounts away, in all six countries where our order system runs. We noticed after forty minutes, when a student in Brno wrote: “Did I do something wrong?”\n\nThe change was one line long. “That’s why I sent it to everyone,” says Marek. “It was so small.” Liis has brought a story about another small change.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Cloudflare, July 2019. The company stands in front of a large part of the web and looks at each request before it passes it on. At 13:42 one small new rule is sent out, meant to spot attacks. For now it is only to count, and to block nobody. A few minutes later, processors all over the world are fully busy, and visitors see an error page in place of millions of sites. An attack is suspected, but there is none. At 14:07 the rules are switched off everywhere, and the web comes back. What happened?",
+    "choices": [
+      {
+        "id": "enormous",
+        "text": "Checking requests against the rule took enormous work, on every machine at the same moment"
+      },
+      {
+        "id": "blocked",
+        "text": "The rule took ordinary visitors for attackers and blocked them, in every country at once"
+      },
+      {
+        "id": "restarted",
+        "text": "The machines had to restart to load the rule, and all of them did so at the same moment"
+      },
+      {
+        "id": "tests",
+        "text": "Nobody had tried the rule, so a typing mistake in it stopped the program that reads it"
+      }
+    ],
+    "key": {
+      "answer": "enormous",
+      "why": "The rule was a pattern for text, and for some texts it had to try a vast number of ways to fit. So it used up the processors without blocking anybody. It had been tested, and the tests passed: they asked if rules found the right things, and not how much work that took. New programs went out in steps there, a few places first. But rules could go to every machine in the world within seconds, so that a new attack could be stopped quickly. That was allowed, and it was meant well. Afterwards the company sent rules out in steps too, and kept the quick way for real attacks. A setting or a rule can break as much as new code."
+    },
+    "postmortem": "cloudflare-2019"
+  },
+  "ladder": {
+    "decision": 36,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["two-groups-at-once"]
+}

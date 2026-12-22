@@ -1,0 +1,32 @@
+{
+  "id": "groups-larger-photos",
+  "card": "note",
+  "note": "two-groups-at-once",
+  "domain": "stays",
+  "text": "On 20 June, a site for holiday homes made its photos larger for everybody. In the four weeks after that, 18 per cent more homes were booked than in the four weeks before. The team would like to make the photos larger still.",
+  "choices": [
+    {
+      "id": "unknown",
+      "text": "Nobody can say from this if the photos helped, because summer began as well"
+    },
+    {
+      "id": "helped",
+      "text": "The photos helped, because four weeks are long enough to be sure of it"
+    },
+    {
+      "id": "a-little",
+      "text": "The photos helped a little, and the rest of the 18 per cent was the summer"
+    }
+  ],
+  "key": {
+    "answer": "unknown",
+    "why": "In June and July more people book anyway, on every such site. How much of the 18 per cent comes from the photos can’t be told, and it could even be less than nothing. Half the guests with small photos and half with large ones, in the same four weeks, would have shown it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "controlled-experiments",
+        "for": "Two groups by chance at the same time, how many people are needed, and what can mislead"
+      }
+    ]
+  }
+}

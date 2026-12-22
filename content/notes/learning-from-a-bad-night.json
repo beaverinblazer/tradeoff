@@ -1,0 +1,13 @@
+{
+  "id": "learning-from-a-bad-night",
+  "area": "running-it",
+  "title": "Learning from a bad night",
+  "text": "After an outage, somebody writes down what happened, what people saw and did, and what made it possible. It begins from this: everybody did what seemed right, with what they knew at that moment. “The engineer typed the wrong command” is not the end. Why was it possible, and why did it look right?\nPeople can’t be repaired, but systems can. At the end stand a few changes, each with a name and a date. And others read the paper, or it might as well not have been written.",
+  "decisions": [45, 38],
+  "sources": [
+    {
+      "source": "sre-postmortem-culture",
+      "for": "Assume that everybody did the right thing with what they knew, and change the system, not the people"
+    }
+  ]
+}

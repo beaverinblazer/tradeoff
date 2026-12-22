@@ -1,0 +1,30 @@
+{
+  "id": "four-more-for-the-cluster",
+  "unit": 8,
+  "place": 2,
+  "title": "Four more for the cluster",
+  "story": "Our sixty services run on one cluster, and the six people who look after it would love to see everything there. The lawyers are done with Lisbon, and four more programs are on the list for this month: the invoices, the photos, the search, and the route planner that came with the firm in Lisbon.\n\nLiis has asked what each of them needs, and has written it on the drawing. “All four run in a container,” says Marek. “I’ve tried it on my laptop.” Liis says nothing, and goes on looking at the drawing.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the box of the program that should stay out of the cluster.",
+    "key": {
+      "answer": "route-planner",
+      "why": "A cluster is good at letting many programs share machines. The route planner shares nothing: it takes every core it finds, so it would need a machine of its own there too. And a container brings its own files, but the machine’s system lies below it, and this program wants the one from 2012. So the six would have to look after an old machine in the middle of the new ones. On a virtual machine of its own it harms nobody. The other three are ordinary guests. The invoices use an hour that nobody else wants, the photos get more machines when they need them, and a cluster can give the search a disk that stays.",
+      "accepted": [
+        {
+          "answer": "needs-whole-machine",
+          "why": "This arrow says why it doesn’t fit: a whole machine, and a system that nothing else here uses. What stays outside is the program it comes from."
+        }
+      ],
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 50,
+    "steps": [5]
+  }
+}

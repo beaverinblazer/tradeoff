@@ -1,0 +1,32 @@
+{
+  "id": "orders-one-in-a-million",
+  "card": "note",
+  "note": "trying-every-order",
+  "domain": "payments",
+  "text": "For a new payment design, a program finds an order of steps in which a shopper pays twice. It is a strange one: 22 steps, with a break in the network at just the right place. The team reckons that it happens once in a million payments. The firm takes three million a day.",
+  "choices": [
+    {
+      "id": "every-day",
+      "text": "About three shoppers a day will pay twice, so the design has to change now"
+    },
+    {
+      "id": "by-hand",
+      "text": "About one shopper a year will pay twice, so somebody can put it right by hand"
+    },
+    {
+      "id": "never",
+      "text": "It takes so many steps that in practice it won’t happen to any shopper"
+    }
+  ],
+  "key": {
+    "answer": "every-day",
+    "why": "Three million a day, one in a million: three each day, about a thousand a year. What is strange on paper is daily life at this size. A test would hardly have met it, and later nobody could have said how it came about. Before anything is built, it costs a change on paper.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "amazon-formal-methods",
+        "for": "A fault that needed 35 steps to show, and at large size even very rare events happen often"
+      }
+    ]
+  }
+}

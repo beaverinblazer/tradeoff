@@ -1,0 +1,32 @@
+{
+  "id": "night-eight-a-month",
+  "card": "note",
+  "note": "learning-from-a-bad-night",
+  "domain": "platform",
+  "text": "A hosting firm has about one outage a month. After each, the team writes an honest report with eight things to change, each with a name. Between its other work it gets three of them done in a month. In a year it wants to look at the whole list again.",
+  "choices": [
+    {
+      "id": "sixty",
+      "text": "In a year about 60 changes are open, and those that matter are somewhere among them"
+    },
+    {
+      "id": "done",
+      "text": "In a year most of the changes are done, because each of them has a name"
+    },
+    {
+      "id": "ninety",
+      "text": "In a year about 90 changes are open, because hardly any will be done"
+    }
+  ],
+  "key": {
+    "answer": "sixty",
+    "why": "Eight come and three go, so the list grows by five a month: 60 in a year. A name helps only if that person also has the time. Better the two or three changes that would have made the most difference, and to say openly that the rest won’t be done.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-postmortem-culture",
+        "for": "Changes that come from a report must be followed up, or the report was for nothing"
+      }
+    ]
+  }
+}

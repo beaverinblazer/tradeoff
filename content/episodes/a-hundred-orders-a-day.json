@@ -1,0 +1,54 @@
+{
+  "id": "a-hundred-orders-a-day",
+  "unit": 8,
+  "place": 4,
+  "title": "A hundred orders a day",
+  "story": "It is spring, and Lisbon gets our order system in place of its own. The data has been moved, and for the first weeks both systems can read and write it.\n\nLiis has done a sum. With a hundred orders a day, a fault that hits one order in fifty would show twice before evening. “And one of the two will be Senhor Duarte,” say the three in Lisbon, “who always complains.” They want one thing: if something is wrong, Lisbon must be back where it was within a minute. A second set of servers for a few weeks would cost €300.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How does our system reach Lisbon’s customers?",
+    "choices": [
+      {
+        "id": "two-systems",
+        "text": "As a second full system beside the old one, with a switch"
+      },
+      {
+        "id": "one-by-one",
+        "text": "On one of Lisbon’s servers after another, within an hour"
+      },
+      {
+        "id": "few-first",
+        "text": "To five customers in a hundred first, and to the rest a day later"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "no-compare",
+        "text": "There are too few orders to compare, so what counts is a quick way back"
+      },
+      {
+        "id": "cheap",
+        "text": "A second set of servers costs only €300, so there is no reason to save"
+      },
+      {
+        "id": "one-in-fifty",
+        "text": "One order in fifty is a lot, so as few customers as possible may meet it"
+      }
+    ],
+    "key": {
+      "answer": "two-systems",
+      "reason": "no-compare",
+      "why": "Five customers in a hundred would be about five orders a day. A fault that hits one order in fifty would show there about once in ten days, and nobody could tell it from bad luck. So the small share protects many and warns nobody. One server after another shows no more, and the way back takes as long as the way there. If the old system stays ready beside the new one, a switch brings Lisbon back within a minute, and both can read what was ordered meanwhile. That it costs only €300 makes it easier, but it isn’t why.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 36,
+    "steps": [4, 5]
+  },
+  "notes": ["live-is-not-yet-on"]
+}

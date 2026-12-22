@@ -1,0 +1,32 @@
+{
+  "id": "flag-three-quiet-weeks",
+  "card": "note",
+  "note": "live-is-not-yet-on",
+  "domain": "energy",
+  "text": "A new way of working out bills went live on all machines three weeks ago, switched off. “It’s been live for three weeks without a single fault,” says a colleague, “so we can switch it on for all two million customers tonight.”",
+  "choices": [
+    {
+      "id": "nothing",
+      "text": "Nobody knows yet if the new way is right, because it hasn’t been used so far"
+    },
+    {
+      "id": "most",
+      "text": "The three weeks have shown most faults, and only rare ones can be left"
+    },
+    {
+      "id": "machines",
+      "text": "The three weeks have shown that the machines are strong enough for it"
+    }
+  ],
+  "key": {
+    "answer": "nothing",
+    "why": "No bill has been worked out in the new way yet, not even one. So tonight is its first day, and with two million customers at once. A few hundred first, and a look at their bills, would be the first real test.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-cloud-2025",
+        "for": "Code went live weeks before it first ran, and then it ran everywhere within seconds"
+      }
+    ]
+  }
+}

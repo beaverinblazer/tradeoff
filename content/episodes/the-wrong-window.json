@@ -3,7 +3,7 @@
   "unit": 8,
   "place": 6,
   "title": "The wrong window",
-  "story": "It is 23:00. Somebody who has been awake since five wants to empty one last table in the test system, and then go to bed. It was the other window.\n\nIn Lisbon, where people eat late, 1,400 restaurants have nothing on the menu any more. “No problem,” says Marek, “we have backups.” Everybody looks at Liis, who set them up two years ago. “We do,” says Liis slowly. “I think.”",
+  "story": "It is 23:00. Somebody who has been awake since five wants to empty one last table in the test system, and then go to bed. It was the other window.\n\nIn Lisbon, where people eat late, all 40 restaurants have nothing on the menu any more. “No problem,” says Marek, “we have backups.” Everybody looks at Liis, who set them up two years ago. “We do,” says Liis slowly. “I think.”",
   "diagram": {
     "id": "road-to-live",
     "step": 6

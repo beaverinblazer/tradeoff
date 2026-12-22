@@ -1,0 +1,13 @@
+{
+  "id": "trying-every-order",
+  "area": "running-it",
+  "title": "Trying every order",
+  "text": "When two programs work at the same time, their steps can fall in more orders than anybody can think through. A rule such as “no order is paid twice” may hold in all of them but one.\nBefore anything is built, the design can be written down in a small exact language, together with the rule. A program then tries every order, and if one breaks the rule, it shows the steps. Tests that cause faults at random see only some of the orders. But the program checks only what it is asked, and it knows the design, not the code.",
+  "decisions": [51],
+  "sources": [
+    {
+      "source": "amazon-formal-methods",
+      "for": "A program tried every order of the steps and found a fault that reviews and tests had missed"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "flag-six-switches",
+  "card": "note",
+  "note": "live-is-not-yet-on",
+  "domain": "platform",
+  "text": "A program has six switches, and any of them can be on or off. Before a release, a team tries each switch once on and once off, with all the others off. All of these tests pass. “Then we have seen everything it can do,” says somebody.",
+  "choices": [
+    {
+      "id": "sixty-four",
+      "text": "It can run in 64 ways, and they have seen only seven of them"
+    },
+    {
+      "id": "twelve",
+      "text": "It can run in 12 ways, and they have seen every one of them"
+    },
+    {
+      "id": "thirty-six",
+      "text": "It can run in 36 ways, and they have seen a third of them"
+    }
+  ],
+  "key": {
+    "answer": "sixty-four",
+    "why": "Two ways for each switch, six times over: 2 × 2 × 2 × 2 × 2 × 2 = 64. They have seen all off, and each one on by itself: seven. What two switches do together nobody knows. Nobody can try all 64 before each release, and that is the reason to take out a switch that has done its work.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-cloud-2025",
+        "for": "A path in the code that no release had ever run"
+      }
+    ]
+  }
+}

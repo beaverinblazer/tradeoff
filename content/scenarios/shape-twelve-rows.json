@@ -36,7 +36,7 @@
     "runs": [],
     "sources": [
       {
-        "source": "gocardless-2015",
+        "source": "gocardless-lock",
         "for": "A change to small, empty tables stopped the service, because everybody had to wait behind it"
       },
       {

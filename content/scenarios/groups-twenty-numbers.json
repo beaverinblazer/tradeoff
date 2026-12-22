@@ -1,0 +1,32 @@
+{
+  "id": "groups-twenty-numbers",
+  "card": "note",
+  "note": "two-groups-at-once",
+  "domain": "video",
+  "text": "A video site tries a new start page with two groups. How long people watch, the number that was to decide, is the same in both. So the team looks at twenty others. One is clearly better: more people open the help page and close it again. A result as clear as that comes up by chance once in twenty.",
+  "choices": [
+    {
+      "id": "chance",
+      "text": "This is about what chance alone would bring, so the new page has shown nothing"
+    },
+    {
+      "id": "found",
+      "text": "The new page helps with one thing, so it was worth trying after all"
+    },
+    {
+      "id": "more",
+      "text": "The new page needs a longer test, because one of the numbers has moved"
+    }
+  ],
+  "key": {
+    "answer": "chance",
+    "why": "Twenty numbers, and one in twenty looks good by chance: one is just what you would expect if the page did nothing. Whoever looks at enough numbers always finds one. That is the reason to say beforehand which one counts. A find like this can be the idea for a new test, and no more.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "controlled-experiments",
+        "for": "Two groups by chance at the same time, how many people are needed, and what can mislead"
+      }
+    ]
+  }
+}

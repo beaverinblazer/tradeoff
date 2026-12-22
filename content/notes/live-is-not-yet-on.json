@@ -1,0 +1,14 @@
+{
+  "id": "live-is-not-yet-on",
+  "area": "running-it",
+  "title": "Live is not yet on",
+  "text": "A new version can go live with its new part switched off. That is one step. To switch the part on is another, on another day, and first for a few people. So there are two ways back as well, and a switch goes back in seconds.\nBut a switch is a change like any other. Code that nobody has run yet is as untried after three weeks as on its first day. And each switch makes two programs out of one, so take it out once the part is there to stay.",
+  "decisions": [36],
+  "sources": [
+    {
+      "source": "google-cloud-2025",
+      "for": "Code went live weeks before it first ran, and then it ran everywhere within seconds"
+    }
+  ],
+  "ddia": [2]
+}

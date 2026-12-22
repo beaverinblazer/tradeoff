@@ -1,0 +1,32 @@
+{
+  "id": "file-ninth-day",
+  "card": "note",
+  "note": "machines-from-a-file",
+  "domain": "payments",
+  "text": "To set up all machines for one country takes a payment firm two days of work by hand. To write a file for it once would take nine days, and after that a country is nearly no work. The firm is in two countries and enters two new ones each year.",
+  "choices": [
+    {
+      "id": "third-year",
+      "text": "The file has paid for itself when the fifth country from now is set up"
+    },
+    {
+      "id": "second",
+      "text": "The file has paid for itself as soon as a second country comes from it"
+    },
+    {
+      "id": "never",
+      "text": "The file will hardly ever pay for itself with only two countries a year"
+    }
+  ],
+  "key": {
+    "answer": "third-year",
+    "why": "Nine days against two for each country: after four it is nine against eight, after the fifth nine against ten. At two a year, that is in the third year. And the sum leaves out what is hard to count: countries that are really alike, and one that can be built again after a bad day.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-infrastructure-as-code",
+        "for": "The same file gives the same environment each time, and a change belongs in the file, not in what was made from it"
+      }
+    ]
+  }
+}

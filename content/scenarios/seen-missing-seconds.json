@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 52,
   "domain": "video",
-  "text": "When somebody opens a film, 14 services work for that page, some at the same time and some one after the other. In the evening it takes three seconds. Each team shows its chart: on average its service answers in less than 100 thousandths of a second, in the evening too. Each service writes a line for every call, with its own time and the name of the film. The same film is opened by thousands of people in the same minute.",
+  "text": "When somebody opens a film, 14 services work for that page, some at the same time and some one after the other. In the evening it takes three seconds. Each team shows its chart: on average its service answers in less than a tenth of a second, in the evening too. Each service writes a line for every call, with its own time and the name of the film. The same film is opened by thousands of people in the same minute.",
   "reasons": [
     {
       "id": "between",

@@ -1,0 +1,58 @@
+{
+  "id": "three-people-in-lisbon",
+  "unit": 8,
+  "place": 1,
+  "title": "Three people in Lisbon",
+  "story": "We have bought a small delivery firm in Lisbon. It has a hundred orders a day, three engineers and one computer, which stands under a desk and takes the orders. On warm days somebody opens the window for it.\n\n“Just put it where everything else runs,” says Marek. But the lawyers want the two firms kept apart until spring, so nobody of ours may touch it before then. The three in Lisbon will look after it on their own. It is an ordinary web program, busy all day and never very busy. “We’d rather not know what a server is called,” they say.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Where will Lisbon’s order service run until spring?",
+    "choices": [
+      {
+        "id": "machines",
+        "text": "On two rented machines that the three look after"
+      },
+      {
+        "id": "cluster",
+        "text": "On a cluster that the three run themselves"
+      },
+      {
+        "id": "platform",
+        "text": "On a platform that runs their container for them"
+      },
+      {
+        "id": "functions",
+        "text": "As functions that start for each request"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "steady",
+        "text": "It is ordinary work, all day long, and three people have no time for what lies below"
+      },
+      {
+        "id": "spring",
+        "text": "It is only until spring, so any of these ways would be good enough"
+      },
+      {
+        "id": "small",
+        "text": "A hundred orders a day are so few that it should cost nothing while it waits"
+      }
+    ],
+    "key": {
+      "answer": "platform",
+      "reason": "steady",
+      "why": "Three people with one program don’t want to know about updates of a system, and a platform takes that off their hands. Two machines would be cheap to rent, but each needs somebody who looks after it, and a cluster needs that even more. Functions would run it as well, and a hundred orders are few. But an order brings hundreds of requests, all day long, so there is hardly a quiet hour to save money in. And the program would have to be cut up for that. Until spring, the best thing is the one that changes least.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 50,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["machines-from-a-file"]
+}

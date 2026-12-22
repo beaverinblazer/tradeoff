@@ -1,0 +1,32 @@
+{
+  "id": "file-after-the-water",
+  "card": "note",
+  "note": "machines-from-a-file",
+  "domain": "clinics",
+  "text": "Water has ruined a clinic’s machine room. “No problem,” says a colleague, “we have the file.” It was last used 14 months ago. Since then, about thirty things were put right on the machines, by hand, each within minutes. The data is safe elsewhere.",
+  "choices": [
+    {
+      "id": "old",
+      "text": "The new machines will be those of 14 months ago, and the thirty repairs are missing"
+    },
+    {
+      "id": "same",
+      "text": "The new machines will be just like the ones that were in the ruined room"
+    },
+    {
+      "id": "newer",
+      "text": "The new machines will be better, because nobody has touched them by hand"
+    }
+  ],
+  "key": {
+    "answer": "old",
+    "why": "The file knows only what somebody has written into it. The thirty repairs were on the machines, and the machines are gone. Nobody will remember all thirty. If the program had run every week, each repair by hand would have been missed after a few days.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-infrastructure-as-code",
+        "for": "The same file gives the same environment each time, and a change belongs in the file, not in what was made from it"
+      }
+    ]
+  }
+}

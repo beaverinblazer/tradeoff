@@ -1,0 +1,36 @@
+{
+  "id": "flag-noon-for-all",
+  "card": "note",
+  "note": "live-is-not-yet-on",
+  "domain": "events",
+  "text": "A ticket shop brings each version to one machine after another, over a whole day, so that a fault hits only a few buyers. The new seat map came along like that last week, switched off. Today at noon somebody switches it on, for the whole shop.",
+  "choices": [
+    {
+      "id": "all-at-noon",
+      "text": "If the seat map has a fault, all buyers meet it at noon, and the slow day has helped nobody"
+    },
+    {
+      "id": "found",
+      "text": "If the seat map had a fault, the slow day would have shown it before anybody was hurt"
+    },
+    {
+      "id": "few",
+      "text": "If the seat map has a fault, only the buyers on the first machine will meet it"
+    }
+  ],
+  "key": {
+    "answer": "all-at-noon",
+    "why": "The careful day was for code that did nothing. The moment that counts is the switch, and it has no careful way of its own here. A switch can go the same way as a version: first one buyer in a hundred, then a look, then more.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-cloud-2025",
+        "for": "Code went live weeks before it first ran, and then it ran everywhere within seconds"
+      },
+      {
+        "source": "aws-safe-deployments",
+        "for": "Changes of settings and switches go the same careful way as code"
+      }
+    ]
+  }
+}

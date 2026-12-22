@@ -1,0 +1,32 @@
+{
+  "id": "file-four-hundred",
+  "card": "note",
+  "note": "machines-from-a-file",
+  "domain": "video",
+  "text": "A video site’s machines are made from a file. One night in a crisis, a colleague raises a limit from 100 to 400 by hand, straight on the live machines. The site has been well since. On Thursday somebody else adds a disk in the file and lets the program run.",
+  "choices": [
+    {
+      "id": "back",
+      "text": "The limit is 100 again after Thursday, and the crisis can come back"
+    },
+    {
+      "id": "stays",
+      "text": "The limit stays at 400, because only the disk was changed in the file"
+    },
+    {
+      "id": "asks",
+      "text": "The program stops, because it finds a value that it didn’t set itself"
+    }
+  ],
+  "key": {
+    "answer": "back",
+    "why": "The file still says 100. The program makes what is there equal to the file, and it can’t know that 400 was a rescue and no mistake. A repair by hand may be right at night. In the morning it belongs in the file.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-infrastructure-as-code",
+        "for": "The same file gives the same environment each time, and a change belongs in the file, not in what was made from it"
+      }
+    ]
+  }
+}

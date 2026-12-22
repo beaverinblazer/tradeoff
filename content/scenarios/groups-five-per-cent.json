@@ -1,0 +1,32 @@
+{
+  "id": "groups-five-per-cent",
+  "card": "note",
+  "note": "two-groups-at-once",
+  "domain": "events",
+  "text": "A ticket shop tried a new payment page against the old one. Two weeks were just enough to be sure of a difference of 20 per cent. The next idea is smaller: if it helps, it will be by about 5 per cent. The shop has as many buyers as before.",
+  "choices": [
+    {
+      "id": "thirty-two",
+      "text": "It takes about 32 weeks to be sure, so the test is hardly worth it"
+    },
+    {
+      "id": "eight",
+      "text": "It takes about eight weeks to be sure, because the difference is a quarter"
+    },
+    {
+      "id": "two",
+      "text": "It takes about two weeks again, because just as many buyers come"
+    }
+  ],
+  "key": {
+    "answer": "thirty-two",
+    "why": "A quarter of the difference needs sixteen times as many people: four times for the first half, and four times for the second. Two weeks become 32. By then the shop has changed ten other things. For small ideas it is often better to decide without a test, or to try something bolder.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "controlled-experiments",
+        "for": "Two groups by chance at the same time, how many people are needed, and what can mislead"
+      }
+    ]
+  }
+}

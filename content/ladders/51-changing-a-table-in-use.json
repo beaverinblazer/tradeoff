@@ -33,7 +33,7 @@
       "for": "Which changes write all rows again, and under which lock"
     },
     {
-      "source": "gocardless-2015",
+      "source": "gocardless-lock",
       "for": "Why the change must not wait for long"
     },
     {

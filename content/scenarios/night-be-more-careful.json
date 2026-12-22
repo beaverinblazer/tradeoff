@@ -1,0 +1,32 @@
+{
+  "id": "night-be-more-careful",
+  "card": "note",
+  "note": "learning-from-a-bad-night",
+  "domain": "logistics",
+  "text": "A clerk in a warehouse sent 40 lorries to the wrong town. On the screen, the button for “today” is next to the one for “all days”, and both are grey. The report ends with one line: “The clerk was tired, and will be more careful from now on.”",
+  "choices": [
+    {
+      "id": "again",
+      "text": "It will happen again, most likely to somebody else"
+    },
+    {
+      "id": "solved",
+      "text": "It won’t happen again, because the clerk knows it now"
+    },
+    {
+      "id": "training",
+      "text": "It will happen less often, if all clerks read the report"
+    }
+  ],
+  "key": {
+    "answer": "again",
+    "why": "The two grey buttons are still there tomorrow, and so are tired people. The next question is why a wrong button could send 40 lorries at all. Then other changes come up: buttons that differ, or a line that says “40 lorries, all days” before anything leaves.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-postmortem-culture",
+        "for": "Assume that everybody did the right thing with what they knew, and change the system, not the people"
+      }
+    ]
+  }
+}

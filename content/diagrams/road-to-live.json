@@ -32,7 +32,8 @@
       "kind": "client",
       "column": 0,
       "row": 1,
-      "from": 6
+      "from": 6,
+      "until": 6
     },
     {
       "id": "test-data",
@@ -40,7 +41,8 @@
       "kind": "store",
       "column": 1,
       "row": 1,
-      "from": 6
+      "from": 6,
+      "until": 6
     },
     {
       "id": "live-data",
@@ -48,7 +50,8 @@
       "kind": "store",
       "column": 2,
       "row": 1,
-      "from": 6
+      "from": 6,
+      "until": 6
     },
     {
       "id": "backups",
@@ -56,7 +59,249 @@
       "kind": "store",
       "column": 1,
       "row": 2,
-      "from": 6
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "lisbon-team",
+      "label": "Three in Lisbon",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "desk-computer",
+      "label": "Under a desk",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "cluster",
+      "label": "Cluster",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "invoices",
+      "label": "Invoices",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "photos",
+      "label": "Photos",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "search",
+      "label": "Search",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "route-planner",
+      "label": "Route planner",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "estonia",
+      "label": "Estonia",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "poland",
+      "label": "Poland",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "four-more",
+      "label": "Four more",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "lisbon-customers",
+      "label": "Lisbon’s customers",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "lisbon-servers",
+      "label": "Lisbon’s servers",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "old-version",
+      "label": "Old version",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "orders-table",
+      "label": "Table of orders",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "callers",
+      "label": "Lisbon’s customers",
+      "kind": "client",
+      "column": 2,
+      "row": 1,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "on-duty",
+      "label": "Person on duty",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "step-basket",
+      "label": "Basket",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-menu",
+      "label": "Menu",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-prices",
+      "label": "Prices",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-discounts",
+      "label": "Discounts",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-zones",
+      "label": "Zones",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-payment",
+      "label": "Payment",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-kitchen",
+      "label": "Kitchen",
+      "kind": "service",
+      "column": 0,
+      "row": 3,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-couriers",
+      "label": "Couriers",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "step-receipts",
+      "label": "Receipts",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "alarms",
+      "label": "Alarms",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 9
+    },
+    {
+      "id": "on-duty-at-night",
+      "label": "Person on duty",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 9
     }
   ],
   "arrows": [
@@ -82,7 +327,8 @@
       "end": "account",
       "label": "uses",
       "kind": "waits",
-      "from": 6
+      "from": 6,
+      "until": 6
     },
     {
       "id": "reads-live",
@@ -90,7 +336,8 @@
       "end": "live-data",
       "label": "reads",
       "kind": "waits",
-      "from": 6
+      "from": 6,
+      "until": 6
     },
     {
       "id": "changes-test",
@@ -98,7 +345,8 @@
       "end": "test-data",
       "label": "can delete",
       "kind": "waits",
-      "from": 6
+      "from": 6,
+      "until": 6
     },
     {
       "id": "changes-live",
@@ -106,7 +354,8 @@
       "end": "live-data",
       "label": "can delete",
       "kind": "waits",
-      "from": 6
+      "from": 6,
+      "until": 6
     },
     {
       "id": "changes-backups",
@@ -114,7 +363,203 @@
       "end": "backups",
       "label": "can delete",
       "kind": "waits",
-      "from": 6
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "looks-after",
+      "start": "lisbon-team",
+      "end": "desk-computer",
+      "label": "look after",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "needs-an-hour",
+      "start": "invoices",
+      "end": "cluster",
+      "label": "an hour each night",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "needs-more",
+      "start": "photos",
+      "end": "cluster",
+      "label": "more machines at some times",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "needs-disk",
+      "start": "search",
+      "end": "cluster",
+      "label": "a disk that keeps its index",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "needs-whole-machine",
+      "start": "route-planner",
+      "end": "cluster",
+      "label": "every core it finds, and a system from 2012",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "to-estonia",
+      "start": "new-version",
+      "end": "estonia",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "to-poland",
+      "start": "new-version",
+      "end": "poland",
+      "label": "all at once",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "to-four-more",
+      "start": "new-version",
+      "end": "four-more",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "hundred-a-day",
+      "start": "lisbon-customers",
+      "end": "lisbon-servers",
+      "label": "100 orders a day",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "to-lisbon",
+      "start": "new-version",
+      "end": "lisbon-servers",
+      "label": "how?",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "old-uses",
+      "start": "old-version",
+      "end": "orders-table",
+      "label": "uses",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "new-uses",
+      "start": "new-version",
+      "end": "orders-table",
+      "label": "uses",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "calls",
+      "start": "callers",
+      "end": "on-duty",
+      "label": "telephone",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "basket-then-menu",
+      "start": "step-basket",
+      "end": "step-menu",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "menu-then-prices",
+      "start": "step-menu",
+      "end": "step-prices",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "prices-then-discounts",
+      "start": "step-prices",
+      "end": "step-discounts",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "discounts-then-zones",
+      "start": "step-discounts",
+      "end": "step-zones",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "zones-then-payment",
+      "start": "step-zones",
+      "end": "step-payment",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "payment-then-kitchen",
+      "start": "step-payment",
+      "end": "step-kitchen",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "kitchen-then-couriers",
+      "start": "step-kitchen",
+      "end": "step-couriers",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "couriers-then-receipts",
+      "start": "step-couriers",
+      "end": "step-receipts",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "busy",
+      "start": "servers",
+      "end": "alarms",
+      "label": "“busy”",
+      "kind": "waits",
+      "from": 9
+    },
+    {
+      "id": "rings",
+      "start": "alarms",
+      "end": "on-duty-at-night",
+      "label": "20 calls a night",
+      "kind": "waits",
+      "from": 9
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "id": "orders-of-six-steps",
+  "card": "note",
+  "note": "trying-every-order",
+  "domain": "stays",
+  "text": "To book a room, a program does three steps, always one after the other. Two guests book the same room at the same moment, so six steps fall in between each other. Two colleagues have gone through six of the possible orders on paper. The room was never given twice.",
+  "choices": [
+    {
+      "id": "fourteen",
+      "text": "There are 20 orders, and in the other 14 the room may be given twice"
+    },
+    {
+      "id": "all-seen",
+      "text": "There are six orders, and in none of them the room is given twice"
+    },
+    {
+      "id": "three-left",
+      "text": "There are nine orders, and in the other three the room may be given twice"
+    }
+  ],
+  "key": {
+    "answer": "fourteen",
+    "why": "Choose which three of the six places belong to the first guest: there are 20 ways to do that. With three guests it would be 1,680. That is why people stop after a few, and why a program is better at this. It doesn’t get tired, and it doesn’t choose the orders that look likely.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "amazon-formal-methods",
+        "for": "A program tried every order of the steps and found a fault that reviews and tests had missed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "orders-waiting-for-ever",
+  "card": "note",
+  "note": "trying-every-order",
+  "domain": "clinics",
+  "text": "A clinic gives beds to patients. A program has tried every order of the steps against one rule: no bed is given to two patients. The rule holds in all of them. A month after the start, a patient has been waiting since the morning, and three beds are free.",
+  "choices": [
+    {
+      "id": "not-asked",
+      "text": "The design may well be at fault, because nobody asked if everyone gets a bed"
+    },
+    {
+      "id": "code",
+      "text": "The code must be at fault, because the design was checked in every order"
+    },
+    {
+      "id": "beds",
+      "text": "The rule must have been broken in an order that the program left out"
+    }
+  ],
+  "key": {
+    "answer": "not-asked",
+    "why": "A design that never gives anybody a bed keeps this rule perfectly. The program answers what it is asked, in every order, and nothing else. “Whoever waits gets a bed in the end” is a second rule, and it has to be written down too. The code may be wrong as well, but the check doesn’t say so.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "amazon-formal-methods",
+        "for": "What wasn’t asked wasn’t found: one design had a fault of this kind that the check had left out"
+      }
+    ]
+  }
+}

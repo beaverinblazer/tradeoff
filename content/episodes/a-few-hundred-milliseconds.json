@@ -1,0 +1,43 @@
+{
+  "id": "a-few-hundred-milliseconds",
+  "unit": 8,
+  "place": 5,
+  "title": "A few hundred milliseconds",
+  "story": "We want to add one small rule to the table of orders. Liis has tried it on a copy, with half a billion rows in it. It took a few hundred milliseconds.\n\n“So nobody will notice,” says Marek, with a finger already on the key. It is ten past twelve, and in six countries people are ordering lunch. “It wasn’t lunchtime on the copy,” says Liis.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "GoCardless, a company that collects payments. Two tables have got new names, and the links from them to two other tables are to be made again under the new names. The two tables are empty, and no program uses them yet. The change starts on the live database. For about 15 seconds, requests to the company get no answer in time. Then the change is through, and all is well again. On a copy of the database, the same change takes a few hundred milliseconds. What happened?",
+    "choices": [
+      {
+        "id": "queue",
+        "text": "The change waited for a slow query on a linked table, and all others queued behind it"
+      },
+      {
+        "id": "rows",
+        "text": "To make the links again, the database had to look at every row of the linked tables"
+      },
+      {
+        "id": "cache",
+        "text": "The change emptied the database’s memory, and it had to be filled again from the disk"
+      },
+      {
+        "id": "names",
+        "text": "Programs still asked for the old names, and failed until they had been started again"
+      }
+    ],
+    "key": {
+      "answer": "queue",
+      "why": "The two tables were empty, but the links led to two others, which were among the busiest of all. To make a link, the database wanted such a table for itself, for a moment. A slow query was still reading it, so the change had to wait. And whoever came after the change had to wait behind it, though they only wanted to read. When the slow query was done, the change needed its moment, and the queue was gone. The copy had no slow query and no queue, so there was nothing to see. Since then the company has told others: give a change a short limit for waiting, and try again later."
+    },
+    "postmortem": "gocardless-lock"
+  },
+  "ladder": {
+    "decision": 51,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["trying-every-order"]
+}

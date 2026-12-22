@@ -1,0 +1,25 @@
+{
+  "id": "not-ours",
+  "unit": 8,
+  "place": 8,
+  "title": "Not ours",
+  "story": "To place an order, our system now asks nine services, one after another. It has become slow. Not always, but often enough for a mail each morning.\n\nNine teams have looked at nine charts, and nine teams have written the same sentence: “Not ours. Only one call in a hundred is slow with us.” All nine are right. “Then nothing is slow,” says Marek. Liis takes a pencil.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "Of a hundred orders, how many meet at least one slow call?",
+    "unit": "orders in a hundred",
+    "key": {
+      "low": 8,
+      "high": 10,
+      "why": "A single call is quick in 99 cases of 100. An order is quick only if all nine calls are: 0.99 times 0.99, nine times over, is about 0.91. So about nine orders in a hundred are slow somewhere. Nine times one in a hundred gives nearly the same, because so few orders meet two slow calls. With 800,000 orders a day, that is about 70,000. Each team sees its own hundredth, and nobody sees the order. To find out where one order lost its time, you need its whole path, through all nine."
+    }
+  },
+  "ladder": {
+    "decision": 52,
+    "steps": [3, 4]
+  }
+}

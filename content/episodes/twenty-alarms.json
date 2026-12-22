@@ -1,0 +1,42 @@
+{
+  "id": "twenty-alarms",
+  "unit": 8,
+  "place": 9,
+  "title": "Twenty alarms",
+  "story": "Last night the telephone rang twenty times for the person on duty. Twenty times a server was very busy, and twenty times it didn’t matter: people went on ordering, and the server went on being busy.\n\nThe next evening the telephone lies in a drawer, under the socks. “On silent,” says the person on duty, and yawns. “If it’s important, somebody will call.” Nobody laughs. Liis has brought a story about a Monday.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 9
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Sentry, July 2015. The company collects reports of faults from other people’s programs, a great many, day and night. On a Monday its main database suddenly takes no more changes. What is stored can still be read. The disk isn’t full, and nobody has released anything. It lasts for most of the working day in the United States, although several people are at work on it. In the end they empty one large table, and five minutes later all is well. What happened?",
+    "choices": [
+      {
+        "id": "numbers",
+        "text": "It had run out of the numbers it gives to each change, because its clean-up had fallen behind for a long time"
+      },
+      {
+        "id": "crowd",
+        "text": "More reports came in that Monday than it could write, and the queue grew faster than it was worked off"
+      },
+      {
+        "id": "broken",
+        "text": "A part of the disk was damaged, and it stopped writing until the damaged table had been emptied"
+      },
+      {
+        "id": "lock",
+        "text": "One large table was locked by a slow query, and all changes had to wait until it was emptied"
+      }
+    ],
+    "key": {
+      "answer": "numbers",
+      "why": "The database, Postgres, gives each change a number, and there are only about two billion of them in use at a time. A clean-up in the background makes old numbers free again. On very large tables that were written to all the time, it had been too slow for a long while. When the supply was nearly used up, the database refused every change, to protect what was stored, until the clean-up was done. That took hours, so they gave up one large table. How many numbers are left can be read at any time, days before. This is the rare alarm about a cause that may wake somebody: certain, serious, and with time to do something. If it isn’t lost among twenty others."
+    },
+    "postmortem": "sentry-2015"
+  },
+  "ladder": {
+    "decision": 38,
+    "steps": [1, 2, 3, 4]
+  }
+}

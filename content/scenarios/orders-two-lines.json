@@ -1,0 +1,32 @@
+{
+  "id": "orders-two-lines",
+  "card": "note",
+  "note": "trying-every-order",
+  "domain": "documents",
+  "text": "In spring a team checked the design of its shared documents: in every order of the steps, no sentence gets lost. In autumn a colleague changes two lines of the code, so that saving is quicker. The colleague runs the check again. It passes.",
+  "choices": [
+    {
+      "id": "says-nothing",
+      "text": "The check says nothing about the two lines, because it has never seen the code"
+    },
+    {
+      "id": "safe",
+      "text": "The check shows that the two lines are safe, because it tries every order"
+    },
+    {
+      "id": "almost",
+      "text": "The check shows that the two lines are safe, unless they run very seldom"
+    }
+  ],
+  "key": {
+    "answer": "says-nothing",
+    "why": "What was checked is the design from spring, and that hasn’t changed. If the two lines do something in another order now, the design no longer describes the code. Change the design first, let the program try it, and then change the code.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "amazon-formal-methods",
+        "for": "The design is checked, and not the code that is written from it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "groups-who-chose",
+  "card": "note",
+  "note": "two-groups-at-once",
+  "domain": "community",
+  "text": "Members of a singing app can switch to a new look if they like. After six weeks, those who switched have opened the app twice as often as those who didn’t. “The new look makes people sing,” says a colleague.",
+  "choices": [
+    {
+      "id": "keen",
+      "text": "Those who switched may have been the keener singers before"
+    },
+    {
+      "id": "twice",
+      "text": "The new look makes members open the app about twice as often"
+    },
+    {
+      "id": "weeks",
+      "text": "Six weeks are too short to see a difference between the groups"
+    }
+  ],
+  "key": {
+    "answer": "keen",
+    "why": "Whoever looks into the settings and tries something new is likely to be there often anyway. The members chose their group themselves, so the groups were different before the look was. Only if chance decides who gets the new look are the two alike in everything else.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "controlled-experiments",
+        "for": "Two groups by chance at the same time, how many people are needed, and what can mislead"
+      }
+    ]
+  }
+}

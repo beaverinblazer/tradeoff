@@ -1,0 +1,13 @@
+{
+  "id": "two-groups-at-once",
+  "area": "running-it",
+  "title": "Two groups at once",
+  "text": "Orders rise after a new version. Was it the version, or the rain? Before and after are two different times. So show the new to some and the old to others, during the same weeks, and let chance decide who gets which. What differs then comes from the new thing, or from chance.\nSay beforehand which number counts. Small differences need very many people: to see one half as large, you need four times as many. And give it whole weeks, because Mondays aren’t Sundays, and new things are clicked on because they are new.",
+  "decisions": [36],
+  "sources": [
+    {
+      "source": "controlled-experiments",
+      "for": "Two groups by chance at the same time, how many people are needed, and what can mislead"
+    }
+  ]
+}

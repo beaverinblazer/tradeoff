@@ -138,7 +138,7 @@
       "for": "Which changes write the whole table again, which only look at it, and what is locked meanwhile"
     },
     {
-      "source": "gocardless-2015",
+      "source": "gocardless-lock",
       "for": "A change that needs a moment can stop everything while it waits for a lock"
     },
     {

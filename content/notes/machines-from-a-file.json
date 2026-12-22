@@ -1,0 +1,13 @@
+{
+  "id": "machines-from-a-file",
+  "area": "running-it",
+  "title": "Machines from a file",
+  "text": "How many machines there are, with which versions, and who may reach which: all of that can be set by hand. Or it stands in a file, and a program makes it so. The same file gives the same result every time: for tests, for the next country, after a fire.\nThe program compares what is there with what the file says, and makes them equal. So it only works if the file is the one place where people change things. And a mistake in the file is made with great care, everywhere.",
+  "decisions": [50],
+  "sources": [
+    {
+      "source": "microsoft-infrastructure-as-code",
+      "for": "The same file gives the same environment each time, and a change belongs in the file, not in what was made from it"
+    }
+  ]
+}

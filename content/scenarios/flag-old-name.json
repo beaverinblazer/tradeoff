@@ -1,0 +1,32 @@
+{
+  "id": "flag-old-name",
+  "card": "note",
+  "note": "live-is-not-yet-on",
+  "domain": "payments",
+  "text": "In a payment program there is a switch called “quick-check”. It has been off for two years, and nobody remembers what it was for. On Monday another team needs a switch for its own new part, finds this one, and turns it on.",
+  "choices": [
+    {
+      "id": "old-too",
+      "text": "Code from two years ago starts to run again, together with the new part"
+    },
+    {
+      "id": "only-new",
+      "text": "Only the new part starts, because nobody has used the old one for so long"
+    },
+    {
+      "id": "next-version",
+      "text": "Nothing happens before the next version, because a switch is part of the code"
+    }
+  ],
+  "key": {
+    "answer": "old-too",
+    "why": "The switch only says on or off. Whatever still asks for it will run, and that is also the code from two years ago, which was written for a program that has changed since. An old switch should be taken out together with its code, and a new part gets a name of its own.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-cloud-2025",
+        "for": "Code went live weeks before it first ran, and then it ran everywhere within seconds"
+      }
+    ]
+  }
+}

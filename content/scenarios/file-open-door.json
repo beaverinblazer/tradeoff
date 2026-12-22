@@ -1,0 +1,36 @@
+{
+  "id": "file-open-door",
+  "card": "note",
+  "note": "machines-from-a-file",
+  "domain": "community",
+  "text": "For a club app, tests, a trial site and the live site are all made from one file. Somebody changes a line in it, so that the database can be reached from the office. By mistake the line says: from everywhere. The program then runs for all three at the same time.",
+  "choices": [
+    {
+      "id": "all-three",
+      "text": "All three databases are open to the world, within the same few minutes"
+    },
+    {
+      "id": "only-tests",
+      "text": "Only the tests are open to the world, because a file is tried there first"
+    },
+    {
+      "id": "refused",
+      "text": "None of them is open, because the program refuses what isn’t safe"
+    }
+  ],
+  "key": {
+    "answer": "all-three",
+    "why": "The program does what the file says, quickly and everywhere. That is its strength and its danger. So a change of the file deserves what a new version gets: somebody else reads it, then the tests get it, then the trial site, and the live site last.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-infrastructure-as-code",
+        "for": "The same file gives the same environment each time, and a change belongs in the file, not in what was made from it"
+      },
+      {
+        "source": "aws-safe-deployments",
+        "for": "Changes of the machines go in steps as well, not everywhere at once"
+      }
+    ]
+  }
+}

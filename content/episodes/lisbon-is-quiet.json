@@ -1,0 +1,61 @@
+{
+  "id": "lisbon-is-quiet",
+  "unit": 8,
+  "place": 7,
+  "title": "Lisbon is quiet",
+  "story": "Lisbon has been on our system for a week, and it was a bad week. On Monday orders failed for an hour, on Wednesday they were slow, on Friday they failed again. Each time we learned of it when the telephone rang. Senhor Duarte has the number by heart.\n\n“When it’s quiet here, we don’t know if all is well or if nothing works,” say the three in Lisbon. They want to know that something is wrong before the telephone rings, how bad it is, and since when. They have two days to build it.",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we add first?",
+    "choices": [
+      {
+        "id": "numbers",
+        "text": "A few numbers over time, such as orders and failures per minute"
+      },
+      {
+        "id": "lines",
+        "text": "A line of text for everything that happens to an order"
+      },
+      {
+        "id": "paths",
+        "text": "The path of each order through all our services"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "how-bad",
+        "text": "The question is if something is wrong, how bad and since when, not whose order it was"
+      },
+      {
+        "id": "few",
+        "text": "With a hundred orders a day, everything about each of them can be kept"
+      },
+      {
+        "id": "cause",
+        "text": "Without the cause of a failure, nobody can put it right"
+      }
+    ],
+    "key": {
+      "answer": "numbers",
+      "reason": "how-bad",
+      "why": "If something is wrong, how much and since when: that is three times a question about all orders together. Orders per minute, failures per minute and how long an order takes answer it, and an alarm can hang on them. For the cause you will want more, and soon. Then a line for each order shows what happened to Senhor Duarte’s, and a path shows where time was lost. But that is the second question. There is another view, though: some experts would record each order in full detail from the first day, and work the numbers out from that. With a hundred orders a day it would even be cheap.",
+      "accepted": [
+        {
+          "answer": "lines",
+          "reason": "few",
+          "why": "With a hundred orders a day, a detailed line for each costs nothing. How many fail and since when can be counted from the lines, and when the next question comes, the answer is there already. It takes more care at the start: what goes into a line, and how an alarm is made from it."
+        }
+      ],
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 52,
+    "steps": [1, 2]
+  },
+  "notes": ["learning-from-a-bad-night"]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "night-fourteen-to-three",
+  "card": "note",
+  "note": "learning-from-a-bad-night",
+  "domain": "clinics",
+  "text": "Until March, staff of a group of clinics reported about 14 small faults a month. In March one of the reports was read out in a meeting, with the name of the nurse who had caused the fault. Since then there have been three reports a month.",
+  "choices": [
+    {
+      "id": "silence",
+      "text": "Nobody knows any more how many faults there are"
+    },
+    {
+      "id": "better",
+      "text": "There are fewer faults, because people are more careful"
+    },
+    {
+      "id": "small",
+      "text": "The small faults are gone, and the three left are real"
+    }
+  ],
+  "key": {
+    "answer": "silence",
+    "why": "Nothing in the clinics has changed but the price of a report. A drop on the very day that somebody was shamed says that people keep quiet, not that they make no mistakes. The next large fault will come without the small ones that would have warned of it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-postmortem-culture",
+        "for": "Where people are blamed, they hide what went wrong"
+      }
+    ]
+  }
+}
