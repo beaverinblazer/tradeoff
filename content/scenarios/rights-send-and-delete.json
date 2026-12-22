@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "owasp-excessive-agency",
-        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+        "for": "A tool for summing up emails needs only to read them, so it shouldn’t also send or delete"
       }
     ]
   }

@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "owasp-excessive-agency",
-        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+        "for": "What an agent does for somebody should run with that person’s rights, and not with an account that can open everything"
       }
     ]
   }

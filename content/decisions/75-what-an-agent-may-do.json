@@ -80,7 +80,7 @@
       "name": "What must be built",
       "values": {
         "A": "Little",
-        "B": "Checks in the systems it acts on",
+        "B": "Checks in its tools or in the systems it acts on",
         "C": "A screen that shows what matters for the yes"
       }
     }
@@ -137,7 +137,7 @@
   "sources": [
     {
       "source": "owasp-excessive-agency",
-      "for": "Give the fewest tools and rights, let the other system check each act, and have a person approve acts with a high impact"
+      "for": "Give the fewest tools and rights. Each act is checked by the tool, the other system or something in between, not by the model. One with a high impact needs a person, and one that is easy to undo may go through alone"
     },
     {
       "source": "anthropic-auto-mode",

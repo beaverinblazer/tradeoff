@@ -16,7 +16,7 @@
     },
     {
       "source": "owasp-unbounded-consumption",
-      "for": "Limits on size, time and number of actions, for each user too, against bills that grow without end"
+      "for": "Limits on rounds, time and cost for each run, and a ceiling on spending for each user, which stops it and doesn’t only warn"
     },
     {
       "source": "owasp-agent-security",

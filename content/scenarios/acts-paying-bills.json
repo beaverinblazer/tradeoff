@@ -50,7 +50,7 @@
       },
       {
         "source": "owasp-excessive-agency",
-        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+        "for": "Something other than the model must check each act, and one that can’t be undone should go to a person"
       }
     ]
   }

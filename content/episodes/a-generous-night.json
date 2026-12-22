@@ -17,7 +17,7 @@
       "accepted": [
         {
           "answer": "helper-pays",
-          "why": "The refund is new on this arrow, and without it nothing would have happened. To take it off again is one way out: then people pay. But if the helper is to give refunds at all, the limit belongs at the other end of the arrow, in the system that pays."
+          "why": "The refund is new on this arrow, and without it nothing would have happened. To take it off again is one way out: then people pay. But if the helper is to give refunds at all, something other than the helper must check each one. A check on the way would do, if nothing can go round it. The system that pays is the surer place, because every refund ends there."
         }
       ],
       "runs": ["payment-system", "payment-system", "payment-system"]
