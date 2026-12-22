@@ -101,8 +101,7 @@ export function routes(links: readonly Link[], boxes: readonly Cell[]): Route[] 
         const at = { x: way.at.x + direction.x, y: way.at.y + direction.y };
         const turns = !same(direction, way.direction);
         const back = turns && direction.x * way.direction.x + direction.y * way.direction.y !== 0;
-        // It leaves its box straight, and enters only the box it goes to.
-        if (back || (turns && !way.before)) continue;
+        if (back) continue;
         if (at.x < 0 || at.y < 0 || at.x > width || at.y > height) continue;
         const arrives = same(at, to);
         if (!arrives && walls.has(keyOf(at))) continue;

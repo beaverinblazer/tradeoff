@@ -103,6 +103,9 @@ describe('what is on a diagram', () => {
     ]);
     expect(ids(layout(swap, 1, DESK))).toEqual(['old']);
     expect(ids(layout(swap, 2, DESK))).toEqual(['new']);
+    const [one, two] = [box('one', 'service', [0, 0], 1), box('two', 'service', [1, 0], 1)];
+    const joined = diagram('joined-later', [one, two], [arrow('one', 'two', '', 2)]);
+    expect(ids(layout(joined, 1, DESK))).toEqual(['one', 'two']);
   });
 
   it('what appears at the step is new, and only that', () => {
@@ -198,13 +201,46 @@ describe('arrows', () => {
     }
   });
 
-  it('a label moves along its arrow, out of the way of another arrow', () => {
+  it('arrows from one box, or to one, share a line like branches', () => {
+    const tree = (link: (branch: string) => object) =>
+      layout(
+        diagram(
+          'a-tree',
+          [
+            box('root', 'service', [0, 0], 1),
+            ...['b', 'c', 'd'].map((name, i) => box(name, 'service', [2, i], 1)),
+            box('wall', 'service', [1, 0], 1),
+          ],
+          ['b', 'c', 'd'].map(link),
+        ),
+        1,
+        DESK,
+      ).arrows.map(({ points }) => points);
+    const out = tree((branch) => arrow('root', branch)).map(([first]) => first?.x);
+    expect(new Set(out).size).toBeLessThan(3);
+    const into = tree((branch) => arrow(branch, 'root')).map((points) => points.at(-1)?.x);
+    expect(new Set(into).size).toBeLessThan(3);
+  });
+
+  it('an arrow from a box to itself goes round its corner', () => {
+    const [retry] = layout(
+      diagram('retries', [box('one', 'service', [0, 0], 1)], [arrow('one', 'one', 'retries')]),
+      1,
+      DESK,
+    ).arrows;
+    expect(retry?.points).toHaveLength(5);
+  });
+
+  it('an arrow goes round another one’s label', () => {
     const { arrows } = layout(company, 6, DESK);
-    const label = find(arrows, 'server-menu-cache');
-    const others = arrows.filter((one) => one !== label);
-    expect(others.flatMap((one) => pieces(one, 1)).some((piece) => overlap(piece, label))).toBe(
-      false,
-    );
+    for (const id of ['app-server', 'server-menu-cache', 'order-events-kitchen']) {
+      const label = find(arrows, id);
+      const others = arrows.filter((one) => one !== label).flatMap((one) => pieces(one, 1));
+      expect(
+        others.some((piece) => overlap(piece, label)),
+        id,
+      ).toBe(false);
+    }
   });
 });
 
@@ -262,8 +298,16 @@ describe('width', () => {
     expect(spots(PHONE)).toEqual({ columns: 1, rows: 6 });
   });
 
-  it('a grid too wide both ways keeps its size, to be scrolled', () => {
+  it('a grid too wide both ways keeps its size, to be scrolled the shorter way', () => {
     expect(layout(square, 1, PHONE).width).toBeGreaterThan(PHONE);
+    const grid = (columns: number, rows: number) =>
+      diagram(
+        'a-grid',
+        Array.from({ length: columns * rows }, (_, i) =>
+          box(`b${i}`, 'service', [i % columns, Math.floor(i / columns)], 1),
+        ),
+      );
+    expect(layout(grid(7, 5), 1, PHONE).width).toBe(layout(grid(5, 7), 1, PHONE).width);
   });
 
   it('a box is as wide as its label’s longest word, and no line is wider than its box', () => {
@@ -290,6 +334,11 @@ describe('labels of arrows', () => {
     const numbers = arrows.flatMap(({ number }) => number ?? []);
     expect(numbers.length).toBeGreaterThan(1);
     expect(numbers).toEqual(numbers.map((_, i) => i + 1));
+  });
+
+  it('room to spare goes to labels before it goes to boxes', () => {
+    const { arrows } = layout(shop, 2, 370);
+    expect(arrows.map(({ lines }) => lines)).toEqual([['orders'], ['reads']]);
   });
 
   it('a label with room on the desk is on its arrow there', () => {

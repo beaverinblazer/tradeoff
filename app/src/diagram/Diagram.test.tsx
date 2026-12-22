@@ -7,6 +7,7 @@ import type { Mark } from './words.ts';
 
 /** The browser telling the diagram its frame changed: jsdom has no layout, so no observer. */
 let resized: () => void = () => undefined;
+const observe = vi.fn();
 const disconnect = vi.fn();
 let frameWidth = 0;
 
@@ -19,7 +20,7 @@ beforeEach(() => {
       constructor(callback: () => void) {
         resized = callback;
       }
-      observe = vi.fn();
+      observe = observe;
       disconnect = disconnect;
     },
   );
@@ -227,6 +228,7 @@ describe('the room it has', () => {
   it('is measured, and measured again when it changes', () => {
     const container = show({ diagram: line, step: 1 });
     expect(columns(container)).toBe(6);
+    expect(observe).toHaveBeenLastCalledWith(container.querySelector('.frame'));
     frameWidth = 328;
     void act(() => {
       resized();
@@ -236,7 +238,7 @@ describe('the room it has', () => {
 
   it('is a phone’s until it is known', () => {
     frameWidth = 0;
-    expect(columns(show({ diagram: line, step: 1 }))).toBe(1);
+    expect(columns(show())).toBe(3);
   });
 
   it('is watched only as long as the diagram is there', () => {
