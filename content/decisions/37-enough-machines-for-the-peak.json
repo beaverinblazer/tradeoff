@@ -1,0 +1,171 @@
+{
+  "number": 37,
+  "unit": 14,
+  "area": "running-it",
+  "question": "How do we have enough machines for the peak, and what do we pay for it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Enough for the peak, all the time",
+      "winsWhen": "The rush comes faster than machines start, and nobody knows when. Or the loss of a building must go unnoticed.",
+      "costs": "Machines that stand idle for most of the year.",
+      "givenAwayBy": [
+        "all the time",
+        "spare capacity",
+        "overprovision",
+        "over-provisioning",
+        "headroom",
+        "static stability"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "More machines as the load rises",
+      "winsWhen": "The load climbs over many minutes, and a new machine is quickly ready.",
+      "costs": "Always a little late, and limits that have to be set and tuned.",
+      "givenAwayBy": [
+        "as the load rises",
+        "follow the load",
+        "autoscaling",
+        "auto-scaling",
+        "autoscaler",
+        "reactive scaling",
+        "scale out"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "More machines at a set time",
+      "winsWhen": "The peak has an hour that is known before: lunch, payday, a first showing.",
+      "costs": "A plan that somebody has to keep right, and machines for nothing when the peak stays away.",
+      "givenAwayBy": [
+        "at a set time",
+        "scheduled scaling",
+        "on a schedule",
+        "predictive scaling",
+        "follow the clock",
+        "pre-warm"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Ready for a jump within seconds",
+      "values": {
+        "A": "Yes",
+        "B": "No: it notices, asks and waits",
+        "C": "Yes, if it comes when the plan says"
+      }
+    },
+    {
+      "name": "A peak nobody expected",
+      "values": {
+        "A": "Carried, up to its size",
+        "B": "Carried, a little late",
+        "C": "Not seen at all"
+      }
+    },
+    {
+      "name": "Machines that do nothing",
+      "values": {
+        "A": "Most of them, most of the time",
+        "B": "Few",
+        "C": "Some, before and after the peak"
+      }
+    },
+    {
+      "name": "What has to be looked after",
+      "values": {
+        "A": "The size, as you grow",
+        "B": "Limits: when to add, when to stop, how many at most",
+        "C": "The plan, whenever something moves"
+      }
+    },
+    {
+      "name": "If machines can’t be had that day",
+      "values": {
+        "A": "You have them",
+        "B": "You find out in the middle of the rush",
+        "C": "You find out before it"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How fast the load rises, against how long it takes until a new machine really works.",
+    "Whether the hour is known before, and how surely.",
+    "What an idle machine costs, and what the late minutes cost.",
+    "What all the machines ask, and whether that can take more."
+  ],
+  "whatFlips": [
+    "If a new machine needs ten minutes instead of one, a rise that was slow enough may be too fast.",
+    "If the hour becomes known, even a jump within seconds can be met without idle machines all year.",
+    "If the database is full, all three are useless: more machines only ask it more."
+  ],
+  "confusedWith": [
+    {
+      "decision": 1,
+      "why": "That one asks whether to build another design for a larger size. This one has more or fewer machines of the same design."
+    },
+    {
+      "decision": 9,
+      "why": "That one is about which machine gets a request. New machines help only once requests reach them."
+    },
+    {
+      "decision": 27,
+      "why": "That one is about who gets less while there are too few machines. This one is about having enough in time."
+    },
+    {
+      "decision": 50,
+      "why": "That one is about what kind of thing our code runs on. Some kinds are ready in a second, others in minutes, and here you feel it."
+    },
+    {
+      "decision": 63,
+      "why": "That one begins when there are enough machines, and asks how to pay less for them."
+    }
+  ],
+  "keepInMind": [
+    "The three go together well: a few always, more by plan, and the rest as the load rises.",
+    "Count from the first extra visitor to the first answer of a new machine. Starting it is only a part of that.",
+    "Set the highest number on purpose, and know who asks for more when it is reached.",
+    "What makes new machines is a system too. It has to carry the day on which hundreds are wanted at once.",
+    "Try the peak before it comes, until something breaks."
+  ],
+  "lens": {
+    "questions": [
+      "How long is it from the rush to a new machine that answers?",
+      "How do we know when the peak comes, and who tells the plan if it moves?",
+      "What do all these machines ask, and how full is that?",
+      "What happens if we get no machines on that day?"
+    ],
+    "warningSigns": [
+      "“It grows by itself, so we needn’t think about it.”",
+      "A rush of two minutes, and machines that need five.",
+      "A plan from January that nobody has opened since.",
+      "Twice the machines, and the database at 100%."
+    ],
+    "strongAnswer": "“Lunch is at twelve every day, so at half past eleven the plan brings 200 machines. If it rains, 30 more come as the load rises; that takes two minutes, and rain takes thirty. For goals we keep 100 idle during a match, because a goal takes seconds. The database carries 400 machines. We tried it on Tuesday.”"
+  },
+  "sources": [
+    {
+      "source": "azure-autoscaling",
+      "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+    },
+    {
+      "source": "aws-predictive-scaling",
+      "for": "Machines that are there before a peak that comes back help most when they are slow to start"
+    },
+    {
+      "source": "aws-scheduled-scaling",
+      "for": "For a load that changes at known times, more machines are started at a set time and stopped at another"
+    },
+    {
+      "source": "aws-static-stability",
+      "for": "Have the machines running before a building fails: with three buildings that is half as many again"
+    },
+    {
+      "source": "slack-2021",
+      "for": "Hundreds of machines were asked for at once, and what makes them ready broke down"
+    }
+  ],
+  "ddia": [2]
+}

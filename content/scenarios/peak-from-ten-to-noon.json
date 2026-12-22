@@ -1,0 +1,41 @@
+{
+  "id": "peak-from-ten-to-noon",
+  "card": "price",
+  "decision": 37,
+  "domain": "events",
+  "text": "Theatres begin to sell their tickets at ten in the morning. In January a ticket seller made a plan: forty machines from half past nine until eleven, and four for the rest of the day. In May the theatres agreed on noon instead, and it was in all the newspapers. On the first of June forty machines were there from half past nine, and nobody came. At noon 30,000 buyers met four.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "sold-only-once",
+      "text": "That a seat is sold to one buyer and not to two"
+    },
+    {
+      "id": "come-with-people",
+      "text": "That the machines come when the people come"
+    },
+    {
+      "id": "ready-before",
+      "text": "That a machine is ready before the first buyer is there"
+    },
+    {
+      "id": "cheap-evenings",
+      "text": "That a quiet evening costs less than a busy morning"
+    }
+  ],
+  "key": {
+    "answer": "come-with-people",
+    "why": "The plan has no eyes. It did in June just what it was told in January. Machines that follow the load would have come at noon, some minutes late, and at half past nine there would have been none. So a plan needs somebody who hears of each change, or it reads the hour where the theatres enter it. And beside it something should watch the load all the same, for the day when both fail.",
+    "runs": ["come-with-people", "come-with-people", "come-with-people"],
+    "sources": [
+      {
+        "source": "aws-scheduled-scaling",
+        "for": "For a load that changes at known times, more machines are started at a set time and stopped at another"
+      },
+      {
+        "source": "azure-autoscaling",
+        "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+      }
+    ]
+  }
+}

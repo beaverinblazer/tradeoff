@@ -1,0 +1,40 @@
+{
+  "id": "peak-swimming-lessons",
+  "card": "fork",
+  "decision": 37,
+  "domain": "public",
+  "text": "On the first Monday in September, at eight in the morning, parents sign their children up for the town’s swimming lessons. For ten minutes the page then needs four machines, and for the rest of the year it needs one. A machine costs €15 a month and is ready in three minutes. Last year somebody was to start three more on that morning. But that person had retired in June, nobody else thought of it, and 700 parents called the town hall. The town has one engineer for 60 programs. A program that does it by itself would take the engineer a week, about €2,500, and a look at it every summer.",
+  "reasons": [
+    {
+      "id": "known-a-year-before",
+      "text": "The day and the hour are known a year before"
+    },
+    {
+      "id": "ten-minutes-a-year",
+      "text": "For ten minutes, nobody should pay for a whole year"
+    },
+    {
+      "id": "cheaper-than-care",
+      "text": "Three machines cost less in a year than the work to do without them"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "cheaper-than-care",
+    "why": "Three machines for a whole year are €540. The week’s work alone costs as much as they do in more than four years, and then somebody still has to think of it every summer. That is just what went wrong last year. The hour is known, that is true, and with 300 machines it would decide. With three it doesn’t. Machines that follow the load would come after three of the ten minutes.",
+    "cost": "€540 a year for ten minutes, and a page that looks wasteful in every report.",
+    "whatFlips": "With forty machines more instead of three it would be €7,200 a year, and the engineer’s week would be well spent.",
+    "decidedBy": ["A machine costs €15 a month", "a week, about €2,500"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-autoscaling",
+        "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+      },
+      {
+        "source": "finops-usage-optimization",
+        "for": "Weigh what a saving brings against the time engineers need for it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "decision": 37,
+  "setting": "The servers that take orders. The database behind them can carry more. Each step is another peak.",
+  "steps": [
+    {
+      "change": "Once a week or so, on a different day each time, the evening gets very busy. The load climbs for about an hour. A new server is ready within a minute.",
+      "best": "B",
+      "why": "Nobody knows the day, so there is no hour to plan for. But an hour of climbing is long, and a minute is short: each time it gets a little fuller, the next server is there before anybody waits. Servers for the busiest evening would stand idle for the other six.",
+      "youPay": "It is always a little late, and the limits have to be tuned."
+    },
+    {
+      "change": "Lunch. At 12:00 on every working day the load jumps, and new servers come too late for it.",
+      "best": "C",
+      "why": "What is too fast to follow can still be foreseen: it is twelve o’clock every time. So the servers start at half past eleven and stop in the afternoon. To keep them all day would work too, and cost much more.",
+      "youPay": "A plan that has to be kept right, and idle servers on a quiet day."
+    },
+    {
+      "change": "A football match. When a goal falls, orders triple within seconds, and nobody knows when one falls.",
+      "best": "A",
+      "why": "Seconds are too few for a server that needs a minute, and there is no hour for the plan. So the servers must be there already. If you like, only for the two hours of the match: within them it is still all the time.",
+      "youPay": "Servers that stand idle until a goal falls, and also when none does."
+    },
+    {
+      "change": "Rain. Nobody can put it in a calendar, but it takes half an hour until everybody has given up the idea of going out.",
+      "best": "B",
+      "why": "Like the goal, it comes unannounced. But it comes slowly, and that is what counts. Half an hour is enough to notice, to ask for servers and to have them, many times over. The idle ones from the match would be waste here.",
+      "youPay": "Again a little late, and limits to look after."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-autoscaling",
+      "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+    },
+    {
+      "source": "aws-predictive-scaling",
+      "for": "Machines that are there before a peak that comes back help most when they are slow to start"
+    },
+    {
+      "source": "aws-scheduled-scaling",
+      "for": "For a load that changes at known times, more machines are started at a set time and stopped at another"
+    },
+    {
+      "source": "aws-static-stability",
+      "for": "For what can’t wait for new machines, have them running before"
+    }
+  ]
+}

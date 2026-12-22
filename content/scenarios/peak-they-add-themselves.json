@@ -1,0 +1,63 @@
+{
+  "id": "peak-they-add-themselves",
+  "card": "ask",
+  "decision": 37,
+  "domain": "events",
+  "text": "“Festival tickets go on sale in March? Let them come,” says a ticket seller. “When there’s more to do, new machines are added all by themselves.” That is all you are told.",
+  "questions": [
+    {
+      "id": "rush-against-start",
+      "text": "How fast does the rush come, and how long does a new machine take until it answers?",
+      "worth": 3,
+      "why": "If the rush takes two minutes and a machine five, they all come too late, however well they come by themselves."
+    },
+    {
+      "id": "what-all-ask",
+      "text": "What do all the machines ask, and how much more can that take?",
+      "worth": 3,
+      "why": "If the database with the seats is full at twenty machines, the other eighty change nothing."
+    },
+    {
+      "id": "highest-number",
+      "text": "At which number does it stop adding, and who chose it?",
+      "worth": 2,
+      "why": "There is always a limit, and it was often set long ago for a smaller day. It is quickly raised, once you know it."
+    },
+    {
+      "id": "cost-of-all-year",
+      "text": "What would it cost to have them all year round?",
+      "worth": 1,
+      "why": "Good to compare, once it is clear that adding them comes too late."
+    },
+    {
+      "id": "which-provider",
+      "text": "Whose machines are they?",
+      "worth": 0,
+      "why": "All large providers can add machines. That doesn’t say if they come in time."
+    },
+    {
+      "id": "how-many-festivals",
+      "text": "How many festivals will there be this year?",
+      "worth": 0,
+      "why": "The largest minute counts, not the number of festivals."
+    }
+  ],
+  "key": {
+    "why": "“By themselves” answers who does it, not whether it helps. It helps if the machines are there before the rush is over, and if what stands behind them can take more. Those are the two questions. The highest number comes right after.",
+    "runs": [
+      ["what-all-ask", "rush-against-start"],
+      ["rush-against-start", "what-all-ask"],
+      ["rush-against-start", "what-all-ask"]
+    ],
+    "sources": [
+      {
+        "source": "azure-autoscaling",
+        "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+      },
+      {
+        "source": "slack-2021",
+        "for": "New machines were asked for by the hundred, and hardly any of them came to work in time"
+      }
+    ]
+  }
+}
