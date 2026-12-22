@@ -77,12 +77,16 @@ is the first of three guards.
 
 In a fork's or messy case's `text`:
 
-- **The answer's name**, or any word its option lists in `givenAwayBy`. Case, hyphens and endings
-  don't hide it. Naming another option is fine.
+- **The answer's name**, or anything its option lists in `givenAwayBy`. Case, hyphens and endings
+  don't hide it, but it counts only as a whole: "Don't wait (asynchronous)" is not found in "the
+  copying is asynchronous". Naming another option is fine, also when its name holds the answer's, as
+  "React Native" holds "React".
 - **A hint after a telling phrase**, such as "already runs" or "experienced with": one word from the
-  answer's names, or a product that no option lists.
-- **Somebody proposing what to do**, such as "asks whether copies could be kept nearby" or "better to
-  drop it", unless the proposal names another option.
+  answer's names, or a name with a capital letter that no option lists.
+- **Somebody proposing what to do**, where the words have "could", "should" or the like ("asks whether
+  copies could be kept nearby") or "why not", "better to", "the best way". Not when the proposal names
+  another option. A plain "suggests a second copy" passes: refusing it hit more clean scenarios than
+  spoiled ones.
 - **Four or more words in one sentence** that, of all the options, only the answer's name,
   `givenAwayBy` and `winsWhen` have.
 
@@ -92,8 +96,10 @@ Shift and ask cards, and the story's episodes, are not checked.
 ### What to write
 
 - **`givenAwayBy`**, on every option of a decision, once: product names, abbreviations, and phrases
-  that say it outright, about five to eight. A product that fits two options goes under both. Leave out
+  that say it outright, about five to eight. Always list the short forms of the option's name, those in
+  brackets too ("asynchronous", "async"): most names are too long to ever turn up whole. A product that fits two options goes under both. Leave out
   ordinary words any scenario on the decision needs, such as "customer". It may be `[]`, but not missing.
+- **An option's name** is never one everyday word: "Don't" would be found in half the scenarios.
 - **A refused scenario is reworded.** Say what the fact does, not what it is called: "three engineers,
   no one free to run something new" instead of "already runs Redis".
 - **`namesAnswer`**, only where the scenario can't do without the words: the words exactly as the check
@@ -108,6 +114,7 @@ and compare cards. It refused none of 28 clean forks and 1 of 10 clean cards. Wh
 
 - the solution described without its name ("each hospital gets a setup of its own");
 - a tool the team already has, told by what it does;
+- somebody proposing it plainly ("asks for that one shop's printing to be given servers of its own");
 - the option's own reason, reworded, so that nothing is left to weigh;
 - the cost of a price card, told in the text in other words.
 
@@ -119,7 +126,9 @@ So a pass says only that the answer is not named. The other two guards:
 2. **The blind runs** that make the answer key also say, for each scenario, whether a phrase gave
    the answer away without weighing anything, and quote it. A phrase that all three runs quote is
    rewritten, and the scenario is run again; one that one or two quote, the writer looks at. In Phase 0
-   the three runs agreed on exactly the 3 real ones, while a single run flagged 10 of 16.
+   the three runs agreed on exactly the 3 real ones, while a single run flagged 10 of 16. But those 3
+   named a tool, which the check catches too: how well the runs find an answer told in other words is
+   not measured yet.
 
 ## Adding a rule
 

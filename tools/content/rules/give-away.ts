@@ -46,11 +46,21 @@ const placesOf = (phrase: readonly string[], sentence: readonly Word[]): Span[] 
           : [];
       });
 
+const inside = (a: Span, b: Span) => b.start <= a.start && a.end <= b.end;
+const overlap = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
+
+/** Whether a word is part of a longer name of another option, as "React" is in "React Native". */
+const isTheirs = (span: Span, sentence: readonly Word[], wrong: readonly Pickable[]) =>
+  wrong
+    .flatMap((other) => other.names.flatMap((name) => placesOf(name, sentence)))
+    .some((theirs) => inside(span, theirs) && !inside(theirs, span));
+
 /** Its name, or a word that belongs to it. One that belongs to every option tells nothing. */
 const named = (sentence: readonly Word[], right: Pickable, wrong: readonly Pickable[]): Clue[] =>
   right.names
     .filter((name) => !wrong.every((other) => other.called.has(name.join(' '))))
     .flatMap((name) => placesOf(name, sentence))
+    .filter((span) => !isTheirs(span, sentence, wrong))
     .map((span) => ({ ...span, how: 'names its answer' }));
 
 const VERB =
@@ -64,7 +74,7 @@ const ALREADY = new RegExp(
 const PRODUCT =
   /^(?: (?!(?:in|on|at|to|for|from|by|with|and)\b)[a-z-]+){0,3} (\p{Lu}[\p{L}\p{N}]+(?: \p{Lu}[\p{L}\p{N}]+)*)/u;
 
-/** After such a phrase one word of the answer's names is enough, or a product nobody listed. */
+/** After such a phrase one word of the answer's names is enough, or a name nobody listed. */
 function alreadyThere(text: string, right: Pickable, wrong: readonly Pickable[]): Clue[] {
   const pointsAt = (word: string) =>
     right.nameWords.has(word) && !wrong.every((other) => other.nameWords.has(word));
@@ -74,8 +84,7 @@ function alreadyThere(text: string, right: Pickable, wrong: readonly Pickable[])
     const start = (matches[i]?.index ?? 0) + all.length - clause.length;
     const after = `after "${all.slice(0, all.length - clause.length)}"`;
     const pointing = sentences(clause)
-      .flat()
-      .filter((word) => pointsAt(word.stem))
+      .flatMap((part) => part.filter((word) => pointsAt(word.stem) && !isTheirs(word, part, wrong)))
       .map((word) => ({
         start: start + word.start,
         end: start + word.end,
@@ -87,7 +96,7 @@ function alreadyThere(text: string, right: Pickable, wrong: readonly Pickable[])
     const end = start + upTo.length;
     return [
       ...pointing,
-      { start: end - name.length, end, how: `names a product that no option lists, ${after}` },
+      { start: end - name.length, end, how: `uses a name that no option lists, ${after}` },
     ];
   });
 }
@@ -130,6 +139,7 @@ function proposed(text: string, right: Pickable, wrong: readonly Pickable[]): Cl
 
 /** The words of a sentence that, of all the answers, only the right one uses. */
 function sharedWords(
+  text: string,
   sentence: readonly Word[],
   right: Pickable,
   wrong: readonly Pickable[],
@@ -148,7 +158,10 @@ function sharedWords(
   const last = own.at(-1);
   if (!first || !last || count(own) < enough) return [];
   if (others.some((other) => count(other) >= count(own))) return [];
-  const how = `shares ${count(own)} words with its answer and no other`;
+  const words = own
+    .filter((word, i) => own.findIndex((one) => one.stem === word.stem) === i)
+    .map((word) => `"${text.slice(word.start, word.end)}"`);
+  const how = `shares ${words.join(', ')} with its answer and no other`;
   return [{ start: first.start, end: last.end, how }];
 }
 
@@ -164,12 +177,15 @@ export const cluesIn = (text: string, right: Pickable, wrong: readonly Pickable[
   ...alreadyThere(text, right, wrong),
   ...proposed(text, right, wrong),
   ...sentences(text).flatMap((sentence) =>
-    sharedWords(sentence, right, wrong, TOO_MANY[right.names.length > 0 ? 'option' : 'choice']),
+    sharedWords(
+      text,
+      sentence,
+      right,
+      wrong,
+      TOO_MANY[right.names.length > 0 ? 'option' : 'choice'],
+    ),
   ),
 ];
-
-const inside = (a: Span, b: Span) => b.start <= a.start && a.end <= b.end;
-const overlap = (a: Span, b: Span) => a.start < b.end && b.start < a.end;
 
 /** The clues left once the allowed words are taken out, no word reported twice. */
 export function giveAways(
@@ -244,7 +260,13 @@ export const giveAway: Rule = ({ items }) => {
       ...words.flatMap((one, i) =>
         used.has(one)
           ? []
-          : [problem(file, `namesAnswer[${i}].words`, `"${one}" gives nothing away: take it out`)],
+          : [
+              problem(
+                file,
+                `namesAnswer[${i}].words`,
+                `"${one}" excuses nothing: quote exactly what the check quotes, or take it out`,
+              ),
+            ],
       ),
     ];
   });

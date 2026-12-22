@@ -25,7 +25,7 @@ const DECISION = 'decisions/13-fixture.json';
 // A decision with real words in it. The answer of the fixture's fork is A.
 const OPTIONS = [
   ['Cache with expiry', 'Readers accept an old copy', ['Redis', 'TTL', 'cache-aside']],
-  ['Read replicas', 'Every question is different', ['replica', 'Redis']],
+  ['Read replicas', 'Every question is different', ['replica', 'Redis', 'TTL view', 'cache view']],
   ['Tune the database', 'One slow plan scans whole tables', ['index', 'Redis replacement']],
 ] as const;
 
@@ -120,6 +120,13 @@ passes(
   'It has a cache. Aside from that, it is slow.',
 );
 passes('a scenario may name another option', 'It has a replica and an index.');
+passes('a name inside a longer name of another option is not the answer’s', 'It has a TTL view.');
+passes('nor is it after a telling phrase', 'The team already runs a cache view.');
+refuses(
+  'a name beside a longer name of another option is still the answer’s',
+  'It has a TTL view and a TTL.',
+  'names its answer: "TTL"',
+);
 test('a word that belongs to every option gives nothing away', () => {
   const shared = structuredClone(decision) as { options: { givenAwayBy: string[] }[] };
   for (const option of shared.options) option.givenAwayBy = ['Redis'];
@@ -162,15 +169,34 @@ passes(
   'after such a phrase another option may be pointed at',
   'The team already runs a tuned database.',
 );
-refuses(
-  'experience with the answer points at it',
-  'Two people are experienced with caches.',
-  'points at its answer after "experienced with": "caches"',
-);
+const VERBS =
+  'run runs running operate operates operating use uses using own owns maintain maintains host hosts know knows store stores keep keeps generate generates build builds send sends';
+const TELLING = [
+  ...[...VERBS.split(' '), 'pay for', 'pays for', 'rely on', 'relies on', 'has', 'have', 'had'].map(
+    (verb) => `already ${verb}`,
+  ),
+  ...['run', 'used', 'operated', 'built', 'maintained'].flatMap((done) => [
+    `has ${done}`,
+    `have ${done}`,
+  ]),
+  ...['experience', 'experienced', 'expertise', 'skilled', 'familiar', 'comfortable', 'fluent'].map(
+    (skill) => `${skill} with`,
+  ),
+  'skilled in',
+  'skilled at',
+  'experience with running',
+];
+for (const phrase of TELLING) {
+  refuses(
+    `a telling phrase before one word of the answer is refused: ${phrase}`,
+    `People here ${phrase} caches.`,
+    `points at its answer after "${phrase}": "caches"`,
+  );
+}
 refuses(
   'a product the team already runs must belong to an option',
   'The team already runs a small Varnish Plus setup.',
-  'names a product that no option lists, after "already runs": "Varnish Plus"',
+  'uses a name that no option lists, after "already runs": "Varnish Plus"',
 );
 passes('a product of another option may be there already', 'The team has used Replica Kit.');
 test('after such a phrase a word of every option gives nothing away', () => {
@@ -184,15 +210,29 @@ test('a choice card may name what is there, and what somebody proposes', () => {
   const text = 'FIXTURE: they already run Varnish, and a colleague says they should keep it.';
   assert.deepEqual(problemsAfter(PRICE, { text }), []);
 });
-passes('a place is no product', 'The firm already operates in Germany.');
+for (const small of ['in', 'on', 'at', 'to', 'for', 'from', 'by', 'with', 'and']) {
+  passes(`a name after "${small}" is no product`, `The firm already sends ${small} Germany.`);
+}
 
-for (const words of [
-  'asks whether old copies could be kept near by',
-  'points out that they can start small',
-  'asks why the app cannot just forget it',
-  'says the team should keep old copies',
+const ASKING =
+  'suggests suggested suggest proposes proposed propose recommends recommended recommend wonders wondered wonder|notes that|noted that|points out|pointed out|point out|asks whether|asked whether|ask whether|asks if|asks why';
+const MAY = [
+  ...['can', 'could', 'should', 'might', 'cannot just', 'cannot simply', 'can’t just', 'not just'],
+  ...['not simply', 'to just'],
+];
+const SAYING = ['say', 'says', 'said', 'think', 'thinks', 'thought'];
+const OUGHT = ['could', 'should', 'might', 'need to', 'needs to', 'to just'];
+const PROPOSALS = [
+  ...ASKING.split('|')
+    .flatMap((part) => (/ (?:that|out|whether|if|why)$/.test(part) ? [part] : part.split(' ')))
+    .map((asks) => `${asks} we could keep old copies`),
+  ...MAY.map((may) => `asks why they ${may} keep old copies`),
+  ...SAYING.map((says) => `${says} we should keep old copies`),
+  ...OUGHT.map((ought) => `says they ${ought} keep old copies`),
+  'should just keep old copies',
   'should simply keep old copies',
-]) {
+];
+for (const words of PROPOSALS) {
   refuses(
     `nobody in a scenario proposes its answer: ${words}`,
     `A colleague ${words}. Then lunch.`,
@@ -200,14 +240,17 @@ for (const words of [
   );
 }
 for (const words of [
-  'Why not keep old copies',
-  'Better to keep old copies',
-  'The best way is to keep copies',
-  'Can’t we keep copies',
+  ...['Why not keep old copies', 'Better to keep old copies'],
+  ...['Can’t', "Couldn't", 'Shouldn’t'].map((not) => `${not} we keep copies`),
+  ...['answer', 'option', 'choice', 'solution', 'design', 'way'].map(
+    (one) => `Best ${one} is a copy`,
+  ),
 ]) {
-  test(`a scenario does not say what is best: ${words}`, () => {
-    assert.match(reasons(`${words}.`).join(), /^lets somebody propose what to do: "[^"]+"$/);
-  });
+  refuses(
+    `a scenario does not say what is best: ${words}`,
+    `${words}.`,
+    `lets somebody propose what to do: "${words}"`,
+  );
 }
 passes('somebody may propose another option', 'A colleague says they should add an index.');
 passes('a contract may say what can happen', 'The contract says prices can change.');
@@ -217,7 +260,12 @@ passes('a contract may say what can happen', 'The contract says prices can chang
 refuses(
   'a sentence does not share four words with its answer alone',
   'The readers would accept copies that are old, from an expired page.',
-  'shares 5 words with its answer and no other: "readers would accept copies that are old, from an expired"',
+  'shares "readers", "accept", "copies", "old", "expired" with its answer and no other: "readers would accept copies that are old, from an expired"',
+);
+refuses(
+  'a shared word is named and counted once',
+  'Readers accept old copies, say readers.',
+  'shares "Readers", "accept", "old", "copies" with its answer and no other: "Readers accept old copies, say readers"',
 );
 passes('a fork may share three words with its answer', 'The readers would accept copies.');
 passes('the words must be in one sentence', 'The readers would accept it. Copies are old.');
@@ -235,7 +283,7 @@ refused(
   PRICE,
   { choices, text: 'FIXTURE: prices were stale for shoppers.' },
   'text',
-  'shares 2 words with its answer and no other: "prices were stale"',
+  'shares "prices", "stale" with its answer and no other: "prices were stale"',
 );
 refused(
   'a note card’s text does not repeat its answer',
@@ -247,17 +295,25 @@ refused(
     text: 'FIXTURE: a longer wait.',
   },
   'text',
-  'shares 2 words with its answer and no other: "longer wait"',
+  'shares "longer", "wait" with its answer and no other: "longer wait"',
 );
 refused(
   'neither case of a comparison repeats its answer',
   COMPARE,
   { choices, 'cases[1].text': 'FIXTURE: prices were stale.' },
   'cases[1].text',
-  'shares 2 words with its answer and no other: "prices were stale"',
+  'shares "prices", "stale" with its answer and no other: "prices were stale"',
 );
 test('a choice card may use one word of its answer, or words every choice has', () => {
   assert.deepEqual(problemsAfter(PRICE, { choices, text: 'FIXTURE: shoppers saw prices.' }), []);
+});
+test('numbers a text shares with its answer tell nothing', () => {
+  const numbered = [
+    { id: 'first', text: 'It grows from 300 to 900' },
+    { id: 'second', text: 'It stays the same' },
+  ];
+  const text = 'FIXTURE: there are 300 shops and 900 carts.';
+  assert.deepEqual(problemsAfter(PRICE, { choices: numbered, text }), []);
 });
 test('a shift card names its option, and is not checked', () => {
   const path: FixturePath = 'scenarios/fixture-shift.json';
@@ -289,9 +345,19 @@ test('a reason for a name does not cover a longer give-away around it', () => {
     ['lets somebody propose what to do: "says they should buy Redis"'],
   );
 });
+test('a written reason quotes the words exactly as the check does', () => {
+  assert.deepEqual(reasons('They use Redis.', { namesAnswer: [{ words: 'use Redis', why }] }), [
+    'names its answer: "Redis"',
+    '"use Redis" excuses nothing: quote exactly what the check quotes, or take it out',
+  ]);
+});
 test('a written reason that covers nothing is refused', () => {
   assert.deepEqual(about('Sessions sit in files.', { namesAnswer: [{ words: 'files', why }] }), [
-    { file: FORK, at: 'namesAnswer[0].words', reason: '"files" gives nothing away: take it out' },
+    {
+      file: FORK,
+      at: 'namesAnswer[0].words',
+      reason: '"files" excuses nothing: quote exactly what the check quotes, or take it out',
+    },
   ]);
 });
 refused(
