@@ -324,6 +324,37 @@ describe('the session’s screen', () => {
     expect(page()).toContain('There is no such session.');
   });
 
+  it('before the final test, a session of the closing unit is no session, and its episode is not named', async () => {
+    const tested = {
+      ...course,
+      course: { ...course.course, tests: { weekZero: [], final: [fork.id] } },
+    };
+    const six = (log: History) =>
+      show((store) => <SessionScreen number={6} course={tested} store={store} />, log);
+    const loading = new ProgressStore();
+    stores.push(loading);
+    render(<SessionScreen number={6} course={tested} store={loading} />);
+    expect(page()).toContain('One moment');
+    expect(page()).not.toContain('gift cards');
+    cleanup();
+
+    await six(after(...RUSH));
+    expect(page()).toContain('There is no such session.');
+    expect(page()).not.toMatch(/gift cards|one more/);
+    cleanup();
+
+    const answer = {
+      topic: 13,
+      scenario: fork.id,
+      card: 'fork',
+      part: 'final-test',
+      result: 'right',
+      confidence: 'high',
+    } as const;
+    await six(recordAnswer(after(...RUSH), answer, NOW));
+    expect(page()).toContain('This session comes after the episode “FIXTURE: one more”.');
+  });
+
   it('put off, it lets the next episode come and stays in the list', async () => {
     location.hash = '#/session/2';
     const log = after(...RUSH);

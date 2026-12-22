@@ -114,6 +114,16 @@ describe('what both tests say', () => {
     expect(text).not.toContain('You gained');
   });
 
+  it('does not credit the course when the controls were nearly all right before it', () => {
+    const gained = wordsOf(results(sides(5, 9, 10), sides(9, 10, 10)));
+    expect(gained).toContain('they can’t show what you would have gained without it');
+    expect(gained).not.toContain(TO_THE_COURSE);
+    const held = wordsOf(results(sides(5, 9, 10), sides(5, 5, 10)));
+    expect(held).toContain('nearly all of the others right before the course');
+    expect(held).not.toContain(TO_THE_COURSE);
+    expect(wordsOf(results(sides(5, 8.5, 10), sides(9, 8.5, 10)))).toContain(TO_THE_COURSE);
+  });
+
   it('says so when the controls gained more', () => {
     expect(wordsOf(results(sides(2, 1), sides(2, 4)))).toContain('do not show that it helped');
   });

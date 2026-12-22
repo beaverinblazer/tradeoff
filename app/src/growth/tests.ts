@@ -48,6 +48,12 @@ function verdict(first: Sides, final: Sides): string {
   // Shares are fractions, so a difference of just two answers may come out a hair less.
   const reaches = (answers: number) => answers >= tells(questions) - 1e-9;
   if (reaches(inAnswers)) {
+    // Controls that were nearly all right could not gain, so they are no measure of the course.
+    if (share(first.controls) >= NEARLY_ALL) {
+      return gain > 0
+        ? 'You gained more on what the course taught. But you had nearly all of the others right before the course, so they can’t show what you would have gained without it.'
+        : 'You held what the course taught better than the others. But you had nearly all of the others right before the course, and from so high a score chance alone can take you down.';
+    }
     return gain > 0
       ? `You gained more on what the course taught, and that difference points to the course. ${HINT}`
       : `What the course taught you held better than the rest, which points to the course. ${HINT}`;
