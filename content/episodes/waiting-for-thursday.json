@@ -1,0 +1,26 @@
+{
+  "id": "waiting-for-thursday",
+  "unit": 5,
+  "place": 4,
+  "title": "Waiting for Thursday",
+  "story": "We are six teams now, and we release on Thursdays. That is what the calendar says. All six parts go through the same door together, and if one isn’t ready, everybody waits. Last week it was the search. The week before it was the payments. This week there is cake, because people are standing around anyway.\n\n“We are ready nine weeks out of ten,” says the team for the search, and that’s true. The others say the same of themselves, and it’s true as well. “Nine out of ten,” says Marek. “So what are we complaining about?” Liis draws six small doors on a napkin and says nothing.",
+  "diagram": {
+    "id": "after-the-order",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "Each of six parts is ready on time in nine weeks out of ten. In how many weeks out of a hundred are all six ready?",
+    "unit": "weeks out of 100",
+    "key": {
+      "low": 50,
+      "high": 57,
+      "why": "The first part is ready in 90 weeks of a hundred. In nine tenths of those the second is ready too, which makes 81. Then 73, 66, 59, and with the sixth it is 53. So nearly every other Thursday isn’t one, though all six teams told the truth. With ten teams it would be 35. No team can put this right by trying harder. What is wrong is the common door."
+    }
+  },
+  "ladder": {
+    "decision": 14,
+    "steps": [3, 4]
+  },
+  "notes": ["a-library-or-a-helper", "how-services-find-each-other"]
+}

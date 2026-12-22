@@ -1,0 +1,24 @@
+{
+  "id": "the-new-prize-wheel",
+  "unit": 5,
+  "place": 1,
+  "title": "The new prize wheel",
+  "story": "On Saturday evening between seven and eight, nobody could order. No pizza, no soup. The phone said “One moment, please”, and it went on saying it.\n\nWhen an order comes in, our order part calls the kitchen, the couriers, the messages and the loyalty points, one after another, and waits for each of them to say yes. That evening the team for the loyalty points had switched its part off for an hour, to add something nice: a wheel that people can spin for prizes. “Who needs points at seven in the evening?” they had said. The wheel spins beautifully. There were no dinners to win.",
+  "diagram": {
+    "id": "after-the-order",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the arrow that turned a new wheel into missing dinners.",
+    "key": {
+      "answer": "order-loyalty",
+      "why": "The order part asks the loyalty points and waits for an answer. When none came, the order stood there and waited too, with the pizza and all. The other three arrows wait as well, and each of them will have its own Saturday. But on this one, the wheel was at the other end. And here waiting doesn’t even make sense: whether somebody gets twelve points is nothing that dinner has to wait for.",
+      "runs": ["order-loyalty", "order-loyalty", "order-loyalty"]
+    }
+  },
+  "ladder": {
+    "decision": 13,
+    "steps": [1, 2]
+  }
+}

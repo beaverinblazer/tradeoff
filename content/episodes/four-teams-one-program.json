@@ -1,0 +1,53 @@
+{
+  "id": "four-teams-one-program",
+  "unit": 5,
+  "place": 3,
+  "title": "Four teams, one program",
+  "story": "On Tuesday evening the menus of Vilnius disappeared. The restaurants were open, the couriers were on their bikes, and the page had nothing to eat on it.\n\nThe team for payments had changed one line in a table. “We never touched the menus,” they say, and it’s true. But the menus read that table. So do the couriers, and so do the orders. Four teams work in one program, and everybody uses everybody’s tables, because they were there.\n\nWith the releases we have no trouble: every evening all four go out together, and nobody has waited for anybody yet. Marek has already drawn four boxes, far apart.",
+  "diagram": {
+    "id": "after-the-order",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we do with our program?",
+    "choices": [
+      {
+        "id": "leave",
+        "text": "Leave it as it is, and tell each other before we change a table"
+      },
+      {
+        "id": "borders",
+        "text": "Draw borders inside it, and let a tool check them"
+      },
+      {
+        "id": "services",
+        "text": "Cut it into four services, each with its own tables"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "release-is-fine",
+        "text": "Releasing together works, and only the tables are in a tangle"
+      },
+      {
+        "id": "own-server",
+        "text": "What stands on another server can’t be read by accident"
+      },
+      {
+        "id": "only-once",
+        "text": "It went wrong once, and it was put right the same evening"
+      }
+    ],
+    "key": {
+      "answer": "borders",
+      "reason": "release-is-fine",
+      "why": "Marek’s boxes would keep the menus safe. But they would also bring calls that can fail, and an order could no longer be saved in one step. That is a price for teams that wait for each other, and ours don’t. What hurts is that anyone can reach into any table. So each table gets an owner, the others ask at the owner’s door, and a tool refuses every build that climbs through a window. To tell each other first is a fine idea. It lasts until somebody is in a hurry.",
+      "runs": ["borders", "borders", "borders"]
+    }
+  },
+  "ladder": {
+    "decision": 14,
+    "steps": [1, 2]
+  }
+}
