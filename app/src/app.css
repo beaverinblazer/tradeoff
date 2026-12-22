@@ -1,0 +1,56 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: var(--text-base) / 1.5 var(--font);
+}
+
+.shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.masthead {
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  padding: env(safe-area-inset-top) var(--space-3) 0;
+}
+
+.masthead .name {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  max-width: var(--measure);
+  margin: 0 auto;
+  color: var(--text);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* Inside the link, so the ring is not cut off at the edge of the window. */
+a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.screen {
+  flex: 1;
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: var(--space-4) var(--space-3);
+}
+
+.screen h1 {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-title);
+}
+
+.empty {
+  color: var(--muted);
+}

@@ -1,16 +1,20 @@
 # Tradeoff: how to work here
 
 Tradeoff is a public, static web app that teaches system design trade-off judgment: when and why
-to choose one design over another. It is for engineering managers and anyone who reviews designs.
+to choose one design over another. It is for senior engineers and hands-on leads who want to lead
+design decisions; it teaches the technical side only.
 What it is and how it gets built: `docs/product.md`. It is built once, then released to the public
 in one go, so everything ships finished: content, tests, docs.
 
 ## Where things are
 - `docs/product.md`: the product and the plan. `docs/proofs/`: the Phase 0 tests and their results.
-- `docs/course-map.md`: the decisions the course teaches, by number, and the 5 it never teaches.
-- Later, as the engine is built: `app/` (the web app), `content/` (decisions, scenarios, ladders,
-  episodes, concept notes, diagrams, session prompts, sources, as data), `tools/` (the content
-  check), `mise.toml` and `./tradeoff` (every command).
+- `docs/course-map.md`: the decisions the course teaches, by number, and the 5 controls it keeps for
+  the closing unit.
+- `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
+  test page, served as it is). `tools/`: the deploy script, the site check and their tests.
+  `mise.toml` and `./tradeoff`: every command.
+- Later, as the engine is built: `content/` (decisions, scenarios, ladders, episodes, concept
+  notes, diagrams, session prompts, sources, as data) and the content check in `tools/`.
 
 ## Hard rules
 - No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at
@@ -27,6 +31,13 @@ in one go, so everything ships finished: content, tests, docs.
   `./tradeoff exec <command>` for a one-off. A script worth running twice becomes a task.
 
 ## Content rules
+- The course is complete system design, not only data: every area in `docs/product.md`, AI features
+  and agents included. A topic is a decision or a concept note with practice, never left out.
+- Learner-facing text never names a job title as its audience: no "manager" or "EM".
+- The coordinator and a reviewer judge whether the topics are right and complete; the owner is
+  the learner, and is asked only what a learner can judge (clear, enjoyable, right length).
+- Fast-moving content (AI above all) teaches the lasting choice, carries the date it was last
+  checked, and is checked again after six months.
 - The unit of learning is a decision, not a concept. Facts appear only as far as a decision needs
   them.
 - Every claim rests on a source that can be opened: a paper, official documentation or a public

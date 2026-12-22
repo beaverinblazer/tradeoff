@@ -15,7 +15,11 @@ const page = new Function(
 const { checkResultCode } = page;
 
 test('a valid code passes', () => {
-  for (const code of [page.SAMPLE_CODE, 'TR1-S00-0.0.0.0-W0-K1', ' `TR1-S07-4.3.2.4-W12.19-K4`\n']) {
+  for (const code of [
+    page.SAMPLE_CODE,
+    'TR1-S00-0.0.0.0-W0-K1',
+    ' `TR1-S07-4.3.2.4-W12.19-K4`\n',
+  ]) {
     assert.equal(checkResultCode(code).ok, true, code);
   }
 });
@@ -56,7 +60,10 @@ test('a wrong shape fails with the reason shown', () => {
 });
 
 test('the short prompt is about 300 characters and asks for the sample code in a code block', () => {
-  assert.ok(page.SHORT_PROMPT.length >= 250 && page.SHORT_PROMPT.length <= 350, `${page.SHORT_PROMPT.length}`);
+  assert.ok(
+    page.SHORT_PROMPT.length >= 250 && page.SHORT_PROMPT.length <= 350,
+    `${page.SHORT_PROMPT.length}`,
+  );
   assert.ok(page.SHORT_PROMPT.includes(page.SAMPLE_CODE));
   assert.match(page.SHORT_PROMPT, /code block/);
 });
@@ -81,12 +88,17 @@ test('every chat link carries the whole prompt', () => {
 test('stored results keep only known entries', () => {
   assert.deepEqual(page.readStored('not json'), {});
   assert.deepEqual(page.readStored(null), {});
-  const stored = JSON.stringify({ 'claude.phone.web-long': { outcome: 'great', note: 7 }, junk: { outcome: 'works' } });
+  const stored = JSON.stringify({
+    'claude.phone.web-long': { outcome: 'great', note: 7 },
+    junk: { outcome: 'works' },
+  });
   assert.deepEqual(page.readStored(stored), { 'claude.phone.web-long': { outcome: '', note: '' } });
 });
 
 test('the summary lists every check of a tried device, with notes on one line', () => {
-  const summary = page.buildSummary({ 'chatgpt.phone.web-short': { outcome: 'partly', note: 'had to\npaste' } });
+  const summary = page.buildSummary({
+    'chatgpt.phone.web-short': { outcome: 'partly', note: 'had to\npaste' },
+  });
   assert.match(summary, /ChatGPT, phone\n- web or app, short prompt: partly \(had to paste\)/);
   assert.match(summary, /Claude, phone\n- web, short prompt: not tried/);
   assert.doesNotMatch(summary, /laptop/);
@@ -96,8 +108,24 @@ test('the summary lists every check of a tried device, with notes on one line', 
 test('every way in has its own row per prompt length, the share sheet on phones only', () => {
   const claude = page.APPS[0];
   const ids = (device) => page.checksFor(claude, device).map((check) => check.id);
-  assert.deepEqual(ids('laptop'), ['web-short', 'web-long', 'app-short', 'app-long', 'paste', 'back']);
-  assert.deepEqual(ids('phone'), ['web-short', 'web-long', 'app-short', 'app-long', 'share-short', 'share-long', 'paste', 'back']);
+  assert.deepEqual(ids('laptop'), [
+    'web-short',
+    'web-long',
+    'app-short',
+    'app-long',
+    'paste',
+    'back',
+  ]);
+  assert.deepEqual(ids('phone'), [
+    'web-short',
+    'web-long',
+    'app-short',
+    'app-long',
+    'share-short',
+    'share-long',
+    'paste',
+    'back',
+  ]);
 });
 
 test('works, partly and fails mean the same on the page and in the proofs README', () => {
@@ -164,7 +192,12 @@ test('a tap on a chat button has copied the whole prompt by the time it returns'
     execCommand: (command) => (log.push(`${command}: ${box.selected}`), true),
   });
   const status = { replaceChildren: (text) => log.push(text) };
-  page.copy({ currentTarget: {}, preventDefault: () => log.push('held') }, 'the prompt', status, 'it');
+  page.copy(
+    { currentTarget: {}, preventDefault: () => log.push('held') },
+    'the prompt',
+    status,
+    'it',
+  );
   assert.deepEqual(log, ['copy: the prompt', 'Copied it (10 characters).']);
   assert.equal(box, null);
 });

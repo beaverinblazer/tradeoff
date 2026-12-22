@@ -22,13 +22,53 @@ description = "Runs a command with the pinned tools on PATH: ./tradeoff exec nod
 quiet = true
 run = "exec"
 
+[tasks.dev]
+description = "The app's dev server, with reload (http://localhost:5173)"
+run = "pnpm --filter @tradeoff/app dev"
+
+[tasks.build]
+description = "Builds the app into app/dist"
+run = "pnpm --filter @tradeoff/app build"
+
+[tasks.preview]
+description = "Serves the built app (run build first)"
+run = "pnpm --filter @tradeoff/app preview"
+
+[tasks."check:site"]
+description = "Refuses an app/dist that is not fit to publish (run build first)"
+run = "node tools/check-site.mjs"
+
+[tasks."check:built"]
+description = "Builds the app, then checks the build"
+run = [{ task = "build" }, { task = "check:site" }]
+
 [tasks."check:html"]
-description = "HTML validation of the pages in app/public"
-run = "pnpm exec html-validate app/public"
+description = "HTML validation of the app's page and the pages in app/public"
+run = "pnpm exec html-validate app/index.html app/public"
+
+[tasks.format]
+description = "Rewrites files in Prettier's format"
+run = "pnpm exec prettier --write ."
+
+[tasks.lint]
+description = "ESLint (strict, type-aware, no warnings, no any) and Prettier's check"
+run = ["pnpm exec eslint . --max-warnings 0", "pnpm exec prettier --check ."]
+
+[tasks.types]
+description = "TypeScript over the app and the tooling files"
+run = ["pnpm --filter @tradeoff/app typecheck", "pnpm exec tsc -p tsconfig.json"]
+
+[tasks."test:app"]
+description = "Vitest over the app"
+run = "pnpm --filter @tradeoff/app test"
+
+[tasks."test:tools"]
+description = "The tools' tests: the deploy script, the site check, the device test page, the linter"
+run = "node --test tools/*.test.mjs"
 
 [tasks.test]
-description = "The unit tests: the device test page's rules and the deploy script's"
-run = "node --test tools/*.test.mjs"
+description = "Every unit test, the app's and the tools', at the same time"
+run = [{ tasks = ["test:app", "test:tools"] }]
 
 [tasks."check:secrets"]
 description = "gitleaks over the history HEAD holds: a secret in any commit fails"
@@ -36,17 +76,15 @@ description = "gitleaks over the history HEAD holds: a secret in any commit fail
 run = "gitleaks git --redact --verbose --no-banner --log-opts='--full-history HEAD' ."
 
 [tasks.check]
-description = "Every check, in order, stopping at the first failure"
+description = "Every check: the independent ones run at the same time"
 run = [
   { task = "install" },
-  { task = "check:html" },
-  { task = "test" },
-  { task = "check:secrets" },
+  { tasks = ["lint", "types", "test", "check:html", "check:built", "check:secrets"] },
 ]
 
 # The Cloudflare Pages project: the site is https://<project>.pages.dev
 [tasks.deploy]
-description = "Checks, then publishes app/public to Cloudflare Pages (README, Deploying)"
+description = "Checks, then builds and publishes app/dist to Cloudflare Pages (the script builds for itself)"
 env = { PAGES_PROJECT = "tradeoffapp", WRANGLER_SEND_METRICS = "false" }
 run = [{ task = "check" }, "sh tools/deploy.sh"]
 

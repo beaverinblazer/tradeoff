@@ -10,19 +10,23 @@ The bar, each part measurable:
 
 - **Habit:** 15–20 minutes on most days, as with Redel.
 - **Memory:** 85% or more of due cards answered right, including unit 1 cards in month 4 and later.
-- **Judgment:** mock design review scores rise from week 0 to the checkpoints after units 4, 8 and 13, on practice problems never used in the course.
+- **Judgment:** mock design review scores rise from week 0 through the three checkpoints, on practice problems never used in the course.
 - **Use at work:** one question a week asked in a real review, logged in the app with what happened.
 
 If memory rises and judgment does not, the app is training recall, and the balance moves towards AI sessions.
 
+## Who it is for
+
+Senior engineers and hands-on leads who want to learn system design and lead design decisions. It teaches the technical side only, not managing people. **Learner-facing text never names a job title as its audience:** no lesson, scenario, card, prompt or page says it is for managers.
+
 ## What it is and what it is not
 
-Tradeoff is a static web app on one domain, hosted on Cloudflare and released to the public in one go. There is no server, no database and no account: each person's progress lives in their own browser, as in Redel, with export and import between devices. The core (cards, episodes, decision pages) needs no AI. AI sessions run in the chat app the learner already has (Claude or ChatGPT, on laptop or phone), with no API key: the app opens the session there, and the result comes back to the app (see How AI works without a server). It is made for the desk first and works on the phone. It covers every topic of *Designing Data-Intensive Applications* (2nd edition), plus APIs, traffic, caching, resilience, rate limiting and operations.
+Tradeoff is a static web app on one domain, hosted on Cloudflare and released to the public in one go. There is no server, no database and no account: each person's progress lives in their own browser, as in Redel, with export and import between devices. The core (cards, episodes, decision pages) needs no AI. AI sessions run in the chat app the learner already has (Claude or ChatGPT, on laptop or phone), with no API key: the app opens the session there, and the result comes back to the app (see How AI works without a server). It is made for the desk first and works on the phone. It covers system design as a whole: every topic of *Designing Data-Intensive Applications* (DDIA, 2nd edition), and equally the areas that book leaves out or only touches, such as security, running software, apps and real time, search, AI features and AI agents.
 
 **In**
 
-- A course of 13 units at your own pace, told as one story, with practice scenarios from other domains too.
-- About 35 decisions, each with a ladder, a decision page and fresh practice scenarios, on a spaced-repetition schedule.
+- A course in units at your own pace, told as one story, with practice scenarios from other domains too.
+- About 65–75 decisions, each with a ladder, a decision page and fresh practice scenarios, on a spaced-repetition schedule.
 - AI sessions: boss fights, reviews of your own sketches, teach-backs, timed challenge drills and mock reviews.
 - Progress and streak in the browser, export and import between devices, and installation to the home screen.
 
@@ -49,9 +53,9 @@ The unit of learning is a **decision**: a fork that comes up again and again in 
 
 Kafka matters only at the step where it wins and the step where it loses.
 
-**A decision page** shows the options as columns and the dimensions as rows: ordering, replay, fan-out, throughput, latency, consistency, cost, operating effort and team skill. It also says what each option costs, which constraints flip the choice, and gives the EM lens: questions to ask, warning signs, and what a strong answer sounds like.
+**A decision page** shows the options as columns and the dimensions as rows: ordering, replay, fan-out, throughput, latency, consistency, cost, operating effort and team skill. It also says what each option costs, which constraints flip the choice, and gives the reviewer's lens: questions to ask, warning signs, and what a strong answer sounds like.
 
-**Judgment, not memorised answers.** An independent research review of this design found that, as first drafted, the cards would mostly train surface pattern matching. The reasons: the same scenario card comes back until its answer is memorised, answer keys turn “it depends” into dogma, and every card hands over the constraints that a manager's real job is to find. The method now answers each of those:
+**Judgment, not memorised answers.** An independent research review of this design found that, as first drafted, the cards would mostly train surface pattern matching. The reasons: the same scenario card comes back until its answer is memorised, answer keys turn “it depends” into dogma, and every card hands over the constraints that a reviewer's real job is to find. The method now answers each of those:
 
 - **Fresh scenarios.** The decision is scheduled, not the card, and each review shows a scenario you have not seen, from a different domain: payments, logistics, internal tools. Comparing cases with different surface stories is what transfers ([Gentner, Loewenstein and Thompson 2003](https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/learning-and-transfer-a-general-role-for-analogical-encoding)).
 - **Commit, then see.** You give your choice and one reason before the reveal. Reflecting on the reasons for and against each option improved later diagnosis in medicine ([Mamede et al. 2014](https://repub.eur.nl/pub/57485)), and seeing the contrast before the explanation helps it land ([Schwartz and Bransford 1998](https://www.wright.edu/sites/www.wright.edu/files/uploads/2017/Feb/event/Schwartz_Bransford_1998_TimeForTelling.pdf)).
@@ -82,36 +86,59 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 
 ## Content: the story, the units, the decisions
 
-You join a made-up food-delivery company as engineering manager, and over 13 units it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes and analytics. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story. The full list of decisions, with their options and sources, is the [course map](course-map.md).
+The course teaches **complete system design**. You can't know which system you will face next, so nothing is left out for being rare. These are the areas:
 
-| Unit | Decisions, for example | Story beat |
-| --- | --- | --- |
-| 1 | How much scale to design for; build it, rent it or run it yourself | Launch on one server; estimate what breaks at 100× |
-| 2 | REST, gRPC or GraphQL; how to change an API; polling, webhook or open connection | Restaurants want an API; a change breaks the old mobile app |
-| 3 | How to make reads fast; where the cached copy lives; expiry or invalidation | The 12:00 lunch rush; the cache expires and the database falls over |
-| 4 | Relational, document, wide-column or search engine; current state or every change | Orders, menus and courier locations: one database or several? |
-| 5 | Direct call, queue, log or outbox; one application or services; how strict the message format is; how to move off the old system | Orders split into services; a schema change breaks the kitchen screen |
-| 6 | One leader, several or none; whether a write waits for the copies; how fresh a read must be | A customer's new order “disappears” for 3 seconds |
-| 7 | Whether to shard at all; what to shard by | Five countries; one huge restaurant chain melts a shard |
-| 8 | Two requests that collide; two-phase commit or saga; making a retry safe | Customers charged twice after a retry |
-| 9 | Timeouts and retries; circuit breaker or fallback; where to rate-limit; what to shed | The payment provider slows down; a retry storm takes down checkout |
-| 10 | Which of two conflicting changes stays; lock, lease or fencing token; who replaces a dead leader | Two couriers assigned to one order |
-| 11 | Batch or stream; change data capture or dual writes; how long to keep personal data | Live delivery times, fraud checks and daily reports |
-| 12 | How reliable to be; one region or several; how to deploy; capacity for the peak; what wakes someone at night | A region goes down at dinner time |
-| 13 | Capstone: all of the above | You run the design reviews for three new features |
+| Area | Decisions, for example |
+| --- | --- |
+| Scale and choosing | How much scale to design for; build, rent or run it yourself |
+| APIs | REST, gRPC or GraphQL; how to change an API others use; polling, webhook or open connection |
+| Traffic and caching | Which load balancing; where to cache; expiry or invalidation |
+| Storing data | Relational, document, graph or search engine; which index; how the storage engine writes |
+| Services and messages | Direct call, queue or log; one application or services; how to leave an old system |
+| Copies and splitting | Single-leader or multi-leader; how fresh a read must be; whether to shard, and by what |
+| Correctness and agreement | Isolation level; two-phase commit or saga; idempotency; lock, lease or fencing token |
+| Failure and overload | Timeouts and retries; fallback; rate limits; what to shed |
+| Data that flows | Batch or stream; change data capture or dual writes; late events |
+| Search and location | Text search or search by meaning; finding what is nearby |
+| Apps and real time | What runs on the device or the server; working offline; live updates; large files |
+| Security and privacy | Where permissions are checked; how services trust each other; keeping customers apart; how long to keep personal data; personal data in automated decisions |
+| Running it | Containers, serverless or virtual machines; one region or several; how to deploy; how to trace a problem; what the cost buys |
+| AI features | Whether AI is the right tool; which size of model; hosted or your own; look facts up, use a long prompt or fine-tune; how to test it |
+| AI agents | A fixed workflow or an agent; one agent or several; what it may do without asking a person; what it remembers; how to cap its cost |
+
+The [course map](course-map.md) fixes the exact decisions, their numbers and their units. The basics come first, so the first half is useful on its own.
+
+**Every topic is taught in one of two ways:** as a decision, where there is a real choice, or as a concept note with its own practice, where there is none (such as how machines agree on a leader). The map shows every section of DDIA and every area above against what teaches it.
+
+**What moves fast is taught as the lasting choice,** not this month's product, above all in AI. Such content carries the date it was last checked, and is checked again when that is more than six months ago.
+
+**The story.** You join a made-up food-delivery company as the person who leads its design reviews, and it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes, analytics, and later AI support and agents. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story. Some of its beats:
+
+- Launch on one server; estimate what breaks at 100×; how to run a design review.
+- Restaurants want an API; a change breaks the old mobile app.
+- The 12:00 lunch rush: the cache expires and the database falls over.
+- Orders split into services; a schema change breaks the kitchen screen.
+- A customer's new order “disappears” for 3 seconds.
+- One huge restaurant chain melts a shard.
+- Customers are charged twice after a retry; two couriers are assigned to one order.
+- The payment provider slows down, and a retry storm takes down checkout.
+- A region goes down at dinner time.
+- A support agent gives refunds it should not.
+
+The course ends with a capstone, where you run the design reviews for three new features, then the final test, then a closing unit that teaches the untrained decisions (see Measuring whether it works).
 
 Rough volumes:
 
-- **About 35 decisions,** each with a ladder and a decision page.
-- **About 300 practice scenarios:** 6–10 per decision, across several domains, each with a checked answer key. This is most of the content work.
-- **About 70 ask cards and 35 comparison cards.**
-- **About 65 episodes,** one story paragraph each; the story is light, not a plot to follow.
-- **About 120 concept notes** of 2–4 lines, to read, not to drill: the facts a decision needs, such as what a log is.
-- **About 15 real outages** from public postmortems, linked.
+- **About 65–75 decisions,** each with a ladder and a decision page.
+- **About 600 practice scenarios:** 6–10 per decision, across several domains, each with a checked answer key. This is most of the content work.
+- **About 140 ask cards and 70 comparison cards.**
+- **About 120 episodes,** one story paragraph each; the story is light, not a plot to follow.
+- **About 240 concept notes** of 2–4 lines: the facts a decision needs, such as what a log is. Notes on a topic with no decision of its own also get practice cards.
+- **About 30 real outages** from public postmortems, linked.
 
 ## Cards and exercises
 
-The schedule tracks each **decision**, not each card, and every review draws a scenario you have not seen. The app grades fixed answers itself and the AI grades the open ones, so there is no self-grading.
+The schedule tracks each **decision**, not each card, and every review draws a scenario you have not seen. Concept notes with practice are scheduled the same way. The app grades fixed answers itself and the AI grades the open ones, so there is no self-grading.
 
 | Card | You do | Checked by | Time |
 | --- | --- | --- | --- |
@@ -120,6 +147,7 @@ The schedule tracks each **decision**, not each card, and every review draws a s
 | Ask | A vague design: pick the 2 questions you would ask first | The app, scored by how much each answer would change the decision | About 30 s |
 | Price | You chose X: what did you give up? | The app | About 15 s |
 | Compare | Two cases from different domains share one deep reason: name it | The app | About 30 s |
+| Note | A fact from a concept note meets a concrete system: what follows from it? | The app | About 15 s |
 | Messy case | 3 or more constraints in conflict; choose, and name the cost you accept | The app for the choice; contested keys are shown as contested | About 60 s, once a day |
 | Defend | The AI pushes back on a choice; you answer in 60 seconds, by voice or text | The AI, against a fixed guide: constraint named, cost admitted, what would flip it | 1–2 min, at most 3 a day |
 
@@ -150,7 +178,7 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 | Challenge drill | In rotation | A design is pitched in a few sentences; you have 90 seconds to ask your first and best question, by voice |
 | Field mission | In rotation | You log a question you asked at work and the answer you got; the AI helps you read it |
 | Ask why | Any card, any time | You ask about the card in front of you; its context goes along |
-| Mock review | Week 0, then after units 4, 8 and 13 | A full review on a held-out practice problem, about 30 minutes |
+| Mock review | Week 0, then at the three checkpoints | A full review on a held-out practice problem, about 30 minutes |
 
 **How it stays honest:**
 
@@ -177,7 +205,7 @@ No key and no server: the prompt goes in by a click, and the result comes back a
 
 ## Measuring whether it works
 
-A mock design review in week 0 sets the baseline. The same scoring guide is used again after units 4, 8 and 13, each time on a new practice problem held out from the course.
+A mock design review in week 0 sets the baseline. The same scoring guide is used again at three checkpoints, after about a third, two thirds and all of the course, each time on a new practice problem held out from the course.
 
 | Dimension | What a 4 out of 4 looks like |
 | --- | --- |
@@ -190,9 +218,9 @@ A mock design review in week 0 sets the baseline. The same scoring guide is used
 Checks that tell judgment from memorisation:
 
 - **Memorisation check, weekly:** your accuracy on scenarios you have seen before, against scenarios you have never seen, for the same decisions. A widening gap means you are memorising answers.
-- **Untrained decisions:** about 5 decisions are left out of the course and tested in weeks 0 and 13. What improves on trained decisions beyond those is the training effect.
-- **Far transfer:** at least one mock is in a domain and on a decision the course does not teach.
-- **One human rating:** optional. If a staff engineer you trust is available, they rate the week-0 and week-13 mocks without knowing which is which.
+- **Untrained decisions:** 5 decisions are tested in week 0 and in the final test, and stay out of the course until then. What improves on trained decisions beyond those is the training effect. A closing unit teaches them after the final test, so nothing is left out.
+- **Far transfer:** at least one mock is in a domain and on a decision the course has not taught yet.
+- **One human rating:** optional. If a staff engineer you trust is available, they rate the first and the last mock without knowing which is which.
 - **Calibration:** whether your confidence matches your accuracy, from the confidence taps.
 - **Field log:** review questions you asked at work that changed a decision.
 
@@ -207,7 +235,7 @@ Checks that tell judgment from memorisation:
 
 Nothing checks system design content the way Vabamorf checked Redel's Estonian, and an AI writing and the same AI reviewing share the same blind spots. These rules stand in for that check:
 
-- **Sources that can be opened.** Every claim rests on a source the reviewer can open and read: an original paper, official documentation, or a public postmortem. DDIA chapters are given as reading pointers, but no claim rests on the book alone.
+- **Sources that can be opened.** Every claim rests on a source the reviewer can open and read: an original paper, official documentation, or a public postmortem. DDIA chapters are given as reading pointers, but no claim rests on the book alone. The book is one source among several: areas it does not cover rest on their own papers, documentation and postmortems.
 - **Citations are checked to exist.** Models invent plausible citations, so every link is opened, and a claim whose source does not say it is cut.
 - **About 10% of claims are spot-checked** against their opened sources, beyond the normal review of each batch.
 - **“It depends” is written as its conditions**, never as an absolute.
@@ -280,9 +308,9 @@ One caution on the two tests that ran: the same model family wrote the material,
 
 **Then:**
 
-1. **The course map**, approved by you: 13 units, about 35 decisions with their ladders, the scenario domains, the 5 untrained decisions, and the story outline.
+1. **The course map**: the units, about 65–75 decisions with their ladders, the scenario domains, the 5 untrained decisions, and the story outline. A separate reviewer checks that no topic is missing; you see the outline, but do not have to judge the topics.
 2. **The engine:** content format and its check (including the give-away check), decision scheduler, the card and exercise screens, diagram renderer, the session prompts, and the result-code box.
-3. **Sample:** decisions from units 1, 4, 7 and 10, with their scenarios, cards and one boss fight. You use it for 5 days; then formats and difficulty are fixed.
+3. **Sample:** four units from different areas, one of them AI, with their scenarios, cards and one boss fight. You use it for 5 days; then formats and difficulty are fixed.
 4. **Week-0 mock review** during the sample week, to set your baseline.
 5. **All the content,** in batches, each checked against its sources, with answer keys from three independent runs and the give-away check.
 6. **Public release** on Cloudflare, on one domain.
@@ -296,6 +324,8 @@ The biggest risk is an app that makes you good at cards but not at design review
 | --- | --- |
 | Memorising card answers instead of reasoning | The decision is scheduled, never the card; fresh scenarios; the weekly memorisation check |
 | Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check; sources opened and checked; flags as GitHub issues or emails, and quick fixes |
+| Teaching AI advice that is out of date | The lasting choice is taught, not the product; the date of the last check is shown; checked again after six months |
+| A course so long that people stop | The basics come first and are useful on their own; the day stays at 15–20 minutes |
 | Strong card scores, weak judgment | Ask cards, messy cases, AI sessions; held-out mocks and untrained decisions |
 | AI too kind, as persona or grader | Personas told to hold their ground; a fixed scoring guide that asks for quoted evidence; scores labelled as coaching notes |
 | A chat app changes or breaks its links | The prompt is always on the clipboard, so a paste still works; nothing depends on one vendor |

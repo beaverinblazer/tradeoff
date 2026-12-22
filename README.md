@@ -8,8 +8,9 @@ about a company that grows from one server to millions of users, and AI sessions
 design reviews, teach-backs) that run in the chat app you already have: Claude or ChatGPT.
 No account, no API key; your progress stays in your browser.
 
-Planned home: <https://tradeoffapp.pages.dev>. Status: proof tests; the app is not built yet. The one
-thing to deploy is the [device test](docs/proofs/README.md#device-test).
+Planned home: <https://tradeoffapp.pages.dev>. Status: the app shell is built (a name and a placeholder
+Today screen); the content and features follow. The live site is the
+[device test](docs/proofs/README.md#device-test) at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
 - Tests run before building: [`docs/proofs/`](docs/proofs/README.md)
@@ -28,8 +29,21 @@ sigstore, so the first pnpm install fails its attestation check. Don't turn veri
 ./tradeoff setup
 ```
 
-`./tradeoff` alone lists the tasks. `./tradeoff check` runs every check: HTML validation, the unit
-tests and a secrets scan.
+`./tradeoff` alone lists the tasks. The ones you will use:
+
+| Task | What it does |
+| --- | --- |
+| `dev` | The dev server with reload, at <http://localhost:5173> |
+| `build`, `preview` | Builds the app into `app/dist`; serves the build |
+| `format` | Rewrites files in Prettier's format |
+| `lint`, `types`, `test` | ESLint and Prettier's check (no `any`); TypeScript; the app's and the tools' tests |
+| `check` | Everything: lint, types, tests, HTML validation, a build with its site check and a secrets scan, the independent parts at the same time (about 5 seconds) |
+| `exec <command>` | A one-off command with the pinned tools: `./tradeoff exec pnpm why preact` |
+| `wrangler`, `deploy` | Cloudflare's tool; publishing (below) |
+
+The app is `app/`, a pnpm workspace package: Preact, TypeScript (strict), Vite and Zod. Its
+screens are in `app/src/`, its design tokens (light and dark) in `app/src/tokens.css`. Everything in
+`app/public/` is copied into the build as it is.
 
 ## Deploying
 
@@ -48,6 +62,7 @@ Then, on the owner's word, from the clone:
 ./tradeoff deploy
 ```
 
-It runs the checks and publishes `app/public` as the `main` branch, and refuses any other branch or
-an uncommitted change. Every worktree of the clone
-reads the same `.env`.
+It runs the checks, then builds the checked-out `main` for itself (never an older build), checks the
+build, and publishes `app/dist` as the `main` branch. It refuses any other branch, an uncommitted
+change and a missing `.env`, and publishes nothing if the build or its check fails. Every worktree
+of the clone reads the same `.env`.
