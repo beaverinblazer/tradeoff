@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "find-twice-the-machines",
+  "note": "an-index-over-split-data",
+  "domain": "community",
+  "text": "An app keeps its members on ten machines, split by club. People search for members by nickname, 3,000 times a second, and each machine has an index of the nicknames it holds. One machine can work on 3,000 searches a second, so it is just enough. The team adds ten machines.",
+  "choices": [
+    {
+      "id": "no-room-won",
+      "text": "Each of the twenty still has 3,000 searches a second to work on"
+    },
+    {
+      "id": "half-each",
+      "text": "Each of the twenty has 1,500 searches a second to work on"
+    },
+    {
+      "id": "ten-for-search",
+      "text": "The old ten have 3,000 searches as before, and the new ten have none"
+    }
+  ],
+  "key": {
+    "answer": "no-room-won",
+    "why": "A nickname doesn’t say in which club somebody is. So every search goes to every machine, and there are now twenty that look, nineteen of them mostly in vain. More machines give more room for members, and none for these searches. For that, the index itself has to be split by nickname, so that a search knows where to go.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-query-router",
+        "for": "A search without the key goes to all machines"
+      }
+    ]
+  }
+}

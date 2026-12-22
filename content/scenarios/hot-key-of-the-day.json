@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "hot-key-of-the-day",
+  "note": "one-record-everybody-changes",
+  "domain": "platform",
+  "text": "A platform team saves log lines under the key of the day, and today’s key is much too busy. Now a random number from 1 to 50 is put behind the day, so there are fifty keys for each day. Somebody then looks for one line of today and knows its number, but not which of the fifty it went to.",
+  "choices": [
+    {
+      "id": "work-it-out",
+      "text": "It has to ask all fifty, unless the 1 to 50 is worked out from the line’s number"
+    },
+    {
+      "id": "ask-one",
+      "text": "It has to ask one, since the line’s number begins with the same day"
+    },
+    {
+      "id": "half-of-them",
+      "text": "It has to ask all fifty, and there is no way to avoid that if the writing is to be even"
+    }
+  ],
+  "key": {
+    "answer": "work-it-out",
+    "why": "With chance, nobody knows afterwards where a line went. But the 1 to 50 needn’t be chance. If it is worked out from the line’s number, always in the same way, it is just as even, and whoever knows the line’s number can do the same sum and ask one key. To read the whole day, all fifty are still needed.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamodb-write-sharding",
+        "for": "A suffix worked out from something that is searched for spreads as well as a random one, and a single item can still be found directly"
+      }
+    ]
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "id": "one-record-everybody-changes",
+  "area": "copies-and-splitting",
+  "title": "One record that everybody changes",
+  "text": "More machines help when there are many records. They don’t help when everybody changes the same one: a counter, or the stock of one product. It lies on one machine, and its changes wait for each other.\nThe cure is to make several of it. Each change goes to one of ten small counters, picked by chance, so each has a tenth of the work. The price is paid by whoever reads: the true number is the sum of all ten. And no small one knows what is in the others, so a rule such as “never below zero” can’t be checked at one of them any more.",
+  "decisions": [
+    20,
+    21
+  ],
+  "sources": [
+    {
+      "source": "dynamodb-write-sharding",
+      "for": "A number at the end of the key spreads the writing of one busy key, and reading has to gather all of its parts"
+    },
+    {
+      "source": "bigtable-schema-design",
+      "for": "A row that is changed all the time overloads the machine that holds it"
+    }
+  ],
+  "ddia": [
+    7
+  ]
+}

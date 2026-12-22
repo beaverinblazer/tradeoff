@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "move-meter-at-the-old-place",
+  "note": "moving-the-parts",
+  "domain": "energy",
+  "text": "The meters of a power company are spread over nine machines. At 10:02 a part with 5,000 meters has gone from machine 3 to machine 8. A program that has remembered the old place asks machine 3 for one of these meters at 10:03.",
+  "choices": [
+    {
+      "id": "sent-on",
+      "text": "It hears that the part is on machine 8 now, and has to go there"
+    },
+    {
+      "id": "old-reading",
+      "text": "It gets the reading from before the move, since machine 3 had it last"
+    },
+    {
+      "id": "told-before",
+      "text": "It can’t come to that, because a move waits until every program knows"
+    }
+  ],
+  "key": {
+    "answer": "sent-on",
+    "why": "A program may be wrong about the place, as long as the machine isn’t. Machine 3 knows that it no longer has the part, so it answers with an address and not with a number. That costs one more trip, once. To tell every program before each move would take long, and one of them is always asleep.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-cluster-spec",
+        "for": "A machine that doesn’t hold a part answers with the address of the one that does, and the asker should remember it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "move-seventh-and-eighth",
+  "note": "moving-the-parts",
+  "domain": "documents",
+  "text": "A program for documents has cut its data into twelve equal parts, and they lie on six machines, two on each. All six are nearly full. The team buys two more. Parts can be moved whole, but they can’t be cut again.",
+  "choices": [
+    {
+      "id": "four-stay-full",
+      "text": "Four machines stay as full as they are now"
+    },
+    {
+      "id": "all-a-quarter-less",
+      "text": "Each of the machines has about a quarter less to do"
+    },
+    {
+      "id": "new-ones-idle",
+      "text": "The two new machines get nothing, because all parts have a place"
+    }
+  ],
+  "key": {
+    "answer": "four-stay-full",
+    "why": "Twelve parts on eight machines: four have two parts, and four have one. So two of the old ones have given one part away each, and four are as full as before. The fullest machine decides when it gets slow, and nothing has changed for it. With 480 parts, each of the eight would have 60 in place of 80, and that is a quarter less. That is why one cuts small from the beginning.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-sharding",
+        "for": "Many more parts than machines, so that a full machine can give some of them away"
+      }
+    ]
+  }
+}
