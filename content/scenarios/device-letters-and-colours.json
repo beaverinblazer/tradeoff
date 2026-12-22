@@ -1,0 +1,32 @@
+{
+  "id": "device-letters-and-colours",
+  "card": "note",
+  "note": "what-a-device-may-decide",
+  "domain": "documents",
+  "text": "In a program for notes, everybody can choose the size of the letters, the colours and the order of the list. The app keeps these on the phone. A new rule in the team says that the server has to check everything the app decides.",
+  "choices": [
+    {
+      "id": "no-need-here",
+      "text": "For these three the rule isn’t needed, since a wrong value bothers only its owner"
+    },
+    {
+      "id": "all-or-none",
+      "text": "If the server doesn’t check the colours, it can’t trust the notes either"
+    },
+    {
+      "id": "must-send-them",
+      "text": "The app now has to send the three to the server before it may use them"
+    }
+  ],
+  "key": {
+    "answer": "no-need-here",
+    "why": "Whoever sets the letters to a size of 400 has done it to their own phone. No money is lost, and nobody else sees it. The rule is meant for what the server believes and what others get to feel. And without a question to the server, the colours also change when there is no network.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-input-validation",
+        "for": "A check on the device can be got around, so the server checks again; the one on the device is for a quick answer"
+      }
+    ]
+  }
+}

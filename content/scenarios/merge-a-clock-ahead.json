@@ -1,0 +1,32 @@
+{
+  "id": "merge-a-clock-ahead",
+  "card": "note",
+  "note": "merging-edits",
+  "domain": "clinics",
+  "text": "Two nurses change a patient’s room number on their tablets, both without a network. One writes 14 at ten o’clock. The other writes 21 at five past ten. When the tablets merge, the last one wins. The first tablet’s clock is ten minutes ahead.",
+  "choices": [
+    {
+      "id": "older-one-stays",
+      "text": "Room 14 stays, although it was written first"
+    },
+    {
+      "id": "newer-one-stays",
+      "text": "Room 21 stays, because it was written last"
+    },
+    {
+      "id": "both-stay",
+      "text": "Both rooms stay, and a nurse has to choose"
+    }
+  ],
+  "key": {
+    "answer": "older-one-stays",
+    "why": "The first tablet writes down ten past ten, and that’s later than five past. So 14 wins, and 21 is gone without a word. All tablets then show the same, just as promised. “The last one” means the one with the latest time on it, and the time comes from clocks that may be wrong.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "crdt-overview",
+        "for": "Copies that have seen the same changes end in the same state; counters add up, and “the last one wins” goes by the clock"
+      }
+    ]
+  }
+}

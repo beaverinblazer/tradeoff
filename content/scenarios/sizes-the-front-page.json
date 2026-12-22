@@ -1,0 +1,32 @@
+{
+  "id": "sizes-the-front-page",
+  "card": "note",
+  "note": "one-picture-many-sizes",
+  "domain": "public",
+  "text": "A town makes the sizes of its photos when somebody first asks for them, which takes two seconds. That works well. This morning the mayor’s photo goes onto the front page at eight, and a message about it goes to 60,000 phones at the same time.",
+  "choices": [
+    {
+      "id": "make-it-before",
+      "text": "For this photo, it’s better to ask for the sizes once before eight"
+    },
+    {
+      "id": "make-all-before",
+      "text": "The town should go over to making all sizes of all photos"
+    },
+    {
+      "id": "leave-as-is",
+      "text": "Only one person will have to wait, so nothing needs to be done"
+    }
+  ],
+  "key": {
+    "answer": "make-it-before",
+    "why": "At eight, thousands ask for the same picture, while it isn’t there yet. All of them wait, and perhaps it’s even made many times over. But for one photo the way out is simple: somebody opens it at five to eight. The thousands of other photos, which are hardly looked at, can stay as they are.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "webdev-image-cdns",
+        "for": "A service for images makes new versions when they are asked for, by the size in the address; a key keeps strangers from making their own"
+      }
+    ]
+  }
+}

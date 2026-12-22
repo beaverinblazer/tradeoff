@@ -1,0 +1,40 @@
+{
+  "id": "nudge-doors-in-ten-minutes",
+  "card": "note",
+  "note": "reaching-a-person",
+  "domain": "events",
+  "text": "A theatre sends a push at 19:20: “The doors close in ten minutes!” It hasn’t set anything about how long it is good for. One Android phone has an empty battery that evening and is charged two days later.",
+  "choices": [
+    {
+      "id": "two-days-late",
+      "text": "It may well show the message two days after the play"
+    },
+    {
+      "id": "thrown-away",
+      "text": "It won’t show the message, because the play is over"
+    },
+    {
+      "id": "sent-back",
+      "text": "It can’t show the message, and the theatre is told so"
+    }
+  ],
+  "key": {
+    "answer": "two-days-late",
+    "why": "The service that delivers the message doesn’t know that there is a play. Google’s keeps a message for up to four weeks if nothing else has been said. The theatre should have said: good for ten minutes, then throw it away. How long a message is of use, only the sender knows.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "apple-apns-requests",
+        "for": "Apple does its best to deliver, but promises nothing; for a phone that is off, it keeps one message for each app, until the time given"
+      },
+      {
+        "source": "firebase-message-lifespan",
+        "for": "Without a time limit, a message can wait up to four weeks; with 0 it is delivered now or not at all"
+      },
+      {
+        "source": "android-notification-permission",
+        "for": "From Android 13 on, notifications are off until the person allows them"
+      }
+    ]
+  }
+}

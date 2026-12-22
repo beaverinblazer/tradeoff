@@ -1,0 +1,36 @@
+{
+  "id": "twice-something-new-in-autumn",
+  "card": "note",
+  "note": "one-app-or-two",
+  "domain": "video",
+  "text": "In autumn, the maker of one kind of phone shows something new: a small picture on the lock screen that keeps changing. A video service wants it on the first day. Its app is shared between both kinds of phone.",
+  "choices": [
+    {
+      "id": "write-it-apart",
+      "text": "It will probably have to write this part by itself, for this one kind"
+    },
+    {
+      "id": "comes-by-itself",
+      "text": "It will have it on the first day, on both kinds, since the code is shared"
+    },
+    {
+      "id": "must-split-up",
+      "text": "It will have to go back to two apps to get it"
+    }
+  ],
+  "key": {
+    "answer": "write-it-apart",
+    "why": "The tools for sharing can only offer what somebody has built into them, and that takes a while after something new has come out. But nobody has to wait or split up the app. One part can be written for one kind of phone and hang in the shared app. It’s simply more work than the word “shared” promises.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "react-native-platform-code",
+        "for": "In a shared app, parts can be written separately for each kind of phone"
+      },
+      {
+        "source": "shopify-react-native",
+        "for": "Shopify’s account: most features are built only once, but people who know each kind of phone are still needed"
+      }
+    ]
+  }
+}

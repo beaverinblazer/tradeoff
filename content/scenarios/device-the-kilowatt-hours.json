@@ -1,0 +1,32 @@
+{
+  "id": "device-the-kilowatt-hours",
+  "card": "note",
+  "note": "what-a-device-may-decide",
+  "domain": "energy",
+  "text": "At a charging station, the driver’s app shows how much has been charged, and sends the number to the server at the end. The charger sends its own number too. One evening the app says 11 kilowatt-hours, and the charger says 38. One costs 40 cents.",
+  "choices": [
+    {
+      "id": "fifteen-twenty",
+      "text": "The bill is €15.20, and the number from the app isn’t needed for it"
+    },
+    {
+      "id": "four-forty",
+      "text": "The bill is €4.40, because the driver has seen this number"
+    },
+    {
+      "id": "middle",
+      "text": "The bill has to wait, since one of two devices must be wrong"
+    }
+  ],
+  "key": {
+    "answer": "fifteen-twenty",
+    "why": "38 times 40 cents is €15.20. The charger is ours, and it measures. The phone belongs to the one who pays, and all it does is show something. Perhaps it only lost the network in the middle. For the bill that makes no difference: a number that costs money comes from where we can trust it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-input-validation",
+        "for": "A check on the device can be got around, so the server checks again; the one on the device is for a quick answer"
+      }
+    ]
+  }
+}

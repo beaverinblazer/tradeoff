@@ -1,0 +1,22 @@
+{
+  "id": "reaching-a-person",
+  "area": "apps-and-real-time",
+  "title": "Reaching a person",
+  "text": "A push message costs almost nothing, but it is no more than a knock at the door. The person may not have allowed it. The phone may be off, and then Apple, for one, keeps only the newest message for each app. Nobody tells us for certain that it was seen.\nSo the truth stays on our server, and the app asks for it each time it opens. The push only says: “Have a look.” An SMS costs money and gets through without the app, so it is for the few things that can’t wait. An email is for what people want to find again.",
+  "decisions": [5, 54],
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "apple-apns-requests",
+      "for": "Apple does its best to deliver, but promises nothing; for a phone that is off, it keeps one message for each app, until the time given"
+    },
+    {
+      "source": "firebase-message-lifespan",
+      "for": "Without a time limit, a message can wait up to four weeks; with 0 it is delivered now or not at all"
+    },
+    {
+      "source": "android-notification-permission",
+      "for": "From Android 13 on, notifications are off until the person allows them"
+    }
+  ]
+}

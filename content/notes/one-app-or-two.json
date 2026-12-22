@@ -1,0 +1,18 @@
+{
+  "id": "one-app-or-two",
+  "area": "apps-and-real-time",
+  "title": "One app for each kind of phone, or one shared",
+  "text": "There are two large kinds of phone, and each has its own language and its own habits. With two apps, every screen is built twice, by people who know their phone well. With a shared one, most of it is written once and runs on both. In 2025 Shopify wrote that it saves a lot of time that way.\nBut not everything can be shared. What is close to the device, such as the camera, the lock screen or work in the background, is often still written for each one. And now there is a third thing in between that has to be learned and kept up to date.",
+  "decisions": [53],
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "react-native-platform-code",
+      "for": "In a shared app, parts can be written separately for each kind of phone"
+    },
+    {
+      "source": "shopify-react-native",
+      "for": "Shopify’s account: most features are built only once, but people who know each kind of phone are still needed"
+    }
+  ]
+}

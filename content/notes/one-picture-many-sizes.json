@@ -1,0 +1,13 @@
+{
+  "id": "one-picture-many-sizes",
+  "area": "apps-and-real-time",
+  "title": "One picture in many sizes",
+  "text": "A photo from a good phone has 4,000 dots across. In a list on a small screen, 200 are enough. If everybody gets the large one, the list is slow and people pay for bytes they never see. So we need the same picture in several sizes.\nThey can all be made when the photo comes in. Then each is ready, but most will never be opened. Or a size is made when somebody first asks for it, and then kept. Then only what is used gets made, and the first one waits. If the size stands in the address, we also have to say which sizes we allow.",
+  "decisions": [94, 56],
+  "sources": [
+    {
+      "source": "webdev-image-cdns",
+      "for": "A service for images makes new versions when they are asked for, by the size in the address; a key keeps strangers from making their own"
+    }
+  ]
+}

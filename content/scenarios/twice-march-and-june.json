@@ -1,0 +1,36 @@
+{
+  "id": "twice-march-and-june",
+  "card": "note",
+  "note": "one-app-or-two",
+  "domain": "public",
+  "text": "A town has two apps for its buses, one for each kind of phone, and a team for each. One team finishes the new ticket in March, the other in June. The people at the town’s telephone don’t know which phone a caller has.",
+  "choices": [
+    {
+      "id": "two-answers",
+      "text": "For three months, one question about the ticket has two right answers"
+    },
+    {
+      "id": "same-in-march",
+      "text": "From March on, all callers can be told the same about the ticket"
+    },
+    {
+      "id": "nobody-in-between",
+      "text": "Until June, no caller can use the ticket at all"
+    }
+  ],
+  "key": {
+    "answer": "two-answers",
+    "why": "“Yes, press the green button” is right for one caller and wrong for the next. That is a price of two apps that isn’t on the bill of either team. It can be made smaller if both wait for each other, but then the faster one waits. With a shared app, both kinds usually get something new at about the same time.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "react-native-platform-code",
+        "for": "In a shared app, parts can be written separately for each kind of phone"
+      },
+      {
+        "source": "shopify-react-native",
+        "for": "Shopify’s account: most features are built only once, but people who know each kind of phone are still needed"
+      }
+    ]
+  }
+}

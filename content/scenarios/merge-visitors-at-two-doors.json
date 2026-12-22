@@ -1,0 +1,32 @@
+{
+  "id": "merge-visitors-at-two-doors",
+  "card": "note",
+  "note": "merging-edits",
+  "domain": "events",
+  "text": "A museum counts its visitors on two tablets, at two doors. At noon both show 40. Then the network fails. At the one door 3 people come in, at the other 5. The tablets use a counter that is made for merging. In the evening they find each other again.",
+  "choices": [
+    {
+      "id": "forty-eight",
+      "text": "Both show 48"
+    },
+    {
+      "id": "forty-five",
+      "text": "Both show 45, the larger of the two"
+    },
+    {
+      "id": "eighty-eight",
+      "text": "Both show 88, because the two are added up"
+    }
+  ],
+  "key": {
+    "answer": "forty-eight",
+    "why": "Such a counter doesn’t pass on “I’m at 45” but “five more have come”. So 40, 3 and 5 make 48, whoever speaks first. If only the two results were compared, 43 and 45, one door’s visitors would be lost. If the results were added up, the first forty would be counted twice.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "crdt-overview",
+        "for": "Copies that have seen the same changes end in the same state; counters add up, and “the last one wins” goes by the clock"
+      }
+    ]
+  }
+}

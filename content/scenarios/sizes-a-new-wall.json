@@ -1,0 +1,32 @@
+{
+  "id": "sizes-a-new-wall",
+  "card": "note",
+  "note": "one-picture-many-sizes",
+  "domain": "events",
+  "text": "An agency shows concert photos on its site and has made each in three sizes on arrival, since 2018. Now it wants a fourth size, for large screens. A competitor makes each size when it’s first asked for, and wants the same.",
+  "choices": [
+    {
+      "id": "old-photos-too",
+      "text": "The one has all its old photos to go through, and the other has none"
+    },
+    {
+      "id": "same-for-both",
+      "text": "Both have to go through all old photos, since the size is new to both"
+    },
+    {
+      "id": "new-ones-only",
+      "text": "Neither has to touch the old photos, since three sizes are there already"
+    }
+  ],
+  "key": {
+    "answer": "old-photos-too",
+    "why": "The agency’s old photos have three sizes, and a fourth comes only if a job makes it for each of them. At the competitor’s, the new size is just another question: whatever is asked for first gets made first. Making things when they are asked for has this second advantage, that one can change one’s mind later.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "webdev-image-cdns",
+        "for": "A service for images makes new versions when they are asked for, by the size in the address; a key keeps strangers from making their own"
+      }
+    ]
+  }
+}

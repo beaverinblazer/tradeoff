@@ -1,0 +1,32 @@
+{
+  "id": "device-four-tickets-each",
+  "card": "note",
+  "note": "what-a-device-may-decide",
+  "domain": "events",
+  "text": "A ticket shop has a new rule since Monday: at most four tickets for each person. The new version of its app refuses a fifth. 80,000 people have the app, and 35 percent of them haven’t loaded the new version. The server takes every order as it comes.",
+  "choices": [
+    {
+      "id": "still-28000",
+      "text": "28,000 people can still order as many as they like"
+    },
+    {
+      "id": "nobody-more",
+      "text": "No customer gets a fifth ticket any more, since Monday"
+    },
+    {
+      "id": "only-cheaters",
+      "text": "Only people who change the app on purpose can get a fifth"
+    }
+  ],
+  "key": {
+    "answer": "still-28000",
+    "why": "35 percent of 80,000 are 28,000, and their app knows nothing of the rule. None of them is doing anything wrong. An app is replaced when its owner wants it, not when we do. If the server counts the tickets, the rule holds for all versions from the first minute.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-input-validation",
+        "for": "A check on the device can be got around, so the server checks again; the one on the device is for a quick answer"
+      }
+    ]
+  }
+}

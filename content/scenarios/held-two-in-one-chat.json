@@ -1,0 +1,36 @@
+{
+  "id": "held-two-in-one-chat",
+  "card": "note",
+  "note": "a-million-open-connections",
+  "domain": "clinics",
+  "text": "Two nurses write to each other in a hospital’s chat. The connection of the one is held by server 3, and that of the other by server 7. The first sends: “Bed 12 is free.” The message gets to server 3.",
+  "choices": [
+    {
+      "id": "must-find-seven",
+      "text": "Something has to know that this message must also go to server 7"
+    },
+    {
+      "id": "any-server",
+      "text": "Any of the servers can hand the message to the second nurse"
+    },
+    {
+      "id": "ask-again",
+      "text": "The second nurse’s phone will fetch it from server 3"
+    }
+  ],
+  "key": {
+    "answer": "must-find-seven",
+    "why": "Server 3 has no line to the second nurse. With one server, nobody would have noticed, and that’s why this shows only when a second one is added. So there is a place that knows who is held where, or every server gets every message and throws away what it has no use for.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-6455",
+        "for": "After a break, a client should wait a random time before it connects again, or all of them together act like an attack"
+      },
+      {
+        "source": "slack-real-time-messaging",
+        "for": "Slack’s account: some servers hold the connections, and others know the channels and pass each message on to the right ones"
+      }
+    ]
+  }
+}

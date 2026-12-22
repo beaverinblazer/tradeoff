@@ -1,0 +1,32 @@
+{
+  "id": "device-the-day-of-leaving",
+  "card": "note",
+  "note": "what-a-device-may-decide",
+  "domain": "stays",
+  "text": "In a booking app, the day of leaving must be after the day of arrival. The app checks it while people type, and the server checks it again. “Twice the same thing,” says a colleague, “let’s take it out of the app.”",
+  "choices": [
+    {
+      "id": "later-to-notice",
+      "text": "People will learn of a mistake only once they have sent the whole form"
+    },
+    {
+      "id": "wrong-bookings",
+      "text": "Bookings with the wrong days will get into the database"
+    },
+    {
+      "id": "nothing-changes",
+      "text": "Nothing changes for anybody, because the server checks it anyway"
+    }
+  ],
+  "key": {
+    "answer": "later-to-notice",
+    "why": "The server still keeps wrong bookings out, so the data stays right. But people fill in everything, send it, wait, and only then read that the days are the wrong way round. The two checks have different jobs: one protects the data, the other saves people time.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-input-validation",
+        "for": "A check on the device can be got around, so the server checks again; the one on the device is for a quick answer"
+      }
+    ]
+  }
+}

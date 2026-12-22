@@ -1,0 +1,32 @@
+{
+  "id": "merge-the-last-helmet",
+  "card": "note",
+  "note": "merging-edits",
+  "domain": "logistics",
+  "text": "There’s one helmet left in the store. Two sales tablets are offline, and each sells one. Stock is kept in a counter that can always be merged. In the evening the two tablets have a network again.",
+  "choices": [
+    {
+      "id": "minus-one",
+      "text": "The stock is at −1, and one of two buyers gets no helmet"
+    },
+    {
+      "id": "zero",
+      "text": "The stock is at 0, since the counter doesn’t go below that"
+    },
+    {
+      "id": "one-refused",
+      "text": "The later of the two sales is refused, and the stock is at 0"
+    }
+  ],
+  "key": {
+    "answer": "minus-one",
+    "why": "1, minus 1, minus 1 is −1, and as a sum that’s right. The merging has worked, and still one helmet has been sold twice. A rule such as “never below zero” has to be asked before the sale, and for that the two tablets would have to talk to each other. Merging comes too late for it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "crdt-overview",
+        "for": "Copies that have seen the same changes end in the same state; counters add up, and “the last one wins” goes by the clock"
+      }
+    ]
+  }
+}

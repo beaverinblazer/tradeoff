@@ -1,0 +1,36 @@
+{
+  "id": "held-one-of-nine",
+  "card": "note",
+  "note": "a-million-open-connections",
+  "domain": "events",
+  "text": "A site for live scores has nine servers, which hold the open connections. Each has 36,000 of them tonight. One server can hold at most 40,000. During the second half, one of the nine breaks down.",
+  "choices": [
+    {
+      "id": "no-room-for-all",
+      "text": "The other eight can’t take all of them, and 4,000 people are left outside"
+    },
+    {
+      "id": "just-fits",
+      "text": "The other eight take them, with a little room to spare on each"
+    },
+    {
+      "id": "one-takes-all",
+      "text": "The next server in the row takes them, and then holds 72,000"
+    }
+  ],
+  "key": {
+    "answer": "no-room-for-all",
+    "why": "Nine times 36,000 are 324,000 people. Eight servers can hold 320,000. With 90 percent on each, it looked as if there was room, but it wasn’t enough for one server to be missing. Unlike a page that has been sent, a connection goes on taking its place.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-6455",
+        "for": "After a break, a client should wait a random time before it connects again, or all of them together act like an attack"
+      },
+      {
+        "source": "slack-real-time-messaging",
+        "for": "Slack’s account: some servers hold the connections, and others know the channels and pass each message on to the right ones"
+      }
+    ]
+  }
+}
