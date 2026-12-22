@@ -1,4 +1,4 @@
-import { cleanup, render, screen, within } from '@testing-library/preact';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { emptyCourse } from '../course.ts';
 import type { Learner } from '../schedule/fixture.ts';
@@ -50,6 +50,29 @@ describe('the list', () => {
     expect(units.filter(({ open }) => open)).toEqual([units[1]]);
     expect(units[0]?.querySelector('summary')?.textContent).toMatch(/ 5 of 5 open$/);
     expect(units[1]?.querySelector('summary')?.textContent).toMatch(/ 1 of 5 open$/);
+  });
+
+  it('a unit unfolded by hand is still so after a visit to a page, and so is one folded', () => {
+    const isUnfolded = () => [...document.querySelectorAll('details')].map(({ open }) => open);
+    const toggle = (at: number) => {
+      const unit = document.querySelectorAll('details')[at];
+      if (!unit) throw new Error('no such unit');
+      unit.open = !unit.open;
+      fireEvent(unit, new Event('toggle'));
+    };
+    show(after('teach-1'));
+    toggle(0);
+    toggle(3);
+    cleanup();
+    show(after('teach-1'), String(FULLEST));
+    cleanup();
+    show(after('teach-1'));
+    expect(isUnfolded().slice(0, 4)).toEqual([false, false, false, true]);
+    toggle(0);
+    toggle(3);
+    cleanup();
+    show(after('teach-1'));
+    expect(isUnfolded().slice(0, 4)).toEqual([true, false, false, false]);
   });
 
   it('says when all of them are open', () => {

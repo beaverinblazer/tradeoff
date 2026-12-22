@@ -102,6 +102,12 @@ describe('whether it works', () => {
     expect(text).not.toMatch(/\d%/);
   });
 
+  it('in the middle of the course, too many wrong reviews advise leaving new episodes', () => {
+    const one = after('teach-1');
+    for (let i = 1; i <= 20; i++) one.meets(i, `d-${i}-1`, 'wrong');
+    expect(show(one)).toContain('it helps to leave new episodes for a few days');
+  });
+
   it('says nothing about AI sessions, which have no scores yet', () => {
     expect(show(after('teach-1').endsSession(1))).not.toMatch(/session|score/i);
   });

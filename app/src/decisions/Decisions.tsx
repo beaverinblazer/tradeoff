@@ -16,6 +16,9 @@ interface DecisionsProps {
   detail: string | undefined;
 }
 
+/** The units the learner folded or unfolded, by number: kept while they visit a page and come back. */
+const byHand = new Map<number, boolean>();
+
 /** Folded, so that the whole course fits on a screen or two and any unit is one press away. */
 function UnitPart({
   unit,
@@ -28,7 +31,14 @@ function UnitPart({
 }) {
   const open = listed.filter(({ isOpen }) => isOpen).length;
   return (
-    <details class="unit" open={isUnfolded}>
+    <details
+      class="unit"
+      open={byHand.get(unit.number) ?? isUnfolded}
+      onToggle={({ currentTarget }) => {
+        if (currentTarget.open !== isUnfolded) byHand.set(unit.number, currentTarget.open);
+        else byHand.delete(unit.number);
+      }}
+    >
       <summary>
         <h2>
           Unit {unit.number}: {unit.title}
