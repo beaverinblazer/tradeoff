@@ -13,9 +13,9 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The pages need ten rows out of 60 million, 3,000 times a second. So there must be an index, by project and then by time. It is tempting to put state, branch and duration into it. But the last ten builds are exactly the ones that are running: their rows change every second, and the database would have to look into the table anyway. The question about the nights gets no index. Once a quarter, somebody can wait.",
+    "why": "The pages need ten rows out of 60 million, 3,000 times a second. So there must be an index, by project and then by time. It is tempting to put state, branch and duration into it. But while a build runs, its row changes every second for eight minutes. With these columns in the index, each build would cost nearly 500 more writes there, and builds got slower after the last new index already. All that would be saved is a look at ten rows. The question about the nights gets no index. Once a quarter, somebody can wait.",
     "cost": "Each page still fetches ten rows from the table, and each new build writes one more entry.",
-    "whatFlips": "If the pages showed only builds that have finished, their rows would be at rest, and an index with all three columns would pay.",
+    "whatFlips": "If a build’s row were written only once, when the build is over, an index with all three columns would pay.",
     "runs": ["B", "B", "B"],
     "sources": [
       {

@@ -246,7 +246,7 @@ Fourteen new customers all use their voucher for a first order. They share three
 
 - **Ladder:** 10, steps 4–6
 - **Exercise (fork):** For this evening's work, do we add a graph database, add a search engine, or write a better question for the database we have? *Answer:* a better question for the database we have. *Reason:* it is asked twice a month, and a new kind of store needs care every day.
-- **Diagram:** adds the links between accounts, cards and addresses.
+- **Diagram:** adds the cards and the addresses, two more stores.
 - **Notes:** N20, N21
 
 ### 4.3 Four hundred thousand dishes
@@ -286,6 +286,7 @@ Customers like to watch the courier's dot move, so every courier's phone sends i
 - **Exercise (estimate):** How many gigabytes of positions come in on one day? *Answer:* about 4 (3.5 to 5).
 - **Diagram:** adds the courier's phone, with its arrow to the positions.
 - **Notes:** N24
+- **Beside the table:** 150,000 couriers (steps 2 and 3) come at the end of year 10. Now there are 5,000 at the peak.
 
 ### 4.7 Margherita for ninety cents
 
@@ -302,7 +303,7 @@ When a bag is damaged, the courier writes a report, and the database gives it th
 
 - **Ladder:** 90, steps 1–2
 - **Exercise (outage):** Basecamp, November 2018. In the morning everything turns read-only: for hours people can look at their work, but nobody can save anything new. What happened? *Answer:* a table's ids had reached the largest number that their column can hold. *Postmortem:* [Basecamp, 2018](https://signalvnoise.com/svn3/postmortem-on-the-read-only-outage-of-basecamp-on-november-9th-2018/).
-- **Diagram:** adds the courier's report, made on the phone, with its photo.
+- **Diagram:** adds the courier's report and its photo, each in its store.
 - **Notes:** N23
 
 ### 4.9 What the bag says

@@ -1,11 +1,11 @@
 {
-  "id": "id-garage-and-cow-shed",
+  "id": "id-forest-and-cow-shed",
   "card": "compare",
   "decision": 90,
   "cases": [
     {
-      "domain": "energy",
-      "text": "A car starts to charge in a garage under the ground. The charger has no signal there, and still has to open a record for the bill. All in all, 900 such records are opened each second."
+      "domain": "community",
+      "text": "A runner sets off through a forest. The watch has no signal there, and still has to open a record for the run. All over the club’s app, 900 such records are opened each second."
     },
     {
       "domain": "public",

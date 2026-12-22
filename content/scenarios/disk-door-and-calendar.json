@@ -1,5 +1,5 @@
 {
-  "id": "disk-door-and-aisle",
+  "id": "disk-door-and-calendar",
   "card": "compare",
   "decision": 41,
   "cases": [
@@ -8,8 +8,8 @@
       "text": "A sports club has 60,000 members. At the entrance, a screen shows them by surname, and whoever is on duty scrolls through a page of names. About a hundred members join or leave in a week."
     },
     {
-      "domain": "logistics",
-      "text": "A picker’s screen shows the next forty goods along an aisle, shelf by shelf. The picker walks on as soon as they are there. The stock changes 300 times a second."
+      "domain": "stays",
+      "text": "A guest is on the phone and wants “two weeks in summer, any two”. The host goes through the calendar of the house, night by night. All over the site, 300 nights a second are booked or freed."
     }
   ],
   "choices": [
@@ -32,7 +32,7 @@
   ],
   "key": {
     "answer": "side-by-side",
-    "why": "In one of the two hardly anything is written, in the other quite a lot, but no more than an ordinary disk can take. What they share is the reading: names from Ma to Me, shelves from 12 to 16, and a person who waits. If the rows are kept in order on the same pages, they come in one go.",
+    "why": "In one of the two hardly anything is written, in the other quite a lot, but no more than an ordinary disk can take. What they share is the reading: names from Ma to Me, nights from 1 June to 31 August, and a person who waits. If the rows are kept in order on the same pages, they come in one go.",
     "runs": ["side-by-side", "side-by-side", "side-by-side"],
     "sources": [
       {

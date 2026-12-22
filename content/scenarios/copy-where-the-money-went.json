@@ -3,16 +3,16 @@
   "card": "messy",
   "decision": 42,
   "domain": "payments",
-  "text": "A payment company pays 90,000 shops every night. On a page, each shop sees its payouts and the bank account that each one went to. Shops change their account about once in three years. From then on, the same evening’s payout must go to the new one. The page is opened only some thousand times a day, and nobody finds it slow. When a shop can’t find its money, support tells it which bank to call. A wrong answer costs a day of phone calls.",
+  "text": "A payment company pays 90,000 shops every night. On a page, each shop sees its payouts and the bank account that each one went to. Shops change their account about once in three years, and the same evening’s payout must go to the new one. This spring two banks became one, and in one night 4,000 shops got a new number for the same account. The page is opened only some thousand times a day, and nobody finds it slow. When a shop can’t find its money, support tells it which bank to call. A wrong answer costs a day of phone calls.",
   "constraints": [
     "the bank account that each one went to",
     "about once in three years",
-    "the same evening’s payout must go to the new one",
+    "a new number for the same account",
     "A wrong answer costs a day of phone calls"
   ],
   "key": {
     "answer": "C",
-    "why": "Nothing here is slow, and the account hardly ever changes. So it looks as if one place were enough: the shop’s record. Then the shop changes its account, and its payouts of three years all seem to have gone to the new bank. Support sends the shop to a bank that has never seen the money. So each payout keeps the account it went to. The shop’s record still holds the account for tonight.",
+    "why": "Nothing here is slow, and the account hardly ever changes. So it looks as if one place were enough: the shop’s record. Then the shop changes its account, and its payouts of three years all seem to have gone to the new bank. Support sends the shop to a bank that has never seen the money. So each payout keeps the account it went to. The two banks pull the other way: 4,000 shops now see an old number on their old payouts, and it looks like a mistake. But that is where the money was sent, and what the bank’s papers of that day say. The new number may stand beside it, not in its place. The shop’s record still holds the account for tonight.",
     "cost": "The same number stands on a thousand payouts. If one was written down wrongly, it stays there, with a correction beside it.",
     "whatFlips": "If the page only showed where the next payout will go, the shop’s record would be the right and only place.",
     "runs": ["C", "C", "C"],

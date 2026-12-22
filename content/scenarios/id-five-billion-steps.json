@@ -3,34 +3,34 @@
   "card": "fork",
   "decision": 90,
   "domain": "payments",
-  "text": "Each step of a payment becomes a row, 5 billion so far, all written by one database. Nine other tables point to these rows. Their id never leaves the company: shops see another one. A colleague comes back from a talk. “Numbers in a row can be guessed,” the speaker said, “so give everything a random id.” Such an id takes 16 bytes, and the present one 8.",
+  "text": "Each step of a payment becomes a row, 5 billion so far, all written by one database. Nine other tables point to these rows. Their id is a number of 8 bytes and never leaves the company: shops see another one. In two years, perhaps, a second country will get a database of its own, and later the two may be put together. “So let’s change to ids that any place can make alone,” says a colleague, “now, while it’s only 5 billion.” Those take 16 bytes.",
   "reasons": [
     {
       "id": "stays-inside",
       "text": "One database makes them all, and nobody outside ever sees one"
     },
     {
-      "id": "can-be-guessed",
-      "text": "An id that can be guessed is an open door, and that has to be closed first"
+      "id": "dearer-each-year",
+      "text": "A second place will make ids too, and each year the change gets dearer"
     },
     {
-      "id": "runs-out",
-      "text": "With 5 billion rows, a number will soon run out"
+      "id": "can-be-guessed",
+      "text": "Numbers in a row can be guessed, and with payments that is a risk"
     }
   ],
   "key": {
     "answer": "A",
-    "why": "The speaker was right about ids that strangers see. These they don’t see. And one database can count without asking anybody. A random id would cost 8 more bytes in ten places for each row, about 400 GB, and new rows would land all over the index. Can the number run out? With 4 bytes it would have, long ago, at 2.1 billion. With 8 bytes there is room for more than anybody will ever pay.",
-    "cost": "If a second database has to write payments one day, the ids must change first.",
-    "whatFlips": "If shops saw these ids, two of them a month apart would tell how much business the company does.",
+    "why": "The colleague is right that the change gets dearer each year. But is it needed at all? A number of 8 bytes goes up to nine quintillion. If the second country comes, its database can begin to count at one quintillion, and the two will never meet, also when they are put together. So nothing is lost by waiting. To change now means to rewrite 5 billion rows and all that point to them, for a country that may never come.",
+    "cost": "If one day many places make payments, the numbers must be shared out among them, and somebody has to keep the list.",
+    "whatFlips": "If payments were already made in hundreds of places that can’t ask each other, such as tills without a line, each would need ids that it can make alone.",
     "reason": "stays-inside",
-    "decidedBy": ["all written by one database", "Their id never leaves the company"],
+    "decidedBy": [
+      "all written by one database",
+      "never leaves the company",
+      "In two years, perhaps"
+    ],
     "runs": ["A", "A", "A"],
     "sources": [
-      {
-        "source": "owasp-idor",
-        "for": "Numbers in a row tell how many there are and in which order they came; whatever an id looks like, the program must check who may see the record"
-      },
       {
         "source": "rfc-9562",
         "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"

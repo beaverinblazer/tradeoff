@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 11,
   "domain": "public",
-  "text": "Each night a tax office goes through the returns that are still open, and adds interest. In spring that is 7 million of the 9 million returns in the table. The program needs 50 minutes and must be done before six, when the next one starts. A column says “open” or “closed”. The program never looks at closed ones. A colleague wants an index, and has already found a name for it.",
+  "text": "Each night a tax office goes through the returns that are still open, and adds interest. In spring that is 2 million of the 9 million returns, spread over the whole table. A page on the disk holds about forty. The program needs 50 minutes and must be done before six, when the next one starts. A column says “open” or “closed”. The program never looks at closed ones. A colleague wants an index, and has already found a name for it.",
   "reasons": [
     {
       "id": "most-rows",
-      "text": "It wants most of the rows, so reading the whole table is the shortest way"
+      "text": "It wants so many rows that reading the whole table is the shortest way"
     },
     {
       "id": "always-open",
@@ -20,11 +20,14 @@
   ],
   "key": {
     "answer": "A",
-    "why": "An index is a shortcut to a few rows. Here nearly eight in ten are wanted, so the shortcut would lead to 7 million places in the table, one after another, instead of reading it once from front to back. The database would see that and leave the index alone. It is true that the question is always the same. But an index over some of the rows helps when they are few. If 50 minutes ever become too long, the work itself has to be divided.",
-    "cost": "The 2 million closed returns are read every night for nothing.",
-    "whatFlips": "In autumn, when only 50,000 returns are still open, an index over just those would save nearly all of the reading.",
+    "why": "2 of 9 million doesn’t sound like much. But the disk hands out pages, not rows. Of the forty returns on a page, about nine are open, and there is hardly a page without one. So nearly every page must be read, with an index or without. The database would see that and leave the index alone. It is true that the question is always the same. But an index over some of the rows helps when it lets the database skip most of the pages. If 50 minutes ever become too long, the work itself has to be divided.",
+    "cost": "The 7 million closed returns are read every night for nothing.",
+    "whatFlips": "In autumn, when only 20,000 returns are still open, an index over just those would save nearly all of the reading.",
     "reason": "most-rows",
-    "decidedBy": ["7 million of the 9 million returns"],
+    "decidedBy": [
+      "2 million of the 9 million returns, spread over the whole table",
+      "A page on the disk holds about forty"
+    ],
     "runs": ["A", "A", "A"],
     "sources": [
       {

@@ -1,0 +1,39 @@
+{
+  "id": "id-nine-thousand-x-rays",
+  "card": "fork",
+  "decision": 90,
+  "domain": "clinics",
+  "text": "For a study, tablets in forty clinics save X-rays, often without a signal, and each picture gets its id there. Until June all the patients got the old medicine, and since July they have got the new one. Three doctors now judge the 9,000 pictures, in mixed order. They may not know which of the two a patient got. So everything has been taken away from the pictures except their ids.",
+  "reasons": [
+    {
+      "id": "tells-nothing",
+      "text": "The doctors see the id, and it must tell them nothing about the picture"
+    },
+    {
+      "id": "no-two-alike",
+      "text": "Forty clinics make ids, so what counts is that no two of them are alike"
+    },
+    {
+      "id": "so-few",
+      "text": "With only 9,000 pictures, any id that a tablet can make alone will do"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "A tablet without a signal can’t ask for the next number, so two kinds are left. Both are good at being different, and 9,000 pictures are few for either. But one of them begins with the time. Whoever sees that a picture was made in May knows that it was the old medicine, and even without reading the time, one could put the ids in order and see an earlier and a later half. A fully random id has no order. In so small a table, its slower writes don’t matter.",
+    "cost": "The ids stand in no order, and nobody can see from them which pictures came last.",
+    "whatFlips": "If both medicines had been given in every month, the time would tell the doctors nothing, and either kind would do.",
+    "reason": "tells-nothing",
+    "decidedBy": [
+      "Until June all the patients got the old medicine",
+      "everything has been taken away from the pictures except their ids"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "rfc-9562",
+        "for": "Numbers in a row are hard to hand out in many places; fully random ids are written all over an index; ids that begin with the time land side by side, and show the time"
+      }
+    ]
+  }
+}

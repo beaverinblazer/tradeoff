@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "one-piece-goes",
-    "why": "To remove 200 million lines one by one means finding each of them, marking its place as free and cleaning up later. To drop a piece is to say: this one no longer exists. That takes a moment. But somebody must still say it each night, and make the piece for tomorrow.",
+    "why": "To remove 200 million lines one by one means finding each of them, taking it out and tidying up later. To drop a piece is to say: this one no longer exists. That takes a moment. But somebody must still say it each night, and make the piece for tomorrow.",
     "runs": ["one-piece-goes", "one-piece-goes", "one-piece-goes"],
     "sources": [
       {

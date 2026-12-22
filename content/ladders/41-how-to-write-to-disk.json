@@ -9,15 +9,15 @@
       "youPay": "More disk space, and a whole page written for each small change."
     },
     {
-      "change": "Every phone now sends its position each second, and that is more than the disk can keep up with.",
+      "change": "Some years on, 150,000 phones send their position each second. Our disk manages 1 GB a second.",
       "best": "B",
-      "why": "A position has 50 bytes, and to save it the disk writes a page of 8,000. If new positions are simply added at the end, and put in order later in large pieces, the disk writes far less for each of them.",
+      "why": "A position has 50 bytes, and to save it the disk writes a page of 8,000. For 150,000 phones that is 1.2 GB a second, more than the disk can do. If new positions are simply added at the end, and put in order later in large pieces, the disk writes far less for each of them.",
       "youPay": "Slower reads of whole routes, and merging in the background that can get in the way."
     },
     {
       "change": "Routes are no longer kept. Only the newest position of each courier counts, all of them fit into memory, and the dot on the map must move without delay. If the last second is lost, nobody minds.",
       "best": "C",
-      "why": "5,000 couriers with 50 bytes each are 250 KB. That is smaller than a photo of a pizza. After a crash, the phones send the next position within a second anyway, so there is hardly anything to lose.",
+      "why": "150,000 couriers with 50 bytes each are 7.5 MB. That is two or three photos of a pizza. After a crash, the phones send the next position within a second anyway, so there is hardly anything to lose.",
       "youPay": "The price of memory, and the last second in a crash."
     },
     {

@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The old index has the right column, but in the wrong place: it finds 3 million people called Mar-something, at all concerts there ever were. With the concert first and the name second, it goes straight to the few dozen in tonight’s hall. Why not put the three columns into it too? Because “used” changes for each of these rows at that very hour. The database would look into the table anyway, and write more for nothing.",
+    "why": "The old index has the right column, but in the wrong place: it finds 3 million people called Mar-something, at all concerts there ever were. With the concert first and the name second, it goes straight to the few dozen in tonight’s hall. Why not put the three columns into it too? Because “used” changes for each of these rows at that very hour. The database would look into the table anyway, and write more for nothing. And an index of tonight’s tickets alone would have to be made anew every day.",
     "cost": "One more index to keep up with every ticket sold, and it is of no use to anybody who looks for a name across all concerts.",
     "whatFlips": "If the list were read all year, and tickets didn’t change after the sale, it would pay to put seat and name into the index as well.",
     "reason": "few-of-many",

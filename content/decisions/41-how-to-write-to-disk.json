@@ -115,7 +115,7 @@
       "A test that ran for ten minutes, before any merging had begun.",
       "Data in memory, a promise that nothing is lost, and nobody has looked at the setting."
     ],
-    "strongAnswer": "“We save 50 bytes, and the disk writes 8 KB for them, 50,000 times a second. That is 400 MB a second, and ours does 300. These rows are hardly ever read, so we take an engine that appends. The orders stay where they are: they are read in long lists all day, and there are 15 a second.”"
+    "strongAnswer": "“We save 50 bytes, and the disk writes 8 KB for them, 150,000 times a second. That is 1.2 GB a second, and ours does 1. These rows are hardly ever read, so we take an engine that appends. The orders stay where they are: they are read in long lists all day, and at most 460 come in each second.”"
   },
   "sources": [
     {

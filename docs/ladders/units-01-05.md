@@ -201,7 +201,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Few couriers so far. Writes are moderate, and people mostly read whole routes | **A** update in place | More disk space, and more written for each small change | Optimizing Space Amplification in RocksDB; MyRocks |
-| 2 | Every phone now sends its position each second, more writes than the disk can keep up with | **B** append and merge | Slower range reads, and merging in the background that can stall | MyRocks |
+| 2 | Some years on, 150,000 phones send their position each second: 1.2 GB of pages, more than the disk can write | **B** append and merge | Slower range reads, and merging in the background that can stall | MyRocks |
 | 3 | Only the newest position of each courier counts now. All of them fit in memory, the smallest delay is worth its price, and losing the last second does no harm | **C** keep it all in memory | The price of memory, and the last second of writes in a crash | Redis: Persistence |
 | 4 | Routes are kept again, but phones send only once a minute, and people who read routes feel every uneven delay | ↩ **A** update in place | The larger disk again | MyRocks |
 

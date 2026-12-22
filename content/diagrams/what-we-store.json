@@ -65,7 +65,7 @@
       "label": "Addresses",
       "kind": "store",
       "column": 1,
-      "row": 3,
+      "row": 0,
       "from": 2,
       "until": 2
     },
@@ -128,7 +128,8 @@
       "kind": "client",
       "column": 0,
       "row": 1,
-      "from": 7
+      "from": 7,
+      "until": 7
     },
     {
       "id": "prices",
@@ -143,23 +144,24 @@
       "label": "Report",
       "kind": "store",
       "column": 0,
-      "row": 3,
+      "row": 1,
       "from": 8
     },
     {
       "id": "report-photo",
       "label": "Photo",
       "kind": "store",
-      "column": 1,
-      "row": 3,
-      "from": 8
+      "column": 0,
+      "row": 0,
+      "from": 8,
+      "until": 8
     },
     {
       "id": "bag",
       "label": "Damaged bag",
       "kind": "external",
       "column": 0,
-      "row": 4,
+      "row": 0,
       "from": 9
     }
   ],
@@ -237,19 +239,17 @@
       "until": 2
     },
     {
-      "id": "account-card",
-      "start": "accounts",
+      "id": "app-cards",
+      "start": "application",
       "end": "cards",
-      "label": "paid with",
       "kind": "waits",
       "from": 2,
       "until": 2
     },
     {
-      "id": "account-address",
-      "start": "accounts",
+      "id": "app-addresses",
+      "start": "application",
       "end": "addresses",
-      "label": "lives at",
       "kind": "waits",
       "from": 2,
       "until": 2
@@ -286,7 +286,8 @@
       "end": "application",
       "label": "new price",
       "kind": "waits",
-      "from": 7
+      "from": 7,
+      "until": 7
     },
     {
       "id": "app-prices",
@@ -296,20 +297,19 @@
       "from": 7
     },
     {
-      "id": "writes-report",
-      "start": "phone",
+      "id": "app-report",
+      "start": "application",
       "end": "report",
-      "label": "writes",
       "kind": "waits",
       "from": 8
     },
     {
-      "id": "report-has-photo",
-      "start": "report",
+      "id": "app-photo",
+      "start": "application",
       "end": "report-photo",
-      "label": "has",
       "kind": "waits",
-      "from": 8
+      "from": 8,
+      "until": 8
     },
     {
       "id": "id-on-bag",

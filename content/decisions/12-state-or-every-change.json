@@ -107,7 +107,7 @@
     "strongAnswer": "“Restaurants ask who changed a price, about twice a week. Nobody works out old prices again. So we keep the price, and write each change into a second table in the same step. For the couriers’ pay it’s different: there the rules change backwards, and we have looked at events for that part alone.”"
   },
   "contested": {
-    "why": "Microsoft’s guide says that most systems don’t need events as the source. Martin Fowler calls accounting a strong case for them. Square’s ledger only ever adds entries, but keeps the balances beside them, which is close to a history. So experts split on whether even a ledger needs the full pattern."
+    "why": "Microsoft’s guide says that most systems don’t need events as the source. Martin Fowler calls accounting a strong case for them. Square’s ledger only ever adds entries, but keeps the balances beside them, which is close to a history. So experts split on whether even a ledger needs the full pattern. The cards here don’t show that split, because each says plainly whether the past must be worked out again. In a real review, that is the question people quarrel about."
   },
   "sources": [
     {

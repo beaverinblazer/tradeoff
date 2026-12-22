@@ -6,8 +6,8 @@
   "text": "In a warehouse, people point a scanner at a pallet’s label and see where it belongs. The table has 200 million pallets, going back to 2009. 90,000 of them are in the building. Labels are used again and again, so each has been on about forty pallets. The scanner always means the one that is here. An index by label takes 6 GB, more than the machine has room for in its memory. A pallet’s place changes several times a day.",
   "reasons": [
     {
-      "id": "one-in-two-thousand",
-      "text": "It always asks about the pallets in the building, and they are one in two thousand"
+      "id": "only-those-here",
+      "text": "It only asks about pallets that are here, and an index of those fits into memory"
     },
     {
       "id": "label-finds-forty",
@@ -23,7 +23,7 @@
     "why": "200 million divided by 90,000 is about two thousand. An index of only the pallets in the building is a few megabytes, stays in memory, and has each label once. An index by label works too, and finds forty pallets, 39 of which left long ago. It pays 6 GB for the memory of pallets that nobody asks about. To add the place would gain little, because the place keeps changing.",
     "cost": "Whoever asks where a label was in 2014 gets no help from it.",
     "whatFlips": "If people often asked for a label’s old pallets as well, one index over all of them would be the better buy.",
-    "reason": "one-in-two-thousand",
+    "reason": "only-those-here",
     "decidedBy": [
       "90,000 of them are in the building",
       "The scanner always means the one that is here"

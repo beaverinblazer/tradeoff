@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 11,
   "domain": "stays",
-  "text": "A map shows the holiday homes in one part of a town, each with its price and number of beds. It is opened 12,000 times a second and shows about 200 homes. An index by map square finds the 200 in no time. But the row of each home is long, with rules and descriptions, and each lies somewhere else on the disk. So every map means 200 more reads. A host changes something about twice a month.",
+  "text": "A map shows the holiday homes in one part of a town, each with its price and number of beds. It is opened 12,000 times a second and shows about 200 homes. An index by map square finds the 200 in no time. But the row of each home is long, with rules and descriptions, and each lies somewhere else on the disk. A host changes something about twice a month.",
   "reasons": [
     {
       "id": "small-often-still",
@@ -26,7 +26,7 @@
     "reason": "small-often-still",
     "decidedBy": [
       "each with its price and number of beds",
-      "every map means 200 more reads",
+      "the row of each home is long",
       "changes something about twice a month"
     ],
     "runs": ["C", "C", "C"],
