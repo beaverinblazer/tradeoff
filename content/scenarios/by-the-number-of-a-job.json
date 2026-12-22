@@ -1,0 +1,47 @@
+{
+  "id": "by-the-number-of-a-job",
+  "card": "fork",
+  "decision": 20,
+  "domain": "video",
+  "text": "A video site turns each film into smaller ones. Every such job has a row, and 3,000 machines read and change these rows all day, 24,000 times a second. They are told the number of a job and nothing else. The rows will be divided over 20 machines that take 2,000 changes a second each. One television station orders half of all jobs. Numbers go up one by one, and a job is done in ten minutes. On the first of the month each customer gets a list of its jobs, and it may take all night.",
+  "reasons": [
+    {
+      "id": "only-the-number",
+      "text": "Whoever asks knows the number of the job and nothing more"
+    },
+    {
+      "id": "station-in-parts",
+      "text": "The station is too much for one machine, so its jobs need several"
+    },
+    {
+      "id": "monthly-list",
+      "text": "For the monthly list, the jobs of a customer must lie together"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "only-the-number",
+    "why": "A machine that comes with nothing but a number must be able to tell from it where the row lies. A hash does that, and it gives each of the 20 about 1,200 changes a second. If the rows lay by customer, the number would not say where to look, and the station’s machine would get 12,000. In the order of the numbers, all jobs of the last ten minutes would lie at the end, on one machine. The monthly list has to ask all 20, and it has all night.",
+    "cost": "Each list asks all the machines, also a short one.",
+    "whatFlips": "If people looked at the list of their jobs all day long, the customer would have to be part of the key and of every request.",
+    "decidedBy": [
+      "the number of a job and nothing else",
+      "One television station orders half of all jobs"
+    ],
+    "runs": [
+      "B",
+      "B",
+      "B"
+    ],
+    "sources": [
+      {
+        "source": "mongodb-hashed-sharding",
+        "for": "A hash spreads rows evenly and finds a single one on one machine, but scatters neighbours"
+      },
+      {
+        "source": "azure-sharding",
+        "for": "A list can say which customer lives where; large customers may need a place of their own"
+      }
+    ]
+  }
+}

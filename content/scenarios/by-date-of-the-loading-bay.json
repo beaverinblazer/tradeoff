@@ -1,0 +1,66 @@
+{
+  "id": "by-date-of-the-loading-bay",
+  "card": "ask",
+  "decision": 20,
+  "domain": "logistics",
+  "text": "“We’ll split our bookings over twelve machines, by date,” says a team. Trucks use its system to book loading bays in 900 warehouses. “Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-it-knows",
+      "text": "What does nearly every request know when it arrives: a date, a warehouse, a truck?",
+      "worth": 3,
+      "why": "If it is “this warehouse, this week”, the date alone sends each request to a machine that all 900 warehouses share."
+    },
+    {
+      "id": "how-much-is-today",
+      "text": "How much of the work is about today and tomorrow, and how much can one machine take?",
+      "worth": 3,
+      "why": "Bookings are made and changed for the next days. If that is most of the work, one machine does it all, and eleven look on."
+    },
+    {
+      "id": "largest-warehouse",
+      "text": "How large is the largest warehouse?",
+      "worth": 1,
+      "why": "It matters if they split by warehouse instead. First they have to see that the date won’t do."
+    },
+    {
+      "id": "how-long-kept",
+      "text": "For how many years are old bookings kept?",
+      "worth": 1,
+      "why": "By date, old ones are easy to throw away. That is pleasant, but it is no reason to put today on one machine."
+    },
+    {
+      "id": "why-twelve",
+      "text": "Why twelve machines, and not ten?",
+      "worth": 0,
+      "why": "With this split, twelve do as much as two."
+    }
+  ],
+  "key": {
+    "why": "A key has to do two things: lead each request to one machine, and give all machines something to do. The first question tests the one, the second the other. A date looks tidy, because we sort paper by date. But paper isn’t all written on by 900 warehouses at the same time.",
+    "runs": [
+      [
+        "what-it-knows",
+        "how-much-is-today"
+      ],
+      [
+        "what-it-knows",
+        "how-much-is-today"
+      ],
+      [
+        "what-it-knows",
+        "how-much-is-today"
+      ]
+    ],
+    "sources": [
+      {
+        "source": "citus-distribution-column",
+        "for": "The time is a common mistake as a key; look at what the questions have in common"
+      },
+      {
+        "source": "bigtable-schema-design",
+        "for": "Rows in order can be read in stretches; a key that begins with the time sends all new rows to one machine"
+      }
+    ]
+  }
+}

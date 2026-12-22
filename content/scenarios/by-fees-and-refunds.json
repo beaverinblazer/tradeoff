@@ -1,0 +1,47 @@
+{
+  "id": "by-fees-and-refunds",
+  "card": "fork",
+  "decision": 20,
+  "domain": "payments",
+  "text": "A payment company divides its data over 16 machines. 24,000 times a second, one of its 30,000 shops opens a page that puts together its payments, refunds and fees. A machine can work on 5,000 such pages a second, and that is as many as it can do, whether it does all of a page or only a part. The team has tried two ways. Divided by the number of the payment, all machines are equally busy, to within one per cent. Divided by shop, the busiest has half as much again to do as the average.",
+  "reasons": [
+    {
+      "id": "one-machine-a-page",
+      "text": "A page then needs one machine, and not all sixteen"
+    },
+    {
+      "id": "use-every-machine",
+      "text": "Only if all machines are equally busy can they be used to the full"
+    },
+    {
+      "id": "numbers-in-a-row",
+      "text": "Shops have numbers in a row, so each one is quickly found"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "one-machine-a-page",
+    "why": "The even way is even because all sixteen work on every page. So each has 24,000 pages a second to do, and it can do 5,000. By shop, a page needs one machine. That makes 1,500 pages on average, and 2,250 on the busiest. That is uneven, and less than half of what it can take. Equal is worth nothing if everybody does everything.",
+    "cost": "Some machines are fuller than others, and a question about all shops has to ask all sixteen.",
+    "whatFlips": "If one shop alone brought 6,000 pages a second, it would be too much for any machine and would have to be divided further.",
+    "decidedBy": [
+      "a page that puts together its payments, refunds and fees",
+      "A machine can work on 5,000 such pages a second"
+    ],
+    "runs": [
+      "A",
+      "A",
+      "A"
+    ],
+    "sources": [
+      {
+        "source": "citus-distribution-column",
+        "for": "If everything is split by customer, a question about one customer is answered by one machine"
+      },
+      {
+        "source": "mongodb-hashed-sharding",
+        "for": "A hash spreads rows evenly and finds a single one on one machine, but scatters neighbours"
+      }
+    ]
+  }
+}

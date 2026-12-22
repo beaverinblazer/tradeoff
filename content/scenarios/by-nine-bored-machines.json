@@ -1,0 +1,52 @@
+{
+  "id": "by-nine-bored-machines",
+  "card": "compare",
+  "decision": 20,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "A company keeps its payments on ten machines. The first has numbers up to 100 million, the second those up to 200 million, and so on. The last one has been added in March. It is hot, and the other nine have nothing to do."
+    },
+    {
+      "domain": "video",
+      "text": "A site saves who is watching what, minute by minute. Each of eight machines has three hours of the day. Between nine and midnight nobody can save anything any more, and seven machines are asleep."
+    }
+  ],
+  "choices": [
+    {
+      "id": "newest-together",
+      "text": "Everything new lands in one place, and new things make the work"
+    },
+    {
+      "id": "one-giant",
+      "text": "One customer has become larger than all the others together"
+    },
+    {
+      "id": "ask-them-all",
+      "text": "Each request has to ask all of the machines, so the slowest one decides"
+    },
+    {
+      "id": "too-few",
+      "text": "There is more to do than all the machines together can manage"
+    }
+  ],
+  "key": {
+    "answer": "newest-together",
+    "why": "Both lie in an order that grows with time. So what is written now belongs to one machine, and in a while to the next one. However many you add, one works and the others remember. Something that spreads has to come first in the key, such as the shop or the film. The time can come second.",
+    "runs": [
+      "newest-together",
+      "newest-together",
+      "newest-together"
+    ],
+    "sources": [
+      {
+        "source": "bigtable-schema-design",
+        "for": "Rows in order can be read in stretches; a key that begins with the time sends all new rows to one machine"
+      },
+      {
+        "source": "mongodb-hashed-sharding",
+        "for": "A hash spreads rows evenly and finds a single one on one machine, but scatters neighbours"
+      }
+    ]
+  }
+}

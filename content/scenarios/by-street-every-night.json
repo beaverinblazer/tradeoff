@@ -1,0 +1,28 @@
+{
+  "id": "by-street-every-night",
+  "card": "shift",
+  "decision": 20,
+  "domain": "energy",
+  "text": "An energy company has 40 million contracts on twelve machines. A hash of the contract’s number says on which one it lies. Contracts are opened one at a time, by their number.",
+  "option": "B",
+  "newFact": "From July on, the agency for energy wants a file with all the contracts every night, sorted by street. It may take three hours.",
+  "key": {
+    "answer": "same",
+    "why": "A list, and sorted too: that is what this split is bad at. But this list has everything in it. Whatever the contracts were split by, all twelve machines would have to be read from end to end. Each can sort its own part, and one program puts the twelve together. For a few streets, all day long, it would be another matter. By day nothing changes: one number, one contract, one machine.",
+    "runs": [
+      "same",
+      "same",
+      "same"
+    ],
+    "sources": [
+      {
+        "source": "mongodb-hashed-sharding",
+        "for": "A hash spreads rows evenly and finds a single one on one machine, but scatters neighbours"
+      },
+      {
+        "source": "mongodb-query-router",
+        "for": "A question without the key goes to all machines, and their answers have to be put together"
+      }
+    ]
+  }
+}
