@@ -27,7 +27,7 @@
       "nobody used a line without opening the document",
       "takes two seconds each time"
     ],
-    "why": "There are 3,000 wrong ones a month. The second model would find 1,800 of them, and save people 1,800 minutes, which is 30 hours. For that, everybody waits two seconds, 300,000 times: 167 hours. To check behind people’s backs and correct it afterwards saves nothing, since that costs the same minute. A mistake is cheap here for one reason: the link stands beside each line, and people follow it. That was watched and not only hoped. So show the lines at once, with a note about who wrote them.",
+    "why": "There are 3,000 wrong ones a month. The second model would find 1,800 of them, and save people 1,800 minutes, which is 30 hours. For that, everybody waits two seconds, 300,000 times: 167 hours. Even if the links came at once and only the lines had to wait: whoever reads the lines would wait two seconds, to be spared a third of a second on average. To check behind people’s backs and correct it afterwards saves nothing, since that costs the same minute. A mistake is cheap here for one reason: the link stands beside each line, and people follow it. That was watched and not only hoped. So show the lines at once, with a note about who wrote them.",
     "cost": "3,000 wrong lines a month, and a minute for each.",
     "whatFlips": "If people copied the lines into contracts without opening the document, a wrong one would cost much more than a minute.",
     "runs": ["A", "A", "A"],

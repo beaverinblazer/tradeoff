@@ -26,7 +26,7 @@
       "With the whole book it takes five seconds, and 2 are wrong",
       "After eight seconds, most guests close the window"
     ],
-    "why": "A page more costs about a tenth of a second. Eight seconds are reached at some 65 pages, and at two pages a year that is fifteen years away. Until then nothing has to be found, so no exception can be left behind. The search is three seconds quicker and makes four times as many mistakes. It may get better, but ten pages helped only a little. A model that was trained on the book would know last month’s, and that is a book in which something changes nearly every week. A search is for what is too large to send along, and 34 pages aren’t.",
+    "why": "A page more costs about a tenth of a second. Eight seconds are reached at some 65 pages, and at two pages a year that is fifteen years away. Until then nothing has to be found, so no exception can be left behind. The search is three seconds quicker and makes four times as many mistakes. It may get better, but ten pages helped only a little. A model that was trained on the book would know last month’s, and that is a book in which something changes nearly every week. Somebody could also move each exception next to its rule, and do so again with every change. All it would save is three seconds. A search is for what is too large to send along, and 34 pages aren’t.",
     "cost": "Three seconds more, and the page about the sauna is read even if the question is about the bus.",
     "whatFlips": "With 300 pages an answer would take half a minute, and the guests would be gone.",
     "runs": ["A", "A", "A"],

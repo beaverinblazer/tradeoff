@@ -21,7 +21,7 @@
       "youPay": "Fresh examples and new training, for as long as it runs."
     },
     {
-      "change": "In the app, customers now tick what went wrong instead of writing it. What they tick decides about a payment, which must be right every time. The rules fit on one page.",
+      "change": "In the app, customers now tick what went wrong instead of writing it. What they tick decides about a payment, which must be right every time. The rules for these boxes fit on one page.",
       "best": "A",
       "why": "The free text is gone, and with it the reason for a model. What is left is a page of rules and a sum that must be right. The 200,000 examples are still there, but nothing has to be learned from them that isn’t on the page. For the messages that people still write, the small model stays.",
       "youPay": "Every new rule is written by hand."

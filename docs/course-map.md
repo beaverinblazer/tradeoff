@@ -1983,7 +1983,7 @@ and answer keys must find a source for each one they use.
 - **What decides:** can the reader see a mistake; harm of one; can a program recognise it; volume; delay allowed; does it go to a screen, or to another system that will act on it.
 - **What flips it:** a wrong answer that the company would have to pay for moves A to B or C; approvals given without reading move C to B.
 - **Easily confused with:** 66 (the person the decision is about, who may never see the answer); 71 (a test on many cases before release); 75 (what it does, not what it says).
-- **Keep in mind:** a label that says “made by AI” tells who wrote it, not whether it is right. In 2024 a Canadian tribunal made an airline pay for what its chatbot had said; there was no such label in that case, so it does not tell what one would change. In the EU, people must be told that they are dealing with an AI, unless it is obvious. What goes on to another system is always checked in code.
+- **Keep in mind:** a label that says “made by AI” tells who wrote it, not whether it is right. In 2024 a Canadian tribunal made an airline pay for what its chatbot had said; the decision mentions no such label, so it does not tell what one would change. In the EU, people must be told that they are dealing with an AI, unless it is obvious. What goes on to another system is always checked in code.
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
   - [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do) (law): an airline had to pay for its website chatbot's wrong statement about fares (British Columbia, a small claim, 14 February 2024; the page opens in a browser, and refuses scripts).
