@@ -59,7 +59,8 @@ const Messy = z
 export const Direction = z.enum(['much-less', 'less', 'same', 'more', 'much-more']);
 export type Direction = z.output<typeof Direction>;
 
-const side = (direction: Direction) =>
+/** Whether the option fits worse (-1), as before (0) or better (1). */
+export const sideOf = (direction: Direction) =>
   Math.sign(Direction.options.indexOf(direction) - Direction.options.indexOf('same'));
 
 const Shift = z
@@ -71,7 +72,7 @@ const Shift = z
     key: z.strictObject({ ...keyBase, answer: Direction, runs: runsOf(Direction) }),
   })
   .superRefine(({ key }, ctx) => {
-    if (!key.contested && key.runs.some((run) => side(run) !== side(key.answer))) {
+    if (!key.contested && key.runs.some((run) => sideOf(run) !== sideOf(key.answer))) {
       ctx.addIssue({
         code: 'custom',
         path: ['key', 'contested'],

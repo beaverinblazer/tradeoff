@@ -9,7 +9,8 @@ in one go, so everything ships finished: content, tests, docs.
 ## Where things are
 - `docs/product.md`: the product and the plan. `docs/proofs/`: the Phase 0 tests and their results.
 - `content/`: the course as data (JSON) and its Zod schemas; `content/README.md` says how to write
-  it. `tools/content/`: the content check and its rules.
+  it. `tools/content/`: the content check and its rules; `tools/blind/`: the sheets and
+  reports of the blind runs (`./tradeoff blind`).
 - `docs/course-map.md`: the decisions the course teaches, by number, and the 5 controls it keeps for
   the closing unit.
 - `docs/domains.md`: the 12 domains practice scenarios are set in, and which fit each decision.

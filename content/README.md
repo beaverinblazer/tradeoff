@@ -130,11 +130,28 @@ learner is "you", and leads the reviews.
 
 And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is better.
 
-**The blind runs.** Give each run the text of the card as the learner sees it, with choices and reasons
-shuffled and numbered, since their ids can name the answer. Mix about twenty items of different decisions
-on a sheet, and never two cards of one note. Ask also for the second-best answer and why, and
-how much weighing it took (1 to 3) and between which two: that shows weak and easy cards even where all
-three agree. An item is contested only if the runs differ.
+**The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
+a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.
+
+1. Write the cards with `"runs": []`. The content check refuses that until the runs are in, the sheets don't.
+2. `./tradeoff blind` puts on sheets every card and episode that your branch adds, committed or not. What is
+   on an earlier sheet as it is now is left out, so after rewording a card the same command takes just that
+   one. `./tradeoff blind <id> <id>` takes the items you name, new or not.
+3. It lists the files, `blind/<batch>/sheet-<n>-run-<1 to 3>.md`: give each to a fresh agent of its own, which
+   reads that file only and saves its answers next to it, under the name the sheet gives. Never show it
+   `not-for-the-runs.json`, which says what the numbers stand for.
+4. `./tradeoff blind report` reads the answers of the newest batch (or `report <batch>`) and shows each item
+   next to its key: what differs, the second-best answer and why, how much weighing it took (1 to 3) and
+   between which two, and the phrases that all three quote as giving the answer away. It names answers that are
+   missing or can't be read. First come the items to look at, and each has the `"runs"` to copy into its key.
+5. `./tradeoff blind count` counts what the ten rules ask for over the cards your branch adds, over the ids you
+   name, or with `--all` over the whole course: how often the right choice is the longest and where it
+   stands, the directions of the shifts, the domains of each decision.
+
+A sheet mixes about twenty items of different decisions, never two cards of one note, and each run has them,
+their choices and their reasons in another order. An item is contested only if the runs differ. The second-best
+answers and the weighing show weak and easy cards even where all three agree. Estimates and outages have
+no place for their runs: say on the issue what they answered. Ladder steps are not on the sheets.
 
 ## Checking a diagram
 
