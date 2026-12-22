@@ -1,0 +1,66 @@
+{
+  "id": "wall-something-of-its-own",
+  "card": "ask",
+  "decision": 60,
+  "domain": "assistant",
+  "text": "“Our largest customer wants a system of its own,” says the team that runs an assistant for 400 companies. “Then we’ll set one up. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "which-sentence",
+      "text": "What exactly may not be shared, and where is that written?",
+      "worth": 3,
+      "why": "“A system of its own” can mean the data, the key, the servers or the version. For the data alone, one more database is enough."
+    },
+    {
+      "id": "pays-and-costs",
+      "text": "What will it pay for that, and what does a second system cost with all its upkeep?",
+      "worth": 3,
+      "why": "If it pays less than the upkeep, every month costs money. That often decides between a wish and a demand."
+    },
+    {
+      "id": "who-is-next",
+      "text": "How many others will want the same?",
+      "worth": 2,
+      "why": "One is an exception, and twenty are a way of working. It matters for how you build it, and a little for whether."
+    },
+    {
+      "id": "how-many-questions",
+      "text": "How many questions does that customer ask in a day?",
+      "worth": 1,
+      "why": "It says how large the second system has to be. If the trouble were only that it slows down the others, a limit or a separate pool would be cheaper."
+    },
+    {
+      "id": "what-name",
+      "text": "Under which address will the customer reach it?",
+      "worth": 0,
+      "why": "A nice question for the last day."
+    }
+  ],
+  "key": {
+    "why": "“Of its own” is a word, and behind it can be anything from one more database to a second set of everything. The contract says which. And since the largest customer will have it for years, somebody should know what a year of it costs.",
+    "runs": [
+      [
+        "which-sentence",
+        "pays-and-costs"
+      ],
+      [
+        "which-sentence",
+        "pays-and-costs"
+      ],
+      [
+        "which-sentence",
+        "pays-and-costs"
+      ]
+    ],
+    "sources": [
+      {
+        "source": "azure-tenancy-models",
+        "for": "A full copy for each customer isolates best and costs the most; the parts of a system can be kept apart to different degrees"
+      },
+      {
+        "source": "azure-multitenant-storage",
+        "for": "Which demands are a reason to keep a customer’s data apart"
+      }
+    ]
+  }
+}

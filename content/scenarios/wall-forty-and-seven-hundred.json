@@ -1,0 +1,28 @@
+{
+  "id": "wall-forty-and-seven-hundred",
+  "card": "shift",
+  "decision": 60,
+  "domain": "events",
+  "text": "A ticket seller works for 40 large organisers. Each has a database apart, and can be put back alone, which three or four of them need each year. New columns arrive in all 40 by script.",
+  "option": "B",
+  "newFact": "In May, 700 village theatres join. Each of them pays €12 a month, and one more database costs €9. The script can handle 740 as well as 40. The large organisers stay as they are.",
+  "key": {
+    "answer": "less",
+    "why": "For the 40 it is as right as before, and the script doesn’t mind 740. But three quarters of what a village theatre pays would go into a database that is idle on most days of the year. So “a database for each” no longer fits everybody. The likely end is a mixture: the villages together, the large ones apart. It fits less, and it isn’t wrong.",
+    "runs": [
+      "less",
+      "less",
+      "less"
+    ],
+    "sources": [
+      {
+        "source": "azure-saas-tenancy",
+        "for": "With a database for each customer, one can be restored without the others noticing; shared tables cost the least"
+      },
+      {
+        "source": "azure-tenancy-models",
+        "for": "A full copy for each customer isolates best and costs the most; the parts of a system can be kept apart to different degrees"
+      }
+    ]
+  }
+}

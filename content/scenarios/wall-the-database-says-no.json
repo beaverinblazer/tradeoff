@@ -1,0 +1,28 @@
+{
+  "id": "wall-the-database-says-no",
+  "card": "shift",
+  "decision": 60,
+  "domain": "events",
+  "text": "1,500 small theatres sell their tickets with one program. They share its tables, and every question has to say for which theatre it asks. In two years, that was forgotten twice. Once an opera in Graz could read the guest list of a puppet theatre.",
+  "option": "A",
+  "newFact": "The database can now check that by itself. If a question doesn’t say for which theatre it asks, no rows come back at all. The programs sign in with an account that can’t get round it.",
+  "key": {
+    "answer": "more",
+    "why": "The worst thing about shared tables is the question that somebody forgets, and it had happened twice. Now forgetting it leads to an empty page and no longer to a stranger’s guest list. The other price is still there: one theatre alone is hard to bring back. But for 1,500 small ones, sharing was already right, and now its sharpest edge is gone.",
+    "runs": [
+      "more",
+      "more",
+      "more"
+    ],
+    "sources": [
+      {
+        "source": "postgres-row-security",
+        "for": "The database itself can add a rule to each table that says which rows an account may see; owners and some accounts get round it unless told otherwise"
+      },
+      {
+        "source": "azure-saas-tenancy",
+        "for": "With a database for each customer, one can be restored without the others noticing; shared tables cost the least"
+      }
+    ]
+  }
+}

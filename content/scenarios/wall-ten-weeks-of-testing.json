@@ -1,0 +1,43 @@
+{
+  "id": "wall-ten-weeks-of-testing",
+  "card": "fork",
+  "decision": 60,
+  "domain": "assistant",
+  "text": "700 companies use an assistant, and each Tuesday they all get a new version. Now a ministry wants it too. Its testers examine a version for ten weeks, line by line. After that, only this version may answer its citizens, until they have examined the next one. New things that are switched off count as new. The ministry would pay €11,000 a month. To run everything a second time costs €4,000, and one day of work each week.",
+  "reasons": [
+    {
+      "id": "version-of-its-own",
+      "text": "It has to stay on one version while all the others move on"
+    },
+    {
+      "id": "letters-of-citizens",
+      "text": "It is the citizens’ letters that need protection, so it is enough to keep these apart"
+    },
+    {
+      "id": "one-for-all",
+      "text": "One program for everybody is what makes a new version each week possible"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "version-of-its-own",
+    "why": "What the ministry wants is not a place for its data but a program that stands still for months. The other 700 want one that moves every week. No shared program can do both, and switches don’t help, since the testers count them too. So the ministry gets everything for itself, on its own calendar, and pays for it. For the 700 nothing changes.",
+    "cost": "€4,000 and four days of work a month. And every repair has to be made in a version that is months old as well.",
+    "whatFlips": "If the ministry only wanted its letters kept apart, a database of its own would do, and it could move along every week.",
+    "decidedBy": [
+      "only this version may answer its citizens",
+      "New things that are switched off count as new"
+    ],
+    "runs": [
+      "C",
+      "C",
+      "C"
+    ],
+    "sources": [
+      {
+        "source": "azure-tenancy-models",
+        "for": "A full copy for each customer isolates best and costs the most; the parts of a system can be kept apart to different degrees"
+      }
+    ]
+  }
+}

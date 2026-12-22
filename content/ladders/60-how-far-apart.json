@@ -1,0 +1,55 @@
+{
+  "decision": 60,
+  "setting": "The company now sells its ordering software to other restaurants. Each of them is a customer with data of its own.",
+  "steps": [
+    {
+      "change": "Two thousand small cafés join. Each pays €9 a month, so what one of them costs matters most.",
+      "best": "A",
+      "why": "One more café is a few more rows. A database for each would cost something every month, also while the café is closed, and much more than a few rows do. It is bearable that a café’s data can’t be brought back alone in five minutes.",
+      "youPay": "One forgotten filter shows a café another one’s takings, and bringing one back alone is slow work."
+    },
+    {
+      "change": "Eighty groups of restaurants join. Each wants to be brought back alone if something of it is deleted. All the upkeep of a database runs by itself by now.",
+      "best": "B",
+      "why": "If each group has a database, the clock can be turned back for one, and the other seventy-nine notice nothing. In shared tables, somebody would have to restore everything beside it and pick out the rows of one group. Eighty databases are not too many if a program looks after them.",
+      "youPay": "Every change of a table is made eighty times."
+    },
+    {
+      "change": "The eighty groups have become three thousand. For all the automation, bringing their databases up to date is now most of the team’s work.",
+      "best": "A",
+      "why": "Among three thousand databases there are always a few where something went wrong last night. In shared tables, a new column is added once. Most of these groups are small and have never needed to be brought back. The few that do can keep a database of their own.",
+      "youPay": "To bring one of them back alone gets hard, and they were used to it.",
+      "contested": {
+        "why": "One side says that thousands of customers call for shared tables. The other side keeps a database for each, also with very many of them, and puts the work into better automation. Then nobody has to move three thousand customers, and each can still be brought back alone."
+      }
+    },
+    {
+      "change": "A caterer for hospitals joins. Its contract says that nothing may be shared with others, neither the data nor the programs.",
+      "best": "C",
+      "why": "The contract names the programs too, so a database apart is not enough. This one customer gets a system of its own, and pays for it. For all the others everything stays as it is.",
+      "youPay": "The highest bill of all, and one more system that needs every repair and every new version."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-saas-tenancy",
+      "for": "What each way costs, and how one customer is restored"
+    },
+    {
+      "source": "azure-multitenant-storage",
+      "for": "What changes with the number of databases, and why changes to tables must run by themselves"
+    },
+    {
+      "source": "azure-tenancy-models",
+      "for": "A full copy for a customer who demands it, beside shared ones for the rest"
+    },
+    {
+      "source": "citus-saas-2016",
+      "for": "Why thousands of databases are hard to keep alike"
+    },
+    {
+      "source": "atlassian-2022",
+      "for": "How slow it is to bring back some customers out of shared stores"
+    }
+  ]
+}

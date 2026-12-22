@@ -1,0 +1,174 @@
+{
+  "number": 60,
+  "unit": 13,
+  "area": "copies-and-splitting",
+  "question": "How far apart do we keep our customers’ data?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Together in shared tables, with the customer’s number on every row",
+      "winsWhen": "There are many small customers, what each one costs matters most, and it is bearable that one alone is hard to bring back.",
+      "costs": "One forgotten filter shows a customer another one’s data, and bringing one back alone is slow work.",
+      "givenAwayBy": [
+        "shared tables",
+        "shared table",
+        "multi-tenant",
+        "multitenant",
+        "tenant id",
+        "pooled"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A database for each customer",
+      "winsWhen": "Customers must be brought back, moved or locked one by one, and the upkeep of every database runs by itself.",
+      "costs": "Every change of a table is made once for each customer, and each database costs something, even an idle one.",
+      "givenAwayBy": [
+        "database for each",
+        "database per customer",
+        "database per tenant",
+        "database of its own",
+        "own database",
+        "databases of their own",
+        "separate database"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A complete system for each customer, programs and all",
+      "winsWhen": "A few large customers pay for it, or a law or a contract demands that nothing is shared.",
+      "costs": "The highest bill, and one more system to repair and to update for each customer.",
+      "givenAwayBy": [
+        "complete system",
+        "full copy",
+        "whole copy",
+        "system of its own",
+        "own system",
+        "dedicated system",
+        "own installation",
+        "nothing shared"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What one more small customer costs",
+      "values": {
+        "A": "Next to nothing",
+        "B": "A small database and its upkeep",
+        "C": "A whole system"
+      }
+    },
+    {
+      "name": "Bringing one back alone",
+      "values": {
+        "A": "Restore everything beside it, then pick out the rows",
+        "B": "Restore one database",
+        "C": "Restore one system"
+      }
+    },
+    {
+      "name": "A mistake in one question",
+      "values": {
+        "A": "Can show a stranger’s data",
+        "B": "Stays with one customer, if the program opens the right database",
+        "C": "Stays with one customer"
+      }
+    },
+    {
+      "name": "A new column, or a repair",
+      "values": {
+        "A": "Once",
+        "B": "The column many times, the repair once",
+        "C": "Both as many times as there are systems"
+      }
+    },
+    {
+      "name": "One customer’s busy day",
+      "values": {
+        "A": "Everybody can feel it",
+        "B": "The others feel it less",
+        "C": "Nobody else feels it"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How many customers there are, how large they are, and what each one pays.",
+    "What a contract or a law really demands: the data, the key, or the programs too.",
+    "How often one customer has to be brought back alone, and how quickly.",
+    "Whether the upkeep of a hundred databases runs without anybody."
+  ],
+  "whatFlips": [
+    "If one large customer has a strict contract, take that one apart, and leave the others together.",
+    "If one customer after another has to be brought back by hand, give each a database.",
+    "If the upkeep of many databases has become the team’s main work, bring the small customers together.",
+    "If work goes back and forth between customers all day, walls between them get in its way."
+  ],
+  "confusedWith": [
+    {
+      "decision": 19,
+      "why": "That one splits because there is too much for one machine. This one keeps apart what might well fit into one."
+    },
+    {
+      "decision": 20,
+      "why": "To split by customer decides where rows lie. Two customers still share the tables and the machine."
+    },
+    {
+      "decision": 44,
+      "why": "Whoever shares tables needs a check that no question can forget. That one asks where it sits."
+    },
+    {
+      "decision": 48,
+      "why": "That one cuts everything into a few copies so that a failure stays small. Which customer lands in which copy doesn’t matter there."
+    }
+  ],
+  "keepInMind": [
+    "It needn’t be the same for everybody. Most customers share, and a few large ones are kept apart.",
+    "Shared tables can be spread over several databases too. Then bringing one customer back means handling a smaller one.",
+    "Keep a list of which customer lives where from the first day, even if it says the same for all.",
+    "Bring one customer back once, as an exercise, and write down how long it took."
+  ],
+  "lens": {
+    "questions": [
+      "If you lose one customer’s data, and only that, how long until it is back?",
+      "What exactly does the contract say must not be shared?",
+      "What does the smallest customer pay, and what does it cost?",
+      "How do you change a table, and in how many places?"
+    ],
+    "warningSigns": [
+      "Shared tables, and each programmer has to remember the filter.",
+      "A hundred databases, and three of them have different columns.",
+      "A whole system for one customer, because the sales team has promised “something special”.",
+      "“We have backups”, but only of everybody at once."
+    ],
+    "strongAnswer": "“We have 3,000 small shops at €20 a month, and they share the tables. The database itself refuses rows of another shop. If a shop has to be brought back, that takes us a day, and it says so in the contract. Our four large customers have databases of their own and pay for them.”"
+  },
+  "contested": {
+    "why": "Experts split on how many customers can each have a database. Microsoft describes more than 100,000 of them, looked after with its own tools. Citus, which sells the other way, says that separate databases suit 5 or 50 customers, and that thousands call for shared tables. The truth hangs on how much of the upkeep really runs by itself, and few teams can say that in advance. One of our cards stands on this line, the one with 2,600 firms."
+  },
+  "sources": [
+    {
+      "source": "azure-saas-tenancy",
+      "for": "A database for each customer can be restored alone and works in very large numbers with automation; shared tables cost least, and restoring one customer is harder"
+    },
+    {
+      "source": "azure-tenancy-models",
+      "for": "How far apart is a scale and not a yes or no, may differ for each part, and a full copy for each costs the most"
+    },
+    {
+      "source": "azure-multitenant-storage",
+      "for": "When customers must be kept apart, how one is restored out of a shared database, and why tables shouldn’t be made for each customer"
+    },
+    {
+      "source": "atlassian-2022",
+      "for": "What it took to bring back 775 customers out of stores that they shared with others"
+    },
+    {
+      "source": "citus-saas-2016",
+      "for": "The case for shared tables once there are thousands of customers, by a company that sells them"
+    }
+  ],
+  "ddia": [
+    7
+  ]
+}

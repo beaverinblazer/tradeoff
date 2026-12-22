@@ -1,0 +1,47 @@
+{
+  "id": "wall-read-the-contract",
+  "card": "fork",
+  "decision": 60,
+  "domain": "payments",
+  "text": "800 shops use a payment program, and their rows lie side by side. Now a bank wants to join, with a contract of sixty pages. Page 41 has the three demands: no other customer’s data lies in the same store, the bank holds the key to that store, and it can be put back to any minute of the last month. The bank will pay €14,000 a month. “For that we’ll build it the whole program a second time,” says the sales team. That costs €9,000 a month. A second store costs €700.",
+  "reasons": [
+    {
+      "id": "only-the-store",
+      "text": "All three demands are about the store, and none about the program"
+    },
+    {
+      "id": "pays-for-it",
+      "text": "The bank pays more than a second program costs"
+    },
+    {
+      "id": "one-in-801",
+      "text": "One customer in 801 is no reason to leave the common way"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "only-the-store",
+    "why": "€14,000 pays for either. But read page 41 once more: a store without strangers, a key, and a way back. A database for the bank has all three, for €700. A second program would add nothing that the bank has asked for, and it would need each repair and each new version twice, for years. That the bank can pay for it doesn’t mean that anybody needs it.",
+    "cost": "€700 a month, and every new column has to be added in two places.",
+    "whatFlips": "If page 42 said that no other customer may use the same servers or the same program, a second system would be the only way.",
+    "decidedBy": [
+      "no other customer’s data lies in the same store",
+      "the bank holds the key to that store"
+    ],
+    "runs": [
+      "B",
+      "B",
+      "B"
+    ],
+    "sources": [
+      {
+        "source": "azure-multitenant-storage",
+        "for": "Own keys and own rules for backups are reasons to give a customer a database apart"
+      },
+      {
+        "source": "azure-tenancy-models",
+        "for": "A full copy for each customer isolates best and costs the most; the parts of a system can be kept apart to different degrees"
+      }
+    ]
+  }
+}

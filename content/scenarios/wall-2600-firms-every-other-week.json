@@ -1,0 +1,34 @@
+{
+  "id": "wall-2600-firms-every-other-week",
+  "card": "messy",
+  "decision": 60,
+  "domain": "documents",
+  "text": "2,600 firms write documents in one program, and each has a store apart. The stores cost €16,000 a month in all; in one, it would be €5,000. Every other week the tables are changed, one store after another. In about thirty something goes wrong, and two people need two days to put it right. Forty times a year a firm wants to go back to yesterday, and gets it in ten minutes. Without the separate stores that would be a day of work. To bring all of them together would cost €320,000 in work. For €50,000 the changes could be made to run more safely.",
+  "constraints": [
+    "The stores cost €16,000 a month in all; in one, it would be €5,000",
+    "two people need two days to put it right",
+    "Forty times a year a firm wants to go back to yesterday",
+    "would cost €320,000 in work"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Moving together saves €11,000 a month on the stores, and about five days of work on balance: eight days of repairs go, and three come for bringing firms back by hand. So it takes about two years until €320,000 have paid for themselves. Safer changes for €50,000 take away most of the repairs at once, and each firm can still go back alone in ten minutes. The €11,000 stay on the bill, and each hundred new firms make the sum look a little different.",
+    "cost": "€11,000 a month more than in one store, and changes that have to arrive in 2,600 places.",
+    "whatFlips": "If the number of firms doubled every year, the bill and the repairs would double too, and moving together would pay for itself much sooner.",
+    "runs": [
+      "B",
+      "B",
+      "B"
+    ],
+    "sources": [
+      {
+        "source": "azure-saas-tenancy",
+        "for": "With a database for each customer, one can be restored without the others noticing; shared tables cost the least"
+      },
+      {
+        "source": "citus-saas-2016",
+        "for": "Why thousands of databases are hard to keep alike"
+      }
+    ]
+  }
+}

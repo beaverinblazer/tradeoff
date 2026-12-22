@@ -1,0 +1,41 @@
+{
+  "id": "wall-number-thirty-one",
+  "card": "price",
+  "decision": 60,
+  "domain": "payments",
+  "text": "A company makes a program for tills. Each of its 44 customers has everything for itself, down to the last server. On Monday at nine a wrong tax rate is found. At twenty past nine it has been put right in the program. On Thursday a furniture shop calls: its receipts still have the wrong rate. “You are number 31,” says support.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "once-for-all",
+      "text": "That what is repaired once is repaired for everybody"
+    },
+    {
+      "id": "quickly-found",
+      "text": "That mistakes are quickly found and put right"
+    },
+    {
+      "id": "busy-neighbour",
+      "text": "That one shop’s busy Saturday doesn’t slow down another"
+    },
+    {
+      "id": "back-alone",
+      "text": "That one shop can go back to yesterday without the others"
+    }
+  ],
+  "key": {
+    "answer": "once-for-all",
+    "why": "Twenty minutes for finding and repairing is quick. But then the repair has to travel, to 44 systems one after another, and the furniture shop is at number 31. With one program for all, it would have been right for everybody on Monday morning. The other two are what the 44 systems are good at. Whoever has so many needs a way to bring a repair to all of them by itself, or a long list and a good telephone voice.",
+    "runs": [
+      "once-for-all",
+      "once-for-all",
+      "once-for-all"
+    ],
+    "sources": [
+      {
+        "source": "azure-tenancy-models",
+        "for": "A full copy for each customer isolates best and costs the most; the parts of a system can be kept apart to different degrees"
+      }
+    ]
+  }
+}
