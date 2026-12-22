@@ -1,0 +1,39 @@
+{
+  "id": "whose-slow-fiddle",
+  "card": "fork",
+  "decision": 2,
+  "domain": "community",
+  "text": "An app teaches folk dances. Members can slow a video down to a third of its speed, and the fiddle still sounds like a fiddle. In a survey, seven in ten said that they pay because of this. Two of the app’s eight engineers do little else. Now a firm offers its video player for €900 a month. It runs on every phone, and the firm looks after it. Slowed down, its fiddles sound like a cow. So do those of the free players.",
+  "reasons": [
+    {
+      "id": "why-they-pay",
+      "text": "Members pay for exactly this, and no other player can do it"
+    },
+    {
+      "id": "cheaper-player",
+      "text": "Two engineers cost far more than €900 a month"
+    },
+    {
+      "id": "may-raise-price",
+      "text": "A firm that sells players can raise its price or close one day"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Two engineers cost perhaps fifteen times as much as the player that is for sale. But that player leaves out the one thing for which seven in ten members pay. The firm may indeed raise its price one day. So may every firm, and that alone would be no reason to do without it.",
+    "cost": "Two of eight engineers for as long as the app lives, and work with every new phone.",
+    "whatFlips": "A player for sale in which the fiddle stays a fiddle. Then the two could make something new.",
+    "reason": "why-they-pay",
+    "decidedBy": [
+      "seven in ten said that they pay because of this",
+      "So do those of the free players"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "uk-digital-standard",
+        "for": "Build only where the need is unique or rare, the offers are few or can’t be made to fit, or there is a clear reason to own it"
+      }
+    ]
+  }
+}

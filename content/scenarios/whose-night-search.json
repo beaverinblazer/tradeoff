@@ -1,0 +1,43 @@
+{
+  "id": "whose-night-search",
+  "card": "fork",
+  "decision": 2,
+  "domain": "platform",
+  "text": "When a program fails at night, its programmers search its messages to find out why. The search is rented, for €3,400 a month. A free program does the same, on machines for €700. Timo, one of the four who look after all tools, has it running at home and can repair it blindfolded. The other three have small children and have said no to nights. To hire anybody is out of the question this year.",
+  "reasons": [
+    {
+      "id": "one-cannot",
+      "text": "It is needed most at night, and one person can’t take every night"
+    },
+    {
+      "id": "finds-less",
+      "text": "A free program finds less than one that costs €3,400 a month"
+    },
+    {
+      "id": "timo-knows",
+      "text": "With Timo there is somebody who can repair it quickly"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "€2,700 a month is a lot of money, and Timo really can do it. But Timo sleeps, falls ill and goes to the seaside. If the search stops on such a night, all other repairs stop with it. The bill pays for a crowd of strangers who take turns.",
+    "cost": "€2,700 a month more than the machines would cost.",
+    "whatFlips": "Four or five people who share the nights. Then the free program would pay for itself quickly.",
+    "reason": "one-cannot",
+    "decidedBy": [
+      "When a program fails at night",
+      "The other three have small children and have said no to nights"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-kubernetes-edge",
+        "for": "Run it yourself when you need more control than a rented one gives, and your team can own its operation"
+      },
+      {
+        "source": "azure-managed-services",
+        "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+      }
+    ]
+  }
+}

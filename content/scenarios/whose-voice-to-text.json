@@ -1,0 +1,24 @@
+{
+  "id": "whose-voice-to-text",
+  "card": "shift",
+  "decision": 2,
+  "domain": "assistant",
+  "text": "A small company’s assistant answers the phone for shops. The part that turns speech into text is rented for about €2,000 a month. It is busy in the mornings and nearly idle after six. None of the five engineers knows how such a thing works inside.",
+  "option": "B",
+  "newFact": "The firm behind it will switch off the present version in four months. To move to its new one will take two people three weeks.",
+  "key": {
+    "answer": "less",
+    "why": "This is the price of renting: somebody else sets the dates. Six weeks of work are annoying, and they may come again. But the load is still uneven, and there is still nobody who could run such a thing. So renting fits a little less than before, and still better than the rest.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-managed-services",
+        "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+      },
+      {
+        "source": "uk-digital-standard",
+        "for": "Before building or buying, look at the people, the skills and the money there are to run it"
+      }
+    ]
+  }
+}

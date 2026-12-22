@@ -1,0 +1,41 @@
+{
+  "id": "whose-letters-in-the-cellar",
+  "card": "price",
+  "decision": 2,
+  "domain": "clinics",
+  "text": "A group of clinics used to rent the program that writes to patients before a visit. Since May it has a free one on a server in the cellar. The bill has fallen from €1,900 a month to €300.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "someone-else-up",
+      "text": "Someone else who gets up when it stops"
+    },
+    {
+      "id": "change-the-look",
+      "text": "The freedom to change how the letters look"
+    },
+    {
+      "id": "bill-is-even",
+      "text": "A bill that is about the same from month to month"
+    },
+    {
+      "id": "sell-machine",
+      "text": "The chance to go back to renting one day"
+    }
+  ],
+  "key": {
+    "answer": "someone-else-up",
+    "why": "The clinics can still change the letters, more than before. The bill is still even, and they can go back. But the €1,600 also bought them a firm that repaired it on a Sunday, made the backups and did the updates. Now that is somebody in the clinics, or nobody.",
+    "runs": ["someone-else-up", "someone-else-up", "someone-else-up"],
+    "sources": [
+      {
+        "source": "azure-managed-services",
+        "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+      },
+      {
+        "source": "azure-kubernetes-edge",
+        "for": "Run it yourself when you need more control than a rented one gives, and your team can own its operation"
+      }
+    ]
+  }
+}

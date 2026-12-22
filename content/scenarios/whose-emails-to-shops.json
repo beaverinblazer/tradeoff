@@ -1,0 +1,57 @@
+{
+  "id": "whose-emails-to-shops",
+  "card": "ask",
+  "decision": 2,
+  "domain": "payments",
+  "text": "“Why do we still pay others for this?” That is written on a bill for €8,000. It is for the emails that a payment firm sent to its shops last month. A free program is said to do the same.",
+  "questions": [
+    {
+      "id": "whole-cost",
+      "text": "What would it cost us in a month if we did it ourselves, with everybody’s time?",
+      "worth": 3,
+      "why": "The bill is one half of the sum. Without the other half, €8,000 is neither much nor little."
+    },
+    {
+      "id": "who-on-sunday",
+      "text": "Who would put it right when no email goes out on a Sunday?",
+      "worth": 3,
+      "why": "Now the seller does. If there is no name for this, the free program is no choice at all."
+    },
+    {
+      "id": "longer-contract",
+      "text": "Do we get a lower price if we sign for two years?",
+      "worth": 1,
+      "why": "It may make the bill smaller, but it doesn’t say which way is right."
+    },
+    {
+      "id": "last-year",
+      "text": "How many emails did we send in the same month last year?",
+      "worth": 1,
+      "why": "It helps to see where the bill is going. But first one must know what to compare it with."
+    },
+    {
+      "id": "fastest-program",
+      "text": "Which of the free programs sends the most emails a second?",
+      "worth": 0,
+      "why": "That matters once you have decided to run one."
+    }
+  ],
+  "key": {
+    "why": "Renting against running it yourself is a sum with two sides, and a question of who gets up. The note on the bill has one side of the sum and no name.",
+    "runs": [
+      ["whole-cost", "who-on-sunday"],
+      ["whole-cost", "who-on-sunday"],
+      ["whole-cost", "who-on-sunday"]
+    ],
+    "sources": [
+      {
+        "source": "uk-digital-standard",
+        "for": "Before building or buying, look at the people, the skills and the money there are to run it"
+      },
+      {
+        "source": "azure-managed-services",
+        "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+      }
+    ]
+  }
+}
