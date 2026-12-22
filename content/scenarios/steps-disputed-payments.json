@@ -1,0 +1,41 @@
+{
+  "id": "steps-disputed-payments",
+  "card": "messy",
+  "decision": 73,
+  "domain": "payments",
+  "text": "When a buyer says “I never ordered this”, the shop sends proof: receipts, photos, long chats, in any form. A clerk goes through five questions that the card company has set, and needs forty minutes. There are 600 cases a day. For each question the card company wants to see how it was answered. An answer that has been sent can’t be changed. In about one case of eight, the proof isn’t enough, and the clerk has to look around in other places first.",
+  "constraints": [
+    "proof: receipts, photos, long chats, in any form",
+    "five questions that the card company has set",
+    "can’t be changed",
+    "In about one case of eight"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The proof comes in any form, but the five questions are always the same, and each answer has to be shown. So the code asks the five, and a model reads the receipts and chats for each of them. One case in eight goes to a clerk. That still saves most of the forty minutes, and nobody sends off something final that can’t be explained.",
+    "cost": "About 75 cases a day stay with people.",
+    "whatFlips": "If half of the cases needed a search in other places, five fixed questions would no longer be the main part of the work.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "The hard part is the proof, not the five questions: what is missing, where could it be, whom to ask? Something that chooses for itself where to look can also handle the one case in eight. If a clerk reads the finished answer before it is sent, nothing final happens unseen.",
+        "cost": "Cases that take longer and cost more, and 600 answers a day that a clerk has to read with care.",
+        "whatFlips": "If the clerks had no time to read each answer before it is sent, this would be too risky."
+      }
+    ],
+    "runs": ["B", "B", "B"],
+    "contested": {
+      "why": "It depends on where you see the work. If it is the five questions, they are fixed, and code can ask them. If it is the search for proof, nobody can say beforehand where that leads. Guides from two makers of models lean in different directions for cases like this."
+    },
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Agents for work with judgement, unmanageable rules and free text; otherwise plain automation may do"
+      }
+    ]
+  }
+}

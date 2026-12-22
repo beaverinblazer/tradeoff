@@ -1,0 +1,32 @@
+{
+  "id": "judge-once-is-luck",
+  "card": "note",
+  "note": "judging-a-whole-run",
+  "domain": "payments",
+  "text": "An agent has to find out why a payment is missing. The team tries it on a difficult case, and it finds the cause. “It can do it,” they write. The next day they try the same case nine times more. It finds the cause in four of the nine.",
+  "choices": [
+    {
+      "id": "half-the-time",
+      "text": "It succeeds about every second time, and one try couldn’t show that"
+    },
+    {
+      "id": "bad-day",
+      "text": "It had a bad day, and the first result counts"
+    },
+    {
+      "id": "it-forgets",
+      "text": "It has forgotten in the night what it knew the day before"
+    }
+  ],
+  "key": {
+    "answer": "half-the-time",
+    "why": "The same task can end differently each time. One success shows that it is possible, not that it is reliable. How often is often enough depends on who looks at the result afterwards.",
+    "runs": ["half-the-time", "half-the-time", "half-the-time"],
+    "sources": [
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Look at the result in the real system, not at what the agent says; judge the result before the path; run each task several times; read the records"
+      }
+    ]
+  }
+}

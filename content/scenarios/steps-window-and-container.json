@@ -1,0 +1,44 @@
+{
+  "id": "steps-window-and-container",
+  "card": "compare",
+  "decision": 73,
+  "cases": [
+    {
+      "domain": "stays",
+      "text": "A guest and a host tell two stories about a broken window. The truth may be in the photos, in the messages, in an older booking or in none of them. Once somebody has found the photo with the crack in it, both sides can look at it."
+    },
+    {
+      "domain": "logistics",
+      "text": "A container hasn’t arrived. It may be on the wrong ship, at customs, or in the right port with the wrong number on it. Each answer tells you whom to call next. When it has turned up, somebody walks over and reads the number."
+    }
+  ],
+  "choices": [
+    {
+      "id": "unknown-way",
+      "text": "Nobody knows the way beforehand, but everybody can see when it has led to the right place"
+    },
+    {
+      "id": "known-way",
+      "text": "The same things are looked at each time, and always in the same order"
+    },
+    {
+      "id": "nothing-to-find",
+      "text": "All that is needed is there from the start"
+    },
+    {
+      "id": "never-certain",
+      "text": "Even at the end, nobody can tell if the result is right"
+    }
+  ],
+  "key": {
+    "answer": "unknown-way",
+    "why": "A photo and a container: in both cases the next step depends on the last answer, so no list would do. And both have an end that can be checked. These two together make it reasonable to let a model choose the steps. If one of them is missing, choose something simpler.",
+    "runs": ["unknown-way", "unknown-way", "unknown-way"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      }
+    ]
+  }
+}

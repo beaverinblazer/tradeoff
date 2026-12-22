@@ -1,0 +1,24 @@
+{
+  "id": "steps-truck-plans",
+  "card": "shift",
+  "decision": 73,
+  "domain": "logistics",
+  "text": "A program plans the day of forty trucks. It tries something, looks at the result, asks for other prices, and tries again until the plan is good. In the evening somebody looks at the finished plan and changes what doesn’t fit. Then it is sent.",
+  "option": "C",
+  "newFact": "From Monday, each part of the plan is booked the moment the program has thought of it. A booked truck can’t be cancelled.",
+  "key": {
+    "answer": "much-less",
+    "why": "Trying things out was harmless, because it was only a plan. Somebody saw it before it became real. Now every attempt is a booking, and nobody sees it first. A program that finds its way by trying needs steps that can be undone, or a person who says yes. It has just lost both.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Agents for work with judgement, unmanageable rules and free text; otherwise plain automation may do"
+      }
+    ]
+  }
+}

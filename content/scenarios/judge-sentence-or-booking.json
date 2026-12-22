@@ -1,0 +1,32 @@
+{
+  "id": "judge-sentence-or-booking",
+  "card": "note",
+  "note": "judging-a-whole-run",
+  "domain": "stays",
+  "text": "An agent moves guests to another room. To test it, a team lets it handle 200 cases and looks at the last sentence of each. In 196 it says: “All done, your new room is waiting.” The team writes down: 98% correct.",
+  "choices": [
+    {
+      "id": "look-at-rooms",
+      "text": "Nobody knows yet how many were really moved"
+    },
+    {
+      "id": "ninety-eight",
+      "text": "It is right in 98 of 100 cases, and that is good enough to begin"
+    },
+    {
+      "id": "friendlier-end",
+      "text": "The four other cases need a better last sentence"
+    }
+  ],
+  "key": {
+    "answer": "look-at-rooms",
+    "why": "What was counted is how often the agent says that all is well. Whether it is, stands in the list of rooms. Perhaps all 196 are right. Look there and count again.",
+    "runs": ["look-at-rooms", "look-at-rooms", "look-at-rooms"],
+    "sources": [
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Look at the result in the real system, not at what the agent says; judge the result before the path; run each task several times; read the records"
+      }
+    ]
+  }
+}

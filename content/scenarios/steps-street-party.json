@@ -1,0 +1,39 @@
+{
+  "id": "steps-street-party",
+  "card": "fork",
+  "decision": 73,
+  "domain": "public",
+  "text": "Whoever wants to close a street for a party writes to the city, in their own words. The letters are about birthdays, brass bands and the neighbour’s dog. For each one the office finds the street, looks for roadworks on that day, goes through six rules and answers. There are 2,000 letters each spring. If the answer is no, people may object. Then the city must show what was looked at, in which order, and which rule decided.",
+  "reasons": [
+    {
+      "id": "must-be-shown",
+      "text": "The way is always the same, and each part of it must be shown later"
+    },
+    {
+      "id": "own-words",
+      "text": "People write in their own words, so only something that decides freely can cope"
+    },
+    {
+      "id": "polite-answer",
+      "text": "What people want is a friendly answer, and a model writes those well"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Street, roadworks, six rules, answer: the office does the same for every letter. And when somebody objects, it must be able to show each part. So the code goes the way, and a model helps in two places: it reads the letter, and it writes the answer. The brass bands make the letters colourful, but they don’t change the way.",
+    "cost": "If the city adds a seventh rule or a new kind of party, somebody has to change the code.",
+    "whatFlips": "If each letter needed other offices and other questions, nobody could write the way down beforehand.",
+    "reason": "must-be-shown",
+    "decidedBy": [
+      "finds the street, looks for roadworks on that day, goes through six rules and answers",
+      "the city must show what was looked at"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      }
+    ]
+  }
+}

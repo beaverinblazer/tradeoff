@@ -1,0 +1,136 @@
+{
+  "id": "hands-of-its-own",
+  "title": "Hands of its own",
+  "boxes": [
+    {
+      "id": "support-team",
+      "label": "Support team",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "helper",
+      "label": "Helper",
+      "kind": "model",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "order-records",
+      "label": "Order records",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "payment-system",
+      "label": "Payment system",
+      "kind": "external",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "letter",
+      "label": "Letter to the customer",
+      "kind": "external",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "refund-rules",
+      "label": "Refund rules",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "messages",
+      "label": "Messages",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 2
+    },
+    {
+      "id": "courier-reports",
+      "label": "Couriers’ reports",
+      "kind": "store",
+      "column": 2,
+      "row": 3,
+      "from": 2
+    }
+  ],
+  "arrows": [
+    {
+      "id": "asks-helper",
+      "start": "support-team",
+      "end": "helper",
+      "label": "asks",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "pays-back",
+      "start": "support-team",
+      "end": "payment-system",
+      "label": "refund",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "finds-order",
+      "start": "helper",
+      "end": "order-records",
+      "label": "finds",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "writes",
+      "start": "helper",
+      "end": "letter",
+      "label": "writes",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "checks-rule",
+      "start": "helper",
+      "end": "refund-rules",
+      "label": "checks",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "reads-messages",
+      "start": "helper",
+      "end": "messages",
+      "label": "reads",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "reads-reports",
+      "start": "helper",
+      "end": "courier-reports",
+      "label": "reads",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "helper-pays",
+      "start": "helper",
+      "end": "payment-system",
+      "label": "refund",
+      "kind": "waits",
+      "from": 4
+    }
+  ]
+}

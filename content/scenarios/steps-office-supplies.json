@@ -1,0 +1,57 @@
+{
+  "id": "steps-office-supplies",
+  "card": "ask",
+  "decision": 73,
+  "domain": "assistant",
+  "text": "“We want an AI agent that orders the office supplies for our customers,” says the plan. “It thinks for itself.” You have time for two questions.",
+  "questions": [
+    {
+      "id": "write-steps-down",
+      "text": "What does a person do today, step by step, and is it the same each time?",
+      "worth": 3,
+      "why": "If the steps can be written down, code can take them. If they can’t, there is a reason for something that chooses."
+    },
+    {
+      "id": "notice-and-undo",
+      "text": "How would we notice a wrong order, and could we take it back?",
+      "worth": 3,
+      "why": "Something that chooses its own steps is only safe if somebody sees a mistake and can undo it."
+    },
+    {
+      "id": "price-of-a-case",
+      "text": "What may one order cost to handle?",
+      "worth": 1,
+      "why": "It matters, because freedom costs more. But first you must know if any of it is needed."
+    },
+    {
+      "id": "which-model",
+      "text": "Which model will it use?",
+      "worth": 0,
+      "why": "The model will be another one next year. The question about the steps will still be the same."
+    },
+    {
+      "id": "name-and-voice",
+      "text": "Will it have a name?",
+      "worth": 0,
+      "why": "It may, and customers may like it. It doesn’t change how it has to be built."
+    }
+  ],
+  "key": {
+    "why": "The word “agent” is in the plan before anybody has looked at the work. Two things decide if it belongs there: are the steps really unknown, and can a mistake be seen and undone?",
+    "runs": [
+      ["write-steps-down", "notice-and-undo"],
+      ["write-steps-down", "notice-and-undo"],
+      ["write-steps-down", "notice-and-undo"]
+    ],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Agents for work with judgement, unmanageable rules and free text; otherwise plain automation may do"
+      }
+    ]
+  }
+}

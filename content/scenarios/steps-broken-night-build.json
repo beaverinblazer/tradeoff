@@ -1,0 +1,40 @@
+{
+  "id": "steps-broken-night-build",
+  "card": "fork",
+  "decision": 73,
+  "domain": "platform",
+  "text": "Every night all programs of a company are built and tested. When that breaks, somebody looks for the cause. Once it was a changed line, once a full disk, once a test that fails only on the last day of a month. “It is detective work,” they say. “What you find tells you where to look next.” Three times the team has written a list of checks, and each list found only last month’s cause. A suspected cause can be tested: change it on a spare machine, build again and see. The search itself only reads.",
+  "reasons": [
+    {
+      "id": "clue-to-clue",
+      "text": "Each finding decides where to look next, and the result can be tested"
+    },
+    {
+      "id": "longer-list",
+      "text": "The three lists were too short, so a longer one is needed"
+    },
+    {
+      "id": "only-reads",
+      "text": "The search only reads, so the simplest attempt is good enough"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Three lists have failed, not because they were bad, but because nobody can list next month’s cause. Whoever looks must choose after each finding. That is a risk one can take here: the search only reads, and a new build shows if the cause was the right one.",
+    "cost": "Some searches take many rounds and cost more than they should, and no two are alike.",
+    "whatFlips": "If nine of ten breaks turned out to have the same three causes, checking those three would come first.",
+    "reason": "clue-to-clue",
+    "decidedBy": ["What you find tells you where to look next", "A suspected cause can be tested"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Agents for work with judgement, unmanageable rules and free text; otherwise plain automation may do"
+      }
+    ]
+  }
+}

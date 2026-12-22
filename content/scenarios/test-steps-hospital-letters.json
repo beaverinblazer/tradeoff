@@ -1,0 +1,39 @@
+{
+  "id": "test-steps-hospital-letters",
+  "card": "fork",
+  "decision": 73,
+  "domain": "clinics",
+  "text": "Hospitals send a group of clinics 900 letters a day about patients who have been treated there. No two hospitals write them alike, and some letters are three pages of free text. From each letter, somebody picks out the new medicines, compares them with the patient’s record, and puts the letter on a doctor’s desk if something differs. Four times a year an inspector takes twenty letters and wants to see for each one what was compared, and when.",
+  "reasons": [
+    {
+      "id": "inspector-sees",
+      "text": "Each letter is handled in the same way, and an inspector wants to see every part"
+    },
+    {
+      "id": "all-different",
+      "text": "Every hospital writes differently, so nobody can know the way beforehand"
+    },
+    {
+      "id": "just-read-it",
+      "text": "Everything needed is in the letter, so reading it once is enough"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The letters differ, but what happens with them doesn’t: pick out, compare, pass on. A model is good at the first part, reading three pages of free text. The rest is ordinary code. And for each of the twenty letters, the clinics can show the inspector what was compared, and when.",
+    "cost": "If a letter brings something nobody thought of, it ends up with a person or needs new code.",
+    "whatFlips": "If each letter meant a search through other systems, with a different way each time, nobody could write the steps down.",
+    "reason": "inspector-sees",
+    "decidedBy": [
+      "picks out the new medicines, compares them with the patient’s record",
+      "wants to see for each one what was compared, and when"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      }
+    ]
+  }
+}

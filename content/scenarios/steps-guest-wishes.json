@@ -1,0 +1,24 @@
+{
+  "id": "steps-guest-wishes",
+  "card": "shift",
+  "decision": 73,
+  "domain": "stays",
+  "text": "Guests write what they need: a cot, a later arrival, a parking space. For each of these eleven wishes the site has a small program that goes through the same steps every time. A model only finds out which wish it is.",
+  "option": "B",
+  "newFact": "The site now rents out farms and boats too. Every week brings four or five new kinds of wishes, and the team can write a program for two.",
+  "key": {
+    "answer": "less",
+    "why": "The eleven programs are as good as before, but the wishes no longer stand still. If new kinds come faster than anybody can write them, more and more messages end with a person. For the rest, something that can choose its own steps begins to be worth its price. The eleven can stay.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Agents for work with judgement, unmanageable rules and free text; otherwise plain automation may do"
+      }
+    ]
+  }
+}

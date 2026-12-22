@@ -1,0 +1,32 @@
+{
+  "id": "hours-ticked-too-early",
+  "card": "note",
+  "note": "a-run-that-lasts-for-hours",
+  "domain": "platform",
+  "text": "An agent moves 60 programs to a new server. It ticks each one on a list when it begins with it. After a restart it reads the list: 23 are ticked, so it goes on with number 24.",
+  "choices": [
+    {
+      "id": "last-one-half-done",
+      "text": "Number 23 may be only half moved, and nobody will notice"
+    },
+    {
+      "id": "all-good",
+      "text": "All is well, because that is what the list is for"
+    },
+    {
+      "id": "one-moved-twice",
+      "text": "Number 24 will be moved twice"
+    }
+  ],
+  "key": {
+    "answer": "last-one-half-done",
+    "why": "The tick says “begun”, and the agent reads it as “finished”. Tick a thing when it is done and has been checked. And look at the last one again before you go on, for that is where the trouble was.",
+    "runs": ["last-one-half-done", "last-one-half-done", "last-one-half-done"],
+    "sources": [
+      {
+        "source": "anthropic-long-running-agents",
+        "for": "Work in small parts, write down after each what is done, and check at the start what still works"
+      }
+    ]
+  }
+}
