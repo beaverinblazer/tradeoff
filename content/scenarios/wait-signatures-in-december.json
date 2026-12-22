@@ -1,0 +1,43 @@
+{
+  "id": "wait-signatures-in-december",
+  "card": "fork",
+  "decision": 17,
+  "domain": "documents",
+  "text": "Companies sign their contracts in a program. A signature is confirmed only when the database and its copy in the next building both have it. What exists only once may not be confirmed, says the auditor, not even for a minute. Last year the copy stood still five times, for twenty minutes each, and nobody could sign. That costs the firm €450 a minute, and most in December. A machine in another building costs €2,400 a month. “The main machine has never failed,” says a colleague. “In those minutes we could simply go on without the copy.”",
+  "reasons": [
+    {
+      "id": "one-may-be-away",
+      "text": "With one more machine, one may stand still, and each signature still exists twice"
+    },
+    {
+      "id": "three-are-safer",
+      "text": "What exists three times is safer than what exists twice"
+    },
+    {
+      "id": "never-failed",
+      "text": "The main machine has never failed, and twenty minutes are short"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "one-may-be-away",
+    "decidedBy": [
+      "may not be confirmed",
+      "for twenty minutes each"
+    ],
+    "why": "Five times twenty minutes at €450 are €45,000 a year, and a third machine costs €28,800. It has to be used in the right way: a signature counts as soon as any two of the three have it. To wait for all three would make it worse, for then two machines could stop everybody. The colleague’s way costs nothing and would be common sense for many things. Here the auditor has ruled it out.",
+    "cost": "€28,800 a year, and a third machine to look after.",
+    "whatFlips": "If the copy stood still for ten minutes a year, waiting for that one copy would be cheaper.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      },
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

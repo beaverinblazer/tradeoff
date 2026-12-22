@@ -1,0 +1,44 @@
+{
+  "id": "takes-each-one-allowed",
+  "card": "compare",
+  "decision": 16,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "Two parents have a card each for one account, and together they may spend €500 a day. One of them pays €300 in Rome, the other €300 in Riga, in the same minute. Each till asks the computer of its own region, and hears yes."
+    },
+    {
+      "domain": "logistics",
+      "text": "A ship has room for 900 containers, and two ports book places on it. Each has a list of its own, and at night they are compared. At noon both lists said 880. By evening each port had added fifteen."
+    }
+  ],
+  "choices": [
+    {
+      "id": "seen-together",
+      "text": "Each step is allowed by itself, and only somebody who saw both could have said no"
+    },
+    {
+      "id": "one-is-gone",
+      "text": "Both sides changed the same record, and one of the changes has got lost"
+    },
+    {
+      "id": "compare-more-often",
+      "text": "The two sides compare too seldom: every minute would be enough"
+    },
+    {
+      "id": "too-far",
+      "text": "The two sides are so far apart that each has to wait for the other"
+    }
+  ],
+  "key": {
+    "answer": "seen-together",
+    "why": "No till and no port did anything wrong. €300 is less than €500, and 895 is less than 900. Only the sum breaks the rule, and nobody sees the sum in time. To compare every minute makes it rarer, but the two parents paid within the same one. No record was lost either. A rule about a total needs one place that sees every change, or a fixed share for each side.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "coordination-avoidance",
+        "for": "Which rules can be kept without asking each other, and which can’t"
+      }
+    ]
+  }
+}

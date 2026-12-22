@@ -1,0 +1,7 @@
+{
+  "id": "dynamo-paper",
+  "title": "DeCandia et al., Dynamo: Amazon’s Highly Available Key-value Store (2007)",
+  "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "postgres-failover",
+  "title": "PostgreSQL: Failover",
+  "url": "https://www.postgresql.org/docs/current/warm-standby-failover.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

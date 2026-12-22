@@ -1,0 +1,20 @@
+{
+  "id": "wait-the-building-comes-down",
+  "card": "shift",
+  "decision": 17,
+  "domain": "video",
+  "option": "B",
+  "text": "On a video site you buy a film with one tap. The program then makes eight writes, one after another, and each waits until the copy in the next building has it too, for one millisecond. When the main machine died in May, not one purchase was missing. The site once measured what happens if buying takes longer: up to a tenth of a second nobody notices.",
+  "newFact": "The next building is being pulled down. The copy moves to another city, 40 milliseconds away there and back. The program is changed as well: the eight writes now travel together, in one trip.",
+  "key": {
+    "answer": "same",
+    "why": "Forty times as far sounds like the end of waiting. With eight trips it would be: a third of a second for each purchase. But now there is one trip, so a purchase takes 40 milliseconds longer instead of 8, and nobody notices up to 100. What the waiting buys is the same as before, and a copy in another city even survives a fire in this one. What counts is not the distance, but the distance times the number of trips.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

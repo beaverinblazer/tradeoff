@@ -1,0 +1,159 @@
+{
+  "number": 16,
+  "unit": 12,
+  "area": "copies-and-splitting",
+  "question": "How many copies accept writes?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One place takes all writes (one leader)",
+      "winsWhen": "A rule needs somebody who sees every change, such as “never sell the last one twice”. It is also the default.",
+      "costs": "Whoever is far away waits on every write, and nobody can write while that place is gone.",
+      "givenAwayBy": [
+        "one leader",
+        "single leader",
+        "leader",
+        "primary",
+        "master",
+        "one place takes"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Each region takes writes (a leader in each region)",
+      "winsWhen": "People far apart need quick writes, or a region must go on when it is cut off, and two changes seldom clash or can be joined.",
+      "costs": "Clashes that something must settle.",
+      "givenAwayBy": [
+        "leader per region",
+        "leader in each region",
+        "multi-leader",
+        "multi-primary",
+        "multi-master",
+        "active-active"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Every copy takes writes (no leader)",
+      "winsWhen": "No write may be refused, not even while machines fail, and a simple rule for clashes is good enough.",
+      "costs": "Reads that may differ, and a write that can vanish behind a later one.",
+      "givenAwayBy": [
+        "no leader",
+        "leaderless",
+        "any replica",
+        "every copy",
+        "any copy",
+        "Dynamo",
+        "Cassandra",
+        "quorum"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "A write from far away",
+      "values": {
+        "A": "Travels there and back",
+        "B": "Stays in its region",
+        "C": "Goes to the nearest copies"
+      }
+    },
+    {
+      "name": "The machine that takes writes dies",
+      "values": {
+        "A": "No writes until another takes over",
+        "B": "No writes in that region until another takes over",
+        "C": "The other copies go on"
+      }
+    },
+    {
+      "name": "The line between two regions is cut",
+      "values": {
+        "A": "The far one can’t write",
+        "B": "Both go on",
+        "C": "Both go on, if each has enough copies"
+      }
+    },
+    {
+      "name": "A rule about all of it, such as “only one”",
+      "values": {
+        "A": "Holds",
+        "B": "Can be broken by two sides together",
+        "C": "Can be broken by any two"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The leader is gone at the peak",
+        "B": "Two regions change the same record",
+        "C": "Two people save at once, and one change is gone"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Is there a rule that only holds if one place sees every change?",
+    "What does it cost if a write has to wait, or is refused?",
+    "Can two places change the same thing, and who settles it?",
+    "How far away are the people who write?"
+  ],
+  "whatFlips": [
+    "A rule such as “each voucher once” moves both other choices to one leader.",
+    "A region that must go on while it is cut off moves one leader to a leader in each region.",
+    "A fixed share for each region lets a rule about the total hold without asking each other.",
+    "Callers who keep a write and try again make the short gap of one leader harmless."
+  ],
+  "confusedWith": [
+    {
+      "decision": 17,
+      "why": "That one asks how long a write waits, not where it goes."
+    },
+    {
+      "decision": 28,
+      "why": "That one settles what happens once two places have changed the same thing. Here you decide if they can."
+    }
+  ],
+  "keepInMind": [
+    "It needn’t be one answer for everything. Vouchers can have one leader, and shift notes one in each region.",
+    "Too many writes for one machine is another problem. A second leader for the same data still has to do all of them.",
+    "“Active in both regions” often means that both can read. Ask who may write.",
+    "If the line is cut, both sides are still alive. Decide beforehand which one says no."
+  ],
+  "lens": {
+    "questions": [
+      "Which rule would two regions break together, although each keeps it?",
+      "What does the far region do when the line is cut?",
+      "What happens to a write in the seconds after a machine has died?",
+      "If both change the same record, which change is gone, and who notices?"
+    ],
+    "warningSigns": [
+      "Two regions take writes, and nobody has mentioned clashes.",
+      "“It replicates in under a second, so it can’t happen.”",
+      "A balance or a stock that two places may lower.",
+      "Several leaders are to help with too many writes."
+    ],
+    "strongAnswer": "“Orders are written in one place, because two regions could each sell the last portion. That costs Johannesburg 180 milliseconds for each trip, and they can’t order while the line is down. Shift notes are written in both, because there we can keep both notes.”"
+  },
+  "sources": [
+    {
+      "source": "dynamodb-global-tables",
+      "for": "Two ways to write in several regions: tell the others later, or wait for another region at each write"
+    },
+    {
+      "source": "dynamo-paper",
+      "for": "Taking every write even while machines fail, and settling clashes later"
+    },
+    {
+      "source": "cassandra-dynamo",
+      "for": "Every copy takes writes, and of two changes the one with the later time counts"
+    },
+    {
+      "source": "coordination-avoidance",
+      "for": "Which rules can be kept without asking each other, and which can’t"
+    }
+  ],
+  "ddia": [
+    6,
+    10
+  ]
+}

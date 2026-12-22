@@ -1,0 +1,44 @@
+{
+  "decision": 17,
+  "setting": "A database with one leader and copies. Each step is about what happens to a write before we say “Saved”.",
+  "steps": [
+    {
+      "change": "Which dishes people have looked at. A copy stands in the next building, about a second behind. If the last seconds are lost, no harm is done.",
+      "best": "A",
+      "why": "Nobody is told that a look was saved, and nobody will miss one. To make each of them wait for a second machine would buy safety for something that needs none.",
+      "youPay": "The last writes, if the leader dies."
+    },
+    {
+      "change": "Paid orders. Once we have confirmed one, it must survive the loss of a machine.",
+      "best": "B",
+      "why": "If we confirm an order while only one machine has it, a fire can take what we have promised. The copy is a millisecond away. So we wait until it has the order too, and only then we say “paid”.",
+      "youPay": "A slower write, and none at all while that copy is down."
+    },
+    {
+      "change": "That one copy has been slow twice, and all orders stopped with it.",
+      "best": "C",
+      "why": "We waited for one certain machine, so its bad day became ours. With three machines, an order counts as soon as two of them have it. One may be slow or gone, and still every paid order exists twice.",
+      "youPay": "A third machine, and a wait for the quicker of two copies."
+    },
+    {
+      "change": "Restaurant reviews. Their only copy is on another continent. If the last seconds are lost, that is acceptable.",
+      "best": "A",
+      "why": "Now the trip to the copy takes long, and what it would save is worth little. A lost review can be written again. A page that is slow for everybody, every day, is a high price for it.",
+      "youPay": "The last writes, if the leader dies."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-warm-standby",
+      "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+    },
+    {
+      "source": "raft-paper",
+      "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+    },
+    {
+      "source": "github-2018",
+      "for": "After 43 seconds without a line, both sites held writes that the other lacked, and putting that right took a day"
+    }
+  ]
+}

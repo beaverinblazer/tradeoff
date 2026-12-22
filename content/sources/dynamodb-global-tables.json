@@ -1,0 +1,7 @@
+{
+  "id": "dynamodb-global-tables",
+  "title": "Amazon DynamoDB: How global tables work",
+  "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/V2globaltables_HowItWorks.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

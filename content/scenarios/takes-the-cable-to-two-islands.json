@@ -1,0 +1,30 @@
+{
+  "id": "takes-the-cable-to-two-islands",
+  "card": "messy",
+  "decision": 16,
+  "domain": "energy",
+  "text": "One sea cable brings power to two islands. Each island has a control room, which lets through what its people need. Together they may take 300 megawatts. Above that the cable burns out, and a new one costs €40 million. All settings are kept in the northern room. For about three hours a year the line between the rooms is down. Then the south can’t change its share, and buys what is missing for €8,000 an hour. If both went on by themselves, they would go over 300 in one of 200 such hours. If each kept to half the cable for as long as the line is down, that would cost €20,000 an hour, since one of the two always needs more.",
+  "constraints": [
+    "Together they may take 300 megawatts",
+    "€8,000 an hour",
+    "in one of 200 such hours",
+    "€20,000 an hour"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Three hours at €8,000 are €24,000 a year. If both decided alone, the cable would burn once in about 67 years, which doesn’t sound bad. But a 67th of €40 million is €600,000 a year. The fixed halves are safe, and with €60,000 dearer than waiting. So one room decides, and the other waits when the line is down.",
+    "cost": "€24,000 a year, and a southern room that can only look on in those hours.",
+    "whatFlips": "If the line were down for a week, or if each island got by with half of the cable, fixed halves would be the better way.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "coordination-avoidance",
+        "for": "Which rules can be kept without asking each other, and which can’t"
+      },
+      {
+        "source": "cap-perspectives",
+        "for": "When the line is cut, a service either answers and may be wrong, or stays right and doesn’t answer"
+      }
+    ]
+  }
+}

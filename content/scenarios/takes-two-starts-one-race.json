@@ -1,0 +1,24 @@
+{
+  "id": "takes-two-starts-one-race",
+  "card": "shift",
+  "decision": 16,
+  "domain": "community",
+  "option": "B",
+  "text": "A running club holds one race in two countries on the same day, in Kenya and in Norway. Runners sign up where they will run. Each country has a database that takes sign-ups by itself and tells the other within seconds. Twice this year the line between the two was down for half a day, and nobody noticed. Everybody who signs up may run.",
+  "newFact": "Next year there are only 9,000 places: 4,000 in Kenya and 5,000 in Norway. A place that stays free in one country isn’t given to the other.",
+  "key": {
+    "answer": "same",
+    "why": "“Only 9,000” sounds as if one place had to count now. It would, if the two countries drew on the same 9,000. But each has a number of its own, and counts it alone. Neither has to ask the other before it says yes, and each can go on when the line is down. The price is that Kenya may turn people away while there is room in Norway.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "coordination-avoidance",
+        "for": "Which rules can be kept without asking each other, and which can’t"
+      },
+      {
+        "source": "dynamodb-global-tables",
+        "for": "Two ways to write in several regions: tell the others later, or wait for another region at each write"
+      }
+    ]
+  }
+}

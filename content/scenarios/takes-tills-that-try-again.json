@@ -1,0 +1,43 @@
+{
+  "id": "takes-tills-that-try-again",
+  "card": "fork",
+  "decision": 16,
+  "domain": "payments",
+  "text": "Tills in 40,000 shops send every sale to a payment company. “Not a single one may get lost,” says the contract. One machine writes the sales down. About five times a year it fails, and thirty seconds pass until another one has taken over. A till keeps each sale until it is confirmed, and sends it again and again, for up to a day. Refunds come the same way, and the books throw out a refund that stands before its sale. A supplier offers a store with nine machines that has never refused a write, for €8,000 a month.",
+  "reasons": [
+    {
+      "id": "tills-wait",
+      "text": "During the thirty seconds the sales wait in the tills, and the order stays right"
+    },
+    {
+      "id": "never-refused",
+      "text": "If no sale may get lost, no write may ever be refused"
+    },
+    {
+      "id": "five-is-seldom",
+      "text": "A machine that fails five times a year is a good machine"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "tills-wait",
+    "decidedBy": [
+      "A till keeps each sale until it is confirmed",
+      "the books throw out a refund that stands before its sale"
+    ],
+    "why": "It sounds as if no write could ever be refused. But what counts is that no sale gets lost, and that is what the tills see to: for two and a half minutes a year they try again. The nine machines would cost €96,000 a year for that. And they would take a sale here and its refund there, so that somebody else would have to put the two in order.",
+    "cost": "Two and a half minutes a year in which nothing is written down, and tills that must keep trying.",
+    "whatFlips": "If the tills forgot a sale after sending it, each of the thirty seconds would lose some.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Taking every write even while machines fail, and settling clashes later"
+      },
+      {
+        "source": "cassandra-dynamo",
+        "for": "Every copy takes writes, and of two changes the one with the later time counts"
+      }
+    ]
+  }
+}

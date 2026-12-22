@@ -1,0 +1,7 @@
+{
+  "id": "dynamodb-read-consistency",
+  "title": "Amazon DynamoDB: Read consistency",
+  "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

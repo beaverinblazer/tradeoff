@@ -1,0 +1,7 @@
+{
+  "id": "failure-detectors",
+  "title": "Chandra and Toueg, Unreliable Failure Detectors for Reliable Distributed Systems (1996)",
+  "url": "https://www.cs.utexas.edu/~lorenzo/corsi/cs380d/papers/p225-chandra.pdf",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}

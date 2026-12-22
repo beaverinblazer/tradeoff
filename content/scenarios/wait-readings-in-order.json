@@ -1,0 +1,41 @@
+{
+  "id": "wait-readings-in-order",
+  "card": "price",
+  "decision": 17,
+  "domain": "energy",
+  "option": "C",
+  "text": "An electricity company keeps its database on three machines in three countries. A change counts when two of the three have it. Since then nothing has been lost, not even when the cellar in Vienna was under water. Every night one program puts 1.5 million readings in order. It takes one after the other, and saves each before it goes on. It used to be done after forty minutes. On Monday at nine in the morning it was still running.",
+  "choices": [
+    {
+      "id": "one-after-another",
+      "text": "That a long row of single changes is done quickly"
+    },
+    {
+      "id": "many-at-once",
+      "text": "That many people can save something at the same time"
+    },
+    {
+      "id": "country-gone",
+      "text": "That work goes on when one of the three countries is gone"
+    },
+    {
+      "id": "read-at-night",
+      "text": "That people can read while others are writing"
+    }
+  ],
+  "key": {
+    "answer": "one-after-another",
+    "why": "Each change now waits for a trip to another country. For one person that is nothing: 25 milliseconds. For 1.5 million changes, one after another, it is ten hours. Many people can still save at the same time, because their trips overlap. The program could do the same: save a thousand readings in one go, and it makes a thousandth of the trips.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      },
+      {
+        "source": "etcd-faq",
+        "for": "How many machines a majority needs, and how many may fail"
+      }
+    ]
+  }
+}
