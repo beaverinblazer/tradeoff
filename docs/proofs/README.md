@@ -71,8 +71,9 @@ its own rows.
 
 ### Result code
 
-`TR1-S07-4.3.2.4-W12.19-K4`: version, session (2 digits), four scores (0 to 4), weak decisions
-(numbers 1 to 99, or `W0` for none) and a check digit. **The check digit is the last digit of the
+`TR1-S07-4.3.2.4-W12.19-K4`: version, session (2 digits), four scores (0 to 4; this test's
+sessions have four, others have one per dimension of their guide), weak decisions (numbers 1 to 99,
+or `W0` for none) and a check digit. **The check digit is the last digit of the
 sum of every digit before `-K`** (1+0+7+4+3+2+4+1+2+1+9 = 34, so 4). It is this simple so that a
 chat model can work it out. It catches any one wrong digit, not two digits swapped.
 

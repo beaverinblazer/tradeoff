@@ -11,20 +11,26 @@ const GuideLine = z.strictObject({
 /** A prompt longer than this may not fit a chat app's link. */
 export const MAX_PROMPT = 6000;
 
+export const SessionKind = z.enum([
+  'boss-fight',
+  'your-design',
+  'teach-back',
+  'challenge-drill',
+  'field-mission',
+  'ask-why',
+  'mock-review',
+]);
+export type SessionKind = z.output<typeof SessionKind>;
+
+/** How many dimensions a kind is scored on, where that is fixed. */
+const DIMENSIONS: Partial<Record<SessionKind, number>> = { 'boss-fight': 4, 'mock-review': 5 };
+
 export const Session = z
   .strictObject({
     id: Slug,
     /** The S07 of the result code. */
     number: CodeNumber,
-    kind: z.enum([
-      'boss-fight',
-      'your-design',
-      'teach-back',
-      'challenge-drill',
-      'field-mission',
-      'ask-why',
-      'mock-review',
-    ]),
+    kind: SessionKind,
     title: Text,
     /** Stored with each score, so scores months apart can be compared; raise it on any change. */
     version: z.int().min(1),
@@ -39,6 +45,7 @@ export const Session = z
     case: Text,
     /** Flaws the AI keeps to itself until the learner finds them. */
     hiddenFlaws: z.array(Text).default([]),
+    /** The result code carries one score per line, in this order. */
     guide: z.array(GuideLine).min(4).max(5).optional(),
   })
   .superRefine((session, ctx) => {
@@ -56,6 +63,10 @@ export const Session = z
       problem('checkpoint', 'a mock review, and nothing else, has a checkpoint');
     }
     if (kind !== 'ask-why' && !session.guide) problem('guide', 'a scored session needs a guide');
+    const lines = DIMENSIONS[kind];
+    if (session.guide && lines !== undefined && session.guide.length !== lines) {
+      problem('guide', `must have ${lines} dimensions, not ${session.guide.length}`);
+    }
     const length = [
       session.persona,
       session.case,

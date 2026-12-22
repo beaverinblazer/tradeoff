@@ -415,6 +415,21 @@ refused(
   'guide',
   'a scored session needs a guide',
 );
+const dimension = { dimension: 'Fixture', scores: ['none', 'little', 'some', 'good', 'strong'] };
+refused(
+  'a boss fight is scored on four dimensions',
+  BOSS,
+  { 'guide[4]': dimension },
+  'guide',
+  'must have 4 dimensions, not 5',
+);
+refused(
+  'a mock review is scored on five dimensions',
+  MOCK,
+  { guide: [dimension, dimension, dimension, dimension] },
+  'guide',
+  'must have 5 dimensions, not 4',
+);
 test('a scoring guide has a text for every score from 0 to 4', () => {
   const found = problemsAfter(BOSS, { 'guide[0].scores': ['none', 'little', 'some', 'good'] });
   assert.equal(found[0]?.at?.startsWith('guide[0].scores'), true);

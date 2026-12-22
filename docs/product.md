@@ -262,7 +262,7 @@ If a pre-filled link fails on some phone, the prompt is still on the clipboard: 
 
 **During the session** the learner uses the chat app's own voice mode and photo upload, so Tradeoff needs neither. Free plans allow both, with daily limits.
 
-**Back to the app.** At the end the AI prints a short result code in a code block, for example `TR1-S07-4.3.2.4-W12.19-K4`: the session, the four scores, the weak decisions and a check digit. The learner taps the code block's copy button, returns to Tradeoff and pastes it into the **Paste result** box. The app checks the code and saves it. If the code is missing or garbled, the learner taps the scores and weak points in the app instead, which takes 3 taps.
+**Back to the app.** At the end the AI prints a short result code in a code block, for example `TR1-S07-4.3.2.4-W12.19-K4`: the session, its scores, the weak decisions and a check digit. There is one score for each dimension of that session's scoring guide, in the guide's order: four for a boss fight, five for a mock review. The app knows the guide from the session, so it refuses a code with the wrong number of scores. The learner taps the code block's copy button, returns to Tradeoff and pastes it into the **Paste result** box. The app checks the code and saves it. If the code is missing or garbled, the learner taps the scores and weak points in the app instead, which takes 3 taps.
 
 A clickable link back was considered and rejected:
 
