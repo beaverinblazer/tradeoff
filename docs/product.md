@@ -79,7 +79,7 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 | Next episode | About 6 min | A story paragraph, the diagram, one exercise, and the next steps of a decision ladder |
 | New decisions | About 3 min | The first fresh scenarios of the decision the episode introduced |
 
-**Once a week** an AI session of about 15 minutes takes the place of that day's episode. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. Mock reviews at the checkpoints are extra, at about 30 minutes each.
+**After every three or four episodes** an AI session of about 15 minutes takes the place of that day's episode: about once a week for somebody who learns on four or five days a week. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. Mock reviews at the checkpoints are extra, at about 30 minutes each.
 
 **Missed days** don't pile up: reviews are capped, and Today picks up where you are.
 
@@ -113,7 +113,7 @@ The [course map](course-map.md) fixes the exact decisions, their numbers and the
 
 **What moves fast is taught as the lasting choice,** not this month's product, above all in AI. Such content carries the date it was last checked, and is checked again when that is more than six months ago.
 
-**The story.** You join a made-up food-delivery company as the person who leads its design reviews, and it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes, analytics, and later AI support and agents. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story. Some of its beats:
+**The story.** You join a made-up food-delivery company as the person who leads its design reviews, and it grows from one server in Tallinn to millions of users in several countries. Food delivery covers nearly every area: search, maps and location, payments, real-time tracking, demand spikes, analytics, and later AI support and agents. The story introduces each decision. Review scenarios then move it to other domains, so you learn the decision, not the story. All episodes and AI sessions are outlined in [`docs/story/`](story/README.md). Some of its beats:
 
 - Launch on one server; estimate what breaks at 100×; how to run a design review.
 - Restaurants want an API; a change breaks the old mobile app.
@@ -133,9 +133,9 @@ Rough volumes:
 - **About 80 decisions,** each with a ladder and a decision page.
 - **About 600 practice scenarios:** 6–10 per decision, across several domains, each with a checked answer key. This is most of the content work.
 - **About 160 ask cards and 80 comparison cards.**
-- **About 140 episodes,** one story paragraph each; the story is light, not a plot to follow.
+- **138 episodes,** one story paragraph each; the story is light, not a plot to follow.
 - **About 240 concept notes** of 2–4 lines: the facts a decision needs, such as what a log is. Notes on a topic with no decision of its own also get practice cards.
-- **About 30 real outages** from public postmortems, linked.
+- **20 real outages** from public postmortems, linked.
 
 ## Cards and exercises
 
