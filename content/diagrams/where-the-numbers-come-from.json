@@ -61,7 +61,7 @@
       "label": "Streaming platform",
       "kind": "service",
       "column": 0,
-      "row": 2,
+      "row": 1,
       "from": 2,
       "until": 2
     },
@@ -69,7 +69,7 @@
       "id": "analysts-store",
       "label": "Analysts’ store",
       "kind": "store",
-      "column": 2,
+      "column": 1,
       "row": 2,
       "from": 2,
       "until": 2
