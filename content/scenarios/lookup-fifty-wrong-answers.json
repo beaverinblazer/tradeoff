@@ -1,0 +1,32 @@
+{
+  "id": "lookup-fifty-wrong-answers",
+  "card": "note",
+  "note": "why-looking-things-up-fails",
+  "domain": "clinics",
+  "text": "The assistant of a clinic looks things up in 900 pages. A nurse has gone through 50 wrong answers. In 34, the right page wasn’t among the pieces. In 9 the page was there, but the sentence that mattered had stayed behind in the next piece. In the others everything was there. The team has two weeks, and would like to put in a stronger model.",
+  "choices": [
+    {
+      "id": "seven-at-most",
+      "text": "A stronger model can put right about 7 of the 50"
+    },
+    {
+      "id": "reads-better",
+      "text": "A stronger model reads better, so most of the 50 will be right"
+    },
+    {
+      "id": "sixteen-of-fifty",
+      "text": "In 16 cases the page was there, so a stronger model can put right about 16"
+    }
+  ],
+  "key": {
+    "answer": "seven-at-most",
+    "why": "34 and 9 are 43, and in those the sentence that mattered was never in front of the model. The strongest one can’t read what isn’t there. That leaves 7. The two weeks are better spent on the 34: why weren’t these pages found? After that come the 9, where the pages have to be cut in another way.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "ragas",
+        "for": "Three things can be looked at apart: were the right passages found, does the answer keep to them, and does it answer the question"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "model-three-nights-in-ten",
+  "card": "note",
+  "note": "how-a-language-model-answers",
+  "domain": "payments",
+  "text": "Every night a program asks the assistant of a payment company the same ten questions. If one answer isn’t, letter by letter, the one that was saved in spring, it sounds an alarm. That happens in three nights out of ten. Each time somebody reads the answers, and each time all ten are right.",
+  "choices": [
+    {
+      "id": "compare-what-it-says",
+      "text": "The test should look for what has to be in an answer, such as the fee and the date"
+    },
+    {
+      "id": "no-more-chance",
+      "text": "With the setting for the least chance, the answers will be the same every night"
+    },
+    {
+      "id": "getting-worse",
+      "text": "The assistant has become less reliable since spring"
+    }
+  ],
+  "key": {
+    "answer": "compare-what-it-says",
+    "why": "“It takes two days” and “After two days it’s there” are two texts and one answer. A test that compares letters sounds an alarm at the wording. The setting for the least chance makes it rarer, but even then providers don’t promise the same text each time. Look for the fee and the date: whatever may be said in many ways, these have to be there.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-glossary",
+        "for": "A model writes on from the text in front of it; that text is its working memory; it knows what it was trained on; and it isn’t fully repeatable, even at the setting for the least chance"
+      }
+    ]
+  }
+}

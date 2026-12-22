@@ -1,0 +1,32 @@
+{
+  "id": "lookup-breakfast-until-eleven",
+  "card": "note",
+  "note": "why-looking-things-up-fails",
+  "domain": "stays",
+  "text": "In a hotel’s house book it says: “Breakfast until ten, on Sundays until eleven.” A guest asks on a Tuesday, and the assistant says: until eleven. The team looks at what it had in front of it: this very sentence, whole, in the first place. Of the last 20 wrong answers, 17 were like that.",
+  "choices": [
+    {
+      "id": "search-is-fine",
+      "text": "Work on the search would change nearly nothing here"
+    },
+    {
+      "id": "more-pieces",
+      "text": "With more pieces from the book, it would have got it right"
+    },
+    {
+      "id": "cut-differently",
+      "text": "The book has to be cut into other pieces"
+    }
+  ],
+  "key": {
+    "answer": "search-is-fine",
+    "why": "The right sentence was there, whole and in front. So it was found, and it was cut well. What went wrong is the reading, 17 times out of 20. Tell the model which day it is, have it name the sentence that it rests on, or try another one. More pieces would only give it more to overlook.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "ragas",
+        "for": "Three things can be looked at apart: were the right passages found, does the answer keep to them, and does it answer the question"
+      }
+    ]
+  }
+}

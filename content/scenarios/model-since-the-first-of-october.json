@@ -1,0 +1,36 @@
+{
+  "id": "model-since-the-first-of-october",
+  "card": "note",
+  "note": "how-a-language-model-answers",
+  "domain": "public",
+  "text": "Since 1 October a passport costs €48 instead of €41. That has been on the website of the office since the day before. The office’s assistant is a language model with a friendly instruction and nothing else. In the middle of October it still says €41, politely and without hesitation.",
+  "choices": [
+    {
+      "id": "send-the-price",
+      "text": "It will go on saying €41 until the right price is put in front of it"
+    },
+    {
+      "id": "finds-out-soon",
+      "text": "It will say €48 as soon as it has come across the new page"
+    },
+    {
+      "id": "should-hesitate",
+      "text": "It should at least have hesitated, so something is wrong with this model"
+    }
+  ],
+  "key": {
+    "answer": "send-the-price",
+    "why": "The model learned from texts that were written before some day. What has been put on a website since then doesn’t reach it, and it doesn’t go and look by itself. It doesn’t hesitate either: €41 was right for years. So a program has to send along what the office knows today, with each question that needs it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-glossary",
+        "for": "A model writes on from the text in front of it; that text is its working memory; it knows what it was trained on; and it isn’t fully repeatable, even at the setting for the least chance"
+      },
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+      }
+    ]
+  }
+}

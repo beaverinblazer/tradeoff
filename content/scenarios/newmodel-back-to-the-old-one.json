@@ -1,0 +1,36 @@
+{
+  "id": "newmodel-back-to-the-old-one",
+  "card": "note",
+  "note": "when-the-model-changes",
+  "domain": "platform",
+  "text": "On Monday a team changes to a new model and rewords the instructions until they suit it. On Wednesday they see that it gets one kind of question badly wrong. They go back to the old model, which had done well for a year. It now does worse than ever.",
+  "choices": [
+    {
+      "id": "both-go-back",
+      "text": "The old instructions have to come back together with the old model"
+    },
+    {
+      "id": "old-one-aged",
+      "text": "In the two days, the old model has got worse"
+    },
+    {
+      "id": "no-way-back",
+      "text": "With models of a provider there is no going back"
+    }
+  ],
+  "key": {
+    "answer": "both-go-back",
+    "why": "The old model has done well for a year with the old instructions. Now it reads those that were written for the other one. What suits one model may puzzle the next, in both directions. So a version is the two together, and the settings too: saved together, tested together, and brought back together.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "chatgpt-behavior-changing",
+        "for": "The same hosted model, asked under the same name in March and June 2023, behaved quite differently in some tasks"
+      },
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Keep cases that worked before, and run them on each change, so that you see what has got worse"
+      }
+    ]
+  }
+}

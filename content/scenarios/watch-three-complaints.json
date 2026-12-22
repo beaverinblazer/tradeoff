@@ -1,0 +1,36 @@
+{
+  "id": "watch-three-complaints",
+  "card": "note",
+  "note": "watching-an-ai-at-work",
+  "domain": "assistant",
+  "text": "The assistant of a shoe shop has given 20,000 answers this week. Three people have complained. “Three in 20,000,” says the team, and is pleased. Then somebody draws 200 answers by chance and reads them. 14 are wrong.",
+  "choices": [
+    {
+      "id": "fourteen-hundred",
+      "text": "About 1,400 people had a wrong answer, and hardly any of them said so"
+    },
+    {
+      "id": "bad-luck",
+      "text": "With so few complaints, the 14 must have been bad luck in the drawing"
+    },
+    {
+      "id": "three-and-fourteen",
+      "text": "17 wrong answers are known, which is less than one in a thousand"
+    }
+  ],
+  "key": {
+    "answer": "fourteen-hundred",
+    "why": "14 of 200 is 7 in a hundred, and 7 in a hundred of 20,000 is 1,400. It may be 900 or 2,200, for 200 isn’t many, but it isn’t three. Who complains to a shoe shop? They bought the wrong size, or they went to another shop. Complaints tell you that something is wrong. How much is wrong you only find out by looking.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Models can state false things with confidence; systems in use have to be watched, and there has to be a way to go on without them"
+      },
+      {
+        "source": "anthropic-agent-evals",
+        "for": "What users report is rare, and mostly about bad cases; read real runs yourself"
+      }
+    ]
+  }
+}

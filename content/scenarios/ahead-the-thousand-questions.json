@@ -1,0 +1,32 @@
+{
+  "id": "ahead-the-thousand-questions",
+  "card": "note",
+  "note": "predictions-ahead-or-on-request",
+  "domain": "documents",
+  "text": "People ask the helper of a program for shared documents 9,000 things a day, in their own words. The team has let a model answer the 1,000 most frequent questions beforehand, and somebody has read all the answers. That is enough for 5,400 of the 9,000. “Then we don’t need the model during the day any more,” says a colleague.",
+  "choices": [
+    {
+      "id": "still-needed",
+      "text": "For four questions in ten, the model still has to be there all day"
+    },
+    {
+      "id": "two-thousand",
+      "text": "With 2,000 answers instead of 1,000, all questions would have one"
+    },
+    {
+      "id": "not-worth-it",
+      "text": "As long as some have no answer, to write them beforehand is of no use"
+    }
+  ],
+  "key": {
+    "answer": "still-needed",
+    "why": "3,600 questions a day aren’t on the list, and people will always find new ones. The next 1,000 are asked less often than the first, so they help less. But the 5,400 are worth having: they come at once, cost nothing during the day, and somebody has read them. So both: first look at the list, and if there is nothing, ask the model.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-static-dynamic-inference",
+        "for": "Guesses made ahead are cheap and can be checked before anybody sees them, but there is none for what is new; guesses on request work for anything, and need a quick model and more watching"
+      }
+    ]
+  }
+}
