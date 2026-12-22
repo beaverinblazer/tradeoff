@@ -84,6 +84,16 @@ describe('a decision or note in practice', () => {
     expect(placeOf(after.does('a'), 'facts')).toEqual(before);
   });
 
+  it('that is a note counts from the first episode that showed it, not from one done since', () => {
+    const facts = deckWith({
+      notes: [{ id: 'facts', decisions: [] }],
+      scenarios: forks('facts', 4),
+      episodes: [episode('a', 2, 'facts'), episode('b', 5, 'facts')],
+    });
+    const one = new Learner(facts, DAY).does('a').on(day(3)).does('b');
+    expect(placeOf(one, 'facts')?.due).toBe(DAY);
+  });
+
   it('gets the new cards before any it has seen', () => {
     const cards = (count: number) =>
       deckWith({
@@ -182,6 +192,17 @@ describe('an AI session that joined the course late', () => {
     expect(one.plan.session).toBe(20);
     one.doesSession().on(day(3));
     expect(one.plan).toMatchObject({ session: undefined, episode: 'e14' });
+  });
+
+  it('is not what one put off in its time is: that comes back in a week, whatever was done since', () => {
+    const deck = deckWith({ episodes, sessions: [session(1, 'e1'), session(2, 'e2')] });
+    const one = new Learner(deck, DAY).does('e1').on(day(1)).putsOff(1).does('e2');
+    one
+      .on(day(4))
+      .doesSession()
+      .does('e3')
+      .on(day(1 + PUT_OFF_DAYS));
+    expect(one.plan.session).toBe(1);
   });
 
   it('does not hold up the final test for longer than itself', () => {

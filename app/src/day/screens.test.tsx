@@ -367,6 +367,23 @@ describe('the first day', () => {
     expect(part?.textContent).toContain('2 of 2 done, 1 once more, about 1 minute');
     expect(part?.classList.contains('done')).toBe(false);
   });
+
+  it('says only what comes once more when nothing else of the reviews was due', async () => {
+    const only = { ...content, scenarios: content.scenarios.filter((one) => one.card !== 'note') };
+    const on = (day: number) => new Date(2026, 11, day, 9);
+    const right = { topic: 13, part: 'review', result: 'right', confidence: 'medium' } as const;
+    let log = emptyHistory();
+    for (const id of ['fixture-lunch', 'fixture-weak-point']) log = recordEpisode(log, id, on(2));
+    for (const day of [2, 3, 6, 13]) {
+      log = recordAnswer(log, { ...right, scenario: `fixture-${day}`, card: 'price' }, on(day));
+    }
+    const messy = { ...right, scenario: 'fixture-messy', card: 'messy', result: 'wrong' } as const;
+    vi.setSystemTime(on(31));
+    await open('#/today', only);
+    await act(() => store.record(recordAnswer(log, messy, on(31))));
+    const reviews = [...document.querySelectorAll('.parts li')].map((one) => one.textContent);
+    expect(reviews[0]).toBe('Reviews1 once more, about 1 minute');
+  });
 });
 
 describe('a mock review', () => {
