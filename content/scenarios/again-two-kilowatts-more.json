@@ -1,0 +1,24 @@
+{
+  "id": "again-two-kilowatts-more",
+  "card": "shift",
+  "decision": 24,
+  "domain": "energy",
+  "text": "A company tells car chargers from afar how fast to charge: “Charge at 11 kilowatts.” If a charger doesn’t confirm within two seconds, it gets the same command again, at most three times. Often it was only the confirmation that got lost. One cable feeds the whole street.",
+  "option": "B",
+  "newFact": "To share out the cable, the commands now say: “Charge 2 kilowatts faster than now.”",
+  "key": {
+    "answer": "much-less",
+    "why": "“Charge at 11” can be said three times, and it stays 11. “2 faster” said three times is 6. The charger may have done it and only its confirmation got lost, and then the next try does it again. With a few hundred cars the street’s cable is soon too thin. So either the command names the speed again, or each command gets a number, so that the charger does it only once.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "Trying again is not safe where the call changes something, unless a repeated call has no further effect"
+      },
+      {
+        "source": "aws-distributed-challenges",
+        "for": "When a time limit passes, the caller can’t know whether the work was done"
+      }
+    ]
+  }
+}

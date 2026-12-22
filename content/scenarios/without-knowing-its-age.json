@@ -1,0 +1,48 @@
+{
+  "id": "without-knowing-its-age",
+  "card": "compare",
+  "decision": 25,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "In a shop a small screen says whether a customer’s bank transfer has arrived. When the bank can’t be reached, it shows what it last knew, and the time. On Friday it said “arrived, 9:10”. The clerk handed over a bicycle for €2,400. The bank had taken the transfer back at 9:30."
+    },
+    {
+      "domain": "community",
+      "text": "A club’s app says who may pick up which child after training. When the list can’t be loaded, the app shows yesterday’s, with yesterday’s date on it. On Tuesday morning a mother had crossed out a name. In the afternoon the trainer looked at the app and let the child go with that person."
+    }
+  ],
+  "choices": [
+    {
+      "id": "not-marked",
+      "text": "It doesn’t say anywhere that the answer is an old one"
+    },
+    {
+      "id": "changes-all-day",
+      "text": "Such an answer changes many times a day, so an old one is nearly always wrong"
+    },
+    {
+      "id": "acts-at-once",
+      "text": "Somebody acts on the answer straight away, and it can’t be taken back"
+    },
+    {
+      "id": "extra-part",
+      "text": "The part that is missing is only an extra, and could be left out"
+    }
+  ],
+  "key": {
+    "answer": "acts-at-once",
+    "why": "Both screens said how old the answer was, and nearly always it would still have been right. But the bicycle is gone, and so is the child. Where somebody acts on an answer and can’t undo it, one wrong answer weighs more than a hundred times “I don’t know, please ask”. So here a clear error is better, together with a way to find out: a call to the bank, or to the mother.",
+    "runs": ["acts-at-once", "acts-at-once", "acts-at-once"],
+    "sources": [
+      {
+        "source": "azure-circuit-breaker",
+        "for": "While a service is down, answer with an error, an older or default value, or another way, depending on the case"
+      },
+      {
+        "source": "aws-avoiding-fallback",
+        "for": "A path that is hardly ever used is untested, and often fails when it is needed; one that runs all the time is known"
+      }
+    ]
+  }
+}

@@ -1,0 +1,143 @@
+{
+  "number": 25,
+  "unit": 7,
+  "area": "failure-and-overload",
+  "question": "Something we depend on is down. What does the user get?",
+  "options": [
+    {
+      "id": "A",
+      "name": "A clear error",
+      "winsWhen": "A wrong or old answer would do harm, and what is missing is what people came for.",
+      "costs": "They can’t do what they came for, and some won’t come back.",
+      "givenAwayBy": [
+        "clear error",
+        "error message",
+        "error page",
+        "fail closed",
+        "say that it is down"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "The rest, without that part",
+      "winsWhen": "The missing part is an extra, and most people get what they came for without it.",
+      "costs": "Less sold or less useful while it lasts. And every part has to be built so that it can be missing.",
+      "givenAwayBy": [
+        "graceful degradation",
+        "degraded",
+        "leave it out",
+        "leave that part out",
+        "without that part"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Another path, or an older answer",
+      "winsWhen": "An answer that is a little old is nearly always right, or the other path is in use every day.",
+      "costs": "A second path to build, to pay for and to keep in use. And answers that are now and then wrong.",
+      "givenAwayBy": [
+        "fallback",
+        "failover",
+        "stale",
+        "older answer",
+        "default answer",
+        "another path",
+        "second provider"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What people see",
+      "values": {
+        "A": "That it doesn’t work, and what they can do",
+        "B": "Everything else",
+        "C": "Nearly the same as always"
+      }
+    },
+    {
+      "name": "What can go wrong",
+      "values": {
+        "A": "People leave",
+        "B": "Nobody notices that something is missing",
+        "C": "The answer is wrong, or the other path fails too"
+      }
+    },
+    {
+      "name": "Work beforehand",
+      "values": {
+        "A": "A little: short time limits and good words",
+        "B": "Each part must be able to be missing",
+        "C": "A second path, and proof every day that it works"
+      }
+    },
+    {
+      "name": "When the trouble is over",
+      "values": {
+        "A": "People have to come again",
+        "B": "The part is simply back",
+        "C": "What was done on the other path may have to be put in order"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What harm a wrong or an old answer does, compared with none.",
+    "Whether people get what they came for without the missing part.",
+    "How quickly the answer changes, and so how old it may be.",
+    "When the other path last carried real work, and how much of it."
+  ],
+  "whatFlips": [
+    "If the older answer begins to decide about money or health, a clear error may be better.",
+    "A path that hasn’t been used for months is no path. Use it every day, or don’t count on it.",
+    "When people come for the very part that is missing, the page without it is only an error that doesn’t say so."
+  ],
+  "confusedWith": [
+    {
+      "decision": 24,
+      "why": "That one is about whether to go on trying. This one is about what people see once we have stopped."
+    }
+  ],
+  "contested": {
+    "why": "One side avoids a second path: it is hardly ever tested, runs only in the worst hour, and has made outages larger. They put the work into the first path. The other side gives an older or a simpler answer while a service is down, because most people are better served by it than by an error. Both accept it more easily if the other path is in use every day. In the cards one fact settles it each time: how often an old answer is wrong, or when the path was last used. The dispute is about the days on which nobody knows that."
+  },
+  "keepInMind": [
+    "Say what is missing, or how old the answer is. People can allow for what they know.",
+    "A circuit breaker goes with all three: after many failures it stops calling the other side for a while. It doesn’t say what people see meanwhile.",
+    "What only runs when something is broken is usually broken too.",
+    "Try it out: switch the other service off on a quiet morning, and look at the page."
+  ],
+  "lens": {
+    "questions": [
+      "What does the page look like when this one is down? Who has seen it?",
+      "What would somebody do with an old answer, and what if it is wrong?",
+      "When did the other path last carry real work?",
+      "How do we learn that people are getting the lesser version?"
+    ],
+    "warningSigns": [
+      "A white page because of an extra that hardly anybody looks at.",
+      "“If that is down, we just take the old system.”",
+      "An old answer that looks like a new one.",
+      "A second path that is also needed by everything else, such as the main database."
+    ],
+    "strongAnswer": "“If the suggestions are missing, the page comes without them. If the menu is missing, we show the last one and say from when it is, because menus change once a day. If paying is down, we say so before anybody has typed in a card. We switch each of them off once a month and look.”"
+  },
+  "sources": [
+    {
+      "source": "aws-graceful-degradation",
+      "for": "Show the rest when one part is missing, or an older answer, and say so; keep such paths simple and tested"
+    },
+    {
+      "source": "aws-avoiding-fallback",
+      "for": "Second paths are hard to test, run only in the worst moment and can make an outage larger; if there are two paths, use both all the time"
+    },
+    {
+      "source": "azure-circuit-breaker",
+      "for": "While a service is down, answer with an error, a default value or another way, and test now and then whether it is back"
+    },
+    {
+      "source": "sre-cascading-failures",
+      "for": "A path that is never used is one that often doesn’t work; lesser answers must be kept simple"
+    }
+  ],
+  "ddia": [9]
+}

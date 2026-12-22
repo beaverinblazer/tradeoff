@@ -1,0 +1,48 @@
+{
+  "id": "again-on-the-minute",
+  "card": "compare",
+  "decision": 24,
+  "cases": [
+    {
+      "domain": "stays",
+      "text": "A site for holiday homes restarts its price service at nine. 30,000 open pages get no answer, wait exactly ten seconds and ask again. The service comes up, gets 30,000 questions in one second and falls over. Ten seconds after that, the same thing happens. After five tries a page gives up."
+    },
+    {
+      "domain": "clinics",
+      "text": "In a hospital a cable is pulled out and plugged in again. 900 bedside monitors lose their connection at that moment. Each one tries again once a minute, and never stops. The server can connect 100 of them in a second. It fell over at 9:01, 9:02 and 9:03, and between those times it had nothing to do."
+    }
+  ],
+  "choices": [
+    {
+      "id": "all-at-once",
+      "text": "They all wait equally long, so they come back all together"
+    },
+    {
+      "id": "never-stops",
+      "text": "Nobody has told them to stop trying at some point"
+    },
+    {
+      "id": "too-small",
+      "text": "The server is too small for the number of devices it has to serve"
+    },
+    {
+      "id": "nothing-told",
+      "text": "They can’t know whether their first question was answered or not"
+    }
+  ],
+  "key": {
+    "answer": "all-at-once",
+    "why": "In both cases everybody was cut off in the same moment and then waited for the same time. So they form a wave that comes back again and again, and in between the server is bored. 900 monitors over a minute are 15 a second, and it can do 100. A pause of random length takes the wave apart. A limit on the tries doesn’t: the pages have one, and it didn’t help.",
+    "runs": ["all-at-once", "all-at-once", "all-at-once"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "If all callers wait equally long, their tries come together again; chance in the waits spreads them out"
+      },
+      {
+        "source": "sre-cascading-failures",
+        "for": "Waits before a new try should grow and differ by chance, or the tries come in waves"
+      }
+    ]
+  }
+}
