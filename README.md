@@ -47,6 +47,10 @@ screens are in `app/src/`, its design tokens (light and dark) in `app/src/tokens
 scheduler, pure functions with no screen or storage, in `app/src/schedule/`. Everything in
 `app/public/` is copied into the build as it is.
 
+`app/src/diagram/` draws a diagram from its content at a step. With `./tradeoff dev` running,
+<http://localhost:5173/preview/diagram.html> shows made-up ones to try; `app/preview/` is not in the
+build.
+
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.
 

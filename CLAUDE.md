@@ -13,9 +13,9 @@ in one go, so everything ships finished: content, tests, docs.
 - `docs/course-map.md`: the decisions the course teaches, by number, and the 5 controls it keeps for
   the closing unit.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
-  test page, served as it is); `app/src/schedule/` decides what comes back when, as pure functions.
-  `tools/`: the deploy script, the site check and their tests.
-  `mise.toml` and `./tradeoff`: every command.
+  test page, served as it is; `app/preview/` has made-up examples for the dev server, not built);
+  `app/src/schedule/` decides what comes back when, as pure functions. `tools/`: the deploy script,
+  the site check and their tests. `mise.toml` and `./tradeoff`: every command.
 
 ## Hard rules
 - No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at

@@ -27,6 +27,32 @@ describe('design tokens', () => {
   });
 });
 
+/** How well a colour stands out on another, as WCAG counts it. */
+const contrast = (one: string, other: string) => {
+  const light = (hex: string) =>
+    [0.2126, 0.7152, 0.0722].reduce((sum, share, i) => {
+      const part = parseInt(hex.slice(1 + 2 * i, 3 + 2 * i), 16) / 255;
+      return sum + share * (part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4);
+    }, 0.05);
+  const [a, b] = [light(one), light(other)];
+  return Math.max(a, b) / Math.min(a, b);
+};
+
+describe('contrast', () => {
+  it.each([
+    ['light', light],
+    ['dark', dark],
+  ])('text and marks can be read on every background, in %s', (_, block) => {
+    const colour = (name: string) => new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(block)?.[1] ?? '';
+    for (const name of ['text', 'muted', 'accent', 'right', 'wrong']) {
+      for (const under of ['bg', 'surface']) {
+        const on = `${name} on ${under}`;
+        expect(contrast(colour(name), colour(under)), on).toBeGreaterThanOrEqual(4.5);
+      }
+    }
+  });
+});
+
 describe('focus', () => {
   it('a focused link has a visible ring drawn inside it, so no edge cuts it off', () => {
     expect(app).toMatch(/a:focus-visible \{[^}]*outline: 2px solid var\(--accent\)/);
