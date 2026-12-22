@@ -1,0 +1,518 @@
+{
+  "id": "north-and-south",
+  "title": "North and south",
+  "boxes": [
+    {
+      "id": "north",
+      "label": "North",
+      "kind": "service",
+      "column": 0,
+      "row": 0,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "south",
+      "label": "South",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "db-north",
+      "label": "Data north",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "db-south",
+      "label": "Data south",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "vouchers-north",
+      "label": "Vouchers north",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "vouchers-south",
+      "label": "Vouchers south",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "guest",
+      "label": "Voucher, used twice",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "order-service",
+      "label": "Order service",
+      "kind": "service",
+      "column": 0,
+      "row": 0,
+      "from": 3,
+      "until": 4
+    },
+    {
+      "id": "orders",
+      "label": "Orders",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "copy",
+      "label": "Copy next door",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "my-orders",
+      "label": "My orders",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "photo",
+      "label": "Photo",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "ratings",
+      "label": "Ratings",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "portions",
+      "label": "Portions left",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "wish",
+      "label": "Customer’s note",
+      "kind": "client",
+      "column": 2,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "phone-one",
+      "label": "Phone 1",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 6,
+      "until": 7
+    },
+    {
+      "id": "phone-two",
+      "label": "Phone 2",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 6,
+      "until": 7
+    },
+    {
+      "id": "basket",
+      "label": "Basket",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 6,
+      "until": 7
+    },
+    {
+      "id": "courier",
+      "label": "Courier’s phone",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "position",
+      "label": "Position",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "map",
+      "label": "Map",
+      "kind": "client",
+      "column": 2,
+      "row": 2,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "leader",
+      "label": "Leader",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "next-door",
+      "label": "Copy next door",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "far-copy",
+      "label": "Copy south",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "switch",
+      "label": "Switch",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "on-duty",
+      "label": "Person on duty",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "orders-in",
+      "label": "Order service",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 9
+    },
+    {
+      "id": "house-one",
+      "label": "House 1",
+      "kind": "store",
+      "column": 0,
+      "row": 1,
+      "from": 9
+    },
+    {
+      "id": "house-two",
+      "label": "House 2: leader",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 9
+    },
+    {
+      "id": "house-three",
+      "label": "House 3",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 9
+    },
+    {
+      "id": "far-south",
+      "label": "Copy south",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 9
+    }
+  ],
+  "arrows": [
+    {
+      "id": "north-writes",
+      "start": "north",
+      "end": "db-north",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "south-reads",
+      "start": "south",
+      "end": "db-south",
+      "label": "reads",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "south-writes",
+      "start": "south",
+      "end": "db-north",
+      "label": "writes",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "data-follows",
+      "start": "db-north",
+      "end": "db-south",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "guest-north",
+      "start": "guest",
+      "end": "north",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "guest-south",
+      "start": "guest",
+      "end": "south",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "north-vouchers",
+      "start": "north",
+      "end": "vouchers-north",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "south-vouchers",
+      "start": "south",
+      "end": "vouchers-south",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "lists-follow",
+      "start": "vouchers-north",
+      "end": "vouchers-south",
+      "label": "a second",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "lists-back",
+      "start": "vouchers-south",
+      "end": "vouchers-north",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "service-orders",
+      "start": "order-service",
+      "end": "orders",
+      "kind": "waits",
+      "from": 3,
+      "until": 4
+    },
+    {
+      "id": "orders-copy",
+      "start": "orders",
+      "end": "copy",
+      "label": "a second",
+      "kind": "does-not-wait",
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "page-copy",
+      "start": "my-orders",
+      "end": "copy",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "photo-copy",
+      "start": "copy",
+      "end": "photo",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "ratings-copy",
+      "start": "copy",
+      "end": "ratings",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "portions-copy",
+      "start": "copy",
+      "end": "portions",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "wish-copy",
+      "start": "copy",
+      "end": "wish",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "one-basket",
+      "start": "phone-one",
+      "end": "basket",
+      "label": "curry",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 7
+    },
+    {
+      "id": "two-basket",
+      "start": "phone-two",
+      "end": "basket",
+      "label": "cake",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 7
+    },
+    {
+      "id": "courier-position",
+      "start": "courier",
+      "end": "position",
+      "kind": "does-not-wait",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "position-map",
+      "start": "position",
+      "end": "map",
+      "kind": "does-not-wait",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "leader-next",
+      "start": "leader",
+      "end": "next-door",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "next-far",
+      "start": "next-door",
+      "end": "far-copy",
+      "label": "seconds",
+      "kind": "does-not-wait",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "duty-switch",
+      "start": "on-duty",
+      "end": "switch",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "switch-far",
+      "start": "switch",
+      "end": "far-copy",
+      "kind": "waits",
+      "from": 8,
+      "until": 8
+    },
+    {
+      "id": "orders-leader",
+      "start": "orders-in",
+      "end": "house-two",
+      "kind": "waits",
+      "from": 9
+    },
+    {
+      "id": "two-one",
+      "start": "house-two",
+      "end": "house-one",
+      "kind": "waits",
+      "from": 9
+    },
+    {
+      "id": "two-three",
+      "start": "house-two",
+      "end": "house-three",
+      "kind": "waits",
+      "from": 9
+    },
+    {
+      "id": "two-south",
+      "start": "house-two",
+      "end": "far-south",
+      "label": "seconds",
+      "kind": "does-not-wait",
+      "from": 9
+    }
+  ]
+}

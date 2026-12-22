@@ -1,0 +1,36 @@
+{
+  "id": "assume-within-a-second",
+  "card": "note",
+  "note": "what-we-assume",
+  "domain": "energy",
+  "text": "Two pumps share a pipe, and only one may run. The program of pump A tells pump B every half second: “I’m running.” If B hears nothing for a second, it starts. That is safe, says the plan, because a message never takes longer than a tenth of a second. One night a line is overloaded, and messages take three seconds.",
+  "choices": [
+    {
+      "id": "b-waits",
+      "text": "B starts three seconds late, and nothing worse happens"
+    },
+    {
+      "id": "both-run",
+      "text": "Both pumps run, although neither of them is broken"
+    },
+    {
+      "id": "both-stop",
+      "text": "Both pumps stop, because neither hears the other"
+    },
+    {
+      "id": "a-stops",
+      "text": "A stops, because it hears no answer from B"
+    }
+  ],
+  "key": {
+    "answer": "both-run",
+    "why": "For B, silence for a second means: A is off. That is right only as long as the assumption about the line is. Now A is running, its messages are on the way, and B starts. So this design doesn’t get slow on a bad night, it gets wrong. Better: A must stop by itself if it can’t be sure that B hears it.",
+    "runs": ["both-run", "both-run", "both-run"],
+    "sources": [
+      {
+        "source": "failure-detectors",
+        "for": "Over a line without a time limit, a machine that has crashed can’t be told from one that is only very slow"
+      }
+    ]
+  }
+}

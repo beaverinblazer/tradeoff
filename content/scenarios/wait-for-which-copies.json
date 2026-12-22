@@ -1,0 +1,53 @@
+{
+  "id": "wait-for-which-copies",
+  "card": "ask",
+  "decision": 17,
+  "domain": "energy",
+  "text": "“Our database says ‘Saved’ as soon as it has written something down itself,” says a team that looks after car chargers. “Should it wait for the copies first?” You may ask two questions.",
+  "questions": [
+    {
+      "id": "last-second",
+      "text": "What does it cost if the last second of saved things is gone?",
+      "worth": 3,
+      "why": "If it is where a car stands, nothing. If it is a payment, that alone may be enough to wait."
+    },
+    {
+      "id": "trip-to-copy",
+      "text": "How long does the trip to the nearest copy and back take?",
+      "worth": 3,
+      "why": "A millisecond is hardly felt. At 150, every page with ten writes becomes slow."
+    },
+    {
+      "id": "how-many-copies",
+      "text": "How many copies are there?",
+      "worth": 1,
+      "why": "It matters later, when you ask what happens if one of them is down."
+    },
+    {
+      "id": "how-much-data",
+      "text": "How many gigabytes are in it?",
+      "worth": 0,
+      "why": "A write waits for itself, not for what is already there."
+    },
+    {
+      "id": "how-old-machine",
+      "text": "How old is the main machine?",
+      "worth": 0,
+      "why": "A new one can die as well."
+    }
+  ],
+  "key": {
+    "why": "On one side stands what a crash would take, on the other what the waiting takes every day. The team has said nothing about either. With both answers it is a small sum.",
+    "runs": [
+      ["last-second", "trip-to-copy"],
+      ["trip-to-copy", "last-second"],
+      ["last-second", "trip-to-copy"]
+    ],
+    "sources": [
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

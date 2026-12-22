@@ -1,0 +1,22 @@
+{
+  "id": "a-small-careful-store",
+  "area": "correctness-and-agreement",
+  "title": "A small, careful store",
+  "text": "Stores such as etcd or ZooKeeper keep a few small things, and they are very careful with them: who leads, where a service can be found, which settings count. Each change is confirmed by a majority, and all see the changes in the same order.\nThat makes them slow and small. The makers of etcd suggest it for a few gigabytes at most. So orders, photos and readings belong elsewhere. And think of the day on which this store itself is gone. Services that remember its last answer can go on for a while without it.",
+  "decisions": [29, 30],
+  "sources": [
+    {
+      "source": "etcd-why",
+      "for": "Made for a few gigabytes that many machines must agree on, not for a program’s data"
+    },
+    {
+      "source": "etcd-limits",
+      "for": "How large one entry and the whole store may be"
+    },
+    {
+      "source": "chubby-paper",
+      "for": "A small store of five machines, used for choosing a leader and for names"
+    }
+  ],
+  "ddia": [10]
+}

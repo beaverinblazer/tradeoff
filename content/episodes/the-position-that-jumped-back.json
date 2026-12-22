@@ -1,0 +1,43 @@
+{
+  "id": "the-position-that-jumped-back",
+  "unit": 12,
+  "place": 7,
+  "title": "The position that jumped back",
+  "story": "A courier in Pretoria rides across a bridge. On the customer’s map the dot is over the bridge, then back on the other bank, and then over the bridge again. “Has my curry changed its mind?” writes the customer.\n\nTwo positions had taken different ways to us, and the older one came in later. That was easy to put right. Only this one phone writes the position, and it puts its own time on each. So now an older one no longer replaces a newer one. “And the phone’s clock is always right?” asks Liis. Marek says that a clock can only go forward. Liis says nothing and looks for a report from 2017.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Cloudflare, 1 January 2017. Exactly at midnight, some lookups of names begin to fail, at the worst about one in 500. Only a few machines in its 102 data centres are affected, although the same program runs everywhere. It asks one of several helpers, preferably one that usually answers fast, and for that it measures how long each answer takes. Normally that is a few milliseconds. The machines that fail report an error: a number was below zero, and that can’t be.",
+    "choices": [
+      {
+        "id": "the-new-year",
+        "text": "The program couldn’t deal with the date of the new year, and worked out a wrong one"
+      },
+      {
+        "id": "an-extra-second",
+        "text": "An extra second was put into the clocks, and an answer seemed to come before its question"
+      },
+      {
+        "id": "too-many-people",
+        "text": "So many people were online at midnight that the busiest machines had no memory left"
+      },
+      {
+        "id": "a-slow-helper",
+        "text": "A helper had become so slow that its time no longer fitted into the number"
+      }
+    ],
+    "key": {
+      "answer": "an-extra-second",
+      "why": "That night all clocks got an extra second, so that they stay in step with the earth. On these machines it looked as if the time had gone back by one. If a question was sent just before and the answer came just after, it had taken “less than no time”. The program had never expected that. It passed the number on to a function that stops when it gets one below zero. It happened only where a measurement fell into that moment, so only a few machines were hit. The new year began on all of them. And a crowd or a slow helper makes times longer, not negative. The repair was to forget such a measurement."
+    },
+    "postmortem": "cloudflare-2017"
+  },
+  "ladder": {
+    "decision": 28,
+    "steps": [4, 5]
+  },
+  "notes": ["two-kinds-of-clock", "machines-that-lie"]
+}

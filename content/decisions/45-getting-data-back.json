@@ -103,6 +103,12 @@
     "If mistakes are often noticed only days later, the log has to be kept for that long.",
     "If one account can delete everything, or criminals may get in, either of them needs a copy out of reach."
   ],
+  "confusedWith": [
+    {
+      "decision": 17,
+      "why": "A copy that follows at once protects you from a dead machine. A wrong command it follows just as quickly."
+    }
+  ],
   "keepInMind": [
     "A second live copy is not a backup. It repeats a wrong command within seconds.",
     "Going back in time takes back everything since then, the good changes too.",

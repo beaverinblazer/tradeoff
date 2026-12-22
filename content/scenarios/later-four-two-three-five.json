@@ -1,0 +1,36 @@
+{
+  "id": "later-four-two-three-five",
+  "card": "note",
+  "note": "later-or-at-the-same-time",
+  "domain": "energy",
+  "text": "Two control rooms change the plan for a dam. Each counts its own changes, and each plan carries both numbers. Plan A carries: river 4, valley 2. Plan B carries: river 3, valley 5.",
+  "choices": [
+    {
+      "id": "b-is-newer",
+      "text": "B is the newer one, for eight changes are more than six"
+    },
+    {
+      "id": "a-is-newer",
+      "text": "A is the newer one, because the river counts first"
+    },
+    {
+      "id": "cannot-be",
+      "text": "That can’t be, for one of the two must have the higher numbers"
+    },
+    {
+      "id": "each-has-more",
+      "text": "Each has seen something that the other lacks"
+    }
+  ],
+  "key": {
+    "answer": "each-has-more",
+    "why": "A knows a fourth change from the river, and B doesn’t. B knows three changes from the valley that A lacks. So neither contains the other, and someone has to join them. The sum says nothing: with river 4 and valley 5, B would have been the newer one, and not because nine is more than six.",
+    "runs": ["each-has-more", "each-has-more", "each-has-more"],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+      }
+    ]
+  }
+}

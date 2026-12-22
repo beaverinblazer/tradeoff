@@ -1,0 +1,54 @@
+{
+  "id": "a-minute-at-most",
+  "unit": 12,
+  "place": 9,
+  "title": "A minute at most",
+  "story": "Marek didn’t press. It was the cable, and nothing was lost. But it took eleven minutes to be sure, and on a Friday evening eleven minutes are a lot of dinners.\n\nSince then the northern orders have been in three buildings, a few kilometres apart. An order counts as soon as two of the three have it. One of them leads. If that one dies, orders may stop for a minute at most: so it says in the paper that we have all signed. The far copy in the south stays, and the button stays with it.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 9
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "In the north, who should decide that the leader is dead?",
+    "choices": [
+      {
+        "id": "louder-phone",
+        "text": "The person on duty, with a louder phone and written steps"
+      },
+      {
+        "id": "watching-program",
+        "text": "A program on a machine of its own that asks the leader every second"
+      },
+      {
+        "id": "three-by-vote",
+        "text": "The three machines, by a vote"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "minute-and-cut-off",
+        "text": "A minute is too short for a person, and a single watcher can be cut off itself"
+      },
+      {
+        "id": "has-judged-well",
+        "text": "Whoever was on duty last time waited, and was right"
+      },
+      {
+        "id": "quick-and-simple",
+        "text": "What one program decides is decided within seconds, and nobody else has to agree with it"
+      }
+    ],
+    "key": {
+      "answer": "three-by-vote",
+      "reason": "minute-and-cut-off",
+      "why": "A minute is over before a person has found their glasses. A program is quick enough. But if the cable to its machine is cut, it takes a healthy leader for dead, and then two of them lead. With three voters, whoever is cut off is alone and can’t decide anything. And the one that is chosen has every order that counted, because two of three had it. That is why this is right here, and wouldn’t have been last week, when the only copy that could be reached was seconds behind. For the south, somebody still has to press.",
+      "runs": ["three-by-vote", "three-by-vote", "three-by-vote"]
+    }
+  },
+  "ladder": {
+    "decision": 30,
+    "steps": [3, 4]
+  },
+  "notes": ["one-problem-in-many-dresses", "a-small-careful-store"]
+}

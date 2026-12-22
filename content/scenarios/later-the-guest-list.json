@@ -1,0 +1,36 @@
+{
+  "id": "later-the-guest-list",
+  "card": "note",
+  "note": "later-or-at-the-same-time",
+  "domain": "community",
+  "text": "A club’s guest list is changed on three phones. The first version was made from nothing, the second from the first, and the third from the second. They travel different ways, so your phone gets the third one first. A minute later the second one arrives, and then the first.",
+  "choices": [
+    {
+      "id": "ask-the-club",
+      "text": "Your phone has three versions, and someone from the club must choose"
+    },
+    {
+      "id": "takes-last",
+      "text": "Your phone should now show the first one, since it came in last"
+    },
+    {
+      "id": "ignores-both",
+      "text": "Your phone can throw away the two that came late"
+    },
+    {
+      "id": "joins-them",
+      "text": "Your phone should join all three, so that no guest gets lost"
+    }
+  ],
+  "key": {
+    "answer": "ignores-both",
+    "why": "The third was made from the second, and that from the first. So everything that was meant to stay is in the third one already. If your phone joined them all, guests would be back who had been crossed out on purpose. In which order they arrive says something about the way, and nothing about the versions.",
+    "runs": ["ignores-both", "ignores-both", "ignores-both"],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+      }
+    ]
+  }
+}

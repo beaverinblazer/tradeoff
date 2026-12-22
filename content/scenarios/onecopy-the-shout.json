@@ -1,0 +1,36 @@
+{
+  "id": "onecopy-the-shout",
+  "card": "note",
+  "note": "as-if-there-were-one-copy",
+  "domain": "events",
+  "text": "Two friends follow the same match on their phones. One reads “2:1” and shouts. The other one loads the page again after that, and reads “1:1”. Half a minute later it says 2:1 there as well. The makers of the app have promised that all scores behave as if there were only one copy.",
+  "choices": [
+    {
+      "id": "kept",
+      "text": "They have kept it, for in the end both see the same score"
+    },
+    {
+      "id": "broken",
+      "text": "They have broken it, though each phone alone showed nothing strange"
+    },
+    {
+      "id": "own-only",
+      "text": "They would have broken it only if the same phone had gone back to 1:1"
+    },
+    {
+      "id": "too-fast",
+      "text": "They have kept it, because the goal was only seconds ago"
+    }
+  ],
+  "key": {
+    "answer": "broken",
+    "why": "After one of them has seen the new score, nobody who looks later may see the old one. The second friend looked later. That each phone sees the same in the end is a much weaker promise. Whether it matters for a match is another question. Without the shout, nobody would have noticed.",
+    "runs": ["broken", "broken", "broken"],
+    "sources": [
+      {
+        "source": "etcd-guarantees",
+        "for": "What it means that a read always gives the newest confirmed value, and that this costs a round of asking"
+      }
+    ]
+  }
+}

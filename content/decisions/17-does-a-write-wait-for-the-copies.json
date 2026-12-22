@@ -1,0 +1,146 @@
+{
+  "number": 17,
+  "unit": 12,
+  "area": "copies-and-splitting",
+  "question": "Does a write wait until the copies have it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Don’t wait for any copy (asynchronous)",
+      "winsWhen": "Losing the last moments of writes is acceptable, and waiting would cost more than that.",
+      "costs": "If the leader dies, the last writes are gone, although somebody has read “Saved”.",
+      "givenAwayBy": ["asynchronous", "async", "asynchronously", "eventual", "fire and forget"]
+    },
+    {
+      "id": "B",
+      "name": "Wait for one copy nearby (synchronous)",
+      "winsWhen": "What was confirmed must survive the loss of a machine, and a copy stands close by.",
+      "costs": "Each write takes a little longer, and none gets through while that copy is down.",
+      "givenAwayBy": ["synchronous", "sync", "synchronously", "wait for one", "2-safe"]
+    },
+    {
+      "id": "C",
+      "name": "Wait for most of the machines (majority)",
+      "winsWhen": "What was confirmed must survive, and one slow or dead copy must not stop the writing.",
+      "costs": "A third machine to pay for, and each write takes as long as the second quickest of the three.",
+      "givenAwayBy": [
+        "majority",
+        "quorum",
+        "two of three",
+        "two of the three",
+        "most of the machines",
+        "Raft",
+        "Paxos",
+        "consensus"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "The leader’s machine burns",
+      "values": {
+        "A": "The last writes are gone",
+        "B": "Nothing confirmed is gone",
+        "C": "Nothing confirmed is gone"
+      }
+    },
+    {
+      "name": "A copy stands still",
+      "values": {
+        "A": "Nobody notices",
+        "B": "Writing stops",
+        "C": "Writing goes on"
+      }
+    },
+    {
+      "name": "Time for each write",
+      "values": {
+        "A": "The leader’s own",
+        "B": "The trip to the copy on top",
+        "C": "The trip to the quicker of two copies on top"
+      }
+    },
+    {
+      "name": "Machines you need",
+      "values": {
+        "A": "Two",
+        "B": "Two",
+        "C": "Three or more"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The leader dies with a full pipe",
+        "B": "The copy is restarted at the peak",
+        "C": "Two of three are gone"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does it cost if the last second of confirmed writes is gone?",
+    "How long is the trip to the nearest copy and back?",
+    "May writing stop while a copy is down?",
+    "Does somebody else still have the data after we have said yes?"
+  ],
+  "whatFlips": [
+    "Money or signatures move “don’t wait” to waiting for a copy.",
+    "A copy on another continent moves waiting back to “don’t wait”.",
+    "A copy that has stopped the writing twice moves “wait for one” to a majority.",
+    "Senders who keep what they sent and try again make “don’t wait” harmless."
+  ],
+  "confusedWith": [
+    {
+      "decision": 16,
+      "why": "That one asks where a write may go. This one asks when it counts."
+    },
+    {
+      "decision": 18,
+      "why": "That one is about what readers see while a copy is behind. Even a write that has waited may not show yet on the copy."
+    },
+    {
+      "decision": 30,
+      "why": "What you choose here decides how much is missing when a copy takes over."
+    },
+    {
+      "decision": 45,
+      "why": "A copy follows every mistake within a moment. It is no backup."
+    }
+  ],
+  "keepInMind": [
+    "It needn’t be one answer for the whole database. In PostgreSQL each transaction can choose.",
+    "Two copies in one building go under water together. Ask what one accident can take.",
+    "A row stays busy until its write is done. A long wait makes the busiest row the limit.",
+    "“It has never happened” is what everybody says before the first time. Work out what it would cost."
+  ],
+  "lens": {
+    "questions": [
+      "The leader’s machine is gone this second. What did we confirm that nobody has?",
+      "What happens to writes while the copy is down?",
+      "How long is the trip to the copy, and how many trips does one order make?",
+      "Which machines would one fire take?"
+    ],
+    "warningSigns": [
+      "“We have a replica, so we can’t lose anything.”",
+      "Every write waits for a copy, and there is only one.",
+      "A copy on another continent, and each page makes ten writes that wait for it.",
+      "Likes and payments are protected in the same way."
+    ],
+    "strongAnswer": "“A paid order counts when two of three buildings have it. That costs us a millisecond, and one building may be gone. Which dishes somebody has looked at doesn’t wait at all: if the leader dies, we lose a second of it, and nobody will ever know.”"
+  },
+  "sources": [
+    {
+      "source": "postgres-warm-standby",
+      "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+    },
+    {
+      "source": "raft-paper",
+      "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+    },
+    {
+      "source": "github-2018",
+      "for": "After 43 seconds without a line, both sites held writes that the other lacked, and putting that right took a day"
+    }
+  ],
+  "ddia": [6]
+}

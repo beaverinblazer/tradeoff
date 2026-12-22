@@ -1,0 +1,40 @@
+{
+  "id": "clocks-until-ten-o-clock",
+  "card": "note",
+  "note": "two-kinds-of-clock",
+  "domain": "clinics",
+  "text": "A machine in a laboratory shakes a sample for 30 seconds. Its program looks at the time of day, adds 30 seconds, and shakes until that time has come. After 10 seconds, the clock is set right: it was two minutes fast.",
+  "choices": [
+    {
+      "id": "thirty",
+      "text": "It shakes for 30 seconds, for the time to stop was fixed before"
+    },
+    {
+      "id": "two-and-a-half",
+      "text": "It shakes for two and a half minutes"
+    },
+    {
+      "id": "ten",
+      "text": "It stops at once, because the time to stop has gone by"
+    },
+    {
+      "id": "twenty-more",
+      "text": "It shakes for 40 seconds, because it starts counting again"
+    }
+  ],
+  "key": {
+    "answer": "two-and-a-half",
+    "why": "The time to stop lies 20 seconds ahead. Then the clock goes back by two minutes, so it is now two minutes and 20 seconds ahead. With the 10 seconds from before, that makes 150. If the clock had been slow, the machine would have stopped at once. A clock that only counts how long it has been running doesn’t notice any of this.",
+    "runs": ["two-and-a-half", "two-and-a-half", "two-and-a-half"],
+    "sources": [
+      {
+        "source": "linux-clock-gettime",
+        "for": "One clock tells the time and can be set; the other only goes forward, and doesn’t count while the machine sleeps"
+      },
+      {
+        "source": "cloudflare-2017",
+        "for": "A program took for granted that time never goes back, and one night it did"
+      }
+    ]
+  }
+}

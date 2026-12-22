@@ -1,0 +1,43 @@
+{
+  "id": "forty-three-seconds",
+  "unit": 12,
+  "place": 8,
+  "title": "Forty-three seconds",
+  "story": "At 04:00 the leader of the northern orders stops answering. So does its copy in the next building. Later we’ll hear about a digger that has found the cable to both of them. At four in the morning, all we know is that it is quiet.\n\nThere is one more copy. It is in the south, some seconds behind, and a button makes it the leader. Marek is on duty, with a finger over the button. “If they’re dead, I press,” says Marek. “If they’re alive, I mustn’t.” Nobody in the room can say which it is. Liis tells a story about forty-three seconds.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "GitHub, October 2018. During work on a line, the main data centre on the east coast of the USA is cut off from the rest. After 43 seconds the line is back. The work wasn’t on the databases. But for more than 24 hours, people see old data and pages that don’t fit together. All writes now go to the west coast, though they had always gone to the east. The engineers find that out only when they look, minutes later. To simply go back to the east, they say, would no longer be safe.",
+    "choices": [
+      {
+        "id": "piled-up",
+        "text": "In the 43 seconds so many writes had piled up that the databases needed a day to catch up"
+      },
+      {
+        "id": "by-hand",
+        "text": "An engineer on duty had moved everything to the west coast by hand, in a hurry"
+      },
+      {
+        "id": "program-switched",
+        "text": "A program had made the copies in the west the leaders, though they lacked the last writes"
+      },
+      {
+        "id": "east-broken",
+        "text": "The cut had damaged the databases in the east, so that they had to be left behind"
+      }
+    ],
+    "key": {
+      "answer": "program-switched",
+      "why": "The program that watches the leaders runs in several places, and those that still heard each other were a majority. They voted, quite correctly: the east is gone, the west takes over. But the west was some seconds behind. The east had writes that the west had never seen, and as soon as the line was back, the west took new ones. Then each side had something that the other lacked, so neither could simply follow the other. GitHub chose to lose nothing and to be slow for a day: it brought back backups and let the copies catch up. Afterwards it forbade its program to go from one coast to the other by itself. The vote was right, and the copy was behind."
+    },
+    "postmortem": "github-2018"
+  },
+  "ladder": {
+    "decision": 30,
+    "steps": [1, 2]
+  },
+  "notes": ["a-program-that-stops", "what-we-assume"]
+}

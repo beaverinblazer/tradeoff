@@ -1,0 +1,36 @@
+{
+  "id": "dress-three-counters",
+  "card": "note",
+  "note": "one-problem-in-many-dresses",
+  "domain": "video",
+  "text": "A video site counts how often a film was watched, in three cities. Each city adds one to a number of its own. Whoever wants to know the total adds up the three. A colleague who has just read about voting says: “Three machines and one number: they have to agree on it. We need a vote for every view.”",
+  "choices": [
+    {
+      "id": "needs-vote",
+      "text": "The colleague is right, or the three numbers will differ"
+    },
+    {
+      "id": "no-vote",
+      "text": "No vote is needed"
+    },
+    {
+      "id": "one-city",
+      "text": "One city should count for all, for otherwise views get lost"
+    },
+    {
+      "id": "vote-per-hour",
+      "text": "A vote is needed once an hour, when the numbers are added up"
+    }
+  ],
+  "key": {
+    "answer": "no-vote",
+    "why": "The three numbers do differ, and they may. No view in Porto can make one in Gdansk wrong. In whichever order you add them up, the total is the same. A vote is needed where one answer rules out another: one berth, one leader, one name. A sum rules out nothing.",
+    "runs": ["no-vote", "no-vote", "no-vote"],
+    "sources": [
+      {
+        "source": "coordination-avoidance",
+        "for": "Which rules need the copies to talk to each other first, and which don’t"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "wait-until-the-shredder",
+  "card": "compare",
+  "decision": 17,
+  "cases": [
+    {
+      "domain": "video",
+      "text": "A film crew’s camera sends each scene to an archive. As soon as the archive says “Stored”, the camera deletes the scene, for its card is small. The archive keeps scenes on one machine and copies them to a second one during the next minutes."
+    },
+    {
+      "domain": "clinics",
+      "text": "A clinic turns its paper records into files. A clerk lays a sheet on the scanner. When the screen says “Done”, the sheet goes into the shredder. In the evening the files are copied to a second machine."
+    }
+  ],
+  "choices": [
+    {
+      "id": "nobody-else",
+      "text": "After the yes, nobody else has it any more"
+    },
+    {
+      "id": "holds-up",
+      "text": "A yes that comes late holds up everybody who works"
+    },
+    {
+      "id": "one-is-little",
+      "text": "There is so much of it that one more or less makes no difference"
+    },
+    {
+      "id": "read-at-once",
+      "text": "Somebody will want to look at it again a moment later"
+    }
+  ],
+  "key": {
+    "answer": "nobody-else",
+    "why": "The camera and the clerk both believe the yes, and throw the original away. If the one machine dies now, the scene and the sheet are gone for good. As long as the sender still has it, a lost write is a small matter: it is sent again. So ask what people do when they hear “saved”. Here the yes should come only when the second machine has it.",
+    "runs": ["nobody-else", "nobody-else", "nobody-else"],
+    "sources": [
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

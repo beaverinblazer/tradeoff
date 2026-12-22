@@ -1,0 +1,26 @@
+{
+  "id": "wait-money-for-one-copy",
+  "card": "messy",
+  "decision": 17,
+  "domain": "payments",
+  "text": "A payment company has one row for each shop, with what the shop is owed. A row stays busy until its change is confirmed. The busiest shop, a flea market, has thirty sales a second on Saturdays. There is no copy yet, and there is money for one. It could stand in the next building, a millisecond away, for €2,500 a month. Or it could stand abroad, 40 milliseconds away, for €900, and even a flood in the city wouldn’t reach it. The last flood was in 1902. The main machine dies about every other year. If confirmed payments are missing then, the authority fines the company €200,000. When a copy is down, about twenty minutes a year, each minute without payments costs €300.",
+  "constraints": [
+    "A row stays busy until its change is confirmed",
+    "thirty sales a second",
+    "40 milliseconds away",
+    "fines the company €200,000"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The cheap copy abroad looks like the best of both. But if a change waits 40 milliseconds for it, a row can take 25 changes a second, and the flea market needs thirty. If nothing waits, the last payments are missing when the machine dies, and that is a fine about every other year. So the copy goes next door, and each payment waits a millisecond for it. That is €19,200 a year more than abroad, plus €6,000 for the minutes when the copy is down. Half a fine a year is €100,000.",
+    "cost": "€30,000 a year for the copy, no payments while it is down, and a flood would take both.",
+    "whatFlips": "If the sums of a shop were spread over several rows, the copy abroad could keep up, and would be the better one.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "dead-two-buildings-one-tunnel",
+  "card": "messy",
+  "decision": 30,
+  "domain": "clinics",
+  "text": "A hospital has an old building and a new one, with a tunnel between them. The list of medicines is in a database in the old building. The new one has a copy, which gets each entry before it counts. All lines to the outside begin in the old building. Last winter, water in the tunnel cut the cable for an hour, and both buildings were well. The wards can work with paper for 45 minutes. To set up everything from the backup takes four hours. The company that sold the database also sells a third machine, in a data centre outside: “Then two of three always agree.” The night porter is in the tunnel in five minutes.",
+  "constraints": [
+    "a tunnel between them",
+    "All lines to the outside begin in the old building",
+    "both buildings were well",
+    "paper for 45 minutes",
+    "in five minutes"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The copy has everything, so it could take over at once. The question is only who may say so. If the new building decided by itself, water in the tunnel would make two lists of medicines. The third machine doesn’t help: when the old building burns, the new one can’t reach it, since the line begins in the old one. So somebody has to go and look. That takes some minutes, and paper lasts for 45.",
+    "cost": "Some minutes of paper until somebody has looked.",
+    "whatFlips": "If the new building had a line of its own to the outside, the third machine could vote with it. Then nobody would have to run.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-failover",
+        "for": "PostgreSQL doesn’t find out by itself that the main server is dead, and an old one that comes back must be told"
+      },
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      }
+    ]
+  }
+}

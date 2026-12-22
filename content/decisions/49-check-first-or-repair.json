@@ -111,6 +111,10 @@
     {
       "decision": 22,
       "why": "There, a step is undone because a later one failed. Here, a promise was made that can’t be kept."
+    },
+    {
+      "decision": 28,
+      "why": "There, two copies disagree, and one value has to be found. Here, one rule was broken, and somebody has to make up for it."
     }
   ],
   "keepInMind": [

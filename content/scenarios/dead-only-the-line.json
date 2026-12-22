@@ -1,0 +1,43 @@
+{
+  "id": "dead-only-the-line",
+  "card": "fork",
+  "decision": 30,
+  "domain": "logistics",
+  "text": "A sorting hall for parcels writes each scan into its own database. A copy follows in another city, some seconds behind. If the hall’s machine dies, the hall can scan into the copy over the phone network. That has happened once in two years, and a minute without scans costs €300. About eight times a year the machine only seems dead: the cable to the outside is cut, for a minute or for two hours, and the hall goes on scanning. Watchers in three cities could switch to the copy by themselves after 30 seconds. After a wrong switch, 200 parcels are listed twice or not at all, and to find each costs €9. The hall’s guard picks up the phone at night too. With a call, a switch takes 20 minutes. The backup takes five hours.",
+  "reasons": [
+    {
+      "id": "guard-can-tell",
+      "text": "From outside, a cut cable and a dead machine look the same, but the guard can tell"
+    },
+    {
+      "id": "twenty-times-300",
+      "text": "20 minutes at €300 are too dear for a call"
+    },
+    {
+      "id": "three-cities",
+      "text": "Three cities together don’t make a mistake"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "guard-can-tell",
+    "decidedBy": [
+      "the cable to the outside is cut",
+      "The hall’s guard picks up the phone at night too"
+    ],
+    "why": "With a call, a dead machine costs €6,000, so €3,000 a year. If the three cities decide, a dead machine costs next to nothing. But eight wrong switches a year cost 8 × 200 × €9, more than €14,000. The three cities agree with each other, and all three are wrong, because all three look from outside. To wait longer doesn’t help either: a cut can last two hours, and two hours of a dead machine cost €36,000.",
+    "cost": "20 minutes without scans when the machine is really dead.",
+    "whatFlips": "If the copy had every scan at once, or if the hall had a second cable, nearly nothing would be wrong after a switch. Then the cities could decide.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "github-2018",
+        "for": "After 43 seconds without a line, both sites held writes that the other lacked, and putting that right took a day"
+      },
+      {
+        "source": "postgres-failover",
+        "for": "PostgreSQL doesn’t find out by itself that the main server is dead, and an old one that comes back must be told"
+      }
+    ]
+  }
+}

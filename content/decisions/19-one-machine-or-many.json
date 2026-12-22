@@ -118,6 +118,10 @@
       "why": "Some other kinds of database cut themselves up. That one asks what your data is like, not how much of it there is."
     },
     {
+      "decision": 16,
+      "why": "That one asks which copies take writes. Each of them still has all the data and does all the writes, so it makes no room for more."
+    },
+    {
       "decision": 20,
       "why": "That one comes afterwards: what decides on which machine a row lies."
     },

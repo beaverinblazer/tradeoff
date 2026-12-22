@@ -1,0 +1,57 @@
+{
+  "id": "old-by-four-seconds",
+  "card": "ask",
+  "decision": 18,
+  "domain": "payments",
+  "text": "“Our page is read from a copy that is four seconds behind,” says a team at a payment company. “Is that all right?” That is all you hear. You have two questions.",
+  "questions": [
+    {
+      "id": "who-and-next",
+      "text": "Who reads it, and what do they do next?",
+      "worth": 3,
+      "why": "If they only look, four seconds are fine. If they have just changed something, they will miss it. If they send money by it, it gets serious."
+    },
+    {
+      "id": "noticed-in-time",
+      "text": "If a value is old, does something notice before harm is done?",
+      "worth": 3,
+      "why": "If the payment itself looks again, the page may be a hint. If nothing does, it has to be right."
+    },
+    {
+      "id": "why-four",
+      "text": "Why is it four seconds, and not one?",
+      "worth": 1,
+      "why": "Good to know for the copy. But one second would raise the same question."
+    },
+    {
+      "id": "how-many-readers",
+      "text": "How many people read the page?",
+      "worth": 1,
+      "why": "It says what the freshest answer would cost, not if it is needed."
+    },
+    {
+      "id": "how-long-to-build",
+      "text": "How long would a change take?",
+      "worth": 0,
+      "why": "So far nobody knows if anything has to change."
+    }
+  ],
+  "key": {
+    "why": "Four seconds are neither much nor little. It depends on two things: what the reader does with the value, and whether anything stands between an old value and the harm. A page can be fine with minutes, and another not with one second.",
+    "runs": [
+      ["who-and-next", "noticed-in-time"],
+      ["who-and-next", "noticed-in-time"],
+      ["who-and-next", "noticed-in-time"]
+    ],
+    "sources": [
+      {
+        "source": "dynamodb-read-consistency",
+        "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+      },
+      {
+        "source": "dynamodb-items",
+        "for": "A write that is made only if a condition holds against the newest version"
+      }
+    ]
+  }
+}

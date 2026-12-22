@@ -1,0 +1,18 @@
+{
+  "id": "later-or-at-the-same-time",
+  "area": "copies-and-splitting",
+  "title": "Later, or at the same time?",
+  "text": "There are two versions of the same thing. Either one was made from the other: then it is the newer one, and the other may go. Or neither knew of the other. Then they count as “at the same time”, even if hours lie between them, and somebody must settle it.\nA clock can’t tell you which it is. So each version carries what it was made from. If one place counts, a number is enough: “made from version 3”. If several places count, each has a number of its own. If one version is at least as far in all of them, it contains the other. If each is ahead somewhere, they are side by side.",
+  "decisions": [28],
+  "sources": [
+    {
+      "source": "dynamo-paper",
+      "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+    },
+    {
+      "source": "couchdb-conflicts",
+      "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+    }
+  ],
+  "ddia": [6]
+}

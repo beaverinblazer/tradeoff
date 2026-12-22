@@ -1,0 +1,7 @@
+{
+  "id": "lamport-time-clocks",
+  "title": "Lamport, Time, Clocks, and the Ordering of Events in a Distributed System (1978)",
+  "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}

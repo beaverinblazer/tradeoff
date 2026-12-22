@@ -1,0 +1,7 @@
+{
+  "id": "postgres-warm-standby",
+  "title": "PostgreSQL: Log-shipping standby servers",
+  "url": "https://www.postgresql.org/docs/current/warm-standby.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

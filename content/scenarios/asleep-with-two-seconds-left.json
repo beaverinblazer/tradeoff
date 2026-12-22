@@ -1,0 +1,40 @@
+{
+  "id": "asleep-with-two-seconds-left",
+  "card": "note",
+  "note": "a-program-that-stops",
+  "domain": "stays",
+  "text": "A program may change the prices of a hotel for as long as it holds a permit, 30 seconds each time. Before it writes, it looks at how much is left: two seconds. Writing takes a tenth of a second, so it begins. Then its machine stands still for five seconds. Another program has been waiting for the permit.",
+  "choices": [
+    {
+      "id": "never-sent",
+      "text": "The write isn’t sent, because the permit has run out"
+    },
+    {
+      "id": "three-late",
+      "text": "The write arrives about three seconds after the permit has run out"
+    },
+    {
+      "id": "still-good",
+      "text": "The write is fine, for it was begun while the permit was good"
+    },
+    {
+      "id": "waits-longer",
+      "text": "The other one gets the permit later, because the first is still writing"
+    }
+  ],
+  "key": {
+    "answer": "three-late",
+    "why": "Between looking and writing lies a gap, and the five seconds fell into it. The program goes on with its next line, and that is “write”. It doesn’t look again. By then the other one may have set new prices, and they are overwritten. A larger reserve than two seconds makes that rarer. Only the place that saves the prices can refuse it.",
+    "runs": ["three-late", "three-late", "three-late"],
+    "sources": [
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "A program that stood still goes on in the belief that its lock is still good"
+      },
+      {
+        "source": "gce-live-migration",
+        "for": "A machine that is moved stands still for a moment, and then its clock jumps forward"
+      }
+    ]
+  }
+}

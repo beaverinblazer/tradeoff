@@ -1,0 +1,20 @@
+{
+  "id": "clash-members-who-move",
+  "card": "shift",
+  "decision": 28,
+  "domain": "community",
+  "option": "D",
+  "text": "A chain of gyms is in Canada and in Spain. Each member’s record is kept in the country where they joined, and it can only be changed there. Since then, no two changes have clashed. But people move. By now, one change in five comes from the other country. It takes 150 milliseconds longer, and when the line is down, the desk has to write it on paper.",
+  "newFact": "From July a record goes with its member: if the address changes to the other country, the record moves there. In a trial, one change in ninety then came from the other country.",
+  "key": {
+    "answer": "more",
+    "why": "Its weak spot was that records had a home where nobody lived any more. Now the home follows the member, and what was one in five becomes one in ninety. The rest is as before: one place for each record, and no clash. The move itself is the moment to test well, for then two countries must agree for a second whose record it is.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "cockroach-regional-tables",
+        "for": "Each row has a home region: quick there, slower from elsewhere"
+      }
+    ]
+  }
+}

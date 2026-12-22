@@ -1,0 +1,40 @@
+{
+  "id": "dress-the-table-with-the-leader",
+  "card": "note",
+  "note": "one-problem-in-many-dresses",
+  "domain": "platform",
+  "text": "Four machines run a service, and one of them must lead. “We don’t need anything complicated,” says the team. “We have a small database. It has one line: who leads. Whoever writes there first is the one.” The database runs on a single machine.",
+  "choices": [
+    {
+      "id": "solved",
+      "text": "That solves it, for the four don’t have to agree on anything any more"
+    },
+    {
+      "id": "moved",
+      "text": "That works until the database’s machine dies, and then the question is the same again"
+    },
+    {
+      "id": "never-works",
+      "text": "That can’t work, for two machines could write into the line at once"
+    },
+    {
+      "id": "needs-more",
+      "text": "That works only if the four machines vote about the line as well"
+    }
+  ],
+  "key": {
+    "answer": "moved",
+    "why": "One database can let one of two writers win, so on good days it works. But who takes over for the database? If it has a copy, someone must decide when that one counts. That is the same problem, now without a name. For many teams it is good enough, if they know it and can live with some quiet minutes.",
+    "runs": ["moved", "moved", "moved"],
+    "sources": [
+      {
+        "source": "chubby-paper",
+        "for": "A small store of five machines, used for choosing a leader and for names"
+      },
+      {
+        "source": "failure-detectors",
+        "for": "Over a line without a time limit, a machine that has crashed can’t be told from one that is only very slow"
+      }
+    ]
+  }
+}

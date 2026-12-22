@@ -1,0 +1,36 @@
+{
+  "id": "liar-nine-million-points",
+  "card": "note",
+  "note": "machines-that-lie",
+  "domain": "community",
+  "text": "In a game for phones, a player has nine million points. The best of all others has 40,000. The player has changed the app so that it sends whatever they like. A colleague has read about machines that lie. “Then we need an agreement that bears liars,” the colleague says, “with many servers that vote.”",
+  "choices": [
+    {
+      "id": "vote-needed",
+      "text": "The colleague is right, for this phone is a machine that lies"
+    },
+    {
+      "id": "server-checks",
+      "text": "Voting won’t help: the server has to work out itself whether the points can be right"
+    },
+    {
+      "id": "more-phones",
+      "text": "The other players’ phones should vote on whether that is true"
+    },
+    {
+      "id": "sign-it",
+      "text": "It is enough if the app signs the points before it sends them"
+    }
+  ],
+  "key": {
+    "answer": "server-checks",
+    "why": "Your servers all believe the same false message, so they would agree on nine million. They aren’t the liars. What is missing is a check: how many points can be won in that time, and has the server seen the moves? A signature only shows that it came from this app, and the app is what was changed.",
+    "runs": ["server-checks", "server-checks", "server-checks"],
+    "sources": [
+      {
+        "source": "byzantine-generals",
+        "for": "With messages that aren’t signed, more than two thirds must be honest"
+      }
+    ]
+  }
+}

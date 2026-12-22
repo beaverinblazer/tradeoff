@@ -1,0 +1,36 @@
+{
+  "id": "order-the-answer-came-first",
+  "card": "note",
+  "note": "order-without-a-clock",
+  "domain": "community",
+  "text": "An app for clubs sorts its messages by numbers, and never by clocks. On all phones, a member now sees this: first “At six, by the bridge” with the number 31, and below it “Where do we meet?” with the number 45. The two were written on two phones, and the first is the answer to the second.",
+  "choices": [
+    {
+      "id": "higher-clock",
+      "text": "The clock of one of the phones must have been wrong"
+    },
+    {
+      "id": "net-slow",
+      "text": "The question took longer on its way than the answer"
+    },
+    {
+      "id": "did-not-jump",
+      "text": "The phone that answered hasn’t gone on from the number it got"
+    },
+    {
+      "id": "chance",
+      "text": "That happens now and then, because numbers don’t show what came first"
+    }
+  ],
+  "key": {
+    "answer": "did-not-jump",
+    "why": "Whoever answers must have seen the question, so must have seen the 45. The next number then has to be 46 or more. This phone has gone on counting from its own 30, and that is a mistake in the program. Between two messages that know nothing of each other, any order would be all right. Between a question and its answer it isn’t.",
+    "runs": ["did-not-jump", "did-not-jump", "did-not-jump"],
+    "sources": [
+      {
+        "source": "lamport-time-clocks",
+        "for": "Numbers that go up with each step and each message put causes before effects, but a higher number alone proves nothing"
+      }
+    ]
+  }
+}

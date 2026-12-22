@@ -1,0 +1,32 @@
+{
+  "id": "cut-as-of-five-past-two",
+  "card": "note",
+  "note": "what-acting-as-one-costs",
+  "domain": "clinics",
+  "text": "Two hospitals share a list of free beds. When the line is cut, the southern one goes on showing the list, but above it stands: “As of 14:05. No bookings at the moment.” A doctor says: “So you do both. You answer, and you’re never wrong.”",
+  "choices": [
+    {
+      "id": "both-at-once",
+      "text": "The doctor is right: with a time above it, both can be had"
+    },
+    {
+      "id": "no-bookings-gone",
+      "text": "The doctor forgets the bookings: they are what the south can’t do now"
+    },
+    {
+      "id": "wrong-anyway",
+      "text": "The doctor is wrong, because an old list must never be shown"
+    }
+  ],
+  "key": {
+    "answer": "no-bookings-gone",
+    "why": "An honest old list is a good idea, and for looking it is often enough. But it only answers another question: “How was it at 14:05?” To the question “Is this bed free now?” the south says nothing, and it takes no booking. So it did choose. It chose for each thing by itself, and that is how it should be.",
+    "runs": ["no-bookings-gone", "no-bookings-gone", "no-bookings-gone"],
+    "sources": [
+      {
+        "source": "cap-perspectives",
+        "for": "When the line is cut, a service either answers and may be wrong, or stays right and doesn’t answer"
+      }
+    ]
+  }
+}
