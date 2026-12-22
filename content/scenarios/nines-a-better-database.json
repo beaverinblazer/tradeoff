@@ -1,0 +1,24 @@
+{
+  "id": "nines-a-better-database",
+  "card": "shift",
+  "decision": 34,
+  "domain": "payments",
+  "text": "Shops see last month’s sales on a page with a target of 99.9%. The page has kept it all year. Of 8,000 shops, two have asked for more.",
+  "option": "B",
+  "newFact": "The firm that rents out the database now promises 99.99% and no longer 99.95%, for the same price.",
+  "key": {
+    "answer": "same",
+    "why": "Now the page could promise more. But a target doesn’t come from what is possible. It comes from what the shops need, and they need nothing new. Take the better database, and leave the number as it is.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Make a service as reliable as it needs to be, and no more: the target depends on what users expect and what a failure costs"
+      },
+      {
+        "source": "aws-availability-dependencies",
+        "for": "What a system can’t work without limits what it can promise; what it can do without for a while does not"
+      }
+    ]
+  }
+}

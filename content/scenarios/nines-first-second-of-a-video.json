@@ -1,0 +1,24 @@
+{
+  "id": "nines-first-second-of-a-video",
+  "card": "shift",
+  "decision": 34,
+  "domain": "video",
+  "text": "A video app for phones wants a target of 99.99%: videos may fail to start for about four minutes a month. That means €35,000 a month, and new functions every second week.",
+  "option": "C",
+  "newFact": "A measurement: of a hundred starts, one fails because the phone has no connection just then.",
+  "key": {
+    "answer": "less",
+    "why": "Whoever taps and sees nothing can’t tell why. For each failed start that the expensive target prevents, the phones bring about ten others that stay. Going from 99.9% to 99.99% saves one start in a thousand, and one in a hundred fails anyway. The target is still possible, but hardly anybody would notice it.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Users can’t tell very high from extreme reliability, since their own phone and connection fail more often"
+      },
+      {
+        "source": "sre-embracing-risk",
+        "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+      }
+    ]
+  }
+}

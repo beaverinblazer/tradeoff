@@ -1,0 +1,57 @@
+{
+  "id": "nines-where-to-charge",
+  "card": "ask",
+  "decision": 34,
+  "domain": "energy",
+  "text": "“The page that shows drivers a free charger must never go down.” That is the whole request. A date for it has been set: 1 April.",
+  "questions": [
+    {
+      "id": "cost-of-an-hour",
+      "text": "What happens to drivers, and to us, if it is gone for an hour?",
+      "worth": 3,
+      "why": "“Never” is a wish. What an hour costs says how much it is worth to prevent one."
+    },
+    {
+      "id": "cannot-without",
+      "text": "What can the page not work without, and how often is that down?",
+      "worth": 3,
+      "why": "If the chargers report through a network that fails two hours a month, the page can’t promise more than that."
+    },
+    {
+      "id": "drivers-a-day",
+      "text": "How many drivers open it each day?",
+      "worth": 1,
+      "why": "It helps with the size of the machines. But a few drivers with empty batteries can matter more than many who are only curious."
+    },
+    {
+      "id": "machines-now",
+      "text": "How many machines does it run on today?",
+      "worth": 0,
+      "why": "That is part of the answer. First one has to know what for."
+    },
+    {
+      "id": "who-is-told",
+      "text": "Which program will tell us when it is down?",
+      "worth": 0,
+      "why": "You will need one, whatever the target is."
+    }
+  ],
+  "key": {
+    "why": "Two things set a target: what a failure costs, and what the parts it can’t do without allow. The word “never” answers neither.",
+    "runs": [
+      ["cost-of-an-hour", "cannot-without"],
+      ["cost-of-an-hour", "cannot-without"],
+      ["cost-of-an-hour", "cannot-without"]
+    ],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+      },
+      {
+        "source": "aws-availability-dependencies",
+        "for": "What a system can’t work without limits what it can promise; what it can do without for a while does not"
+      }
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "id": "nines-stadium-gates",
+  "card": "messy",
+  "decision": 34,
+  "domain": "events",
+  "text": "A ticket seller’s scanners open the gates of a stadium on 26 evenings a year. In the hour before a match, each minute without them keeps 900 people outside. After five minutes the guards let people in by eye, and one in fifty has no ticket. On the other 339 days nobody uses the gates. A plan wants everything doubled, all year round, for €25,000 a month. The four engineers who would do it also make the new seat map, which buyers have been asking for since May.",
+  "constraints": [
+    "each minute without them keeps 900 people outside",
+    "After five minutes the guards let people in by eye",
+    "On the other 339 days nobody uses the gates",
+    "buyers have been asking for since May"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The gates matter for 26 hours a year, and even then the guards have a way out after five minutes. €300,000 a year are more than €11,000 for each of these hours. So a modest target, and care in the right place: no changes on match days, a test in the afternoon, and an engineer at the gate.",
+    "cost": "On a bad evening some thousand people wait, and some get in without a ticket.",
+    "whatFlips": "If the guards were not allowed to let anybody in by eye, a broken scanner would stop the match.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "A year’s average says nothing here. 99.9% allows almost nine hours a year, and all of them could fall on match evenings. When 40,000 people stand at the gates, minutes count, and a crush is worse than any bill.",
+        "cost": "€25,000 a month for something that is idle on 339 days, and a seat map that comes later.",
+        "whatFlips": "If the doubled system could be rented for the match evenings alone, there would be little left to argue about. If the guards could manage for an hour, it would not be needed."
+      }
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Make a service as reliable as it needs to be, and no more: the target depends on what users expect and what a failure costs"
+      },
+      {
+        "source": "sre-embracing-risk",
+        "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+      }
+    ]
+  }
+}
