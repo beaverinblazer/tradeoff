@@ -12,6 +12,13 @@
   margin: 0 0 var(--space-4);
 }
 
+/* As high as a finger needs. */
+.welcome a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}
+
 /* What Today offers beside the day: a test, an AI session. */
 .offer {
   margin-bottom: var(--space-4);
