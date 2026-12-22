@@ -73,6 +73,16 @@ describe('import', () => {
     expect(screen.queryByRole('button', { name: 'Add to my progress' })).toBeNull();
   });
 
+  it('counts as a copy on the back-up page, in the words of the reminder', async () => {
+    await open('#/backup');
+    await says('You have not exported yet.');
+    choose(fileOf(everyKind()));
+    await waitFor(() => button('Add to my progress'));
+    fireEvent.click(button('Add to my progress'));
+    await says('Your last copy of your progress is from 3 December 2026.');
+    expect(page()).not.toContain('You have not exported yet.');
+  });
+
   it('changes nothing when it is cancelled', async () => {
     await open('#/backup');
     choose(fileOf(everyKind()));
@@ -164,7 +174,7 @@ describe('export', () => {
     await says('Look for tradeoff-progress-2026-12-03.json in your downloads. If it is not there,');
     expect(click).toHaveBeenCalledTimes(1);
     expect(JSON.parse((await blob?.text()) ?? '')).toMatchObject({ ...everyKind() });
-    await says('Your last export was on 3 December 2026.');
+    await says('Your last copy of your progress is from 3 December 2026.');
   });
 
   it('says so when there is nothing yet, and does not count as an export', async () => {

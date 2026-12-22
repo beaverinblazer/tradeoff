@@ -6,6 +6,7 @@ import type { History } from '../schedule/history.ts';
 import { problemOf } from './database.ts';
 import { readFile } from './file.ts';
 import { sizeOf, without } from './log.ts';
+import { lastCopy } from './reminder.ts';
 import type { ProgressStore } from './store.ts';
 import { useProgress } from './useProgress.ts';
 import { PROBLEMS, REFUSALS, counted, dayInWords, whatIsIn } from './words.ts';
@@ -26,6 +27,8 @@ function download(name: string, text: string) {
 
 function ExportPart({ store }: { store: ProgressStore }) {
   const { history, memo, unreadable } = useProgress(store);
+  // An import is one too, as the reminder counts it.
+  const copy = lastCopy(memo);
   const [said, setSaid] = useState('');
   const run = async () => {
     const file = await store.export().catch(() => 'failed' as const);
@@ -52,8 +55,8 @@ function ExportPart({ store }: { store: ProgressStore }) {
         {sizeOf(history) > 0 && `Here now: ${whatIsIn(history)}. `}
         {unreadable > 0 &&
           `${counted(unreadable, 'more entry', 'more entries')} can’t be read; the file will hold that as it is. `}
-        {memo.exported
-          ? `Your last export was on ${dayInWords(memo.exported.on)}.`
+        {copy
+          ? `Your last copy of your progress is from ${dayInWords(copy.on)}.`
           : 'You have not exported yet.'}
       </p>
       <p>
