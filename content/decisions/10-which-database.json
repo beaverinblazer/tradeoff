@@ -150,6 +150,10 @@
       "why": "Two databases of the same kind can write to disk in opposite ways."
     },
     {
+      "decision": 57,
+      "why": "This one asks which kind of store suits the data. That one asks what a search compares, words or what they mean, whichever store it runs in."
+    },
+    {
       "decision": 79,
       "why": "The kind that fits best on paper may not repay running one more system. That one weighs the upkeep."
     }

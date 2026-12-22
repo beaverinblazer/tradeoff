@@ -145,6 +145,10 @@
       "why": "An index is one of the cures. That one asks which index."
     },
     {
+      "decision": 40,
+      "why": "This one keeps one answer that many people ask for. That one makes a list for each person, and asks when the work is done."
+    },
+    {
       "decision": 42,
       "why": "A cached copy may be thrown away and fetched again. A second field in the record must be kept right."
     }

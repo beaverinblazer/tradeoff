@@ -187,7 +187,7 @@
       "id": "taps",
       "label": "Saved taps",
       "kind": "store",
-      "column": 2,
+      "column": 0,
       "row": 1,
       "from": 6
     }
@@ -253,7 +253,7 @@
       "id": "customers-open",
       "start": "customers",
       "end": "start-page",
-      "label": "2,000/s",
+      "label": "2,000 a second",
       "kind": "waits",
       "from": 3
     },
@@ -261,7 +261,7 @@
       "id": "measures",
       "start": "start-page",
       "end": "restaurants",
-      "label": "all",
+      "label": "measures all",
       "kind": "waits",
       "from": 3,
       "until": 3
@@ -270,7 +270,7 @@
       "id": "nearby",
       "start": "start-page",
       "end": "restaurants",
-      "label": "nearby",
+      "label": "those nearby",
       "kind": "waits",
       "from": 4
     },
@@ -294,7 +294,7 @@
       "id": "orders-ask",
       "start": "waiting-orders",
       "end": "map-service",
-      "label": "near?",
+      "label": "who is near?",
       "kind": "waits",
       "from": 4,
       "until": 4
@@ -303,7 +303,7 @@
       "id": "couriers-send",
       "start": "couriers",
       "end": "map-service",
-      "label": "1/s",
+      "label": "every second",
       "kind": "does-not-wait",
       "from": 4,
       "until": 4
@@ -334,7 +334,7 @@
       "id": "writes-lists",
       "start": "posts",
       "end": "lists",
-      "label": "to each",
+      "label": "to each follower",
       "kind": "waits",
       "from": 5
     },
@@ -342,13 +342,13 @@
       "id": "by-distance",
       "start": "start-page",
       "end": "sorting",
-      "label": "distance",
+      "label": "by distance",
       "kind": "waits",
       "from": 6
     },
     {
       "id": "saves-taps",
-      "start": "start-page",
+      "start": "customers",
       "end": "taps",
       "kind": "does-not-wait",
       "from": 6

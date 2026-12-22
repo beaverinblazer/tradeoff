@@ -73,16 +73,16 @@ We asked restaurants for large photos of all their dishes, and thousands of them
 
 ### 11.1 Something warm without milk
 
-A customer types “something warm without milk” and gets a warm milk drink. A soup that would have been perfect doesn't have one of these words in its name.
+A customer in Košice types “something warm without milk” and gets warm milk with honey. A soup two streets away would have been perfect. Liis has written down 500 such wishes with the right dish: two in three share no word with it, and a language model got along well with our menus.
 
 - **Ladder:** 57, steps 1–2
-- **Exercise (fork):** What should this box compare: the words, what the words mean, or how often a dish is ordered? *Answer:* what the words mean. *Reason:* people describe a wish, and the menu calls it something else. A test with 500 such wishes showed that a language model understands our menus.
+- **Exercise (fork):** What should this box compare: the words, what the words mean, or how often a dish is ordered? *Answer:* what the words mean. *Reason:* people describe a wish, and the menu calls it something else.
 - **Diagram:** adds the three languages in which people ask.
 - **Notes:** N66, N70
 
 ### 11.2 Dish 214
 
-Regulars type “214”, the number of their favourite noodles. Since the last change they get 208 and 241 first, which the search finds “similar”. Wishes in whole sentences work better than ever.
+Regulars type “214”, the number of their favourite noodles. Since the last change they get 208 and 241 first, which the search finds “similar”. Wishes in whole sentences work better than ever. About a third of all searches are a number or a name.
 
 - **Ladder:** 57, steps 3–4
 - **Exercise (fork):** Do we go back to comparing words, ask in both ways and join the two lists, or train the model on our own menus? *Answer:* ask in both ways and join the lists. *Reason:* the same box gets exact numbers and vague wishes, and each way fails at one of them.
@@ -95,21 +95,21 @@ The app shows the restaurants nearest to you. In year 1 it measured the distance
 
 - **Ladder:** 58, steps 1–2
 - **Exercise (estimate):** One processor core works out 5 million distances a second. How many cores do nothing else? *Answer:* 12 (11 to 13), for 60 million distances a second.
-- **Diagram:** adds the map, with the restaurants on it.
+- **Diagram:** adds the customers' start page and the 30,000 restaurants it measures.
 - **Notes:** none
 
 ### 11.4 Eighty thousand dots
 
-When an order is ready, we look for the couriers nearby. At the peak there are 80,000 of them, and each one's position is new every second. The table of positions is busy putting its own index in order.
+When an order is ready, we look for the couriers nearby. At the peak there are 80,000 of them, and each one's position is new every second. An index for places, tried on them, was busy with nothing but itself at 30,000 changes a second. About 4,000 orders wait at any time, and each asks again every second; roughly near is enough.
 
 - **Ladder:** 58, steps 3–4
 - **Exercise (fork):** How do we keep the positions: in the same kind of index as the addresses, as a plain list that we measure each time, or under the name of their square on the map? *Answer:* under the name of the square. *Reason:* a new position is then only one cheap write, and rough is good enough to begin with.
-- **Diagram:** adds the couriers' positions to the map.
+- **Diagram:** adds the couriers, the waiting orders and the store of positions.
 - **Notes:** N69
 
 ### 11.5 Three million followers
 
-Customers can now follow restaurants. Today a chain with three million followers joins and posts its first dish. We can write 50,000 entries a second into people's lists.
+Customers can now follow restaurants. If one posts, we write it into each follower's list; the largest has 6,000. Today a burger chain joins, with the three million people who have its club card, and wants to post its first dish at noon. We can write 50,000 entries a second into people's lists.
 
 - **Ladder:** 40, steps 1–4
 - **Exercise (estimate):** If the dish were written into the list of every follower, how long would it take until the last one has it? *Answer:* about 60 seconds (55 to 65).
@@ -118,11 +118,11 @@ Customers can now follow restaurants. Today a chain with three million followers
 
 ### 11.6 Why am I at the bottom?
 
-A restaurant in Kraków asks why it is on page four. The list is sorted by distance alone. Yet we know that speed and opening hours matter to people too, and the owner has a right to a clear answer.
+A restaurant in Kraków asks why it is on page four. The list is sorted by distance alone. Yet we know that speed and opening hours matter to people too, and the owner has a right to a clear answer. What people tap has been saved for a year, but the two people for the start page have no time left over.
 
 - **Ladder:** 59, steps 1–4
 - **Exercise (fork):** What should sort the list: distance alone, a score with weights we choose, or a model that learns from what people tap? *Answer:* a score with weights we choose. *Reason:* we know what matters, and we can explain it.
-- **Diagram:** adds the step that puts the results in order.
+- **Diagram:** adds the step that puts the results in order, and the saved taps.
 - **Notes:** N67
 
 ### AI sessions of unit 11
