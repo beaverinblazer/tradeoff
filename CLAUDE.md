@@ -1,7 +1,8 @@
 # Tradeoff: how to work here
 
 Tradeoff is a public, static web app that teaches system design trade-off judgment: when and why
-to choose one design over another. It is for engineering managers and anyone who reviews designs.
+to choose one design over another. It is for senior engineers and hands-on leads who want to lead
+design decisions; it teaches the technical side only.
 What it is and how it gets built: `docs/product.md`. It is built once, then released to the public
 in one go, so everything ships finished: content, tests, docs.
 
@@ -28,6 +29,13 @@ in one go, so everything ships finished: content, tests, docs.
   `./tradeoff exec <command>` for a one-off. A script worth running twice becomes a task.
 
 ## Content rules
+- The course is complete system design, not only data: every area in `docs/product.md`, AI features
+  and agents included. A topic is a decision or a concept note with practice, never left out.
+- Learner-facing text never names a job title as its audience: no "manager" or "EM".
+- The coordinator and a reviewer judge whether the topics are right and complete; the owner is
+  the learner, and is asked only what a learner can judge (clear, enjoyable, right length).
+- Fast-moving content (AI above all) teaches the lasting choice, carries the date it was last
+  checked, and is checked again after six months.
 - The unit of learning is a decision, not a concept. Facts appear only as far as a decision needs
   them.
 - Every claim rests on a source that can be opened: a paper, official documentation or a public
