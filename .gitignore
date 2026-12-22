@@ -6,3 +6,5 @@ dist/
 .DS_Store
 .claude/worktrees/
 .wrangler/
+# The blind runs of the cards: sheets, answers
+/blind/

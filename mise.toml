@@ -87,8 +87,8 @@ description = "The tools' tests: the deploy script, the site check, the device t
 run = "node --test tools/*.test.mjs"
 
 [tasks."test:content"]
-description = "The content check's own tests: a test for each rule, on a made-up course"
-run = "node --test tools/content/*.test.ts"
+description = "The content check's own tests, a test for each rule, and the blind runs', on a made-up course"
+run = "node --test tools/content/*.test.ts tools/blind/*.test.ts"
 
 [tasks.test]
 description = "Every unit test, the app's, the tools' and the content check's, at the same time"
@@ -97,6 +97,11 @@ run = [{ tasks = ["test:app", "test:tools", "test:content"] }]
 [tasks."check:content"]
 description = "Refuses content that must not ship, with the file and the reason"
 run = "node tools/check-content.ts"
+
+[tasks.blind]
+description = "Sheets for the blind runs of cards; then: blind report, blind count (content/README.md)"
+quiet = true
+run = "node tools/blind.ts"
 
 [tasks."check:secrets"]
 description = "gitleaks over the history HEAD holds: a secret in any commit fails"
