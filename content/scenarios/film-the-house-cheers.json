@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "right-now",
-    "why": "Each piece has to be filled before it can be sent, and the player keeps some in hand, so that it doesn’t stop. That makes ten to thirty seconds. For a match that nobody else in the house is watching, it wouldn’t matter. Shorter pieces bring it down to about the delay of television, with more work for everybody on the way.",
+    "why": "Each piece has to be filled before it can be sent, and the player keeps some in hand, so that it doesn’t stop. With pieces of six seconds and three of them in hand, that is about twenty. For a match that nobody else in the house is watching, it wouldn’t matter. Shorter pieces bring it down to about the delay of television, with more work for everybody on the way.",
     "runs": ["right-now", "right-now", "right-now"],
     "sources": [
       {

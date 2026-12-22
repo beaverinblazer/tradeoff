@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 54,
   "domain": "logistics",
-  "text": "In a warehouse with high steel racks, the hand devices often lose their signal. In one shift a person picks and confirms 300 boxes, and for 60 of them there is no signal. It is back after about 40 seconds. Going to the end of the row, where there always is one, takes 25 seconds there and back. In a trial, the devices accepted those 60 boxes anyway and reported them afterwards. One in twenty was refused then, because the box had been meant for another order, and to carry it back took four minutes.",
+  "text": "In a warehouse with high steel racks, the hand devices often lose their signal. In one shift a person picks and confirms 300 boxes, and for 60 of them there is no signal. It is back after about 40 seconds. Going to the end of the row, where there always is one, takes 25 seconds there and back, and hardly ever do two of the 60 lie in the same row. In a trial, the devices accepted those 60 boxes anyway and reported them afterwards. One in twenty was refused then, because the box had been meant for another order, and to carry it back took four minutes.",
   "reasons": [
     {
       "id": "few-go-back",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "Waiting takes 60 times 40 seconds, which is 40 minutes a shift. With the list on the device and a walk for each yes, it’s 25 minutes. If the device says yes by itself, three of the 60 boxes have to go back, at four minutes each: 12 minutes. None of the three is free. But a wrong box is no disaster here, it’s a walk.",
+    "why": "Waiting takes 60 times 40 seconds, which is 40 minutes a shift. With the list on the device and a walk for each yes, it’s 25 minutes, and since the boxes lie in different rows, one walk can’t do for several. If the device says yes by itself, three of the 60 boxes have to go back, at four minutes each: 12 minutes. None of the three is free. But a wrong box is no disaster here, it’s a walk.",
     "cost": "Three times a shift somebody carries a box back, and the device must say so clearly.",
     "whatFlips": "If a refused box took a quarter of an hour, that would be 45 minutes a shift, and walking would win.",
     "reason": "few-go-back",

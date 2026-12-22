@@ -85,7 +85,7 @@
     },
     {
       "id": "restaurants",
-      "label": "Dish photos",
+      "label": "Restaurants",
       "kind": "external",
       "column": 2,
       "row": 0,
@@ -140,6 +140,7 @@
       "id": "fetch-the-number",
       "start": "fans",
       "end": "counter",
+      "label": "a copy, at the edge",
       "kind": "waits",
       "from": 5
     },

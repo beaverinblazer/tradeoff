@@ -1,0 +1,36 @@
+{
+  "id": "film-town-council-on-the-ferry",
+  "card": "fork",
+  "decision": 56,
+  "domain": "public",
+  "text": "Twice a month a town council meets for three hours, and the next day the recording is on the town’s site, in three sizes to choose from. Many people watch it on the ferry, where the network comes and goes. After each meeting a clerk answers twelve complaints about it, ten minutes each. An hour of the clerk costs €35. For €55 a meeting, a firm would fit the recording to every network. In the next town, which has that, one complaint a meeting is left. Questions to the council are sent in by letter.",
+  "reasons": [
+    {
+      "id": "complaints-cost-more",
+      "text": "The complaints cost more than the firm does"
+    },
+    {
+      "id": "better-choice",
+      "text": "People know their own network best, so they should choose the size themselves"
+    },
+    {
+      "id": "too-much-for-twelve",
+      "text": "€55 each time is too much for twelve complaints"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Eleven complaints fewer, at ten minutes each, are 110 minutes of the clerk’s time, or about €64 a meeting. The firm takes €55. In a year of 24 meetings that is €1,540 against €1,320. It isn’t much, and the people on the ferry get a film that goes on. To choose a size oneself sounds fair, but on a ferry the right size changes between two islands.",
+    "cost": "€1,320 a year, and one firm more on which the site depends.",
+    "whatFlips": "With ten complaints a meeting instead of twelve, the clerk’s time would cost €1,260 a year, and the three sizes could stay.",
+    "reason": "complaints-cost-more",
+    "decidedBy": ["twelve complaints about it, ten minutes each", "For €55 a meeting"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "rfc-8216",
+        "for": "The video is cut into pieces in several qualities, and the player changes between them with the connection"
+      }
+    ]
+  }
+}

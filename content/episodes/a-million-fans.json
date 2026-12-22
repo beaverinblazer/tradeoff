@@ -3,7 +3,7 @@
   "unit": 10,
   "place": 4,
   "title": "A million fans",
-  "story": "Tomorrow has come. A million people have the app open, because our pizzas have been on the news. All of them want to know the same thing: how many are left?\n\nThe office wall is fine again. It gets the newest number once a second, and one can read it. For the app there are three proposals on the table. We asked a few fans what they would say if the number was five seconds old. “Old?” said one of them. “I’m still waiting for my pizza from the first goal.” There are 40,000 pizzas in the pot, and whether you get one is decided when you order, not on the counter.",
+  "story": "Tomorrow has come. A million people have the app open, because our pizzas have been on the news. All of them want to know the same thing: how many are left?\n\nThe office wall is fine again. It gets the newest number once a second, and one can read it. For the app there are three proposals on the table. We asked a few fans what they would say if the number was five seconds old. “Old?” said one of them. “I’m still waiting for my pizza from the first goal.” Each goal puts another 40,000 pizzas into the pot, and whether you get one is decided when you order, not on the counter.",
   "diagram": {
     "id": "in-the-hand",
     "step": 4

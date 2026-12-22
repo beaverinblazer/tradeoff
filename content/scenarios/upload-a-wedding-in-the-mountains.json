@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "s3-multipart-upload",
-        "for": "AWS advises sending in parts from about 100 MB; after a break, only the missing parts are sent again"
+        "for": "AWS advises sending in parts from about 100 MB (2026); after a break, only the missing parts are sent again"
       },
       {
         "source": "s3-abort-incomplete-uploads",

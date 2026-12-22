@@ -31,10 +31,6 @@
       {
         "source": "s3-presigned-upload",
         "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
-      },
-      {
-        "source": "s3-abort-incomplete-uploads",
-        "for": "Parts of an upload that nobody finished are kept, and paid for, until somebody clears them away"
       }
     ]
   }

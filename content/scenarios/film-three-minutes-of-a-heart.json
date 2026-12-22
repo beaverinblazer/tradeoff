@@ -28,8 +28,8 @@
     "runs": ["A", "A", "A"],
     "sources": [
       {
-        "source": "apple-using-hls",
-        "for": "For short clips, a file that plays while it loads is good enough"
+        "source": "rfc-8216",
+        "for": "What pieces in several qualities are for: a connection that changes. Here the sum shows that it doesn’t matter"
       }
     ]
   }

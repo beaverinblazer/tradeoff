@@ -9,7 +9,7 @@
     },
     {
       "domain": "public",
-      "text": "A forester sends 30 MB of birdsong to the nature office. In the valley the phone finds a network for half a minute, then for ten minutes none."
+      "text": "A forester sends 30 MB of birdsong to the nature office. From the valley that takes two minutes. The phone finds a network there for half a minute, then for ten minutes none."
     }
   ],
   "choices": [
@@ -37,7 +37,7 @@
     "sources": [
       {
         "source": "s3-multipart-upload",
-        "for": "AWS advises sending in parts from about 100 MB; after a break, only the missing parts are sent again"
+        "for": "AWS advises sending in parts from about 100 MB (2026); after a break, only the missing parts are sent again"
       }
     ]
   }

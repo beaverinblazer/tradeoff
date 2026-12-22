@@ -3,7 +3,7 @@
   "unit": 10,
   "place": 2,
   "title": "A cellar in Prague",
-  "story": "In Prague a courier carries a dinner down two flights of stairs, into a cellar where a band is rehearsing. The drummer takes the bag. The courier presses “Delivered”, and the button turns grey, because there is no signal down here. The app wants one.\n\nThe next dinner is upstairs on the bicycle, getting cold. So the courier climbs the stairs, holds the phone up to the sky, waits, and presses again. That happens about 900 times a day, in cellars, lifts and car parks. “We could put up a sign,” says Marek, “please order dinner on higher ground.”",
+  "story": "In Prague a courier carries a dinner down two flights of stairs, into a cellar where a band is rehearsing. The drummer takes the bag. The courier presses “Delivered”, and the button turns grey, because there is no signal down here. The app wants one.\n\nThe next dinner is upstairs on the bicycle, getting cold. So the courier climbs the stairs, holds the phone up to the sky, waits, and presses again. In Prague alone, that happens about 900 times a day, in cellars, lifts and car parks. “We could put up a sign,” says Marek, “please order dinner on higher ground.”",
   "diagram": {
     "id": "in-the-hand",
     "step": 2

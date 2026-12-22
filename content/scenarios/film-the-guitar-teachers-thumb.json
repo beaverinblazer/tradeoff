@@ -3,28 +3,28 @@
   "card": "fork",
   "decision": 56,
   "domain": "community",
-  "text": "A music club gives guitar lessons for people who live far away, one teacher with one pupil. “Thumb lower. No, lower. There!” the teacher calls while the pupil plays. Up to now, pupils sent a recording and got an answer the next day. Some had held the guitar wrong for a week by then. Many pupils live in the country, where the network gets weak in the evening, and they like to look at a lesson again.",
+  "text": "A music club teaches guitar to people who live far away. Pupils send two recordings a week, and the teacher needs eight minutes to answer each. In a trial, others played once a week for half an hour while the teacher looked on from home and called: “Thumb lower. No, lower. There!” With that, a new piece sat after four weeks, and with the recordings after ten. The club pays the teacher by the hour. In the country the network gets weak in the evening, and pupils like to look at a lesson again.",
   "reasons": [
     {
-      "id": "word-by-word",
-      "text": "The teacher corrects while the pupil plays, so both must see and hear each other right away"
+      "id": "fewer-weeks",
+      "text": "A piece sits in fewer weeks, and that takes less of the teacher’s time in all"
+    },
+    {
+      "id": "eight-minutes",
+      "text": "Eight minutes for an answer cost less than half an hour of looking on"
     },
     {
       "id": "weak-in-the-evening",
       "text": "The network gets weak in the evening, so the picture must be able to get smaller"
-    },
-    {
-      "id": "see-it-again",
-      "text": "Pupils want to see the lesson again, so it should be kept as a film"
     }
   ],
   "key": {
     "answer": "C",
-    "why": "“There!” means the thumb as it is now. If it comes five seconds later, the hand has moved on. The weak network and the wish to see it again both speak for pieces, but a lesson can also be recorded on the side. A lesson in which nobody can answer is the recording they had before.",
+    "why": "Half an hour looks dear next to eight minutes. But with the recordings a piece takes ten weeks with two answers each, and that is 160 minutes of the teacher’s time. Looking on takes four half hours, 120 minutes, and the pupil has the piece six weeks earlier. “There!” helps only if it comes while the thumb is there, so some seconds of delay would spoil it, even with a picture that never stops. Whoever wants to see the lesson again can have it recorded as well.",
     "cost": "On a weak network the picture gets blurred, and the recording is an extra piece of work.",
-    "whatFlips": "If the teacher only showed pieces and nobody played along, pupils could get them as films.",
-    "reason": "word-by-word",
-    "decidedBy": ["while the pupil plays", "an answer the next day"],
+    "whatFlips": "If a piece took six weeks that way too, it would be 180 minutes, and the recordings would be cheaper.",
+    "reason": "fewer-weeks",
+    "decidedBy": ["after four weeks", "with the recordings after ten"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

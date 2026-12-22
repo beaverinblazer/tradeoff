@@ -3,15 +3,15 @@
   "card": "fork",
   "decision": 55,
   "domain": "energy",
-  "text": "After a storm, a map on the power company’s site shows which streets have no electricity. 300,000 people keep it open, on phones with a poor network. Crews repair one line after another, and the map changes about twenty times a minute. When the light comes on at home, people see that before any map tells them. The company has six servers of its own, and each can send 8,000 messages a second. Its pages and pictures go out through a network company that has machines in every large town.",
+  "text": "After a storm, a map on the power company’s site shows which streets have no electricity. 300,000 people keep it open on their phones. Crews repair one line after another, and the map changes about twenty times a minute. When the light comes on at home, people see that before any map tells them. The company has six servers of its own. Each can hold 20,000 people at a time and send 8,000 messages a second, and on such a night no others can be had. Its pages and pictures go out through a network company that has machines in every large town.",
   "reasons": [
     {
       "id": "one-map",
       "text": "Everybody looks at the same map, and some seconds don’t matter to them"
     },
     {
-      "id": "poor-network",
-      "text": "On a poor network, phones should get one short message now and then"
+      "id": "short-messages",
+      "text": "One short message now and then is little work, so the servers can manage it"
     },
     {
       "id": "repairs-are-news",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "C",
-    "why": "Every three seconds a change, for 300,000 phones: that’s 100,000 messages a second, and the six servers manage 48,000. Even one summary every five seconds would need 60,000. But the map is the same for all of them. If the network company keeps it for five seconds, it asks for a new one now and then, and everybody else gets the copy.",
+    "why": "Every three seconds a change, for 300,000 phones: that’s 100,000 messages a second, and the six servers manage 48,000. One summary every ten seconds would be 30,000, and that seems to fit. But for it each phone needs a line of its own. The servers can hold 120,000 people, and 300,000 want to look. The map is the same for all of them, so the network company can keep it for some seconds and hand out copies. It holds nobody, and asks for a new map only now and then.",
     "cost": "The map is some seconds behind, and the phones ask even while no crew has finished anything.",
     "whatFlips": "If each person saw only the repair at their own house, there would be hardly anything to share.",
     "reason": "one-map",
-    "decidedBy": ["300,000 people keep it open", "people see that before any map tells them"],
+    "decidedBy": ["300,000 people keep it open", "Each can hold 20,000 people"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

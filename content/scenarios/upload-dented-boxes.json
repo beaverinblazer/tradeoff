@@ -22,7 +22,7 @@
     "answer": "A",
     "why": "6,000 times 3 MB is 18 GB, and that sounds like a lot. In two hours it makes 2.5 MB a second, on servers that can each take 100. So €8,000 would be spent to relieve machines that have nothing to be relieved of. And they have to look at each photo anyway, because of the number on the box. If one photo of 3 MB breaks off, it is sent again within seconds.",
     "cost": "The servers carry photos that they could do without, and that grows with every new depot.",
-    "whatFlips": "With forty times as many photos, the servers would be full in the afternoon.",
+    "whatFlips": "With seventy times as many photos, the servers would be full in the afternoon.",
     "reason": "hardly-any-load",
     "decidedBy": ["6,000 photos of 3 MB a day", "each pass on 100 MB a second"],
     "runs": ["A", "A", "A"],
