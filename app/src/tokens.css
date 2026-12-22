@@ -9,6 +9,7 @@
   --on-accent: #ffffff;
   --right: #1d7a3e;
   --wrong: #b3261e;
+  --highlight: #ffe9a8;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
@@ -33,5 +34,6 @@
     --on-accent: #0c1a33;
     --right: #6fd08c;
     --wrong: #ff9a90;
+    --highlight: #57471a;
   }
 }

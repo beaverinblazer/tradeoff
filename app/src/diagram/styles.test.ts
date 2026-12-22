@@ -1,20 +1,11 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { readCss, rulesOf } from '../css-rules.ts';
 import { LABEL, NOTE, TOUCH } from './layout.ts';
 
-const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
-const css = read('./diagram.css').replaceAll(/\/\*.*?\*\//gs, '');
-const tokens = read('../tokens.css');
-
-/** What a rule sets, by its exact selector. */
-const rule = (selector: string) => {
-  const blocks = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)];
-  return blocks
-    .filter(([, selectors = '']) => selectors.split(',').some((one) => one.trim() === selector))
-    .map(([, , body = '']) => body)
-    .join('');
-};
+const css = readCss(new URL('./diagram.css', import.meta.url));
+const tokens = readCss(new URL('../tokens.css', import.meta.url));
+const rule = rulesOf(css);
 
 describe('the diagram’s styles', () => {
   it('colours come from the design tokens only', () => {
