@@ -1,0 +1,52 @@
+{
+  "decision": 30,
+  "setting": "A database that has stopped answering. Until now it has taken all the writes.",
+  "steps": [
+    {
+      "change": "It holds our own reports. An hour without them bothers nobody, and a second machine would cost more than it saves.",
+      "best": "A",
+      "why": "If nobody misses it for an hour, nobody has to be quick, or right about anything. Start it again. If the disk is gone, take last night’s backup. A second machine and somebody who decides about it would be paid all year for one quiet hour.",
+      "youPay": "The hour, if a restore that fits into it has been practised."
+    },
+    {
+      "change": "It holds orders. The only copy is in another region and some seconds behind, so a wrong switch loses orders.",
+      "best": "B",
+      "why": "Silence may be a dead machine or a cut cable. If it is the cable, the old one is still taking orders, and after a switch both sides have some that the other lacks. A program can’t see the difference. A person can ring up the building. That takes minutes, and to sort out two lists of orders takes a day.",
+      "youPay": "The minutes until somebody is awake and sure."
+    },
+    {
+      "change": "There are now three copies in three buildings of one region. A confirmed order is in at least two of them. Orders may stop for a minute at most.",
+      "best": "C",
+      "why": "A minute is too short for a phone, a login and a thought. And it isn’t needed any more: among any two of the three, at least one has every confirmed order, and only that one can be chosen. A machine that is cut off can’t get two votes, so there is never a second leader who can confirm anything.",
+      "youPay": "Three machines that vote, and no writes when two of them are gone."
+    },
+    {
+      "change": "The region closes one of the three buildings. Only two places are left, and there is nowhere else to put a third.",
+      "best": "B",
+      "why": "More than half of two is two. If one building is gone, the other can’t have a majority, just when it is needed. And if one alone were allowed to decide, a cut cable would make two leaders. So somebody has to look again.",
+      "youPay": "The minutes until somebody is awake and sure."
+    }
+  ],
+  "sources": [
+    {
+      "source": "aws-dr-options",
+      "for": "Backups are the simplest and cheapest way back, and the slowest"
+    },
+    {
+      "source": "github-2018",
+      "for": "After 43 seconds without a line, both sites held writes that the other lacked, and putting that right took a day"
+    },
+    {
+      "source": "postgres-failover",
+      "for": "PostgreSQL doesn’t find out by itself that the main server is dead, and an old one that comes back must be told"
+    },
+    {
+      "source": "etcd-failures",
+      "for": "A new leader is chosen without a person; without a majority nothing is written"
+    },
+    {
+      "source": "raft-paper",
+      "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+    }
+  ]
+}

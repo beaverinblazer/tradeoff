@@ -9,26 +9,14 @@
       "name": "Don’t wait for any copy (asynchronous)",
       "winsWhen": "Losing the last moments of writes is acceptable, and waiting would cost more than that.",
       "costs": "If the leader dies, the last writes are gone, although somebody has read “Saved”.",
-      "givenAwayBy": [
-        "asynchronous",
-        "async",
-        "asynchronously",
-        "eventual",
-        "fire and forget"
-      ]
+      "givenAwayBy": ["asynchronous", "async", "asynchronously", "eventual", "fire and forget"]
     },
     {
       "id": "B",
       "name": "Wait for one copy nearby (synchronous)",
       "winsWhen": "What was confirmed must survive the loss of a machine, and a copy stands close by.",
       "costs": "Each write takes a little longer, and none gets through while that copy is down.",
-      "givenAwayBy": [
-        "synchronous",
-        "sync",
-        "synchronously",
-        "wait for one",
-        "2-safe"
-      ]
+      "givenAwayBy": ["synchronous", "sync", "synchronously", "wait for one", "2-safe"]
     },
     {
       "id": "C",
@@ -154,7 +142,5 @@
       "for": "After 43 seconds without a line, both sites held writes that the other lacked, and putting that right took a day"
     }
   ],
-  "ddia": [
-    6
-  ]
+  "ddia": [6]
 }

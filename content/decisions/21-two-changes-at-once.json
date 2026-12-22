@@ -126,6 +126,14 @@
   ],
   "confusedWith": [
     {
+      "decision": 18,
+      "why": "The freshest read doesn’t help here. What was true when you looked can be old when you write."
+    },
+    {
+      "decision": 28,
+      "why": "There, each of two copies has already said yes, and neither saw the other. Here, one database sees both changes and can stop one."
+    },
+    {
       "decision": 29,
       "why": "That one keeps two workers apart who write somewhere else. Here both write rows in one database, and the database can help."
     },

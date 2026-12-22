@@ -21,10 +21,7 @@
   "key": {
     "answer": "C",
     "reason": "another-reader",
-    "decidedBy": [
-      "It reads the offer from a copy",
-      "the shop had to keep to it"
-    ],
+    "decidedBy": ["It reads the offer from a copy", "the shop had to keep to it"],
     "why": "The clerk did see the right price, and that was no help. The promise “you see your own changes” holds for the clerk’s pages, and it is the assistant that reads here. To wait ten seconds would help on most days, and not on those when the copy is minutes behind. The offer is read once for 3,000 letters. So reading it from the main database costs nothing that anybody would notice.",
     "cost": "For about an hour a year no letters can go out.",
     "whatFlips": "If each letter were shown to a clerk before it left, an old price would be seen in time.",

@@ -152,8 +152,5 @@
       "for": "Which rules can be kept without asking each other, and which can’t"
     }
   ],
-  "ddia": [
-    6,
-    10
-  ]
+  "ddia": [6, 10]
 }

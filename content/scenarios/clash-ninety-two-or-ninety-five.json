@@ -21,10 +21,7 @@
   "key": {
     "answer": "B",
     "reason": "both-took",
-    "decidedBy": [
-      "both said 100",
-      "one says 92 and the other 95"
-    ],
+    "decidedBy": ["both said 100", "one says 92 and the other 95"],
     "why": "Eight were taken here and five there, so 87 are left. Neither of the two numbers is right, and neither clerk is. If each warehouse writes down what it has taken, and not what is left, the two lists can be joined at any time and in any order. To count 200 shelves would take thirteen hours a day.",
     "cost": "Until the line is back, both believe that there is more than there is.",
     "whatFlips": "If the two had changed the name of the goods, and not a number, there would be nothing to add up.",

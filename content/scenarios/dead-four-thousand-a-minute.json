@@ -1,0 +1,44 @@
+{
+  "id": "dead-four-thousand-a-minute",
+  "card": "fork",
+  "decision": 30,
+  "domain": "payments",
+  "text": "A payment firm keeps its accounts in three buildings of one city. A payment is confirmed once two of them have it. One machine takes all the writes. Three times a year it dies. Then somebody on duty looks, thinks and moves the writes to another building. That takes nine minutes, and in ten years they have never been wrong. A minute without payments costs €4,000. “If the machines do that by themselves, they’ll also switch when nothing is broken,” says a colleague, “about five times a year.” One switch stops the payments for 20 seconds. To start a dead machine again takes a quarter of an hour.",
+  "reasons": [
+    {
+      "id": "eight-short",
+      "text": "Eight short stops cost less than three long ones, and no payment can be lost"
+    },
+    {
+      "id": "never-wrong",
+      "text": "Somebody who has never been wrong in ten years should go on deciding"
+    },
+    {
+      "id": "no-false-alarm",
+      "text": "A switch while nothing is broken must be avoided"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "eight-short",
+    "decidedBy": [
+      "A payment is confirmed once two of them have it",
+      "That takes nine minutes",
+      "One switch stops the payments for 20 seconds"
+    ],
+    "why": "Nine minutes, three times a year, cost €108,000. Eight switches of 20 seconds cost less than €11,000, and five of them are for nothing. So the colleague is right, and it doesn’t matter. A switch for nothing is only bad if something gets lost. Here every confirmed payment is in two buildings, and one of any two buildings has it. To be right for ten years is a good record, but it takes nine minutes.",
+    "cost": "Payments stop five times a year although nothing is broken.",
+    "whatFlips": "If the other two buildings were some seconds behind, each false alarm could lose payments. Then somebody should look first.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      },
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      }
+    ]
+  }
+}

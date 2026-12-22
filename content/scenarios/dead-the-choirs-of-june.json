@@ -1,0 +1,36 @@
+{
+  "id": "dead-the-choirs-of-june",
+  "card": "fork",
+  "decision": 30,
+  "domain": "events",
+  "text": "In June, 140 choirs sing in the parks of a town. The programme is on a website. Four people in an office write it into a database, and every few minutes the site makes its pages from it. When the database was gone for 50 minutes last June, visitors went on reading the pages, and the office drank coffee. Then somebody noticed it and put yesterday’s backup on a new machine. Nine changes had to be typed in again. A member of the board was cross and has asked for an offer: two more machines, always up to date, for €260 a month. “Then it would have been one minute,” says the offer.",
+  "reasons": [
+    {
+      "id": "visitors-read-on",
+      "text": "For the visitors nothing stops, and nine changes are quickly typed"
+    },
+    {
+      "id": "one-not-fifty",
+      "text": "One minute is better than fifty"
+    },
+    {
+      "id": "in-june",
+      "text": "In June, with 140 choirs, nothing may stop"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "visitors-read-on",
+    "decidedBy": ["visitors went on reading the pages", "Nine changes had to be typed in again"],
+    "why": "The offer is right about the minute. But who would have had something from it? The pages were there all the time. Four people waited for 50 minutes and then typed nine lines. For €260 a month, that can happen quite often. What is worth more is a look at the backup: can it be read, and does the new machine still take less than an hour?",
+    "cost": "An hour without changes now and then, and some lines to type again.",
+    "whatFlips": "If the site also sold tickets, each minute would cost money, and a sale can’t be typed in again from memory.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Backups are the simplest and cheapest way back, and the slowest"
+      }
+    ]
+  }
+}

@@ -21,10 +21,7 @@
   "key": {
     "answer": "C",
     "reason": "no-gap",
-    "decidedBy": [
-      "A charger says it once and forgets it",
-      "forty seconds pass"
-    ],
+    "decidedBy": ["A charger says it once and forgets it", "forty seconds pass"],
     "why": "Nine times forty seconds are six minutes a year, or €24,000 in fines. A third machine costs €10,800. But it only helps if nobody has to take over: if every machine can write, two go on while the third is gone, and there is no gap. When two of them differ, the later news counts, and ten seconds later there is a newer one anyway.",
     "cost": "A third machine, and now and then a map on which two machines tell two stories.",
     "whatFlips": "If a charger kept its news until somebody had confirmed it, forty seconds would do no harm, and one machine with a second beside it would be enough.",

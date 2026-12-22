@@ -21,9 +21,7 @@
   "key": {
     "answer": "A",
     "reason": "ten-seconds-back",
-    "decidedBy": [
-      "Every phone sends the place every ten seconds"
-    ],
+    "decidedBy": ["Every phone sends the place every ten seconds"],
     "why": "If the main machine dies, two seconds of places are missing. Ten seconds later every phone that is still playing has sent a new one. The others go back a little and see the last scene twice. Nobody will write a letter about that. For a purchase it is right to wait. The same care for everything costs €36,000 a year here and protects nothing.",
     "cost": "After a crash, a few films begin some seconds too early.",
     "whatFlips": "If a place were sent only once, at the end of the film, and somebody were paid by it, it would be worth protecting.",

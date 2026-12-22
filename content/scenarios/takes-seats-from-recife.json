@@ -21,10 +21,7 @@
   "key": {
     "answer": "A",
     "reason": "only-together",
-    "decidedBy": [
-      "purchases worth €11,000 a month are given up",
-      "300 seats were sold twice"
-    ],
+    "decidedBy": ["purchases worth €11,000 a month are given up", "300 seats were sold twice"],
     "why": "Two databases that hear of each other two seconds late will each sell the same good seat. 300 times €70 is €21,000 a month, nearly twice what the wait costs. So the seats stay in one place, which sees every sale. Then look at the wait itself: if the four writes travelled together, a buyer in Brazil would wait for one trip and not for four.",
     "cost": "Buyers in Brazil go on waiting, and when Madrid is down nobody can buy.",
     "whatFlips": "If a seat sold twice could be made good for €20, the second database would pay.",

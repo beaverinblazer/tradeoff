@@ -110,6 +110,10 @@
     {
       "decision": 23,
       "why": "That one is about the same wish that comes twice. One worker at a time doesn’t stop that."
+    },
+    {
+      "decision": 30,
+      "why": "There, one machine leads for months, and the others must notice when it is gone. Here, it is one job, for some minutes."
     }
   ],
   "keepInMind": [

@@ -23,14 +23,7 @@
       "name": "Merge both by a rule",
       "winsWhen": "Both changes can be true together: things in a basket, counts, sets.",
       "costs": "The rule can be wrong now and then: something that was taken out comes back.",
-      "givenAwayBy": [
-        "merge",
-        "merged",
-        "merging",
-        "CRDT",
-        "conflict-free",
-        "union"
-      ]
+      "givenAwayBy": ["merge", "merged", "merging", "CRDT", "conflict-free", "union"]
     },
     {
       "id": "C",
@@ -172,8 +165,5 @@
       "for": "Each row has a home region: quick there, slower from elsewhere"
     }
   ],
-  "ddia": [
-    6,
-    9
-  ]
+  "ddia": [6, 9]
 }

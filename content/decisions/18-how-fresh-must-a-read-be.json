@@ -155,9 +155,5 @@
       "for": "A write that is made only if a condition holds against the newest version"
     }
   ],
-  "ddia": [
-    6,
-    10,
-    13
-  ]
+  "ddia": [6, 10, 13]
 }

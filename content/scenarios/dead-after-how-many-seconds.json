@@ -1,0 +1,53 @@
+{
+  "id": "dead-after-how-many-seconds",
+  "card": "ask",
+  "decision": 30,
+  "domain": "payments",
+  "text": "“When the main database is silent, a program is to make the copy the new one. After how many seconds?” That is the whole message. You may ask two questions.",
+  "questions": [
+    {
+      "id": "has-everything",
+      "text": "Does the copy have everything that was confirmed?",
+      "worth": 3,
+      "why": "If not, each switch loses something, and a program that is quick loses it quickly."
+    },
+    {
+      "id": "who-watches",
+      "text": "Where does the program run, and what if only its own line is cut?",
+      "worth": 3,
+      "why": "A single watcher can be the one that is cut off. Then it kills a healthy database, after any number of seconds."
+    },
+    {
+      "id": "minute-costs",
+      "text": "What does a minute without the database cost?",
+      "worth": 1,
+      "why": "You need it for the number of seconds. First it must be clear that a program may do this at all."
+    },
+    {
+      "id": "longest-pause",
+      "text": "What is the longest silence of a healthy database?",
+      "worth": 1,
+      "why": "It helps to choose the number. But it doesn’t say what a mistake costs."
+    },
+    {
+      "id": "how-large",
+      "text": "How large is the database?",
+      "worth": 0,
+      "why": "A copy is there already, so nothing has to be moved."
+    }
+  ],
+  "key": {
+    "why": "The message asks for a number, and the number is the last question. First: what is lost if the program is wrong, and how can it be wrong? With a copy that is behind and a watcher on one machine, no number of seconds is right.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "github-2018",
+        "for": "After 43 seconds without a line, both sites held writes that the other lacked, and putting that right took a day"
+      },
+      {
+        "source": "postgres-failover",
+        "for": "PostgreSQL doesn’t find out by itself that the main server is dead, and an old one that comes back must be told"
+      }
+    ]
+  }
+}

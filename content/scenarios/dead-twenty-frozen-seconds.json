@@ -1,0 +1,24 @@
+{
+  "id": "dead-twenty-frozen-seconds",
+  "card": "shift",
+  "decision": 30,
+  "domain": "platform",
+  "option": "C",
+  "text": "A service sends out text messages for shops. Its database is on three machines in three buildings, and whatever is confirmed is in two of them. If the first one is silent for 5 seconds, the other two choose a new one. Until that works, no text goes out for 30 seconds. The shops notice nothing up to a minute.",
+  "newFact": "Since May a new kind of backup is made, four times a day. While it begins, the first machine stands still for up to 20 seconds. The time of silence can be set to 25 seconds.",
+  "key": {
+    "answer": "less",
+    "why": "With 5 seconds, a healthy machine would be replaced up to four times a day. With 25, that is over. But after a real death it now takes 55 seconds until texts go out again, and the shops notice from 60 on. The choice still holds, since nobody could be quicker. But it was well inside its limit, and now it only just fits.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      },
+      {
+        "source": "gce-live-migration",
+        "for": "A machine that is moved stands still for a moment, and then its clock jumps forward"
+      }
+    ]
+  }
+}

@@ -94,6 +94,10 @@
   ],
   "confusedWith": [
     {
+      "decision": 30,
+      "why": "That one is a way to reach the target: whether a person is quick enough to switch, or machines must do it."
+    },
+    {
       "decision": 38,
       "why": "That watches what this one has promised, and says who hears of it when the promise is in danger, and when."
     }

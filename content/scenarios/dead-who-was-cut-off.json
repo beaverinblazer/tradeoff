@@ -1,0 +1,48 @@
+{
+  "id": "dead-who-was-cut-off",
+  "card": "compare",
+  "decision": 30,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "A till company has a main database and a copy in another building. A small program beside the copy asks the main one each second if it is there. In the night, the cable of the copy’s building is cut. The program hears nothing, and makes the copy the new main one."
+    },
+    {
+      "domain": "events",
+      "text": "A stadium has a north gate and a south gate. If the north gate is closed, the steward in the south sends everybody to a side door. On Saturday the south’s radio is broken. The steward calls the north, hears nothing, and sends 4,000 people to the side door. In the north, an empty gate stands open."
+    }
+  ],
+  "choices": [
+    {
+      "id": "judge-cut-off",
+      "text": "Whoever judged the other was the one that was cut off"
+    },
+    {
+      "id": "waited-too-short",
+      "text": "Both should have waited some seconds longer before they acted"
+    },
+    {
+      "id": "really-down",
+      "text": "The other side was really gone, and it was right to act"
+    },
+    {
+      "id": "copy-behind",
+      "text": "The one that took over didn’t have the newest data"
+    }
+  ],
+  "key": {
+    "answer": "judge-cut-off",
+    "why": "Both heard nothing, and both took that for news about the other side. It was news about themselves. The cable was cut on the copy’s side, and the radio was broken in the south. To wait longer wouldn’t have changed that. A second and a third observer in other places would have: then the one that is cut off is alone with its opinion.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      },
+      {
+        "source": "failure-detectors",
+        "for": "Over a line without a time limit, a machine that has crashed can’t be told from one that is only very slow"
+      }
+    ]
+  }
+}

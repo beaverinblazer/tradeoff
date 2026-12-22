@@ -1,0 +1,41 @@
+{
+  "id": "dead-the-last-one-is-well",
+  "card": "price",
+  "decision": 30,
+  "domain": "logistics",
+  "option": "C",
+  "text": "A port keeps its list of containers on three machines in three buildings. They choose among themselves which one takes the entries. In four years that has gone wrong for nobody. In October the first building is closed for three weeks because of asbestos. On the ninth day, a digger cuts the power of the second. The machine in the third is well. It has every container, down to the last entry of that morning. The crane drivers can look things up on it. But when one of them wants to enter a container, it says no, for five hours.",
+  "choices": [
+    {
+      "id": "may-not-alone",
+      "text": "That a healthy machine may not go on alone"
+    },
+    {
+      "id": "entries-lost",
+      "text": "That entries are lost when a building fails"
+    },
+    {
+      "id": "choice-takes-long",
+      "text": "That it takes long until a new one is chosen"
+    },
+    {
+      "id": "readers-behind",
+      "text": "That those who read see an old list"
+    }
+  ],
+  "key": {
+    "answer": "may-not-alone",
+    "why": "The third machine can’t know that the other two are dead. Perhaps only its line is cut, and those two are taking entries together. So it needs one more voice, and none is left. Nothing was lost, and nothing was old. The port paid for never having two lists. It could have put a new third machine somewhere on the first day of the asbestos.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      },
+      {
+        "source": "etcd-faq",
+        "for": "How many machines a majority needs, and how many may fail"
+      }
+    ]
+  }
+}

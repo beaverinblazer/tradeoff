@@ -21,10 +21,7 @@
   "key": {
     "answer": "A",
     "reason": "later-is-meant",
-    "decidedBy": [
-      "costs the hosts €700 a day",
-      "In 290 of them"
-    ],
+    "decidedBy": ["costs the hosts €700 a day", "In 290 of them"],
     "why": "It is true that only the host knows. But six in ten don’t answer, and the empty night costs more than a wrong price: €700 a day against ten times €30. So the later price stands, and the host sees it on the calendar. The higher price would be wrong whenever a host had just gone down with it, and that is what most of them do when a night is still empty.",
     "cost": "About ten nights a day are sold at a price that the host had already changed.",
     "whatFlips": "If a wrong price cost €100 and not €30, asking would be the cheaper way.",
