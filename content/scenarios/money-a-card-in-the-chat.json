@@ -1,0 +1,36 @@
+{
+  "id": "money-a-card-in-the-chat",
+  "card": "note",
+  "note": "money-in-a-database",
+  "domain": "assistant",
+  "text": "A company sells an assistant that answers customers of other firms. Card payments go straight from the customer’s browser to a payment company. “We never see a card number,” it says in the contract. In March a customer types all sixteen digits into the chat: “It’s this one!” Every chat is stored.",
+  "choices": [
+    {
+      "id": "now-they-have-one",
+      "text": "The company now has card data, and the strict rules for that apply"
+    },
+    {
+      "id": "customers-own-fault",
+      "text": "The rules don’t apply, for the customer has typed it by mistake"
+    },
+    {
+      "id": "one-is-nothing",
+      "text": "The rules apply only to those who store many of them"
+    },
+    {
+      "id": "payment-firm-cares",
+      "text": "The payment company is responsible, for it takes the payment"
+    }
+  ],
+  "key": {
+    "answer": "now-they-have-one",
+    "why": "The rules ask who stores, handles or passes on card numbers, and not if they wanted to. And the chat is not only in one database: it is in the log, in the backup, and it went to the model. So look for sixteen digits before anything is stored, and strike them out. The good way that payments take doesn’t help against people who want to be helpful.",
+    "runs": ["now-they-have-one", "now-they-have-one", "now-they-have-one"],
+    "sources": [
+      {
+        "source": "stripe-security",
+        "for": "Whoever stores, handles or passes on card data is bound by PCI DSS"
+      }
+    ]
+  }
+}

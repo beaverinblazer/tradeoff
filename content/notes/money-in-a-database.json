@@ -1,0 +1,21 @@
+{
+  "id": "money-in-a-database",
+  "area": "correctness-and-agreement",
+  "title": "Money: amounts, currencies and card numbers",
+  "text": "Keep an amount as an exact number and its currency right beside it. Payment companies like Stripe count in the smallest unit: 1000 is ten dollars, but it is a thousand yen, for yen have no smaller unit. Without its currency, 1000 says nothing. And don’t use the number types that only come close: many amounts can’t be written in them exactly.\nCard numbers are best never seen by your servers. Whoever stores them, handles them or only passes them on is bound by the rules of the card industry, PCI DSS. The last four digits and the expiry date may be kept.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "stripe-currencies",
+      "for": "Amounts are given in the smallest unit, and some currencies have none below one"
+    },
+    {
+      "source": "stripe-security",
+      "for": "Who is bound by PCI DSS, and which facts about a card may be kept"
+    },
+    {
+      "source": "postgres-numeric-types",
+      "for": "Types that are exact, recommended for money, and types that only come close"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "really-three-thousand-seats",
+  "card": "note",
+  "note": "really-one-at-a-time",
+  "domain": "events",
+  "text": "A ticket seller keeps all free seats in the memory of one program, which handles one purchase after another. A purchase takes 0.4 milliseconds. On an ordinary evening there are 200 a second. For a big concert, 3,000 a second are expected for ten minutes.",
+  "choices": [
+    {
+      "id": "falls-behind",
+      "text": "It falls behind, for each second brings 1.2 seconds of work"
+    },
+    {
+      "id": "just-enough",
+      "text": "It is just enough, for 0.4 milliseconds are far below a second"
+    },
+    {
+      "id": "seat-sold-twice",
+      "text": "Seats get sold twice, for so many come at the same time"
+    },
+    {
+      "id": "more-memory",
+      "text": "It needs more memory, and then it can keep up"
+    }
+  ],
+  "key": {
+    "answer": "falls-behind",
+    "why": "3,000 times 0.4 milliseconds are 1,200 milliseconds, and a second has 1,000. So the line gets longer every second, and after ten minutes it is two minutes long. No seat is sold twice, for they still come one after another. That is the good side, and the limit too: with one thread, the only cures are shorter work, or concerts shared out over several.",
+    "runs": ["falls-behind", "falls-behind", "falls-behind"],
+    "sources": [
+      {
+        "source": "redis-latency",
+        "for": "With a single thread, all requests are served one after another"
+      }
+    ]
+  }
+}

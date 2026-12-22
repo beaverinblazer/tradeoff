@@ -1,0 +1,36 @@
+{
+  "id": "moment-seats-at-nine",
+  "card": "note",
+  "note": "reading-from-one-moment",
+  "domain": "events",
+  "text": "At 9:00 a program begins to count free seats for 4,000 concerts. It works in one transaction, on one picture of the data. At 9:30 it writes: “Jazz in the Harbour: 2 seats free.” A second program reads that and offers the two seats to people on a waiting list.",
+  "choices": [
+    {
+      "id": "true-at-nine",
+      "text": "The two seats were free at 9:00, and may be sold by now"
+    },
+    {
+      "id": "free-while-it-counts",
+      "text": "The two seats are free, for nothing could change while it was counting"
+    },
+    {
+      "id": "wrong-number",
+      "text": "The number is worth nothing, for sales went on while it was counting"
+    },
+    {
+      "id": "free-until-the-end",
+      "text": "The two seats are free until the first program has finished"
+    }
+  ],
+  "key": {
+    "answer": "true-at-nine",
+    "why": "The picture is right, and it is a picture of 9:00. Nothing in it changes, while outside the sales go on. For a report that’s perfect. Whoever wants to sell something must look at the row as it is now, and take the seat in the same step.",
+    "runs": ["true-at-nine", "true-at-nine", "true-at-nine"],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "The picture doesn’t show what others have changed since it was taken"
+      }
+    ]
+  }
+}

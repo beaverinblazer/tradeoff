@@ -1,0 +1,53 @@
+{
+  "id": "paid-but-not-cooked",
+  "unit": 9,
+  "place": 3,
+  "title": "Paid, but not cooked",
+  "story": "In Cluj a customer has paid €31 for a dinner that nobody is going to cook. The kitchen had closed ten minutes early, because of a christening. The money lies with the card company. The order lies in our database. The kitchen’s “no” lies in the database of the kitchen team, on another floor.\n\nWe can’t look into the card company. It lets us do two things: take money, and give it back. The kitchen team has its own releases and would like to keep it that way. “Three places,” says Liis, “and each of them is right.”",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How do we keep the three together?",
+    "choices": [
+      {
+        "id": "one-place",
+        "text": "Put orders, payments and kitchens into one database"
+      },
+      {
+        "id": "step-and-undo",
+        "text": "Let each step start the next, and undo it if a later one fails"
+      },
+      {
+        "id": "all-hold-open",
+        "text": "Let all three hold everything open until each has said yes"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "only-take-and-give",
+        "text": "One of the three can only take money and give it back"
+      },
+      {
+        "id": "no-use-alone",
+        "text": "A payment without a dinner is of no use to the customer"
+      },
+      {
+        "id": "sure-first",
+        "text": "The customer should hear nothing until it is certain"
+      }
+    ],
+    "key": {
+      "answer": "step-and-undo",
+      "reason": "only-take-and-give",
+      "why": "It would be lovely to have all of it or nothing, and both of the other proposals promise that. But the card company won’t move into our database, and it won’t hold anything open for us either. It takes money, and it gives it back. (Some can also hold money and take it later. That would be worth asking for.) So that is what we have to build with: the order is saved, then it is paid, then it goes to the kitchen. If the kitchen says no, that starts the way back, and the customer gets the €31. For a short time somebody has paid for nothing. We can’t get rid of that, only make sure that it always ends.",
+      "runs": ["step-and-undo", "step-and-undo", "step-and-undo"]
+    }
+  },
+  "ladder": {
+    "decision": 22,
+    "steps": [1, 2]
+  }
+}

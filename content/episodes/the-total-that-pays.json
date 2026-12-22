@@ -1,0 +1,25 @@
+{
+  "id": "the-total-that-pays",
+  "unit": 9,
+  "place": 6,
+  "title": "The total that pays",
+  "story": "We have a streaming platform now. It reads the list of all orders and keeps a total for each restaurant: what it has earned this week. Its makers promise that every order counts exactly once, even if the platform has to restart in the middle. We have pulled the plug nine times to see if that is true. It is.\n\nSo this week somebody had a good idea. When a total is ready, the platform now also starts the payment at the bank. On Thursday it had to restart. All the totals are right, to the cent. Eleven restaurants have been paid twice, and one of them has already said thank you.",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the arrow that the promise of the platform’s makers doesn’t cover.",
+    "key": {
+      "answer": "pays-out",
+      "why": "When it restarts, the platform goes back a little and reads the last orders again. It can do that safely, because it saves its totals and how far it has read in one step. So a second round leaves no trace in the totals. But the bank isn’t part of that step. In the first round it was asked to pay, and in the second it was asked again, and nobody had told it that this was the same payment. The promise is true, and it ends where the platform ends. Whatever leaves it needs a mark of its own, so that the other side can recognise it.",
+      "runs": ["pays-out", "pays-out", "pays-out"]
+    }
+  },
+  "ladder": {
+    "decision": 23,
+    "steps": [4, 5]
+  },
+  "notes": ["is-the-data-still-right"]
+}

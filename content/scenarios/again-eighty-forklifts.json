@@ -1,0 +1,36 @@
+{
+  "id": "again-eighty-forklifts",
+  "card": "fork",
+  "decision": 23,
+  "domain": "logistics",
+  "text": "On a wall in a warehouse, a screen shows where eighty forklifts are and how full their batteries are. Each forklift reports that twice a second. If it gets no answer within a second, it sends the same report again, up to five times. Between the steel racks many answers get lost, and a third of everything on the radio is repeats. In the afternoon the radio is so full that the scanners have to wait. With a single try, one report in eight would never arrive.",
+  "reasons": [
+    {
+      "id": "newer-is-there",
+      "text": "By the time a repeat is sent, newer reports are there already"
+    },
+    {
+      "id": "place-stays-a-place",
+      "text": "A place that is reported twice is still the same place"
+    },
+    {
+      "id": "none-may-miss",
+      "text": "With a report missing, nobody knows for sure where the forklift is"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "newer-is-there",
+    "decidedBy": ["reports that twice a second", "If it gets no answer within a second"],
+    "why": "By the third try a report is two seconds old, and the forklift has sent four newer ones. The old one says only where it was. It is true that a repeat does no harm on the screen, but it does in the air: a third of the radio is full of news from the past, and the scanners wait for it. One lost report in eight sounds like much, but the next one comes half a second later.",
+    "cost": "Between bad racks, a forklift may stand still on the screen for a second or two.",
+    "whatFlips": "If a report said something that happens only once, such as “pallet dropped”, there would be no next one to make up for it.",
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "Messages that are never sent again may be lost, but never come twice"
+      }
+    ]
+  }
+}

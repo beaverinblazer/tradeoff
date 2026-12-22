@@ -97,6 +97,10 @@
       "why": "That one is chosen in advance: is an answer needed at all? This one is about a call that should have had one."
     },
     {
+      "decision": 23,
+      "why": "That one makes sure that a second try doesn’t do the work twice. This one is about whether to send it at all, and when."
+    },
+    {
       "decision": 25,
       "why": "That one is about what the user sees once we have stopped trying. This one is about whether to go on trying, and how."
     }

@@ -100,6 +100,12 @@
     "If new exceptions need new code every week, fixed steps may become an agent.",
     "If a step can’t be undone and nobody approves it, an agent goes back to fixed steps."
   ],
+  "confusedWith": [
+    {
+      "decision": 22,
+      "why": "That one is about steps that change data in several services, and how to take them back. Here it is about who chooses the next step."
+    }
+  ],
   "keepInMind": [
     "Start with the simplest thing that works, and add steps or freedom only when that has been measured to help.",
     "A step that needs judgement is no reason for an agent. Fixed steps can have a model in one of them.",

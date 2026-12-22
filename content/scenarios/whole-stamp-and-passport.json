@@ -1,0 +1,44 @@
+{
+  "id": "whole-stamp-and-passport",
+  "card": "compare",
+  "decision": 22,
+  "cases": [
+    {
+      "domain": "logistics",
+      "text": "A container is to leave tonight. Its place on the ship is booked, the freight is paid, and the papers go to customs. Place and money can be had back. What customs has stamped can’t be withdrawn. The shipping company says no now and then, even an hour before."
+    },
+    {
+      "domain": "public",
+      "text": "For a passport, an office checks the photo, takes the fee and prints the booklet with its number, all within three weeks. The fee can be paid back. A booklet that has been printed can’t be made unprinted, and somebody has to explain every number. One photo in thirty is refused."
+    }
+  ],
+  "choices": [
+    {
+      "id": "no-way-back",
+      "text": "One of the steps can’t be undone, so all that can fail comes before it"
+    },
+    {
+      "id": "another-company",
+      "text": "Another company takes part, and it says yes or no when it likes"
+    },
+    {
+      "id": "three-weeks",
+      "text": "It takes so long that people will ask how far it has got"
+    },
+    {
+      "id": "one-office",
+      "text": "All of it belongs to one office, so one database is enough"
+    }
+  ],
+  "key": {
+    "answer": "no-way-back",
+    "why": "The stamp and the printed booklet are where the way back ends. If the ship or the photo is refused after that, there are papers for a container that stays, or a passport that nobody may have. So the order decides: first everything that can say no and be undone, then the step that can’t, and after it only what can be tried again. Another company takes part only with the container, and only the passport takes weeks.",
+    "runs": ["no-way-back", "no-way-back", "no-way-back"],
+    "sources": [
+      {
+        "source": "azure-saga",
+        "for": "The step that can’t be undone: everything before it can still be taken back, everything after it is tried until it works"
+      }
+    ]
+  }
+}

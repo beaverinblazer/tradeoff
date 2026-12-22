@@ -80,6 +80,12 @@
     "“It must not show when it was made” moves ids that sort by time to fully random ones.",
     "One database, and readers who are all colleagues, move random ids back to a number."
   ],
+  "confusedWith": [
+    {
+      "decision": 23,
+      "why": "That one also gives something a name of its own, so that a second try can be recognised. Here it is about how the names of records are made."
+    }
+  ],
   "keepInMind": [
     "No id takes the place of the question “may this person see it?”. If the program doesn’t ask that, a random id only hides the hole.",
     "A column for ids has a largest number. With 4 bytes it is about 2.1 billion, and a busy table gets there. Look at how far yours has come.",

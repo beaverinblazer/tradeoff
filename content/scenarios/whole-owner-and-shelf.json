@@ -1,0 +1,24 @@
+{
+  "id": "whole-owner-and-shelf",
+  "card": "shift",
+  "decision": 22,
+  "domain": "logistics",
+  "option": "B",
+  "text": "A warehouse company has two databases that must always agree: one says who owns the goods, the other where they stand. With each change, both first promise to make it, and only when both have promised do they finish. Until then, the rows are held. The two stand in the same hall, and a message from one to the other takes a quarter of a millisecond. The largest owner has one row in the first, and it changes 60 times a second.",
+  "newFact": "In spring the second database moves to another country. A message will take 20 milliseconds each way.",
+  "key": {
+    "answer": "much-less",
+    "why": "The first database has promised and must hold its row until it hears that the other has promised too. That is at least 20 milliseconds there and 20 back. So the owner’s row can change 25 times a second at most, and it has to change 60 times. The rule is as important as before, but both databases can no longer wait for each other. The two must go into one database, or the steps must follow each other and be undone if needed.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "postgres-prepare-transaction",
+        "for": "What has been promised keeps its rows held until it is finished"
+      },
+      {
+        "source": "postgres-atomic-commit",
+        "for": "Two-phase commit: every database finishes, or none does"
+      }
+    ]
+  }
+}

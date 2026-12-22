@@ -140,6 +140,10 @@
       "why": "That one asks whether to split at all. Only parts that run apart have to send each other anything."
     },
     {
+      "decision": 22,
+      "why": "That one is about several steps that must all happen or be undone. Here one part only tells the others what has happened."
+    },
+    {
       "decision": 24,
       "why": "There the call is the right way, and once in a while no answer comes. This one asks whether it should be a call at all."
     },

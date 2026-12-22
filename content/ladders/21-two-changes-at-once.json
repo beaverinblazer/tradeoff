@@ -1,0 +1,54 @@
+{
+  "decision": 21,
+  "setting": "How many portions a restaurant can still sell today. The numbers are rows in one database.",
+  "steps": [
+    {
+      "change": "There is one row for each dish, with the portions that are left. An order takes some off, and the number may not fall below zero.",
+      "best": "A",
+      "why": "The whole rule looks at one row: take two off, if at least two are left. The database can do that in one step, and nobody can get in between. Nobody has to wait for a program or start again.",
+      "youPay": "The rule must fit into one statement."
+    },
+    {
+      "change": "Our own program must now work something out between reading the number and saving it: how many half portions still fit into the pans. That takes a moment. Two orders for the same dish at the same time are rare.",
+      "best": "C",
+      "why": "One statement can’t do our program’s sums any more. But two orders seldom meet. So each one looks when saving if the row is still as it was. If it isn’t, it reads again and does its sum again. To hold the row would work as well, but then every order pays for something that hardly ever happens.",
+      "youPay": "Now and then an order does its sum twice."
+    },
+    {
+      "change": "A video has made one dish famous. At lunch, dozens of orders for it arrive in the same second. The sum takes 5 milliseconds.",
+      "best": "B",
+      "why": "Now nearly every order would find the row changed, start again, and find it changed again. In a queue each does its sum once. At 5 milliseconds each, one row can serve up to 200 orders a second, and dozens are far below that.",
+      "youPay": "The orders for this dish wait in line. And an order that holds two dishes can block another one."
+    },
+    {
+      "change": "Lunch is calm again. But the kitchen has a new rule: at most fifty portions in all, over the rows of all dishes. These rows are changed in many places in the code, and more are added.",
+      "best": "D",
+      "why": "Two orders can take different dishes, so neither touches the other’s row, and together they sell portion fifty-one. We would have to find every place in the code and hold the right rows in each. The database can do it instead: it lets changes through only if they could have run one after another.",
+      "youPay": "Some orders are thrown out and must run again, and each of the many places must be able to do that."
+    },
+    {
+      "change": "The kitchen’s total now has a row of its own, “portions left in all”. Every order takes its portions off that one row. Our program has no sums to do any more.",
+      "best": "A",
+      "why": "Now the rule looks at one row again. Take three off, if at least three are left: one step, and the database does it. Nothing about the kitchen has changed, only where we keep the number.",
+      "youPay": "The total must be changed with every order, and the rule must fit into one statement."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-transaction-isolation",
+      "for": "An update that waits and then works with the new row, what each level lets through, and changes that must run again"
+    },
+    {
+      "source": "postgres-constraints",
+      "for": "A rule the database keeps by itself, as long as it looks at one row"
+    },
+    {
+      "source": "rfc-9110",
+      "for": "A change that is made only if the version is still the one that was read"
+    },
+    {
+      "source": "postgres-explicit-locking",
+      "for": "Rows that are held until the end of a change, and two holders who block each other"
+    }
+  ]
+}

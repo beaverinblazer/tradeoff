@@ -1,0 +1,53 @@
+{
+  "id": "ten-places-at-six",
+  "unit": 9,
+  "place": 8,
+  "title": "Ten places at six",
+  "story": "In Bucharest you can now choose when your dinner comes. At 18:00 there are ten places in each district, because our couriers there can carry ten dinners at that time and not one more. The eleventh would arrive at seven, and cold.\n\nYesterday fourteen people chose 18:00. All of them saw “free”. All of them typed in their address and their card number, which takes about three minutes, and longer with a child on your arm. Ten got a dinner. Four got a message at the end: “Sorry, somebody was faster.” One of the four has written back. It is a long letter.",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we do with the ten places?",
+    "choices": [
+      {
+        "id": "keep-it-for-them",
+        "text": "Keep a place for ten minutes for whoever has chosen it"
+      },
+      {
+        "id": "check-at-the-end",
+        "text": "Give a place to whoever pays first, and check it then"
+      },
+      {
+        "id": "take-them-all",
+        "text": "Take all fourteen, and make it up to those who get it late"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "three-minutes",
+        "text": "Between choosing and paying, people work on it for minutes"
+      },
+      {
+        "id": "paid-is-sure",
+        "text": "Only somebody who has paid is sure to want a place"
+      },
+      {
+        "id": "few-of-many",
+        "text": "Four in fourteen is a number we could still apologise to"
+      }
+    ],
+    "key": {
+      "answer": "keep-it-for-them",
+      "reason": "three-minutes",
+      "why": "What made the four angry wasn’t that ten places are ten. It was that they heard so after three minutes of work. So the answer has to come when they choose, and then it has to stay true until they have paid. A place that is theirs for ten minutes does that. If somebody goes away, it is free again, a little late. To check only at the end is what we do today, and it is fair and correct, and it wrote four people a message. To take all fourteen would mean four cold dinners every evening, for the couriers can’t carry them.",
+      "runs": ["keep-it-for-them", "keep-it-for-them", "keep-it-for-them"]
+    }
+  },
+  "ladder": {
+    "decision": 49,
+    "steps": [1, 2, 3, 4]
+  }
+}

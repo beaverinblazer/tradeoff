@@ -1,0 +1,48 @@
+{
+  "id": "only-one-of-them-was-awake",
+  "card": "compare",
+  "decision": 29,
+  "cases": [
+    {
+      "domain": "platform",
+      "text": "A rented computer is moved to another building while it runs, and stands still for fifty seconds. A program on it was just about to switch off old servers. After thirty seconds, another program was given its task. Then the first one goes on with its next line."
+    },
+    {
+      "domain": "logistics",
+      "text": "A driver accepts a job on a tablet, puts it into a pocket and helps to unload a truck. After ten minutes the job goes to a colleague. Then the tablet comes out of the pocket. It still shows the job, and the driver sets off."
+    }
+  ],
+  "choices": [
+    {
+      "id": "did-not-notice",
+      "text": "The one who was away doesn’t know that somebody else has taken over"
+    },
+    {
+      "id": "moved-away",
+      "text": "The computer was moved while something was running on it"
+    },
+    {
+      "id": "something-else-first",
+      "text": "Somebody accepted a task and then did something else first"
+    },
+    {
+      "id": "given-away-too-soon",
+      "text": "The task was given away too soon, and more patience would have been enough"
+    }
+  ],
+  "key": {
+    "answer": "did-not-notice",
+    "why": "For the program no time has passed, and the tablet shows what it showed ten minutes ago. Neither can feel that it was away. With more patience it would happen less often, but there is always a longer pause, and meanwhile nobody does the work. So the check belongs where the task is carried out: the servers, or whoever hands out the goods, must be able to say “That’s no longer yours”.",
+    "runs": ["did-not-notice", "did-not-notice", "did-not-notice"],
+    "sources": [
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "Locks that only save work, locks for correctness, and what a pause does to both"
+      },
+      {
+        "source": "aws-dynamodb-2025",
+        "for": "A slow worker wrote an old plan over a newer one"
+      }
+    ]
+  }
+}

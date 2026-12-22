@@ -1,0 +1,36 @@
+{
+  "id": "ends-every-stretch-was-checked",
+  "card": "note",
+  "note": "from-end-to-end",
+  "domain": "video",
+  "text": "A film goes from a studio to a video site over five machines. On each stretch it is checked that every byte has arrived as it was sent. No check has reported anything. Yet the film that arrives has a green stripe from minute 12 on.",
+  "choices": [
+    {
+      "id": "only-between-machines",
+      "text": "The checks saw only the stretches, and it broke inside a machine"
+    },
+    {
+      "id": "check-was-wrong",
+      "text": "One of the five checks must be broken, for otherwise it would have reported it"
+    },
+    {
+      "id": "sixth-check",
+      "text": "It takes a check on more stretches, for five are too few"
+    },
+    {
+      "id": "was-like-that",
+      "text": "The film must have had the stripe before, since all stretches are fine"
+    }
+  ],
+  "key": {
+    "answer": "only-between-machines",
+    "why": "In the third machine the film lay in memory for a moment, and there a few bytes changed. What the machine then sent on arrived perfectly. A check on each stretch can’t see that, however many stretches there are. The studio must work out a sum over the whole film, and the site must work it out again from what it has saved.",
+    "runs": ["only-between-machines", "only-between-machines", "only-between-machines"],
+    "sources": [
+      {
+        "source": "end-to-end-arguments",
+        "for": "A file can be damaged inside a machine on the way; only a comparison at the end finds it"
+      }
+    ]
+  }
+}

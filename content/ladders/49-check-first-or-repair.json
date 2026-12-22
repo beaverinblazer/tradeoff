@@ -1,0 +1,44 @@
+{
+  "decision": 49,
+  "setting": "Promises to customers and restaurants. Each step is another promise.",
+  "steps": [
+    {
+      "change": "Each restaurant gets a web address with its own name, and prints it on its menus. No two may have the same one. A restaurant does this once.",
+      "best": "A",
+      "why": "If two get the same name, one of them has to print all its menus again, and it will be the angry one. No refund makes that good. The check takes a moment, and nobody chooses a name in a hurry.",
+      "youPay": "A short wait, and no new names while the one place that checks is down."
+    },
+    {
+      "change": "The delivery at 18:00 has ten places. Whoever chooses one still has to type in an address and pay, which takes about three minutes.",
+      "best": "B",
+      "why": "To check only at the end would send people away after they have typed in everything. To say yes to all would mean cold dinners. So the place is theirs for ten minutes, and if they haven’t paid by then, somebody else can have it.",
+      "youPay": "Places that stand empty for a while, for people who left."
+    },
+    {
+      "change": "A dish runs out about once in five hundred orders. A cook would have to look into the pan before each yes, and in a trial one customer in twenty didn’t wait for that.",
+      "best": "C",
+      "why": "Of five hundred customers, one gets an apology, their money back and a dessert. If we asked first, twenty-five of the five hundred would leave. And the pan can be dropped after the cook has looked.",
+      "youPay": "Refunds and apologies, and somebody who sees to them."
+    },
+    {
+      "change": "A customer ticks “no nuts”. In about one order in five hundred, the dish has changed and the menu doesn’t say so yet.",
+      "best": "A",
+      "why": "It is as rare as the empty pan, and asking takes as long. But this time a mistake can’t be made good with a dessert. So the kitchen must say yes first, also if one customer in twenty leaves.",
+      "youPay": "A wait on every such order, and some customers who don’t want to wait."
+    }
+  ],
+  "sources": [
+    {
+      "source": "coordination-avoidance",
+      "for": "Choosing one certain name that nobody else has can’t be done without asking in one place"
+    },
+    {
+      "source": "stripe-limited-inventory",
+      "for": "Some minutes for the buyer, then the place goes back"
+    },
+    {
+      "source": "building-on-quicksand",
+      "for": "Say yes at once and apologise for the few, or check first where the risk is too high; and the real world breaks promises too"
+    }
+  ]
+}

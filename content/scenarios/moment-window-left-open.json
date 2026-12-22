@@ -1,0 +1,36 @@
+{
+  "id": "moment-window-left-open",
+  "card": "note",
+  "note": "reading-from-one-moment",
+  "domain": "platform",
+  "text": "On Friday at six, a programmer opens a transaction in PostgreSQL, at “repeatable read”, looks at one row, and goes home with the window open. In a busy table, 500 rows a second are changed, about 1 KB each. On Monday at six in the morning, 60 hours later, somebody looks at the disk.",
+  "choices": [
+    {
+      "id": "hundred-gigabytes",
+      "text": "About 100 GB of old versions lie on it, kept for that window"
+    },
+    {
+      "id": "one-row-kept",
+      "text": "One old row lies on it, for the window has looked at only one"
+    },
+    {
+      "id": "nobody-could-write",
+      "text": "The table is unchanged, for nobody could write to it"
+    },
+    {
+      "id": "cleaned-as-always",
+      "text": "It is as full as always, since a window that does nothing costs nothing"
+    }
+  ],
+  "key": {
+    "answer": "hundred-gigabytes",
+    "why": "500 KB a second for 60 hours, which are 216,000 seconds, make 108 GB. The database can’t know what the open transaction will ask next. So it keeps each version that could belong to Friday’s picture or came after it, also in tables it never looked at. Nobody had to wait, and that is why nobody noticed.",
+    "runs": ["hundred-gigabytes", "hundred-gigabytes", "hundred-gigabytes"],
+    "sources": [
+      {
+        "source": "postgres-vacuuming",
+        "for": "An old version may not be removed as long as some transaction could still see it"
+      }
+    ]
+  }
+}

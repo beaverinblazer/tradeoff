@@ -1,0 +1,37 @@
+{
+  "id": "only-one-report-by-morning",
+  "card": "price",
+  "decision": 29,
+  "domain": "logistics",
+  "option": "B",
+  "text": "Every night a report is made of what was moved in a warehouse. Three machines could do it, and the first to get the lock begins. After half an hour the lock ends by itself. On Tuesday morning there are two reports in the folder, one from 2:10 and one from 2:41. They differ by four pallets, and the shift leader asks which one is right.",
+  "choices": [
+    {
+      "id": "never-two",
+      "text": "That there are never two at work"
+    },
+    {
+      "id": "machine-may-die",
+      "text": "That a report is made although a machine has died"
+    },
+    {
+      "id": "others-are-free",
+      "text": "That the other machines can do something else"
+    },
+    {
+      "id": "nobody-has-to-choose",
+      "text": "That it works without anybody choosing a machine"
+    }
+  ],
+  "key": {
+    "answer": "never-two",
+    "why": "At 2:40 the lock was over, but the first machine wasn’t done. It was only slow, and nobody can see that from outside. So a second one began. That is the trade: because the lock ends by itself, a machine that has died can’t block the report for ever. For that, two may be at work now and then. If it’s to be one report, the later file could simply take the name of the first.",
+    "runs": ["never-two", "never-two", "never-two"],
+    "sources": [
+      {
+        "source": "redis-distributed-locks",
+        "for": "A lock that runs out keeps others away only if the work ends in time, and is fine where two at once now and then are acceptable"
+      }
+    ]
+  }
+}

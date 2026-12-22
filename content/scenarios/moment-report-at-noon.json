@@ -1,0 +1,36 @@
+{
+  "id": "moment-report-at-noon",
+  "card": "note",
+  "note": "reading-from-one-moment",
+  "domain": "stays",
+  "text": "A report for a site with holiday homes reads all bookings, for forty minutes. The database keeps old versions of its rows. The team runs the report only at night, “because guests couldn’t book while it’s reading”.",
+  "choices": [
+    {
+      "id": "can-run-at-noon",
+      "text": "It may run by day, for whoever reads keeps nobody from booking"
+    },
+    {
+      "id": "must-be-at-night",
+      "text": "It has to stay at night, for bookings would wait forty minutes"
+    },
+    {
+      "id": "would-be-wrong-by-day",
+      "text": "By day it would be wrong, for bookings change while it reads"
+    },
+    {
+      "id": "only-on-a-copy",
+      "text": "It may only run on a copy, for reading and writing exclude each other"
+    }
+  ],
+  "key": {
+    "answer": "can-run-at-noon",
+    "why": "Guests write new versions, and the report goes on reading the old ones. Nobody waits for anybody, and the sum is right for the moment at which it began. The report does cost something by day: work for the disk, and old versions that must be kept for forty minutes. That may be a reason for the night. But the reason they give isn’t one.",
+    "runs": ["can-run-at-noon", "can-run-at-noon", "can-run-at-noon"],
+    "sources": [
+      {
+        "source": "postgres-mvcc",
+        "for": "Reading never blocks writing, and writing never blocks reading"
+      }
+    ]
+  }
+}

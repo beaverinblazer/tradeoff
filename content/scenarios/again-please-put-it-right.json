@@ -1,0 +1,57 @@
+{
+  "id": "again-please-put-it-right",
+  "card": "ask",
+  "decision": 23,
+  "domain": "payments",
+  "text": "“Your interface sometimes books things twice,” a shop writes to a payment company. “Please put that right.” That is the whole letter. You may ask two questions.",
+  "questions": [
+    {
+      "id": "same-wish",
+      "text": "What in the second call says that it is the same wish as the first?",
+      "worth": 3,
+      "why": "If there is nothing, nobody can tell a repeat from a second booking, and no program on our side can put it right alone."
+    },
+    {
+      "id": "set-or-add",
+      "text": "Which call is it, and does it set something or add something?",
+      "worth": 3,
+      "why": "If it sets something, a repeat does no harm and the trouble is elsewhere. If it adds or charges, it needs a key."
+    },
+    {
+      "id": "how-often",
+      "text": "How often has it happened this year?",
+      "worth": 1,
+      "why": "It says how urgent it is. The cure is the same for three and for three hundred."
+    },
+    {
+      "id": "after-how-long",
+      "text": "After how many seconds does the shop try again?",
+      "worth": 1,
+      "why": "A longer wait makes repeats rarer. It never makes them impossible."
+    },
+    {
+      "id": "which-language",
+      "text": "In which language is the shop’s program written?",
+      "worth": 0,
+      "why": "Every language can call twice."
+    }
+  ],
+  "key": {
+    "why": "The shop hears nothing and asks again, which is the right thing to do. So the question isn’t how to stop it, but how to recognise it. That depends on what the call does, and on what it brings along.",
+    "runs": [
+      ["same-wish", "set-or-add"],
+      ["set-or-add", "same-wish"],
+      ["same-wish", "set-or-add"]
+    ],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "A name for each request, given by the caller, tells a repeat from a second wish that looks the same"
+      },
+      {
+        "source": "aws-safe-retries",
+        "for": "A request that can come again without any further effect"
+      }
+    ]
+  }
+}

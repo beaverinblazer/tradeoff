@@ -1,0 +1,44 @@
+{
+  "decision": 29,
+  "setting": "Each night a program works out what every restaurant has earned that day. Several copies of it run, so that one may fail.",
+  "steps": [
+    {
+      "change": "The result is one file a day, and people only read it in the morning. If two copies make it, both files are the same.",
+      "best": "B",
+      "why": "Twice would cost some minutes of a machine, nothing more. So one copy takes a lock, and if it dies, the lock runs out and another copy starts. Now and then two will work at the same time, and nobody will notice.",
+      "youPay": "Now and then two do it after all."
+    },
+    {
+      "change": "The bank now pays from the file, and corrections come in all night, so a later file can differ. Last night a copy stood still for minutes, its lock ran out, and another copy wrote the file. Then the first one woke up and wrote its old one over it. The store for files can compare a number that is sent with each write.",
+      "best": "C",
+      "why": "The sleeping copy can’t know that its time is over, and a longer limit only makes this rarer. So each lock comes with a number, always higher than the last one. The store keeps the highest it has seen, and says no to the copy that comes back with a lower one.",
+      "youPay": "Everything that is written to must check the number."
+    },
+    {
+      "change": "There is no file any more. The result is one row in our database for each restaurant and day, written once, after the last correction. The bank reads these rows.",
+      "best": "A",
+      "why": "What matters now is one record for each restaurant and day, and a database can make sure of that by itself. The second copy that tries to write it is refused, however long it has slept. No lock has to be kept.",
+      "youPay": "It works only because the result is one record. The sums may still be done twice."
+    },
+    {
+      "change": "It is a file again. But the bank has its own way to the numbers now, and people only read the file.",
+      "best": "B",
+      "why": "A file isn’t a record, so the database can’t refuse the second one. But we are back where we began: if an old file lies there for once, nobody is paid from it. A lock that runs out saves the work most of the time, and that is all we want from it.",
+      "youPay": "Now and then two do it after all."
+    }
+  ],
+  "sources": [
+    {
+      "source": "redis-distributed-locks",
+      "for": "A lock that runs out, where two at once now and then are acceptable, and a rising number where they aren’t"
+    },
+    {
+      "source": "postgres-constraints",
+      "for": "A unique rule makes the second record impossible"
+    },
+    {
+      "source": "kleppmann-distributed-locking",
+      "for": "What a pause does to a lock, and how the store can refuse a lower number"
+    }
+  ]
+}

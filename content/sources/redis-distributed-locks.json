@@ -1,0 +1,7 @@
+{
+  "id": "redis-distributed-locks",
+  "title": "Redis: Distributed locks",
+  "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

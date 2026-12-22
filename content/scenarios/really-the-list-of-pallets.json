@@ -1,0 +1,36 @@
+{
+  "id": "really-the-list-of-pallets",
+  "card": "note",
+  "note": "really-one-at-a-time",
+  "domain": "logistics",
+  "text": "900 scanners in a warehouse ask one store in memory, about 2,000 times a second. It serves one request after another, and each takes a hundredth of a millisecond. The office now has a button “List all pallets”, for which the store goes through everything it has. That takes three seconds.",
+  "choices": [
+    {
+      "id": "all-stand-still",
+      "text": "At each press all the scanners stand still for three seconds"
+    },
+    {
+      "id": "one-is-slower",
+      "text": "The scanners get a little slower for as long as the list is made"
+    },
+    {
+      "id": "only-the-office",
+      "text": "Only the office waits, and the scanners go on"
+    },
+    {
+      "id": "list-comes-last",
+      "text": "The list waits until no scanner is asking"
+    }
+  ],
+  "key": {
+    "answer": "all-stand-still",
+    "why": "One after another also means that nobody can overtake. The list is a request like the others and takes its turn, and behind it 6,000 scans pile up. The store is quick because everything it does is short. For the list, the office needs a copy, or many small questions.",
+    "runs": ["all-stand-still", "all-stand-still", "all-stand-still"],
+    "sources": [
+      {
+        "source": "redis-latency",
+        "for": "A command that goes through everything keeps all others waiting"
+      }
+    ]
+  }
+}

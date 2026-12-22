@@ -1,0 +1,40 @@
+{
+  "id": "everybody-must-be-up",
+  "card": "note",
+  "note": "everybody-says-yes-first",
+  "domain": "stays",
+  "text": "A travel site changes three of its databases with a two-phase commit at every booking. Each of the three is down for about four hours a year, and so is the coordinator, all at different times. Before, a booking was saved in one database, and the rest followed when it could.",
+  "choices": [
+    {
+      "id": "sixteen-hours",
+      "text": "For about sixteen hours a year nobody can book, instead of four"
+    },
+    {
+      "id": "still-four",
+      "text": "For about four hours a year nobody can book, as before"
+    },
+    {
+      "id": "hardly-ever",
+      "text": "Hardly ever is booking impossible, for the others stand in"
+    },
+    {
+      "id": "only-at-the-coordinator",
+      "text": "Booking is impossible only when the coordinator is down"
+    }
+  ],
+  "key": {
+    "answer": "sixteen-hours",
+    "why": "All have to say yes, so all have to be there. Three databases and a coordinator, four hours each and not at the same time: that makes sixteen. And if one goes down between its yes and the end, rows of the others stay held as well. Agreement has its price, and the price is paid by whoever could have gone on alone.",
+    "runs": ["sixteen-hours", "sixteen-hours", "sixteen-hours"],
+    "sources": [
+      {
+        "source": "consensus-on-commit",
+        "for": "All parts must be ready before it can be finished, and one coordinator that fails blocks them"
+      },
+      {
+        "source": "aws-availability-dependencies",
+        "for": "Whatever needs several parts at once is down when any of them is"
+      }
+    ]
+  }
+}

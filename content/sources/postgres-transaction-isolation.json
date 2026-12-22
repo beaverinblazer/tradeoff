@@ -1,0 +1,7 @@
+{
+  "id": "postgres-transaction-isolation",
+  "title": "PostgreSQL: Transaction isolation",
+  "url": "https://www.postgresql.org/docs/current/transaction-iso.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

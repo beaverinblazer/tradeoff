@@ -1,0 +1,26 @@
+{
+  "id": "everyone-wants-the-same-bun",
+  "unit": 9,
+  "place": 2,
+  "title": "Everyone wants the same bun",
+  "story": "Somebody in Bucharest has filmed a burger. It is a good film: eleven seconds, a lot of cheese. Two million people have seen it since yesterday, and at half past twelve sixty orders for that burger arrive in one second.\n\nThe kitchen now bakes its own buns, and our program has to work out how many are left for burgers and how many for the lunch menu. That takes a moment. One of the proposals: each order holds the burger’s row until it has done its sum and saved it, 5 milliseconds in all, and everyone else waits. “Everyone else waits,” says Marek. “That doesn’t sound like us.”",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "With this proposal, how many orders a second can the one burger take at most?",
+    "unit": "orders a second",
+    "key": {
+      "low": 180,
+      "high": 220,
+      "why": "A second has 1,000 milliseconds, and each order needs the row for 5 of them: 200 orders. Sixty arrive, so there is room, and if they all come at once, the last one waits 0.3 seconds. In our whole company there are 150 orders in the busiest second, and this one row could take them all. So waiting isn’t as bad as it sounds, as long as each is quick. If each order also asked the card company while it holds the row, and that took 800 milliseconds, the burger would sell about once a second."
+    }
+  },
+  "ladder": {
+    "decision": 21,
+    "steps": [3, 4, 5]
+  },
+  "notes": ["waiting-for-each-other", "checking-at-the-end"]
+}

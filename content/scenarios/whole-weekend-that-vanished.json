@@ -1,0 +1,37 @@
+{
+  "id": "whole-weekend-that-vanished",
+  "card": "price",
+  "decision": 22,
+  "domain": "stays",
+  "option": "C",
+  "text": "On a travel site, one click books a train, a hotel and a museum for the same weekend. One part of the site goes from one to the next, and if one of them says no, it cancels the others. On a Friday in May a father reads “Train: booked” and calls the children. Twenty seconds later the hotel turns out to be full, and the page is empty.",
+  "choices": [
+    {
+      "id": "stays-as-shown",
+      "text": "That nothing is shown that can still disappear"
+    },
+    {
+      "id": "know-how-far",
+      "text": "That the site can tell how far a weekend has got"
+    },
+    {
+      "id": "cancel-the-train",
+      "text": "That a train without a hotel is given back"
+    },
+    {
+      "id": "fourth-step",
+      "text": "That a restaurant can be added in one place"
+    }
+  ],
+  "key": {
+    "answer": "stays-as-shown",
+    "why": "Each step is finished by itself, and everybody can see it, although a later one may still fail. So for twenty seconds there was a train, and then there wasn’t. The part that leads knows how far it is, gives the train back, and can learn a fourth step. It can also help here: the page can say “We are putting your weekend together” until the last step is done.",
+    "runs": ["stays-as-shown", "stays-as-shown", "stays-as-shown"],
+    "sources": [
+      {
+        "source": "azure-saga",
+        "for": "The steps are not hidden from others: they can see what is undone later"
+      }
+    ]
+  }
+}

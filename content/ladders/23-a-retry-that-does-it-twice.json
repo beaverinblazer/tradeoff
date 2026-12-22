@@ -1,0 +1,50 @@
+{
+  "decision": 23,
+  "setting": "Messages and calls that may arrive twice, because somebody heard nothing and tried again. Each step is a new case.",
+  "steps": [
+    {
+      "change": "A courier’s phone reports: “Order 512 is delivered.”",
+      "best": "A",
+      "why": "It says how things are, not what to add. The second message finds the order delivered and changes nothing. No key is needed, nothing has to be kept, and the phone can go on trying until it hears something.",
+      "youPay": "It must be said as a state, never as “one more delivered”."
+    },
+    {
+      "change": "Our server tells the bank: “Charge this card €24.” If it hears nothing, it tries again.",
+      "best": "B",
+      "why": "A second charge is a second €24, and it can’t be said as a state: some people do order the same thing twice. So each wish gets a key when the customer presses, and the same key with every try. Whoever has seen the key gives the first answer again.",
+      "youPay": "Keys to keep for as long as a repeat can come."
+    },
+    {
+      "change": "Every order is added to a running total for its restaurant. Orders come in on our streaming platform, and the total is written back to it. If a machine there restarts, it reads its last orders again.",
+      "best": "C",
+      "why": "Everything that is read and written is inside one platform. It can save the new total and how far it has read in one step, so an order that is read again isn’t added again. Keys of our own would do the same work a second time.",
+      "youPay": "The promise ends where the platform ends."
+    },
+    {
+      "change": "When the total for the week is ready, it now also starts a payment at the bank.",
+      "best": "B",
+      "why": "The bank is outside. If the machine restarts after the call to the bank and before writing down how far it was, it will call again, and the platform knows nothing about that. So the payment gets a key, for instance the restaurant and the week, and the bank can tell that it’s the same one.",
+      "youPay": "Keys again, and a bank that must accept them."
+    },
+    {
+      "change": "Each courier’s app reports how many milliseconds it took to open. That is thousands of messages a minute, and we only look at the average.",
+      "best": "D",
+      "why": "One missing number doesn’t move the average of thousands. To send it again, or to keep a key for each, costs more than the number is worth.",
+      "youPay": "Some are lost, and nobody knows which."
+    }
+  ],
+  "sources": [
+    {
+      "source": "aws-safe-retries",
+      "for": "Requests that can be repeated without harm, and a name for each request, saved together with the change"
+    },
+    {
+      "source": "stripe-idempotent-requests",
+      "for": "A payment company that accepts a key and gives the first answer again"
+    },
+    {
+      "source": "kafka-design",
+      "for": "Exactly once inside the platform, not beyond it, and at most once for what may get lost"
+    }
+  ]
+}

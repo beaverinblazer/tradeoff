@@ -1,0 +1,40 @@
+{
+  "id": "only-one-long-test",
+  "card": "fork",
+  "decision": 29,
+  "domain": "platform",
+  "text": "Each new version of a program goes through a long test: three hours on forty machines, for €95. The result is one row for each version, and the database takes only the first that comes. Six programs look for versions without a result and start the test. About four times a week, two of them start the same one. Once a week a machine breaks and the test ends halfway. Then another of the six has to start it again, or the version doesn’t go out in the morning.",
+  "reasons": [
+    {
+      "id": "work-not-row",
+      "text": "The row is safe as it is, and what hurts is three hours done twice"
+    },
+    {
+      "id": "one-row-each",
+      "text": "The result is one row for each version, so nothing can be there twice"
+    },
+    {
+      "id": "older-result",
+      "text": "The older of two results could take the place of the newer one"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "work-not-row",
+    "decidedBy": ["three hours on forty machines, for €95", "the test ends halfway"],
+    "why": "The database refuses the second result, but only after three hours. Four times a week that’s €380 for nothing. So the others have to be kept away at the beginning. A row “somebody is testing this” would do that too, and would stay there for ever if that somebody breaks. A lock that runs out unless it is renewed solves both. If two do meet once in a while, the database still takes only one result.",
+    "cost": "The program at work must renew its lock for three hours. If it is too slow to do so, a second test starts after all.",
+    "whatFlips": "If the test took ten seconds, the database alone would be enough.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "redis-distributed-locks",
+        "for": "A lock that runs out keeps others away only if the work ends in time, and is fine where two at once now and then are acceptable"
+      },
+      {
+        "source": "postgres-constraints",
+        "for": "The database itself refuses what may be there only once"
+      }
+    ]
+  }
+}

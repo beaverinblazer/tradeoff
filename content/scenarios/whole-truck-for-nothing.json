@@ -1,0 +1,40 @@
+{
+  "id": "whole-truck-for-nothing",
+  "card": "fork",
+  "decision": 22,
+  "domain": "logistics",
+  "text": "When goods move to another warehouse, five services take part: space, truck, customs, insurance and billing. Each begins when it hears that the one before it is done. One move in twelve fails on the way, mostly at customs, where another office decides. Then every service that was there before must take back its part, and for that they listen to fourteen kinds of messages. When insurance was added in May, four teams had to change their code. In June a truck drove 300 kilometres for goods that had never left. In the firm’s online shop one part leads all the others. Last year it stood still for nine hours in all, and the shop with it.",
+  "reasons": [
+    {
+      "id": "how-far-it-got",
+      "text": "What must be taken back depends on how far it got, and no part knows that"
+    },
+    {
+      "id": "teams-stay-free",
+      "text": "Five teams must be able to change their code without asking each other"
+    },
+    {
+      "id": "agree-first",
+      "text": "All five should say yes before the first of them begins"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "how-far-it-got",
+    "decidedBy": ["listen to fourteen kinds of messages", "four teams had to change their code"],
+    "why": "The way back is the hard part, and it is spread over five services. If one part knows the plan, it calls each step, writes down that it is done, and after a no it takes back exactly what was done. A new step is then a change in one place. The five teams aren’t free today: in May, four of them had to change something for a fifth. Nine hours a year are a price, but every twelfth move fails today. And customs is another office, which won’t hold anything open until the others are ready.",
+    "cost": "One more part to build and to keep running. If it stands still, all moves stand still.",
+    "whatFlips": "With two or three steps, and a no once in a while, each could go on starting the next.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-saga",
+        "for": "Letting each step start the next suits few services; with more steps, one part should lead"
+      },
+      {
+        "source": "azure-saga",
+        "for": "Steps that are finished one by one, and undone by further steps if a later one fails"
+      }
+    ]
+  }
+}

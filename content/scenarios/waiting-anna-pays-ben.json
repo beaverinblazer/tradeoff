@@ -1,0 +1,36 @@
+{
+  "id": "waiting-anna-pays-ben",
+  "card": "note",
+  "note": "waiting-for-each-other",
+  "domain": "payments",
+  "text": "A transfer holds the row of the payer, then that of the receiver, and changes both. Now and then Anna pays Ben in the same moment as Ben pays Anna, and one of the two transfers is thrown out. A colleague wants to put that right with one line of code.",
+  "choices": [
+    {
+      "id": "lower-number-first",
+      "text": "Always hold the row with the lower account number first"
+    },
+    {
+      "id": "receiver-first",
+      "text": "Always hold the row of the receiver first, then the payer’s"
+    },
+    {
+      "id": "wait-longer",
+      "text": "Let a transfer wait for ten seconds before it is thrown out"
+    },
+    {
+      "id": "payer-only",
+      "text": "Hold only the row of the payer, for that is where money can run out"
+    }
+  ],
+  "key": {
+    "answer": "lower-number-first",
+    "why": "Anna’s transfer holds Anna and wants Ben, and Ben’s holds Ben and wants Anna. If the receiver goes first, it’s the same trouble the other way round. But if both begin with the lower number, both want the same row first. One gets it, the other waits, and nobody holds what the other needs.",
+    "runs": ["lower-number-first", "lower-number-first", "lower-number-first"],
+    "sources": [
+      {
+        "source": "postgres-explicit-locking",
+        "for": "The best defence is that all take what they need in the same order"
+      }
+    ]
+  }
+}

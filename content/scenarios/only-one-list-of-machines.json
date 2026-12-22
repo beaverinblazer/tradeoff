@@ -1,0 +1,43 @@
+{
+  "id": "only-one-list-of-machines",
+  "card": "fork",
+  "decision": 29,
+  "domain": "platform",
+  "text": "A company’s programs find each other through a table. It has one row for each of 40 services, with the machines it runs on. Every minute a program works out all 40 anew and changes the rows. It runs twice, and a lock that ends after ten seconds keeps the two apart. On Tuesday one of them needed forty seconds, longer than ever before. It wrote its rows after the other had written newer ones, and 900 programs called machines that had been switched off. With a lock of two minutes that wouldn’t have happened, and if one of them dies, nobody minds a table that is two minutes old.",
+  "reasons": [
+    {
+      "id": "old-comes-last",
+      "text": "The same row is changed every minute, and the older change can win"
+    },
+    {
+      "id": "one-row-already",
+      "text": "There is one row for each service, and a second one can’t come into being"
+    },
+    {
+      "id": "three-times-enough",
+      "text": "Two minutes are three times as long as the program has ever needed"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "old-comes-last",
+    "decidedBy": [
+      "Every minute a program works out all 40 anew",
+      "after the other had written newer ones"
+    ],
+    "why": "The database can refuse a second row. But nobody wrote a second one: the row was there, and the older list was written over the newer. So each lock needs a number that goes up, and the row keeps the number it was last changed with. A change with a lower number finds nothing to change. A lock of two minutes would have been enough on Tuesday. It makes such a day rarer, but a program that stands still doesn’t know that it has only two minutes. Here the table is ours, so the number costs one more column.",
+    "cost": "Whoever changes this table must bring a number and compare it, also in ten years.",
+    "whatFlips": "If each list were written once and never changed, one row for each service and minute, the database could simply refuse the second.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-dynamodb-2025",
+        "for": "A slow worker wrote an old plan over a newer one"
+      },
+      {
+        "source": "redis-distributed-locks",
+        "for": "Rising numbers are advised where correctness counts"
+      }
+    ]
+  }
+}

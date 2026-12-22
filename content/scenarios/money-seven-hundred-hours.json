@@ -1,0 +1,36 @@
+{
+  "id": "money-seven-hundred-hours",
+  "card": "note",
+  "note": "money-in-a-database",
+  "domain": "energy",
+  "text": "Electricity has a new price every hour, with four places after the point: €0.2317. For each hour of a month a program works out use times price, rounds that to a whole cent and saves it. At the end of the month it adds up the 720 hours. On average the sum is right.",
+  "choices": [
+    {
+      "id": "up-to-three-sixty",
+      "text": "A single bill can be off by up to €3.60"
+    },
+    {
+      "id": "one-cent",
+      "text": "A single bill can be off by a cent at most"
+    },
+    {
+      "id": "always-right",
+      "text": "All bills are right, for whole cents are exact"
+    },
+    {
+      "id": "needs-close-type",
+      "text": "It should be saved in a number type that comes close instead"
+    }
+  ],
+  "key": {
+    "answer": "up-to-three-sixty",
+    "why": "Each rounding can be wrong by half a cent, and there are 720: that’s 360 cents. Mostly they cancel out, but not for somebody whose freezer uses the same every hour. Whole cents are exact, only there are too few of them here. So keep the hours with more places, in an exact type, add them up, and round once at the end.",
+    "runs": ["up-to-three-sixty", "up-to-three-sixty", "up-to-three-sixty"],
+    "sources": [
+      {
+        "source": "postgres-numeric-types",
+        "for": "An exact type can hold as many places as needed"
+      }
+    ]
+  }
+}

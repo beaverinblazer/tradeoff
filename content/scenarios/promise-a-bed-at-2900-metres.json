@@ -1,0 +1,40 @@
+{
+  "id": "promise-a-bed-at-2900-metres",
+  "card": "fork",
+  "decision": 49,
+  "domain": "stays",
+  "text": "A mountain hut at 2,900 metres has forty beds. Some are booked on a website, others by telephone with the woman who runs the hut and writes them into her book. When the site has to ask her first, a guest waits four minutes for a yes, and one in five gives up. That costs the hut €1,800 a month. When the site said yes at once, one booking in 200 was for a bed that was gone. In October this happened to two people at six in the evening. The next house is five hours further down.",
+  "reasons": [
+    {
+      "id": "no-other-bed",
+      "text": "There is no other bed for hours, so an apology doesn’t help"
+    },
+    {
+      "id": "one-in-two-hundred",
+      "text": "One in 200 is rare, and the waiting drives away one in five"
+    },
+    {
+      "id": "some-minutes",
+      "text": "A guest needs some minutes to finish, so the bed must wait for them"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "no-other-bed",
+    "decidedBy": ["one in five gives up", "The next house is five hours further down"],
+    "why": "By the numbers alone, saying yes at once wins: €1,800 a month against one booking in 200. But what would the hut do for the one? Money doesn’t help at six in the evening, five hours from the next bed. A promise that can’t be made good must be checked before it is given, also if that is slow and costs guests. To keep a bed for the guest while typing doesn’t help either, as the site doesn’t know which beds the book has given away.",
+    "cost": "€1,800 a month, and guests who have to wait.",
+    "whatFlips": "If there were a second hut half an hour away that always had room, a yes at once would be fine.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "Say yes at once and be ready to apologise, or wait and check: the business decides by what each costs"
+      },
+      {
+        "source": "coordination-avoidance",
+        "for": "Some rules can’t be kept without asking in one place before each change"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "again-when-the-ship-is-back",
+  "card": "shift",
+  "decision": 23,
+  "domain": "payments",
+  "option": "B",
+  "text": "Shops charge cards through a bank. Each charge gets a key at the till, and it stays the same however often the till has to try. The bank keeps each key for 24 hours. If it sees one again, it gives the first answer once more and takes no money. When the bank doesn’t answer, a till tries again for an hour at most.",
+  "newFact": "Tills on ferries now use it too. Of all repeats, one in twenty comes only when the ship is back, two or three days later.",
+  "key": {
+    "answer": "less",
+    "why": "For nineteen of twenty repeats nothing has changed. But for the twentieth, the bank has forgotten the key, takes the charge for a new one and takes the money again. Keys are still the right idea. Only they must be kept for as long as a repeat can come: the company has to keep its own for a week, and look there before it asks the bank.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "stripe-idempotent-requests",
+        "for": "The same key gets the first answer again, and keys may go after 24 hours (2026)"
+      },
+      {
+        "source": "aws-safe-retries",
+        "for": "How long a name must be kept depends on how late a repeat can come"
+      }
+    ]
+  }
+}

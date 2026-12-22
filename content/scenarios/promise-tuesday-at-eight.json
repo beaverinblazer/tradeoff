@@ -1,0 +1,36 @@
+{
+  "id": "promise-tuesday-at-eight",
+  "card": "fork",
+  "decision": 49,
+  "domain": "assistant",
+  "text": "A firm that repairs washing machines lets an assistant answer the telephone. It agrees on a day and an hour, says “That’s settled”, and writes it into the calendar after the call. 900 appointments are made a day, and one in 60 falls on an hour that another call has just taken. Somebody notices it in the evening, rings the customer and offers €40. Nearly all are content with that. In a trial the assistant looked into the calendar first, which took two seconds. Of 2,000 callers no more hung up than usual.",
+  "reasons": [
+    {
+      "id": "two-seconds",
+      "text": "A look beforehand costs two seconds, and each mistake costs €40"
+    },
+    {
+      "id": "rare-and-content",
+      "text": "It is rare, somebody notices, and the customers are content with €40"
+    },
+    {
+      "id": "time-to-think",
+      "text": "Callers need time to think, so the hour should wait for them"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "two-seconds",
+    "decidedBy": ["which took two seconds", "no more hung up than usual"],
+    "why": "Everything needed for a yes at once is there: it’s rare, somebody notices, and €40 make it good. But that is only worth it if waiting costs more, and here it costs nothing. 900 appointments, one in 60: that’s 15 calls each evening and €600 a day, to save two seconds. So look first, and write it down in the same moment.",
+    "cost": "Two seconds in each call. And if the calendar is down, the assistant can’t settle anything.",
+    "whatFlips": "If the calendar took a minute to answer and every tenth caller hung up, the €40 would be the smaller price.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "Say yes at once and be ready to apologise, or wait and check: the business decides by what each costs"
+      }
+    ]
+  }
+}

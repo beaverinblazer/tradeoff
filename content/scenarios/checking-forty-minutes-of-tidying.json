@@ -1,0 +1,36 @@
+{
+  "id": "checking-forty-minutes-of-tidying",
+  "card": "note",
+  "note": "checking-at-the-end",
+  "domain": "documents",
+  "text": "A company’s PostgreSQL database runs at “serializable”, with a hundred short changes a second. Every Sunday a job goes through all documents, reads and changes most of them, and needs forty minutes in one single transaction. Three Sundays in a row it has been thrown out shortly before the end.",
+  "choices": [
+    {
+      "id": "many-small-parts",
+      "text": "It should be cut into many short parts, each with a transaction of its own"
+    },
+    {
+      "id": "just-once-more",
+      "text": "It should simply be started again, since that is what this setting asks for"
+    },
+    {
+      "id": "more-power",
+      "text": "It needs a larger machine, on which it takes twenty minutes"
+    },
+    {
+      "id": "at-three-at-night",
+      "text": "It should run at three in the night, when there are only half as many changes"
+    }
+  ],
+  "key": {
+    "answer": "many-small-parts",
+    "why": "In forty minutes, 240,000 other changes pass by, and any of them can be the one that doesn’t fit. To run it again is right for something that takes milliseconds. Here the next try has the same chance, which is next to none. Half the time, or half the changes, is still a hundred thousand. In parts of a hundred documents each, a part is thrown out now and then, and takes a second to run again.",
+    "runs": ["many-small-parts", "many-small-parts", "many-small-parts"],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "Don’t put more into one transaction than is needed, and be ready to run it again"
+      }
+    ]
+  }
+}

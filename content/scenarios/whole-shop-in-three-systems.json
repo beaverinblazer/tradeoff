@@ -1,0 +1,57 @@
+{
+  "id": "whole-shop-in-three-systems",
+  "card": "ask",
+  "decision": 22,
+  "domain": "payments",
+  "text": "“When a new shop signs up, three systems have to change,” says a team at a payment company. “All three or none. How do we do that?” That is all they say. You have time for two questions.",
+  "questions": [
+    {
+      "id": "no-and-undo",
+      "text": "Which of the three can still say no, and which can’t be undone?",
+      "worth": 3,
+      "why": "It says if there is a safe order of steps at all, and which step goes last."
+    },
+    {
+      "id": "whose-and-why-apart",
+      "text": "Who looks after the three, and why are they apart?",
+      "worth": 3,
+      "why": "If they belong to one team, one database may end the question. If one belongs to somebody else, that way is closed."
+    },
+    {
+      "id": "how-many-shops",
+      "text": "How many shops sign up in a day?",
+      "worth": 1,
+      "why": "With three a day, a person could put things right by hand. With most numbers in between, it changes little."
+    },
+    {
+      "id": "which-queue",
+      "text": "Which system carries the messages between them?",
+      "worth": 0,
+      "why": "That is a question for later, if there are to be messages at all."
+    },
+    {
+      "id": "same-language",
+      "text": "Are all three written in the same language?",
+      "worth": 0,
+      "why": "They only have to understand each other’s calls."
+    }
+  ],
+  "key": {
+    "why": "“All or none” has four ways, and two facts choose between them. If the three could be one, that is the simplest. If not, it matters who can still say no, and what can be taken back.",
+    "runs": [
+      ["whose-and-why-apart", "no-and-undo"],
+      ["whose-and-why-apart", "no-and-undo"],
+      ["whose-and-why-apart", "no-and-undo"]
+    ],
+    "sources": [
+      {
+        "source": "azure-microservice-boundaries",
+        "for": "When two services belong together, they may be better off as one"
+      },
+      {
+        "source": "azure-saga",
+        "for": "The step that can’t be undone: everything before it can still be taken back, everything after it is tried until it works"
+      }
+    ]
+  }
+}

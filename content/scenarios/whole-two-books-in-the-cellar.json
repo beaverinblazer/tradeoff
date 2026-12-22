@@ -1,0 +1,44 @@
+{
+  "id": "whole-two-books-in-the-cellar",
+  "card": "fork",
+  "decision": 22,
+  "domain": "clinics",
+  "text": "A hospital keeps two books on strong painkillers. The pharmacy’s says what is in the safe, the ward’s what each patient has had. The law wants them in two databases, kept by two departments, and no entry may ever be taken back. A dose must be in both books or in neither. The pharmacy’s book says no if the safe is empty, the ward’s if the patient has had enough today, and each does so about once a day. Both databases are of the same make and stand in the same cellar. There are 400 doses a day, and a nurse can wait two seconds.",
+  "reasons": [
+    {
+      "id": "either-may-refuse",
+      "text": "Either book can still say no, and an entry can’t be taken back"
+    },
+    {
+      "id": "ward-goes-first",
+      "text": "Too much is worse than an empty safe, so the ward’s book should go first"
+    },
+    {
+      "id": "law-keeps-apart",
+      "text": "The law keeps the two apart, so each must finish by itself"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "either-may-refuse",
+    "decidedBy": ["no entry may ever be taken back", "each does so about once a day"],
+    "why": "Try it in any order. If the ward’s book goes first and the safe is empty, it has an entry for a dose that nobody had, and it may not be taken back. The other way round it’s the same. So neither may finish before both have promised. That works here, for both databases are the hospital’s own, of the same make, and in the same cellar. One database would be simpler still, but the law forbids it.",
+    "cost": "If the program that asks both dies in between, that part of the safe and that patient’s page stay held until it is back.",
+    "whatFlips": "If only one of the two could say no, it would go first, and the other entry would be tried again until it is there.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-atomic-commit",
+        "for": "Two-phase commit: every database finishes, or none does"
+      },
+      {
+        "source": "postgres-prepare-transaction",
+        "for": "What has been promised keeps its rows held until it is finished"
+      },
+      {
+        "source": "azure-saga",
+        "for": "The step that can’t be undone: everything before it can still be taken back, everything after it is tried until it works"
+      }
+    ]
+  }
+}

@@ -107,6 +107,10 @@
       "why": "First comes the question whether to split at all. Only then do the parts need a way to tell each other things."
     },
     {
+      "decision": 22,
+      "why": "That one begins where this one ends: the parts are apart, and one change has to go through several of them."
+    },
+    {
       "decision": 39,
       "why": "That one is about the way there. This one is about the shape you want in the end."
     },

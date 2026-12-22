@@ -1,0 +1,40 @@
+{
+  "id": "again-quarter-of-an-hour",
+  "card": "fork",
+  "decision": 23,
+  "domain": "energy",
+  "text": "Every quarter of an hour, 1.2 million meters report by radio how much was used since the last report: “0.3”. Once a month the reports are added up for the bill. Two reports in a hundred get lost, and one in a hundred comes twice, sometimes a day later. A meter never hears if a report has arrived. A firm offers a system that remembers all reports of forty days and lets each through only once. Inside each meter is a counter that only goes up, like on the old ones in the cellar.",
+  "reasons": [
+    {
+      "id": "lost-and-twice",
+      "text": "Some reports are lost and some come twice, and both spoil the bill"
+    },
+    {
+      "id": "paid-twice",
+      "text": "A report that is added twice makes somebody pay for power that nobody used"
+    },
+    {
+      "id": "next-one-soon",
+      "text": "The next report comes in a quarter of an hour, so one more or less does no harm"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "lost-and-twice",
+    "decidedBy": ["Two reports in a hundred get lost", "a counter that only goes up"],
+    "why": "Let the meter say what its counter shows. If that comes twice, it is the same number twice. If it gets lost, the next one makes up for it, because everything used in between is in it. The bill is then the last number minus the first. The system that is offered takes out the one in a hundred that comes twice, and the two that get lost are still missing on every bill. To shrug at both would leave the bills 1% too low on average, and nobody could say whose.",
+    "cost": "One report alone no longer says how much was used, and a new meter begins with a new counter.",
+    "whatFlips": "If the meter had no memory of its own, only the use since the last report, each report would need a number and an answer.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "A request that can come again without any further effect"
+      },
+      {
+        "source": "aws-safe-retries",
+        "for": "A name for each request, given by the caller, tells a repeat from a second wish that looks the same"
+      }
+    ]
+  }
+}

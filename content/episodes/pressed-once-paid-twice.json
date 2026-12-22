@@ -1,0 +1,43 @@
+{
+  "id": "pressed-once-paid-twice",
+  "unit": 9,
+  "place": 5,
+  "title": "Pressed once, paid twice",
+  "story": "Last night 214 people paid twice for one dinner. They have written to us, some of them twice too. All say the same thing: “I pressed once.”\n\nThey did. Our servers were slow for a quarter of an hour. The app had sent the order and heard nothing for ten seconds. So it did what we had taught it to do, and tried again. The first try had arrived all the same, and so had the money. “The app was only being helpful,” says Marek.",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Twilio, July 2013. The company makes calls and sends text messages for others. Its customers pay in advance, and if they like, their card is charged by itself as soon as nothing is left. One night, cards are charged again and again, although each payment goes through. The balance of these customers stays at zero. Shortly before, engineers had restarted the store that holds all balances.",
+    "choices": [
+      {
+        "id": "twice-as-many",
+        "text": "After the restart the billing system was running twice, and each of the two charged the cards by itself"
+      },
+      {
+        "id": "never-noted",
+        "text": "The store had come back empty and took no changes, so no payment was ever added to a balance"
+      },
+      {
+        "id": "slow-answers",
+        "text": "The card company answered too late, so the billing system took each payment for lost and sent it again"
+      },
+      {
+        "id": "old-balances",
+        "text": "The store had come back with balances from the week before, and many of those had been close to zero"
+      }
+    ],
+    "key": {
+      "answer": "never-noted",
+      "why": "The store had read a wrong configuration when it was restarted. It lost all balances, and it refused every change. So the billing system saw a zero, charged the card, couldn’t write down that it had, and at the next text message saw a zero again. Every single charge was correct for what it knew. It didn’t know that it had already charged. So before anything is done that can’t be repeated, there must be a place that remembers it, and if that place doesn’t answer, the right thing is to stop. Twilio has built that in since: if a balance is missing or can’t be written, no card is charged."
+    },
+    "postmortem": "twilio-2013"
+  },
+  "ladder": {
+    "decision": 23,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["from-end-to-end", "money-in-a-database"]
+}

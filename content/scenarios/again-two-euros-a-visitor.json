@@ -1,0 +1,37 @@
+{
+  "id": "again-two-euros-a-visitor",
+  "card": "price",
+  "decision": 23,
+  "domain": "events",
+  "option": "D",
+  "text": "At a town festival, sensors at the gates count the people. For each one a sensor sends “one more”, a single time, also when the line is full. In the control room the curve climbs nicely. On Monday the town wants to pay the organiser €2 for each visitor. The sum on the screen is 41,320. “And how many were there really?” asks the town.",
+  "choices": [
+    {
+      "id": "how-many-missing",
+      "text": "That anybody can say how many are missing"
+    },
+    {
+      "id": "gates-go-on",
+      "text": "That the gates go on counting when the line is full"
+    },
+    {
+      "id": "see-a-crowd",
+      "text": "That the control room sees where it gets crowded"
+    },
+    {
+      "id": "nobody-twice",
+      "text": "That a visitor isn’t counted again by a repeat"
+    }
+  ],
+  "key": {
+    "answer": "how-many-missing",
+    "why": "A message that got lost leaves no gap that one could see. There may have been 41,320 visitors, or 42,000. For the control room that made no difference. For a bill it does. If each sensor also sent, once an hour, how many it has counted so far, the sum could be put right.",
+    "runs": ["how-many-missing", "how-many-missing", "how-many-missing"],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "Messages that are never sent again may be lost, but never come twice"
+      }
+    ]
+  }
+}

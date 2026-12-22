@@ -1,0 +1,36 @@
+{
+  "id": "everybody-before-the-yes",
+  "card": "note",
+  "note": "everybody-says-yes-first",
+  "domain": "payments",
+  "text": "A coordinator asks three databases if they can take part in a change. The first two say yes. The third has checked everything and is about to answer. At that moment the coordinator dies, and the third one notices before it has said anything.",
+  "choices": [
+    {
+      "id": "third-is-free",
+      "text": "The third may give up, for it hasn’t promised anything"
+    },
+    {
+      "id": "third-is-stuck",
+      "text": "The third must wait like the other two, since they have said yes"
+    },
+    {
+      "id": "third-must-finish",
+      "text": "The third must finish, for it was ready and two are for it"
+    },
+    {
+      "id": "all-may-give-up",
+      "text": "All three may give up, for not everybody has said yes"
+    }
+  ],
+  "key": {
+    "answer": "third-is-free",
+    "why": "Without the third yes, nobody can have decided to finish. The third one knows that, because it’s its own yes that is missing. So it can stop and let its rows go. The first two can’t know it. For them the third may have said yes, and they have given their word. The line runs exactly at the moment of the promise.",
+    "runs": ["third-is-free", "third-is-free", "third-is-free"],
+    "sources": [
+      {
+        "source": "consensus-on-commit",
+        "for": "A part that hasn’t said it is ready may still give up by itself"
+      }
+    ]
+  }
+}

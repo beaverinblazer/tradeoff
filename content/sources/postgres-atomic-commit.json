@@ -1,0 +1,7 @@
+{
+  "id": "postgres-atomic-commit",
+  "title": "PostgreSQL wiki: Atomic commit of distributed transactions",
+  "url": "https://wiki.postgresql.org/wiki/Atomic_Commit_of_Distributed_Transactions",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

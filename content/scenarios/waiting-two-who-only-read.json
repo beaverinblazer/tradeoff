@@ -1,0 +1,40 @@
+{
+  "id": "waiting-two-who-only-read",
+  "card": "note",
+  "note": "waiting-for-each-other",
+  "domain": "clinics",
+  "text": "A database works by holding: a row that is read can still be read by others, but not changed, until the reader is done. Two nurses open the same bed plan in the same second. Each program reads the row, and then wants to change it.",
+  "choices": [
+    {
+      "id": "one-thrown-out",
+      "text": "Each waits for the other to let go, until one is thrown out"
+    },
+    {
+      "id": "second-is-later",
+      "text": "The second one waits a moment, and then changes the row too"
+    },
+    {
+      "id": "both-are-saved",
+      "text": "Both save, and the later change wipes out the earlier"
+    },
+    {
+      "id": "reading-is-free",
+      "text": "Nothing happens, for reading alone doesn’t hold anything"
+    }
+  ],
+  "key": {
+    "answer": "one-thrown-out",
+    "why": "Both hold the row as readers. To change it, each needs the other to let go, and neither does before it is done. So there is no first and no second. If each program says at the beginning that it is going to change the row, the second waits right there, and all is well.",
+    "runs": ["one-thrown-out", "one-thrown-out", "one-thrown-out"],
+    "sources": [
+      {
+        "source": "postgres-explicit-locking",
+        "for": "Shared holds on a row keep others from changing it, and two who wait for each other are detected"
+      },
+      {
+        "source": "serializable-snapshot-isolation",
+        "for": "Reading also holds, until the end"
+      }
+    ]
+  }
+}

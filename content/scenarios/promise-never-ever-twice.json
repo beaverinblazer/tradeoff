@@ -1,0 +1,53 @@
+{
+  "id": "promise-never-ever-twice",
+  "card": "ask",
+  "decision": 49,
+  "domain": "stays",
+  "text": "“It must never happen that a home is booked twice,” says the team of a site for holiday homes. “How strict do we have to be?” That is all you are told, and you have two questions.",
+  "questions": [
+    {
+      "id": "how-often-and-dear",
+      "text": "What do we do when it happens, and how often is that?",
+      "worth": 3,
+      "why": "If another home nearby and €50 make it good, and it is rare, it needn’t be prevented at any price."
+    },
+    {
+      "id": "what-waiting-loses",
+      "text": "How long would guests wait for a check, and how many would leave?",
+      "worth": 3,
+      "why": "That is the price of “never”. If it is two seconds, check. If it is a day, think again."
+    },
+    {
+      "id": "who-says-never",
+      "text": "Who has said that it must never happen?",
+      "worth": 1,
+      "why": "Worth knowing for later. But “never” is a wish until somebody has put a price beside it."
+    },
+    {
+      "id": "how-many-homes",
+      "text": "How many homes are on the site?",
+      "worth": 0,
+      "why": "The question is the same for a hundred and for a million."
+    },
+    {
+      "id": "which-database",
+      "text": "In which database are the bookings kept?",
+      "worth": 0,
+      "why": "That is about how to check. First comes whether."
+    }
+  ],
+  "key": {
+    "why": "“Never” sounds like a rule and is a price that nobody has named. On one side is what a broken promise costs, times how often it happens. On the other is what the check loses. With both numbers the team can answer its own question.",
+    "runs": [
+      ["how-often-and-dear", "what-waiting-loses"],
+      ["what-waiting-loses", "how-often-and-dear"],
+      ["what-waiting-loses", "how-often-and-dear"]
+    ],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "Say yes at once and be ready to apologise, or wait and check: the business decides by what each costs"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "only-one-letter-about-parking",
+  "card": "shift",
+  "decision": 29,
+  "domain": "public",
+  "option": "B",
+  "text": "One night a month, a town sends 40,000 letters about parking permits to a printing firm. Two copies of the program run, and a lock that ends after ten minutes keeps them apart. In March one copy stood still for a quarter of an hour and then went on. 600 people got their letter twice, and many of them rang the town hall.",
+  "newFact": "The printing firm now knows each letter by its number, and throws away a second one with the same number.",
+  "key": {
+    "answer": "much-more",
+    "why": "The lock is no better than before: a copy can still stand still for a quarter of an hour. But what it can’t prevent does no harm any more. If both send the same letters, the firm prints them once. So all the lock has to do is save work most of the time, and that is what it is good at.",
+    "runs": ["much-more", "much-more", "much-more"],
+    "sources": [
+      {
+        "source": "redis-distributed-locks",
+        "for": "A lock that runs out keeps others away only if the work ends in time, and is fine where two at once now and then are acceptable"
+      },
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "Locks that only save work, locks for correctness, and what a pause does to both"
+      }
+    ]
+  }
+}

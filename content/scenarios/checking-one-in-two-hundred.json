@@ -1,0 +1,40 @@
+{
+  "id": "checking-one-in-two-hundred",
+  "card": "note",
+  "note": "checking-at-the-end",
+  "domain": "community",
+  "text": "A club app has 300 changes a second, each of 20 milliseconds. In PostgreSQL, at “serializable”, one in 200 is thrown out and runs again. Somebody on the team is worried: “We do everything twice!” The proposal is to go back to holding rows, in which each change waits 3 milliseconds on average.",
+  "choices": [
+    {
+      "id": "tenth-of-a-millisecond",
+      "text": "Running again costs a tenth of a millisecond on average, far less than waiting"
+    },
+    {
+      "id": "twenty-more",
+      "text": "Running again costs 20 milliseconds each time, far more than waiting"
+    },
+    {
+      "id": "about-the-same",
+      "text": "Both cost about the same, so the one with less code should win"
+    },
+    {
+      "id": "too-many-errors",
+      "text": "One or two are thrown out each second, and that’s too many for any app"
+    }
+  ],
+  "key": {
+    "answer": "tenth-of-a-millisecond",
+    "why": "20 milliseconds, once in 200 changes: that is 0.1 milliseconds for each, against 3 for the waiting. Whoever is thrown out does wait 20 milliseconds longer, and nobody will feel that. It is one or two a second, and the program runs them again by itself. If one in five were thrown out, the sum would look different.",
+    "runs": ["tenth-of-a-millisecond", "tenth-of-a-millisecond", "tenth-of-a-millisecond"],
+    "sources": [
+      {
+        "source": "serializable-snapshot-isolation",
+        "for": "In tests with little contention far fewer than 1% were thrown out, and holding was slower"
+      },
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "Running again has a price, to be weighed against waiting"
+      }
+    ]
+  }
+}

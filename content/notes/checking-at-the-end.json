@@ -1,0 +1,18 @@
+{
+  "id": "checking-at-the-end",
+  "area": "correctness-and-agreement",
+  "title": "As if one at a time, by checking at the end",
+  "text": "Nobody has to wait. Each change works on its own picture of the data, and the database remembers what it has read. In the end it asks: could all of this have happened one after another? If it can’t be sure, it throws one change out, which must run again from the beginning. PostgreSQL does “serializable” like this.\nAs long as changes seldom meet, that costs little. If many want the same few rows, work is done again and again. So keep changes short, and let every program know how to begin again.",
+  "decisions": [21],
+  "sources": [
+    {
+      "source": "postgres-transaction-isolation",
+      "for": "How PostgreSQL watches for changes that couldn’t have run one after another, and that programs must run them again"
+    },
+    {
+      "source": "serializable-snapshot-isolation",
+      "for": "No extra waiting; now and then a change is thrown out although nothing was wrong"
+    }
+  ],
+  "ddia": [8]
+}

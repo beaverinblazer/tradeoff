@@ -1,0 +1,18 @@
+{
+  "id": "what-weaker-isolation-lets-through",
+  "area": "correctness-and-agreement",
+  "title": "What the weaker settings let through",
+  "text": "A database lets many changes run at the same time, and a setting says how much they see of each other. At “read committed”, the usual one in PostgreSQL, each question sees only finished changes, all from one moment. But the next question sees a later moment, and a number that your program has read may be old when it saves.\nAt “repeatable read”, PostgreSQL shows one and the same moment to all questions of a transaction. Still, two people can each check a rule, each change another row, and break the rule together. Only “serializable” rules that out.",
+  "decisions": [21],
+  "sources": [
+    {
+      "source": "postgres-transaction-isolation",
+      "for": "What a question sees at each setting, and what can still go wrong there"
+    },
+    {
+      "source": "critique-of-isolation-levels",
+      "for": "Lost updates, and two transactions that each keep a rule and break it together"
+    }
+  ],
+  "ddia": [8]
+}

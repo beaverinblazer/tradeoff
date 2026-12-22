@@ -1,0 +1,36 @@
+{
+  "id": "weaker-likes-in-the-same-moment",
+  "card": "note",
+  "note": "what-weaker-isolation-lets-through",
+  "domain": "community",
+  "text": "Under a photo of the choir stands a number of hearts. Two people tap in the same moment. For each tap, the database gets one statement: add one to the number in this row. It is PostgreSQL, at its usual setting.",
+  "choices": [
+    {
+      "id": "both-count",
+      "text": "Both count, for the second one waits and adds to the new number"
+    },
+    {
+      "id": "one-gets-lost",
+      "text": "One gets lost, for both add to the same old number"
+    },
+    {
+      "id": "needs-stricter",
+      "text": "Both count only at the strictest setting of the database"
+    },
+    {
+      "id": "one-is-refused",
+      "text": "One is refused, and the person must tap again"
+    }
+  ],
+  "key": {
+    "answer": "both-count",
+    "why": "When two statements want the same row, the second waits until the first is done, looks at the row again and works with the new number. A heart would get lost if the program read the number, added one itself and saved the result. The usual setting is enough for a change that needs nothing but its own row.",
+    "runs": ["both-count", "both-count", "both-count"],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "A second change to the same row waits, and then works with the new row"
+      }
+    ]
+  }
+}

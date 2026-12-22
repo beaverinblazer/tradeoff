@@ -1,0 +1,36 @@
+{
+  "id": "weaker-sum-in-two-halves",
+  "card": "note",
+  "note": "what-weaker-isolation-lets-through",
+  "domain": "payments",
+  "text": "In PostgreSQL, at the usual setting, a program adds up all accounts in two questions: first the names from A to M, then from N to Z. Together they should make €80 million. Between the two, €50,000 go from Zeta Ltd to Berta Ltd.",
+  "choices": [
+    {
+      "id": "too-little",
+      "text": "The report is €50,000 short, though each question was right"
+    },
+    {
+      "id": "one-transaction",
+      "text": "The report is right, if both questions are in one transaction"
+    },
+    {
+      "id": "too-much",
+      "text": "The report has €50,000 too much, for the money is counted twice"
+    },
+    {
+      "id": "half-a-transfer",
+      "text": "The report can see a transfer that isn’t finished yet"
+    }
+  ],
+  "key": {
+    "answer": "too-little",
+    "why": "Berta was counted before the money came, and Zeta after it had gone. So €50,000 are on neither side. Each question saw only finished changes, but from two moments. One transaction doesn’t help at this setting: the second question still sees the later moment. One single question would, and so would “repeatable read”.",
+    "runs": ["too-little", "too-little", "too-little"],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "At read committed, two questions in one transaction can see different data"
+      }
+    ]
+  }
+}

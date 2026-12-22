@@ -1,0 +1,48 @@
+{
+  "id": "both-subtitles-and-better-place",
+  "card": "compare",
+  "decision": 21,
+  "cases": [
+    {
+      "domain": "video",
+      "text": "On a video site, people in many towns write subtitles for films. One of them works on a film for two hours and then saves it. About twice a year, two have taken the same film. Then it takes twenty minutes to bring both together."
+    },
+    {
+      "domain": "logistics",
+      "text": "At night a program goes through 90,000 pallets and works out a better place for each. It needs four seconds for one. Meanwhile, forklifts move about thirty pallets a minute. If one of them is the pallet it has just been thinking about, the four seconds were for nothing."
+    }
+  ],
+  "choices": [
+    {
+      "id": "seldom-and-again",
+      "text": "Two seldom meet, and the second can do it again"
+    },
+    {
+      "id": "work-of-a-person",
+      "text": "It is the work of a person, and a person can be asked"
+    },
+    {
+      "id": "nobody-waits",
+      "text": "It is done at night, when nobody is waiting for the result"
+    },
+    {
+      "id": "long-work",
+      "text": "It takes so long that somebody else is sure to come in between"
+    }
+  ],
+  "key": {
+    "answer": "seldom-and-again",
+    "why": "In four seconds two pallets of 90,000 are moved, so it is nearly never the one in question. With the films it is twice a year. In both, it would be a waste to keep others away for so long. It is enough to look at the end if anything has changed, and to do it again if so. Only the subtitles have a person who can be asked, and only the pallets are done at night.",
+    "runs": ["seldom-and-again", "seldom-and-again", "seldom-and-again"],
+    "sources": [
+      {
+        "source": "rfc-9110",
+        "for": "A change that is made only if nothing has changed since it was read"
+      },
+      {
+        "source": "postgres-explicit-locking",
+        "for": "Whoever holds a row makes others wait until the end; don’t hold one while waiting for somebody outside"
+      }
+    ]
+  }
+}

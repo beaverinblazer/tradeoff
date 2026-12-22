@@ -1,0 +1,40 @@
+{
+  "id": "both-page-open-over-lunch",
+  "card": "fork",
+  "decision": 21,
+  "domain": "documents",
+  "text": "Sixty clerks of an insurance company keep a page of facts about each of 40,000 customers. A clerk opens a page during a call, changes this and that, and saves it, often half an hour later. About twice a month two clerks have the same page open. Then the one who saves last wipes out what the other wrote, and nobody notices for weeks. Last year that cost the company €9,000. The office asks that a page be closed for everybody else as soon as it is opened. Clerks often go to lunch with four pages open, and in that hour 500 customers call.",
+  "reasons": [
+    {
+      "id": "rare-and-long",
+      "text": "Two seldom meet on a page, and each keeps it for a long time"
+    },
+    {
+      "id": "never-lose",
+      "text": "Nothing that was written may get lost, so one must wait for the other"
+    },
+    {
+      "id": "only-one-page",
+      "text": "It is one page and one row, so one statement can change it"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "rare-and-long",
+    "decidedBy": ["About twice a month", "go to lunch with four pages open"],
+    "why": "Sixty clerks with four pages each keep 240 pages closed over lunch. Of 500 callers, three a day would be out of luck, about sixty a month, to prevent something that happens twice a month. It is enough to notice it: when the second clerk saves, the program sees that the page is no longer the one that was opened, and says so. That saves the €9,000 too. Saving in one step is what happens now. The step works, but it doesn’t know that the page has changed since lunch.",
+    "cost": "Twice a month a clerk must read the page again and put the two changes together.",
+    "whatFlips": "If a program made the change in a few milliseconds, and many wanted the same page, a short queue would be better.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "rfc-9110",
+        "for": "A change that is made only if nothing has changed since it was read"
+      },
+      {
+        "source": "postgres-explicit-locking",
+        "for": "Whoever holds a row makes others wait until the end; don’t hold one while waiting for somebody outside"
+      }
+    ]
+  }
+}
