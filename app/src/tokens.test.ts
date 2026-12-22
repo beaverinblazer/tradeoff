@@ -50,6 +50,13 @@ describe('contrast', () => {
         expect(contrast(colour(name), colour(under)), on).toBeGreaterThanOrEqual(4.5);
       }
     }
+    for (const [name, under] of [
+      ['text', 'highlight'],
+      ['on-accent', 'accent'],
+    ] as const) {
+      const on = `${name} on ${under}`;
+      expect(contrast(colour(name), colour(under)), on).toBeGreaterThanOrEqual(4.5);
+    }
   });
 });
 
