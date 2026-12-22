@@ -3,7 +3,7 @@
   "unit": 14,
   "place": 1,
   "title": "Dark at 18:40",
-  "story": "At 18:40 the whole northern region goes dark: all its buildings, all our machines in them, and with them dinner in ten countries. In the south they are eating as if nothing had happened.\n\nThere is nothing to repair, and nobody to call who doesn’t know already. Marek has restarted the phone, the laptop and, to be safe, the coffee machine. After three hours everything comes back by itself. By then hundreds of thousands of people have found something in the fridge.\n\nThe next morning the question is on the table: what do we want next time? “A few minutes without orders,” says everybody. “And the last few seconds of orders, if it has to be.” Three hours, says nobody.",
+  "story": "At 18:40 the whole northern region goes dark: all its buildings, all our machines in them, and with them dinner in ten countries. In the south they are eating as if nothing had happened.\n\nThere is nothing to repair, and nobody to call who doesn’t know already. Marek has restarted the phone, the laptop and, to be safe, the coffee machine. There is a copy of the northern orders in the south, and there is the button. “I could press it,” says Marek. “Then we’d have the orders, and nothing to do anything with them.” Everything that works for the north stands in the dark, and the south has just enough for its own dinner.\n\nAfter three hours everything comes back by itself. By then hundreds of thousands of people have found something in the fridge.\n\nThe next morning the question is on the table: what do we want next time? “A few minutes without orders,” says everybody. “And the last few seconds of orders, if it has to be.” Three hours, says nobody.",
   "diagram": {
     "id": "dinner-time",
     "step": 1
@@ -42,7 +42,7 @@
     "key": {
       "answer": "ready-region",
       "reason": "minutes-will-do",
-      "why": "Three hours were too long, and to build everything anew takes hours as well, on a day when everybody else is asking for machines. So somebody has to be waiting. A second region that already has the data, down to the last seconds, only needs the switch, and that takes minutes. Two regions that both take orders would save these minutes too. But each needs room for everybody, every new version goes to both, and each order must belong to one of them. Nobody has asked for that. What everybody forgets is to try the switch. Put a date on it now, while you still remember yesterday.",
+      "why": "Three hours were too long, and to build everything anew takes hours as well, on a day when everybody else is asking for machines. The copy in the south was there within seconds, and it was no use, for nothing was there to work with it. So somebody has to be waiting, machines and all. A second region that has the data, down to the last seconds, and the machines, only needs the switch, and that takes minutes. Two regions that both take orders would save these minutes too. But each needs room for everybody, every new version goes to both, and each order must belong to one of them. Nobody has asked for that. What everybody forgets is to try the switch. Put a date on it now, while you still remember yesterday.",
       "runs": ["ready-region", "ready-region", "ready-region"]
     }
   },

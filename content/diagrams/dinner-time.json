@@ -153,7 +153,7 @@
     },
     {
       "id": "orders-copy",
-      "label": "Copy of the orders in building 3",
+      "label": "Copies of the orders in buildings 2 and 3",
       "kind": "store",
       "column": 1,
       "row": 2,

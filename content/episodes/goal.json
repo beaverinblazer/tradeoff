@@ -10,7 +10,7 @@
   },
   "exercise": {
     "kind": "outage",
-    "symptoms": "Slack, January 2021. It is the first working day of the year, after the quietest weeks. In the morning, as America comes to work, first some messages fail and then nothing opens any more. Changes of the same day are taken back, and nothing gets better. The servers that answer people have less to compute than usual, and yet nearly all of their workers are taken. In a quarter of an hour the system asks for 1,200 more servers. They are handed over, but most of them never begin to work. What had happened?",
+    "symptoms": "Slack, January 2021. It is the first working day of the year, after the quietest weeks. In the morning, as America comes to work, first some messages fail and then nothing opens any more. Changes of the same day are taken back, and nothing gets better. The servers that answer people have less to compute than usual, and yet nearly all of their workers are taken. In a quarter of an hour the system asks for 1,200 more servers. They are handed over, but for more than an hour most of them don’t begin to work. What had happened?",
     "choices": [
       {
         "id": "too-little-power",

@@ -295,7 +295,7 @@ Eighty restaurant groups have joined. One of them asks before it signs: “If yo
 
 ### 14.1 Dark at 18:40
 
-At 18:40 the whole northern region goes dark, and it stays dark for three hours. Hundreds of thousands of dinners are not ordered. The next morning the question is on the table: what do we want next time? A few minutes without orders would be bearable, and so would losing the last seconds.
+At 18:40 the whole northern region goes dark, and it stays dark for three hours. Hundreds of thousands of dinners are not ordered. The copy of the northern orders in the south (12.9) and its button are of no use, for no machines are there to work with it. The next morning the question is on the table: what do we want next time? A few minutes without orders would be bearable, and so would losing the last seconds.
 
 - **Ladder:** 35, steps 1–2
 - **Exercise (fork):** What do we prepare for ordering: copies from which we build everything anew elsewhere, a second region that is ready and takes over, or two regions that both take orders all the time? *Answer:* a second region that is ready. *Reason:* building anew takes hours, and working in both all the time costs more than a few minutes are worth.
@@ -304,7 +304,7 @@ At 18:40 the whole northern region goes dark, and it stays dark for three hours.
 
 ### 14.2 Both at once
 
-“We have two regions now,” says the plan, “and both will never fail at the same time.”
+“With the second region for the north we have three,” says the plan, “and they will never all fail at the same time.” Each can take orders without the other two.
 
 - **Ladder:** 35, steps 3–4
 - **Exercise (outage):** Datadog, March 2023. Within the hour the same service fails in five regions, at several cloud providers, on different continents. The regions were built to stand alone. What did they have in common? *Answer:* an automatic update of the operating system, which reached all of them between six and seven in the morning and broke the network between their programs. *Postmortem:* [Datadog, 2023](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/).
@@ -335,7 +335,7 @@ A third of the bill is now traffic. Our region stands in three buildings: inside
 
 - **Ladder:** 63, steps 4–5
 - **Exercise (flaw):** Tap the arrow that costs us most. *Answer:* the arrow from the servers in one building to the menu store in another.
-- **Diagram:** adds the three buildings, and on each arrow its traffic in a month: from the servers to the cache in their own building 40,000 terabytes, to the one menu store 14,000, to the orders 2,000, and from the orders to their copies 1,000.
+- **Diagram:** adds the three buildings, and on each arrow its traffic in a month: from the servers to the cache in their own building 40,000 terabytes, to the one menu store 14,000, to the orders 2,000, and from the orders to their copies in the two other buildings 1,000.
 - **Notes:** none
 
 ### AI sessions of unit 14

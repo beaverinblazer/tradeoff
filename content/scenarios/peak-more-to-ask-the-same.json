@@ -5,11 +5,11 @@
   "cases": [
     {
       "domain": "assistant",
-      "text": "An assistant runs on twelve machines. The company whose model it uses lets it ask 600 questions a minute, and since ten o’clock it has been asking 600. People wait, so the team starts twelve more machines. People wait just as long."
+      "text": "An assistant runs on twelve machines, and each asks a model of another company 50 questions a minute. That company allows 600. People wait, so the team starts twelve more machines. People wait just as long."
     },
     {
       "domain": "energy",
-      "text": "On a holiday weekend drivers wait for their charger to start. The team doubles the machines from eight to sixteen. Now it takes even longer. The database that knows all the contracts has been working at its limit since Friday noon."
+      "text": "On a holiday weekend drivers wait for their charger to start. The team doubles the machines from eight to sixteen. Now each is only a quarter busy, and drivers wait even longer. All contracts are in one database. An answer from it used to take 20 milliseconds, and now it takes 900."
     }
   ],
   "choices": [
@@ -32,7 +32,7 @@
   ],
   "key": {
     "answer": "full-behind",
-    "why": "The machines were never what was missing. Behind them stands something that all of them ask, and it is full: 600 questions a minute, or one database. Twice as many machines only means that twice as many wait for it, and with a database that makes it worse. So before you ask for more, look for the part that is full. Ask for a higher limit, ask less often, or make that part larger.",
+    "why": "The machines were never what was missing. Behind them stands something that all of them ask, and it is full. Twelve machines with 50 questions each are just the 600 that are allowed. And a database that needs 900 milliseconds instead of 20 has a long line in front of it. Twice as many machines only means that twice as many wait for it, and with a database that makes it worse. So before you ask for more, look for the part that is full. Ask for a higher limit, ask less often, or make that part larger.",
     "runs": ["full-behind", "full-behind", "full-behind"],
     "sources": [
       {

@@ -3,7 +3,7 @@
   "card": "price",
   "decision": 63,
   "domain": "video",
-  "text": "In January a video site signed for three years: always the same number of machines of one kind, for 40 per cent less. In March the provider brought out a new kind. It turns out twice as many films an hour and costs only a little more. By April the largest competitor had moved to it.",
+  "text": "In January a video site signed for three years: fifty machines of one kind, for 40 per cent less, so €18,000 a month. In March the provider brought out a new kind. It turns out twice as many films an hour, for a tenth more than the old kind costs without a signature. In April the site tried it. Twenty-five new ones did all the work of the fifty, and the bill for April was €34,500.",
   "option": "B",
   "choices": [
     {
@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "go-to-something-better",
-    "why": "The site could move as well, but then it would pay twice: for the new machines, and for almost three more years also for the old ones. The 40 per cent were real, and they were the price for not moving. That is why many sign only for a part, or for one year. Some promises are for a sum of money and not for one kind of machine. They take off less, and they would have let the site go along in March.",
+    "why": "Alone, the new ones would cost €16,500 a month, less than the old ones with their 40 per cent. But the €18,000 are due for almost three more years, needed or not. So whoever moves pays twice. The 40 per cent were real, and they were the price for not moving. That is why many sign only for a part, or for one year. Some promises are for a sum of money and not for one kind of machine. They take off less, and they would have let the site go along in April.",
     "runs": ["go-to-something-better", "go-to-something-better", "go-to-something-better"],
     "sources": [
       {

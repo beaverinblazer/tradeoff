@@ -11,7 +11,7 @@
     },
     {
       "id": "stays-down",
-      "text": "After a rush of one minute, it would stay down on a quiet day too"
+      "text": "After a short rush, the usual 300 a second are enough to keep it down"
     },
     {
       "id": "restart-each-night",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "stays-down",
-    "why": "It doesn’t get up by itself. While it lies there, requests pile up or are tried again, and even 300 keep it down. So one short rush in the morning is enough for a day without permits, until somebody notices and restarts it. That is worse than the limit of 500. You learn it only if you let the load fall again after it has broken. A part that turns some away early would never have got there.",
+    "why": "At 300 it doesn’t get up again. While it lies there, requests pile up or are tried again, and even 300 keep it down. So one short rush in the morning can be enough for a day without permits, as long as the usual 300 go on coming. With far fewer it might get up by itself, or somebody notices and restarts it. That is worse than the limit of 500. You learn it only if you let the load fall again after it has broken. A part that turns some away early would never have got there.",
     "runs": ["stays-down", "stays-down", "stays-down"],
     "sources": [
       {

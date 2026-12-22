@@ -3,7 +3,7 @@
   "number": 30,
   "kind": "your-design",
   "title": "The evening of the final",
-  "version": 1,
+  "version": 2,
   "unit": 14,
   "after": "goal",
   "decisions": [27, 37],
@@ -16,7 +16,7 @@
         "No servers before the match, or “enough”",
         "More servers, without a number or a time",
         "Has a number, and asks for the servers before the first whistle",
-        "Works the number out from the goal, not from the average, and asks the provider a week before",
+        "Works the number out from the goal, not from the average, and makes sure that the provider’s limit allows it",
         "Does that, and says what it costs and when they stop again"
       ]
     },
@@ -26,8 +26,8 @@
         "Everything grows by itself",
         "Lets the servers grow after a goal",
         "Sees that two minutes are too long for a goal",
-        "Tells the slow climb, the break and the goal apart, with an answer for each",
-        "Does that, and sees that the database is full before the servers are"
+        "Tells the slow climb, the break and the goal apart, and says for each if new servers come in time",
+        "Does that, and works out what the database can carry, which no server changes"
       ]
     },
     {
@@ -35,8 +35,8 @@
       "scores": [
         "Nothing: it will be enough",
         "“Then it gets slower”",
-        "Names something to switch off",
-        "Says what goes first, at which number, and what customers see",
+        "Names something that is left out or turned away",
+        "Says what goes first, from when on, and what customers see",
         "Does that, works out how far it reaches, and says what comes after it"
       ]
     },

@@ -56,7 +56,7 @@
       },
       {
         "source": "aws-dr-strategies",
-        "for": "How long each way takes: building up from copies within hours, a small region that is running within minutes"
+        "for": "How long each way takes: building up from copies within hours or a day, a small region that is running within minutes"
       }
     ]
   }

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 35,
   "domain": "energy",
-  "text": "At 300 places along the motorways, drivers charge their cars. Before a charger starts, the charging company asks a card company if the card is good, for by law there is no power without that yes. The contract with this card company allows no second one, and runs until 2029. Both companies happen to run their programs in the same region, and the card company has only this one. It says so on its own page. Two winters ago the region was dark for five hours, and people slept in their cars. A second place with everything running would cost the charging company €11,000 a month.",
+  "text": "At 300 places along the motorways, drivers charge their cars. Before a charger starts, the charging company asks a card company if the card is good. By their contract there is no power without that yes. The contract allows no second card company, and runs until 2029. Both companies happen to run their programs in the same region, and the card company has only this one. It says so on its own page. Two winters ago the region was dark for five hours, and people slept in their cars. A second place with everything running would cost the charging company €11,000 a month.",
   "reasons": [
     {
       "id": "slept-in-cars",
