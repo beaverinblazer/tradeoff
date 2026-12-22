@@ -3,10 +3,7 @@
   "area": "copies-and-splitting",
   "title": "An index over data that is split",
   "text": "The data is split by customer, and somebody searches by email. There are two ways. Each machine keeps an index of its own rows: then saving a row is one machine’s work, and every search has to ask all of them. Or the index is split too, by email: then a search asks one machine, and saving a row is work for two or more.\nIn many databases the second kind is brought up to date a moment later, so a new row can be missing from it. And a machine that sees only its own rows can’t tell whether an email exists somewhere else.",
-  "decisions": [
-    11,
-    20
-  ],
+  "decisions": [11, 20],
   "sources": [
     {
       "source": "mongodb-query-router",
@@ -25,7 +22,5 @@
       "for": "“Only once” can be enforced only if the rule contains the key by which the rows are split"
     }
   ],
-  "ddia": [
-    7
-  ]
+  "ddia": [7]
 }

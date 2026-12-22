@@ -28,11 +28,7 @@
       "reads the whole journey of that container, hour by hour",
       "a machine can save 900 rows a second"
     ],
-    "runs": [
-      "D",
-      "D",
-      "D"
-    ],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "bigtable-schema-design",

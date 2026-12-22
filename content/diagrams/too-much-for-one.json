@@ -219,11 +219,38 @@
       "until": 4
     },
     {
-      "id": "others",
-      "label": "Other kitchens",
+      "id": "soup",
+      "label": "Soup in Tartu",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "buns",
+      "label": "Buns in Turku",
+      "kind": "client",
+      "column": 2,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "fish",
+      "label": "Fish in Porto",
       "kind": "client",
       "column": 2,
       "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "rice",
+      "label": "Rice in Berlin",
+      "kind": "client",
+      "column": 2,
+      "row": 3,
       "from": 4,
       "until": 4
     },
@@ -481,32 +508,32 @@
       "until": 4
     },
     {
-      "id": "others-1",
-      "start": "others",
+      "id": "soup-1",
+      "start": "soup",
       "end": "first",
       "kind": "waits",
       "from": 4,
       "until": 4
     },
     {
-      "id": "others-2",
-      "start": "others",
+      "id": "buns-2",
+      "start": "buns",
       "end": "glowing",
       "kind": "waits",
       "from": 4,
       "until": 4
     },
     {
-      "id": "others-3",
-      "start": "others",
+      "id": "fish-3",
+      "start": "fish",
       "end": "third",
       "kind": "waits",
       "from": 4,
       "until": 4
     },
     {
-      "id": "others-16",
-      "start": "others",
+      "id": "rice-16",
+      "start": "rice",
       "end": "sixteenth",
       "kind": "waits",
       "from": 4,

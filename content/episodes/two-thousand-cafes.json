@@ -43,7 +43,7 @@
       "answer": "same-tables",
       "reason": "more-than-it-pays",
       "why": "A café brings €9 a month, and a database for it costs €12. We would lose €3 a month on each of them, two thousand times. So they share the tables. The worry about the café across the street is right, and it is the price of this: each question must name its café, and the database itself should refuse one that doesn’t. That all of them are small and alike makes sharing easy, but at €90 a month one could think again. Where the limit lies, experts don’t agree. Some would give each customer a database as soon as it pays for one, and some share until a contract forbids it.",
-      "runs": []
+      "runs": ["same-tables", "same-tables", "same-tables"]
     }
   },
   "ladder": {

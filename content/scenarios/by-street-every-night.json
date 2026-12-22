@@ -9,11 +9,7 @@
   "key": {
     "answer": "same",
     "why": "A list, and sorted too: that is what this split is bad at. But this list has everything in it. Whatever the contracts were split by, all twelve machines would have to be read from end to end. Each can sort its own part, and one program puts the twelve together. For a few streets, all day long, it would be another matter. By day nothing changes: one number, one contract, one machine.",
-    "runs": [
-      "same",
-      "same",
-      "same"
-    ],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "mongodb-hashed-sharding",

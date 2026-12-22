@@ -15,11 +15,7 @@
     "why": "The firm is large, and yet it fits: 1,800 changes on a machine that takes 2,500. So it moves to a machine of its own and stays in one piece. If it were divided further, each opened document would look for its eleven folders on several machines, 6,000 times a second, to save a machine for €1,900. A quarter of idle room is no waste here. It is what the firm can still grow into.",
     "cost": "€1,900 a month. And at the next merger the same question comes back, with less room.",
     "whatFlips": "If the firm made 3,000 changes a second after the merger, no machine could hold it, and it would have to be divided by department.",
-    "runs": [
-      "A",
-      "A",
-      "A"
-    ],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-sharding",

@@ -43,7 +43,7 @@
       "answer": "positions-out",
       "reason": "nearly-all-and-alone",
       "why": "12,000 of the 13,800 changes are dots on a map. Without them, the database has 1,800 a second to do, and room for more than two years. Nothing gets harder, since no page ever put a dot beside an order. The positions don’t need such a careful store either: only the newest counts, and a second later there is a newer one. The larger machine would be here on Thursday and full in half a year, mostly of dots. And it is true that the south goes on growing. But to cut everything up is months of work, and after that a price on every day.",
-      "runs": []
+      "runs": ["positions-out", "positions-out", "positions-out"]
     }
   },
   "ladder": {

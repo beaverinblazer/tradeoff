@@ -21,7 +21,7 @@
   "key": {
     "answer": "queue-stays",
     "why": "More machines take work off each other only if there are many rows to share out. Here everybody wants the same one, and its changes have to come one after another, on a full machine as on an empty one. So it is the balance that must be divided: several small ones, or each gift as a row of its own, added up later.",
-    "runs": [],
+    "runs": ["queue-stays", "queue-stays", "queue-stays"],
     "sources": [
       {
         "source": "dynamodb-write-sharding",

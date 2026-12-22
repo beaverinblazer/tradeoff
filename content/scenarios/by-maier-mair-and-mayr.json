@@ -28,11 +28,7 @@
       "page through the surnames one after another",
       "each can work on 500 pages a second"
     ],
-    "runs": [
-      "C",
-      "C",
-      "C"
-    ],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "bigtable-schema-design",

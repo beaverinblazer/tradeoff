@@ -147,7 +147,7 @@
     "strongAnswer": "“We make 6,000 writes a second, and the machine takes 20,000. At 4% more a month it is full in two and a half years. The move would take eight months. So we stay where we are, and we look at these two numbers again every spring.”"
   },
   "contested": {
-    "why": "Experts split where there is about a year of room. Notion, which moved its documents to 32 databases in 2021, writes that it waited too long: the old database was so strained that even the move had to be done with great care. The same text warns against starting too early, because it means upkeep, limits for the code, and a cut that may not fit what the product becomes. So one side begins while there is time. The other waits, because the price is paid every day from then on. One of our cards stands on this line, the club app with a promised calendar."
+    "why": "Experts split where there is about a year of room. Notion, which moved its documents to 32 databases in 2021, writes that it waited too long: the old database was so strained that even the move had to be done with great care. The same text warns against starting too early, because it means upkeep, limits for the code, and a cut that may not fit what the product becomes. So one side begins while there is time. The other waits, because the price is paid every day from then on. Our cards give the growth and the length of the move as numbers, so there it can be worked out. The club app with a promised calendar comes closest to the line. In real life both numbers are guesses, and there the split begins."
   },
   "sources": [
     {
@@ -171,10 +171,5 @@
       "for": "A company’s own account: why it had to, what it wishes it had done sooner, and the dangers of too soon"
     }
   ],
-  "ddia": [
-    1,
-    2,
-    7,
-    8
-  ]
+  "ddia": [1, 2, 7, 8]
 }

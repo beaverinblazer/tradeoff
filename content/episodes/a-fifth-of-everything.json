@@ -43,7 +43,7 @@
       "answer": "split-once-more",
       "reason": "too-much-for-one",
       "why": "A fifth of 14,000 is 2,800, and a machine takes 2,000. So a machine of its own would glow just the same, only alone. The others would be left in peace, that is true, but the pizza would still be late. If its orders are split once more, by place, each kitchen still finds its own on one machine. Only the chain’s head office has to gather them, and it does that once a month. To spread everybody by chance would help too. But then 34,000 kitchens would have to ask all the machines, because of one customer.",
-      "runs": []
+      "runs": ["split-once-more", "split-once-more", "split-once-more"]
     }
   },
   "ladder": {

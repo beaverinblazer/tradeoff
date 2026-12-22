@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "upkeep-is-dearer",
-      "text": "Three years of looking after it cost more than a longer move does"
+      "text": "To look after many machines for three years costs more than a longer move does"
     },
     {
       "id": "dearer-each-month",
@@ -24,11 +24,8 @@
     "why": "The colleague is right, and it still doesn’t pay. Today the move takes 30 months of one person’s work, and in three years 45. So waiting costs 15. But whoever divides the data today is done in half a year, and then pays 30 for looking after it until that day. And is there room? 4,000 changes with 2% more each month are about 8,200 after three years, and the machine takes 9,000. It will be full in about 41 months, and the move will then need nine. So begin in two and a half years, and look at the numbers each spring.",
     "cost": "A longer move later on, and until then one machine that everything depends on.",
     "whatFlips": "If the changes doubled every year, the machine would be full in 14 months, and with six months of work ahead it would be time to begin soon.",
-    "decidedBy": [
-      "2% more each month",
-      "looking after it keeps one person busy all the time"
-    ],
-    "runs": [],
+    "decidedBy": ["2% more each month", "looking after it keeps one person busy all the time"],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "mongodb-sharding",

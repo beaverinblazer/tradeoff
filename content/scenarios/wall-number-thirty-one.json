@@ -8,7 +8,7 @@
   "choices": [
     {
       "id": "once-for-all",
-      "text": "That what is repaired once is repaired for everybody"
+      "text": "That what is repaired once is repaired for everybody at the same time"
     },
     {
       "id": "quickly-found",
@@ -26,11 +26,7 @@
   "key": {
     "answer": "once-for-all",
     "why": "Twenty minutes for finding and repairing is quick. But then the repair has to travel, to 44 systems one after another, and the furniture shop is at number 31. With one program for all, it would have been right for everybody on Monday morning. The other two are what the 44 systems are good at. Whoever has so many needs a way to bring a repair to all of them by itself, or a long list and a good telephone voice.",
-    "runs": [
-      "once-for-all",
-      "once-for-all",
-      "once-for-all"
-    ],
+    "runs": ["once-for-all", "once-for-all", "once-for-all"],
     "sources": [
       {
         "source": "azure-tenancy-models",

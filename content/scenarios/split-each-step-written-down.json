@@ -28,7 +28,7 @@
       "9,000 of the 12,000 changes a second",
       "three reports that show steps and payments side by side"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-data-partitioning",

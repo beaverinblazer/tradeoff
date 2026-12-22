@@ -47,7 +47,7 @@
       "answer": "its-restaurant",
       "reason": "one-question-one-drawer",
       "why": "The kitchen’s screen, the back office and the bill all ask about one restaurant. If its orders lie together, each question goes to one machine, and the other fifteen hear nothing of it. By its own number, the orders would be spread a little more evenly, but the kitchen’s screen would have to ask all sixteen, every few seconds. By customer it is the same, except for the customer’s own list. And by day, the old drawers would stay shut indeed, and so would the new ones: every order of today would go into one. The price is paid by the customer’s list, and we will come to that.",
-      "runs": []
+      "runs": ["its-restaurant", "its-restaurant", "its-restaurant"]
     }
   },
   "ladder": {

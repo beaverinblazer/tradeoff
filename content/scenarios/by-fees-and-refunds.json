@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "one-machine-a-page",
-      "text": "A page then needs one machine, and not all sixteen"
+      "text": "A page that asks about one shop then needs one machine, and not all sixteen"
     },
     {
       "id": "use-every-machine",
@@ -28,11 +28,7 @@
       "a page that puts together its payments, refunds and fees",
       "A machine can work on 5,000 such pages a second"
     ],
-    "runs": [
-      "A",
-      "A",
-      "A"
-    ],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "citus-distribution-column",

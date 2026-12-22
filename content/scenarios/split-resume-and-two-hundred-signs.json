@@ -33,7 +33,7 @@
   "key": {
     "answer": "one-feature",
     "why": "In both, one guest has eaten the fridge empty. The rest of the data would be fine without it, and nothing joins the two. So it can move out, into a database that suits it, and the others get their room back. That a lost row does little harm is true of the film, where one starts again ten seconds too early. With the fraud it is not.",
-    "runs": [],
+    "runs": ["one-feature", "one-feature", "one-feature"],
     "sources": [
       {
         "source": "azure-data-partitioning",

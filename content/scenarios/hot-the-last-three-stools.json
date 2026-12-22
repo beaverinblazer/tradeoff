@@ -21,7 +21,7 @@
   "key": {
     "answer": "no-while-some-left",
     "why": "Each small stock checks its own 50, so never more than 500 are sold. But chance is only fair on average: one is empty while another still has four. Whoever comes to the empty one then has to try the others before anybody says “sold out”. And toward the end that is what everybody does, so for the last few stools it pays to put them back into one stock.",
-    "runs": [],
+    "runs": ["no-while-some-left", "no-while-some-left", "no-while-some-left"],
     "sources": [
       {
         "source": "dynamodb-write-sharding",

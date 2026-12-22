@@ -26,7 +26,7 @@
   "key": {
     "answer": "both-or-neither",
     "why": "Nothing that was saved has been lost: the forty movements are there. But the power went between the first database and the second. As long as both were in one, a movement and its €12 were a single step, and a power cut left both or neither. Now they are two steps, and something can come in between. So a nightly check has to look for movements without a charge, or the charge has to be made from the list of movements.",
-    "runs": [],
+    "runs": ["both-or-neither", "both-or-neither", "both-or-neither"],
     "sources": [
       {
         "source": "azure-data-partitioning",

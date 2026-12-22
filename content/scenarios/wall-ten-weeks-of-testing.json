@@ -28,11 +28,7 @@
       "only this version may answer its citizens",
       "New things that are switched off count as new"
     ],
-    "runs": [
-      "C",
-      "C",
-      "C"
-    ],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-tenancy-models",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "four-stay-full",
     "why": "Twelve parts on eight machines: four have two parts, and four have one. So two of the old ones have given one part away each, and four are as full as before. The fullest machine decides when it gets slow, and nothing has changed for it. With 480 parts, each of the eight would have 60 in place of 80, and that is a quarter less. That is why one cuts small from the beginning.",
-    "runs": [],
+    "runs": ["four-stay-full", "four-stay-full", "four-stay-full"],
     "sources": [
       {
         "source": "azure-sharding",

@@ -29,11 +29,7 @@
       "we pay it €3,000 for each day",
       "€50 a month for each clinic"
     ],
-    "runs": [
-      "B",
-      "B",
-      "B"
-    ],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-saas-tenancy",

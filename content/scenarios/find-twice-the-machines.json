@@ -21,7 +21,7 @@
   "key": {
     "answer": "no-room-won",
     "why": "A nickname doesn’t say in which club somebody is. So every search goes to every machine, and there are now twenty that look, nineteen of them mostly in vain. More machines give more room for members, and none for these searches. For that, the index itself has to be split by nickname, so that a search knows where to go.",
-    "runs": [],
+    "runs": ["no-room-won", "no-room-won", "no-room-won"],
     "sources": [
       {
         "source": "mongodb-query-router",

@@ -33,11 +33,7 @@
   "key": {
     "answer": "newest-together",
     "why": "Both lie in an order that grows with time. So what is written now belongs to one machine, and in a while to the next one. However many you add, one works and the others remember. Something that spreads has to come first in the key, such as the shop or the film. The time can come second.",
-    "runs": [
-      "newest-together",
-      "newest-together",
-      "newest-together"
-    ],
+    "runs": ["newest-together", "newest-together", "newest-together"],
     "sources": [
       {
         "source": "bigtable-schema-design",

@@ -28,11 +28,7 @@
       "12,000 times a day a pallet changes its owner",
       "It may never belong to two, or to none"
     ],
-    "runs": [
-      "A",
-      "A",
-      "A"
-    ],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-data-partitioning",

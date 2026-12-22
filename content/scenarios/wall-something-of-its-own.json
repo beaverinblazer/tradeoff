@@ -39,18 +39,9 @@
   "key": {
     "why": "“Of its own” is a word, and behind it can be anything from one more database to a second set of everything. The contract says which. And since the largest customer will have it for years, somebody should know what a year of it costs.",
     "runs": [
-      [
-        "which-sentence",
-        "pays-and-costs"
-      ],
-      [
-        "which-sentence",
-        "pays-and-costs"
-      ],
-      [
-        "which-sentence",
-        "pays-and-costs"
-      ]
+      ["which-sentence", "pays-and-costs"],
+      ["which-sentence", "pays-and-costs"],
+      ["pays-and-costs", "which-sentence"]
     ],
     "sources": [
       {

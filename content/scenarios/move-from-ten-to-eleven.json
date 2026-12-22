@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "nearly-all-move",
-      "text": "About nine clubs in ten have to move to another machine"
+      "text": "About nine clubs in ten have to move, and most of them between the old machines"
     },
     {
       "id": "one-in-eleven",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "nearly-all-move",
     "why": "Club 25 was on machine 5 and is now on machine 3, for no good reason. A club stays only if both sums leave the same number, and that is so for one in eleven. The new machine needs just an eleventh of the clubs. With a few hundred small parts that lie on machines by a list, only as many would have to move as it needs.",
-    "runs": [],
+    "runs": ["nearly-all-move", "nearly-all-move", "nearly-all-move"],
     "sources": [
       {
         "source": "azure-sharding",

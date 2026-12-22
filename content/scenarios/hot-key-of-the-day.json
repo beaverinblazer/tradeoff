@@ -21,7 +21,7 @@
   "key": {
     "answer": "work-it-out",
     "why": "With chance, nobody knows afterwards where a line went. But the 1 to 50 needn’t be chance. If it is worked out from the line’s number, always in the same way, it is just as even, and whoever knows the line’s number can do the same sum and ask one key. To read the whole day, all fifty are still needed.",
-    "runs": [],
+    "runs": ["work-it-out", "work-it-out", "work-it-out"],
     "sources": [
       {
         "source": "dynamodb-write-sharding",

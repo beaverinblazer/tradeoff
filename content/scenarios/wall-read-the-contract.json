@@ -28,11 +28,7 @@
       "no other customer’s data lies in the same store",
       "the bank holds the key to that store"
     ],
-    "runs": [
-      "B",
-      "B",
-      "B"
-    ],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-multitenant-storage",

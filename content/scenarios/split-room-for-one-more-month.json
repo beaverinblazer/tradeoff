@@ -24,12 +24,8 @@
     "why": "It looks like the plain case for moving one table out: it makes nearly all the changes, and nothing else needs it. But do the sum. As things are, the machine is full in about six months. With a machine of their own, the readings fill it in about seven. So two weeks of work would buy one month. The readings have to be cut up themselves, and since each question is about one meter, that goes well. It takes five months, so begin now.",
     "cost": "Five months of work, machines to keep in balance, and sums over all meters that must ask every machine.",
     "whatFlips": "If the number of meters stopped growing, a machine of their own would do for years, after two weeks.",
-    "decidedBy": [
-      "14,000 a second",
-      "5% more readings each month",
-      "it takes 20,000"
-    ],
-    "runs": [],
+    "decidedBy": ["14,000 a second", "5% more readings each month", "it takes 20,000"],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "mongodb-sharding",

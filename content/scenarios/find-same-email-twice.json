@@ -21,7 +21,7 @@
   "key": {
     "answer": "another-machine",
     "why": "The machine is honest: it knows of no such guest. But five others exist, and it hasn’t asked them. That goes wrong at any time, even years later. A second list that is split by email helps: every email has its place on one machine, and there two guests with the same one must meet.",
-    "runs": [],
+    "runs": ["another-machine", "another-machine", "another-machine"],
     "sources": [
       {
         "source": "citus-faq",

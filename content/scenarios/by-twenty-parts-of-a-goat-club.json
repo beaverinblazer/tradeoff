@@ -26,11 +26,7 @@
   "key": {
     "answer": "all-from-one",
     "why": "Each post still lies in one place, and saving it is quicker than ever. But to show the newest posts of the goat keepers, all twenty parts have to be asked and put in order. If one doesn’t answer, the page isn’t complete. So the club now needs all twenty machines to be well, and the others need only their own. It helps to show what the nineteen have, and to say that something is missing.",
-    "runs": [
-      "all-from-one",
-      "all-from-one",
-      "all-from-one"
-    ],
+    "runs": ["all-from-one", "all-from-one", "all-from-one"],
     "sources": [
       {
         "source": "dynamodb-write-sharding",

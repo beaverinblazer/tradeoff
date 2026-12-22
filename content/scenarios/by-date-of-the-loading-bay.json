@@ -39,18 +39,9 @@
   "key": {
     "why": "A key has to do two things: lead each request to one machine, and give all machines something to do. The first question tests the one, the second the other. A date looks tidy, because we sort paper by date. But paper isn’t all written on by 900 warehouses at the same time.",
     "runs": [
-      [
-        "what-it-knows",
-        "how-much-is-today"
-      ],
-      [
-        "what-it-knows",
-        "how-much-is-today"
-      ],
-      [
-        "what-it-knows",
-        "how-much-is-today"
-      ]
+      ["what-it-knows", "how-much-is-today"],
+      ["what-it-knows", "how-much-is-today"],
+      ["what-it-knows", "how-much-is-today"]
     ],
     "sources": [
       {

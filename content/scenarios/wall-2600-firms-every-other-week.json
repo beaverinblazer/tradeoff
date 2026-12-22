@@ -3,23 +3,30 @@
   "card": "messy",
   "decision": 60,
   "domain": "documents",
-  "text": "2,600 firms write documents in one program, and each has a store apart. The stores cost €16,000 a month in all; in one, it would be €5,000. Every other week the tables are changed, one store after another. In about thirty something goes wrong, and two people need two days to put it right. Forty times a year a firm wants to go back to yesterday, and gets it in ten minutes. Without the separate stores that would be a day of work. To bring all of them together would cost €320,000 in work. For €50,000 the changes could be made to run more safely.",
+  "text": "2,600 firms write documents in one program, and each has a store apart. The stores cost €16,000 a month in all; in one, it would be €5,000. Every other week the tables are changed, one store after another. In about thirty something goes wrong, and two people need two days to put it right. Forty times a year a firm wants to go back to yesterday, and gets it in ten minutes. Without the separate stores that would be a day of work. To bring all of them together would cost €240,000 in work. For €50,000 the changes could be made to run more safely.",
   "constraints": [
     "The stores cost €16,000 a month in all; in one, it would be €5,000",
     "two people need two days to put it right",
     "Forty times a year a firm wants to go back to yesterday",
-    "would cost €320,000 in work"
+    "would cost €240,000 in work"
   ],
   "key": {
     "answer": "B",
-    "why": "Moving together saves €11,000 a month on the stores, and about five days of work on balance: eight days of repairs go, and three come for bringing firms back by hand. So it takes about two years until €320,000 have paid for themselves. Safer changes for €50,000 take away most of the repairs at once, and each firm can still go back alone in ten minutes. The €11,000 stay on the bill, and each hundred new firms make the sum look a little different.",
+    "why": "Moving together saves €11,000 a month on the stores, and about five days of work on balance: eight days of repairs go, and three come for bringing firms back by hand. So it takes well over a year until €240,000 have paid for themselves, if all goes as planned. Safer changes for €50,000 take away most of the repairs now, and each firm can still go back alone in ten minutes.",
     "cost": "€11,000 a month more than in one store, and changes that have to arrive in 2,600 places.",
     "whatFlips": "If the number of firms doubled every year, the bill and the repairs would double too, and moving together would pay for itself much sooner.",
-    "runs": [
-      "B",
-      "B",
-      "B"
+    "accepted": [
+      {
+        "answer": "A",
+        "why": "€11,000 a month is €132,000 a year, and it is paid for as long as there are 2,600 stores. The move has paid for itself in a year and a half, and after that each change of the tables is made once. The price is forty days of work a year for firms that want to go back, less than half of what the repairs take today.",
+        "cost": "€240,000 before anything is saved, and a firm that wants to go back to yesterday waits for a day.",
+        "whatFlips": "If the contracts promised each firm that it can be back within the hour, a day of work would be too slow."
+      }
     ],
+    "runs": ["B", "A", "B"],
+    "contested": {
+      "why": "Both sides do the same sum. One sees €240,000 and a risky move, against €50,000 that end most of the trouble. The other sees a bill of €132,000 that comes again every year. It depends on how many years one looks ahead, and on how much one trusts that 2,600 stores can really be looked after by a program."
+    },
     "sources": [
       {
         "source": "azure-saas-tenancy",

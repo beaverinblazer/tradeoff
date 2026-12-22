@@ -33,11 +33,7 @@
   "key": {
     "answer": "one-without-the-rest",
     "why": "Moving house and going back in time have one thing in common: one goes, and the others stay. If every customer has a database, it can be picked up and carried away, or set back by a day. In shared tables, somebody has to find all the rows of one customer first, in every table, while the others go on writing.",
-    "runs": [
-      "one-without-the-rest",
-      "one-without-the-rest",
-      "one-without-the-rest"
-    ],
+    "runs": ["one-without-the-rest", "one-without-the-rest", "one-without-the-rest"],
     "sources": [
       {
         "source": "azure-saas-tenancy",

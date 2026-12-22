@@ -9,11 +9,7 @@
   "key": {
     "answer": "more",
     "why": "The worst thing about shared tables is the question that somebody forgets, and it had happened twice. Now forgetting it leads to an empty page and no longer to a stranger’s guest list. The other price is still there: one theatre alone is hard to bring back. But for 1,500 small ones, sharing was already right, and now its sharpest edge is gone.",
-    "runs": [
-      "more",
-      "more",
-      "more"
-    ],
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "postgres-row-security",

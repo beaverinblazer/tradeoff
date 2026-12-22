@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "The fifty newest lie anywhere, so for the board all sixteen machines have to be asked. That sounds bad for 300 people, once a second. But all 300 see the same board. One small program can ask the sixteen once a second and show the answer to everybody. That is sixteen more questions a second for the whole company. The writes are as many as before, and they were the reason.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "mongodb-sharding",

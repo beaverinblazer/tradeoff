@@ -21,7 +21,7 @@
   "key": {
     "answer": "sum-now-and-then",
     "why": "Each of the ten gets 150 changes a second, and it can take 200. So the writing is solved, and the price has moved to the reading. If every page adds up ten counters, that makes 60,000 reads a second, for a number that may be some seconds old. One program that does it once a second needs ten.",
-    "runs": [],
+    "runs": ["sum-now-and-then", "sum-now-and-then", "sum-now-and-then"],
     "sources": [
       {
         "source": "dynamodb-write-sharding",

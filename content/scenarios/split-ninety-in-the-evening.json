@@ -28,7 +28,7 @@
       "The 300 changes alone would keep it 4% busy",
       "A comment may turn up ten seconds late"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "aws-read-replicas",

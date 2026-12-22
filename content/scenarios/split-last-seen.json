@@ -7,9 +7,9 @@
   "option": "A",
   "newFact": "Somebody has looked at what is being written. More than half of it is one field, “last seen”, which is saved with every tap. It was shown on a page that was taken away three years ago.",
   "key": {
-    "answer": "more",
-    "why": "Take the field out, and more than half of all writing is gone by this evening. The machine then has room for much longer than 14 months. Before that, waiting was a small bet: with nine months of work ahead, there were five to spare. Now it is simply right. It is always worth asking what is being written before asking how many machines it needs.",
-    "runs": [],
+    "answer": "much-more",
+    "why": "Take the field out, and more than half of all writing is gone by this evening. The machine then has room for much longer than 14 months. Before that, waiting was a small bet: with nine months of work ahead, there were five to spare. Now there is hardly anything left to bet on. It is always worth asking what is being written before asking how many machines it needs.",
+    "runs": ["much-more", "much-more", "much-more"],
     "sources": [
       {
         "source": "mongodb-sharding",

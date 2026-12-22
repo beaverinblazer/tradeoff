@@ -28,11 +28,7 @@
       "the number of a job and nothing else",
       "One television station orders half of all jobs"
     ],
-    "runs": [
-      "B",
-      "B",
-      "B"
-    ],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "mongodb-hashed-sharding",
