@@ -19,8 +19,8 @@ export interface Tally {
 
 /** From a day to a day, both included; open where one is left out. */
 export interface Period {
-  from?: LocalDay;
-  to?: LocalDay;
+  from?: LocalDay | undefined;
+  to?: LocalDay | undefined;
 }
 
 const CREDIT = { right: 1, partial: 0.5, wrong: 0 } as const;
@@ -38,47 +38,59 @@ const isIn =
   ({ day }: Answer) =>
     (from === undefined || day >= from) && (to === undefined || day <= to);
 
-const isReview = ({ part, card }: Answer) => part === 'review' && card !== 'defend';
+/**
+ * The reviews, in order, each with whether its scenario had been seen: a topic's first answer of the
+ * day, when that is a review. A later one follows the explanation, as first-day cards follow the
+ * lesson, so it says nothing about memory.
+ */
+function reviewsOf(history: History) {
+  const met = new Set<string>();
+  const answeredThatDay = new Set<string>();
+  const reviews: { answer: Answer; seen: boolean }[] = [];
+  for (const answer of inOrder(history.answers)) {
+    if (isTest(answer) || answer.card === 'defend') continue;
+    const topicAndDay = `${answer.day} ${answer.topic}`;
+    if (answer.part === 'review' && !answeredThatDay.has(topicAndDay)) {
+      reviews.push({ answer, seen: met.has(answer.scenario) });
+    }
+    answeredThatDay.add(topicAndDay);
+    met.add(answer.scenario);
+  }
+  return reviews;
+}
 
 /** How many reviews were right, of all topics or of some, such as unit 1's. */
 export const reviewAccuracy = (
-  { answers }: History,
+  history: History,
   period: Period = {},
   topics?: ReadonlySet<TopicId>,
 ): Tally =>
   tally(
-    answers.filter(
-      (answer) =>
-        isReview(answer) &&
-        isIn(period)(answer) &&
-        (topics === undefined || topics.has(answer.topic)),
-    ),
+    reviewsOf(history)
+      .map(({ answer }) => answer)
+      .filter(
+        (answer) => isIn(period)(answer) && (topics === undefined || topics.has(answer.topic)),
+      ),
   );
 
 /**
- * The memorisation check: reviews on scenarios seen before against ones never seen, for the topics
- * that had both in the period. First-day cards are left out, since they follow the lesson.
+ * The memorisation check: the period's reviews on scenarios seen before, against the same topics'
+ * reviews on scenarios never seen. Those come from the whole log up to the period's end, since a
+ * topic uses up its unseen scenarios before any comes back.
  */
-export function seenAgainstUnseen(history: History, period: Period = {}) {
-  const met = new Set<string>();
-  const reviews: { answer: Answer; seen: boolean }[] = [];
-  for (const answer of inOrder(history.answers)) {
-    if (isReview(answer) && isIn(period)(answer)) {
-      reviews.push({ answer, seen: met.has(answer.scenario) });
-    }
-    met.add(answer.scenario);
-  }
-  const topicsWith = (seen: boolean) =>
-    new Set(reviews.filter((one) => one.seen === seen).map(({ answer }) => answer.topic));
-  const [withSeen, withUnseen] = [topicsWith(true), topicsWith(false)];
-  const side = (seen: boolean) =>
-    tally(
-      reviews
-        .filter((one) => one.seen === seen)
-        .map(({ answer }) => answer)
-        .filter(({ topic }) => withSeen.has(topic) && withUnseen.has(topic)),
-    );
-  return { seen: side(true), unseen: side(false) };
+export function seenAgainstUnseen(history: History, { from, to }: Period = {}) {
+  const reviews = reviewsOf(history);
+  const side = (isSeen: boolean, period: Period) =>
+    reviews
+      .filter(({ answer, seen }) => seen === isSeen && isIn(period)(answer))
+      .map(({ answer }) => answer);
+  const seen = side(true, { from, to });
+  const unseen = side(false, { to });
+  const both = (own: readonly Answer[], other: readonly Answer[]) => {
+    const topics = new Set(other.map(({ topic }) => topic));
+    return tally(own.filter(({ topic }) => topics.has(topic)));
+  };
+  return { seen: both(seen, unseen), unseen: both(unseen, seen) };
 }
 
 /** Whether confidence follows accuracy: how often each tap was right, over all practice. */

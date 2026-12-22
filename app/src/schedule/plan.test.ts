@@ -162,6 +162,17 @@ it('nothing is brought forward for a decision that has a confusable one beside i
   expect(topicsOf(one.plan.reviews)).toEqual([1, 2]);
 });
 
+it('one decision is brought forward once, though two due ones are confused with it', () => {
+  const deck = deckWith({
+    decisions: [decision(1, 1, [3]), decision(2, 1, [3]), decision(3)],
+    scenarios: [1, 2, 3].flatMap((number) => forks(number, 9)),
+    episodes: [1, 2, 3].map((number) => episode(`teach-${number}`, number, number)),
+  });
+  const one = climb(new Learner(deck, START).does('teach-3'), 3, 3).meets(3, '3-1');
+  one.on('2027-01-15').does('teach-1', 'teach-2').meets(1, '1-1').meets(2, '2-1');
+  expect(topicsOf(one.on('2027-01-16').plan.reviews)).toEqual([1, 3, 2]);
+});
+
 it('nothing is brought forward earlier than a fifth of its interval', () => {
   expect(topicsOf(almostDue(0, '2027-01-13').plan.reviews)).toEqual([1]);
 });
@@ -236,8 +247,18 @@ it('a messy case comes only once its decision has reached the 16-day interval', 
     topic: 1,
     scenario: 'messy-1-1',
     card: 'messy',
-    part: 'messy',
+    part: 'review',
   });
+});
+
+it('a messy case that stands in for a review is one; before the review counts, it is not', () => {
+  const one = mastered({ 1: 1, 2: 1 });
+  expect(one.plan.messy?.part).toBe('review');
+  one.meets(1, 'old').meets(2, 'old').on(addDays(one.day, 1));
+  expect(one.plan.messy?.part).toBe('messy');
+  // 7 days before the 35 are over, its review counts.
+  expect(one.on(addDays(one.day, 26)).plan.messy?.part).toBe('messy');
+  expect(one.on(addDays(one.day, 1)).plan.messy?.part).toBe('review');
 });
 
 it('a messy case never comes as a review or on the first day', () => {
@@ -269,23 +290,22 @@ it('a messy case is the review of its decision when that is due', () => {
   expect(one.on(addDays(one.day, 1)).plan.reviews).toHaveLength(1);
 });
 
-it('a messy case already seen comes back only when its decision is due with nothing unseen', () => {
-  const deck = (scenarios: number) =>
-    deckWith({
-      decisions: [decision(1)],
-      scenarios: [...forks(1, scenarios), scenario('messy', 1, 'messy')],
-      episodes: [episode('teach-1', 1, 1), later],
-    });
-  const messyOn = (scenarios: number, days: number) => {
-    const one = new Learner(deck(scenarios), START).does('teach-1').meets(1, '1-1').meets(1, '1-2');
-    one.on(NEXT);
-    for (const wait of [3, 7, 16]) one.meets(1, `old-${wait}`).on(addDays(one.day, wait));
-    one.answers(one.plan.messy);
-    return one.on(addDays(one.day, days)).plan.messy?.scenario;
-  };
-  expect(messyOn(2, 34)).toBeUndefined();
-  expect(messyOn(2, 35)).toBe('messy');
-  expect(messyOn(3, 35)).toBeUndefined();
+it('a messy case already seen waits its turn among all the cards of its decision', () => {
+  const deck = deckWith({
+    decisions: [decision(1)],
+    scenarios: [...forks(1, 2), scenario('messy', 1, 'messy')],
+    episodes: [episode('teach-1', 1, 1), later],
+  });
+  const one = climb(new Learner(deck, START).does('teach-1').meets(1, '1-1'), 1, 4);
+  const next = () => [one.plan.messy, ...one.plan.reviews].flatMap((card) => (card ? [card] : []));
+  const came: (string | undefined)[] = [];
+  for (const wait of [35, 75, 150, 150, 150, 150]) {
+    came.push(...scenariosOf(next()));
+    one.answers(next()[0]).on(addDays(one.day, wait - 1));
+    if (came.length > 1) expect(one.plan.messy).toBeUndefined();
+    one.on(addDays(one.day, 1));
+  }
+  expect(came).toEqual(['messy', '1-2', '1-1', 'messy', '1-2', '1-1']);
 });
 
 it('a messy case never seen comes before one already seen', () => {
@@ -294,6 +314,20 @@ it('a messy case never seen comes before one already seen', () => {
   one.meets(1, 'messy-1-1', 'right', 'messy').meets(2, 'old');
   one.on(addDays(one.day, 35));
   expect(one.plan.messy?.topic).toBe(2);
+});
+
+it('a messy case never seen comes before the seen one of a due decision with no other card', () => {
+  const deck = deckWith({
+    decisions: [decision(1), decision(2)],
+    scenarios: [scenario('seen', 1, 'messy'), scenario('unseen', 2, 'messy')],
+    episodes: [episode('teach-1', 1, 1), episode('teach-2', 2, 2), later],
+  });
+  const one = climb(new Learner(deck, START).does('teach-1', 'teach-2'), 1, 4);
+  one.meets(1, 'seen', 'right', 'messy');
+  climb(one.on(addDays(one.day, 1)), 2, 4).meets(2, 'old');
+  one.on(addDays(one.day, 7));
+  expect(one.plan.messy?.scenario).toBe('unseen');
+  expect(one.answers(one.plan.messy).on(addDays(one.day, 1)).plan.messy?.scenario).toBe('seen');
 });
 
 it('of messy cases never seen, that of a due decision comes first', () => {
@@ -332,6 +366,28 @@ it('no messy case after 3 slow cards', () => {
   for (const id of ['a', 'b', 'c']) one.meets(2, id, 'right', 'defend');
   expect(one.plan.messy).toBeUndefined();
   expect(one.plan.defends).toBe(0);
+});
+
+it('Defend cards never make the day longer: with the review time used up, there are none', () => {
+  const one = allDue(40);
+  expect(one.plan.defends).toBe(3);
+  for (let i = 0; i < 12; i++) one.answers(one.plan.reviews[0]);
+  expect(one.plan.defends).toBe(2);
+  for (let i = 0; i < 6; i++) one.answers(one.plan.reviews[0]);
+  expect(one.plan.reviews).toEqual([]);
+  expect(one.plan.defends).toBe(0);
+});
+
+it('a Defend card after a messy case or a new decision also takes its time from the reviews', () => {
+  for (const part of ['messy', 'new'] as const) {
+    const one = allDue(40).answers({ topic: 1, scenario: '1-2', card: 'defend', part });
+    expect(secondsOf(one.plan.reviews), part).toBe(540 - 90);
+  }
+  const one = new Learner(manyDecisions(8), START);
+  one.does(...Array.from({ length: 8 }, (_, i) => `teach-${i + 1}`));
+  const first = theCard(one.plan.fresh[0]);
+  one.answers(first).answers({ ...first, card: 'defend' });
+  expect(secondsOf(one.plan.fresh)).toBe(180 - 30);
 });
 
 it('a Defend card takes its time from the reviews', () => {
@@ -450,7 +506,7 @@ it('a full day is 20 minutes at most, however much waits', () => {
 
 // The controls and the tests
 
-const withControls = () =>
+const withControls = (weekZero = ['test-90'], final = ['test-90', 'test-1']) =>
   deckWith({
     decisions: [decision(1), decision(90, 3)],
     notes: [{ id: 'control-facts', decisions: [90] }],
@@ -473,7 +529,7 @@ const withControls = () =>
         { number: 2, title: 'FIXTURE: capstone', kind: 'capstone' },
         { number: 3, title: 'FIXTURE: closing', kind: 'closing' },
       ],
-      tests: { weekZero: ['test-90'], final: ['test-90', 'test-1'] },
+      tests: { weekZero, final },
     },
   });
 
@@ -521,7 +577,7 @@ it('the closing unit waits for every earlier episode and for the final test', ()
 });
 
 it('the scenarios of the two tests are never practice', () => {
-  const deck = withControls();
+  const deck = withControls(['test-90'], ['test-1']);
   const cards = deck.topics.flatMap((topic) => topic.cards.map(({ id }) => id));
   expect(cards).toContain('1-1');
   expect(cards.filter((id) => id.startsWith('test-'))).toEqual([]);
@@ -535,10 +591,55 @@ it('test answers do not count against the day or move a topic', () => {
   expect(one.plan).toEqual(before);
 });
 
-// Travel
+it('a scenario added to the final test after the closing unit began does not hold it up', () => {
+  const deck = (final: string[]) =>
+    deckWith({
+      episodes: [
+        episode('first', 1),
+        episode('c-1', 1, undefined, 3),
+        episode('c-2', 2, undefined, 3),
+      ],
+      course: {
+        units: [
+          { number: 1, title: 'FIXTURE: first', kind: 'normal' },
+          { number: 3, title: 'FIXTURE: closing', kind: 'closing' },
+        ],
+        tests: { weekZero: [], final },
+      },
+    });
+  const one = new Learner(deck([]), START).does('first').on(NEXT).does('c-1');
+  const after = new Learner(deck(['added']), '2026-12-24');
+  after.history = one.history;
+  expect(after.plan).toMatchObject({ episode: 'c-2', finalTest: [] });
+});
+
+it('a decision that no episode teaches is not practised', () => {
+  const deck = deckWith({ decisions: [decision(1)], scenarios: forks(1, 3), episodes: [later] });
+  expect(new Learner(deck, START).meets(1, '1-1').on(NEXT).plan.reviews).toEqual([]);
+});
+
+// Travel and wrong clocks
 
 it('a learner who flies west into the day before is not given tomorrow early', () => {
   const one = allDue(1).answers({ topic: 1, scenario: '1-2', card: 'fork', part: 'review' });
   expect(one.on(START).plan.reviews).toEqual([]);
   expect(one.on('2026-12-26').plan.reviews).toHaveLength(1);
+});
+
+it('answers from a clock that was far ahead do not keep a topic away', () => {
+  const one = allDue(1).on('2027-12-23').meets(1, '1-2').endsSession(1).does('later');
+  one.on('2026-12-24');
+  expect(scenariosOf(one.plan.reviews)).toEqual(['1-2']);
+  expect(one.plan.episode).toBe('later');
+  // Dated a day ahead they count, since a flight west does that.
+  one.on('2027-12-22');
+  expect(one.plan.reviews).toEqual([]);
+  expect(one.plan.episode).toBeUndefined();
+});
+
+it('a final test answered on a clock that was far ahead is not asked for again', () => {
+  const one = new Learner(withControls([], ['test-1']), '2027-12-23');
+  one.answers(inTest('test-1', 1, 'final-test'));
+  one.on(START).does('teach-1', 'names-a-control');
+  expect(one.on(NEXT).plan).toMatchObject({ episode: 'closing', finalTest: [] });
 });

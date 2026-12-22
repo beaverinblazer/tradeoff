@@ -2,8 +2,16 @@
 import { type Place, episodesDone, placesOf } from './boxes.ts';
 import type { LocalDay } from './days.ts';
 import type { Deck, PracticeCard, Topic } from './deck.ts';
-import { type Answer, type History, type Part, type TopicId, inOrder, isTest } from './history.ts';
-import { type Use, isSeen, pickCard } from './pick.ts';
+import {
+  type Answer,
+  type History,
+  type Part,
+  type TopicId,
+  believable,
+  inOrder,
+  isTest,
+} from './history.ts';
+import { type Use, lastMet, pickCard } from './pick.ts';
 import {
   AFTER_COURSE_SECONDS,
   AGAIN_GAP,
@@ -30,9 +38,9 @@ export interface Plan {
   finalTest: readonly string[];
   /** The first scenarios of what the episodes opened. */
   fresh: PlannedCard[];
-  /** How many Defend cards may still follow an answer today. */
+  /** How many Defend cards may still follow an answer today; each takes its time from the reviews. */
   defends: number;
-  /** About how long all of it takes; the final test is not counted. */
+  /** About how long the cards and the episode take, without the final test and Defend cards. */
   seconds: number;
 }
 
@@ -71,13 +79,17 @@ const isNew = ({ place }: Open, today: LocalDay) => place.answers.every(({ day }
 const answeredOn = ({ place }: Open, today: LocalDay) =>
   place.answers.filter(({ day, card }) => day === today && card !== 'defend');
 
+/** A review of today's reviews: neither the messy case that stood in for one, nor a Defend. */
+const isPlainReview = ({ part, card }: Answer) =>
+  part === 'review' && card !== 'messy' && card !== 'defend';
+
 /** Lost today: due again today, after an answer today. */
 const isAgain = (open: Open, today: LocalDay) =>
-  open.place.box === 0 && open.place.due === today && answeredOn(open, today).length > 0;
+  open.place.due === today && answeredOn(open, today).length > 0;
 
 /**
- * Today's messy case, of a mastered decision: one never seen; or a seen one, as the review of a due
- * decision that has nothing unseen left.
+ * Today's messy case, of a mastered decision: one never seen; or, as the review of a due decision,
+ * the one seen longest ago of all its cards. It is a review whenever a review would count.
  */
 function messyCase(open: readonly Open[], today: LocalDay): PlannedCard | undefined {
   const cases = open
@@ -85,14 +97,16 @@ function messyCase(open: readonly Open[], today: LocalDay): PlannedCard | undefi
     .flatMap(({ topic, place }) => {
       const card = pickCard(topic, true, place.answers, today);
       if (!card) return [];
-      const seen = isSeen(card, place.answers);
+      const met = lastMet(card, place.answers);
+      const seen = met >= 0;
       const due = place.due <= today;
       const other = pickCard(topic, false, place.answers, today);
-      const isWorn = other === undefined || isSeen(other, place.answers);
+      const isItsTurn = other === undefined || met < lastMet(other, place.answers);
+      const part = place.from <= today ? 'review' : 'messy';
       const last = place.answers.at(-1)?.at ?? '';
-      return seen && !(due && isWorn)
+      return seen && !(due && isItsTurn)
         ? []
-        : [{ card: planned(topic.id, card, 'messy'), seen, due, last }];
+        : [{ card: planned(topic.id, card, part), seen, due, last }];
     })
     .sort(
       (a, b) =>
@@ -179,7 +193,8 @@ function firstScenarios(open: readonly Open[], today: LocalDay): PlannedCard[] {
   return turns.flat();
 }
 
-export function planDay(deck: Deck, history: History, today: LocalDay): Plan {
+export function planDay(deck: Deck, saved: History, today: LocalDay): Plan {
+  const history = believable(saved, today);
   const places = placesOf(deck, history);
   const open = deck.topics.flatMap((topic): Open[] => {
     const place = places.get(topic.id);
@@ -188,7 +203,6 @@ export function planDay(deck: Deck, history: History, today: LocalDay): Plan {
   const answeredToday = inOrder(history.answers).filter(
     (answer) => answer.day === today && !isTest(answer),
   );
-  const spent = (part: Part) => secondsOf(answeredToday.filter((answer) => answer.part === part));
 
   const done = episodesDone(history);
   const isOver = deck.episodes.every(({ id }) => (done.get(id)?.day ?? today) < today);
@@ -200,15 +214,18 @@ export function planDay(deck: Deck, history: History, today: LocalDay): Plan {
   const old = open.filter((one) => !isNew(one, today) && one.topic.id !== messy?.topic);
   const due = old.filter(({ place }) => place.due <= today).sort(byNeed(today));
   const reviewed = new Set(
-    answeredToday.flatMap(({ part, topic }) => (part === 'review' ? [topic] : [])),
+    answeredToday.flatMap((answer) => (isPlainReview(answer) ? [answer.topic] : [])),
   );
   const pairs = pairsFor(
     old.filter((one) => one.place.due <= today || reviewed.has(one.topic.id)),
     old.filter(({ place }) => place.due > today && place.from <= today),
   );
-  const messySeconds = spent('messy') + (messy ? SECONDS.messy : 0);
+  // Every Defend is paid for by the reviews, whatever it followed: so the day keeps its length.
+  const reviewSeconds =
+    (isOver ? AFTER_COURSE_SECONDS - (hadMessy || messy ? SECONDS.messy : 0) : REVIEW_SECONDS) -
+    secondsOf(answeredToday.filter((one) => one.card === 'defend' || isPlainReview(one)));
   const chosen = within(
-    (isOver ? AFTER_COURSE_SECONDS - messySeconds : REVIEW_SECONDS) - spent('review'),
+    reviewSeconds,
     [...due, ...pairs].flatMap(({ topic, place }) => {
       const card = pickCard(topic, false, place.answers, today);
       return card ? [planned(topic.id, card, 'review')] : [];
@@ -226,7 +243,8 @@ export function planDay(deck: Deck, history: History, today: LocalDay): Plan {
   );
 
   const fresh = within(
-    NEW_SECONDS - spent('new'),
+    NEW_SECONDS -
+      secondsOf(answeredToday.filter(({ part, card }) => part === 'new' && card !== 'defend')),
     firstScenarios(
       open.filter((one) => isNew(one, today)),
       today,
@@ -235,9 +253,12 @@ export function planDay(deck: Deck, history: History, today: LocalDay): Plan {
 
   const next = deck.episodes.find(({ id }) => !done.has(id));
   const tested = new Set(
-    history.answers.flatMap(({ part, scenario }) => (part === 'final-test' ? [scenario] : [])),
+    saved.answers.flatMap(({ part, scenario }) => (part === 'final-test' ? [scenario] : [])),
   );
-  const finalTest = next?.closing ? deck.finalTest.filter((id) => !tested.has(id)) : [];
+  // Once the closing unit has begun, the test is over: a scenario added to it later would come too late.
+  const isTestDue =
+    next?.closing && !deck.episodes.some(({ id, closing }) => closing && done.has(id));
+  const finalTest = isTestDue ? deck.finalTest.filter((id) => !tested.has(id)) : [];
   const hadEpisode = [...done.values()].some(({ day }) => day === today);
   const episode = hadEpisode || finalTest.length > 0 ? undefined : next?.id;
 
@@ -247,7 +268,10 @@ export function planDay(deck: Deck, history: History, today: LocalDay): Plan {
     episode,
     finalTest,
     fresh,
-    defends: Math.max(SLOW_A_DAY - slow - (messy ? 1 : 0), 0),
+    defends: Math.max(
+      Math.min(SLOW_A_DAY - slow - (messy ? 1 : 0), Math.floor(reviewSeconds / SECONDS.defend)),
+      0,
+    ),
     seconds:
       secondsOf([...reviews, ...(messy ? [messy] : []), ...fresh]) +
       (episode === undefined ? 0 : EPISODE_SECONDS),

@@ -2,7 +2,7 @@
 // worked out from it (boxes.ts), so two devices' logs are joined by putting them together.
 import { CodeNumber, Day, Slug } from '@tradeoff/content/schema';
 import { z } from 'zod';
-import { type LocalDay, localDay } from './days.ts';
+import { type LocalDay, addDays, localDay } from './days.ts';
 import type { AnswerKind } from './rules.ts';
 
 /** What is scheduled: a decision, by its number, or a concept note with practice, by its id. */
@@ -93,6 +93,20 @@ export const inOrder = <T extends { at: string }>(log: readonly T[]): T[] =>
   [...log].sort(
     (a, b) => compareText(a.at, b.at) || compareText(JSON.stringify(a), JSON.stringify(b)),
   );
+
+/**
+ * The log without what is dated more than a day ahead. A journey explains one day; more is a clock
+ * that was wrong, and would keep topics away until its date. It counts again once that day is near.
+ */
+export function believable({ answers, episodes, sessions }: History, today: LocalDay): History {
+  const tomorrow = addDays(today, 1);
+  const isNear = ({ day }: { day: LocalDay }) => day <= tomorrow;
+  return {
+    answers: answers.filter(isNear),
+    episodes: episodes.filter(isNear),
+    sessions: sessions.filter(isNear),
+  };
+}
 
 export const isTest = ({ part }: Pick<Answer, 'part'>) =>
   part === 'week-zero-test' || part === 'final-test';

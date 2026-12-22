@@ -6,6 +6,10 @@ import type { Answer } from './history.ts';
 /** A scenario the learner has met, or is about to. */
 export type Use = Pick<Answer, 'scenario' | 'day'>;
 
+/** Where in a topic's past a scenario was last met; -1 when it never was. */
+export const lastMet = (card: PracticeCard, uses: readonly Use[]) =>
+  uses.findLastIndex(({ scenario }) => scenario === card.id);
+
 /** The order kinds are met in, when nothing else decides. */
 const KIND_ORDER: readonly string[] = ['fork', 'price', 'shift', 'ask', 'compare', 'note', 'messy'];
 
@@ -31,7 +35,6 @@ export function pickCard(
   uses: readonly Use[],
   today: LocalDay,
 ): PracticeCard | undefined {
-  const lastUse = new Map(uses.map(({ scenario }, i) => [scenario, i]));
   const usedToday = new Set(uses.filter(({ day }) => day === today).map((use) => use.scenario));
   const met = uses.flatMap((use) => cards.filter(({ id }) => id === use.scenario));
   const lastDomains = met.at(-1)?.domains ?? [];
@@ -41,7 +44,7 @@ export function pickCard(
     .filter(({ id, kind }) => (kind === 'messy') === isMessy && !usedToday.has(id))
     .sort(
       byRules(
-        ({ id }) => lastUse.get(id) ?? -1,
+        (card) => lastMet(card, uses),
         ({ domains }) => domains.filter((domain) => lastDomains.includes(domain)).length,
         ({ kind }) => count((card) => card.kind === kind),
         ({ domains }) => count((card) => card.domains.some((domain) => domains.includes(domain))),
@@ -49,6 +52,3 @@ export function pickCard(
       ),
     )[0];
 }
-
-export const isSeen = (card: PracticeCard, uses: readonly Use[]) =>
-  uses.some(({ scenario }) => scenario === card.id);

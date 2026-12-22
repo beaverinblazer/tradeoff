@@ -91,6 +91,16 @@ it('a decision opens when the last episode that teaches its ladder is done', () 
   expect(placeOf(one)).toEqual({ box: 0, due: '2026-12-23' });
 });
 
+it('a decision opens on the day the last of its episodes was done, in whatever order', () => {
+  const deck = deckWith({
+    decisions: [decision(1)],
+    scenarios: forks(1, 3),
+    episodes: [episode('first-steps', 1, 1), episode('last-steps', 2, 1)],
+  });
+  const one = new Learner(deck, START).does('last-steps').on('2026-12-23').does('first-steps');
+  expect(placeOf(one)).toEqual({ box: 0, due: '2026-12-23' });
+});
+
 it('a note opens when the first episode that shows it is done', () => {
   const deck = deckWith({
     notes: [{ id: 'facts', decisions: [] }],
@@ -111,6 +121,15 @@ it('a topic in practice stays open when the course gains an episode about it', (
   const after = new Learner(deck, START);
   after.history = before.history;
   expect(placeOf(after)).toEqual({ box: 1, due: '2026-12-23' });
+  const { answers } = before.on('2026-12-23').meets(1, 'b').history;
+  after.history = { ...before.history, answers: [...answers].reverse() };
+  expect(placeOf(after)).toEqual({ box: 2, due: '2026-12-26' });
+});
+
+it('an episode done on two devices opens its topic on the earlier day, whichever log came first', () => {
+  const { deck, history } = learner().on('2026-12-23').does('teach-1');
+  const reversed = { ...history, episodes: [...history.episodes].reverse() };
+  expect(placesOf(deck, reversed).get(1)?.due).toBe(START);
 });
 
 it('doing an episode again does not start its topic again', () => {
