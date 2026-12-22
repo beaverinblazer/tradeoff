@@ -90,6 +90,8 @@ page, the ladder, the cards, and last the episodes with their diagram. Then go t
   `much-less`, and the runs will say so. Spread the directions: `same` and `more` are easily forgotten.
 - A note card is read as "It follows that …", so its choices are consequences, about equally long.
 - The last sentence of a scenario gives the most away. Often the card is better without it.
+- Read all new cards once more next to the week-0 tests of the five controls (`scenarios/test-*.json`).
+  The check can't see that a card teaches the same thing in another trade; one in the sample did.
 - A ladder step can't hold a second right answer. Name it in the step's `why`, or mark the step as
   contested if experts really split.
 
