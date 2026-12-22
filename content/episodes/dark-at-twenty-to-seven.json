@@ -42,7 +42,7 @@
     "key": {
       "answer": "ready-region",
       "reason": "minutes-will-do",
-      "why": "Three hours were too long, and to build everything anew takes hours as well, on a day when everybody else is asking for machines. The copy in the south was there within seconds, and it was no use, for nothing was there to work with it. So somebody has to be waiting, machines and all. A second region that has the data, down to the last seconds, and the machines, only needs the switch, and that takes minutes. Two regions that both take orders would save these minutes too. But each needs room for everybody, every new version goes to both, and each order must belong to one of them. Nobody has asked for that. What everybody forgets is to try the switch. Put a date on it now, while you still remember yesterday.",
+      "why": "Three hours were too long, and to build everything anew takes hours as well, on a day when everybody else is asking for machines. The copy in the south had all but the last seconds of the orders, and it was no use, for nothing was there to work with it. So somebody has to be waiting, machines and all. A second region that has the data, down to the last seconds, and the machines, only needs the switch, and that takes minutes. Two regions that both take orders would save these minutes too. But each needs room for everybody, every new version goes to both, and each order must belong to one of them. Nobody has asked for that. What everybody forgets is to try the switch. Put a date on it now, while you still remember yesterday.",
       "runs": ["ready-region", "ready-region", "ready-region"]
     }
   },

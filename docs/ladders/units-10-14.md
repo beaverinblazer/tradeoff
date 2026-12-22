@@ -224,7 +224,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | Load climbs over an hour in the evening, on a different day each week. A server is ready in a minute | **B** follow the load | Always a little late, and limits to tune | Azure: autoscaling |
 | 2 | Lunch comes at 12:00 every working day, faster than new servers can start | **C** follow the clock | A plan to keep right, and idle machines on a quiet day | AWS: predictive scaling; Azure: autoscaling |
-| 3 | Football: somewhere there is a match from noon until midnight, nearly every day. Orders triple within seconds of a goal, and nobody knows when one falls | **A** spare capacity | Machines that stand idle most of the time | AWS Builders' Library: static stability, only for losing a zone |
+| 3 | Football: somewhere there is a match whenever people order. Orders triple within seconds of a goal, and nobody knows when one falls | **A** spare capacity | Machines that stand idle most of the time | AWS Builders' Library: static stability, only for losing a zone |
 | 4 | The peak is a different one: rain, which nobody can put in a calendar, and which fills the app over half an hour | ↩ **B** follow the load | Always a little late, and limits to tune | Azure: autoscaling |
 
 ### 63. The bill is too high. What do we change?
