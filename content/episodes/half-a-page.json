@@ -3,7 +3,7 @@
   "unit": 7,
   "place": 3,
   "title": "Half a page",
-  "story": "The menu service has been down for ten minutes, and it will take a while longer. The page on which people order is made of three parts: the menu, the box “People also ordered”, and the payment. It waits for all three before it draws anything. So at the moment every customer gets a white page.\n\n“It has never loaded so fast,” says Marek.\n\nRestaurants change their menus once or twice a day. For each restaurant, the order service still has the last menu that it was given.",
+  "story": "The menu service has been down for ten minutes, and it will take a while longer. The page on which people order is made of three parts: the menu, the box “People also ordered”, and the payment. It waits for all three before it draws anything. So at the moment every customer gets a white page.\n\n“It has never loaded so fast,” says Marek.\n\nRestaurants change their menus once or twice a day. The order service gets each new one too, because it adds up the prices.",
   "diagram": {
     "id": "friday-twelve-o-clock",
     "step": 3

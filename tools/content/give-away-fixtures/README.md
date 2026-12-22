@@ -35,6 +35,8 @@ or "gives it away". One number for each reader:
 | Notes, `notes.json` | 10, 12 of 12 | |
 | Notes of the course | | 0, 0 of 15 |
 
+- Over units 1 to 18, one reader each flagged 90 of 1,140 items. Two more readers, who got only those 90, agreed
+  on 73. The writer found 21 of the 90 to be real. So the further readers confirm more than they sort out.
 - A flag on a compare card says the least: readers often flag the fact that both cases share, and the card
   needs that one.
 - Shift and ask cards, estimates, outages and weak points of a drawing were not measured, so

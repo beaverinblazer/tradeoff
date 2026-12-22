@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 58,
   "domain": "energy",
-  "text": "An app shows drivers the nearest car chargers that are free. There are 260,000 of them in Europe, and about every ten minutes a new one is built. Some 900 times a second, one of them becomes free or busy. That is kept in a table of its own. At noon, 300 drivers a second ask. For each, the program goes through the 30,000 chargers that lie about as far north, which takes 200 milliseconds. A colleague has read that taxi companies cut the map into squares, because everything changes each second. The database can do maps, but nobody has used that yet.",
+  "text": "An app shows drivers the nearest car chargers that are free. There are 260,000 of them in Europe, and about every ten minutes a new one is built. Some 900 times a second, one of them becomes free or busy. That is kept in a table of its own. At noon, 300 drivers a second ask. For each, the program goes through the 30,000 chargers that lie about as far north, which takes 200 milliseconds. A colleague has read that taxi companies cut the map into squares, because everything changes each second. Nobody in the team has worked with maps before.",
   "reasons": [
     {
       "id": "nothing-moves",
@@ -25,7 +25,7 @@
       "about every ten minutes a new one is built",
       "That is kept in a table of its own"
     ],
-    "why": "Taxis move, and chargers don’t. The 900 changes a second go into another table and never touch the place, so an index for places has something to do once in ten minutes. The database can do that today. The present way can’t stay: 300 questions a second at 200 milliseconds each keep 60 processor cores busy. Squares would work too, but they’d be a system of our own, built for a trouble that we don’t have.",
+    "why": "Taxis move, and chargers don’t. The 900 changes a second go into another table and never touch the place, so an index for places has something to do once in ten minutes. For PostgreSQL there is one as an extension. The present way can’t stay: 300 questions a second at 200 milliseconds each keep 60 processor cores busy. Squares would work too, but they’d be a system of our own, built for a trouble that we don’t have.",
     "cost": "An index for places to keep up, and after it a look into the other table for who is free.",
     "whatFlips": "If the chargers were on trucks and drove to the cars, their places would change all day, and the colleague would be right.",
     "runs": ["B", "B", "B"],

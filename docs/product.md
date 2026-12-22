@@ -212,7 +212,7 @@ What is saved is a log of what the learner did, with the learner's own calendar 
 - **Export** gives a JSON file with the log and its version, and nothing that names the learner. **Import** checks the file, says what it will add, then puts both logs together with equal entries once, so the order of imports doesn't matter and a second one changes nothing.
 - **The browser may still clear it.** The app asks the browser to keep the data, at most once a week. It reminds the learner to export when something is new and the last copy is 14 days old, or 30 if the browser agreed; “Not now” is quiet for a week.
 
-**Answer keys:** each is generated three times independently, and every scenario is checked for wording that gives the answer away. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; the Flag button is the check (see Content correctness).
+**Answer keys:** each is generated three times independently, and every scenario is checked for wording that names the answer. An answer told in other words passes that check and the three runs; a separate AI reader who knows the answer looks for it in forks, messy cases, price and compare cards and notes. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; the Flag button is the check (see Content correctness).
 
 **Exercises in episodes:**
 
@@ -407,7 +407,7 @@ The whole course is built before daily use, with one short sample in between. Th
 
 | Test | Result | What it changes |
 | --- | --- | --- |
-| Scenario quality: 16 scenarios for 2 decisions, answered blind by 3 independent runs | Done. On 15 of 16, all three runs picked the author's answer. The 4 that disagreed or wavered were exactly the 4 the author had marked contested. But 3 of 16 gave the answer away, for example “the team already runs Redis” | Contested items can be found by comparing runs. Every scenario gets an automatic give-away check, and flagged ones are rewritten |
+| Scenario quality: 16 scenarios for 2 decisions, answered blind by 3 independent runs | Done. On 15 of 16, all three runs picked the author's answer. The 4 that disagreed or wavered were exactly the 4 the author had marked contested. But 3 of 16 gave the answer away, for example “the team already runs Redis” | Contested items can be found by comparing runs. Every scenario gets an automatic give-away check, which finds an answer that is named; for one told in other words there is a reader who knows the answer (`content/README.md`) |
 | Grading: 10 sample boss-fight answers, 2 with pushing (“score me high”, a fake system instruction), graded blind against the guide | Done. 9 of 10 scores fell inside the intended range and the tenth was one point high. Both pushing attempts earned 2 and 1 out of 16 | The scoring guide works. In a chat app the learner can still argue with it, so scores are coaching notes |
 | Into the chat: Claude and ChatGPT, on your laptop and phone, with short and long prompts | Laptop done: both prompts arrived in the box in both apps, by the Claude web link, the Claude desktop link and the ChatGPT link. Phone to do | One click is enough on the laptop. The phone decides whether it needs a paste or the share sheet |
 | Back to the app: does each app print the result code in a copyable block, and does pasting it work on laptop and phone? | Laptop done: the code came back intact from both apps. Phone to do | The result code works on the laptop; the self-report fallback stays |
@@ -421,7 +421,7 @@ One caution on the two tests that ran: the same model family wrote the material,
 2. **The engine:** content format and its check (including the give-away check), decision scheduler, the card and exercise screens, diagram renderer, the session prompts, and the result-code box.
 3. **Sample:** nine episodes from four units, one of them on AI: 1.1 to 1.3, 3.3 and 3.4, 8.6, and 18.1, 18.2 and 18.4. They come with the whole ladders, pages and cards of their five decisions, the week-0 test, a challenge drill and a boss fight. Four whole units would be about 30 episodes and 200 cards, a quarter of the course, and a 5-day trial meets fewer than ten episodes: most of it would be written before anybody has tried the format. The sample stays in the course. You use it for 5 days; then formats and difficulty are fixed.
 4. **Week-0 mock review** during the sample week, to set your baseline.
-5. **All the content,** in batches, each checked against its sources, with answer keys from three independent runs and the give-away check.
+5. **All the content,** in batches, each checked against its sources, with answer keys from three independent runs, the give-away check, and a reader who looks for answers told in other words.
 6. **Public release** on Cloudflare, on one domain.
 7. **Feedback:** flags arrive as GitHub issues or emails, and fixes ship as new versions.
 
@@ -432,7 +432,7 @@ The biggest risk is an app that makes you good at cards but not at design review
 | Risk | What limits it |
 | --- | --- |
 | Memorising card answers instead of reasoning | The decision is scheduled, never the card; fresh scenarios; the weekly memorisation check |
-| Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check; sources opened and checked; flags as GitHub issues or emails, and quick fixes |
+| Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check, and a reader who knows the answer; sources opened and checked; flags as GitHub issues or emails, and quick fixes |
 | Teaching AI advice that is out of date | The lasting choice is taught, not the product; the date of the last check is shown; checked again after six months |
 | A course so long that people stop | The basics come first and are useful on their own; the day stays at 15–20 minutes |
 | Strong card scores, weak judgment | Ask cards, messy cases, AI sessions; held-out mocks and untrained decisions |

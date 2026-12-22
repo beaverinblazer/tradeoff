@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 14,
   "domain": "community",
-  "text": "Five people build an app for clubs. In March it had a part for meetings. In April this became two, trips and training, because clubs treat them quite differently. In May the trips went together with the payments. For six weeks a tool refused every change in which one part reached into another: 22 of thirty, because the borders had moved again. Now it is switched off. A new colleague wants to cut the app into services. “It would take three weeks now,” says the colleague, “and half a year in two years’ time.” In a trial, a change on both sides of a cut took half a day longer.",
+  "text": "Five people build an app for clubs. In March it had a part for meetings. In April this became two, trips and training, because clubs treat them quite differently. In May the trips went together with the payments. For six weeks a tool refused every change in which one part reached into another: 22 of thirty. Now it is switched off. A new colleague wants to cut the app into services. “It would take three weeks now,” says the colleague, “and half a year in two years’ time.” In a trial, a change on both sides of a cut took half a day longer.",
   "reasons": [
     {
       "id": "still-moving",

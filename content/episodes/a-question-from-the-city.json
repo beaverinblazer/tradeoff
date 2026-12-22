@@ -3,7 +3,7 @@
   "unit": 16,
   "place": 2,
   "title": "A question from the city",
-  "story": "The city of Brno would like to build public kitchens, where children and old people get a warm lunch. It has written us a friendly letter. How many meals do we bring to each of its twenty-nine parts? “It’s easiest for you,” says the letter, “if you just send us the whole list of addresses.”\n\nMarek has the list already: seven million lines, one for each order of last year. “I could take out the names,” says Marek. In the smallest part of the city, nine households have ordered from us.",
+  "story": "The city of Brno would like to build public kitchens, where children and old people get a warm lunch, and to begin where people order most. It has written us a friendly letter. “It’s easiest for you,” says the letter, “if you just send us the whole list of addresses.”\n\nMarek has the list already: seven million lines, one for each order of last year. “I could take out the names,” says Marek. In the smallest of the city’s twenty-nine parts, nine households have ordered from us.",
   "diagram": {
     "id": "what-we-know",
     "step": 2
@@ -42,7 +42,7 @@
     "key": {
       "answer": "number-each",
       "reason": "about-parts",
-      "why": "The letter asks how many, and offers to take who. With twenty-nine numbers the city can plan its kitchens, and it learns nothing about any one person. The part with nine households is left out, or put together with its neighbour. There a number would nearly be a list of names. A list without names would still say who orders for one every evening: the address is the name. That the city means well is true, and it changes nothing. A list that has been sent can’t be called back. And to send nothing would be a pity. The addresses were for deliveries, but a total is not an address, and children get lunch.",
+      "why": "The letter asks where, and offers to take who. With twenty-nine numbers the city can plan its kitchens, and it learns nothing about any one person. The part with nine households is left out, or put together with its neighbour. There a number would nearly be a list of names. A list without names would still say who orders for one every evening: the address is the name. That the city means well is true, and it changes nothing. A list that has been sent can’t be called back. And to send nothing would be a pity. The addresses were for deliveries, but a total is not an address, and children get lunch.",
       "runs": ["number-each", "number-each", "number-each"]
     }
   },

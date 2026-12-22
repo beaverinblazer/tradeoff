@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 22,
   "domain": "logistics",
-  "text": "When goods move to another warehouse, five services take part: space, truck, customs, insurance and billing. Each begins when it hears that the one before it is done. One move in twelve fails on the way, mostly at customs, where another office decides. Then every service that was there before must take back its part, and for that they listen to fourteen kinds of messages. When insurance was added in May, four teams had to change their code. In June a truck drove 300 kilometres for goods that had never left. In the firm’s online shop one part leads all the others. Last year it stood still for nine hours in all, and the shop with it.",
+  "text": "When goods move to another warehouse, five services take part: space, truck, customs, insurance and billing. Each begins when it hears that the one before it is done. One move in twelve fails on the way, mostly at customs, where another office decides. Then every service that was there before must take back its part, and for that they listen to fourteen kinds of messages. When insurance was added in May, four teams had to change their code. In June a truck drove 300 kilometres for goods that had never left. In the firm’s online shop, all steps hang on one program. Last year it stood still for nine hours in all, and the shop with it.",
   "reasons": [
     {
       "id": "how-far-it-got",

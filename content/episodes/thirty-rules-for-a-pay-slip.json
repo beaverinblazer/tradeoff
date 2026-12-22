@@ -3,7 +3,7 @@
   "unit": 5,
   "place": 6,
   "title": "Thirty rules for a pay slip",
-  "story": "The old program gets smaller. All requests now come to a gateway, and it sends each one to the old program or to a new service. The menus have moved, and the search has too. Next is the part that works out what our 8,000 couriers earn.\n\nIt has thirty rules: for rain, for Sundays, for the hill in Vilnius. Twenty-two are written down. The other eight are only in the code, and whoever wrote them keeps bees now. The old sums are right, the couriers check them to the cent. A wrong one can cost somebody the rent. And working out a sum pays nobody yet: the money goes out on the fifth.",
+  "story": "The old program gets smaller. All requests now come to a gateway, and it sends each one to the old program or to a new service. The menus have moved, and the search has too. Next is the part that works out what our 8,000 couriers earn.\n\nIt has thirty rules: for rain, for Sundays, for the hill in Vilnius. Twenty-two are written down. The other eight are only in the code, and whoever wrote them keeps bees now. The old sums are right, the couriers check them to the cent. A wrong one can cost somebody the rent. The money goes out on the fifth of each month.",
   "diagram": {
     "id": "after-the-order",
     "step": 6

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 44,
   "domain": "public",
-  "text": "From 1 January, a law says anew which clerk may see which tax data. The rule is the same in all eleven services of the tax office, which belong to four teams. With the last such law, each team read the text in its own way. In three services, clerks saw more than they may, and the office had to write to 6,000 citizens. The services answer 30,000 requests a second, and none may take longer. “One place for the rules would be nice,” says one of the teams, “but then eleven services wait for a twelfth, and if it stops, so do we.”",
+  "text": "From 1 January, a law says anew which clerk may see which tax data. The rule is the same in all eleven services of the tax office, which belong to four teams. With the last such law, each team read the text in its own way. In three services, clerks saw more than they may, and the office had to write to 6,000 citizens. The services answer 30,000 requests a second, and none may take longer. “Eleven services that wait for a twelfth?” says one of the teams. “If it stops, so do we.”",
   "reasons": [
     {
       "id": "read-once",
