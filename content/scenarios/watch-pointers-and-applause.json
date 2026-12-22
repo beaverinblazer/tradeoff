@@ -33,7 +33,7 @@
   "key": {
     "answer": "new-replaces-old",
     "why": "Where the pointer was a moment ago interests nobody, and neither does the applause of a moment ago. So both may leave out most of the values, and send the newest one ten times a second. In a chat or a text that would be wrong, because there every single piece belongs to the whole. A lost value repairs itself here: the next one is on its way.",
-    "runs": [],
+    "runs": ["new-replaces-old", "new-replaces-old", "new-replaces-old"],
     "sources": [
       {
         "source": "lightstreamer-concepts",

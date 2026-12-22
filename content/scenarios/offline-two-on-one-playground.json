@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "They still have to work in the park, and there is still no signal there. So the need is the same. But now two tablets can say opposite things about one swing, and in the evening the system has to choose, or ask. In one playground out of ten that’s about 40 a month. It is bearable if “closed” always wins until both have spoken. But that has to be thought of and built, and before May it wasn’t needed.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "android-offline-first",

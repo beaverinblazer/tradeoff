@@ -21,7 +21,7 @@
   "key": {
     "answer": "work-for-strangers",
     "why": "Each width is a new picture, so nothing that has been kept is of any use for the next question. One small program keeps the machines busy, and fills the storage. So a site allows a short list of widths, or takes only addresses that it has signed itself.",
-    "runs": [],
+    "runs": ["work-for-strangers", "work-for-strangers", "work-for-strangers"],
     "sources": [
       {
         "source": "webdev-image-cdns",

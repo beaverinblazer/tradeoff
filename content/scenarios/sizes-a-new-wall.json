@@ -21,7 +21,7 @@
   "key": {
     "answer": "old-photos-too",
     "why": "The agency’s old photos have three sizes, and a fourth comes only if a job makes it for each of them. At the competitor’s, the new size is just another question: whatever is asked for first gets made first. Making things when they are asked for has this second advantage, that one can change one’s mind later.",
-    "runs": [],
+    "runs": ["old-photos-too", "old-photos-too", "old-photos-too"],
     "sources": [
       {
         "source": "webdev-image-cdns",

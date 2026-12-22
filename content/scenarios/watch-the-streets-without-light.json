@@ -25,7 +25,7 @@
     "whatFlips": "If each person saw only the repair at their own house, there would be hardly anything to share.",
     "reason": "one-map",
     "decidedBy": ["300,000 people keep it open", "people see that before any map tells them"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "fastly-request-collapsing",

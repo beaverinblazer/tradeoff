@@ -43,7 +43,7 @@
       "answer": "fetch-one-copy",
       "reason": "same-for-all",
       "why": "For the wall, once a second was right, and that only the newest number counts is still true. But a million phones once a second are a million messages from our servers, each second, and a million lines to hold open. What is different here is that all of them get the same thing. So it needs to be made only once every few seconds, and can then lie at the edge, near the people. There a million phones are nothing special. And nobody loses a pizza by it, because the counter only shows. The order decides.",
-      "runs": []
+      "runs": ["fetch-one-copy", "fetch-one-copy", "fetch-one-copy"]
     }
   },
   "ladder": {

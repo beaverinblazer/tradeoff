@@ -25,7 +25,7 @@
     "whatFlips": "If surgeons were allowed to watch at home, smaller sizes would be needed for finding a place in the film, at least.",
     "reason": "only-the-best",
     "decidedBy": ["In a smaller size they can’t be", "1,000 megabits a second"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "apple-using-hls",

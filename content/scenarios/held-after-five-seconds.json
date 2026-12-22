@@ -21,7 +21,7 @@
   "key": {
     "answer": "all-together",
     "why": "They were all cut off in the same second, and they all wait equally long. So the crowd stays a crowd, only five seconds later. If each app waits a random time, say up to a minute, it’s about 800 a second. The standard for these connections asks for a random wait too.",
-    "runs": [],
+    "runs": ["all-together", "all-together", "all-together"],
     "sources": [
       {
         "source": "rfc-6455",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "no-need-here",
     "why": "Whoever sets the letters to a size of 400 has done it to their own phone. No money is lost, and nobody else sees it. The rule is meant for what the server believes and what others get to feel. And without a question to the server, the colours also change when there is no network.",
-    "runs": [],
+    "runs": ["no-need-here", "no-need-here", "no-need-here"],
     "sources": [
       {
         "source": "owasp-input-validation",

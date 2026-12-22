@@ -21,7 +21,7 @@
   "key": {
     "answer": "one-of-three",
     "why": "For a phone that is off, Apple keeps a single message for each app, the newest. So the patient learns about the papers, and nothing about the time or the building. If the push says “Your appointment has changed” and the app then fetches all of it, it doesn’t matter which one got through.",
-    "runs": [],
+    "runs": ["one-of-three", "one-of-three", "one-of-three"],
     "sources": [
       {
         "source": "apple-apns-requests",

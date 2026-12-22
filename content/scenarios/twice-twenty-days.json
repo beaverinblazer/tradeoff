@@ -21,7 +21,7 @@
   "key": {
     "answer": "a-quarter",
     "why": "Today it’s twenty days. Shared, it’s twelve and twice one and a half, so fifteen. That saves five of twenty. “Written once” sounds like half, but the shared screen takes longer than one of the two, and it still has to be fitted to each phone. A quarter can be well worth it all the same.",
-    "runs": [],
+    "runs": ["a-quarter", "a-quarter", "a-quarter"],
     "sources": [
       {
         "source": "react-native-platform-code",

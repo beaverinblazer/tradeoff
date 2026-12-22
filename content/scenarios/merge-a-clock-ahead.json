@@ -21,7 +21,7 @@
   "key": {
     "answer": "older-one-stays",
     "why": "The first tablet writes down ten past ten, and that’s later than five past. So 14 wins, and 21 is gone without a word. All tablets then show the same, just as promised. “The last one” means the one with the latest time on it, and the time comes from clocks that may be wrong.",
-    "runs": [],
+    "runs": ["older-one-stays", "older-one-stays", "older-one-stays"],
     "sources": [
       {
         "source": "crdt-overview",

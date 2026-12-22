@@ -25,7 +25,7 @@
     "whatFlips": "If the order were only a note, such as “bolts checked”, it could wait in the phone and go out later.",
     "reason": "others-on-the-line",
     "decidedBy": ["the control room is the only one that knows where all of them are"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "android-offline-first",

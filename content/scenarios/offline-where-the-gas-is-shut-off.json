@@ -28,7 +28,7 @@
       "about ten of them change in a month",
       "somebody from the office goes there and looks"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "android-offline-first",

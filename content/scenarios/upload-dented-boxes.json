@@ -25,7 +25,7 @@
     "whatFlips": "With forty times as many photos, the servers would be full in the afternoon.",
     "reason": "hardly-any-load",
     "decidedBy": ["6,000 photos of 3 MB a day", "each pass on 100 MB a second"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-valet-key",

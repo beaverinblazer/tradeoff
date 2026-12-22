@@ -14,7 +14,7 @@
     "key": {
       "answer": "servers",
       "why": "Every photo comes to our servers and goes out of them again, and in between nothing happens to it. That keeps them busy for as long as each restaurant’s phone takes to send, and orders wait behind the soup. The file storage could take the photos itself, if our servers only told each restaurant where it may put them. That works because nobody looks at them before Wednesday anyway. If each photo had to be checked before it is kept, they would have to come through here, and then we’d need more servers.",
-      "runs": []
+      "runs": ["servers", "servers", "servers"]
     }
   },
   "ladder": {

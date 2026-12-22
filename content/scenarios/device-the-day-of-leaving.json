@@ -21,7 +21,7 @@
   "key": {
     "answer": "later-to-notice",
     "why": "The server still keeps wrong bookings out, so the data stays right. But people fill in everything, send it, wait, and only then read that the days are the wrong way round. The two checks have different jobs: one protects the data, the other saves people time.",
-    "runs": [],
+    "runs": ["later-to-notice", "later-to-notice", "later-to-notice"],
     "sources": [
       {
         "source": "owasp-input-validation",

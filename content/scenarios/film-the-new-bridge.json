@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Live” can mean that people see it on the same day, or that they can answer. The first question finds that out, and the second how large and how different the audience is. With these two you know the way, and the rest is about money and details.",
-    "runs": [],
+    "runs": [
+      ["do-they-answer", "how-many-where"],
+      ["do-they-answer", "how-many-where"],
+      ["do-they-answer", "how-many-where"]
+    ],
     "sources": [
       {
         "source": "rfc-8216",

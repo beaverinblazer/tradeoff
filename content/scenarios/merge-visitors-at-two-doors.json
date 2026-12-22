@@ -21,7 +21,7 @@
   "key": {
     "answer": "forty-eight",
     "why": "Such a counter doesn’t pass on “I’m at 45” but “five more have come”. So 40, 3 and 5 make 48, whoever speaks first. If only the two results were compared, 43 and 45, one door’s visitors would be lost. If the results were added up, the first forty would be counted twice.",
-    "runs": [],
+    "runs": ["forty-eight", "forty-eight", "forty-eight"],
     "sources": [
       {
         "source": "crdt-overview",

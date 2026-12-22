@@ -21,7 +21,7 @@
   "key": {
     "answer": "several-times",
     "why": "Whoever is moved from the first server may land on the second, and that one is next. Later on it can happen again. It helps to send people to the servers that have the new version already. With ordinary requests, such a restart in turn is hardly noticed. With open lines, each step cuts somebody off.",
-    "runs": [],
+    "runs": ["several-times", "several-times", "several-times"],
     "sources": [
       {
         "source": "rfc-6455",

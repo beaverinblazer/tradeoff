@@ -26,7 +26,7 @@
   "key": {
     "answer": "short-peak",
     "why": "The peak came and went between two values, and none of the 99 in between ever got to the screen. For someone who looks, the newest value is the right one. For someone who searches for a fault, it isn’t. It is enough to send the highest and the lowest value of each second along. That’s still one message, and Tuesday would have been in it.",
-    "runs": [],
+    "runs": ["short-peak", "short-peak", "short-peak"],
     "sources": [
       {
         "source": "lightstreamer-concepts",

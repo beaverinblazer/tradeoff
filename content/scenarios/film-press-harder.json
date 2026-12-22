@@ -33,7 +33,7 @@
   "key": {
     "answer": "acts-on-it",
     "why": "The hand presses and the crane swings while somebody far away is looking. If they saw what was the case five seconds ago, the doctor would correct a hand that has long moved, and the driver would set the container down beside the lorry. That there are only one or two viewers makes it easier to pay for. It isn’t the reason.",
-    "runs": [],
+    "runs": ["acts-on-it", "acts-on-it", "acts-on-it"],
     "sources": [
       {
         "source": "cloudflare-stream-webrtc",

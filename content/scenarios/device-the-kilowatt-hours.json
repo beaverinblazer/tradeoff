@@ -21,7 +21,7 @@
   "key": {
     "answer": "fifteen-twenty",
     "why": "38 times 40 cents is €15.20. The charger is ours, and it measures. The phone belongs to the one who pays, and all it does is show something. Perhaps it only lost the network in the middle. For the bill that makes no difference: a number that costs money comes from where we can trust it.",
-    "runs": [],
+    "runs": ["fifteen-twenty", "fifteen-twenty", "fifteen-twenty"],
     "sources": [
       {
         "source": "owasp-input-validation",

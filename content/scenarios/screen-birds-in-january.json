@@ -15,7 +15,7 @@
     "why": "Most people hear of it on Friday and count on Saturday. They tap a link, and it is there. Once it has loaded, an app in the browser can go on without a signal and keep the birds until there is one. A corrected picture is there with the next opening. The one thing it can’t do is follow a phone in a pocket. But the society only wishes for the path, and each bird has its place on the map anyway.",
     "cost": "No paths. And whoever opens it for the first time in the woods sees nothing, so people must be told to open it at home.",
     "whatFlips": "If the path were what the society counts with, it would have to be an installed app, and be ready weeks before.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "w3c-geolocation",

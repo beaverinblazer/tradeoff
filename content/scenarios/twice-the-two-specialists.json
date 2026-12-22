@@ -21,7 +21,7 @@
   "key": {
     "answer": "still-needed",
     "why": "The door is just the kind of work that sits close to the device, and it’s different on each of the two. Each new phone system also brings something that doesn’t fit at first. Shopify, which shares most of its code, says that it couldn’t build a good product without such people.",
-    "runs": [],
+    "runs": ["still-needed", "still-needed", "still-needed"],
     "sources": [
       {
         "source": "react-native-platform-code",

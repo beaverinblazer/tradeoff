@@ -25,7 +25,7 @@
     "whatFlips": "If people only wanted to look at yesterday’s curve, it could be a page.",
     "reason": "while-asleep",
     "decidedBy": ["also at three in the morning on the bedside table"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "apple-core-bluetooth-background",

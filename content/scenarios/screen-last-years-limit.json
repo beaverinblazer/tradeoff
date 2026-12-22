@@ -26,7 +26,7 @@
   "key": {
     "answer": "same-version",
     "why": "The number was right in the new version. But each phone updates when it likes, and some people never let it. Before that comes the store’s own review, which at Apple took less than two days for nine in ten (December 2026). A number that changes on a certain day doesn’t belong in the app. If the app asks the server for it, old versions are right too.",
-    "runs": [],
+    "runs": ["same-version", "same-version", "same-version"],
     "sources": [
       {
         "source": "apple-app-review",

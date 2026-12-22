@@ -25,7 +25,7 @@
     "whatFlips": "With 100 people it would save about €12,600 a month, less than it costs. Then the camera would do.",
     "reason": "seconds-add-up",
     "decidedBy": ["about 900 each a day", "the maker lets no web page use it"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "webdev-rendering",

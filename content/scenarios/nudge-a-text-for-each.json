@@ -21,7 +21,7 @@
   "key": {
     "answer": "two-forty",
     "why": "8 in 100 of 50,000 are 4,000 people, and 4,000 times 6 cents are €240. It works because the app reports back, and the service doesn’t just hope. And because two minutes are still in time: the driver is half an hour away. With “the driver is at the door”, one would have to begin with the SMS.",
-    "runs": [],
+    "runs": ["two-forty", "two-forty", "two-forty"],
     "sources": [
       {
         "source": "apple-apns-requests",

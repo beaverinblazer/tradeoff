@@ -25,7 +25,7 @@
     "whatFlips": "If people did forty steps in one visit, the seven seconds would be earned back several times over.",
     "reason": "too-few-clicks",
     "decidedBy": ["The form has six steps", "the first one could be seen only after seven seconds"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "webdev-rendering",

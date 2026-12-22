@@ -33,7 +33,7 @@
   "key": {
     "answer": "for-one-thing",
     "why": "One look or one line of text, and then it’s over. For that, nobody waits while a program loads, and nobody installs anything. 6,000 people in an hour are fewer than two a second, so they are no crowd. And a page with a small form can take in a salad.",
-    "runs": [],
+    "runs": ["for-one-thing", "for-one-thing", "for-one-thing"],
     "sources": [
       {
         "source": "webdev-rendering",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "write-it-apart",
     "why": "The tools for sharing can only offer what somebody has built into them, and that takes a while after something new has come out. But nobody has to wait or split up the app. One part can be written for one kind of phone and hang in the shared app. It’s simply more work than the word “shared” promises.",
-    "runs": [],
+    "runs": ["write-it-apart", "write-it-apart", "write-it-apart"],
     "sources": [
       {
         "source": "react-native-platform-code",

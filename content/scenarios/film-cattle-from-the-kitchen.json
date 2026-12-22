@@ -25,7 +25,7 @@
     "whatFlips": "If there were 40 animals in a day, the waiting would cost about €100, and the way of the television stations would be cheaper.",
     "reason": "hall-waits",
     "decidedBy": ["the auctioneer waits", "three seconds late at best"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "cloudflare-stream-webrtc",

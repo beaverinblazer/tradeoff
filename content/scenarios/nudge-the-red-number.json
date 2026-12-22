@@ -21,7 +21,7 @@
   "key": {
     "answer": "nineteen",
     "why": "A quarter of 24 are six. Of these, one got through and five didn’t, so 24 less 5 is 19. And the number stays wrong for good, because the app has no way of noticing. If each push carries the whole number, or the app asks for it, the next one puts it right.",
-    "runs": [],
+    "runs": ["nineteen", "nineteen", "nineteen"],
     "sources": [
       {
         "source": "apple-apns-requests",

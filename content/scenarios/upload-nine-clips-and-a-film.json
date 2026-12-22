@@ -16,7 +16,7 @@
     "why": "By number, the clips would decide, and for them the simple way would do. But the films are where it hurts, and they pay for the site. An hour is lost with each break, for three films in ten. A clip can take the same way: it is then just a file with one part or a few. So three weeks more buy something for the people who live from it.",
     "cost": "Three weeks more of work, and half-sent films that cost money until they are cleared away.",
     "whatFlips": "If films were sent only from offices with a line that holds, two weeks of work would be enough.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "s3-multipart-upload",

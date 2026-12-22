@@ -25,7 +25,7 @@
     "whatFlips": "If owners could show the whole house in ten minutes, the network would change on the way.",
     "reason": "over-soon",
     "decidedBy": ["at most fifteen seconds", "98 of 100 play without a stop"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "apple-using-hls",

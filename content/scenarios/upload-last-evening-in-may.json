@@ -28,7 +28,7 @@
       "no file from outside may be written to any storage",
       "before the town’s own program has looked through it"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "vercel-client-uploads",

@@ -29,7 +29,7 @@
       "by 75 of 100",
       "would cost €9,000 a month"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "apple-web-push",

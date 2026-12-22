@@ -25,7 +25,7 @@
     "whatFlips": "If two technicians shared a turbine and a list, they would tick off, or forget, the same things.",
     "reason": "work-goes-on",
     "decidedBy": ["a phone has no signal", "Each turbine has one technician"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "android-offline-first",

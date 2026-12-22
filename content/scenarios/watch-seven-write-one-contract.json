@@ -25,7 +25,7 @@
     "whatFlips": "If 5,000 people looked on while the seven write, they could be shown a copy that is some seconds old.",
     "reason": "few-and-soon",
     "decidedBy": ["Seven people", "a second late, and people kept writing over each other"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-signalr-performance",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "for-nothing",
     "why": "2 million times six are 12 million. 3 in 100 photos are 60,000, and with all six sizes that is 360,000. The rest, more than 11.6 million, were worked out and stored for nobody. It’s true that nobody knows beforehand which will be opened. That is just why one can wait until somebody does.",
-    "runs": [],
+    "runs": ["for-nothing", "for-nothing", "for-nothing"],
     "sources": [
       {
         "source": "webdev-image-cdns",

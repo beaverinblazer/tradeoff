@@ -21,7 +21,7 @@
   "key": {
     "answer": "make-it-before",
     "why": "At eight, thousands ask for the same picture, while it isn’t there yet. All of them wait, and perhaps it’s even made many times over. But for one photo the way out is simple: somebody opens it at five to eight. The thousands of other photos, which are hardly looked at, can stay as they are.",
-    "runs": [],
+    "runs": ["make-it-before", "make-it-before", "make-it-before"],
     "sources": [
       {
         "source": "webdev-image-cdns",

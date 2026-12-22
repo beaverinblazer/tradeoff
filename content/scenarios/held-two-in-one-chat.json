@@ -21,7 +21,7 @@
   "key": {
     "answer": "must-find-seven",
     "why": "Server 3 has no line to the second nurse. With one server, nobody would have noticed, and that’s why this shows only when a second one is added. So there is a place that knows who is held where, or every server gets every message and throws away what it has no use for.",
-    "runs": [],
+    "runs": ["must-find-seven", "must-find-seven", "must-find-seven"],
     "sources": [
       {
         "source": "rfc-6455",

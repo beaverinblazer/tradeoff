@@ -28,7 +28,7 @@
       "the picture has to follow the hand",
       "nobody may put anything on a computer without a form and two signatures"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "webdev-rendering",

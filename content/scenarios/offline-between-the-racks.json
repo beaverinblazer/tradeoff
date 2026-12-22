@@ -25,7 +25,7 @@
     "whatFlips": "If a refused box took a quarter of an hour, that would be 45 minutes a shift, and walking would win.",
     "reason": "few-go-back",
     "decidedBy": ["for 60 of them there is no signal", "One in twenty was refused then"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "android-offline-first",

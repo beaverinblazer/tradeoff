@@ -26,7 +26,7 @@
   "key": {
     "answer": "only-a-tablet",
     "why": "Before spring, the tablet was a window, and there was nothing behind the glass. Now the files of thirty days are on it. Whatever can be read without a connection can be lost without one too. The price gets smaller if only tomorrow’s visits are saved, locked with a key that the office can take away. It doesn’t get to zero.",
-    "runs": [],
+    "runs": ["only-a-tablet", "only-a-tablet", "only-a-tablet"],
     "sources": [
       {
         "source": "android-offline-first",

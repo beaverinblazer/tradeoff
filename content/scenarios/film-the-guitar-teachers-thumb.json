@@ -25,7 +25,7 @@
     "whatFlips": "If the teacher only showed pieces and nobody played along, pupils could get them as films.",
     "reason": "word-by-word",
     "decidedBy": ["while the pupil plays", "an answer the next day"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "cloudflare-stream-webrtc",

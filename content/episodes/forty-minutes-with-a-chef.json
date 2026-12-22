@@ -43,7 +43,7 @@
       "answer": "pieces",
       "reason": "changes-on-the-way",
       "why": "We have tried a large file and a small one, and each was wrong for half of the people. One in between would be a little wrong for all. The tram and the living room need different sizes, and the tram needs two within one minute. If the film is cut into short pieces, the phone can take the next one smaller, before the tunnel, and larger again behind it. The price is that we make and store the film several times. For one film of forty minutes that so many people watch, it’s soon worth it.",
-      "runs": []
+      "runs": ["pieces", "pieces", "pieces"]
     }
   },
   "ladder": {

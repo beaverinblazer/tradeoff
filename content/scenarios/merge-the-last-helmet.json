@@ -21,7 +21,7 @@
   "key": {
     "answer": "minus-one",
     "why": "1, minus 1, minus 1 is −1, and as a sum that’s right. The merging has worked, and still one helmet has been sold twice. A rule such as “never below zero” has to be asked before the sale, and for that the two tablets would have to talk to each other. Merging comes too late for it.",
-    "runs": [],
+    "runs": ["minus-one", "minus-one", "minus-one"],
     "sources": [
       {
         "source": "crdt-overview",

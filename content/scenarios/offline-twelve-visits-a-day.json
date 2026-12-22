@@ -15,7 +15,7 @@
     "why": "What the nurse has given has been given, so it has to be written down there and then, signal or not. Paper has shown what happens otherwise. Two nurses never write about the same patient at once, so there is hardly anything to clash. The changed dose is the weak spot: the tablet must show when it last heard from the clinic, and the nurse rings up if that was too long ago. And only the twelve patients of the day are on it, locked, so that a lost tablet doesn’t lose the whole clinic.",
     "cost": "Once in a while a nurse acts on a dose that changed an hour ago. And twelve patients’ data travel around on a tablet.",
     "whatFlips": "If doctors changed doses many times a day, no dose could be given without asking first.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "android-offline-first",

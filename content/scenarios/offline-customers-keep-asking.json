@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Works without a connection” can be three things: it says so, it shows what was saved, or it lets people go on. The first question finds out which of them is wanted, and for what. The second finds out if the last one is possible at all.",
-    "runs": [],
+    "runs": [
+      ["at-that-moment", "a-late-no"],
+      ["at-that-moment", "a-late-no"],
+      ["at-that-moment", "a-late-no"]
+    ],
     "sources": [
       {
         "source": "android-offline-first",

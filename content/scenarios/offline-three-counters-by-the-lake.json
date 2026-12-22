@@ -25,7 +25,7 @@
     "whatFlips": "If the line failed for an hour, most people would walk away, and seats sold twice would be the cheaper trouble.",
     "reason": "waiting-costs-least",
     "decidedBy": ["about three walk away", "Four seats were sold twice"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "android-offline-first",

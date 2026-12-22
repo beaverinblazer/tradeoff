@@ -33,7 +33,7 @@
   "key": {
     "answer": "old-is-worthless",
     "why": "Both could show the last answer that got through. The driver would go down to a charger that is taken by now, and the fan would join the longest queue. An old answer looks just like a new one, so it’s worse than none. Better say plainly that there is no connection.",
-    "runs": [],
+    "runs": ["old-is-worthless", "old-is-worthless", "old-is-worthless"],
     "sources": [
       {
         "source": "android-offline-first",

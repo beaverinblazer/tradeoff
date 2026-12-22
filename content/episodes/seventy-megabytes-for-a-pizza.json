@@ -43,7 +43,7 @@
       "answer": "finished-page",
       "reason": "one-menu",
       "why": "The person in Neukölln wants to know what there is and what it costs. A finished page shows that as soon as it arrives. An app in the browser would show it too, but first it has to be loaded and started, and only then does it ask for the menu. For somebody who stays all day that’s soon forgotten, and for one menu it isn’t. That people with the app order more is true, but it’s the wrong way round: they have the app because they order a lot. We can still offer it to them, after the pizza.",
-      "runs": []
+      "runs": ["finished-page", "finished-page", "finished-page"]
     }
   },
   "ladder": {

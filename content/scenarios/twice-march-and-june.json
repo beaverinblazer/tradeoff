@@ -21,7 +21,7 @@
   "key": {
     "answer": "two-answers",
     "why": "“Yes, press the green button” is right for one caller and wrong for the next. That is a price of two apps that isn’t on the bill of either team. It can be made smaller if both wait for each other, but then the faster one waits. With a shared app, both kinds usually get something new at about the same time.",
-    "runs": [],
+    "runs": ["two-answers", "two-answers", "two-answers"],
     "sources": [
       {
         "source": "react-native-platform-code",

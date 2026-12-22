@@ -25,7 +25,7 @@
     "whatFlips": "If the app were to close in half a year, renting would be cheaper.",
     "reason": "pays-for-itself",
     "decidedBy": ["€1,100 a month", "the second try nearly always works"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "s3-presigned-upload",

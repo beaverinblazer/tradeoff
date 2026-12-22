@@ -25,7 +25,7 @@
     "whatFlips": "If a build wrote twenty lines a second, each could go out by itself.",
     "reason": "packed-together",
     "decidedBy": ["up to 3,000 lines a second", "Half a second didn’t bother anybody"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "lightstreamer-concepts",

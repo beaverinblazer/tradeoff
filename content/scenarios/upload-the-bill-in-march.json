@@ -26,7 +26,7 @@
   "key": {
     "answer": "tidy-storage",
     "why": "Some people choose a photo, see it go up, and then never finish the post. The storage doesn’t know about posts, so it keeps the photo and charges for it. If photos came through the server together with the post, that would hardly happen. The remedy is a job that throws away, after a day or two, whatever no post has asked for.",
-    "runs": [],
+    "runs": ["tidy-storage", "tidy-storage", "tidy-storage"],
     "sources": [
       {
         "source": "s3-presigned-upload",

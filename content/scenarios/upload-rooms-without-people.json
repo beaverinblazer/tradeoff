@@ -7,9 +7,9 @@
   "option": "A",
   "newFact": "New phones take larger photos, so there is now three times as much to carry, and the servers are busy to 14 percent. And since May the company has promised that no photo with a person in it is ever stored. A small program on the servers looks at each one.",
   "key": {
-    "answer": "more",
+    "answer": "much-more",
     "why": "Three times as much sounds like a reason to spare the servers. But they still have a lot of room. The promise weighs more: a photo that went straight to the storage would be there before the program had seen it. Before May, the way through the servers was simply good enough. Now there is something that only this way can do.",
-    "runs": [],
+    "runs": ["much-more", "much-more", "much-more"],
     "sources": [
       {
         "source": "vercel-client-uploads",

@@ -24,7 +24,7 @@
         "whatFlips": "If hardly more questions came after a term with the faster way, the money would be wasted."
       }
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "rfc-8216",

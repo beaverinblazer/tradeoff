@@ -25,7 +25,7 @@
     "whatFlips": "If a practice in the mountains needed an hour for a picture, parts would be worth it there.",
     "reason": "full-by-day",
     "decidedBy": ["Every picture passes through the hospitals’ servers", "one in 500 breaks off"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "s3-presigned-upload",

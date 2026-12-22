@@ -43,7 +43,7 @@
       "answer": "take-and-pass-on",
       "reason": "already-true",
       "why": "The drummer has the dinner. Our server can’t say no to that any more, it can only hear of it late. So the phone may write it down, with the time, and pass it on upstairs. If the order was cancelled in the meantime, that is annoying, but the dinner is still gone, and somebody has to be told. It would be different if the courier wanted something that others want as well, such as the next order. The saved address is useful too, and we should show it. It just doesn’t get anybody out of the cellar.",
-      "runs": []
+      "runs": ["take-and-pass-on", "take-and-pass-on", "take-and-pass-on"]
     }
   },
   "ladder": {

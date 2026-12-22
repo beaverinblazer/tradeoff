@@ -25,7 +25,7 @@
     "whatFlips": "If the map might be ten seconds behind, a list with all 180 riders at the edge would be cheaper.",
     "reason": "newest-will-do",
     "decidedBy": ["five times a second", "more than a second apart"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "lightstreamer-concepts",

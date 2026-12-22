@@ -25,7 +25,7 @@
     "whatFlips": "If a question might come ten seconds late, a copy fetched every ten seconds would cost €27, and nobody would have to hold connections.",
     "reason": "seldom-but-urgent",
     "decidedBy": ["on every phone within a second", "There are forty questions"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-signalr-performance",

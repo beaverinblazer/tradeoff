@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "Forty minutes on a poor network would speak clearly against one file. But nobody watches these films over the network. They lie on the phone, whole, before the walk begins, and then no connection can change on the way. For the knots nothing is different. So both halves of the news cancel each other out.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "apple-using-hls",

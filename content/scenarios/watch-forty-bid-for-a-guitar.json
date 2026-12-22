@@ -15,7 +15,7 @@
     "why": "Every bid to everybody would be 180,000 messages a second in the last minute, and the servers manage 100,000. One message a second for each is 60,000, and that fits. A bidder loses at most one of the four seconds. And since a message can hold all the bids of its second, the fans see every one of them. A copy that is some seconds old would do for 60,000 people, but not for the forty whom the auction is about.",
     "cost": "Bidders have three seconds, not four. And with 100,000 lookers-on the servers would be at their limit.",
     "whatFlips": "With more time, the forty could get each bid at once, and the 60,000 a copy.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "lightstreamer-concepts",

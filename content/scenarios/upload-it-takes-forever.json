@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "Three different faults look the same to the person who waits: a slow line, a line that breaks, and servers that are full. Each needs something else, and for the first there’s hardly a remedy at all. So find out which of them it is, before anybody builds a better way.",
-    "runs": [],
+    "runs": [
+      ["size-and-line", "where-it-stops"],
+      ["size-and-line", "where-it-stops"],
+      ["where-it-stops", "size-and-line"]
+    ],
     "sources": [
       {
         "source": "s3-multipart-upload",
