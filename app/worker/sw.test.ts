@@ -167,6 +167,14 @@ describe('a new version', () => {
     expect(device.copies).toEqual(['good', 'next']);
   });
 
+  it('with only another worker still leaves the one before it to the tabs that run it', async () => {
+    const device = new Device({});
+    await device.update('v1', 'one');
+    await device.update('v2', 'two');
+    await device.update('v2', 'two');
+    expect(device.copies).toEqual(['v1', 'v2']);
+  });
+
   it('is told to open tabs even when there is no room to clean up', async () => {
     const device = new Device(siteOf('v1'));
     const worker = await device.worker(await releaseOf('v1', device.site));

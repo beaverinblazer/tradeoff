@@ -212,6 +212,15 @@ describe('an open app', () => {
     expect(updates()).toBe(1);
   });
 
+  it('looks again at the next look when the last one failed, not an hour later', async () => {
+    workers.updating = () => Promise.reject(new TypeError('no network'));
+    await start();
+    workers.asked = [];
+    workers.updating = () => Promise.resolve();
+    await see('visible');
+    expect(updates()).toBe(1);
+  });
+
   it('leaves the network to the course while that loads', async () => {
     await start({ loaded: new Promise(() => undefined) });
     await see('visible');
