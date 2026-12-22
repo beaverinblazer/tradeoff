@@ -1,0 +1,40 @@
+{
+  "id": "find-my-mother-and-the-stairs",
+  "card": "fork",
+  "decision": 57,
+  "domain": "stays",
+  "text": "On a site for holiday homes, guests type what they dream of: “quiet, near water, my mother can’t climb stairs”. The hosts write in six languages. In a test with 600 real searches, an index of words had a suitable home among the first ten 190 times, a language model 480 times, and the two together 486 times. There are 200,000 searches a month. Of a hundred guests who see something suitable, one books, which is worth €40 to the site. The second index would cost €1,900 a month.",
+  "reasons": [
+    {
+      "id": "wish-in-own-words",
+      "text": "Guests describe a wish, and the homes are described in other words"
+    },
+    {
+      "id": "most-are-found",
+      "text": "Together they find the most, and every miss can cost a booking"
+    },
+    {
+      "id": "show-the-word",
+      "text": "Guests must be able to see which of their words was found"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "wish-in-own-words",
+    "decidedBy": ["guests type what they dream of", "480 times", "€1,900 a month"],
+    "why": "The two together find six more in 600, one search in a hundred. Of 200,000 searches, that is 2,000, and of those 2,000 guests twenty book: €800 a month, for €1,900. So the model alone is the better deal. The index of words alone is out: nobody writes “my mother can’t climb stairs” into a description.",
+    "cost": "One guest in a hundred finds nothing where the two together would have found something. And when a host asks why a home was found, there is no plain answer.",
+    "whatFlips": "If a guest typed the name or the number of a home now and then, the index of words would find much more than one search in a hundred.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-hybrid-search",
+        "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+      },
+      {
+        "source": "azure-vector-search",
+        "for": "Matching by what a text is about, also across languages"
+      }
+    ]
+  }
+}

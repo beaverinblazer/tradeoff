@@ -1,0 +1,40 @@
+{
+  "id": "find-who-pays-when-i-am-ill",
+  "card": "fork",
+  "decision": 57,
+  "domain": "documents",
+  "text": "In a program for shared documents, everybody uses one search box. Half of them type a number or a title, such as “BX-4471”. The others type things like “who pays when I fall ill abroad”. The team took a hundred real searches of each kind. An index of words found the right text in 94 of the first and 38 of the second. A language model found 41 of the first and 86 of the second. With two boxes, one for each kind, nine people in ten only ever used the upper one.",
+  "reasons": [
+    {
+      "id": "each-kind-fails-one",
+      "text": "Two kinds of question come in, and each way fails at one of them"
+    },
+    {
+      "id": "model-does-the-hard-ones",
+      "text": "The model can do the hard half, and it will get better at numbers"
+    },
+    {
+      "id": "right-more-often",
+      "text": "Numbers and titles matter most, and there the index is nearly always right"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "each-kind-fails-one",
+    "decidedBy": ["94 of the first and 38 of the second", "41 of the first and 86 of the second"],
+    "why": "Words alone get 132 of the 200 right, and the model alone 127. Each is good at just what the other can’t do. People won’t sort their questions into two boxes, so the program asks both ways each time and joins the lists. What stands high in either of them comes near the top.",
+    "cost": "Two indexes to fill and to look after, and each new text has to get into both.",
+    "whatFlips": "If nobody typed numbers or titles, the model alone would do, and the index of words would be work for nothing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-hybrid-search",
+        "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+      },
+      {
+        "source": "elastic-rrf",
+        "for": "Two lists with unrelated scores can be joined by their ranks, without tuning"
+      }
+    ]
+  }
+}

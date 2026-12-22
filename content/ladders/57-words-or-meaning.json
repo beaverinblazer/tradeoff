@@ -1,0 +1,52 @@
+{
+  "decision": 57,
+  "setting": "The search boxes of the company. A step is another box, or other people at the same one.",
+  "steps": [
+    {
+      "change": "In the kitchen, staff look for a dish on the restaurant’s own menu. They type its number or its exact name.",
+      "best": "A",
+      "why": "What they type stands on the menu, letter for letter. An index of words finds it at once, and finds nothing else. A model would add dishes that are “similar”, and nobody in a kitchen has asked for those.",
+      "youPay": "Another word for the same thing finds nothing."
+    },
+    {
+      "change": "Now it is the customers. They type wishes such as “something warm without milk”, in three languages. In a test with 500 of them, a model handled our menus well.",
+      "best": "B",
+      "why": "The wish and the menu hardly share a word, and often not even a language. What they share is what they are about, and that is what the model compares. A list of synonyms would never be finished, in three languages.",
+      "youPay": "Vectors to make for every dish, and to make again when it changes. And no plain reason why something matched."
+    },
+    {
+      "change": "The same box now also gets names and dish numbers. Every search that misses its dish may cost an order.",
+      "best": "C",
+      "why": "To a model, 214 and 208 are nearly the same thing: noodles with a number. To an index of words they have nothing in common, and that is right here. But it can’t do the wishes. So ask both ways, and join the two lists by the place each dish has in them.",
+      "youPay": "Two indexes to keep up."
+    },
+    {
+      "change": "In the office, bookkeepers search the invoices, by number and by name. When the auditors come, they have to show why each one was found.",
+      "best": "A",
+      "why": "It is like the first step: numbers and names, letter for letter. And “it was near” is no answer to an auditor. A word that stands on the invoice is.",
+      "youPay": "Another word for the same thing finds nothing."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-hybrid-search",
+      "for": "What each of the two ways finds better"
+    },
+    {
+      "source": "azure-vector-search",
+      "for": "Matching by what a text is about, also across languages"
+    },
+    {
+      "source": "beir",
+      "for": "Why a model has to be tested on your own kind of text"
+    },
+    {
+      "source": "elastic-rrf",
+      "for": "How two lists are joined by their ranks"
+    },
+    {
+      "source": "elastic-explain",
+      "for": "A search by words can say why something matched"
+    }
+  ]
+}
