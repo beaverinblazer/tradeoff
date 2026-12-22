@@ -441,6 +441,12 @@ describe('the way back', () => {
     expect(page()).toContain('This session has changed since you did it.');
   });
 
+  it('new words of the app’s own do not hide the flaws of a design that is the same', async () => {
+    const old: Scoring = { scores: [4, 3], chat: 'claude', prompt: '2.1', source: 'code' };
+    await session(2, recordSession(after(...RUSH), 2, [], NOW, old));
+    for (const flaw of FLAWS) expect(page()).toContain(flaw);
+  });
+
   it('a session done before there were scores is still done', async () => {
     await session(2, recordSession(after(...RUSH), 2, [13], NOW));
     expect(page()).toContain('done');

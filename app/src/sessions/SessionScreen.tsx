@@ -240,8 +240,10 @@ function Result({
   last: SessionDone;
 }) {
   const weak = course.decisions.filter(({ number }) => last.weak.includes(number));
-  // The words and flaws of today are those the learner met only if the prompt is still the same.
-  const isSame = 'prompt' in last && last.prompt === promptVersion(session.version);
+  // The scores compare only under the same prompt; the design is the same while the content's part is.
+  const isSameGuide = 'prompt' in last && last.prompt === promptVersion(session.version);
+  const isSameDesign =
+    'prompt' in last ? last.prompt.startsWith(`${session.version}.`) : session.version === 1;
   const designs = session.pitches.length > 0 ? 'designs' : 'design';
   return (
     <>
@@ -250,7 +252,7 @@ function Result({
         <Scores
           scores={last.scores}
           guide={session.guide}
-          isSameGuide={isSame}
+          isSameGuide={isSameGuide}
           isOwnReport={last.source === 'self'}
         />
       )}
@@ -272,7 +274,7 @@ function Result({
       {session.hiddenFlaws.length > 0 && (
         <section>
           <h2>What was wrong with the {designs}</h2>
-          {isSame ? (
+          {isSameDesign ? (
             <ul>
               {session.hiddenFlaws.map((flaw) => (
                 <li key={flaw}>{flaw}</li>
