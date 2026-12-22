@@ -1,0 +1,59 @@
+{
+  "id": "live-everything-in-real-time",
+  "card": "ask",
+  "decision": 31,
+  "domain": "video",
+  "text": "“We need all our numbers in real time,” says the team of a video site. “The reports are always from yesterday. We’ve already found a product.” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-next",
+      "text": "For each number: who looks at it, and what do they do then?",
+      "worth": 3,
+      "why": "Perhaps one number in twenty makes somebody act within minutes. That one may need a program of its own. For the others, “yesterday” may be fine."
+    },
+    {
+      "id": "load-more-often",
+      "text": "What keeps them from filling the reports every hour?",
+      "worth": 3,
+      "why": "If nothing does, most of the wish may come true this week, with what they have."
+    },
+    {
+      "id": "how-many-numbers",
+      "text": "How many numbers are in the reports?",
+      "worth": 1,
+      "why": "It tells you how long the talk will be. What each of them is for isn’t in it."
+    },
+    {
+      "id": "which-product",
+      "text": "Which product have they found?",
+      "worth": 0,
+      "why": "It is an answer. First comes the question."
+    },
+    {
+      "id": "what-others-do",
+      "text": "How do other video sites do it?",
+      "worth": 0,
+      "why": "Some do it live, and they have other reasons. It doesn’t say what happens here."
+    },
+    {
+      "id": "since-when",
+      "text": "Since when have the reports been from yesterday?",
+      "worth": 1,
+      "why": "Probably always. If it was once better, that is a fault to repair, and that would be good to know."
+    }
+  ],
+  "key": {
+    "why": "“Real time” is a wish about the number. Ask about the person: what do they do when it changes? And between yesterday and this very second lie many cheap steps, such as every hour.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-big-data-architectures",
+        "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+      },
+      {
+        "source": "azure-analytical-processing",
+        "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+      }
+    ]
+  }
+}

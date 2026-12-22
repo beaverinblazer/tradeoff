@@ -1,0 +1,7 @@
+{
+  "id": "voldemort-read-only",
+  "title": "Serving Large-scale Batch Computed Data with Project Voldemort (Sumbaly et al., 2012)",
+  "url": "https://www.usenix.org/legacy/event/fast/tech/full_papers/Sumbaly.pdf",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}

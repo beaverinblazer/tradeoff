@@ -1,0 +1,7 @@
+{
+  "id": "postgres-logical-decoding",
+  "title": "PostgreSQL: Logical decoding concepts",
+  "url": "https://www.postgresql.org/docs/current/logicaldecoding-explanation.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

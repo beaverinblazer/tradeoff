@@ -1,0 +1,39 @@
+{
+  "id": "job-the-last-job-on-thirty",
+  "card": "fork",
+  "decision": 61,
+  "domain": "public",
+  "text": "An agency has thirty computers that work together. Eleven of its twelve nightly jobs have moved elsewhere, and one is left. It reads 25 gigabytes and works out who may get help with the rent. On the thirty it takes 45 minutes. They cost €8,000 a month, and two people know how to deal with them. Last month one of the two wrote the same job again in a weekend, on a rented computer for €400 a month. It took 70 minutes, and the results were the same to the cent. Nothing else can start before midnight, and the clerks begin at seven. There are 4% more cases each year.",
+  "reasons": [
+    {
+      "id": "forty-five-not-seventy",
+      "text": "The thirty are done in 45 minutes, and the other one needs 70"
+    },
+    {
+      "id": "done-by-one-ten",
+      "text": "Nobody waits for it before seven, and it is done soon after one"
+    },
+    {
+      "id": "grows-each-year",
+      "text": "The number of cases grows, and thirty can take more of them than one"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "done-by-one-ten",
+    "why": "The thirty are quicker, and nobody has anything from it: whether the results lie there from 0:45 or from 1:10, the clerks come at seven. It costs €7,600 more a month, and two people who know how to deal with it. The cases do grow, but at 4% a year the 70 minutes become 104 in ten years. And 30 computers that are only a third faster than one are mostly busy with each other.",
+    "cost": "If the computer fails at one, the job has to begin again. There is time for that five times over.",
+    "whatFlips": "If the results had to be there at a quarter to one, because the next job needs them, the 25 minutes would count.",
+    "decidedBy": [
+      "It took 70 minutes",
+      "the clerks begin at seven"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "cost-paper",
+        "for": "Several systems for many machines were slower than one well-written program on one good machine, in its tests of 2015 on graphs"
+      }
+    ]
+  }
+}

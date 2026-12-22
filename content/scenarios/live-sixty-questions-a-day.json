@@ -1,0 +1,39 @@
+{
+  "id": "live-sixty-questions-a-day",
+  "card": "fork",
+  "decision": 31,
+  "domain": "payments",
+  "text": "Eight analysts of a payment company look for shops that will soon give up. No two of their questions are alike, and most go through two years of payments. A copy of the main database is there for them. It is some seconds behind, it can work on two such questions at a time, and one takes 25 minutes. Between nine and five they would like to ask 60. A second copy would be €9,000 a month, like the first. A service made for such questions would answer in a minute, for €11,000 a month, with the data of last night. The first copy could then go.",
+  "reasons": [
+    {
+      "id": "last-night-is-old",
+      "text": "A shop may give up today, and last night’s data doesn’t know it"
+    },
+    {
+      "id": "copies-are-full",
+      "text": "The questions are heavy and new, and even two copies would soon be full"
+    },
+    {
+      "id": "one-more-is-easy",
+      "text": "A second copy is like the first, so there is nothing new to learn"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "copies-are-full",
+    "why": "Two at a time, 25 minutes each, eight hours: one copy manages 38 questions a day, and two manage 76. So a second copy would do for now, for €18,000 a month in all, with 25 minutes of waiting for each answer. For €11,000 there is a store that is made for reading very much at once, and it has room for the day when the eight are twelve. The price is a night. Whoever studies two years of payments won’t miss it.",
+    "cost": "Numbers as old as the last load, and one more system that has to be filled every night.",
+    "whatFlips": "If they asked ten light questions a day and needed today’s payments in each, the copy they have would be enough.",
+    "decidedBy": [
+      "No two of their questions are alike",
+      "one takes 25 minutes"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-analytical-processing",
+        "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+      }
+    ]
+  }
+}

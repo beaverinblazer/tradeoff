@@ -1,0 +1,20 @@
+{
+  "id": "live-twelve-years-of-posts",
+  "card": "shift",
+  "decision": 31,
+  "domain": "community",
+  "text": "Each morning at six, an app for clubs asks its main database one question: which clubs were quiet in the past seven days? The database has an index by date, reads the posts of these seven days and is done in three seconds. Nobody posts at six.",
+  "option": "A",
+  "newFact": "The app has bought another one, and all its old posts go into the same table: twelve years of them, nine times as many rows as before. Its members have mostly moved on, and write about a tenth of what ours write.",
+  "key": {
+    "answer": "same",
+    "why": "The table is ten times as large, and that looks like the moment for something new. But the question only ever reads seven days, and it finds them by the index. There is a tenth more to read in them: 3.3 seconds and not 3. How large a table is matters little, as long as nobody asks for all of it. The first question about all twelve years will be another matter.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-analytical-processing",
+        "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+      }
+    ]
+  }
+}

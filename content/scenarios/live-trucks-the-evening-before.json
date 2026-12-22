@@ -1,0 +1,20 @@
+{
+  "id": "live-trucks-the-evening-before",
+  "card": "shift",
+  "decision": 31,
+  "domain": "logistics",
+  "text": "Forty people at a harbour unload trucks. They are called up when a truck is ten minutes away. For this, a program follows the positions of 2,000 trucks, second by second, and works out for each when it will arrive.",
+  "option": "C",
+  "newFact": "From May the forty get their plan the evening before, and nobody is called up by day any more. The program’s times are still on a screen in the canteen. And the trucks now report twice as often.",
+  "key": {
+    "answer": "much-less",
+    "why": "It was built because somebody had to start walking ten minutes before a truck came. Now nobody does. The plan is made in the evening, and for that it is enough to know once how things stand. That the trucks report twice as often makes the program dearer, not more useful. A screen in the canteen is nice, but nobody would build it for that.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-big-data-architectures",
+        "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+      }
+    ]
+  }
+}

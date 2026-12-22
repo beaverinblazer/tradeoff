@@ -1,0 +1,47 @@
+{
+  "id": "job-old-conversations-each-night",
+  "card": "fork",
+  "decision": 61,
+  "domain": "assistant",
+  "text": "Every night, a company with an assistant goes through 400 terabytes of recorded conversations, with rules of its own that change each day. Nothing can be left out. The work can be cut into as many pieces as one likes. One computer needs 120 hours for it, the largest there is needs 20, and the night has six. The analysts’ store could run the rules too. It charges €5 for each terabyte it reads. Rented computers are €1 an hour each. If the company has many of them, one of its engineers will be busy with them for a day a week, which is about €2,500 a month.",
+  "reasons": [
+    {
+      "id": "no-machines-to-mind",
+      "text": "In the store, nobody has to look after any computers"
+    },
+    {
+      "id": "price-of-reading",
+      "text": "The price for reading all of it every night is far higher than that of the hours"
+    },
+    {
+      "id": "only-way-in-time",
+      "text": "Nothing but a lot of computers can be done within six hours"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "price-of-reading",
+    "why": "The store would take €2,000 a night, or €60,000 a month. The 120 hours cost €120 a night, however many computers share them: with 25 of them it takes about five hours. That is €3,600 a month, and €2,500 for the engineer’s day. The store would be ready in time as well, so time only rules out the single computer. And nobody to look after them is worth a lot, but not €54,000 a month.",
+    "cost": "One day a week of an engineer, and nights on which a piece hangs and somebody must see why.",
+    "whatFlips": "If the rules only had to read the new conversations of each day, a few hundred gigabytes, the store would take a euro or two, and nobody would need the rest.",
+    "decidedBy": [
+      "It charges €5 for each terabyte it reads",
+      "Rented computers are €1 an hour each"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-athena-when",
+        "for": "A query for questions in SQL, without machines to look after. A cluster for programs of your own over extremely large data"
+      },
+      {
+        "source": "bigquery-spark-procedures",
+        "for": "BigQuery can run programs in Python, Java and Scala too, and charges for them in a way of its own"
+      },
+      {
+        "source": "spark-rdd-2012",
+        "for": "Work cut into pieces over many machines: a lost piece is computed again by itself"
+      }
+    ]
+  }
+}

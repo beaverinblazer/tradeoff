@@ -1,0 +1,39 @@
+{
+  "id": "live-a-plug-that-melts",
+  "card": "fork",
+  "decision": 31,
+  "domain": "energy",
+  "text": "A company looks after 40,000 car chargers. They are from 2015. All they can do is report their temperature every five seconds, and be switched off. When a plug has got hot, it melts two minutes later. That happened three times last year, for €80,000 each time. To find a hot plug, the database compares each charger’s last reports. For all of them that takes five minutes, and if it did nothing else, it could begin again at once. Two people have worked out what a program would cost that looks at each report and remembers the ones before: €7,000 a month, nights on call included.",
+  "reasons": [
+    {
+      "id": "three-in-a-year",
+      "text": "Three plugs in a year are too few for a program that runs all the time"
+    },
+    {
+      "id": "over-before-it-looks",
+      "text": "A plug can be hot and gone before the database looks at it again"
+    },
+    {
+      "id": "eight-thousand",
+      "text": "Eight thousand reports a second are too many for any database"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "over-before-it-looks",
+    "why": "The database gets round to each charger once in five minutes, and a plug has two. So even if it did nothing else day and night, it would see about two hot plugs in five in time, and miss the rest. Last year’s plugs cost €240,000. The program costs €84,000 a year, and it sees a hot plug after some seconds. It isn’t cheap, but here seconds are worth something.",
+    "cost": "A program that somebody has to look after at night, and an answer for reports that arrive late or not at all.",
+    "whatFlips": "If the chargers could switch themselves off when they get hot, nobody would have to watch them from afar.",
+    "decidedBy": [
+      "it melts two minutes later",
+      "that takes five minutes"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-big-data-architectures",
+        "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+      }
+    ]
+  }
+}

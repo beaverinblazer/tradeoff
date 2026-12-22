@@ -1,0 +1,43 @@
+{
+  "id": "live-ads-at-ten-and-four",
+  "card": "fork",
+  "decision": 31,
+  "domain": "video",
+  "text": "A video site spends €30,000 a day on ads. Four people move the money between them at ten, at one and at four, and never in between. They look at how many viewers each ad has brought. The site’s store for such questions has last night’s numbers. To fill it takes 25 minutes, at any time of day. The four want the numbers live. For a week a program showed them each click as it came, and they moved the money better: about €400 a day. In that week the numbers were at most a minute old. To run it, with somebody on call, costs €6,000 a month.",
+  "reasons": [
+    {
+      "id": "worth-more",
+      "text": "€400 a day is more than the program would cost"
+    },
+    {
+      "id": "three-moments",
+      "text": "There are three moments a day at which anybody does something"
+    },
+    {
+      "id": "money-is-moving",
+      "text": "With so much money at stake, every minute counts"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "three-moments",
+    "why": "The €400 a day are real: €12,000 a month, twice the price of the program. But they come from having today’s numbers at ten, at one and at four, and not from having them all the time. Fill the store three times more each day, at half past nine and so on, and the four have numbers that are about half an hour old, for the price of three loads. Perhaps that is worth €380 and not €400. The last minutes would have to bring in the other €6,000 a month.",
+    "cost": "At four the numbers are from half past three. If something odd happens at a quarter to four, nobody sees it.",
+    "whatFlips": "If a program moved the money by itself, every minute, it could use what happened a minute ago.",
+    "decidedBy": [
+      "at ten, at one and at four, and never in between",
+      "To fill it takes 25 minutes"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-big-data-architectures",
+        "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+      },
+      {
+        "source": "azure-analytical-processing",
+        "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "job-on-a-screen-in-the-hall",
+  "card": "price",
+  "decision": 61,
+  "domain": "logistics",
+  "text": "In April a freight company moved its report on empty trucks into the analysts’ store. It is a query of twelve lines, it takes a minute, and a run costs €14. In May somebody liked it so much that it was put on a screen in the hall, always up to date. In June came a bill for €60,000.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "more-runs-for-nothing",
+      "text": "That one more run costs next to nothing"
+    },
+    {
+      "id": "same-each-time",
+      "text": "That two runs one after the other give the same answer"
+    },
+    {
+      "id": "done-within-minutes",
+      "text": "That the report is ready some minutes after it is started"
+    },
+    {
+      "id": "others-not-slowed",
+      "text": "That trucks can still be booked while the report runs"
+    }
+  ],
+  "key": {
+    "answer": "more-runs-for-nothing",
+    "why": "The screen asks every ten minutes: 144 times a day, 4,300 times a month, €14 each. That makes the €60,000. On a computer that is paid by the month, the 4,300 runs would have cost what one costs. The store isn’t too dear, it only counts something else: not the machine, but what is read. So look at how often, before you look at how much. For this screen, one run an hour, kept for everybody, would do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "bigquery-spark-procedures",
+        "for": "BigQuery can run programs in Python, Java and Scala too, and charges for them in a way of its own"
+      },
+      {
+        "source": "aws-athena-when",
+        "for": "A query for questions in SQL, without machines to look after. A cluster for programs of your own over extremely large data"
+      }
+    ]
+  }
+}

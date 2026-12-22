@@ -1,0 +1,30 @@
+{
+  "id": "live-twelve-thousand-inside",
+  "card": "messy",
+  "decision": 31,
+  "domain": "events",
+  "text": "A festival may have 12,000 people on its ground, and not one more. At fourteen gates, each ticket is scanned on the way in and out, and each scan is a row in the ticket system’s database: 60,000 rows on a full day. A guard looks at the number of people inside, and must close the gates within ten seconds when it is reached. The database adds up the day’s rows in 30 milliseconds. It gets 20 scans a second at the most, and could take 3,000. A firm offers a program that counts along with each scan, for €4,000 a weekend. Two people look after everything that has a plug. Last year a number from the night before was on the screen for an hour, and 700 people too many got in.",
+  "constraints": [
+    "must close the gates within ten seconds",
+    "for €4,000 a weekend",
+    "Two people look after everything that has a plug",
+    "a number from the night before was on the screen for an hour"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Ten seconds sound like a program that counts along. But the question is tiny: 60,000 rows, 30 milliseconds. Ask it every two seconds, and the database spends less than a fiftieth of its time on it, and the guard’s number is two seconds old. And it is right by itself: if a scan is put right, the next answer is right too. What went wrong last year was a number prepared beforehand, and that is just what this isn’t. Whether something has to happen within seconds is half of the matter. The other half is how long the answer takes.",
+    "cost": "The guard’s number hangs on the ticket system: if that stands still, so does the count.",
+    "whatFlips": "If it were a city with 400 gates and 40 million scans a day, adding them up each time would take too long, and a program would have to keep count.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-big-data-architectures",
+        "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+      },
+      {
+        "source": "azure-analytical-processing",
+        "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+      }
+    ]
+  }
+}

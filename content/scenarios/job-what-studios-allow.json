@@ -1,0 +1,29 @@
+{
+  "id": "job-what-studios-allow",
+  "card": "messy",
+  "decision": 61,
+  "domain": "video",
+  "text": "A video site has signed with its studios that the logs of who watched what stay in one place. That is the store its analysts use, and copies elsewhere are forbidden. Four times a year it must work out what each studio gets. The rules are 900 lines of Python, tested over years, and nobody dares to write them anew. The store can run Python too, but takes €700 for one run. On rented computers it would be €60. In May the store stopped one run after two hours, because it had needed too much memory, and with a larger setting it went through. Of the team of four, one has worked with rented computers before.",
+  "constraints": [
+    "copies elsewhere are forbidden",
+    "The rules are 900 lines of Python",
+    "takes €700 for one run"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Eleven times the price looks like a reason to go elsewhere. But it is €2,800 a year against €240, and for the difference one would have to break a contract. The rules don’t have to be written anew either, since the store runs them as they are. That a store for questions also runs programs is easily overlooked, and it often costs more there. Four times a year that doesn’t matter.",
+    "cost": "A higher price for each run, and limits such as the memory, which belong to the store and not to us.",
+    "whatFlips": "If the job ran every night, it would be €255,000 a year. Then it would be time to talk to the studios.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "snowflake-snowpark",
+        "for": "Snowflake also runs programs in Python, Java and Scala, where the data lies, without a cluster beside it"
+      },
+      {
+        "source": "bigquery-spark-procedures",
+        "for": "BigQuery can run programs in Python, Java and Scala too, and charges for them in a way of its own"
+      }
+    ]
+  }
+}

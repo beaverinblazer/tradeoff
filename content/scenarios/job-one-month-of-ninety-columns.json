@@ -1,0 +1,43 @@
+{
+  "id": "job-one-month-of-ninety-columns",
+  "card": "fork",
+  "decision": 61,
+  "domain": "energy",
+  "text": "For five years, 600,000 electricity meters have reported every quarter of an hour. That makes 30 terabytes, in files that nobody has ever put into a store for questions. There is a file for each month and each of the ninety columns, and all are about equally large. Once a year, a report on losses needs two of the columns, for one month. Somebody has asked for forty rented computers, €900 for the afternoon. To put everything into the analysts’ store would take four days. The report is due on Friday, and today is Tuesday.",
+  "reasons": [
+    {
+      "id": "thirty-terabytes",
+      "text": "Thirty terabytes are far too much for any single computer"
+    },
+    {
+      "id": "next-year-too",
+      "text": "Once the data is in the store, next year’s report is a matter of minutes"
+    },
+    {
+      "id": "eleven-gigabytes",
+      "text": "Two files out of 5,400 are all that the report has to read"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "eleven-gigabytes",
+    "why": "Five years are 60 months, so 30 terabytes make 500 GB a month. Two of 90 columns are about 11 GB of that. A computer that reads half a gigabyte a second is done in under half a minute, and there is time until Friday to write the program. The forty would be busy with sharing out two files. And four days for the store would be Saturday. It can still make sense one day, but one report a year isn’t the reason.",
+    "cost": "A small program that somebody has to find again next year, and that begins from the start if it breaks off.",
+    "whatFlips": "If the report needed all columns of all five years by tomorrow, it would be 30 terabytes indeed, and one computer would read for most of a day.",
+    "decidedBy": [
+      "a file for each month and each of the ninety columns",
+      "two of the columns, for one month"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "cost-paper",
+        "for": "Several systems for many machines were slower than one well-written program on one good machine, in its tests of 2015 on graphs"
+      },
+      {
+        "source": "redshift-columnar-storage",
+        "for": "Stored by column, a question reads only the columns that it names"
+      }
+    ]
+  }
+}

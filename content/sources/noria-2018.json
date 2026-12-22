@@ -1,0 +1,7 @@
+{
+  "id": "noria-2018",
+  "title": "Noria: dynamic, partially-stateful data-flow for high-performance web applications (Gjengset et al., 2018)",
+  "url": "https://www.usenix.org/system/files/osdi18-gjengset.pdf",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}
