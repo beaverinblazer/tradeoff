@@ -1,0 +1,40 @@
+{
+  "id": "runs-cup-final",
+  "card": "fork",
+  "decision": 50,
+  "domain": "video",
+  "text": "Football coaches mark the best scenes of a match, and a program cuts a film from them. Most films take 4 minutes to make. After a cup final, with 120 scenes, it can be 50 minutes, and a film that is stopped halfway has to be started again. Work comes on Saturdays and Sundays; from Monday to Friday there is hardly any. Functions at this team’s provider may run for 15 minutes. The five engineers have never looked after a machine.",
+  "reasons": [
+    {
+      "id": "too-long",
+      "text": "The longest films take longer than a function there may run"
+    },
+    {
+      "id": "weekend",
+      "text": "The work comes at weekends, and it must cost nothing in between"
+    },
+    {
+      "id": "restart",
+      "text": "A film that stops halfway has to be started again"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "A film of 50 minutes would be stopped after 15 and could never be finished. So functions are out, although the quiet week speaks for them. A platform runs the same program in a container for as long as it takes, and the five have no machines to look after.",
+    "cost": "Something is paid for from Monday to Friday, or somebody must switch it off and on.",
+    "whatFlips": "A way to cut a film in pieces of a few minutes each and join them at the end. Then functions would fit, and the week would be free.",
+    "reason": "too-long",
+    "decidedBy": ["it can be 50 minutes", "may run for 15 minutes"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-lambda-limits",
+        "for": "A function has a time limit, in minutes"
+      },
+      {
+        "source": "aws-fargate-or-lambda",
+        "for": "Functions for short, irregular work; containers for long and steady work"
+      }
+    ]
+  }
+}

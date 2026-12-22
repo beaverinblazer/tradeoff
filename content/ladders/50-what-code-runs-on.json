@@ -1,0 +1,54 @@
+{
+  "decision": 50,
+  "setting": "The company’s programs, one after another.",
+  "steps": [
+    {
+      "change": "The order service. It is busy all day and never very busy, needs nothing special, and three engineers look after everything.",
+      "best": "C",
+      "why": "It is an ordinary web program with steady work. A platform keeps it running and updates everything underneath, and the three can go on building. Machines or a cluster would ask for a day here and a night there, and give back a control that nobody needs.",
+      "youPay": "A higher price for each hour of computing, and the platform’s limits."
+    },
+    {
+      "change": "Another program: it makes small pictures from a restaurant’s photo. That is a few seconds of work, a few times an hour, and nothing is kept in between.",
+      "best": "D",
+      "why": "For most of the day there is nothing to do, and a function costs next to nothing then. Each photo is a piece of work on its own, so it doesn’t matter where the next one runs.",
+      "youPay": "A slow first start now and then, and a hard limit on how long one piece may take."
+    },
+    {
+      "change": "Thousands of restaurants have joined. Photos now pour in all day long, and at any moment some are being worked on.",
+      "best": "C",
+      "why": "What made functions cheap was the quiet between two photos, and it is gone. A container that is always busy does the same work for less. And this team has a platform for it.",
+      "youPay": "You pay for it in the quiet hours of the night too."
+    },
+    {
+      "change": "Years later there are sixty services. Some must start in a fixed order, some must share a machine, and the platform offers no way to say so. Six engineers now do nothing but look after what the others run on.",
+      "best": "B",
+      "why": "Now there is a real need for control, and there are people to pay for it with. On a cluster of our own we can say how the services start, find each other and share machines. For one service, or without those six, it would still be the wrong answer.",
+      "youPay": "The cluster itself is work, every week."
+    },
+    {
+      "change": "A route planner that was bought. It takes every core of the machine it runs on, and works only on a version of the operating system that nothing else here uses.",
+      "best": "A",
+      "why": "A container uses the system of the machine it is on, so on the cluster this program would need machines of its own anyway, with an old system on them. A virtual machine gives it exactly that, and leaves the sixty others alone.",
+      "youPay": "Somebody must look after the system on that machine."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-choose-compute",
+      "for": "How much control and how much work each way brings, and what each is good for"
+    },
+    {
+      "source": "aws-fargate-or-lambda",
+      "for": "Why steady work suits containers and short, irregular work suits functions"
+    },
+    {
+      "source": "cloud-programming-simplified",
+      "for": "What functions are good and bad at"
+    },
+    {
+      "source": "aws-lambda-limits",
+      "for": "The limit on how long a function may run"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "id": "aws-fargate-or-lambda",
+  "title": "AWS: Fargate or Lambda?",
+  "url": "https://docs.aws.amazon.com/decision-guides/latest/decision-guides/fargate-or-lambda.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

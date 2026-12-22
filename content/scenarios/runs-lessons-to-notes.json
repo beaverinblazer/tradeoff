@@ -1,0 +1,59 @@
+{
+  "id": "runs-lessons-to-notes",
+  "card": "ask",
+  "decision": 50,
+  "domain": "video",
+  "text": "A site with recorded lessons wants to turn each new lesson into written notes. A small program for it is finished and works on a laptop. It keeps nothing: a lesson goes in, notes come out. Two engineers look after the whole site, and they have never run machines of their own. Now they have to say where the program will run. You may ask two questions.",
+  "questions": [
+    {
+      "id": "longest",
+      "text": "How long does the program work on the longest lesson?",
+      "worth": 3,
+      "why": "If it is an hour, a function can’t do it, whatever else speaks for it. If it is a minute, everything is still open."
+    },
+    {
+      "id": "when",
+      "text": "How many lessons come in, and when: evenly, or in bursts with days of quiet between them?",
+      "worth": 3,
+      "why": "Steady work wants something that keeps running. A burst after a quiet week wants something that starts for each piece."
+    },
+    {
+      "id": "language",
+      "text": "In which language is the program written?",
+      "worth": 1,
+      "why": "Nearly every way takes the usual languages. At most it decides how the program is packed."
+    },
+    {
+      "id": "readers",
+      "text": "How many people will read the notes?",
+      "worth": 0,
+      "why": "Reading them is the site’s work. The program makes each set of notes once."
+    },
+    {
+      "id": "lines",
+      "text": "How many lines of code does it have?",
+      "worth": 0,
+      "why": "Forty lines or four thousand: what counts is how long it works and how often."
+    },
+    {
+      "id": "grow",
+      "text": "Will there be other small programs of this kind next year?",
+      "worth": 1,
+      "why": "With many of them, one common way is worth more. But it changes little for the first one."
+    }
+  ],
+  "key": {
+    "why": "With two people and no machines, it is between a platform and functions. How long one piece of work takes and how the work comes in decide between these two.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-fargate-or-lambda",
+        "for": "Functions for short, irregular work; containers for long and steady work"
+      },
+      {
+        "source": "aws-lambda-limits",
+        "for": "A function has a time limit, in minutes"
+      }
+    ]
+  }
+}

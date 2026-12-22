@@ -1,0 +1,7 @@
+{
+  "id": "aws-lambda-limits",
+  "title": "AWS: Lambda quotas",
+  "url": "https://docs.aws.amazon.com/lambda/latest/dg/gettingstarted-limits.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

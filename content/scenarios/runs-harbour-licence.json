@@ -1,0 +1,39 @@
+{
+  "id": "runs-harbour-licence",
+  "card": "fork",
+  "decision": 50,
+  "domain": "logistics",
+  "text": "A small harbour plans its cranes with a bought program. The licence names one machine by its number. For another machine you fill in a form and wait three working days. The harbour’s other 25 programs run on a cluster, and in a two-day trial the crane program ran well there too. Every machine in the cluster is thrown away and replaced by a new one with each system update, every two weeks. The three engineers would love to have only one way of running things.",
+  "reasons": [
+    {
+      "id": "same-machine",
+      "text": "The program is tied to one machine, and the cluster’s machines don’t stay"
+    },
+    {
+      "id": "trial",
+      "text": "A trial of two days is too short to trust the cluster"
+    },
+    {
+      "id": "cranes",
+      "text": "Cranes matter more than the other 25 programs"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The program needs a machine that is still the same one next month. In the cluster no machine lives longer than two weeks, and each new one would mean a form and three days without crane plans. The trial went well because it was over before the first change.",
+    "cost": "A second way of running things, with one machine whose system the three must update by hand.",
+    "whatFlips": "A licence that counts copies and doesn’t name a machine. Then it would go to the other 25.",
+    "reason": "same-machine",
+    "decidedBy": [
+      "The licence names one machine by its number",
+      "thrown away and replaced by a new one with each system update"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-choose-compute",
+        "for": "Virtual machines give the most control over the machine, and the most to look after"
+      }
+    ]
+  }
+}

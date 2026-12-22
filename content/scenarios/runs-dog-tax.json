@@ -1,0 +1,40 @@
+{
+  "id": "runs-dog-tax",
+  "card": "fork",
+  "decision": 50,
+  "domain": "public",
+  "text": "A county office has 140 small programs. One works out the dog tax, one tells which streets are closed for a fair. Each is opened about 40 times a day, works for two seconds and keeps nothing. The two people who look after them also mend the printers. All 140 are at a hosting firm that keeps each one running, day and night, for €18 a month apiece. Clerks are used to an answer within half a second.",
+  "reasons": [
+    {
+      "id": "idle",
+      "text": "Each program works for less than two minutes a day, and keeping 140 ready is what costs"
+    },
+    {
+      "id": "keep-nothing",
+      "text": "The programs keep nothing between two calls, so any of the four ways would do"
+    },
+    {
+      "id": "printers",
+      "text": "Two people who also mend printers can’t learn anything new"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "40 calls of two seconds are 80 seconds a day. Keeping 140 programs ready for that costs 140 × €18, about €2,500 a month. If each starts only when it is called, almost all of that is gone. On machines or a cluster of their own the 140 would share a few machines cheaply, but somebody would have to look after those, and the two have printers.",
+    "cost": "The first clerk in the morning waits a second or three, and half a second is what they are used to.",
+    "whatFlips": "Programs that are opened all day long, by thousands of people. Then little of the time would be idle.",
+    "reason": "idle",
+    "decidedBy": ["works for two seconds and keeps nothing", "for €18 a month apiece"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-fargate-or-lambda",
+        "for": "Functions for short, irregular work; containers for long and steady work"
+      },
+      {
+        "source": "cloud-programming-simplified",
+        "for": "With functions you pay for the time that the work takes, not for time in between"
+      }
+    ]
+  }
+}

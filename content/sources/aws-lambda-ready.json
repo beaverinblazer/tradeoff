@@ -1,0 +1,7 @@
+{
+  "id": "aws-lambda-ready",
+  "title": "AWS: Lambda functions that are kept ready (provisioned concurrency)",
+  "url": "https://docs.aws.amazon.com/lambda/latest/dg/provisioned-concurrency.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

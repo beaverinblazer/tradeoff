@@ -1,0 +1,7 @@
+{
+  "id": "gitlab-migrations",
+  "title": "GitLab: Avoiding downtime in migrations",
+  "url": "https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

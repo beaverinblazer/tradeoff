@@ -1,0 +1,36 @@
+{
+  "id": "runs-five-together",
+  "card": "fork",
+  "decision": 50,
+  "domain": "platform",
+  "text": "A firm tests other people’s programs, 30,000 test runs a day. Each run needs five small programs that talk to each other through one shared folder, so all five must be on the same machine, and the database must be up before the rest. Their hosting platform starts each program wherever there is room, and in no order. Four runs in ten fail because of it. A fresh machine for each run would take 90 seconds to start, and most runs take 40. Four engineers do nothing but keep this part going.",
+  "reasons": [
+    {
+      "id": "side-by-side",
+      "text": "They must decide what runs next to what and in which order, and the platform doesn’t let them"
+    },
+    {
+      "id": "many",
+      "text": "With 30,000 runs a day, a platform is too small"
+    },
+    {
+      "id": "engineers",
+      "text": "Four engineers have time to run anything"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "What fails is not size but control: which programs share a machine, and which starts first. A cluster of their own lets them say both. A machine for each run would do that too, but it would make a run of 40 seconds take 130. And four engineers can carry the work that a cluster brings.",
+    "cost": "The cluster has to be updated and repaired, and that is a good part of what the four will do.",
+    "whatFlips": "A platform that lets them start a group of programs together and in order. Then they could give the cluster back.",
+    "reason": "side-by-side",
+    "decidedBy": ["all five must be on the same machine", "in no order"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-choose-compute",
+        "for": "A platform hides the cluster; take the cluster itself if you need what lies underneath"
+      }
+    ]
+  }
+}

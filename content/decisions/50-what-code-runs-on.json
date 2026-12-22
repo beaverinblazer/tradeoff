@@ -1,0 +1,173 @@
+{
+  "number": 50,
+  "unit": 8,
+  "area": "running-it",
+  "question": "What does our code run on?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Virtual machines that we look after",
+      "winsWhen": "A program needs a whole machine, a system or a driver of its own, or a machine that stays the same one.",
+      "costs": "Each machine’s system is yours: updates, security holes, disks that fill up.",
+      "givenAwayBy": [
+        "virtual machine",
+        "virtual machines",
+        "VM",
+        "VMs",
+        "EC2",
+        "own machines",
+        "own server"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Containers on a cluster that we run",
+      "winsWhen": "Many programs need fine control over how they start, find each other and share machines, and there is a team for it.",
+      "costs": "The cluster is a system of its own. It needs people every week, also when nothing new is built.",
+      "givenAwayBy": [
+        "Kubernetes",
+        "k8s",
+        "own cluster",
+        "a cluster we run",
+        "orchestrator",
+        "AKS",
+        "EKS",
+        "OpenShift"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A platform that runs our containers",
+      "winsWhen": "Ordinary programs with steady work, and few people who could look after machines.",
+      "costs": "Its limits, a higher price for each hour of computing, and you pay in quiet hours too.",
+      "givenAwayBy": [
+        "container platform",
+        "platform that runs containers",
+        "managed containers",
+        "Fargate",
+        "Cloud Run",
+        "Container Apps",
+        "App Service",
+        "Heroku"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Functions, started for each piece of work",
+      "winsWhen": "Short pieces of work that come seldom or all at once, with nothing kept in between.",
+      "costs": "A slow first start now and then, a time limit, and a high price once work never stops.",
+      "givenAwayBy": [
+        "functions",
+        "serverless",
+        "FaaS",
+        "Lambda",
+        "cloud function",
+        "pay per call",
+        "per-call"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who updates the system underneath",
+      "values": {
+        "A": "You, on each machine",
+        "B": "You, for the cluster’s machines, or the provider in part",
+        "C": "The provider",
+        "D": "The provider"
+      }
+    },
+    {
+      "name": "Paying while nothing happens",
+      "values": {
+        "A": "In full",
+        "B": "In full, shared by all programs in it",
+        "C": "Usually for at least one copy",
+        "D": "Nothing, or little"
+      }
+    },
+    {
+      "name": "A thousand pieces of work at once",
+      "values": {
+        "A": "As many as the machines can take",
+        "B": "More copies in seconds, more machines in minutes",
+        "C": "More copies, often within a minute or so",
+        "D": "Hundreds side by side within seconds"
+      }
+    },
+    {
+      "name": "How long one piece of work may take",
+      "values": {
+        "A": "As long as it likes",
+        "B": "As long as it likes",
+        "C": "Usually as long as it likes",
+        "D": "Minutes, up to a limit"
+      }
+    },
+    {
+      "name": "What you can change underneath",
+      "values": {
+        "A": "Everything",
+        "B": "How programs run together",
+        "C": "What the platform offers",
+        "D": "Hardly anything"
+      }
+    }
+  ],
+  "whatDecides": [
+    "The work itself: steady or in bursts, seconds or hours long.",
+    "What the program needs from the machine: a system of its own, a driver, a disk that stays.",
+    "Who looks after what lies underneath, this week and in two years.",
+    "What it costs in a quiet hour, and what in the busiest one."
+  ],
+  "whatFlips": [
+    "If short work turns into work all day long, functions become the dear way, and a platform for containers the cheap one.",
+    "If a program needs something that the platform doesn’t offer, more control is worth its work.",
+    "If the people who looked after the cluster leave, a platform with less control is worth its limits."
+  ],
+  "confusedWith": [
+    {
+      "decision": 2,
+      "why": "That asks whose software it is. A bought program and one of your own both have to run on something."
+    }
+  ],
+  "keepInMind": [
+    "One company can use all four, one for each kind of work. But each kind needs somebody who knows it.",
+    "Containers don’t ask for many services, and many services don’t ask for a cluster.",
+    "The limits and prices of these services change every year. Look them up on the day you decide."
+  ],
+  "lens": {
+    "questions": [
+      "What does this program do between two and four in the morning?",
+      "How long does the longest piece of work take, not the usual one?",
+      "Who puts in the next security update, and when was the last one?",
+      "What do we need from it that a simpler way doesn’t offer?"
+    ],
+    "warningSigns": [
+      "“Everything runs there, so this will too.”",
+      "A cluster with three programs and one person who understands it.",
+      "A price for an hour of computing, and none for the people.",
+      "“We may need it one day.”"
+    ],
+    "strongAnswer": "“It runs all day, at the same pace, and needs nothing special. We are three. So it goes on the platform, though an hour there costs about twice as much. If we ever need something it doesn’t offer, we take the same container somewhere else.”"
+  },
+  "sources": [
+    {
+      "source": "azure-choose-compute",
+      "for": "More control means more to look after: high for virtual machines and a cluster of your own, low for a container platform, very low for functions"
+    },
+    {
+      "source": "aws-fargate-or-lambda",
+      "for": "Short and irregular work suits functions; long and steady work suits containers that keep running"
+    },
+    {
+      "source": "aws-lambda-limits",
+      "for": "A function has a time limit, in minutes"
+    },
+    {
+      "source": "cloud-programming-simplified",
+      "for": "What functions take off your hands, and what they are bad at: keeping data between calls, and a quick first start"
+    }
+  ],
+  "ddia": [1]
+}

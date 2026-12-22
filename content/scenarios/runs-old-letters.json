@@ -1,0 +1,24 @@
+{
+  "id": "runs-old-letters",
+  "card": "shift",
+  "decision": 50,
+  "domain": "public",
+  "text": "A town archive has a page where visitors hold up an old letter and get it in modern type. About 30 letters a day, five seconds of work each, and nothing is kept. It is a function that starts for each letter. On its own it was ready in half a second. Visitors stand at the desk and wait.",
+  "option": "D",
+  "newFact": "A better reading program is bought. Before it can read its first letter it needs 70 seconds to load, and this happens again after every ten quiet minutes.",
+  "key": {
+    "answer": "much-less",
+    "why": "With 30 letters in a day of eight hours, one comes about every quarter of an hour, so most visitors would meet a cold start and wait 75 seconds for five seconds of work. The function could be kept ready for a price. But then it is always on, and that was what the function was meant to avoid.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-lambda-ready",
+        "for": "A function can be kept ready, and you pay for that also when it isn’t used"
+      },
+      {
+        "source": "cloud-programming-simplified",
+        "for": "Starting a function can be quick, while loading what it needs can take tens of seconds"
+      }
+    ]
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "id": "runs-three-programs",
+  "card": "shift",
+  "decision": 50,
+  "domain": "assistant",
+  "text": "An AI assistant for gardeners is one web program in a container. It answers about 20 questions a second, day and night, from people on every continent. A platform runs it, and the provider looks after everything below. Six engineers work on it, and none of them wants to know what is below.",
+  "option": "C",
+  "newFact": "The program is cut into three: chat, plant photos and payments. Each of the three goes live when it is ready, without waiting for the others.",
+  "key": {
+    "answer": "same",
+    "why": "What spoke for the platform is still there: ordinary programs, steady work, and nobody who wants to look after machines. Three containers run on it just as one does. Many people think that several services ask for a cluster. They do only once they need something that the platform doesn’t offer.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-choose-compute",
+        "for": "Virtual machines and a cluster of your own bring high work, a container platform low work"
+      }
+    ]
+  }
+}

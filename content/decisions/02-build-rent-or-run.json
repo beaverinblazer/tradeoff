@@ -116,6 +116,10 @@
     {
       "decision": 79,
       "why": "That one comes first: do we need another system at all? This one asks who builds and looks after it."
+    },
+    {
+      "decision": 50,
+      "why": "That asks what a program runs on. A bought program and one of your own both have to run on something."
     }
   ],
   "keepInMind": [

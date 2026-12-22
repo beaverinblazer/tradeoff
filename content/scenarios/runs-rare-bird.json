@@ -1,0 +1,30 @@
+{
+  "id": "runs-rare-bird",
+  "card": "messy",
+  "decision": 50,
+  "domain": "community",
+  "text": "Members of a birdwatching app send in sound recordings, about 20 a day. Three or four times a year, on no particular day, a rare bird is heard. Then 900 recordings come in within ten minutes. Checking one takes a processor 90 seconds, and the members want to know within three minutes. On the platform where the app runs, each copy of the checking program that is kept ready costs €30 a month, and four more copies can start per minute. The app earns €400 a month.",
+  "constraints": [
+    "900 recordings come in within ten minutes",
+    "want to know within three minutes",
+    "four more copies can start per minute",
+    "The app earns €400 a month"
+  ],
+  "key": {
+    "answer": "D",
+    "why": "90 recordings a minute, 90 seconds each, need about 135 copies side by side. With four more a minute, the platform has about 40 after ten minutes, and the last members would wait for a quarter of an hour. Keeping 135 ready costs about €4,000 a month, ten times what the app earns. Functions start all of them when they are needed, and on the other days 20 checks cost next to nothing.",
+    "cost": "The check must fit into the limits of a function, in time and in size. And there is a second way of running things to know about.",
+    "whatFlips": "Rare birds that are announced the day before. Then copies could be started in time and stopped again in the evening.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-lambda-limits",
+        "for": "Functions can add many copies within seconds, up to a limit"
+      },
+      {
+        "source": "aws-fargate-or-lambda",
+        "for": "Functions for short, irregular work; containers for long and steady work"
+      }
+    ]
+  }
+}

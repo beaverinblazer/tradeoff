@@ -1,0 +1,37 @@
+{
+  "id": "runs-spring-version",
+  "card": "price",
+  "decision": 50,
+  "domain": "platform",
+  "text": "A firm that hosts code for others runs its 70 services on a cluster of its own. In March the maker of the cluster’s software announced: no more fixes for your version after June. In April three of the nine engineers tried the new version on a copy. Eleven services didn’t start on it. In May the page for invoices, promised for spring, was moved to autumn.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "people",
+      "text": "Engineers’ time, again and again, for the cluster itself"
+    },
+    {
+      "id": "control",
+      "text": "Control over which services share a machine"
+    },
+    {
+      "id": "start",
+      "text": "A slow first start after quiet hours"
+    },
+    {
+      "id": "hour",
+      "text": "More money for each hour of computing than elsewhere"
+    }
+  ],
+  "key": {
+    "answer": "people",
+    "why": "Nobody had built anything new or made a mistake. The cluster had a new version, as it does several times a year, and somebody had to see to it. That is what a cluster costs, and it shows in things that come later, not on a bill. Control is what they get for it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-choose-compute",
+        "for": "Virtual machines and a cluster of your own bring high work, a container platform low work"
+      }
+    ]
+  }
+}
