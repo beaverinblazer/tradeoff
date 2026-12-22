@@ -15,10 +15,10 @@ const placeOf = (learner: Learner, topic: number | string = 1) => {
 /** One decision, opened today. */
 const learner = () => new Learner(manyDecisions(1), START).does('teach-1');
 
-it('right answers bring a topic back after 1, 3, 7, 16, 35, 75 and then every 150 days', () => {
+it('right answers bring a decision back after 1, 4, 16, 45 and then every 120 days', () => {
   const one = learner();
   let day = START;
-  for (const days of [1, 3, 7, 16, 35, 75, 150, 150]) {
+  for (const days of [1, 4, 16, 45, 120, 120]) {
     one.on(day).meets(1, `day-${day}`);
     expect(placeOf(one)?.due).toBe(addDays(day, days));
     day = addDays(day, days);
@@ -43,30 +43,27 @@ it('a right answer before the topic is due does not move it', () => {
 });
 
 it('a right answer counts up to a fifth of the interval early, and no earlier', () => {
-  const atSevenDays = () => {
-    const one = learner().meets(1, 'a').on('2026-12-23').meets(1, 'b');
-    return one.on('2026-12-26').meets(1, 'c');
-  };
-  expect(placeOf(atSevenDays())?.due).toBe('2027-01-02');
-  expect(placeOf(atSevenDays().on('2026-12-31').meets(1, 'd'))?.box).toBe(3);
-  expect(placeOf(atSevenDays().on('2027-01-01').meets(1, 'd'))).toEqual({
+  // Three days of 16, and none of 4.
+  const atFourDays = () => learner().meets(1, 'a').on('2026-12-23').meets(1, 'b');
+  expect(placeOf(atFourDays().on('2026-12-26').meets(1, 'c'))?.box).toBe(2);
+  const atSixteenDays = () => atFourDays().on('2026-12-27').meets(1, 'c');
+  expect(placeOf(atSixteenDays())).toEqual({ box: 3, due: '2027-01-12' });
+  expect(placeOf(atSixteenDays().on('2027-01-08').meets(1, 'd'))?.box).toBe(3);
+  expect(placeOf(atSixteenDays().on('2027-01-09').meets(1, 'd'))).toEqual({
     box: 4,
-    due: '2027-01-17',
+    due: '2027-02-23',
   });
-  const atSixteenDays = () => atSevenDays().on('2027-01-01').meets(1, 'd');
-  expect(placeOf(atSixteenDays().on('2027-01-13').meets(1, 'e'))?.box).toBe(4);
-  expect(placeOf(atSixteenDays().on('2027-01-14').meets(1, 'e'))?.box).toBe(5);
 });
 
 it('a late right answer moves up one, counted from the day it was given', () => {
   const one = learner().meets(1, 'a').on('2027-02-01').meets(1, 'b');
-  expect(placeOf(one)).toEqual({ box: 2, due: '2027-02-04' });
+  expect(placeOf(one)).toEqual({ box: 2, due: '2027-02-05' });
 });
 
 it('partial credit waits out the same interval again', () => {
   const one = learner().meets(1, 'a').on('2026-12-23').meets(1, 'b');
-  one.on('2026-12-26').meets(1, 'c', 'partial');
-  expect(placeOf(one)).toEqual({ box: 2, due: '2026-12-29' });
+  one.on('2026-12-27').meets(1, 'c', 'partial');
+  expect(placeOf(one)).toEqual({ box: 2, due: '2026-12-31' });
 });
 
 it('partial credit on a first answer brings the topic back the next day', () => {
@@ -76,7 +73,7 @@ it('partial credit on a first answer brings the topic back the next day', () => 
 it('partial credit before the topic is due does not move it', () => {
   const one = learner().meets(1, 'a').on('2026-12-23').meets(1, 'b');
   one.on('2026-12-24').meets(1, 'c', 'partial');
-  expect(placeOf(one)).toEqual({ box: 2, due: '2026-12-26' });
+  expect(placeOf(one)).toEqual({ box: 2, due: '2026-12-27' });
 });
 
 it('a decision opens when the last episode that teaches its ladder is done', () => {
@@ -123,7 +120,7 @@ it('a topic in practice stays open when the course gains an episode about it', (
   expect(placeOf(after)).toEqual({ box: 1, due: '2026-12-23' });
   const { answers } = before.on('2026-12-23').meets(1, 'b').history;
   after.history = { ...before.history, answers: [...answers].reverse() };
-  expect(placeOf(after)).toEqual({ box: 2, due: '2026-12-26' });
+  expect(placeOf(after)).toEqual({ box: 2, due: '2026-12-27' });
 });
 
 it('an episode done on two devices opens its topic on the earlier day, whichever log came first', () => {
@@ -135,7 +132,7 @@ it('an episode done on two devices opens its topic on the earlier day, whichever
 it('doing an episode again does not start its topic again', () => {
   const one = learner().meets(1, 'a').on('2026-12-23').meets(1, 'b');
   one.on('2026-12-24').does('teach-1');
-  expect(placeOf(one)).toEqual({ box: 2, due: '2026-12-26' });
+  expect(placeOf(one)).toEqual({ box: 2, due: '2026-12-27' });
 });
 
 it('a decision found weak in an AI session starts again, due the next day', () => {
@@ -191,15 +188,47 @@ it('the order in which two histories are joined changes nothing', () => {
   expect(join(phone, desk)).toEqual(join(desk, phone));
 });
 
-it('a note with practice moves like a decision', () => {
+it('a note with practice moves like a decision, in fewer steps: 1, 7, 35 and then every 150 days', () => {
   const deck = deckWith({
     notes: [{ id: 'facts', decisions: [] }],
     scenarios: forks('facts', 3),
     episodes: [episode('shows', 1, 'facts'), later],
   });
-  const one = new Learner(deck, START).does('shows').meets('facts', 'a', 'right', 'note');
-  one.on('2026-12-23').meets('facts', 'b', 'right', 'note');
-  expect(placeOf(one, 'facts')).toEqual({ box: 2, due: '2026-12-26' });
-  one.on('2026-12-26').meets('facts', 'c', 'wrong', 'note');
-  expect(placeOf(one, 'facts')).toEqual({ box: 0, due: '2026-12-26' });
+  const one = new Learner(deck, START).does('shows');
+  let day = START;
+  for (const days of [1, 7, 35, 150, 150]) {
+    one.on(day).meets('facts', `day-${day}`, 'right', 'note');
+    expect(placeOf(one, 'facts')?.due).toBe(addDays(day, days));
+    day = addDays(day, days);
+  }
+  one.meets('facts', 'c', 'wrong', 'note');
+  expect(placeOf(one, 'facts')).toEqual({ box: 0, due: one.day });
+});
+
+it('a log made with the steps before these gives each topic a next day that makes sense, and stays as it was', () => {
+  const deck = deckWith({
+    decisions: [decision(1)],
+    notes: [{ id: 'facts', decisions: [] }],
+    scenarios: [...forks(1, 9), ...forks('facts', 4)],
+    episodes: [{ ...episode('teach-1', 1, 1), notes: ['facts'] }, later],
+  });
+  /** Right each time it came, on the days the old steps gave: 1, 3, 7, 16, 35, 75 and 150 later. */
+  const days = [0, 1, 4, 11, 27, 62, 137, 287].map((n) => addDays(START, n));
+  const due = (topic: number | string) => {
+    const one = new Learner(deck, START).does('teach-1');
+    return days.map((day) => {
+      one.on(day).meets(topic, `on-${day}`, 'right', topic === 1 ? 'fork' : 'note');
+      const saved = structuredClone(one.history);
+      const next = placeOf(one, topic)?.due ?? '';
+      expect(one.history).toEqual(saved);
+      // Never today again, nor later than the longest step.
+      expect(next > day).toBe(true);
+      expect(next <= addDays(day, 150)).toBe(true);
+      return next;
+    });
+  };
+  const after = (...counts: number[]) => counts.map((n) => addDays(START, n));
+  // An answer too early for the new steps leaves the day where it is, so the topic comes a little sooner.
+  expect(due(1)).toEqual(after(1, 5, 5, 27, 72, 72, 257, 407));
+  expect(due('facts')).toEqual(after(1, 8, 8, 46, 46, 212, 212, 437));
 });

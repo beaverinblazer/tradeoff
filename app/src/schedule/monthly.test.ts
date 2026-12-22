@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { addDays } from './days.ts';
 import type { Deck } from './deck.ts';
 import { Learner, decision, deckWith, episode, forks, session, SECONDS } from './fixture.ts';
-import { MONTH_DAYS, PUT_OFF_DAYS } from './rules.ts';
+import { INTERVAL_DAYS, MONTH_DAYS, PUT_OFF_DAYS } from './rules.ts';
 
 const DAY = '2026-12-22';
 const day = (n: number) => addDays(DAY, n);
@@ -21,7 +21,7 @@ const courseOf = (count: number, sessions = count, more: ReturnType<typeof sessi
 /** Every episode done on day 0, after which a decision with `ups` right answers stands in that box. */
 function finished(deck: Deck, ups: Record<number, number> = {}) {
   const one = new Learner(deck, DAY).does(...deck.episodes.map(({ id }) => id));
-  const waits = [1, 3, 7, 16, 35];
+  const waits = INTERVAL_DAYS.slice(1);
   for (const [topic, count] of Object.entries(ups)) {
     let on = 0;
     for (const wait of waits.slice(0, count)) {

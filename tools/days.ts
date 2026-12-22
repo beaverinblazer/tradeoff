@@ -7,7 +7,7 @@ import { readContent } from '../app/src/content/content.ts';
 import { dayOf, totals } from '../app/src/day/day.ts';
 import { placesOf } from '../app/src/schedule/boxes.ts';
 import { addDays } from '../app/src/schedule/days.ts';
-import { deckOf } from '../app/src/schedule/deck.ts';
+import { deckOf, topicOf } from '../app/src/schedule/deck.ts';
 import {
   emptyHistory,
   recordAnswer,
@@ -65,7 +65,7 @@ interface DayDone {
   isOver: boolean;
 }
 
-function run(): { days: DayDone[]; end: number; answers: number } {
+function run() {
   let history = emptyHistory();
   let end = Infinity;
   const days: DayDone[] = [];
@@ -109,6 +109,17 @@ function run(): { days: DayDone[]; end: number; answers: number } {
       }
       day = dayOf(library, deck, history, now());
     }
+    // The final test, beside the day's time: the closing unit waits for it.
+    if (day.waitsForTest) {
+      for (const id of deck.finalTest) {
+        const scenario = scenarios.get(id);
+        if (!scenario) throw new Error(`no card ${id}`);
+        const topic = topicOf(scenario);
+        const card = { topic, scenario: id, card: scenario.card, part: 'final-test' } as const;
+        history = recordAnswer(history, { ...card, result: 'right', confidence: 'medium' }, now());
+      }
+      day = dayOf(library, deck, history, now());
+    }
     for (const { due, answers } of placesOf(deck, history).values()) {
       if (answers.length === 0 || due > date) continue;
       done.waiting += 1;
@@ -117,13 +128,19 @@ function run(): { days: DayDone[]; end: number; answers: number } {
     days.push(done);
     if (day.isCourseDone) end = Math.min(end, n);
   }
-  return { days, end, answers: history.answers.length };
+  const lastDay = addDays(START, end - 1);
+  const reviews = history.answers.filter(({ part, day }) => part === 'review' && day <= lastDay);
+  /** Reviews of a decision, or of a note, in the course: the mean of all there are. */
+  const each = (kind: 'number' | 'string') =>
+    reviews.filter(({ topic }) => typeof topic === kind).length /
+    deck.topics.filter(({ id }) => typeof id === kind).length;
+  return { days, end, eachDecision: each('number'), eachNote: each('string') };
 }
 
 const at = (values: readonly number[], share: number) =>
   Math.round([...values].sort((a, b) => a - b)[Math.floor(share * (values.length - 1))] ?? 0);
 
-const { days, end, answers } = run();
+const { days, end, eachDecision, eachNote } = run();
 const course = days.filter(({ isOver }) => !isOver);
 const row = (name: string, some: readonly DayDone[]) => {
   const said = some.map((one) => one.said);
@@ -154,9 +171,12 @@ const row = (name: string, some: readonly DayDone[]) => {
     ),
   };
 };
+const forReviews = course.filter(({ what }) => what === 'reviews only').length;
 console.log(
   `${Math.round(right * 100)}% right, ${Math.round(missed * 100)}% of days missed: ` +
-    `the ${content.episodes.length} episodes take ${end} days, ${course.length} of them learned; ${answers} answers`,
+    `the ${content.episodes.length} episodes take ${end} days, ${course.length} of them learned, ` +
+    `${forReviews} (${Math.round((100 * forReviews) / course.length)}%) for reviews only; ` +
+    `${eachDecision.toFixed(1)} reviews of each decision, ${eachNote.toFixed(1)} of each note`,
 );
 console.table([
   row('all of the course', course),

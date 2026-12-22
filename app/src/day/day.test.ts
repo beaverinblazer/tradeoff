@@ -44,9 +44,9 @@ describe('what the day holds', () => {
     const history = recordAnswer(begun(), answer({}), at(2));
     expect(ids(history, at(5))).toEqual(['reviews', 'episode', 'new']);
     expect(day(history, at(5)).next?.part).toBe('reviews');
-    // 13 is mastered after four rights, each when it is due, and today is before its next review.
+    // 13 is mastered after three rights, each when it is due, and today is before its next review.
     let mastered = begun();
-    for (const [i, on] of [2, 3, 6, 13].entries()) {
+    for (const [i, on] of [2, 3, 7].entries()) {
       mastered = recordAnswer(mastered, answer({ scenario: `fixture-price-${i}` }), at(on));
     }
     expect(ids(mastered, at(15))).toEqual(['messy', 'episode', 'new']);
@@ -220,7 +220,7 @@ describe('the count of reviews when a decision also has a messy case or a Defend
   /** 13 is mastered and due, and a note is due with it. */
   const due = () => {
     let history = begun();
-    for (const [i, on] of [2, 3, 6, 13].entries()) {
+    for (const [i, on] of [2, 3, 7].entries()) {
       history = recordAnswer(history, answer({ scenario: `fixture-price-${i}` }), at(on));
     }
     return history;

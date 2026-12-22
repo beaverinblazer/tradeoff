@@ -234,8 +234,8 @@ const openedBy = (
 
 /**
  * Whether the day is for reviews only: those that waited as it began fill it. By the log from before
- * today, so that it stays so while they are answered. Not for ever: after some such days in a row the
- * course goes on, also for a learner who gets many wrong.
+ * today, so that it stays so while they are answered. Not twice in a row: the course goes on, also for
+ * a learner who gets many wrong.
  */
 function isForReviews(deck: Deck, { answers, episodes, sessions }: History, today: LocalDay) {
   const isBefore = ({ day }: { day: LocalDay }) => day < today;

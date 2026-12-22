@@ -85,11 +85,11 @@ it('after the final test a control is listed, and opens with its own episode', (
 
 it('a decision is settled from the 16-day interval on', () => {
   const one = after('teach-1');
-  for (const [i, day] of ['2026-12-23', '2026-12-24', '2026-12-27'].entries()) {
+  for (const [i, day] of ['2026-12-23', '2026-12-24'].entries()) {
     one.on(day).meets(FULLEST, `d-1-${i + 1}`);
   }
   expect(listedOf(one, FULLEST).isSettled).toBe(false);
-  expect(listedOf(one.on('2027-01-03').meets(FULLEST, 'd-1-4'), FULLEST).isSettled).toBe(true);
+  expect(listedOf(one.on('2026-12-28').meets(FULLEST, 'd-1-3'), FULLEST).isSettled).toBe(true);
 });
 
 describe('a concept note', () => {

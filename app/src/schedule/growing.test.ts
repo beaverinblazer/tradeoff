@@ -54,7 +54,7 @@ describe('a decision or note in practice', () => {
   it('stands where it stood when the course gains an episode about it, before and after that is done', () => {
     for (const place of [2, 8]) {
       const one = new Learner(old, DAY).does('b').answersAll();
-      one.on(day(1)).answersAll().on(day(4)).answersAll().on(day(5));
+      one.on(day(1)).answersAll().on(day(5)).answersAll().on(day(6));
       const before = placeOf(one, 1);
       expect(before?.box).toBe(3);
       const after = grown(one, withMore(place));

@@ -43,7 +43,7 @@ describe('how far the course is', () => {
 
   it('counts a decision as settled when it waits 16 days or more, not when it opens', () => {
     const one = after('teach-1', 'teach-2');
-    for (const [i, day] of ['2026-12-23', '2026-12-24', '2026-12-27', '2027-01-03'].entries()) {
+    for (const [i, day] of ['2026-12-23', '2026-12-24', '2026-12-28'].entries()) {
       one.on(day).meets(1, `d-1-${i + 1}`);
     }
     const text = show(one);

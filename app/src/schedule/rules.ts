@@ -1,15 +1,20 @@
 // Every number the scheduler uses, in one place.
 import type { CardKind, SessionKind } from '@tradeoff/content/schema';
 
-/** Days until the next review, by box. Box 0 is due the same day. */
-export const INTERVAL_DAYS = [0, 1, 3, 7, 16, 35, 75, 150] as const;
+/**
+ * Days until a decision's next review, by box; box 0 is due the same day. Boxes are worked out from the
+ * log each time, so a change here holds for answers given before it too.
+ */
+export const INTERVAL_DAYS = [0, 1, 4, 16, 45, 120] as const;
 export const LAST_BOX = INTERVAL_DAYS.length - 1;
+/** The same for a concept note, which is one fact with a few cards: fewer steps. */
+export const NOTE_INTERVAL_DAYS = [0, 1, 7, 35, 150] as const;
 
-/** How early a review may come, in days: a fifth of its interval, so 1 day of 7 and none of 3. */
+/** How early a review may come, in days: a fifth of its interval, so 3 days of 16 and none of 4. */
 export const earlyBy = (interval: number) => Math.floor(interval / 5);
 
 /** From this box on (16 days) a decision is mastered: it also comes as messy cases. */
-export const MASTERED_BOX = 4;
+export const MASTERED_BOX = 3;
 
 /** What a learner answers: a card of the content, or the AI pushing back on a choice. */
 export type AnswerKind = CardKind | 'defend';
@@ -45,7 +50,7 @@ export const NEW_SECONDS = 4 * 60;
 /** When the reviews that wait would take longer than this, the day is theirs, without an episode. */
 export const HOLD_SECONDS = 15 * 60;
 /** But no more than so many days learned in a row. */
-export const REVIEW_DAYS_IN_A_ROW = 2;
+export const REVIEW_DAYS_IN_A_ROW = 1;
 /** About how long each kind of AI session takes, from opening the chat to the code. */
 export const SESSION_SECONDS: Record<SessionKind, number> = {
   'boss-fight': 15 * 60,

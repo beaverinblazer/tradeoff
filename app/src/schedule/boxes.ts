@@ -9,10 +9,10 @@ import {
   isTest,
   sessionsOnce,
 } from './history.ts';
-import { INTERVAL_DAYS, LAST_BOX, earlyBy } from './rules.ts';
+import { INTERVAL_DAYS, NOTE_INTERVAL_DAYS, earlyBy } from './rules.ts';
 
 export interface Place {
-  /** 0 (start again) to LAST_BOX. */
+  /** 0 (start again) to the last of its steps. */
   box: number;
   due: LocalDay;
   /** The first day a review counts: a little early, so that it can stand beside a confusable one. */
@@ -37,8 +37,10 @@ function answered(place: Place, answer: Answer): Place {
   if (result === 'wrong') return { ...next, box: 0, due: day, from: day };
   if (day < place.from) return next;
   // Partial credit waits out the same interval again; from box 0 that is the first day's.
-  const box = result === 'right' ? Math.min(place.box + 1, LAST_BOX) : Math.max(place.box, 1);
-  const interval = INTERVAL_DAYS[box] ?? 0;
+  const steps = typeof answer.topic === 'string' ? NOTE_INTERVAL_DAYS : INTERVAL_DAYS;
+  const box =
+    result === 'right' ? Math.min(place.box + 1, steps.length - 1) : Math.max(place.box, 1);
+  const interval = steps[box] ?? 0;
   return {
     ...next,
     box,

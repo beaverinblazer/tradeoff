@@ -60,7 +60,7 @@ The page opens when the decision does, after the last episode of its ladder. Bef
 
 **Judgment, not memorised answers.** An independent research review of this design found that, as first drafted, the cards would mostly train surface pattern matching. The reasons: the same scenario card comes back until its answer is memorised, answer keys turn “it depends” into dogma, and every card hands over the constraints that a reviewer's real job is to find. The method now answers each of those:
 
-- **Fresh scenarios.** The decision is scheduled, not the card, and each review shows a scenario you have not seen, from a different one of the [12 domains](domains.md): payments, logistics, clinics and so on. Comparing cases with different surface stories is what transfers ([Gentner, Loewenstein and Thompson 2003](https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/learning-and-transfer-a-general-role-for-analogical-encoding)).
+- **Fresh scenarios.** The decision is scheduled, not the card, and each review shows a scenario you have not seen, for as long as the decision has one left, from a different one of the [12 domains](domains.md): payments, logistics, clinics and so on. Comparing cases with different surface stories is what transfers ([Gentner, Loewenstein and Thompson 2003](https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/learning-and-transfer-a-general-role-for-analogical-encoding)).
 - **Commit, then see.** You give your choice and one reason before the reveal. Reflecting on the reasons for and against each option improved later diagnosis in medicine ([Mamede et al. 2014](https://repub.eur.nl/pub/57485)), and seeing the contrast before the explanation helps it land ([Schwartz and Bransford 1998](https://www.wright.edu/sites/www.wright.edu/files/uploads/2017/Feb/event/Schwartz_Bransford_1998_TimeForTelling.pdf)).
 - **“It depends” stays “it depends”.** Where experts disagree, the card says so and gives partial credit, instead of claiming one right answer.
 - **Find the constraints.** Ask cards give a vague design and train the questions you would ask first.
@@ -81,9 +81,9 @@ Today is one button and takes 15–20 minutes, never more than 20 by its own rec
 | Messy case | About 1½ min | Once you have mastered some decisions: one case where several constraints conflict |
 | Reviews | What is left of the 20 min | Due decisions, each as a fresh scenario at about 1½ minutes; at most 3 slow cards a day |
 
-**A day for reviews.** When the reviews that wait would take more than 15 minutes, the day has only them, and Today says so; the episode or AI session comes after it. There are at most two such days in a row, so the course goes on for somebody who gets many wrong too. For somebody who gets four of five cards right it is about one day in three. Without these days, reviews and episodes don't both fit into 20 minutes: the reviews pile up to over 100 and wait more than two weeks past their day, which is the very spacing the course rests on. A longer course is the lesser loss.
+**A day for reviews.** When the reviews that wait would take more than 15 minutes, the day has only them, and Today says so; the episode or AI session comes after it. There are never two such days in a row, so the course goes on for somebody who gets many wrong too. For somebody who gets four of five cards right it is about one day in nine. Without these days the course is some 20 days learned shorter, but up to about 45 reviews wait, a week past their day; for somebody with three of five right it is about 145, and four weeks.
 
-**How long the course takes.** For somebody who gets four of five cards right and misses one day in six, the 130 episodes take about 240 to 260 days learned, ten to eleven months. With nine of ten right it is about 190 days learned, with three of five right over 400, and then reviews do wait: up to about 140, for two to four weeks past their day, but no more than that. `./tradeoff days` runs the whole course for a made-up learner and tells the times of the days and what waits.
+**How long the course takes.** For somebody who gets four of five cards right and misses one day in six, the 138 episodes take about 200 days learned, or eight months; with three days in ten missed, nine or ten months. With nine of ten right it is about 185 days learned. With three of five right it is about 300, or a year, and 40% of the days are for reviews; up to about 65 reviews wait during the course and 90 after it, the longest for almost three weeks. `./tradeoff days` runs the whole course for a made-up learner and tells the times of the days and what waits. That learner is right as often after a long wait as after a short one, so it cannot show what a change to the steps does to memory.
 
 **After every three or four episodes** an AI session takes the place of that day's episode: about once a week for somebody who learns on four or five days a week. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. A boss fight and your own design take about 15 minutes, a teach-back, a drill and a field mission about 10. Mock reviews, at about 30 minutes each, are offers beside the day and never part of it.
 
@@ -149,7 +149,7 @@ Rough volumes:
 
 ## Cards and exercises
 
-The schedule tracks each **decision**, not each card, and every review draws a scenario you have not seen. Concept notes with practice are scheduled the same way. The app grades fixed answers itself and the AI grades the open ones, so there is no self-grading.
+The schedule tracks each **decision**, not each card, and a review draws a scenario you have not seen while there is one. Concept notes with practice are scheduled the same way. The app grades fixed answers itself and the AI grades the open ones, so there is no self-grading.
 
 | Card | You do | Checked by | Time |
 | --- | --- | --- | --- |
@@ -164,7 +164,7 @@ The schedule tracks each **decision**, not each card, and every review draws a s
 
 **How long things take** (`app/src/cards/reading.ts`, its numbers in `app/src/schedule/rules.ts`). The times above are the middle ones; each card has its own, and so has each episode: the words read before and after the answer, at 220 a minute, and 10 seconds to think for each thing it asks for. An estimate gets 30 seconds, a look at a diagram 15. What is folded and the sources are not counted. The reading speed lies between the 238 words a minute that adults read of English non-fiction on average, and about 200 for those who read it as a second language ([Brysbaert 2019](https://doi.org/10.1016/j.jml.2019.104047), a review of 190 studies). The seconds to think are our own estimates: no learner was timed.
 
-Every answer also takes a quick confidence tap, so the app can see whether your confidence tracks your accuracy, a sign of judgment. A right answer counts as Good and a wrong one as Again, with Redel's intervals: 0, 1, 3, 7, 16, 35, 75 and 150 days.
+Every answer also takes a quick confidence tap, so the app can see whether your confidence tracks your accuracy, a sign of judgment. A right answer counts as Good and a wrong one as Again, and each has steps of its own: a decision returns after 1, 4, 16, 45 and then every 120 days, a concept note after 1, 7, 35 and then every 150.
 
 **How a card works** (`app/src/cards/`):
 
@@ -177,6 +177,8 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 **How the schedule decides** (`app/src/schedule/`, its numbers in `rules.ts`):
 
 - **When a topic comes back.** Right moves it up one interval; wrong sends it back to the start, and it returns the same day, 3 cards later, while the time for reviews lasts. Partial credit is not wrong: the topic waits out the same interval again. A right answer counts up to a fifth of the interval early; before that it doesn't move the topic up.
+- **Why these steps.** A decision has about ten cards and a note about four. With the steps of the start (1, 3, 7, 16, 35, 75, 150 days for both), a decision got 15 to 18 reviews in the course and a note 13, most of them of a case already seen, and one day in three was for reviews only. Different examples of a concept transfer better than the same question again ([Butler et al. 2017](https://scholars.duke.edu/publication/1292911)), and for a test a year away the best gap was some three to five weeks ([Cepeda et al. 2008](https://digitalcommons.usf.edu/psy_facpub/1766/), with one review, not a ladder). With these steps it is about 9 and 6, and the course is about 70 days learned shorter. By a rough model of forgetting they cost about five points of recall at the end of the course, mostly on notes; no learner of this course was measured.
+- **When the steps change,** each topic's next day is worked out again from the whole log, which stays as it was. An answer that came too early for the new steps leaves the day where it is, so some topics come a little sooner than was planned.
 - **Which scenario.** One you have not seen, from another domain than the last, and of the kind of card you have met least. Once you have seen them all, the one from longest ago. Never the same one twice in a day, and never one kept for the two tests.
 - **Which reviews, when more are due than fit.** Decisions an AI session found weak, then those lost today, then the longest due. The rest wait. If they would take more than 15 minutes as a day begins, it is a day for reviews, by the log from before that day, so it stays one while they are answered.
 - **Confusable decisions** stand next to each other. When there is time left, a decision due alone brings one forward whose review already counts.
@@ -188,7 +190,7 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 
 **How a day runs** (`app/src/day/`):
 
-- **Until the first episode is done** Today opens with a short welcome: what Tradeoff teaches, that a day takes 15 to 20 minutes and the first ones less, that everything is saved on this device only, and the way to Import for somebody from another device.
+- **Until the first episode is done** Today opens with a short welcome: what Tradeoff teaches, that a day takes 15 to 20 minutes and the first ones less, how many episodes the course has and that it takes about eight to ten months, that everything is saved on this device only, and the way to Import for somebody from another device.
 - **Today** lists the parts of the day with their times, and one button starts it or goes on. The cards an episode will open are counted before it is done, so the time doesn't jump.
 - **After each answer** the day is worked out again from the log, so leaving, reloading or answering in another tab changes nothing. An answer is saved before Next, and a card answered in two tabs counts once, with its first answer.
 - **After a reload,** or a Defend that was left, the card answered last is there again with what its answer was worth, until Next. That is kept in this browser only.
