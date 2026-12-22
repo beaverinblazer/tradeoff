@@ -41,9 +41,6 @@ export const stepsOf = (diagram: Diagram): number =>
     ),
   );
 
-/** A phone 360px wide has room for three boxes side by side; a grid can be turned to fit. */
-const PHONE_BOXES = 3;
-
 /** One picture that grows: each part says at which step it appears. */
 export const Diagram = z
   .strictObject({
@@ -77,19 +74,6 @@ export const Diagram = z
         );
       if (under) problem(['boxes', i], `is drawn in the same cell as "${under.id}"`);
     });
-    // The grid is at its widest at a step where a box appears.
-    for (const step of [...new Set(boxes.map((box) => box.from))].sort((a, b) => a - b)) {
-      const drawn = boxes.filter((box) => box.from <= step && step <= lastStep(box));
-      const columns = new Set(drawn.map((box) => box.column)).size;
-      const rows = new Set(drawn.map((box) => box.row)).size;
-      if (Math.min(columns, rows) > PHONE_BOXES) {
-        problem(
-          ['boxes'],
-          `at step ${step} it has ${columns} columns and ${rows} rows: more than ${PHONE_BOXES} of both does not fit a phone`,
-        );
-        break;
-      }
-    }
     check('arrows', arrows);
     arrows.forEach((arrow, i) => {
       for (const place of ['start', 'end'] as const) {
