@@ -1,0 +1,48 @@
+{
+  "id": "feed-changed-meanwhile",
+  "card": "compare",
+  "decision": 40,
+  "cases": [
+    {
+      "domain": "documents",
+      "text": "A page shows what is new in the documents that you may read. The owners change all day long who may read what. The title of a document that you may no longer read must not be on your page."
+    },
+    {
+      "domain": "events",
+      "text": "A page shows concerts of the artists you follow, and those with the fewest tickets left are on top. On a Friday evening, the tickets that are left change every second."
+    }
+  ],
+  "choices": [
+    {
+      "id": "changes-after-posting",
+      "text": "What belongs on the page, or where, can change after it was posted"
+    },
+    {
+      "id": "few-with-very-many",
+      "text": "A few have so many followers that one post would be written for minutes"
+    },
+    {
+      "id": "not-meant-for-them",
+      "text": "A mistake would show somebody what isn’t meant for them"
+    },
+    {
+      "id": "crowd-on-friday",
+      "text": "The page is opened most when most is changing"
+    }
+  ],
+  "key": {
+    "answer": "changes-after-posting",
+    "why": "Rights are only the matter with the documents, and the crowd on Friday only with the concerts. In both, a page that was made beforehand would be wrong soon after. Nothing new has been posted, and still a title must go, or a concert must move up. A page that is put together when somebody opens it knows how things are at that moment.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "stream-feed-architecture",
+        "for": "Ranked feeds change all the time and can’t be made beforehand"
+      },
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

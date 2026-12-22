@@ -1,0 +1,40 @@
+{
+  "id": "feed-another-score-on-tuesday",
+  "card": "fork",
+  "decision": 40,
+  "domain": "events",
+  "text": "Six million fans follow artists, about twelve each. Their page shows the thirty best of some two hundred pieces of news, sorted by a score: how near, how soon, how rare. The pages are made beforehand and open at once. Every Tuesday and Friday the team tries another score. Then a program makes all the pages again, which takes 30 hours. At the busiest time, 1,500 fans a second open their page. For one artist’s news the database needs one read, and it can do 60,000 a second.",
+  "reasons": [
+    {
+      "id": "score-overtakes",
+      "text": "The order changes so often that pages made beforehand are soon wrong"
+    },
+    {
+      "id": "read-at-once",
+      "text": "Many fans come at the same time, and each page must be there at once"
+    },
+    {
+      "id": "some-are-stars",
+      "text": "A few artists surely have far more fans than all the others"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "score-overtakes",
+    "decidedBy": ["Every Tuesday and Friday", "takes 30 hours"],
+    "why": "Of the three and a half days until the next score, more than one goes by with old pages. And most of the six million aren’t opened in between. Can the database do it when a page is opened? 1,500 fans with twelve artists each are 18,000 reads a second, and it can do 60,000. So it can. The new score then counts from the first minute, and a bad one is gone as quickly.",
+    "cost": "Each opening is work: twelve reads and two hundred pieces of news to sort, while a fan waits.",
+    "whatFlips": "If the score stayed the same for a year, the pages could be made once, and opened with a single read.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "stream-feed-architecture",
+        "for": "Ranked feeds change all the time and can’t be made beforehand"
+      },
+      {
+        "source": "linkedin-followfeed",
+        "for": "Trying another ranking is much easier if the feed is made when it is opened"
+      }
+    ]
+  }
+}

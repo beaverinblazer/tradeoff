@@ -1,0 +1,41 @@
+{
+  "id": "feed-doors-at-eight",
+  "card": "price",
+  "decision": 40,
+  "domain": "events",
+  "text": "An app writes every post, with its text, into the lists of all who follow the organiser. So a list opens at once, however many organisers there are in it. On Friday at noon an organiser posts “Doors open at 8”. It should have been 7. Five minutes later the post is put right, and on the organiser’s own page it says 7. That evening, two hundred people miss the first band.",
+  "option": "A",
+  "choices": [
+    {
+      "id": "one-place",
+      "text": "That a post lies in one place, so that a correction reaches everybody"
+    },
+    {
+      "id": "soon-there",
+      "text": "That a new post reaches people soon after it was written"
+    },
+    {
+      "id": "many-organisers",
+      "text": "That somebody can follow a large number of organisers"
+    },
+    {
+      "id": "evening-crowd",
+      "text": "That the lists still open quickly when many people look at once"
+    }
+  ],
+  "key": {
+    "answer": "one-place",
+    "why": "The text was copied into thousands of lists, and the correction changed only the original. Whoever had it in the list still read 8. It helps to put only the number of the post into each list and to fetch the text on opening. Then a correction counts at once. But a post that is deleted still leaves its number everywhere, and the list has to be able to do without it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "twitter-timelines-2013",
+        "for": "Lists are kept only for people who came in the last thirty days, and posts of the largest accounts are added when a feed is opened"
+      },
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

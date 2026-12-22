@@ -1,0 +1,36 @@
+{
+  "id": "feed-the-staff-handbook",
+  "card": "fork",
+  "decision": 40,
+  "domain": "documents",
+  "text": "In a program for shared documents, everybody has a page that shows what has changed in their documents, the newest on top. It opens with the program, some thirty times a day. A person has about 400 documents, and most of these have five readers. But the staff handbook of the largest customer has 90,000. It changes about once a month. The program can write 5,000 lines a second into people’s pages. “The handbook needs a way of its own,” says a colleague. “It’s twenty thousand times as large as the others.”",
+  "reasons": [
+    {
+      "id": "seldom-so-harmless",
+      "text": "The large one changes so seldom that writing to all its readers hardly matters"
+    },
+    {
+      "id": "one-is-enormous",
+      "text": "One document has far more readers than all the others, so it must be treated apart"
+    },
+    {
+      "id": "four-hundred-each",
+      "text": "People have so many documents that only the newest changes should be looked up"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "seldom-so-harmless",
+    "decidedBy": ["some thirty times a day", "It changes about once a month"],
+    "why": "90,000 lines at 5,000 a second are 18 seconds, once a month. The others wait for 18 seconds then, and nobody will notice. A way of its own would be built, tested and looked after for that. And it would add one more read to each opening, thirty times a day for 90,000 people. To look up 400 documents each time would be far worse. A large number of readers is a trouble only together with many changes.",
+    "cost": "Eighteen seconds a month in which other changes come later.",
+    "whatFlips": "If the document with 90,000 readers were a list that changes every minute, the program would never be done with it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

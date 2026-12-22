@@ -1,0 +1,40 @@
+{
+  "id": "feed-come-back-in-spring",
+  "card": "fork",
+  "decision": 40,
+  "domain": "video",
+  "text": "On a video site, 80 million people follow channels, about sixty each. No channel has more than 20,000 followers. A new film goes at once into the list of everybody who follows the channel. The lists are kept in memory, for €40,000 a month. Nine million of the 80 have been there in the last four weeks, and they open their list six times a day. The others come back once or twice a year. To put a list together from sixty channels takes two seconds.",
+  "reasons": [
+    {
+      "id": "most-stay-away",
+      "text": "Most of the lists are kept for people who hardly ever come"
+    },
+    {
+      "id": "regulars-want-speed",
+      "text": "Those who come each day open their list often, and it must be there at once"
+    },
+    {
+      "id": "nobody-is-huge",
+      "text": "No channel is so large that a new film takes long to reach all"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "most-stay-away",
+    "decidedBy": ["Nine million of the 80", "The others come back once or twice a year"],
+    "why": "For the nine million the lists are worth it: nobody wants to wait two seconds six times a day. For the other 71 million they are filled day after day and thrown away unread, and that is nearly nine tenths of the €40,000. So keep no list for them. Whoever comes back in spring waits two seconds once, and from then on has a list again. That no channel is huge is true, but size isn’t the trouble here.",
+    "cost": "Two ways to a list, and somebody who comes back waits two seconds the first time.",
+    "whatFlips": "If nearly all of the 80 million looked each week, there would be nobody to leave out.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "twitter-timelines-2013",
+        "for": "Lists are kept only for people who came in the last thirty days, and posts of the largest accounts are added when a feed is opened"
+      },
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

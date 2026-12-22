@@ -1,0 +1,36 @@
+{
+  "id": "feed-ninety-thousand-builds",
+  "card": "fork",
+  "decision": 40,
+  "domain": "platform",
+  "text": "In a company, 400 programmers follow the programs they work with, about thirty each. All 300 programs together report 90,000 messages a day, and each program has forty followers. Most programmers look at their list once in the morning, at the newest fifty, and it takes 300 milliseconds until it is there. The team would like to have it ready in 20. “It just feels better,” they say, and all who have tried it agree.",
+  "reasons": [
+    {
+      "id": "filled-not-read",
+      "text": "The lists would be filled thousands of times for each time somebody looks"
+    },
+    {
+      "id": "same-people-daily",
+      "text": "The same 400 people look every day, so it is known what they will want"
+    },
+    {
+      "id": "no-large-one",
+      "text": "No program has more than forty followers, so a message is written quickly"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "filled-not-read",
+    "decidedBy": ["90,000 messages a day", "look at their list once in the morning"],
+    "why": "90,000 messages for forty followers each are 3.6 million writes a day. They’d save about 400 openings, a quarter of a second each: less than two minutes, for the whole company. To be ready feels better, and it isn’t worth that. It is true that a single message would be written quickly. There are just so many of them, and hardly anybody looks.",
+    "cost": "Each morning, everybody waits 300 milliseconds for their list.",
+    "whatFlips": "If the list were open all day and asked for news every few seconds, it would be read more often than it is written to.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

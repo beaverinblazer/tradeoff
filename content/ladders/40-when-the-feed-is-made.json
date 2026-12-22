@@ -1,0 +1,48 @@
+{
+  "decision": 40,
+  "setting": "A page in our app with new dishes from the restaurants that a customer follows.",
+  "steps": [
+    {
+      "change": "People open the page every day. A restaurant posts about once a week. The newest is on top, and no restaurant has more than a few thousand followers.",
+      "best": "A",
+      "why": "The page is read far more often than anything new is written to it. So do the work once, when a dish is posted, and each opening is one quick read. A few thousand writes are done in a moment.",
+      "youPay": "One post becomes thousands of writes, also for people who never look."
+    },
+    {
+      "change": "A chain with three million followers joins, and it posts several times a day.",
+      "best": "C",
+      "why": "One post of the chain would be three million writes, and everybody else’s posts would wait behind them. So the chain’s posts are kept in one place. When somebody opens the page, they are put together with the prepared list. For all the small restaurants nothing changes.",
+      "youPay": "Two ways of doing it, joined at every opening."
+    },
+    {
+      "change": "The newest is no longer on top. A score decides what comes first, and the team changes it every week.",
+      "best": "B",
+      "why": "A prepared list holds yesterday’s order. After each change, millions of lists would have to be made again, and most of them wouldn’t be opened before the next change. If the page is put together when it’s opened, the new score counts at once, for everybody.",
+      "youPay": "Every opening is work, and must still be fast."
+    },
+    {
+      "change": "The experiment is over: people want to see the newest on top again. The chain is still there.",
+      "best": "C",
+      "why": "The order is simple and stays the same, so a prepared list is right for longer than a week. That pays again for all the small restaurants. The chain is as large as before, so its posts are still added when the page is opened.",
+      "youPay": "Two ways of doing it, joined at every opening."
+    }
+  ],
+  "sources": [
+    {
+      "source": "feeding-frenzy",
+      "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+    },
+    {
+      "source": "twitter-timelines-2013",
+      "for": "Posts of the largest accounts are added when a feed is opened"
+    },
+    {
+      "source": "stream-feed-architecture",
+      "for": "Ranked feeds change all the time and can’t be made beforehand"
+    },
+    {
+      "source": "linkedin-followfeed",
+      "for": "Trying another ranking is much easier if the feed is made when it is opened"
+    }
+  ]
+}
