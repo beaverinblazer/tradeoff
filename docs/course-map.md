@@ -3,7 +3,7 @@
 The course teaches complete system design in **82 decisions** over 18 units, with **118 concept
 notes with practice** for topics that have no fork of their own, or one too small for a decision. Unit
 19 mixes them, and a closing unit teaches five more that nobody mentions before the final test. This
-page fixes the list: ladders, scenarios and the story build on it.
+page fixes the list: the [ladders](ladders/README.md), scenarios and the story build on it.
 
 - **The basics come first.** Units 1–9 hold 43 decisions and are useful on their own: with them
   you can follow and question the design of an ordinary system.
@@ -2154,6 +2154,7 @@ and answer keys must find a source for each one they use.
 ## The control decisions in detail
 
 Taught only in the closing unit. They are here so that nothing before it teaches them by accident.
+Their ladders are in a [file of their own](ladders/controls.md).
 
 ### 93. What do we store for the time of a future event?
 

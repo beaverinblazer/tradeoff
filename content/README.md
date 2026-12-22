@@ -23,6 +23,8 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 
 ## What to know when writing
 
+- **Ladders** start from their outline in `docs/ladders/`, which says what each step rests on and which
+  steps still need a source.
 - **References.** Whatever an item names must exist, so write the sources first, then the
   decisions. `confusedWith` can name a decision only once its file is there.
 - **Sources.** A decision, ladder, note or scenario cites at least one paper, documentation page,

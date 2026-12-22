@@ -46,12 +46,13 @@ The unit of learning is a **decision**: a fork that comes up again and again in 
 
 | Step | What changes | Best choice | What you pay |
 | --- | --- | --- | --- |
-| 1 | One consumer; the kitchen must react within a second | Direct call (HTTP or gRPC) | If the kitchen service is down, the order fails |
-| 2 | Three consumers: kitchen, couriers, notifications | A queue or pub/sub | A broker to run; delivery is no longer instant |
-| 3 | Analytics must replay last week's orders | An event log, such as Kafka | Partitions, retention and its running cost |
-| 4 | 50 orders a day and two engineers | Back to a direct call, or a database table used as a queue | Revisit when volume grows |
+| 1 | The customer waits on the screen for the kitchen's yes or no | Direct call (HTTP or gRPC) | If the kitchen service is down, the order fails |
+| 2 | Nobody waits any more: three other services only need to know | A queue or pub/sub | A broker to run; the news is a little late |
+| 3 | Analysts want to read last month's orders again | An event log, such as Kafka | Partitions, retention and its running cost |
+| 4 | An order may never be saved without being announced | A database table as an outbox, feeding the log | A table to empty; receivers still see repeats |
+| 5 | The next message is a question, and the customer waits for the answer | Back to a direct call | If the other side is down, so are we |
 
-Kafka matters only at the step where it wins and the step where it loses.
+Kafka matters only where it wins and where it loses. The outlines of all the ladders are in [`docs/ladders/`](ladders/README.md).
 
 **A decision page** shows the options as columns and the dimensions as rows: ordering, replay, fan-out, throughput, latency, consistency, cost, operating effort and team skill. It also says what each option costs, which constraints flip the choice, and gives the reviewer's lens: questions to ask, warning signs, and what a strong answer sounds like.
 
