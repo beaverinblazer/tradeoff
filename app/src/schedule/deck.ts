@@ -18,7 +18,7 @@ export interface Content {
   notes: readonly Pick<Note, 'id' | 'decisions'>[];
   scenarios: readonly CardOf<Scenario>[];
   episodes: readonly Pick<Episode, 'id' | 'unit' | 'place' | 'ladder' | 'notes'>[];
-  sessions: readonly Pick<Session, 'number' | 'kind' | 'after'>[];
+  sessions: readonly Pick<Session, 'number' | 'kind' | 'after' | 'decisions'>[];
 }
 
 /** A scenario without its text and key. */
@@ -34,7 +34,7 @@ export interface PracticeCard {
 
 export interface Topic {
   id: TopicId;
-  /** The episodes that must be done before it is practised. */
+  /** The episodes that teach it, in course order: a decision needs all of them, a note any one. */
   taughtBy: readonly string[];
   /** Its practice, messy cases included. */
   cards: readonly PracticeCard[];
@@ -45,6 +45,8 @@ export interface PlannedSession {
   number: number;
   /** The episode it follows; none for the mock review of week 0. */
   after: string | undefined;
+  /** That episode, and those that teach the decisions it can find weak. */
+  needs: readonly string[];
   /** A mock review: offered beside the day, and never in it. */
   isExtra: boolean;
   seconds: number;
@@ -126,9 +128,7 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
                     note.decisions.every((number) => controls.has(number)),
                 ),
               )
-              .filter((episode) => episode.notes.includes(note.id))
-              // The first episode that shows a note teaches all of it.
-              .slice(0, 1),
+              .filter((episode) => episode.notes.includes(note.id)),
           ),
         ] as const,
     ),
@@ -143,7 +143,8 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
     .filter((topic) => topic.cards.length > 0 && topic.taughtBy.length > 0);
 
   const place = new Map(ordered.map((episode, i) => [episode.id, i]));
-  const opens = ({ taughtBy }: Topic) => place.get(taughtBy.at(-1) ?? '') ?? 0;
+  const opens = ({ id, taughtBy }: Topic) =>
+    place.get(taughtBy.at(typeof id === 'string' ? 0 : -1) ?? '') ?? 0;
   const isMock = ({ kind }: Content['sessions'][number]) => kind === 'mock-review';
   const follows = ({ after }: Content['sessions'][number]) => place.get(after ?? '') ?? -1;
   return {
@@ -155,6 +156,10 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
       .map((session) => ({
         number: session.number,
         after: session.after,
+        needs: [
+          ...(session.after === undefined ? [] : [session.after]),
+          ...session.decisions.flatMap((number) => taughtBy.get(number) ?? []),
+        ],
         isExtra: isMock(session),
         seconds: SESSION_SECONDS[session.kind],
       })),

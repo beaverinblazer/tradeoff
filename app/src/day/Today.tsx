@@ -107,7 +107,11 @@ function howMuch({ id, done, left, again, secondsLeft }: DayPart): string {
   const time = aboutMinutes(secondsLeft);
   if (isOne) return time;
   const cards = done === 0 ? counted(left, 'card') : `${done} of ${done + left} done`;
-  return [cards, ...(again > 0 ? [`${again} once more`] : []), time].join(', ');
+  return [
+    ...(done + left > 0 ? [cards] : []),
+    ...(again > 0 ? [`${again} once more`] : []),
+    time,
+  ].join(', ');
 }
 
 const doneIn = ({ id, title, done }: DayPart): string => {

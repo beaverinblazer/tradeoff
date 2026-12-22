@@ -61,6 +61,11 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
   explained (a scenario with its key, a ladder's steps, a story, a session's case), since they can be
   about its own people. An AI session's `persona` speaks to the AI, so there "you" may have a title.
 
+- **What is online stays.** A learner's progress names scenarios, episodes and notes by id, decisions and
+  sessions by number. So nothing listed in `tools/content/live-ids.json` is removed, renamed or made to stand
+  for something else (another kind of card, another decision, a test's question as practice). Text, keys and an
+  episode's place may change. To replace a card, rewrite it under its id, or add a new one beside it.
+
 - **Give-aways** have [their own part](#wording-that-gives-the-answer-away) below.
 
 Not checked: whether the course is complete.

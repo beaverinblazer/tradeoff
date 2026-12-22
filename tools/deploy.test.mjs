@@ -58,6 +58,7 @@ git('-C', clone, 'worktree', 'add', worktree, 'main');
 
 const head = () =>
   execFileSync('git', ['-C', worktree, 'rev-parse', 'HEAD'], { encoding: 'utf8' }).trim();
+const IDS = 'exec node tools/live-ids.ts --check';
 const CHECK = 'tradeoff check';
 const BUILD = '--filter @tradeoff/app build';
 const SITE_CHECK = 'exec node tools/check-site.mjs';
@@ -90,7 +91,7 @@ test("deploy from a worktree reads the clone's .env, checks, builds, publishes a
   const run = deploy();
   assert.equal(run.status, 0, run.stderr);
   assert.deepEqual(calls(), [
-    ...blind([CHECK, BUILD, SITE_CHECK]),
+    ...blind([IDS, CHECK, BUILD, SITE_CHECK]),
     `${PUBLISH} [fake-token fake-account]`,
     ...blind([asked()]),
   ]);
@@ -108,7 +109,7 @@ test('deploy hides a token the caller had exported from the checks, the build an
   const run = deploy({ env: { CLOUDFLARE_API_TOKEN: 'caller-token' } });
   assert.equal(run.status, 0, run.stderr);
   const blindTo = calls().filter((line) => !line.startsWith('exec wrangler'));
-  assert.deepEqual(blindTo, blind([CHECK, BUILD, SITE_CHECK, asked()]));
+  assert.deepEqual(blindTo, blind([IDS, CHECK, BUILD, SITE_CHECK, asked()]));
 });
 
 test('deploy sends nothing when the checks fail', () => {
@@ -116,28 +117,36 @@ test('deploy sends nothing when the checks fail', () => {
   const run = deploy(failOn('check'));
   assert.equal(run.status, 1);
   assert.match(run.stderr, /checks failed/);
-  assert.deepEqual(calls(), blind([CHECK]));
+  assert.deepEqual(calls(), blind([IDS, CHECK]));
+});
+
+test('deploy sends nothing when an id is not in the list of those that are online', () => {
+  writeEnv();
+  const run = deploy(failOn(IDS));
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /list of ids is not up to date/);
+  assert.deepEqual(calls(), blind([IDS]));
 });
 
 test('deploy publishes nothing when the build fails', () => {
   writeEnv();
   const run = deploy(failOn(BUILD));
   assert.equal(run.status, 1);
-  assert.deepEqual(calls(), blind([CHECK, BUILD]));
+  assert.deepEqual(calls(), blind([IDS, CHECK, BUILD]));
 });
 
 test('deploy publishes nothing when the site check refuses the build', () => {
   writeEnv();
   const run = deploy(failOn(SITE_CHECK));
   assert.equal(run.status, 1);
-  assert.deepEqual(calls(), blind([CHECK, BUILD, SITE_CHECK]));
+  assert.deepEqual(calls(), blind([IDS, CHECK, BUILD, SITE_CHECK]));
 });
 
 test('a failed upload fails the deploy, without asking the live site', () => {
   writeEnv();
   const run = deploy(failOn(PUBLISH));
   assert.equal(run.status, 1);
-  assert.equal(calls().length, 4);
+  assert.equal(calls().length, 5);
 });
 
 test('deploy waits and asks again until the live site serves the new version', () => {
@@ -145,7 +154,7 @@ test('deploy waits and asks again until the live site serves the new version', (
   const run = deploy({ env: { LIVE_FROM: '3' } });
   assert.equal(run.status, 0, run.stderr);
   const wait = 'sleep 6';
-  assert.deepEqual(calls().slice(4), blind([asked(), wait, asked(), wait, asked()]));
+  assert.deepEqual(calls().slice(5), blind([asked(), wait, asked(), wait, asked()]));
 });
 
 test('deploy fails loudly after ten tries when the live site never serves the new version', () => {
@@ -161,7 +170,7 @@ test('a dry run needs no .env, checks and builds, shows the commit and the files
   rmSync(join(clone, '.env'), { force: true });
   const run = deploy({ args: ['--dry-run'] });
   assert.equal(run.status, 0, run.stderr);
-  assert.deepEqual(calls(), blind([CHECK, BUILD, SITE_CHECK]));
+  assert.deepEqual(calls(), blind([IDS, CHECK, BUILD, SITE_CHECK]));
   assert.ok(run.stdout.includes(`commit: ${head()} the joined commit\n`), run.stdout);
   assert.match(run.stdout, /files:\n {2}assets\/a\.js\n {2}index\.html\n {2}version\.txt\n/);
   assert.match(run.stdout, /nothing sent/);
@@ -243,7 +252,7 @@ for (const [change, during, refusal] of [
     spawnSync('git', ['-C', worktree, 'branch', '-D', 'elsewhere']);
     assert.equal(run.status, 1);
     assert.match(run.stderr, refusal);
-    assert.deepEqual(calls(), blind([CHECK, BUILD, SITE_CHECK]));
+    assert.deepEqual(calls(), blind([IDS, CHECK, BUILD, SITE_CHECK]));
   });
 }
 

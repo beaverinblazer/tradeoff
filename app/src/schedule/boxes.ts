@@ -47,12 +47,28 @@ function answered(place: Place, answer: Answer): Place {
   };
 }
 
-/** The day a topic opened for practice, and the instant: once its last episode was done. */
-function opened(topic: Topic, done: ReadonlyMap<string, { at: string; day: LocalDay }>) {
-  const episodes = topic.taughtBy.map((id) => done.get(id));
-  return episodes.reduce((last, one) =>
-    last && one ? (one.at > last.at ? one : last) : undefined,
-  );
+type Done = ReadonlyMap<string, { at: string; day: LocalDay }>;
+
+/**
+ * When a topic opened for practice, the day and the instant: a note with the first episode that shows
+ * it, a decision with the last one that teaches it.
+ *
+ * Episodes are done in course order, so one done behind the `next` one means that the course has grown
+ * since. A decision taught there is practised at once: what is new about it may be weeks away.
+ */
+function opened(
+  { id, taughtBy }: Topic,
+  done: Done,
+  place: ReadonlyMap<string, number>,
+  next: number,
+) {
+  const had = taughtBy.filter((one) => done.has(one));
+  const isOpen =
+    typeof id === 'string' ||
+    had.length === taughtBy.length ||
+    had.some((one) => (place.get(one) ?? 0) > next);
+  const times = inOrder(had.flatMap((one) => done.get(one) ?? []));
+  return isOpen ? times.at(typeof id === 'string' ? 0 : -1) : undefined;
 }
 
 /** Each episode's first time. */
@@ -82,11 +98,15 @@ export function placesOf(deck: Deck, history: History): Map<TopicId, Place> {
     for (const topic of found) addTo(weak, topic, { at, day });
   }
 
+  const place = new Map(deck.episodes.map(({ id }, i) => [id, i]));
+  const next = deck.episodes.findIndex(({ id }) => !done.has(id));
+
   const places = new Map<TopicId, Place>();
   for (const topic of deck.topics) {
     const own = inOrder(answers.get(topic.id) ?? []);
-    // A later version of the course may add an episode to a topic already in practice.
-    const open = opened(topic, done) ?? own[0];
+    // A later version of the course may add an episode to a topic already in practice: that neither
+    // closes it, nor, once it is done, starts it again.
+    const [open] = inOrder([opened(topic, done, place, next), own[0]].flatMap((one) => one ?? []));
     if (!open) continue;
     const events = inOrder<Answer | { at: string; day: LocalDay }>([
       ...own,

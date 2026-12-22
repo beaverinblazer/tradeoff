@@ -215,6 +215,49 @@ describe('the count of the cards', () => {
   });
 });
 
+describe('the count of reviews when a decision also has a messy case or a Defend', () => {
+  /** 13 is mastered and due, and a note is due with it. */
+  const due = () => {
+    let history = begun();
+    for (const [i, on] of [2, 3, 6, 13].entries()) {
+      history = recordAnswer(history, answer({ scenario: `fixture-price-${i}` }), at(on));
+    }
+    return history;
+  };
+  const DAY = 31;
+  const whole = (history: History) => {
+    const reviews = part(history, at(DAY), 'reviews');
+    return { all: (reviews?.done ?? 0) + (reviews?.left ?? 0), again: reviews?.again ?? 0 };
+  };
+  const messy = answer({ card: 'messy', scenario: 'fixture-messy' });
+
+  it('stays when the messy case is wrong: its decision comes once more', () => {
+    const before = whole(due());
+    const after = recordAnswer(due(), { ...messy, result: 'wrong' }, at(DAY));
+    expect(whole(after)).toEqual({ ...before, again: 1 });
+    const again = recordAnswer(after, answer({ scenario: 'fixture-shift' }), at(DAY, 10));
+    expect(whole(again)).toEqual(before);
+  });
+
+  it('stays when a Defend is wrong, after the messy case or after a review', () => {
+    const defend = answer({ card: 'defend', result: 'wrong' });
+    for (const first of [messy, answer({ scenario: 'fixture-shift' })]) {
+      const right = recordAnswer(due(), first, at(DAY));
+      const lost = recordAnswer(right, { ...defend, scenario: first.scenario }, at(DAY, 10));
+      expect(whole(lost).again).toBe(1);
+      expect(whole(lost).all).toBe(whole(right).all);
+    }
+  });
+
+  it('has its part of the day also when nothing is left but what comes once more', () => {
+    const only = { ...content, scenarios: content.scenarios.filter((one) => one.card !== 'note') };
+    const lost = recordAnswer(due(), { ...messy, result: 'wrong' }, at(DAY));
+    const { parts, next } = dayOf(only, deckOf(only), lost, at(DAY, 10));
+    expect(next).toMatchObject({ part: 'reviews', isAgain: true });
+    expect(parts.find(({ id }) => id === 'reviews')).toMatchObject({ done: 0, left: 0, again: 1 });
+  });
+});
+
 describe('one more episode', () => {
   const ask = (episode: string, on = 5) => ({ day: `2026-12-0${on}`, episode });
   /** An episode is done at that hour of the 5th, and so are all the cards after it. */

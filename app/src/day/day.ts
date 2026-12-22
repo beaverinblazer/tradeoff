@@ -132,12 +132,16 @@ export function dayOf(
 
   const cards = (id: DayPart['id'], title: string, left: readonly PlannedCard[]): DayPart => {
     const given = answers.filter((answer) => partOf(answer) === id);
-    const flags = onceMore(id, [...given, ...left]);
-    const cardsLeft = flags.slice(given.length);
+    // A messy case was its decision's review of today, so another review of it comes once more.
+    const before = answers.filter(
+      (answer) => partOf(answer) === id || (id === 'reviews' && partOf(answer) === 'messy'),
+    );
+    const flags = onceMore(id, [...before, ...left]);
+    const cardsLeft = flags.slice(before.length);
     return {
       id,
       title,
-      done: flags.slice(0, given.length).filter((isAgain) => !isAgain).length,
+      done: before.filter((answer, i) => partOf(answer) === id && flags[i] === false).length,
       left: cardsLeft.filter((isAgain) => !isAgain).length,
       again: cardsLeft.filter((isAgain) => isAgain).length,
       secondsDone: secondsOf(given),
@@ -181,7 +185,7 @@ export function dayOf(
     ...episodes.map(({ id }) => episodePart(episodeOf(id), true)),
     ...(episode ? [episodePart(episode, false)] : []),
     cards('new', 'New decisions', fresh),
-  ].filter((part) => part.done + part.left > 0);
+  ].filter((part) => part.done + part.left + part.again > 0);
 
   const isAgain = (part: DayPart['id'], card: PlannedCard): boolean => {
     if (part === 'reviews') {

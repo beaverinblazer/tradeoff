@@ -61,6 +61,9 @@ if [ -z "$dry" ]; then
   done
 fi
 
+# What goes online stays: a learner's progress names it. So the list has it before it is there.
+pnpm exec node tools/live-ids.ts --check || fail "the list of ids is not up to date, nothing sent"
+
 ./tradeoff check || fail "the checks failed, nothing sent"
 
 # The build and its check come after, so what is published is the build of this commit. The commit

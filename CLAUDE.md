@@ -42,6 +42,7 @@ in one go, so everything ships finished: content, tests, docs.
   into the app. Nothing depends on one vendor or on custom assistants.
 - No personal data in the repository, in content or in logs: no learner progress, no names.
 - Content is data validated by the content check. Nothing ships that fails it.
+- An id that is online (`tools/content/live-ids.json`) stays, and stays what it was: learners' progress names it.
 - Once tooling exists, every command runs through mise: `./tradeoff <task>`, or
   `./tradeoff exec <command>` for a one-off. A script worth running twice becomes a task.
 
@@ -92,7 +93,7 @@ in one go, so everything ships finished: content, tests, docs.
   `./tradeoff check`, pushes onto `main` (`git push origin HEAD:main`; a rejected push means merge
   again; never force), comments and closes the issue. No pull requests unless the owner asks.
 - **Deploying**: the site changes only when the coordinator runs `./tradeoff deploy` in the clone,
-  on the owner's word. A bad release is undone by reverting it on `main` and deploying again, never by
+  on the owner's word, after `./tradeoff live-ids` and a commit of its list. A bad release is undone by reverting it on `main` and deploying again, never by
   a rollback in Cloudflare (README, "Undoing a bad release").
 - **Cleaning up**: once an issue is on `main`, the coordinator archives its sessions and deletes
   their merged branches, after checking that nothing in them is uncommitted or missing from `main`.

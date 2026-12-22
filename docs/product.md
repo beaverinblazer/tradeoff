@@ -243,9 +243,10 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 
 - **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. There is one session a day, unless the learner goes on after the day is done, and the final test waits for the last one.
 - **It can be put off.** “Not now” lets the next episode come at once. The session stays in the list of AI sessions and comes up again after a week. What was put off is kept in this browser, apart from the log.
-- **A mock review takes no place.** It is offered from the day after its episode, on a day without another AI session, for as long as the learner doesn't answer; “Not now” is quiet for a week. Only the last one they have come to is offered, and the ones before it stay in the list. Nothing waits for it: not the next episode, not the final test, not the closing unit.
+- **A mock review takes no place.** It is offered from the day after its episode, on a day without another AI session, for as long as the learner doesn't answer; “Not now” is quiet for a week. Only the one they came to last is offered, and the ones before it stay in the list. Nothing waits for it: not the next episode, not the final test, not the closing unit.
 - **The mock review of week 0** is offered from the day after the first episode, for a week from that episode, like the first test, and only until another AI session is done. An episode or a few teach little of what it scores; after a week the course has taught estimating, comparing options and questioning a design, and an AI session has practised just that with a grade. It is offered once: “Not now” lasts longer than its week. It stays in the list, as practice.
 - **It can be done again** from the list, as often as the learner wants.
+- **It can come late**, when its unit was written after the learner was there. Then it takes an episode's place only after a week without any session, so that several don't pile up; all of them are in the list. It also waits for any decision it is about that is still ahead.
 
 **From a card:**
 

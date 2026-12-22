@@ -51,12 +51,13 @@ export const episode = (id: string, place: number, teaches?: TopicId, unit = 1) 
   ladder: typeof teaches === 'number' ? { decision: teaches, steps: [1] } : undefined,
 });
 
-/** An AI session after an episode, or a mock review; without an episode it opens the course. */
+/** An AI session after an episode, or a mock review, about some decisions; without an episode it opens the course. */
 export const session = (
   number: number,
   after: string | undefined,
   kind: SessionKind = 'boss-fight',
-) => ({ number, after, kind });
+  decisions: number[] = [],
+) => ({ number, after, kind, decisions });
 
 /** A course of three units, the last one the closing unit. */
 export const deckWith = ({ course, ...content }: Partial<Content>): Deck =>
