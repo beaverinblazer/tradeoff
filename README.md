@@ -116,8 +116,9 @@ version made from the contents of every file, and the list of the files with a h
   it changed. A download that stops goes on the next time; until it is whole the old version stays.
 - **When it takes over.** As soon as it is whole, for every page opened after that, so nothing can hold it
   up: no open tab, no broken page. A tab that is open keeps running what it has loaded, and goes over when
-  the learner moves to another screen (`app/src/offline/updates.ts`): never on a card or in an episode,
-  between the day and a session, or with something unsaved.
+  the learner moves to another screen (`app/src/offline/updates.ts`): never on a card, in an episode or
+  in a test, between the day and a session, or with something unsaved. A new screen has to be listed there
+  as one that may be interrupted or not: without it the types don't pass.
 - **How it is found.** The browser asks for `sw.js` when a page opens; an open app asks too, after loading,
   every hour while it is on the screen, when it is looked at again after an hour and when it is back online. So a learner who opens
   the app after a deploy starts on the old version, and has the new one some seconds later, at the next

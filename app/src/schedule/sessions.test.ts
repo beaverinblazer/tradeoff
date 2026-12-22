@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from './days.ts';
 import { Learner, decision, deckWith, episode, forks, later, session } from './fixture.ts';
-import { EPISODE_SECONDS, MOCK_REVIEW_SECONDS, PUT_OFF_DAYS, SESSION_SECONDS } from './rules.ts';
+import { EPISODE_SECONDS, PUT_OFF_DAYS, SESSION_SECONDS } from './rules.ts';
 import { waitingSessions } from './sessions.ts';
 
 const DAY = '2026-12-22';
@@ -95,15 +95,25 @@ describe('the AI session that is due', () => {
     expect(one.pastesCode().plan.episode).toBe('three');
   });
 
-  it('counts in the day’s time, a mock review with twice as much', () => {
-    const start = deckWith({
-      episodes,
-      sessions: [session(5, undefined, 'mock-review'), session(10, 'one')],
-    });
-    const one = new Learner(start, DAY);
-    expect(one.plan.seconds).toBe(MOCK_REVIEW_SECONDS + EPISODE_SECONDS);
-    one.doesSession().does('one').on(day(1));
-    expect(one.plan.seconds).toBe(SESSION_SECONDS);
+  it('counts in the day’s time with its own length', () => {
+    for (const [kind, minutes] of [
+      ['boss-fight', 15],
+      ['your-design', 15],
+      ['teach-back', 10],
+      ['challenge-drill', 10],
+      ['field-mission', 10],
+    ] as const) {
+      const start = deckWith({ episodes, sessions: [session(10, 'one', kind)] });
+      const one = new Learner(start, DAY).does('one').on(day(1));
+      expect(one.plan.session, kind).toBe(10);
+      expect(one.plan.seconds, kind).toBe(minutes * 60);
+    }
+  });
+
+  it('a mock review counts beside its day’s episode', () => {
+    const start = deckWith({ episodes, sessions: [session(5, undefined, 'mock-review')] });
+    const { plan } = new Learner(start, DAY);
+    expect(plan.seconds).toBe(SESSION_SECONDS['mock-review'] + EPISODE_SECONDS);
   });
 });
 

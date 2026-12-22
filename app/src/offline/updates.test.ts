@@ -91,6 +91,8 @@ describe('where a new version may take over', () => {
     ['defend', 'day'],
     ['day', 'session'],
     ['session', 'day'],
+    ['day', 'test'],
+    ['test', 'day'],
     ['backup', 'today'],
   ] as const)('never between %s and %s, where something is in the middle', (from, to) => {
     expect(isBetween(from, to)).toBe(false);

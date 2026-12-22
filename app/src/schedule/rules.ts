@@ -1,5 +1,5 @@
 // Every number the scheduler uses, in one place.
-import type { CardKind } from '@tradeoff/content/schema';
+import type { CardKind, SessionKind } from '@tradeoff/content/schema';
 
 /** Days until the next review, by box. Box 0 is due the same day. */
 export const INTERVAL_DAYS = [0, 1, 3, 7, 16, 35, 75, 150] as const;
@@ -30,9 +30,15 @@ export const SECONDS: Record<AnswerKind, number> = {
 export const REVIEW_SECONDS = 9 * 60;
 export const NEW_SECONDS = 3 * 60;
 export const EPISODE_SECONDS = 6 * 60;
-/** An AI session, which takes the episode's place, and a mock review at a checkpoint. */
-export const SESSION_SECONDS = 15 * 60;
-export const MOCK_REVIEW_SECONDS = 30 * 60;
+/** About how long each kind of AI session takes, from opening the chat to the code. */
+export const SESSION_SECONDS: Record<SessionKind, number> = {
+  'boss-fight': 15 * 60,
+  'your-design': 15 * 60,
+  'teach-back': 10 * 60,
+  'challenge-drill': 10 * 60,
+  'field-mission': 10 * 60,
+  'mock-review': 30 * 60,
+};
 /** A session put off does not take an episode's place again for so many days. */
 export const PUT_OFF_DAYS = 7;
 /** After the course: reviews and the messy case together. */

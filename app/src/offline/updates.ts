@@ -21,13 +21,23 @@ async function nextVersion(): Promise<string | undefined> {
   return versionIn(new DOMParser().parseFromString(await response.text(), 'text/html'));
 }
 
-/** Screens with something in the middle: a card, an episode, a chat's result, a file. */
-const BUSY: ReadonlySet<Route> = new Set(['day', 'session', 'defend', 'backup']);
+/** Screens with something in the middle: a card, an episode, a test, a chat's result, a file. */
+const IS_BUSY: Record<Route, boolean> = {
+  today: false,
+  day: true,
+  session: true,
+  sessions: false,
+  defend: true,
+  test: true,
+  decisions: false,
+  progress: false,
+  backup: true,
+};
 
 /** Whether nothing is cut short by a new version between these two screens. */
 export function isBetween(from: Route, to: Route): boolean {
   // An import may still be running when the learner leaves its screen.
-  return from !== 'backup' && !(BUSY.has(from) && BUSY.has(to));
+  return from !== 'backup' && !(IS_BUSY[from] && IS_BUSY[to]);
 }
 
 /** Once for each version: if the reload does not bring it, another would not either. */

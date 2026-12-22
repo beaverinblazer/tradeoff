@@ -9,7 +9,7 @@ import type {
   Session,
 } from '@tradeoff/content/schema';
 import type { TopicId } from './history.ts';
-import { MOCK_REVIEW_SECONDS, SESSION_SECONDS } from './rules.ts';
+import { SESSION_SECONDS } from './rules.ts';
 
 /** The content the scheduler reads; the app's own content fits as it is. */
 export interface Content {
@@ -156,7 +156,7 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
         number: session.number,
         after: session.after,
         isExtra: isMock(session),
-        seconds: isMock(session) ? MOCK_REVIEW_SECONDS : SESSION_SECONDS,
+        seconds: SESSION_SECONDS[session.kind],
       })),
     controls,
     finalTest: course.tests.final,
