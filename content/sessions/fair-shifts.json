@@ -1,0 +1,63 @@
+{
+  "id": "fair-shifts",
+  "number": 35,
+  "kind": "boss-fight",
+  "title": "Fair shifts",
+  "version": 1,
+  "unit": 16,
+  "after": "who-can-read-the-bank-details",
+  "decisions": [
+    33,
+    65,
+    66
+  ],
+  "persona": "You are an experienced engineer in a food delivery company, and you have designed the new way to give out shifts. You mean well: until now, those who knew a planner got the best evenings, and you hated that. You are proud that it now goes by numbers. When something sounds bad, you say “but it’s the same for everybody”.",
+  "case": "In the new design, a program gives out the couriers’ shifts. Each courier gets a number from 1 to 100, every night. Whoever has a high number chooses first, and those under 30 get no shift that week. It starts on Monday, in three EU countries, for 40,000 couriers.\nFacts, if I ask:\n- What the number is made of: how quickly somebody rode, from the routes of their deliveries.\n- If I ask where the routes come from, or what couriers were told about them: “We keep your routes for a month, to settle complaints.” That stands in the app. Nobody has told them anything new. “But they are our routes.”\n- If I ask who decides: “A person does, always. The program only suggests.” If I ask how that looks: two people in the office confirm the list, about 300 couriers an hour each. They see a name and the number.\n- If I ask how often they have said no in the trial: never, in 9,000 cases. “That’s how good it is.”\n- What it means to get no shift: a week without pay. About 1,200 couriers a week.\n- If I ask how long things are kept: from now on all routes and all numbers, for ever. “Just in case. Storage costs nothing.” If I ask what case: none so far. Complaints come within 14 days.\n- If I ask what a courier can do about it: write to support, who see the number too.\n- The program itself is fast and was well tested. It adds up correctly, and couriers’ data can be read only by those who need it.",
+  "hiddenFlaws": [
+    "The routes were kept to settle complaints, and couriers were told so. Now they decide who earns something. That is another use, one with harm in it, and asking wouldn’t help: whoever lives on the shifts can’t freely say no. The shifts need something else to go by, such as turns, or what couriers wish.",
+    "The person who decides is only there by name. At 300 an hour they have twelve seconds, see nothing but the number, and have never said no in 9,000 cases. So the program takes a week’s pay from 1,200 people. Somebody with time, the facts and the power to say no would have to look, or nobody loses all shifts because of a number.",
+    "All routes and numbers are kept for ever, for no case that anybody can name. Complaints come within 14 days. What lies there can be used against couriers by whoever has the next idea, just as it happened with the shifts."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says what one of them does to a courier",
+        "Finds all three, and says which must be settled before Monday"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Is that allowed?”",
+        "Asks for one fact, such as what the number is made of",
+        "Asks what couriers were told, or what the person who confirms sees and how often they say no",
+        "Asks for two of these, and works out what one of them means, such as twelve seconds a case"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against programs as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one part what fits here, and why another way would not",
+        "Does that for two parts, with what each costs and what would change it"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

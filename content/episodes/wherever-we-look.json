@@ -1,0 +1,30 @@
+{
+  "id": "wherever-we-look",
+  "unit": 16,
+  "place": 5,
+  "title": "Wherever we look",
+  "story": "The program only makes suggestions now. It looks for couriers who report meals as delivered that never arrive, and two people check the cases it names.\n\nIt names a lot of them in Riga, and nearly all in two districts by the river. So the two have checked there more often, and they have found more. The program heard of it and named still more. “It gets better every week,” says Marek, and shows the curve. It goes up beautifully.\n\n“And the other districts?” asks Liis. Nobody has been there since spring.",
+  "diagram": {
+    "id": "what-we-know",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the arrow that makes the program believe itself.",
+    "key": {
+      "answer": "found-to-score",
+      "why": "The score says where to look, and the two look there. That is still all right: with two people one has to begin somewhere. But what they find goes back into the score, as if it were news from the whole city. It is only news from the places to which the score had sent them. So the districts by the river get worse each week, on paper, and the others look clean because nobody was there. The curve shows how much we look. Let the two choose every fifth case by chance, from everywhere, and count what is found for each check. If the river still leads then, we know something. If not, the score has been wrong about many people, and it should go.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 66,
+    "steps": [
+      3,
+      4
+    ]
+  },
+  "notes": [
+    "results-that-make-themselves-true"
+  ]
+}
