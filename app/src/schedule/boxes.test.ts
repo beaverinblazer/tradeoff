@@ -1,5 +1,6 @@
 // @vitest-environment node
 import { expect, it } from 'vitest';
+import { readLog } from '../progress/log.ts';
 import { placesOf } from './boxes.ts';
 import { addDays } from './days.ts';
 import { Learner, deckWith, decision, episode, forks, later, manyDecisions } from './fixture.ts';
@@ -218,9 +219,11 @@ it('a log made with the steps before these gives each topic a next day that make
     const one = new Learner(deck, START).does('teach-1');
     return days.map((day) => {
       one.on(day).meets(topic, `on-${day}`, 'right', topic === 1 ? 'fork' : 'note');
-      const saved = structuredClone(one.history);
-      const next = placeOf(one, topic)?.due ?? '';
-      expect(one.history).toEqual(saved);
+      // As version 2 of the log saved it, and as it is read today.
+      const { log, unreadable } = readLog(structuredClone({ ...one.history }));
+      expect(unreadable).toBe(0);
+      const next = placesOf(deck, log).get(topic)?.due ?? '';
+      expect(log).toEqual(one.history);
       // Never today again, nor later than the longest step.
       expect(next > day).toBe(true);
       expect(next <= addDays(day, 150)).toBe(true);
