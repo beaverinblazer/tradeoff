@@ -1,0 +1,40 @@
+{
+  "id": "who-town-library",
+  "card": "fork",
+  "decision": 46,
+  "domain": "public",
+  "text": "In the libraries of a city, 240 people work with one program. There are five jobs, from the desk to the bookbinder. Whoever works at the desk may lend any book to any reader, in all nineteen houses. In summer thirty students help out, and lose their access on 31 August. In nine years there were two exceptions, and both were gone after a month. Now the program is being rewritten. “The security guide says that finer rules are better,” says a colleague, and has already drawn a language for them.",
+  "reasons": [
+    {
+      "id": "few-clear-jobs",
+      "text": "There are few jobs, and each may do the same with every book and every reader"
+    },
+    {
+      "id": "summer-ends",
+      "text": "The right of the students depends on a date, so there must be rules that know the date"
+    },
+    {
+      "id": "nineteen-houses",
+      "text": "There are nineteen houses, so each person must be tied to the houses where they work"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The guide has a point: in most applications, exceptions multiply, and then roles do too. But here is a count of them: two in nine years. The thirty students need no rule about dates. They get the role of the desk, and on 31 August it is taken off again. The nineteen houses don’t matter either, since the desk may do everything in all of them. Finer rules would have to be written, tested and explained, for two exceptions.",
+    "cost": "If exceptions do come, each will want a role of its own, and somebody has to say no in time.",
+    "whatFlips": "If each house decided for itself who may lend its old maps, the same job would no longer have the same rights everywhere.",
+    "reason": "few-clear-jobs",
+    "decidedBy": ["There are five jobs", "may lend any book to any reader, in all nineteen houses"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-authorization",
+        "for": "Prefers rules about facts or links to roles for applications, since roles are simple at first and multiply as a product grows"
+      },
+      {
+        "source": "nist-attribute-access",
+        "for": "Roles can multiply until many of them have only a few members; rules about facts can use the time and the place"
+      }
+    ]
+  }
+}

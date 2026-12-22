@@ -1,0 +1,43 @@
+{
+  "id": "who-names-within-the-hour",
+  "card": "fork",
+  "decision": 46,
+  "domain": "clinics",
+  "text": "In a clinic for the mind, the doctor in charge chooses for each patient four or five people who may read the notes. Today that is a rule: same ward, on duty this week, and a tick for “has worked with this patient”. It lets in the right people nearly always. When a patient complains, an inspector comes and wants the names of all who can read these notes today, and wants them within the hour. Last time it took two days, and the list had 31 names.",
+  "reasons": [
+    {
+      "id": "other-way-round",
+      "text": "One must be able to start from the notes and find the people, and those were chosen by hand"
+    },
+    {
+      "id": "nearly-always",
+      "text": "The rule is nearly always right, so only its facts must be kept in better order"
+    },
+    {
+      "id": "fixed-jobs",
+      "text": "The inspector wants a short list, so there must be a few fixed jobs and nothing else"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The rule answers one question well: may this person read this? The inspector asks the other way round: who can? For that, somebody had to try the rule on all the staff, with the duty list of that week. And it let in 31, though the doctor had chosen five. If the choice itself is stored, one link for each of the five, then the list is there, it is short, and it is what the doctor meant. Fixed jobs would let in every nurse of the house.",
+    "cost": "The doctor, or somebody else, has to add and remove people by hand, also on a Sunday.",
+    "whatFlips": "If nobody ever asked for the names, and the ward changed every day, the rule would be less work.",
+    "reason": "other-way-round",
+    "decidedBy": [
+      "chooses for each patient four or five people",
+      "the names of all who can read these notes today"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-attribute-access",
+        "for": "With rules about facts it is hard to say beforehand who has access to a given thing, and some laws ask for just that"
+      },
+      {
+        "source": "zanzibar",
+        "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+      }
+    ]
+  }
+}

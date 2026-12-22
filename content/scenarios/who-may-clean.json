@@ -1,0 +1,53 @@
+{
+  "id": "who-may-clean",
+  "card": "ask",
+  "decision": 46,
+  "domain": "stays",
+  "text": "“We have three roles: host, guest and cleaner,” says the team of a site for holiday homes. “A cleaner sees the calendar and the door code. That’s simple enough, isn’t it?” That is all you are told.",
+  "questions": [
+    {
+      "id": "every-house",
+      "text": "Which houses does a cleaner see: all of them, or only some?",
+      "worth": 3,
+      "why": "If somebody cleans three houses, the role alone opens the door codes of all the others too. Then it needs a link to the house."
+    },
+    {
+      "id": "who-gives-it",
+      "text": "Who makes somebody a cleaner: you, or each host for their own house?",
+      "worth": 3,
+      "why": "If hosts do it, for one house and one summer, they are sharing something of theirs. That is no longer a job in your company."
+    },
+    {
+      "id": "how-many-cleaners",
+      "text": "How many cleaners are there?",
+      "worth": 1,
+      "why": "Three or three thousand: the question which door they may open stays the same."
+    },
+    {
+      "id": "fourth-role",
+      "text": "Will there be a fourth role one day?",
+      "worth": 1,
+      "why": "Perhaps. A fourth clear job would do no harm, so the answer changes little."
+    },
+    {
+      "id": "called-differently",
+      "text": "Do the hosts call them cleaners too?",
+      "worth": 0,
+      "why": "A friendly question about a word."
+    }
+  ],
+  "key": {
+    "why": "“Cleaner” sounds like a job, and with a job come the same rights everywhere. But a door code belongs to one house. The first good question finds out if the right hangs on the house. The second finds out who gives it. If the answers are “only some” and “the host”, three roles are three words, and the real rights are missing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-authorization",
+        "for": "Prefers rules about facts or links to roles for applications, since roles are simple at first and multiply as a product grows"
+      },
+      {
+        "source": "zanzibar",
+        "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+      }
+    ]
+  }
+}

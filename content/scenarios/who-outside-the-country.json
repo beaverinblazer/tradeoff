@@ -1,0 +1,24 @@
+{
+  "id": "who-outside-the-country",
+  "card": "shift",
+  "decision": 46,
+  "domain": "documents",
+  "text": "Lawyers share files with each other and with their clients. Whoever opens a file for somebody writes down just that: this person, this file. Everything that lies in the file follows. It has worked well for six years.",
+  "option": "C",
+  "newFact": "From now on, a third of the files may be opened only from within the country, and only on a computer of the lawyer’s own firm.",
+  "key": {
+    "answer": "less",
+    "why": "Who may see which file is still decided person by person, and nothing does that better than a link. But where somebody sits at this moment, and at which computer, is a fact. No link knows it. So a rule has to come on top, and each look into such a file now has to pass both. The choice stays, but it no longer does everything.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-attribute-access",
+        "for": "Roles can multiply until many of them have only a few members; rules about facts can use the time and the place"
+      },
+      {
+        "source": "zanzibar",
+        "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+      }
+    ]
+  }
+}
