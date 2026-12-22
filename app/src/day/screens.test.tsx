@@ -229,6 +229,30 @@ describe('a day', () => {
     expect(store.state.history.episodes).toHaveLength(2);
   });
 
+  it('saves an episode again that a clock far ahead had dated, and goes on to the next one', async () => {
+    vi.setSystemTime(new Date(2027, 11, 1, 9));
+    await seed('fixture-lunch');
+    vi.setSystemTime(new Date(2026, 11, 1, 9));
+    await open();
+    await start();
+    await doTheRest();
+    const days = store.state.history.episodes.map(({ episode, day }) => `${episode} ${day}`);
+    expect(days.sort()).toEqual(['fixture-lunch 2026-12-01', 'fixture-lunch 2027-12-01']);
+    expect(page()).toContain('That’s it for today');
+    await nextMorning(2);
+    expect(document.querySelector('.parts')?.textContent).not.toContain('twelve o’clock');
+  });
+
+  it('saves a card again that a clock far ahead had dated', async () => {
+    await seed('fixture-lunch');
+    await open('#/day');
+    const early = { ...plannedNow(), confidence: 'low' } as const;
+    await store.record(recordAnswer(emptyHistory(), early, new Date(2027, 11, 1, 9)));
+    answerIt();
+    const days = () => store.state.history.answers.map(({ scenario, day }) => [scenario, day]);
+    expect(days()).toContainEqual([early.scenario, '2026-12-01']);
+  });
+
   it('that is over leads from its address to Today, where Start works the next morning', async () => {
     await open();
     await start();
@@ -713,6 +737,19 @@ describe('an answered card in the day', () => {
     await answeredFork();
     fireEvent.click(screen.getByRole('button', { name: 'Ask why' }));
     expect(page()).toContain('Nothing comes back here');
+  });
+
+  it('is defended as answered today, also when a clock far ahead had dated it before', async () => {
+    await answeredFork();
+    const { topic, scenario, card, part, result } = found(
+      store.state.history.answers.at(-1),
+      'answer',
+    );
+    const early = { topic, scenario, card, part, result, confidence: 'low' } as const;
+    await store.record(recordAnswer(emptyHistory(), early, new Date(2027, 11, 1, 9)));
+    await reload();
+    fireEvent.click(screen.getByRole('button', { name: 'Defend it in the chat' }));
+    expect(readMemo().defend?.confidence).toBe('medium');
   });
 
   it('is offered no Defend once the day has no room left for one', async () => {

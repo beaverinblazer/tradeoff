@@ -5,7 +5,8 @@ import { RESULT_WORDS } from '../cards/feedback.ts';
 import { decisionOf, optionOf } from '../cards/library.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
-import { type ChatApp, emptyHistory, recordAnswer } from '../schedule/history.ts';
+import { localDay } from '../schedule/days.ts';
+import { type ChatApp, believable, emptyHistory, recordAnswer } from '../schedule/history.ts';
 import type { CodeResult } from './code.ts';
 import type { SessionCourse } from './course.ts';
 import {
@@ -73,8 +74,8 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
   }, [saved]);
 
   const save = (used: ChatApp, { scores }: CodeResult, source: 'code' | 'self') => {
-    // Another tab may have saved it already.
-    const isKnown = store.state.history.answers.some(
+    // Another tab may have saved it already; one dated far ahead is an older one, by a wrong clock.
+    const isKnown = believable(store.state.history, localDay(new Date())).answers.some(
       ({ card, scenario: id, at }) =>
         card === 'defend' && id === waiting.scenario && at >= waiting.at,
     );

@@ -597,6 +597,10 @@ describe('from a card', () => {
     } as const;
     const before = new Date(NOW.getTime() - 60_000);
     const later = new Date(NOW.getTime() + 60_000);
+    const byAWrongClock = new Date(NOW.getTime() + 365 * 86_400_000);
+    await store.record(
+      recordAnswer(emptyHistory(), { ...answer, scenario: 'fixture-fork' }, byAWrongClock),
+    );
     await store.record(
       recordAnswer(emptyHistory(), { ...answer, scenario: 'fixture-fork' }, before),
     );
@@ -604,7 +608,7 @@ describe('from a card', () => {
       recordAnswer(emptyHistory(), { ...answer, scenario: 'fixture-messy' }, later),
     );
     paste(D_CODE);
-    expect(store.state.history.answers).toHaveLength(3);
+    expect(store.state.history.answers).toHaveLength(4);
   });
 
   it('a Defend can be left, and nothing is saved', async () => {

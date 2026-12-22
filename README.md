@@ -107,7 +107,7 @@ place they are at. Where they are is worked out from their log each time, so not
 
 - Today leads to the first episode in course order that is not done.
 - A decision in practice stays where it stood, also when it gains an episode; a new card of it comes before
-  those already seen. One that was learnt, but not yet practised, doesn't wait for episodes added to it.
+  those already seen. One not yet practised waits for the episodes added to it.
 - An AI session waits until the decisions it is about are done. One that joined behind the learner takes an
   episode's place only after a week without any session, so several don't pile up. Of the mock reviews only
   the one they came to last is offered.
@@ -148,7 +148,8 @@ then keeps that build for `localhost:4173` until you clear its site data.
 
 1. Revert the bad commit on `main` (`git revert <commit>`), and deploy. That is an update like any other.
    If the revert takes content away that was online, the content check refuses it, since learners may have
-   it in their progress: put that content right instead.
+   it in their progress: put that content right instead. A revert never takes ids out of
+   `tools/content/live-ids.json`: keep that file as it is, or the check has nothing to compare with.
    Where the page itself was broken, the first opening fetches the good version and the second shows it.
 2. If the worker itself does harm, set `OFFLINE` to `false` in `app/worker/switch.ts` and deploy. The site
    then ships a worker that deletes the app's copies and removes itself, and the app works online only.

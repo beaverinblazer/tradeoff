@@ -60,17 +60,13 @@ describe('a decision or note in practice', () => {
     expect(placeOf(grown(one, withMore(2)).does('more'), 1)).toEqual(before);
   });
 
-  it('comes to practice also if the course grew behind it before its first card', () => {
-    const one = new Learner(old, DAY).does('b');
-    const after = grown(one, withMore(2));
-    expect(topicsOf(after.plan.fresh)).toEqual(topicsOf(one.plan.fresh));
-    expect(placeOf(after, 1)).toEqual(placeOf(one, 1));
-  });
-
-  it('waits for its last episode as ever while nothing has grown behind the learner', () => {
-    const one = new Learner(withMore(8), DAY).does('b');
-    expect(placeOf(one, 1)).toBeUndefined();
-    expect(placeOf(one.does('more'), 1)).toBeDefined();
+  it('waits, before its first card, for all its episodes, wherever the course grew', () => {
+    for (const place of [2, 8]) {
+      const one = grown(new Learner(old, DAY).does('b'), withMore(place)).on(day(1));
+      expect(placeOf(one, 1)).toBeUndefined();
+      expect(topicsOf(one.plan.fresh)).toEqual([]);
+      expect(placeOf(one.does('more'), 1)?.due).toBe(day(1));
+    }
   });
 
   it('that is a note stays open when an earlier episode shows it too', () => {
@@ -92,6 +88,15 @@ describe('a decision or note in practice', () => {
     });
     const one = new Learner(facts, DAY).does('a').on(day(3)).does('b');
     expect(placeOf(one, 'facts')?.due).toBe(DAY);
+  });
+
+  it('that is a note keeps its place in the course by the first episode that shows it', () => {
+    const { topics } = courseOf([1], {
+      notes: [{ id: 'facts', decisions: [] }],
+      scenarios: [...forks(1, 2), ...forks('facts', 2)],
+      episodes: [episode('a', 1, 'facts'), episode('b', 2, 1), episode('c', 3, 'facts')],
+    });
+    expect(topics.map(({ id }) => id)).toEqual(['facts', 1]);
   });
 
   it('gets the new cards before any it has seen', () => {
@@ -218,6 +223,16 @@ describe('an AI session that joined the course late', () => {
     const one = grown(behind(), deck);
     expect(one.plan).toMatchObject({ session: 1, finalTest: [] });
     expect(one.doesSession().plan.finalTest).toEqual(['kept']);
+  });
+
+  it('is in time when the last of its decisions has only now been taught', () => {
+    const sessions = [session(2, 'first'), session(1, 'b', 'boss-fight', [1])];
+    const first = episode('first', 1);
+    const small = courseOf([1], { episodes: [first, episode('b', 5, 1)], sessions });
+    const one = new Learner(small, DAY).does('first').on(day(1)).doesSession().does('b');
+    const two = [first, episode('a', 2, 1), episode('b', 5, 1)];
+    const after = grown(one, courseOf([1], { episodes: two, sessions }));
+    expect(after.on(day(2)).does('a').on(day(3)).plan.session).toBe(1);
   });
 
   it('waits while a decision it is about is still ahead, and stays in the list', () => {

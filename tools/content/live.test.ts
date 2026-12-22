@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { contentProblems } from './check.ts';
 import { readContent } from './content.ts';
 import { type Changes, type FixturePath, TODAY, filesWith, itemWith } from './fixture.ts';
-import { type LiveIds, idsOf } from './live.ts';
+import { LiveIds, idsOf } from './live.ts';
 
 function idsIn(files = filesWith()): LiveIds {
   const content = readContent(files);
@@ -75,6 +75,8 @@ test('an id that was online must not come to mean something else', () => {
     }),
   });
   assert.match(kind?.reason ?? '', now('a card of note fixture-topic'));
+  const [episode] = changed('episodes/fixture-story.json', { 'ladder.decision': 14 });
+  assert.match(episode ?? '', now('an episode about decision 14'));
   const [session] = changed('sessions/fixture-drill.json', { number: 2 });
   assert.match(session ?? '', /^sessions\/2 .*online as fixture-mock, a mock-review/);
   const [decision] = problems({
@@ -119,7 +121,7 @@ test('the list is written before a deploy, which is refused without it, and then
 
   const early = tool('live-ids.ts', '--check', dir, list);
   assert.equal(early.status, 1);
-  assert.match(early.stderr, /run \.\/tradeoff live-ids, commit the list/);
+  assert.match(early.stderr, /Run \.\/tradeoff live-ids, commit the list/);
   assert.equal(tool('live-ids.ts', dir, list).status, 0);
   assert.deepEqual(JSON.parse(readFileSync(list, 'utf8')), LIVE);
   assert.equal(tool('live-ids.ts', '--check', dir, list).status, 0);
@@ -134,4 +136,14 @@ test('the list is written before a deploy, which is refused without it, and then
   );
   assert.equal(tool('live-ids.ts', dir, list).status, 1, 'an id that went away stays in the list');
   assert.deepEqual(JSON.parse(readFileSync(list, 'utf8')), LIVE);
+});
+
+test('the check of content/ compares it with the list, without being told to', () => {
+  const list = LiveIds.parse(
+    JSON.parse(readFileSync(new URL('./live-ids.json', import.meta.url), 'utf8')),
+  );
+  const count = Object.keys(list).length;
+  assert.ok(count > 0);
+  const { stdout, stderr } = tool('check-content.ts');
+  assert.match(stdout, new RegExp(`, with all ${count} ids that are online$`, 'm'), stderr);
 });

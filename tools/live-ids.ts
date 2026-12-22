@@ -26,8 +26,9 @@ else {
   if (args.includes('--check')) {
     if (missing.length > 0) {
       fail(
-        `${missing.length} ids would go online that are not in tools/content/live-ids.json (${missing.slice(0, 3).join(', ')}…): ` +
-          'run ./tradeoff live-ids, commit the list and push it',
+        `not in tools/content/live-ids.json, and about to go online: ${missing.slice(0, 3).join(', ')}` +
+          `${missing.length > 3 ? ` and ${missing.length - 3} more` : ''}. ` +
+          'Run ./tradeoff live-ids, commit the list and push it',
       );
     }
   } else if (liveProblems(now, live).length > 0) {

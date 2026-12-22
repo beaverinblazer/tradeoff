@@ -22,4 +22,8 @@ for (const { file, at, reason } of problems) {
   console.error(`content/${file}: ${at === undefined ? '' : `${at}: `}${reason}`);
 }
 if (problems.length > 0) process.exitCode = 1;
-else console.log(`content is fit to ship: ${files.length} files`);
+else {
+  const online = Object.keys(live).length;
+  const compared = online > 0 ? `, with all ${online} ids that are online` : '';
+  console.log(`content is fit to ship: ${files.length} files${compared}`);
+}

@@ -10,7 +10,7 @@ import { Episode } from '../episode/Episode.tsx';
 import { episodeName, stillFits } from '../episode/parts.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
-import { emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
+import { believable, emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
 import { AfterCard } from '../sessions/AfterCard.tsx';
 import { answered } from './answered.ts';
 import { type Day, type Step, aboutMinutes, totals } from './day.ts';
@@ -149,6 +149,8 @@ interface StepProps {
 
 function StepScreen(props: StepProps) {
   const { step, day, before, content, store, dayNow, onNext, onShare } = props;
+  /** The log as the plan sees it: what is dated far ahead is still to do, or it would come for ever. */
+  const planned = () => believable(store.state.history, day);
   switch (step.part) {
     case 'episode': {
       const { episode } = step;
@@ -159,7 +161,7 @@ function StepScreen(props: StepProps) {
           onShare={onShare}
           onDone={() => {
             // Another tab may have ended it meanwhile.
-            const isDone = store.state.history.episodes.some((one) => one.episode === episode.id);
+            const isDone = planned().episodes.some((one) => one.episode === episode.id);
             if (!isDone) void store.record(recordEpisode(emptyHistory(), episode.id, new Date()));
             onNext();
           }}
@@ -179,7 +181,7 @@ function StepScreen(props: StepProps) {
           before={before}
           onAnswer={(answer, given) => {
             // Another tab may have answered it meanwhile; no scenario comes twice in a day.
-            const isDone = store.state.history.answers.some(
+            const isDone = planned().answers.some(
               (one) => one.scenario === card.scenario && one.day >= day,
             );
             if (isDone) return;
@@ -191,7 +193,7 @@ function StepScreen(props: StepProps) {
           }}
           onNext={onNext}
           more={(given) => {
-            const { answers } = store.state.history;
+            const { answers } = planned();
             const answer = answers.findLast((one) => one.scenario === card.scenario);
             return (
               answer && (

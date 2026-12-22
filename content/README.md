@@ -63,8 +63,11 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 
 - **What is online stays.** A learner's progress names scenarios, episodes and notes by id, decisions and
   sessions by number. So nothing listed in `tools/content/live-ids.json` is removed, renamed or made to stand
-  for something else (another kind of card, another decision, a test's question as practice). Text, keys and an
-  episode's place may change. To replace a card, rewrite it under its id, or add a new one beside it.
+  for something else (another kind of card, another decision for a card or an episode, a test's question as
+  practice). Text, keys, an episode's place and its steps may change. To replace a card, rewrite it under its
+  id, or add a new one beside it.
+- **A session that is online keeps its `after`** if it can. Somebody may have it open in their chat, and with a
+  later `after` they can't paste its result until that episode is done. The check does not ask for this.
 
 - **Give-aways** have [their own part](#wording-that-gives-the-answer-away) below.
 

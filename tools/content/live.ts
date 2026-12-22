@@ -23,7 +23,10 @@ export function idsOf(content: Content): LiveIds {
       `${wordsOf(file)}${controls.has(number) ? ', a control' : ''}`,
     ]),
     ...items.notes.map(({ value }) => [`notes/${value.id}`, 'a note']),
-    ...items.episodes.map(({ value }) => [`episodes/${value.id}`, 'an episode']),
+    ...items.episodes.map(({ value: { id, ladder } }) => [
+      `episodes/${id}`,
+      ladder ? `an episode about decision ${ladder.decision}` : 'an episode without a decision',
+    ]),
     ...items.sessions.map(({ value }) => [
       `sessions/${value.number}`,
       `${value.id}, a ${value.kind}`,
