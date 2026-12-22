@@ -1,0 +1,47 @@
+{
+  "id": "test-stand-in-bank",
+  "card": "fork",
+  "decision": 98,
+  "domain": "payments",
+  "text": "A program for shops has 900 tests, and they run about sixty times a day. Many of them make a payment. The bank’s own practice system takes four seconds for each and is closed every night. The bank has thousands of customers, and doesn’t answer questions about its next version. It changes something about twice a year and writes to everybody three months before. Its interface is described on forty clear pages.",
+  "reasons": [
+    {
+      "id": "slow-and-rarely-new",
+      "text": "It is slow and closed at night, and its changes are rare and known beforehand"
+    },
+    {
+      "id": "only-truth",
+      "text": "Only the bank’s own system can show how the bank really behaves"
+    },
+    {
+      "id": "talk-to-them",
+      "text": "The bank changes things, so both sides should agree on what is tested"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Four seconds, hundreds of times, sixty times a day: with the bank’s practice system nobody would wait for the tests. The bank won’t work on tests together with one of thousands of customers. But its rules are written down and seldom change, so something small of your own can play the bank. A few tests each day against the practice system show if the two still agree.",
+    "cost": "If what plays the bank is wrong, all 900 tests are green and the first real payment fails.",
+    "whatFlips": "If the other side were a team in the same house that changes things each week, both could test one agreement.",
+    "reason": "slow-and-rarely-new",
+    "decidedBy": [
+      "takes four seconds for each and is closed every night",
+      "It changes something about twice a year"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "swe-book-test-doubles",
+        "for": "Something simpler in its place, when the real thing is slow or not reliable"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "It must be compared with the real one now and then"
+      },
+      {
+        "source": "pact-when-to-use",
+        "for": "Agreements need both sides to take part"
+      }
+    ]
+  }
+}

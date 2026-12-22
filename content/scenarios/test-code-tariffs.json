@@ -1,0 +1,43 @@
+{
+  "id": "test-code-tariffs",
+  "card": "fork",
+  "decision": 95,
+  "domain": "energy",
+  "text": "A company that sells electricity has seven services, and nineteen people who all work on all of them. The rules for the prices of electricity are used in five of the seven. They change about every two weeks, and each time somebody makes the same change five times. In March the bills had the new rule and the app still had the old one, for nine days. The seven services go live on different days. One of them is written in another language.",
+  "reasons": [
+    {
+      "id": "one-change-five-times",
+      "text": "One change nearly always touches several services, and everybody works on all of them"
+    },
+    {
+      "id": "different-days",
+      "text": "The services go live on different days, so they must be kept apart"
+    },
+    {
+      "id": "other-language",
+      "text": "One is written in another language and needs tools of its own"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Every two weeks one rule is changed in five places, and once that went wrong for nine days. If all the code lies together, it is one change, seen and tested together. Nobody has to be kept away from any part. The services can still go live on different days, and the other language can live in its own folder.",
+    "cost": "Tests and tools must learn which services a change touches, or each small change will take longer and longer.",
+    "whatFlips": "If one of the seven were looked after by another firm that may not see the prices, that one would have to be apart.",
+    "reason": "one-change-five-times",
+    "decidedBy": [
+      "somebody makes the same change five times",
+      "nineteen people who all work on all of them"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "google-monolithic-codebase",
+        "for": "One repository makes shared code easy to find, reuse and keep at one version"
+      },
+      {
+        "source": "swe-book-version-control",
+        "for": "One version for everybody, and when separate ones work"
+      }
+    ]
+  }
+}

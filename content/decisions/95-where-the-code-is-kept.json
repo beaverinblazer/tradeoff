@@ -1,0 +1,109 @@
+{
+  "number": 95,
+  "unit": 20,
+  "area": "running-it",
+  "question": "Is the code of several services kept in one place, or does each service have its own?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One repository for all of it",
+      "winsWhen": "Code is shared a lot, one change often touches several services, and the tools can be kept fast as it grows.",
+      "costs": "Tools that must stay quick as it grows, and everybody can see everything.",
+      "givenAwayBy": [
+        "one repository",
+        "single repository",
+        "monorepo",
+        "mono-repo",
+        "shared repository"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "One repository for each service",
+      "winsWhen": "Services rarely share code, each needs its own tools or releases, or some people may see only a part.",
+      "costs": "Shared code must be published and then updated in each service, one by one.",
+      "givenAwayBy": [
+        "one repository for each",
+        "separate repositories",
+        "own repository",
+        "repository per service",
+        "polyrepo",
+        "multi-repo"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "A change across three services",
+      "values": {
+        "A": "One change, reviewed together",
+        "B": "Three changes, in the right order"
+      }
+    },
+    {
+      "name": "Versions of a shared library",
+      "values": {
+        "A": "Everybody has the same one",
+        "B": "Each service has the one it last took"
+      }
+    },
+    {
+      "name": "Who can see what",
+      "values": {
+        "A": "Hard to divide",
+        "B": "Set for each service"
+      }
+    },
+    {
+      "name": "Building and testing",
+      "values": {
+        "A": "Needs tools that find out what a change touches",
+        "B": "Simple for each service"
+      }
+    },
+    {
+      "name": "Freedom of a team",
+      "values": {
+        "A": "Shared tools and rules",
+        "B": "Its own tools and rules"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How often one change touches several services.",
+    "How much code they share.",
+    "Must some people be kept from seeing a part?",
+    "Who looks after the tools as the code grows."
+  ],
+  "whatFlips": [
+    "If an outside firm may see only one service, that one needs a repository of its own.",
+    "If every change to a shared rule means the same work in five places, they belong together."
+  ],
+  "keepInMind": [
+    "Where the code is kept doesn’t decide how it is released. Services in one repository can still go live one at a time.",
+    "It can be mixed: one repository for what belongs together, and another for what must be apart."
+  ],
+  "lens": {
+    "questions": [
+      "How many of last month’s changes touched more than one service?",
+      "How many versions of the shared code are in use today?",
+      "Who may not see all of it?"
+    ],
+    "warningSigns": [
+      "The same correction made by hand in six places.",
+      "A test of one line that builds everything and takes an hour.",
+      "“Because Google does it”, in a team of eight."
+    ],
+    "strongAnswer": "“Eleven of our last thirty changes touched two services or more, and nobody has to be kept out. So all of it lives in one repository, and a tool tests only what a change can reach.”"
+  },
+  "sources": [
+    {
+      "source": "google-monolithic-codebase",
+      "for": "What engineers value in one repository, and what they value in many"
+    },
+    {
+      "source": "swe-book-version-control",
+      "for": "One version of everything, and when separate repositories can work well"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "test-share-door-code",
+  "card": "fork",
+  "decision": 97,
+  "domain": "stays",
+  "text": "Guests of a holiday home get a page with the address, the Wi-Fi and the code for the front door. The guest who has booked sends it on to the others who come along, often in a group chat. The hosts don’t want to know who has read it. The door has a new code for each stay. Last year a guest found the page of a stay in May again in November, with the names of everybody who had been there. Older guests often fail at anything that needs a password.",
+  "reasons": [
+    {
+      "id": "private-for-a-stay",
+      "text": "It may go round the group, but it should be private again after the stay"
+    },
+    {
+      "id": "code-changes-anyway",
+      "text": "The door has a new code for each stay, so an old page does no harm"
+    },
+    {
+      "id": "front-door",
+      "text": "It opens a front door, so everybody must show who they are"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The page is meant to be passed on, and nobody wants to know who reads it, so asking for names would only be in the way. But it is of use only until the guests leave. The code for the door is worthless after that; the names of the guests are not. So the page should close by itself when the stay is over.",
+    "cost": "Whoever looks for the Wi-Fi name a day after the stay will write to the host. And during the stay, everybody who gets the page can read it.",
+    "whatFlips": "If the hosts had to report who got the door code, the page would have to ask who is there.",
+    "reason": "private-for-a-stay",
+    "decidedBy": [
+      "sends it on to the others who come along",
+      "found the page of a stay in May again in November, with the names of everybody"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "w3c-capability-urls",
+        "for": "Such links should end, because they are passed on and kept"
+      },
+      {
+        "source": "aws-presigned-urls",
+        "for": "A link works again and again until its time is over"
+      }
+    ]
+  }
+}
