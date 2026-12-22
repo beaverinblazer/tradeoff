@@ -362,7 +362,7 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 | N115 | Where the agent's code runs ([Anthropic](https://www.anthropic.com/engineering/claude-code-sandboxing)) | It may run any command: what can that command reach? |
 | N116 | Judging a whole run: the result, and the way there ([Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)) | It says “booked”: where do we look to see whether it is true, and does it matter how it got there? |
 | N117 | A run that lasts for hours ([Anthropic](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)) | It stops in the middle of step 7: what must be written down so that a new start does not pay twice? |
-| N118 | Capping what a run may cost, next to 26 and 68 ([OWASP](https://genai.owasp.org/llmrisk/llm102025-unbounded-consumption/)) | One run went round in circles all night: which limit would have stopped it, and what does it leave half done? |
+| N118 | Capping what a run may cost, next to 26 and 68 ([OWASP](https://genai.owasp.org/llm2026/llm062026-unbounded-consumption/)) | One run went round in circles all night: which limit would have stopped it, and what does it leave half done? |
 
 ### Unit 19: Capstone
 
@@ -1987,7 +1987,7 @@ and answer keys must find a source for each one they use.
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
   - [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do) (law): an airline had to pay for its website chatbot's wrong statement about fares (British Columbia, a small claim, 14 February 2024; the page opens in a browser, and refuses scripts).
-  - [OWASP LLM05:2025 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) (docs): model output must be validated before it goes on to other systems.
+  - [OWASP LLM10:2026 Improper Output Handling](https://genai.owasp.org/llm2026/llm102026-improper-output-handling/) (docs): model output must be validated before it goes on to other systems.
   - [Anthropic, How we built Claude Code auto mode (2026)](https://www.anthropic.com/engineering/claude-code-auto-mode) (docs): people asked to approve many things stop looking.
   - [EU AI Act, Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) (law): people must be told that they are dealing with an AI; [Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113) (law): that applies since 2 August 2026.
 
