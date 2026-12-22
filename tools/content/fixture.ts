@@ -20,6 +20,7 @@ const decision = (number: number, unit: number, area = 'apis') => ({
     name: `Way ${id}`,
     winsWhen: 'A made-up condition holds',
     costs: 'Something made up',
+    givenAwayBy: [`Madeup${id}`],
   })),
   dimensions: [{ name: 'latency', values: { A: 'low', B: 'middling', C: 'high' } }],
   whatDecides: ['a made-up number'],

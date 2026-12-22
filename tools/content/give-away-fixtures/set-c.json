@@ -1,0 +1,1356 @@
+{
+  "fixture": "FIXTURE: made-up scenarios that test the give-away rule, half of them spoiled on purpose. Not course content: nothing here was checked against a source.",
+  "decisions": [
+    {
+      "number": 5,
+      "question": "How does an outside system or a screen learn that something changed?",
+      "options": [
+        {
+          "id": "A",
+          "name": "It asks us every so often (polling)",
+          "winsWhen": "A long delay is fine, or the other side cannot receive calls.",
+          "givenAwayBy": [
+            "polling",
+            "poll",
+            "polls",
+            "asks us every so often",
+            "ask on a schedule",
+            "check back every"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "We call it (webhook)",
+          "winsWhen": "The other side is a server with an address, news should arrive soon, and asking would mostly find nothing new.",
+          "givenAwayBy": [
+            "webhook",
+            "webhooks",
+            "callback URL",
+            "we call it",
+            "call their server",
+            "notify their endpoint"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "A connection stays open (WebSocket or streaming)",
+          "winsWhen": "A person is watching a screen and updates come every few seconds.",
+          "givenAwayBy": [
+            "WebSocket",
+            "WebSockets",
+            "server-sent events",
+            "SSE",
+            "Socket.IO",
+            "streaming",
+            "stays open",
+            "open connection"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "question": "Which index does this query need?",
+      "options": [
+        {
+          "id": "A",
+          "name": "None",
+          "winsWhen": "The table is small, the query matches a large share of it, or the query is rare and can wait.",
+          "givenAwayBy": ["no index", "without an index", "full scan is fine", "not worth an index"]
+        },
+        {
+          "id": "B",
+          "name": "An index on the columns it filters by",
+          "winsWhen": "The query picks a few rows out of many, and reads them often.",
+          "givenAwayBy": [
+            "index on the columns it filters by",
+            "composite index",
+            "multicolumn index",
+            "B-tree",
+            "column order"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "An index that also holds the columns it returns (covering)",
+          "winsWhen": "The query is very frequent, returns few columns, and the table changes slowly.",
+          "givenAwayBy": [
+            "covering index",
+            "covering",
+            "index-only scan",
+            "INCLUDE",
+            "answered from the index alone",
+            "holds the columns it returns"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "An index over only some of the rows (partial)",
+          "winsWhen": "The query always asks for the same small part, known in advance, such as open orders.",
+          "givenAwayBy": [
+            "partial index",
+            "filtered index",
+            "index only the open rows",
+            "index over some of the rows",
+            "same small part"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 22,
+      "question": "How do we keep one business step correct across several services?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Avoid it: put the data in one database",
+          "winsWhen": "The services could share one owner, and the step must be all or nothing.",
+          "givenAwayBy": [
+            "one database",
+            "single database",
+            "merge the services",
+            "same transaction",
+            "local transaction",
+            "all or nothing"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Two-phase commit",
+          "winsWhen": "Two or more parts can each still refuse and cannot be undone, all of them support it and are close together, and waiting on each other is acceptable.",
+          "givenAwayBy": [
+            "two-phase commit",
+            "2PC",
+            "XA",
+            "PREPARE TRANSACTION",
+            "transaction manager",
+            "prepare and then commit",
+            "commit together"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "A saga run by one conductor",
+          "winsWhen": "There are many steps, or people must see where an order is stuck.",
+          "givenAwayBy": [
+            "orchestrator",
+            "orchestration",
+            "conductor",
+            "workflow engine",
+            "Temporal",
+            "Step Functions",
+            "Camunda"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "A saga where each service reacts to events",
+          "winsWhen": "There are two or three steps, and teams want to stay independent.",
+          "givenAwayBy": [
+            "choreography",
+            "choreographed",
+            "reacts to events",
+            "event-driven",
+            "publishes an event",
+            "subscribes to",
+            "listens for"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 35,
+      "question": "What happens when a whole region goes down?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Rebuild elsewhere from backups",
+          "winsWhen": "Hours of downtime and some lost data are acceptable.",
+          "givenAwayBy": [
+            "restore from backup",
+            "restore from backups",
+            "rebuild from backups",
+            "backup and restore",
+            "nightly backup"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "A standby region, small or full size",
+          "winsWhen": "Downtime must be minutes, and one region at a time can take the writes.",
+          "givenAwayBy": [
+            "standby",
+            "failover",
+            "fail over",
+            "pilot light",
+            "warm standby",
+            "active-passive",
+            "second region ready"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Several regions live at once",
+          "winsWhen": "Nearly no downtime is allowed, or users are far apart, and conflicting writes are solved.",
+          "givenAwayBy": [
+            "active-active",
+            "multi-region",
+            "several live regions",
+            "all regions live",
+            "multi-primary",
+            "every region takes writes"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 48,
+      "question": "How far may one failure spread?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Everything is shared",
+          "winsWhen": "An outage for everyone is bearable, and splitting would cost more than it saves.",
+          "givenAwayBy": [
+            "keep everything shared",
+            "one shared pool is enough",
+            "splitting would cost more than it saves",
+            "not worth splitting"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Separate pools for each dependency, kind of work or group of customers",
+          "winsWhen": "One slow dependency, heavy job or heavy customer uses up what the rest needs.",
+          "givenAwayBy": [
+            "bulkhead",
+            "bulkheads",
+            "separate pools",
+            "separate pool",
+            "own pool",
+            "workers of its own",
+            "dedicated workers"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Several complete copies that share nothing (cells)",
+          "winsWhen": "An outage for everyone is unacceptable, and the work can be split by one key, such as the customer, with little crossing between copies.",
+          "givenAwayBy": [
+            "cell",
+            "cells",
+            "cell-based",
+            "cellular architecture",
+            "complete copies",
+            "full copies",
+            "share nothing",
+            "shared-nothing"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 53,
+      "question": "What do people run: pages from the server, an app in the browser, or an installed app?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Pages built on the server, or built ahead",
+          "winsWhen": "People mostly arrive from a search or a link, read or do one short thing, and the first view must be fast.",
+          "givenAwayBy": [
+            "server-rendered",
+            "server-side rendering",
+            "SSR",
+            "static site",
+            "static pages",
+            "pre-rendered",
+            "Astro",
+            "built ahead"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "An app that runs in the browser",
+          "winsWhen": "People work in it for a long time, and each click should answer at once.",
+          "givenAwayBy": [
+            "single-page app",
+            "SPA",
+            "React",
+            "Angular",
+            "PWA",
+            "progressive web app",
+            "client-side app",
+            "app in the browser"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "An installed app on the phone or computer",
+          "winsWhen": "It needs what a browser does not give: position while the screen is off, work that goes on while the app is closed, or a place in the app store.",
+          "givenAwayBy": [
+            "native app",
+            "installed app",
+            "iOS app",
+            "Android app",
+            "Swift",
+            "Kotlin",
+            "app store",
+            "React Native"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 72,
+      "question": "What stands between the model's answer and the person?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Nothing: show it, marked as made by AI",
+          "winsWhen": "The reader can easily see a mistake, and it costs little: a draft the person edits.",
+          "givenAwayBy": [
+            "marked as made by AI",
+            "AI label",
+            "labelled as AI",
+            "show it as it is",
+            "just a draft"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "An automatic check, with a safe answer when it fails",
+          "winsWhen": "The bad cases can be recognised: a price not in the list, a claim with no source, unsafe content.",
+          "givenAwayBy": [
+            "automatic check",
+            "guardrail",
+            "guardrails",
+            "validator",
+            "output filter",
+            "safe answer",
+            "fallback answer",
+            "schema validation"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "A person approves it first",
+          "winsWhen": "A mistake is costly and hard to see, volume is low enough to read each one, and that person has the time and the knowledge to disagree.",
+          "givenAwayBy": [
+            "human in the loop",
+            "human review",
+            "approves it first",
+            "approval step",
+            "sign off",
+            "signs off",
+            "approval queue"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "d5-clean-1",
+      "decision": 5,
+      "card": "fork",
+      "text": "A parcel carrier tracks deliveries for 900 online shops. Each shop runs its own order system on a public address and wants to email its customer within a minute or two of a delivery. A typical shop has 40 parcels on the road, and each parcel changes status about five times in three days. Today the shops read a status file the carrier publishes overnight, and their support desks answer angry questions about parcels that came yesterday. The carrier's integration team is three people.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d5-clean-2",
+      "decision": 5,
+      "card": "fork",
+      "text": "A laboratory sends blood test results to 60 small clinics. Each clinic's records program runs on a PC behind the practice's router, and the contractor who looks after those PCs allows outgoing traffic only. Doctors read new results at the start of the afternoon, so one that shows up twenty minutes after release does no harm; urgent findings are phoned through. A clinic gets 30 to 80 results on a working day. They travel by fax today, and two were lost last month.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d5-clean-3",
+      "decision": 5,
+      "card": "fork",
+      "text": "An auction house sells used farm machinery online. About 300 bidders have the same lot page in front of them for forty minutes, and in the last minute of a lot a new bid lands every second or two. The page shows the price as it was when it loaded, so people keep pressing refresh. Last week a buyer lost a tractor because the price on the screen was eight seconds old. Bidders use ordinary laptops and phones at home. Five developers look after the site.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d5-clean-4",
+      "decision": 5,
+      "card": "fork",
+      "text": "A city measures air quality at 45 stations. Each reading is corrected by hand and released once an hour. Around 200 outside groups use the numbers: two universities, a newspaper, school classes, and many hobbyists with a small script on a laptop at home. They draw charts and write reports; nobody acts on a reading within the hour. The city has one developer for this, two days a week, and does not know most of the users by name.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d5-spoiled-1",
+      "decision": 5,
+      "card": "fork",
+      "text": "A company that rents out meeting rooms wants its 70 partner hotels to know when a booking is made or cancelled. A hotel sees perhaps six changes a day and wants to hear of each within a few minutes, because staff set up the rooms. Every hotel runs a booking system on a public address, and those systems already take webhooks from two travel sites. At present the company emails the front desk, and one message in thirty is overlooked. Four developers work on partner links.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The receivers already have the winning tool: \"those systems already take webhooks from two travel sites\"."
+    },
+    {
+      "id": "d5-spoiled-2",
+      "decision": 5,
+      "card": "fork",
+      "text": "A taxi firm's control room has twelve dispatchers who watch a city map for a whole shift. Around 350 cars send their position every four seconds, but the map only redraws when somebody reloads it, so dispatchers send the wrong car several times a night. The room has good wired internet and modern computers. The shift leader has asked whether the map could keep a line open to the server so that the cars simply move. Two developers can work on it this quarter.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Somebody in the story asks for the solution: \"asked whether the map could keep a line open to the server\"."
+    },
+    {
+      "id": "d5-spoiled-3",
+      "decision": 5,
+      "card": "fork",
+      "text": "A grain trader publishes the price it pays at each of its 25 silos. The price is set each morning and rarely moves again before evening. About 400 farms load it into the planning program on the farm computer, which sits behind a home router. A long delay is fine for them, and the farm's side cannot receive calls from outside. Farmers now copy the prices by hand from a web page and sometimes pick the wrong silo. The trader has a team of two developers.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's own reason almost word for word: \"A long delay is fine for them, and the farm's side cannot receive calls\"."
+    },
+    {
+      "id": "d11-clean-1",
+      "decision": 11,
+      "card": "fork",
+      "text": "A bike rental firm stores the position of every bike: about 9,000 new rows a second in one table, and at rush hour the inserts are starting to fall behind. Four times a year the city's inspector asks for every point one bike recorded on one day. That query reads the whole table and takes 25 minutes. The inspector writes by email and is promised an answer within two days. A developer has noticed the query at the top of the slow list and wants to deal with it.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d11-clean-2",
+      "decision": 11,
+      "card": "fork",
+      "text": "An insurer keeps 60 million claims in one table. When a customer rings, the agent types the policy number and a range of dates and gets back about 20 claims, with nearly all of the table's 38 columns on the screen. This happens 300 times a minute, and each search takes 14 seconds while the customer waits. Claims are edited several times a day as they move along. The table has nothing but its primary key, a number that agents never see.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d11-clean-3",
+      "decision": 11,
+      "card": "fork",
+      "text": "A supermarket chain's tills look up an item by its barcode 6,000 times a second. The items table has 3 million rows and 45 columns, among them long descriptions, allergy notes and photo details. The till needs two of them: the price and the tax rate. Prices are changed once a week, on Sunday night. The lookup finds its item quickly, yet on Saturdays the disks are 85% busy, nearly all of it from this one query, and the queues at the tills grow.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d11-clean-4",
+      "decision": 11,
+      "card": "fork",
+      "text": "A housing association has 22 million repair requests on record, going back to 2009. About 6,000 of them are still waiting for a plumber or an electrician. The planning board, which 90 coordinators refresh all day long, lists the waiting ones by date and takes eight seconds to load. Nobody looks up finished repairs in bulk; the yearly report runs on a separate copy. Some 20,000 requests are added or changed each day, and the database's disk is nearly full.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d11-spoiled-1",
+      "decision": 11,
+      "card": "fork",
+      "text": "A games studio shows each player's name and level beside every chat message. That means 11,000 lookups a second by player number, on a table of 9 million players with 60 columns. Names and levels change rarely, a few times a week for an active player. The lookup finds the right row fast, but the database then has to fetch the wide row from disk to read two short values, which would fit easily next to the player number in the index itself. Chat slows down every evening.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Says the solution in passing, in other words: \"two short values, which would fit easily next to the player number in the index itself\"."
+    },
+    {
+      "id": "d11-spoiled-2",
+      "decision": 11,
+      "card": "fork",
+      "text": "A wholesaler has 15 million invoices in one table, and all but 9,000 have been paid. The credit team of 25 opens the list of unpaid invoices some 4,000 times a day, sorted by due date, and waits six seconds each time. The query always asks for the same small part of the table, and that part is known in advance. New invoices arrive all day from 200 branches. The team that runs the database is two people, and they are careful with disk space.",
+      "answer": "D",
+      "spoiled": true,
+      "how": "Repeats the option's own reason: \"always asks for the same small part of the table, and that part is known in advance\"."
+    },
+    {
+      "id": "d11-spoiled-3",
+      "decision": 11,
+      "card": "fork",
+      "text": "A hotel group's reception desks search 40 million past stays by guest number and arrival date, usually to find three or four of them. It happens 200 times a minute at check-in and takes nine seconds. The screen shows most of what is stored about a stay. Last spring the same group had this complaint about its bookings table, and an index on guest number and date brought it down to a few milliseconds. The two tables look much alike, and the same three developers look after both.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team has already used the winning cure on a twin table: \"an index on guest number and date brought it down to a few milliseconds\"."
+    },
+    {
+      "id": "d22-clean-1",
+      "decision": 22,
+      "card": "fork",
+      "text": "A library network split its software two years ago. One service records loans, another keeps the state of every copy on the shelves, and each has its own PostgreSQL. The same four developers maintain both, and nobody else uses the data. Lending a book writes to both services. About 30 times a week one write succeeds and the other fails, and a book is out on loan to nobody. Members stand at the desk while it happens, and staff correct it by hand in the evening.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d22-clean-2",
+      "decision": 22,
+      "card": "fork",
+      "text": "A stock exchange settles trades in two ledgers, one for cash and one for shares. The law makes two departments keep them apart, each with its own system. Both run the current version of the same relational product, in the same building. A trade takes money from one ledger and shares from the other. Either may say no: too little cash, or shares under a court order. Once an entry is posted it is legally final. There are about 40 trades a minute, and half a second for each is fine.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d22-clean-3",
+      "decision": 22,
+      "card": "fork",
+      "text": "A travel company sells complete trips. One purchase books a flight, a hotel, an airport transfer, a guided tour and insurance, then charges the card and sends the documents. Five of these belong to outside companies, and each can be cancelled free of charge within a day. Roughly one trip in fifty stops halfway, for instance with a hotel but no flight. When the customer phones, an agent opens six systems to work out what was booked and what was not, which takes about half an hour.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d22-clean-4",
+      "decision": 22,
+      "card": "fork",
+      "text": "A site sells online courses, about 900 a day. When a learner buys one, the sales service records the purchase, the classroom service opens the course, and the rewards service adds points. Three teams in three countries own these services, each with its own data and its own release day, and an earlier attempt at shared code ended in months of waiting for each other. Points can be taken back and a purchase can be refunded. No further steps are planned. Today a nightly script looks for buyers without a course.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d22-spoiled-1",
+      "decision": 22,
+      "card": "fork",
+      "text": "A bank's small-business loan passes through eight services: identity, credit score, company register, fraud, pricing, contract, signature and payout. Every step before the payout can be reversed. An application takes two days, and about one in twenty stops somewhere on the way without anyone noticing until the customer rings. Six teams own the services. The payments team already uses Temporal for its month-end run, is happy with it, and has offered to help others. Branch staff want to be able to tell a customer how far things are.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "The company already runs the winning tool: \"already uses Temporal for its month-end run, is happy with it\"."
+    },
+    {
+      "id": "d22-spoiled-2",
+      "decision": 22,
+      "card": "fork",
+      "text": "A port keeps two registers, one for customs seals and one for crane slots, run by separate authorities in the same data centre. Releasing a container uses up a seal number and a slot. Either register can turn the request down, and neither a used seal nor a used slot can be given back. There are 15 releases a minute, and a second's wait is no problem. Both databases can hold a change ready until the other one is ready too, and only then make it final. Mismatches cost the port two staff members' time.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Describes the solution in other words: \"can hold a change ready until the other one is ready too, and only then make it final\"."
+    },
+    {
+      "id": "d22-spoiled-3",
+      "decision": 22,
+      "card": "fork",
+      "text": "A gym chain has a membership service and a door-pass service, run by two teams that release on their own schedules. When someone joins, the membership is recorded and a door pass is made; both can be cancelled. Around 250 people join each day. Now and then the pass is missing and the new member stands outside. The door team would like the membership service to announce each new member and let everyone else pick it up from there. Neither team wants to take on the other's code.",
+      "answer": "D",
+      "spoiled": true,
+      "how": "Somebody in the story asks for the solution: \"would like the membership service to announce each new member and let everyone else pick it up from there\"."
+    },
+    {
+      "id": "d35-clean-1",
+      "decision": 35,
+      "card": "fork",
+      "text": "A national association of beekeepers runs a member directory and an events calendar from one cloud region. It has 3,000 members, who change their entry about once a year. Two volunteers look after the software, and the hosting budget is 90 euros a month. When the site was away for a whole day last spring, four emails came in. If yesterday's edits vanished, the office would ring a few people and type them in again. After reading about a large cloud outage, the board asks what the plan is.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d35-clean-2",
+      "decision": 35,
+      "card": "fork",
+      "text": "A medicine wholesaler takes orders from 1,400 pharmacies, all in one country, through a system in one cloud region. Its contract allows ordering to be away for fifteen minutes at most, and losing more than a few seconds of orders is a breach. Stock is counted in a single database, because two pharmacies must never be promised the last box. In a trial, setting the system up again in another place took seven hours. The finance team would accept hosting costs about 40% higher than now.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d35-clean-3",
+      "decision": 35,
+      "card": "fork",
+      "text": "A messaging service connects ship crews with their families. Its two million users are spread over four continents, and all of them are served from Virginia; in Manila each message takes most of a second to send. The shipping lines that pay for it have a contract that allows five minutes away in a year. A message is written once by its sender and never edited, and each has its own number made on the phone. The company has 45 engineers, some of them on call at every hour.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d35-clean-4",
+      "decision": 35,
+      "card": "fork",
+      "text": "A regional bus company loads ticket sales into a reporting system that runs in one cloud region. Five planners use it, mostly in the two months a year when they redraw the timetable. The ticket machines keep their own sales for 30 days and can send them again. After a cloud outage made the news, a consultant proposed doubling the setup in another country for 11,000 euros a month, about twice what the system costs today. Nobody makes a decision from these reports on the same day.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d35-spoiled-1",
+      "decision": 35,
+      "card": "fork",
+      "text": "A university department keeps a catalogue of 80,000 plant photographs in one cloud region. Around 40 researchers use it in a normal week, and new photographs are added after field trips, a few times a year. One technician looks after it, along with much else, on a small yearly grant. The dean wants a line in the risk plan about the loss of the region. The researchers have been asked, and several hours of downtime and some lost data are acceptable to them.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's own reason: \"several hours of downtime and some lost data are acceptable\"."
+    },
+    {
+      "id": "d35-spoiled-2",
+      "decision": 35,
+      "card": "fork",
+      "text": "A company that handles emergency repairs for lifts takes calls and sends out engineers through one system in Frankfurt. If it is away for longer than ten minutes, people sit in stuck lifts and nobody is sent. All jobs go through one database, so that two engineers are not sent to the same lift. For its billing system the company already keeps a smaller copy running in Dublin that follows Frankfurt all day, and the operations team has switched to it twice in drills. The dispatch system has nothing similar.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The company already has and has practised the winning setup: \"already keeps a smaller copy running in Dublin that follows Frankfurt all day, and the operations team has switched to it twice\"."
+    },
+    {
+      "id": "d35-spoiled-3",
+      "decision": 35,
+      "card": "fork",
+      "text": "A maker of heart monitors collects readings from 600,000 patients in Europe, America and Australia. Hospitals act on them, and a gap of even two minutes has to be reported to the regulator. Each reading belongs to one device and is never changed. Everything goes to one region in Ohio today, and Australian readings arrive slowly. The platform team is working out which patients will move to which site, once Ohio, Ireland and Sydney are all taking readings side by side. The team has 50 people and staff awake at every hour.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Says the solution in passing: \"once Ohio, Ireland and Sydney are all taking readings side by side\"."
+    },
+    {
+      "id": "d48-clean-1",
+      "decision": 48,
+      "card": "fork",
+      "text": "Twelve schools share a timetable tool. It runs as one program with one database on a rented server that costs 200 euros a month, and two part-time developers look after it. Last term a large room report used up the memory and the tool was away for 40 minutes for all twelve schools. Teachers looked at the printed plan on the wall and lessons went on. It was the only such event in two years. One school now asks what will be done so that this cannot happen again.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d48-clean-2",
+      "decision": 48,
+      "card": "fork",
+      "text": "A travel site's flight search asks nine airlines for prices. Three times this month one airline's system began to take 30 seconds to answer. Within minutes all 200 of the site's request workers were waiting for that airline, and nobody could search for anything, not even hotels. The other eight airlines were answering normally. New versions of the site have gone out every week this year without trouble. There are eight engineers, and the owners can live with a rare bad hour, though not with three a month.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d48-clean-3",
+      "decision": 48,
+      "card": "fork",
+      "text": "A company runs the card terminals of 70,000 shops. Two outages last year stopped every one of them: a wrong setting that went out to all servers at once, and an odd receipt that crashed each server it was retried on. Slow banks are no longer a problem since each bank got its own limit on workers. One shop's sales never touch another's. The contracts carry heavy fines, and shopkeepers cannot sell while the terminals are down. Of 60 engineers, nine look after the platform.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d48-clean-4",
+      "decision": 48,
+      "card": "fork",
+      "text": "A service turns uploaded video into the formats that phones and televisions need. It has 500 customers and one queue. Every Monday a large broadcaster uploads 4,000 clips, and a small news site then waits six hours for a clip of one minute. The rest of the week the queue is almost empty. All customers search the same library of licensed music, and the rights report each night runs over everyone's clips together. Nine engineers run it. Nothing has ever taken the whole service down.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d48-spoiled-1",
+      "decision": 48,
+      "card": "fork",
+      "text": "A warehouse software firm serves 300 shops from one set of servers. Each evening the largest shop, with half of all orders, prints its packing lists, and for an hour the other 299 wait up to a minute for every page. Stock levels are compared across all shops at night, in one job. There has been no full outage in three years. The head of support asks for that one shop's printing to be given servers of its own, away from everybody else's. Seven developers work on the product.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Somebody in the story asks for the solution: \"asks for that one shop's printing to be given servers of its own, away from everybody else's\"."
+    },
+    {
+      "id": "d48-spoiled-2",
+      "decision": 48,
+      "card": "fork",
+      "text": "A firm runs the alarm lines of 20,000 care homes. In March a faulty release silenced all of them for 18 minutes, and the regulator has said it must not happen again. A care home's alarms concern that home only. The firm's older product, for hospital pagers, runs as ten complete setups, each with its own hospitals, and the part that sends each hospital to its setup was written by people who are still here. The alarm product runs as one large setup. The firm has 40 engineers.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "The team already has and knows the winning design: \"runs as ten complete setups, each with its own hospitals, and the part that sends each hospital to its setup was written by people who are still here\"."
+    },
+    {
+      "id": "d48-spoiled-3",
+      "decision": 48,
+      "card": "fork",
+      "text": "A brewery's staff use a small web tool to book the tasting room, order work clothes and report broken lights. About 150 people open it in a week. The three parts run in one program on one machine, and when the clothes supplier's page is slow, the room bookings are slow too. That has happened twice this year, for an hour or so. An outage for everyone is bearable here, and splitting the tool up would cost more than it saves. One developer looks after it on Fridays.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's own reason: \"An outage for everyone is bearable here, and splitting the tool up would cost more than it saves\"."
+    },
+    {
+      "id": "d53-clean-1",
+      "decision": 53,
+      "card": "fork",
+      "text": "A city's waste department has a website that tells people when their bins are collected. Out of every hundred visitors, 85 come from a search engine, on a phone, often an old one. They type a street, read a date and are gone within 40 seconds; most come back a few months later. The present site shows an empty screen for six seconds on a slow connection, and four in ten people leave before anything appears. The dates change twice a year. Two developers look after it.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d53-clean-2",
+      "decision": 53,
+      "card": "fork",
+      "text": "A freight firm has 140 planners who spend seven hours a day on one screen, moving loads from truck to truck. Each move sends a form and loads the whole screen again, which takes two seconds, and a planner makes about 900 moves a day. They work at desks with a wired connection. Their computers are locked, so new software needs a request that takes the IT department three weeks. Rules for driving hours change at short notice, and every planner must have the new ones the same day.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d53-clean-3",
+      "decision": 53,
+      "card": "fork",
+      "text": "A forestry service has 220 rangers who check paths and fences on foot. The law asks for a record of where each ranger walked, to within about 30 metres. A round takes six hours, and the phone stays locked in a pocket for most of it, to save the battery. The rangers now use a web form on their work phones. It notes their place whenever they take the phone out, and the finished tracks have gaps of two kilometres. The forms change perhaps twice a year.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d53-clean-4",
+      "decision": 53,
+      "card": "fork",
+      "text": "A group of animal clinics wants 500 vets to record treatments on a tablet instead of paper. A vet has the record in front of them for most of the shift, jumping between animals, doses and earlier visits, and gets impatient with any wait between screens. Many barns have no signal. When a medicine is withdrawn, every tablet has to show it within the hour. The tablet is always in the vet's hand while in use, and nothing needs to happen once it is put away.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d53-spoiled-1",
+      "decision": 53,
+      "card": "fork",
+      "text": "A charity organises long sponsored walks. Some 8,000 walkers a year want their distance counted, and families want to see that they are safe. Walkers keep the phone in a rucksack for hours. The product therefore needs the position while the screen is off, and sending that goes on while nobody has it open. Today people send a photograph of a paper map at the end, and one distance in ten is disputed. The charity can pay for four months of work by a small team.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Repeats the option's own reason: \"needs the position while the screen is off, and sending that goes on while nobody has it open\"."
+    },
+    {
+      "id": "d53-spoiled-2",
+      "decision": 53,
+      "card": "fork",
+      "text": "A publisher of travel guides has 30,000 short articles on towns, beaches and train lines. Nine readers in ten arrive from a search, read one article for two minutes and leave. On hotel wifi the current site takes seven seconds to show the first line of text, and visits have fallen by a third since last year. The editors change about 50 articles a day, in the morning. As the texts are settled by noon, each article can be turned into a finished page then and simply handed out to whoever asks.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Says the solution in other words: \"each article can be turned into a finished page then and simply handed out to whoever asks\"."
+    },
+    {
+      "id": "d53-spoiled-3",
+      "decision": 53,
+      "card": "fork",
+      "text": "A radio group wants a new tool for the 60 people who put together its daily programme. They sit in it for the whole working day, moving songs, adverts and news around a time line, and in the old tool every change means a wait of three seconds. They work on office computers, in seven cities. The group's four web developers have built two single-page apps in React for the advertising department and would start on this one in January. Corrections to the tool should reach all seven cities on the same day.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team already knows the winning tool: \"have built two single-page apps in React\"."
+    },
+    {
+      "id": "d72-clean-1",
+      "decision": 72,
+      "card": "fork",
+      "text": "An estate agency has 40 agents who write about 120 descriptions of flats a day. A language model now writes a first version from the agent's own notes and puts it in the text box where agents have always typed. The agent has walked through the flat that morning, changes a few sentences and then publishes the listing under their own name. Now and then the model adds a balcony that is not there. Agents laugh about it and take it out. Writing a listing used to take 25 minutes.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d72-clean-2",
+      "decision": 72,
+      "card": "fork",
+      "text": "A phone company's website has a chat in which a language model answers 9,000 questions a day about tariffs. Now and then it names a monthly price that the company does not offer. Last month 14 customers insisted on such a price, and the company had to honour it. All tariffs on sale are in one table of 60 rows, updated every night. Customers expect a reply within a few seconds, and the support desk has twelve people, who are busy on the phone.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d72-clean-3",
+      "decision": 72,
+      "card": "fork",
+      "text": "A kidney clinic sends patients a letter after each blood test, telling them how to change their medicines. A language model writes it from the doctor's notes, about 25 letters a day. A wrong dose reads just as smoothly as a right one, and patients do what the letter says. The right dose depends on weight, on several blood values and on the other medicines, and the notes are free text. Two pharmacists have a quiet hour every afternoon. Letters leave with the next morning's post.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d72-clean-4",
+      "decision": 72,
+      "card": "fork",
+      "text": "A freight forwarder receives 15,000 emails a day asking for space on ships. A language model reads each one and fills in the port code, the container type and the weight, and the result goes straight into the booking system without appearing on anyone's screen. In about 2% of cases the port does not exist or the weight is more than the container can carry, and the shipping line charges for the correction. Port codes and weight limits are published lists. Customers expect a confirmation within five minutes.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d72-spoiled-1",
+      "decision": 72,
+      "card": "fork",
+      "text": "An insurer uses a language model to write the letters that explain why a claim for storm damage is refused. There are about 30 a day. A wrong reason has cost the company two court cases, and it takes someone who knows the policies to notice one, because the letters sound convincing. The letters may leave a day later without harm. The head of claims wants an experienced adjuster to read each letter and agree to it before it is posted. Four adjusters have time for this in the mornings.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Somebody in the story asks for the solution: \"wants an experienced adjuster to read each letter and agree to it before it is posted\"."
+    },
+    {
+      "id": "d72-spoiled-2",
+      "decision": 72,
+      "card": "fork",
+      "text": "A garden centre chain has a language model that answers 5,000 plant questions a day on its website. Sometimes it recommends a product the chain does not sell, or names a price from an old catalogue, and shop staff then argue with customers at the till. The full list of products and prices is in one system. For its printed leaflets the web team already runs a small program that compares every product and price with that list and stops the ones that do not match. Answers on the website must come within seconds.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team already has the winning tool: \"already runs a small program that compares every product and price with that list and stops the ones that do not match\"."
+    },
+    {
+      "id": "d72-spoiled-3",
+      "decision": 72,
+      "card": "fork",
+      "text": "A software firm's 200 employees hold about 90 meetings a day. A language model now writes a summary of each meeting and sends it only to the people who were in the room, who correct it and keep it for themselves. Sometimes it mixes up who promised what. The reader can easily see a mistake, and a mistake costs little. Before this, most meetings had no notes at all. The office team wants to know what should happen between the model and the inbox.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's own reason: \"The reader can easily see a mistake, and a mistake costs little\"."
+    }
+  ],
+  "choiceCards": [
+    {
+      "id": "d5-price-clean",
+      "decision": 5,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A ticket seller tells 120 concert halls about each sale. It used to publish a list that the halls fetched every hour, and halls sold seats that were already gone. Since March the seller sends each sale to an address that the hall gave it, the moment the sale is made. Halls now see a sale within two seconds. Some of them are large, with their own IT department; others run their system on one computer in the box office, which is switched off at night."
+      ],
+      "choices": [
+        {
+          "id": "hourly-delay",
+          "text": "A hall can be up to an hour behind."
+        },
+        {
+          "id": "missed-while-down",
+          "text": "A sale sent while a hall's system is off never arrives, unless there is a way to catch up."
+        },
+        {
+          "id": "empty-requests",
+          "text": "Most of the traffic is halls asking and finding nothing new."
+        },
+        {
+          "id": "held-connections",
+          "text": "The seller's servers must hold a line to every hall all day."
+        }
+      ],
+      "answer": "missed-while-down",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d5-price-spoiled",
+      "decision": 5,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A football site shows live scores to people who leave the page in front of them for a whole match. It chose to keep a connection open to every viewer and send each goal and card as it happens. On a Saturday that is 90,000 viewers. The page now moves within a second. The servers have to hold all 90,000 connections at once, though, and whenever a new version goes out they all drop and come back in the same minute. The team of six has moved its releases to Tuesday."
+      ],
+      "choices": [
+        {
+          "id": "stale-scores",
+          "text": "Viewers see goals several minutes late."
+        },
+        {
+          "id": "public-address",
+          "text": "Every viewer needs a public address that the site can reach."
+        },
+        {
+          "id": "many-connections",
+          "text": "The servers must hold a connection for every viewer, and all of them reconnect after a release."
+        }
+      ],
+      "answer": "many-connections",
+      "spoiled": true,
+      "how": "The text already tells the cost: \"The servers have to hold all 90,000 connections at once\" and \"they all drop and come back in the same minute\"."
+    },
+    {
+      "id": "d5-compare-clean",
+      "decision": 5,
+      "card": "compare",
+      "texts": [
+        "A museum has 80 touch screens in its halls. New texts for them are written in the office and stored in the cloud. The building's network, run by the city, lets the screens reach the internet but lets nothing in. The museum chose to have each screen look for new texts every ten minutes. Curators had hoped to see their changes appear at once, and the texts change about three times a week.",
+        "A fishing cooperative sends catch limits to a small computer on each of its 45 boats. The boats go online through a satellite link that gives them a different, hidden address each time. The cooperative chose to have each boat fetch the limits whenever it connects, and then once an hour. Skippers would like to hear of a change within minutes, and limits change a few times a month."
+      ],
+      "choices": [
+        {
+          "id": "watching-screen",
+          "text": "A person is watching, and updates come every few seconds."
+        },
+        {
+          "id": "constant-change",
+          "text": "The data changes so often that every request finds something new."
+        },
+        {
+          "id": "not-reachable",
+          "text": "The receiver cannot be reached from outside, so it has to start the exchange itself."
+        },
+        {
+          "id": "too-many-receivers",
+          "text": "There are too many receivers to send to each one."
+        }
+      ],
+      "answer": "not-reachable",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d5-compare-spoiled",
+      "decision": 5,
+      "card": "compare",
+      "texts": [
+        "A payment company tells 5,000 shops when a customer disputes a charge. A shop sees about two disputes a month and has a week to answer, though the sooner it starts the better. The shops used to ask every five minutes, and almost every time the answer was that nothing had happened. The company now sends each dispute to the shop's server as soon as it is opened.",
+        "A company that checks the background of job applicants serves 300 employers, each with an HR system on the internet. A check takes between two days and three weeks. The HR systems asked for the result all day long, and nearly all of those requests found nothing new. The company now sends the result to the employer's system when the check is finished."
+      ],
+      "choices": [
+        {
+          "id": "mostly-nothing-new",
+          "text": "News is rare, so asking would nearly always find nothing."
+        },
+        {
+          "id": "behind-firewall",
+          "text": "The receiver cannot be reached from outside."
+        },
+        {
+          "id": "delay-is-fine",
+          "text": "Nobody minds if the news is a day old."
+        }
+      ],
+      "answer": "mostly-nothing-new",
+      "spoiled": true,
+      "how": "Both cases already say the reason: \"almost every time the answer was that nothing had happened\" and \"nearly all of those requests found nothing new\"."
+    },
+    {
+      "id": "d11-price-clean",
+      "decision": 11,
+      "card": "price",
+      "option": "D",
+      "texts": [
+        "An online pharmacy has 30 million orders, of which about 4,000 are waiting to be packed. The packing screen lists those 4,000 all day long and used to take seven seconds. The team added an index that contains only the orders waiting to be packed, and the screen now opens at once. The index takes up a few hundred kilobytes. Next month the customer service team gets a new screen of its own, on which staff will look up a customer's orders from past years."
+      ],
+      "choices": [
+        {
+          "id": "stale-list",
+          "text": "The packing screen can now be a few minutes behind."
+        },
+        {
+          "id": "other-rows-unhelped",
+          "text": "A search among orders that have already been packed gets no help from it."
+        },
+        {
+          "id": "large-on-disk",
+          "text": "The index takes about as much disk space as the table."
+        },
+        {
+          "id": "lost-order",
+          "text": "An order can be missing from the packing screen until the index is rebuilt."
+        }
+      ],
+      "answer": "other-rows-unhelped",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d11-price-spoiled",
+      "decision": 11,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A weather service stores 200 million measurements and adds 40,000 every minute. Forecasters look up one station and one day, hundreds of times an hour, and used to wait twelve seconds. The team added an index on station and time, and the lookup now takes a few milliseconds. Each new measurement has to be written to the index as well as to the table, so the load that brings in the measurements has become about a third slower. The team of five has moved it to a faster disk."
+      ],
+      "choices": [
+        {
+          "id": "slower-writes",
+          "text": "Every new row costs more to write, because the index must be kept up to date."
+        },
+        {
+          "id": "old-results",
+          "text": "Forecasters may see measurements that are out of date."
+        },
+        {
+          "id": "one-station-only",
+          "text": "Only the stations chosen in advance can be looked up quickly."
+        }
+      ],
+      "answer": "slower-writes",
+      "spoiled": true,
+      "how": "The text already tells the cost: \"Each new measurement has to be written to the index as well as to the table, so the load ... has become about a third slower\"."
+    },
+    {
+      "id": "d22-price-clean",
+      "decision": 22,
+      "card": "price",
+      "option": "D",
+      "texts": [
+        "A flower shop chain has three services: orders, stock and delivery. When an order is placed, the order service announces it; the stock service hears this, sets the flowers aside and announces that; the delivery service hears that and plans a van. If there are no flowers left, the stock service says so and the order service cancels. Three teams own the services and release whenever they like. The chain handles 2,000 orders a day and is about to open its own call centre for customers with questions."
+      ],
+      "choices": [
+        {
+          "id": "wait-for-each-other",
+          "text": "Each service holds its data locked until the other two are ready."
+        },
+        {
+          "id": "shared-owner",
+          "text": "The three teams have to share one database and one owner."
+        },
+        {
+          "id": "central-change",
+          "text": "Every new step has to be built into one central service."
+        },
+        {
+          "id": "no-overview",
+          "text": "No single place knows how far an order has come or where it stopped."
+        }
+      ],
+      "answer": "no-overview",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d22-price-spoiled",
+      "decision": 22,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A lottery keeps winning tickets in one database and the prize fund in another, in the same building. Paying a prize must strike off the ticket and take the money, and neither can be put back. The team chose two-phase commit: both databases get ready, then both commit. It works well at ten prizes a minute. When the program that leads the exchange crashed in June, though, both databases kept their rows locked and no prize could be paid until someone cleared them by hand an hour later."
+      ],
+      "choices": [
+        {
+          "id": "locks-while-waiting",
+          "text": "If one side or the leader stops at the wrong moment, the others stay locked and wait."
+        },
+        {
+          "id": "paid-then-undone",
+          "text": "A prize can be shown as paid and taken back later."
+        },
+        {
+          "id": "one-team",
+          "text": "Both databases have to be merged under one team."
+        }
+      ],
+      "answer": "locks-while-waiting",
+      "spoiled": true,
+      "how": "The text already tells the cost: \"both databases kept their rows locked and no prize could be paid until someone cleared them by hand\"."
+    },
+    {
+      "id": "d22-compare-clean",
+      "decision": 22,
+      "card": "compare",
+      "texts": [
+        "A land registry records who owns a house, and a mortgage register records who has lent money on it. Two offices keep them by law, in the same data centre. When a house is sold, both must change. The first may reject the sale because of an inheritance dispute, the second because of an unpaid loan. An entry in either register is legally binding from the second it is made. The offices chose two-phase commit.",
+        "A gas trader needs room in a pipeline and room in a storage cavern for every delivery. Two departments sell these from two databases that stand side by side. Either can be full by the time a request comes in. Market rules say that a sale, once entered, stands and must be paid for, whether the gas flows or not. About 20 deliveries an hour are arranged. The departments chose two-phase commit."
+      ],
+      "choices": [
+        {
+          "id": "many-steps",
+          "text": "There are many steps, and someone has to see where each case stands."
+        },
+        {
+          "id": "no-safe-order",
+          "text": "Both parts can still say no and neither can take its entry back, so going first is unsafe for either."
+        },
+        {
+          "id": "independent-teams",
+          "text": "The two sides want to release their software without waiting for each other."
+        },
+        {
+          "id": "outside-company",
+          "text": "One of the parts belongs to an outside company."
+        }
+      ],
+      "answer": "no-safe-order",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d22-compare-spoiled",
+      "decision": 22,
+      "card": "compare",
+      "texts": [
+        "A theatre sells seats and charges cards through a payment provider. The team first wanted one transaction over both. But the provider is another company and will not take part in a transaction with the theatre's database. The theatre now holds the seat, charges the card, and releases the seat if the charge fails. There are about 3,000 sales on a busy evening, and a held seat is freed after ten minutes.",
+        "A dental clinic books a treatment and asks the patient's insurer to reserve the money. The insurer is a separate company, and its system cannot join a transaction in the clinic's database. The clinic now books the chair, asks the insurer, and cancels the booking if the answer is no. This happens about 80 times a day, and the insurer usually answers in under a minute."
+      ],
+      "choices": [
+        {
+          "id": "cannot-undo",
+          "text": "None of the steps can be undone once it is made."
+        },
+        {
+          "id": "one-owner",
+          "text": "Both parts could easily be given to one team."
+        },
+        {
+          "id": "outside-cannot-join",
+          "text": "Part of the work is done by an outside company, which cannot join our transaction."
+        }
+      ],
+      "answer": "outside-cannot-join",
+      "spoiled": true,
+      "how": "Both cases already say the reason: \"the provider is another company and will not take part in a transaction\" and \"a separate company, and its system cannot join a transaction\"."
+    },
+    {
+      "id": "d35-price-clean",
+      "decision": 35,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A company that sells train tickets for a whole country runs in one cloud region. After an outage that lasted a working day, it set up a second region of the same size, 600 kilometres away. Changes in the database flow there within a second, and in an emergency all traffic would be sent there. In the drill, the move took nine minutes. Customers are all in the one country, and the first region has been healthy for the two years since. The operations team is ten people."
+      ],
+      "choices": [
+        {
+          "id": "conflicting-sales",
+          "text": "Both regions can sell the same seat at the same moment."
+        },
+        {
+          "id": "day-to-return",
+          "text": "Coming back after a lost region takes most of a day."
+        },
+        {
+          "id": "paying-for-idle",
+          "text": "A full set of machines is paid for all year and does almost no work."
+        },
+        {
+          "id": "lost-day",
+          "text": "The sales made since the night before are lost with the region."
+        }
+      ],
+      "answer": "paying-for-idle",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d35-price-spoiled",
+      "decision": 35,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A note-taking service has customers in Asia, Europe and America and chose to run live in all three at once, each region taking changes from the people near it. When Singapore was lost for five hours last year, hardly anyone noticed. Teams with members in several places do sometimes change the same note in two regions in the same second, and the developers had to write rules for which change wins, and a screen for the cases the rules cannot settle. That took four people most of a year."
+      ],
+      "choices": [
+        {
+          "id": "slow-far-away",
+          "text": "People far from the main region wait longer for each change."
+        },
+        {
+          "id": "settle-conflicts",
+          "text": "Two regions can accept clashing changes, and someone has to decide which one stands."
+        },
+        {
+          "id": "unused-machines",
+          "text": "Two of the regions stand idle until the third one fails."
+        }
+      ],
+      "answer": "settle-conflicts",
+      "spoiled": true,
+      "how": "The text already tells the cost: \"change the same note in two regions in the same second, and the developers had to write rules for which change wins\"."
+    },
+    {
+      "id": "d48-price-clean",
+      "decision": 48,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A company that runs the tills of 9,000 restaurants had two evenings last year on which every till stopped. It now runs fifteen complete copies of its system, each with its own servers and database, and each restaurant belongs to one copy. A new version goes to one copy first and to the others over two days. In May a bad version stopped 600 restaurants instead of all of them. The company has 50 engineers, and restaurants rarely share anything with each other."
+      ],
+      "choices": [
+        {
+          "id": "all-stop-together",
+          "text": "One bad version still stops every restaurant at once."
+        },
+        {
+          "id": "spare-room-and-router",
+          "text": "Each copy needs its own spare room, and something must send every restaurant to the right copy."
+        },
+        {
+          "id": "slow-supplier",
+          "text": "One slow supplier can hold up all 9,000 restaurants."
+        },
+        {
+          "id": "mixed-data",
+          "text": "Restaurants can see each other's sales by mistake."
+        }
+      ],
+      "answer": "spare-room-and-router",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d48-price-spoiled",
+      "decision": 48,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A property site lets agents search listings and export them as large files. Exports used to take all 80 workers and searches stood still, so the team gave exports 30 workers and searches 50. Searches have been quick since then, even on the last day of the month, when exports peak. For most of the month, however, the 30 export workers have nothing to do, and on Sunday evenings searches queue up while those 30 stand idle beside them. Six developers run the site."
+      ],
+      "choices": [
+        {
+          "id": "idle-beside-queue",
+          "text": "Room set aside for one kind of work stays unused while the other kind waits."
+        },
+        {
+          "id": "export-blocks-search",
+          "text": "A large export can still bring searches to a halt."
+        },
+        {
+          "id": "route-each-agent",
+          "text": "Every agent has to be sent to the right copy of the site."
+        }
+      ],
+      "answer": "idle-beside-queue",
+      "spoiled": true,
+      "how": "The text already tells the cost: \"searches queue up while those 30 stand idle beside them\"."
+    },
+    {
+      "id": "d53-price-clean",
+      "decision": 53,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A company that delivers meals on bicycles gives its 6,000 riders a program they install on their own phones. It follows the rider's position with the screen dark, and customers see on a map where their meal is. Riders like it, and lost orders have halved. Pay rules differ by city, and the program works out each rider's bonus itself. Last week the company agreed new bonuses with the riders' union, to begin on Friday. Five developers work on the program, for two kinds of phone."
+      ],
+      "choices": [
+        {
+          "id": "position-stops",
+          "text": "The position is lost as soon as the rider locks the phone."
+        },
+        {
+          "id": "reload-each-tap",
+          "text": "Every tap has to load a new page from the server."
+        },
+        {
+          "id": "not-found-in-search",
+          "text": "Riders cannot open it without coming from a search engine."
+        },
+        {
+          "id": "slow-to-reach-all",
+          "text": "A change waits for the store's review and for each rider to update."
+        }
+      ],
+      "answer": "slow-to-reach-all",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d53-price-spoiled",
+      "decision": 53,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "An accounting firm rebuilt its bookkeeping tool as an app that runs in the browser. Bookkeepers keep it on the screen all day, and each click now answers at once instead of after two seconds. The firm uses the same app for the page where clients look at a single invoice, reached from a link in an email. Those clients first have to download three megabytes of code and look at an empty page for five seconds, all for one invoice. Several have complained. Seven developers work on the tool."
+      ],
+      "choices": [
+        {
+          "id": "slow-updates",
+          "text": "Corrections reach people only after a store has reviewed them."
+        },
+        {
+          "id": "slow-first-view",
+          "text": "The first view is slow, because the code has to arrive before anything is shown."
+        },
+        {
+          "id": "slow-each-click",
+          "text": "Every click has to wait for a new page from the server."
+        }
+      ],
+      "answer": "slow-first-view",
+      "spoiled": true,
+      "how": "The text already tells the cost: \"first have to download three megabytes of code and look at an empty page for five seconds\"."
+    },
+    {
+      "id": "d72-price-clean",
+      "decision": 72,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A town's building office uses a language model to write its replies to requests for building permits. An inspector reads every reply, changes it where needed and sends it. There are about 35 a day, and three inspectors share the work beside their visits to building sites. Replies are clearer than before, and appeals have gone down. From next year the office will also answer for two neighbouring towns, which together receive about four times as many requests. No new inspectors are planned."
+      ],
+      "choices": [
+        {
+          "id": "waits-for-reader",
+          "text": "Every reply waits for someone with time to read it, so the number of replies is limited by people."
+        },
+        {
+          "id": "applicant-finds-error",
+          "text": "The applicant is the first person who could notice a mistake."
+        },
+        {
+          "id": "stock-reply",
+          "text": "Applicants get a standard reply whenever a program finds something odd."
+        },
+        {
+          "id": "rules-in-code",
+          "text": "Every kind of mistake has to be described to a program beforehand."
+        }
+      ],
+      "answer": "waits-for-reader",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d72-price-spoiled",
+      "decision": 72,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "An airline's website has a chat in which a language model answers questions about luggage. The team put a check behind it: every weight and fee in an answer must be in the airline's fee table, or the customer gets a standard reply with a phone number. Wrong fees have disappeared. The check also stops good answers, though, for instance when the model adds up two bags correctly and the sum is not in the table. About one customer in twelve gets the standard reply for no good reason and has to ring."
+      ],
+      "choices": [
+        {
+          "id": "day-of-waiting",
+          "text": "Customers wait until an employee has read the answer."
+        },
+        {
+          "id": "customer-must-notice",
+          "text": "Customers have to spot a wrong fee themselves."
+        },
+        {
+          "id": "good-answers-blocked",
+          "text": "Some correct answers are stopped, and those customers get less help than they could have had."
+        }
+      ],
+      "answer": "good-answers-blocked",
+      "spoiled": true,
+      "how": "The text already tells the cost: \"The check also stops good answers\" and \"gets the standard reply for no good reason\"."
+    },
+    {
+      "id": "d72-compare-clean",
+      "decision": 72,
+      "card": "compare",
+      "texts": [
+        "A legal advice centre uses a language model to write to tenants who have been told to leave their home. The letter says what to do and by which day. The day depends on the type of contract, the date of the notice and local rules. Most tenants have never dealt with a court. The centre writes about 15 letters a day, and a housing lawyer reads each one before it goes out.",
+        "A supplier of crop sprays lets growers send in a description of a plant disease. A language model writes back which products to mix and how much of each. The mix depends on the crop, the soil and what was sprayed before. A strong mix can ruin a field, and growers write in because they do not know the disease. An agronomist reads each of the 20 or so replies a day before it is sent."
+      ],
+      "choices": [
+        {
+          "id": "list-to-compare",
+          "text": "A program can compare the answer with a list of allowed values."
+        },
+        {
+          "id": "reader-edits",
+          "text": "The person who gets the text will rewrite it anyway."
+        },
+        {
+          "id": "too-many-to-read",
+          "text": "There are far too many answers for people to read."
+        },
+        {
+          "id": "receiver-cannot-tell",
+          "text": "The person who gets it could not tell that it is wrong, and would be harmed by following it."
+        }
+      ],
+      "answer": "receiver-cannot-tell",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d72-compare-spoiled",
+      "decision": 72,
+      "card": "compare",
+      "texts": [
+        "A marketplace has a language model write replies to sellers, and an employee had to approve each one. With 1,100 replies a day per employee, people pressed yes without reading. The marketplace replaced this step with a program that looks for amounts and dates that are not in the seller's account. Replies that fail get a standard text, and the employees went back to answering difficult cases.",
+        "A hospital group has a language model turn doctors' notes into billing codes. A clerk confirmed each code, about 900 a day, and nobody really looked at them any more: the approvals had become a habit. The group now has a program that refuses codes that do not exist or do not fit the department. Refused ones are set aside, and the clerks look into those only."
+      ],
+      "choices": [
+        {
+          "id": "approval-without-reading",
+          "text": "People asked to approve too many stop reading, so the approval protects nobody."
+        },
+        {
+          "id": "harmless-mistakes",
+          "text": "A mistake costs so little that nothing is needed."
+        },
+        {
+          "id": "no-rule-possible",
+          "text": "No program could recognise a bad answer."
+        }
+      ],
+      "answer": "approval-without-reading",
+      "spoiled": true,
+      "how": "Both cases already say the reason: \"people pressed yes without reading\" and \"nobody really looked at them any more: the approvals had become a habit\"."
+    }
+  ]
+}

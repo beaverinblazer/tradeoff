@@ -1,0 +1,169 @@
+// What a card asks, before any of its key is shown.
+import type { CardKind, Direction, Scenario } from '@tradeoff/content/schema';
+import type { Confidence } from '../schedule/history.ts';
+import type { Given } from './grade.ts';
+import { type Library, decisionOf, domainName, optionOf } from './library.ts';
+import { shuffled } from './shuffle.ts';
+
+export interface Item {
+  id: string;
+  text: string;
+}
+
+export interface Question {
+  /** The kind of card, and the domain it is set in. */
+  about: string;
+  heading: string;
+  /** The scenario: one text, or two cases with their domains. */
+  scenes: readonly { title?: string; text: string }[];
+  /** What stands apart from the scenario: the new fact, or the option that was chosen. */
+  fact?: { label: string; text: string };
+  label: string;
+  items: readonly Item[];
+  /** Options are picked by letter, the rest by number. */
+  lettered: boolean;
+  picks: 1 | 2;
+  /** Only on a fork. */
+  reasons?: readonly Item[];
+  /** Only on a messy case: the learner names the cost they accept. */
+  asksCost: boolean;
+}
+
+export const KIND_NAMES: Readonly<Record<CardKind, string>> = {
+  fork: 'Fork',
+  messy: 'Messy case',
+  shift: 'Shift',
+  ask: 'Ask',
+  price: 'Price',
+  compare: 'Compare',
+  note: 'Note',
+};
+
+export const DIRECTIONS: Readonly<Record<Direction, string>> = {
+  'much-less': 'Much less suitable',
+  less: 'Less suitable',
+  same: 'Just as suitable',
+  more: 'More suitable',
+  'much-more': 'Much more suitable',
+};
+
+const named = ({ id, name }: { id: string; name: string }) => ({ id, text: name });
+
+export function questionOf(scenario: Scenario, library: Library): Question {
+  const kind = KIND_NAMES[scenario.card];
+  const mixed = (items: readonly Item[]): Item[] =>
+    shuffled(items, scenario.id).map(({ id, text }) => ({ id, text }));
+  const base = { lettered: false, picks: 1, asksCost: false } as const;
+
+  if (scenario.card === 'compare') {
+    return {
+      ...base,
+      about: kind,
+      heading: 'What do these two cases have in common?',
+      scenes: scenario.cases.map(({ domain, text }) => ({
+        title: domainName(domain, library),
+        text,
+      })),
+      label: 'The deep reason they share',
+      items: mixed(scenario.choices),
+    };
+  }
+
+  const set = {
+    ...base,
+    about: `${kind} · ${domainName(scenario.domain, library)}`,
+    scenes: [{ text: scenario.text }],
+  };
+  if (scenario.card === 'note') {
+    return {
+      ...set,
+      heading: 'What follows?',
+      label: 'It follows that',
+      items: mixed(scenario.choices),
+    };
+  }
+
+  const decision = decisionOf(scenario.decision, library);
+  switch (scenario.card) {
+    case 'fork':
+    case 'messy':
+      return {
+        ...set,
+        heading: decision.question,
+        label: 'Which fits best?',
+        items: decision.options.map(named),
+        lettered: true,
+        ...(scenario.card === 'fork' ? { reasons: mixed(scenario.reasons) } : { asksCost: true }),
+      };
+    case 'shift': {
+      const { name } = optionOf(decision, scenario.option);
+      return {
+        ...set,
+        heading: `${name}: a better or a worse fit after the new fact?`,
+        fact: { label: 'New fact', text: scenario.newFact },
+        label: 'It is now',
+        items: Object.entries(DIRECTIONS).map(([id, text]) => ({ id, text })),
+      };
+    }
+    case 'ask':
+      return {
+        ...set,
+        heading: 'Which 2 questions would you ask first?',
+        label: 'The 2 whose answers would change the decision most',
+        items: mixed(scenario.questions),
+        picks: 2,
+      };
+    case 'price':
+      return {
+        ...set,
+        heading: 'What did you give up?',
+        fact: { label: 'You chose', text: optionOf(decision, scenario.option).name },
+        label: 'You gave up',
+        items: mixed(scenario.choices),
+      };
+  }
+}
+
+/** What still has to be given before the confidence tap, in words. */
+export function missingFrom(question: Question, given: Given): string | undefined {
+  const left = question.picks - given.picks.length;
+  const missing = [
+    ...(left > 0
+      ? [
+          question.picks === 2
+            ? `${left} more ${left === 1 ? 'question' : 'questions'}`
+            : 'an answer',
+        ]
+      : []),
+    ...(question.reasons && given.reason === undefined ? ['a reason'] : []),
+    ...(question.asksCost && !given.cost?.trim() ? ['the cost you accept'] : []),
+  ];
+  return missing.length === 0 ? undefined : `First give ${missing.join(' and ')}.`;
+}
+
+export const CONFIDENCE: readonly { id: Confidence; text: string; key: string }[] = [
+  { id: 'low', text: 'Low', key: 'l' },
+  { id: 'medium', text: 'Medium', key: 'm' },
+  { id: 'high', text: 'High', key: 'h' },
+];
+
+export type Shortcut = { pick: string } | { reason: string } | { confidence: Confidence };
+
+/** What a key stands for on this card. */
+export function shortcut(question: Question, key: string): Shortcut | undefined {
+  const pressed = key.toLowerCase();
+  const confidence = CONFIDENCE.find((one) => one.key === pressed);
+  if (confidence) return { confidence: confidence.id };
+  const byNumber = question.lettered ? question.reasons : question.items;
+  const item = /^[1-6]$/.test(pressed) ? byNumber?.[Number(pressed) - 1] : undefined;
+  if (item) return question.lettered ? { reason: item.id } : { pick: item.id };
+  const option = question.lettered && question.items.find(({ id }) => id.toLowerCase() === pressed);
+  return option ? { pick: option.id } : undefined;
+}
+
+/** The picks after one is tapped: one replaces another, but of two, one must be let go first. */
+export function picked({ picks: count }: Question, picks: readonly string[], id: string) {
+  if (count === 1) return [id];
+  if (picks.includes(id)) return picks.filter((one) => one !== id);
+  return picks.length < count ? [...picks, id] : picks;
+}

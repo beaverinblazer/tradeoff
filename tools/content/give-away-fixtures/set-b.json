@@ -1,0 +1,1362 @@
+{
+  "fixture": "FIXTURE: made-up scenarios that test the give-away rule, half of them spoiled on purpose. Not course content: nothing here was checked against a source.",
+  "decisions": [
+    {
+      "number": 20,
+      "question": "What do we split the data by?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Customer or tenant",
+          "winsWhen": "Nearly every request is about one customer, and no customer is huge.",
+          "givenAwayBy": [
+            "tenant id",
+            "by tenant",
+            "per tenant",
+            "by customer",
+            "customer id",
+            "tenant-based sharding"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Hash of the record's id",
+          "winsWhen": "Records are read one by one, and load must be even.",
+          "givenAwayBy": [
+            "hash",
+            "hashed",
+            "hashing",
+            "consistent hashing",
+            "spread uniformly",
+            "randomly distributed"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Range",
+          "winsWhen": "Reads ask for neighbours, and new writes do not all land at the end.",
+          "givenAwayBy": [
+            "range partitioning",
+            "key ranges",
+            "range-based",
+            "by range",
+            "sorted key space",
+            "contiguous ranges"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Combined key",
+          "winsWhen": "One customer's records are read in order, or one customer is too big for a shard.",
+          "givenAwayBy": [
+            "composite key",
+            "compound key",
+            "partition key and sort key",
+            "sort key",
+            "clustering key",
+            "sub-shards",
+            "salting",
+            "key suffix"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 43,
+      "question": "How do people prove who they are when they sign in?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Own password plus second factor",
+          "winsWhen": "People have no account elsewhere that we can rely on, not everyone can use passkeys, and we can run sign-in and recovery safely.",
+          "givenAwayBy": [
+            "TOTP",
+            "2FA",
+            "MFA",
+            "one-time code",
+            "authenticator app",
+            "username and password",
+            "second factor"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Passkeys",
+          "winsWhen": "Stolen, reused or phished passwords are the main danger, people have recent devices, and there is a safe way back for someone who loses them.",
+          "givenAwayBy": [
+            "passkey",
+            "WebAuthn",
+            "FIDO2",
+            "passwordless",
+            "Face ID",
+            "fingerprint unlock",
+            "phishing-resistant"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Identity provider",
+          "winsWhen": "Staff or business customers already have company accounts, or we do not want to hold passwords.",
+          "givenAwayBy": [
+            "SSO",
+            "single sign-on",
+            "SAML",
+            "OpenID Connect",
+            "OIDC",
+            "identity provider",
+            "Okta",
+            "Entra"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 94,
+      "question": "Which way do large uploads travel?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Through our servers",
+          "winsWhen": "Files are small, or must be checked before they are stored.",
+          "givenAwayBy": [
+            "proxy the upload",
+            "proxied upload",
+            "through our API",
+            "through the backend",
+            "server-side upload",
+            "inline scanning"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Straight to storage, signed link",
+          "winsWhen": "Files are large or many, and checking afterwards is fine.",
+          "givenAwayBy": [
+            "presigned",
+            "pre-signed",
+            "signed URL",
+            "signed link",
+            "direct-to-storage",
+            "direct upload",
+            "SAS token"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Resumable parts to storage",
+          "winsWhen": "Files are very large, or connections drop.",
+          "givenAwayBy": [
+            "multipart",
+            "resumable",
+            "chunked",
+            "in chunks",
+            "in parts",
+            "tus",
+            "pick up where it left off"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 24,
+      "question": "A call got no answer in time. What do we do?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Give up quickly",
+          "winsWhen": "The caller above will retry, or a late answer is worthless.",
+          "givenAwayBy": [
+            "fail fast",
+            "failing fast",
+            "return an error at once",
+            "abandon the call",
+            "short timeout"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Retry with backoff and a limit",
+          "winsWhen": "The fault is brief, the action is safe to repeat, and nobody above retries too.",
+          "givenAwayBy": ["retry", "retries", "backoff", "jitter", "try again"]
+        },
+        {
+          "id": "C",
+          "name": "Queue and finish later",
+          "winsWhen": "It must happen, but not now.",
+          "givenAwayBy": [
+            "queue",
+            "outbox",
+            "SQS",
+            "RabbitMQ",
+            "background job",
+            "asynchronously",
+            "later on"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Ask a second copy",
+          "winsWhen": "Reads are cheap, the slowest few are the problem, and the other side is not overloaded.",
+          "givenAwayBy": [
+            "hedged request",
+            "hedging",
+            "backup request",
+            "second replica",
+            "duplicate request",
+            "first answer wins"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 70,
+      "question": "The model's answers fall short. Do we put more in the prompt, look things up, or train it?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Put everything in the prompt",
+          "winsWhen": "Everything this request may need, for this person, is small enough to send each time.",
+          "givenAwayBy": [
+            "context window",
+            "long context",
+            "system prompt",
+            "paste it all in",
+            "send the whole document",
+            "prompt caching"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Look it up (retrieval)",
+          "winsWhen": "The material is too large to send each time, and it is found by a search or by asking our own database.",
+          "givenAwayBy": [
+            "RAG",
+            "retrieval",
+            "vector database",
+            "embeddings",
+            "semantic search",
+            "search index",
+            "look up",
+            "pgvector"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Train on examples (fine-tuning)",
+          "winsWhen": "The facts are there but style, format or judgement is still wrong, or a cheaper model must learn one task, and we have good examples.",
+          "givenAwayBy": [
+            "fine-tune",
+            "fine-tuning",
+            "LoRA",
+            "training set",
+            "train the model",
+            "distillation",
+            "labelled pairs"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 28,
+      "question": "Two places changed the same thing without seeing each other. Which change stays?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Last one wins",
+          "winsWhen": "Losing a change is harmless, or each record has one writer.",
+          "givenAwayBy": [
+            "last write wins",
+            "last-write-wins",
+            "LWW",
+            "overwrite",
+            "latest timestamp",
+            "newest wins"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Merge by a rule",
+          "winsWhen": "Changes can be combined, such as items in a cart, counters or sets.",
+          "givenAwayBy": ["CRDT", "merge", "union of", "combine both", "add them up", "G-counter"]
+        },
+        {
+          "id": "C",
+          "name": "Keep both and choose",
+          "winsWhen": "Both changes matter and no rule is safe, as with documents or medical notes.",
+          "givenAwayBy": [
+            "keep both",
+            "siblings",
+            "conflict copy",
+            "review screen",
+            "side by side",
+            "resolve manually"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Home region takes all writes",
+          "winsWhen": "Records clearly belong to one place, and a longer trip from elsewhere is fine.",
+          "givenAwayBy": [
+            "home region",
+            "single leader",
+            "owning region",
+            "geo-partitioning",
+            "write primary",
+            "route all writes"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 31,
+      "question": "Where do reports and live numbers get computed?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Query the main database or replica",
+          "winsWhen": "Data is small, questions are few, and one extra system is too much.",
+          "givenAwayBy": [
+            "read replica",
+            "replica",
+            "plain SQL query",
+            "materialized view",
+            "no new system"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Scheduled load into a warehouse",
+          "winsWhen": "Analysts ask heavy, changing questions, and data minutes to hours old is fine.",
+          "givenAwayBy": [
+            "warehouse",
+            "Snowflake",
+            "BigQuery",
+            "Redshift",
+            "ETL",
+            "nightly load",
+            "batch job"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Compute continuously from a stream",
+          "winsWhen": "Someone or something acts within seconds.",
+          "givenAwayBy": [
+            "stream",
+            "streaming",
+            "Kafka",
+            "Flink",
+            "Kinesis",
+            "real-time pipeline",
+            "event by event"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "d20-clean-1",
+      "decision": 20,
+      "card": "fork",
+      "text": "A bookkeeping service serves 9,000 small firms from one Postgres database that is nearly out of write capacity. Almost every screen and job works on a single firm's invoices, ledgers and staff, often joining several tables in one transaction. The largest firm holds about 0.4% of all rows. A monthly internal report totals figures across every firm and may take an hour. Five engineers plan to move to eight database servers. What should decide where a row lives?",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d20-clean-2",
+      "decision": 20,
+      "card": "fork",
+      "text": "A parcel locker network records each pickup code as its own row: 300 million live codes, growing by 4 million a day. A locker terminal asks for exactly one code at a time and needs an answer in under 50 ms. Nobody lists codes in order, and reporting is done elsewhere from nightly copies. Codes are issued by region, and one metropolitan region produces 45% of traffic. The team of four must spread the table over twelve database servers.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d20-clean-3",
+      "decision": 20,
+      "card": "fork",
+      "text": "A library consortium's catalogue has 80 million titles. The most used feature is a shelf browser: a reader lands on one call number and scrolls through the twenty titles before and after it. New acquisitions arrive all over the classification, from medicine to poetry, with no area growing much faster than the others. Single-title lookups also happen. One database server can no longer hold the catalogue and its indexes, so three engineers must divide it across six.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d20-clean-4",
+      "decision": 20,
+      "card": "fork",
+      "text": "A farm sensor company stores soil and weather readings for 2,000 farms. The dashboard always asks for one farm's readings between two moments, oldest first. Most farms have under fifty sensors, but one agricultural group has 40,000 and produces a third of all writes, more than any single database server can take. The team runs a wide-column store on nine servers and can define the key as it likes. Customers complain that charts load slowly at harvest time.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d20-spoiled-1",
+      "decision": 20,
+      "card": "fork",
+      "text": "A clinic booking product hosts 1,200 practices, none larger than a small hospital department. Its database is running out of room. Every request starts from a practice's login, and the engineers already pass the tenant id into every query and have used it to split the audit log with good results. Appointments, patients and invoices are read and written together. A cross-practice report runs once a week. The team of six wants four database servers.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "The team already does the winning thing: 'pass the tenant id into every query and have used it to split the audit log with good results'."
+    },
+    {
+      "id": "d20-spoiled-2",
+      "decision": 20,
+      "card": "fork",
+      "text": "A ticketing firm stores 500 million scanned-ticket records, each fetched alone by the gate scanner. Ids are issued in increasing order, so tonight's event would otherwise hammer one machine. The lead notes that if the ids were scrambled first, every server would get a similar share of the work, and nobody ever needs to list tickets in sequence anyway. There are ten database servers and three engineers, and gates complain of queues at doors opening.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The solution is said in other words: 'if the ids were scrambled first, every server would get a similar share'."
+    },
+    {
+      "id": "d20-spoiled-3",
+      "decision": 20,
+      "card": "fork",
+      "text": "A messaging app for sports clubs holds two billion messages. People open one club's chat and scroll back through it newest first. A few national federations have channels with millions of members, far too much for any one machine. Someone in the design review says: 'Can't we keep each club's messages together in time order, and cut just the giant ones into several pieces?' Four engineers run a distributed database across twelve servers.",
+      "answer": "D",
+      "spoiled": true,
+      "how": "Somebody in the story asks for the solution: 'keep each club's messages together in time order, and cut just the giant ones into several pieces'."
+    },
+    {
+      "id": "d43-clean-1",
+      "decision": 43,
+      "card": "fork",
+      "text": "A seed and fertiliser cooperative is launching online ordering for 14,000 member farmers. Many share one old family computer or use basic Android phones several years out of date. They have private email addresses of every kind, some none at all, and no employer. A stolen account could place orders on credit up to 5,000 euros. The cooperative's local offices know members by sight and can reset access in person. Three developers will run the service.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d43-clean-2",
+      "decision": 43,
+      "card": "fork",
+      "text": "A crypto-free online brokerage for retail savers has 200,000 customers, nearly all on phones bought in the last four years. In the past quarter, fake login pages sent by text message captured passwords and the texted codes that followed, and 60 accounts were emptied. Customers have no work account to rely on. Support can already re-verify a person by video against their identity document when a phone is lost. What should the default way in become?",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d43-clean-3",
+      "decision": 43,
+      "card": "fork",
+      "text": "A company sells rostering software to hotel chains. Its newest prospect, with 8,000 employees, requires that its own IT department decide who can get in, apply its own login rules, and cut off leavers centrally the same day. Every employee there has a company email account. The product today keeps its own passwords, and two earlier customers have complained about staff keeping access after quitting. Four engineers can spend a quarter on this.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d43-clean-4",
+      "decision": 43,
+      "card": "fork",
+      "text": "A travel agency's internal booking console is used by 70 employees, who already get email, calendar and documents from a hosted office suite the agency pays for. New hires wait days for access, and last month a former agent was found still able to open customer itineraries with card details masked. The console has a homegrown user table. One part-time developer maintains everything and has been asked to tidy up sign-in.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d43-spoiled-1",
+      "decision": 43,
+      "card": "fork",
+      "text": "A hospital supplier sells a portal to 90 clinics. Each clinic already manages its staff in Microsoft Entra, and their administrators complain that they must create and delete portal users by hand. The supplier's developers connected the first clinic to its Entra accounts for a pilot and it went smoothly. Passwords in the portal are reset about 200 times a month. Two developers own sign-in. What should the other clinics get?",
+      "answer": "C",
+      "spoiled": true,
+      "how": "The team already has the winning tool working: 'connected the first clinic to its Entra accounts for a pilot and it went smoothly'."
+    },
+    {
+      "id": "d43-spoiled-2",
+      "decision": 43,
+      "card": "fork",
+      "text": "A payroll app for household employers has 30,000 users on recent phones. Attackers keep getting in with passwords leaked from other sites and with convincing fake login emails, then change the bank account wages go to. The product owner wants people to unlock the app with the face or fingerprint check on their phone, with nothing typed that could be stolen. Support can verify identity by post when a phone is lost.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Someone asks for the solution in other words: 'unlock the app with the face or fingerprint check on their phone, with nothing typed that could be stolen'."
+    },
+    {
+      "id": "d43-spoiled-3",
+      "decision": 43,
+      "card": "fork",
+      "text": "A charity runs a shelter-volunteer portal for 600 people, many retired with old phones or a shared tablet. They have no organisational accounts that the charity could rely on, and not all of their devices can do anything newer than typing. One developer can run sign-in and recovery, and coordinators know everyone personally. A stolen account would reveal shift times and phone numbers. The board asks how volunteers should get in.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's own reason: 'no organisational accounts that the charity could rely on, and not all of their devices can do anything newer'; 'can run sign-in and recovery'."
+    },
+    {
+      "id": "d94-clean-1",
+      "decision": 94,
+      "card": "fork",
+      "text": "An HR tool lets employees attach a receipt or a signed form, usually a phone photo of 1 to 3 MB, about 2,000 a day. The customer contract says no file may be written to any storage until it has passed a malware scan and been checked for national identity numbers, which must be blacked out. Three application servers sit at 15% load. Users are mostly on office Wi-Fi. How should attachments reach storage?",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d94-clean-2",
+      "decision": 94,
+      "card": "fork",
+      "text": "A property listing site receives 60,000 photos and floor-plan scans an hour at weekends, each 15 to 40 MB, from agents on office broadband. The web servers that also serve searches run out of memory and search gets slow while agents upload. Thumbnails and a moderation check already run after a file has landed, and a listing is not shown until they pass. Uploads rarely fail. Two engineers can change the upload path.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d94-clean-3",
+      "decision": 94,
+      "card": "fork",
+      "text": "Documentary crews send raw footage to an editing house from hotels and field sites: single files of 20 to 80 GB over mobile or satellite links that cut out several times an hour. Crews complain that after six hours a transfer dies and begins again from nothing. Footage is catalogued after it arrives. The house keeps files in cloud object storage and has one developer, who also maintains the small web server crews log into.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d94-clean-4",
+      "decision": 94,
+      "card": "fork",
+      "text": "A telehealth service accepts skin photos from patients, compressed by the app to under 500 KB, around 300 a day. A clinician sees them hours later. Regulation here requires that an image be confirmed free of malicious content and stripped of location data before it is saved anywhere. The single backend is mostly idle. A new developer suggests redesigning uploads to prepare for growth. Which path suits these photos?",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d94-spoiled-1",
+      "decision": 94,
+      "card": "fork",
+      "text": "A podcast host takes 5,000 episode files a day, 50 to 300 MB each, and its API servers spend most of their bandwidth just relaying them. Transcoding and checks already happen after arrival. The team already hands out presigned S3 links for listeners' private downloads and knows the library well. Creators mostly upload from home broadband, and failures are rare. What should change for incoming episodes?",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team already has and knows the winning tool: 'already hands out presigned S3 links'."
+    },
+    {
+      "id": "d94-spoiled-2",
+      "decision": 94,
+      "card": "fork",
+      "text": "A marine survey firm uploads sonar files of 40 GB from ships whose satellite link drops many times a day. Each drop throws away hours of work, and crews ask why the transfer cannot simply continue from the point it reached, sending only the missing pieces. Files are checked by analysts days later. Storage is cloud object storage, and two developers look after the upload tool.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Somebody asks for the solution: 'continue from the point it reached, sending only the missing pieces'."
+    },
+    {
+      "id": "d94-spoiled-3",
+      "decision": 94,
+      "card": "fork",
+      "text": "A bank's onboarding app collects identity document scans of about 2 MB each, 800 a day. Policy says every file has to be inspected before it is allowed to be stored, so our own code needs to see the bytes on their way in. Servers have plenty of spare capacity, and customers are on ordinary home or mobile connections. Three engineers are choosing the upload path.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "States the option's reason and the path: 'inspected before it is allowed to be stored, so our own code needs to see the bytes on their way in'."
+    },
+    {
+      "id": "d24-clean-1",
+      "decision": 24,
+      "card": "fork",
+      "text": "A navigation app asks a traffic service for delay estimates while drawing a route. The screen must appear within 800 ms, and the route is still useful without delays, shown in grey. A delay that arrives after the screen is drawn is discarded. The traffic service is currently at 95% load during the evening rush and answering slowly. The phone app itself asks again every thirty seconds. What should the route server do when 300 ms pass in silence?",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d24-clean-2",
+      "decision": 24,
+      "card": "fork",
+      "text": "A warehouse handheld sends 'mark bin 14 as counted: 32 items' to the stock service. About once in 500 times the call vanishes during a two-second Wi-Fi handover between access points. The message sets the count to a value, so receiving it twice changes nothing. The picker stands waiting and will walk off if the screen shows an error. No library or gateway between the handheld and the service resends anything.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d24-clean-3",
+      "decision": 24,
+      "card": "fork",
+      "text": "When a hotel guest checks out, the front-desk system calls an accounting firm's service to file the tax record. That service is down for up to two hours some evenings. The law requires every record to be filed within three days. The guest is waiting at the desk for a receipt, which does not depend on the filing. Filing the same record number twice is rejected harmlessly. Staff currently see an error and must remember to redo it.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d24-clean-4",
+      "decision": 24,
+      "card": "fork",
+      "text": "A film catalogue page reads each title's details from a store kept on three identical machines. Typical reads take 8 ms, but one in a hundred takes 900 ms when a machine pauses for housekeeping, and since a page reads forty titles, a third of pages feel stuck. The machines run at 30% load. Reads change nothing and are cheap. Waiting longer or giving up both leave holes in the page.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d24-spoiled-1",
+      "decision": 24,
+      "card": "fork",
+      "text": "A loyalty app sends each purchase's points to a partner that is often unreachable for an hour at a time. The points must be credited, but shoppers only look at their balance at the end of the month. The team already runs RabbitMQ for receipts, with workers that drain it reliably. Today the till waits ten seconds and then drops the points. What should happen when the partner stays silent?",
+      "answer": "C",
+      "spoiled": true,
+      "how": "The team already has the winning tool: 'already runs RabbitMQ for receipts, with workers that drain it reliably'."
+    },
+    {
+      "id": "d24-spoiled-2",
+      "decision": 24,
+      "card": "fork",
+      "text": "A bidding service asks a user-profile service for targeting hints. The auction closes in 100 ms, and a hint arriving afterwards is of no use to anyone. The profile service is struggling under a holiday peak. The engineers agree there is no sense holding the bid open or piling more work on it; better to drop the hint quickly and bid without it. What should the client do on silence?",
+      "answer": "A",
+      "spoiled": true,
+      "how": "The solution is said in other words: 'better to drop the hint quickly and bid without it'."
+    },
+    {
+      "id": "d24-spoiled-3",
+      "decision": 24,
+      "card": "fork",
+      "text": "A weather kiosk reads the forecast from a service whose connection hiccups for a second a few times a day. Reading is safe to repeat, the fault passes quickly, and no other layer above the kiosk makes further attempts of its own. Visitors stand waiting a few seconds at most, and the forecast service is lightly loaded. Two developers maintain the kiosk software. What should it do when a read times out?",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Repeats the decision page's reason: 'safe to repeat, the fault passes quickly, and no other layer above the kiosk makes further attempts'."
+    },
+    {
+      "id": "d70-clean-1",
+      "decision": 70,
+      "card": "fork",
+      "text": "A campsite booking site offers a chat helper for guests of one campsite at a time. Each site's rules, prices, opening dates and facilities fit on about four pages, and owners edit them now and then. The helper currently has only the site's name, so it invents answers about dogs and late arrival. Traffic is a few hundred chats a day, and the monthly model bill is small. Two developers maintain it.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d70-clean-2",
+      "decision": 70,
+      "card": "fork",
+      "text": "A maker of industrial pumps wants an assistant for field technicians. There are 40,000 pages of manuals and service bulletins across 600 models, with new bulletins weekly. A question usually concerns one model and one fault. Technicians will not act on advice unless they can see which document and page it came from. Today the model answers from general knowledge and often quotes a torque value that belongs to another pump.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d70-clean-3",
+      "decision": 70,
+      "card": "fork",
+      "text": "A radiology group has a model draft report summaries from the findings, which are already included in each request. The facts in the drafts are right, but radiologists rewrite nearly all of them: the ordering, the hedging and the house phrasing are wrong, despite three rounds of written instructions and examples in the prompt. The group has 25,000 past findings with the summaries its own doctors signed off, cleared for this use.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d70-clean-4",
+      "decision": 70,
+      "card": "fork",
+      "text": "A parcel company sorts two million customer emails a month into eleven categories using a large model with a short instruction. Accuracy is good, but the bill is the team's biggest and each call takes four seconds. Staff have corrected the labels on 300,000 past emails. The categories have not changed in two years. A much smaller model tried with the same instruction gets many borderline cases wrong. What next?",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d70-spoiled-1",
+      "decision": 70,
+      "card": "fork",
+      "text": "A law publisher's assistant must answer from 3 million pages of rulings, updated daily, with a citation for every claim. It currently answers from memory and sometimes cites cases that do not exist. The company already has an embeddings index of the whole archive in pgvector, built for its related-rulings sidebar, and four engineers who run it. How should the assistant get the material?",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team already has the winning tool: 'an embeddings index of the whole archive in pgvector'."
+    },
+    {
+      "id": "d70-spoiled-2",
+      "decision": 70,
+      "card": "fork",
+      "text": "A tutoring service's assistant helps one pupil with one worksheet at a time. The worksheet, the pupil's last few attempts and the marking scheme together come to about three pages, but today only the pupil's question is sent, so answers miss the point. Someone asks why the model is not simply handed all of it along with every question, since it would easily fit. Two developers run the service.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Somebody asks for the solution: 'simply handed all of it along with every question, since it would easily fit'."
+    },
+    {
+      "id": "d70-spoiled-3",
+      "decision": 70,
+      "card": "fork",
+      "text": "A game studio uses a model to write villagers' dialogue. It gets the lore right, since the relevant entries are sent with each request, but the voice is flat and modern whatever the instructions say. Writers have 8,000 approved lines showing exactly the tone they want, and the lead writer says the model needs to learn from them until that voice becomes habit. What should the studio do?",
+      "answer": "C",
+      "spoiled": true,
+      "how": "The solution is said in other words: 'the model needs to learn from them until that voice becomes habit'."
+    },
+    {
+      "id": "d28-clean-1",
+      "decision": 28,
+      "card": "fork",
+      "text": "A fitness tracker keeps each user's chosen dashboard colour and widget order. The same person may change it on a phone and later on a watch, and the two devices sync through servers in two regions, occasionally both while briefly cut off from each other. Support has never had a ticket about it, and anyone who dislikes the result can change it again in seconds. Two developers want the least machinery possible.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d28-clean-2",
+      "decision": 28,
+      "card": "fork",
+      "text": "A household grocery list is shared by a family and works offline. One person adds oat milk on the train with no signal while another adds eggs at home. Last week the eggs disappeared once both phones reconnected, and dinner plans suffered. Items are short names, ticked off when bought. Nobody wants to be interrupted with questions while shopping, and a rare leftover item on the list does no real harm.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d28-clean-3",
+      "decision": 28,
+      "card": "fork",
+      "text": "Vets on farm visits write up animals on tablets that are often without signal, while nurses at the clinic edit the same records. Twice a month both change the free-text treatment plan of one animal: perhaps a new dose on one side and a withdrawal warning on the other. Losing either could put drugged milk into the food supply. Whoever opens the record next is a clinician able to judge.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d28-clean-4",
+      "decision": 28,
+      "card": "fork",
+      "text": "A gym chain runs databases in Europe and North America that both accept changes to memberships. Each member signs up at one club and, in 98 of 100 cases, only ever uses clubs on that continent. Staff abroad occasionally edit a visitor's record and can wait half a second. A freeze request and a plan upgrade made at the same moment on both sides once left a member billed wrongly. All editing happens online.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d28-spoiled-1",
+      "decision": 28,
+      "card": "fork",
+      "text": "A bike-share operator stores the latest reported battery level of each e-bike. Only that bike's own modem ever writes its record, but messages pass through two regional gateways and can arrive twice or out of order. The dashboard only cares about the newest value, so an older reading being thrown away is no loss at all. Three engineers are deciding how the database should treat competing writes.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Says the solution in other words: 'only cares about the newest value, so an older reading being thrown away is no loss'."
+    },
+    {
+      "id": "d28-spoiled-2",
+      "decision": 28,
+      "card": "fork",
+      "text": "A wedding planning app lets two partners add guests while offline. When both phones reconnect, one partner's additions sometimes vanish. Guests are entries in a list, and the obvious wish, voiced by a user in a review, is that the app should just put both sets of names together instead of picking one phone's version. Removals are rare. The single developer wants no pop-up dialogs.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Somebody asks for the solution: 'just put both sets of names together instead of picking one phone's version'."
+    },
+    {
+      "id": "d28-spoiled-3",
+      "decision": 28,
+      "card": "fork",
+      "text": "A bank's branches in two countries update customer files through databases in each country. Every customer clearly belongs to the country where the account was opened, and a slightly longer wait for the rare visitor abroad is acceptable. The bank already routes all card changes to the country of the account and it works well. Conflicting address edits have caused returned mail. How should customer files be handled?",
+      "answer": "D",
+      "spoiled": true,
+      "how": "Repeats the page's reason and names the existing practice: 'clearly belongs to the country... longer wait... is acceptable'; 'already routes all card changes to the country of the account'."
+    },
+    {
+      "id": "d31-clean-1",
+      "decision": 31,
+      "card": "fork",
+      "text": "A community theatre chain sells about 300 tickets a day from a single Postgres database of 4 GB. The manager of each venue looks at sales by show a few times a week, and the board asks for a season summary four times a year. Each such question takes two seconds to answer. One volunteer developer looks after everything and can barely keep the booking site patched. Where should the figures come from?",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d31-clean-2",
+      "decision": 31,
+      "card": "fork",
+      "text": "A retail chain's five analysts explore two years of sales joined with promotions, weather and staff rotas, asking new questions every day. Their queries run for twenty minutes on the order database, and checkout slows each time; a copy of that database still takes as long to answer and lacks the outside data. Decisions about stock and staffing are made at a Monday meeting. A data engineer has just joined the four-person platform team.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d31-clean-3",
+      "decision": 31,
+      "card": "fork",
+      "text": "A food delivery firm promises arrival times in its app. When a kitchen falls behind or a street is blocked, dispatchers need to reassign couriers and warn customers before the food goes cold, and an automatic rule should pause a swamped restaurant. Courier phones and kitchen tablets report about 3,000 changes a second at dinner. Today a query every ten minutes on a copy of the order database shows problems too late.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d31-clean-4",
+      "decision": 31,
+      "card": "fork",
+      "text": "A lender's product team asked for a live wall screen of loan applications, updating every second. Asked what they would do with it, they say they review the funnel at the next morning's stand-up and change the forms about once a fortnight. Analysts also dig through months of applications in ways nobody can predict, and those heavy queries have twice stalled the application system. Three engineers must choose.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d31-spoiled-1",
+      "decision": 31,
+      "card": "fork",
+      "text": "A payment processor wants to block a stolen card within two seconds of its third odd purchase. Today an hourly query finds fraud after the money has gone. The company already publishes every transaction to Kafka, and two of its engineers have written Flink jobs before. About 800 transactions arrive each second. Where should the suspicious-activity counts be worked out?",
+      "answer": "C",
+      "spoiled": true,
+      "how": "The team already has the winning tool: 'publishes every transaction to Kafka', 'written Flink jobs before'."
+    },
+    {
+      "id": "d31-spoiled-2",
+      "decision": 31,
+      "card": "fork",
+      "text": "A dental practice group has a 2 GB database and needs one monthly list of unpaid invoices and a weekly count of missed appointments. The only developer says the data is tiny, the questions are few, and running one more system would be more trouble than it is worth. Reception staff have not noticed any slowness. How should the two reports be produced?",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's reason: 'data is tiny, the questions are few, and running one more system would be more trouble than it is worth'."
+    },
+    {
+      "id": "d31-spoiled-3",
+      "decision": 31,
+      "card": "fork",
+      "text": "A museum group's analysts ask ever-changing questions across five years of visits, shop sales and memberships, and their queries now slow ticketing at the door. Figures from the previous evening are good enough for every meeting. The head of finance asks for a separate place, filled overnight, where the analysts can dig as hard as they like. Two engineers can build it.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Somebody asks for the solution: 'a separate place, filled overnight, where the analysts can dig as hard as they like'."
+    }
+  ],
+  "choiceCards": [
+    {
+      "id": "d20-price-clean",
+      "decision": 20,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A coupon service keeps 900 million single-use codes, each belonging to one of 4,000 shops. At checkout, one code is read and marked used. A few shops run campaigns that dwarf the others, and servers had been unevenly loaded. The team chose to place each code on one of twenty servers by scrambling the code's own id. Load is now level and checkout is quick. Shops also have a page in their dashboard listing their codes. What did the team give up?"
+      ],
+      "choices": [
+        {
+          "id": "shop-list",
+          "text": "Listing one shop's codes now means asking all twenty servers"
+        },
+        {
+          "id": "checkout-two",
+          "text": "Marking a code used now needs two servers to agree"
+        },
+        {
+          "id": "big-campaign",
+          "text": "A big campaign now overloads the one server holding that shop"
+        },
+        {
+          "id": "no-growth",
+          "text": "No further servers can ever be added"
+        }
+      ],
+      "answer": "shop-list",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d20-price-spoiled",
+      "decision": 20,
+      "card": "price",
+      "option": "A",
+      "texts": [
+        "A school software firm placed all of each school's records together on one of six database servers, chosen by school. Pages load from a single server and joins are simple. The district office's yearly comparison of all schools must now visit every server and stitch the answers together, which takes the developers extra code and makes the report slow. Teachers have noticed nothing. No school is much bigger than another. What did the firm give up?"
+      ],
+      "choices": [
+        {
+          "id": "cross-school",
+          "text": "Cheap questions that span many schools"
+        },
+        {
+          "id": "one-school",
+          "text": "Fast pages for a single school"
+        },
+        {
+          "id": "atomic",
+          "text": "Transactions within one school"
+        }
+      ],
+      "answer": "cross-school",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'must now visit every server and stitch the answers together... report slow'."
+    },
+    {
+      "id": "d20-compare-clean",
+      "decision": 20,
+      "card": "compare",
+      "texts": [
+        "A toll road operator stored each passage under a key beginning with the moment it happened, and divided the table among ten servers by key order. At rush hour one server ran flat out while nine sat almost idle, and adding an eleventh changed nothing. Engineers had expected the servers to share the work, since each holds a similar amount of old data. Reports ask for one vehicle's passages over a month.",
+        "A news site numbers each new comment one higher than the last and gives each of its eight servers a block of numbers in turn. All comments being posted right now go to the same machine, which struggles during big stories while the others wait. The team doubled the server count last month and saw no improvement. Readers open the comments of one article at a time."
+      ],
+      "choices": [
+        {
+          "id": "new-at-end",
+          "text": "Keys that only grow send every new write to the same place"
+        },
+        {
+          "id": "big-customer",
+          "text": "One customer is too large for any single server"
+        },
+        {
+          "id": "too-few",
+          "text": "There are too few servers for the total amount of data"
+        },
+        {
+          "id": "cross-reads",
+          "text": "Reads have to gather pieces from every server"
+        }
+      ],
+      "answer": "new-at-end",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d20-compare-spoiled",
+      "decision": 20,
+      "card": "compare",
+      "texts": [
+        "A video platform divided its data by channel. One channel now draws a quarter of all traffic, so the server holding it is swamped however many servers are added: a single channel is simply too big to live in one place. The team has tried bigger disks. Other channels on other servers are comfortable, and most requests still concern only one channel at a time. Editors want the problem fixed before the next season of popular shows begins.",
+        "A wholesale platform keeps each buyer's orders on one server. One supermarket group places so many that its server cannot keep up, because one customer is bigger than a single machine can handle. Buying more servers moved other customers away but left the group where it was. Order history is always read for one buyer, newest first, and nobody asks across buyers."
+      ],
+      "choices": [
+        {
+          "id": "one-too-big",
+          "text": "A single key's share is larger than one server can take"
+        },
+        {
+          "id": "new-at-end",
+          "text": "New writes all land at the end of the key order"
+        },
+        {
+          "id": "cross-reads",
+          "text": "Most reads span many customers"
+        }
+      ],
+      "answer": "one-too-big",
+      "spoiled": true,
+      "how": "Both cases state the reason: 'a single channel is simply too big to live in one place'; 'one customer is bigger than a single machine can handle'."
+    },
+    {
+      "id": "d43-price-clean",
+      "decision": 43,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A company sells a project tracker to architecture firms. It stopped keeping passwords and now sends each user to their own firm's company account system to sign in. Firms' IT staff are pleased, new starters get in on day one, and the two developers no longer handle reset emails. A few customers are three-person studios, and one large customer wants people removed to lose access within minutes. What came with this choice?"
+      ],
+      "choices": [
+        {
+          "id": "depend",
+          "text": "If a firm's account system is down or breached, our app's door is too"
+        },
+        {
+          "id": "store-hashes",
+          "text": "We now have to protect a bigger store of passwords"
+        },
+        {
+          "id": "phish-more",
+          "text": "Passwords are typed into our pages more often"
+        },
+        {
+          "id": "slow-pages",
+          "text": "Every page view becomes noticeably slower"
+        }
+      ],
+      "answer": "depend",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d43-price-spoiled",
+      "decision": 43,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A tax filing service moved its users to sign-in by a key held on their phone, with no password at all. Fake login pages no longer work, and break-ins have stopped. But people who drop their phone in a lake and have no synced copy are now locked out, and the team has had to build a slow identity check to let them back in, which floods support every April. What is the cost?"
+      ],
+      "choices": [
+        {
+          "id": "recovery",
+          "text": "Getting people who lost their device back in, safely"
+        },
+        {
+          "id": "phishing",
+          "text": "Greater exposure to fake login pages"
+        },
+        {
+          "id": "reuse",
+          "text": "Passwords reused from other sites"
+        }
+      ],
+      "answer": "recovery",
+      "spoiled": true,
+      "how": "The text states the cost: 'are now locked out... slow identity check to let them back in, which floods support'."
+    },
+    {
+      "id": "d94-price-clean",
+      "decision": 94,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A classifieds site had sellers' videos of up to 500 MB pass through its web servers, where a size and format check rejected bad ones. The team changed it: the browser now receives a short-lived permission and sends each video directly to cloud storage. The web servers are calm and uploads are no slower. Sellers are on home broadband. A worker processes new videos a few minutes after they appear. What did the team accept?"
+      ],
+      "choices": [
+        {
+          "id": "after",
+          "text": "Bad files now land in storage before anything has looked at them"
+        },
+        {
+          "id": "more-load",
+          "text": "The web servers now carry every byte twice"
+        },
+        {
+          "id": "restart",
+          "text": "A dropped connection can no longer be noticed at all"
+        },
+        {
+          "id": "public",
+          "text": "The storage has to be open to anyone to write at any time"
+        }
+      ],
+      "answer": "after",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d94-price-spoiled",
+      "decision": 94,
+      "card": "price",
+      "option": "A",
+      "texts": [
+        "An insurer routes claim photos of a few megabytes through its own servers so that each one is scanned before it is saved. Nothing unchecked ever reaches storage. During storm weeks, though, those servers spend their memory and bandwidth carrying files, and the insurer must pay for four extra machines just to pass the photos along, while other pages slow down. What price did the insurer pay?"
+      ],
+      "choices": [
+        {
+          "id": "capacity",
+          "text": "Server capacity spent on carrying file bytes"
+        },
+        {
+          "id": "unchecked",
+          "text": "Unchecked files sitting in storage"
+        },
+        {
+          "id": "links",
+          "text": "Having to issue and expire upload permissions"
+        }
+      ],
+      "answer": "capacity",
+      "spoiled": true,
+      "how": "The text tells the cost: 'pay for four extra machines just to pass the photos along'."
+    },
+    {
+      "id": "d24-price-clean",
+      "decision": 24,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A ferry company's booking page used to call an email provider and wait. When the provider was slow, bookings failed. Now the page records that a confirmation is owed and shows 'Booked' at once, and a separate worker sends the email when the provider answers, trying for up to a day. Bookings no longer fail for this reason. Passengers show the confirmation email at the gate, some booking minutes before departure. What did the company give up?"
+      ],
+      "choices": [
+        {
+          "id": "not-yet",
+          "text": "The guarantee that the email exists when the booking screen says done"
+        },
+        {
+          "id": "lost-bookings",
+          "text": "Bookings now fail whenever the provider is slow"
+        },
+        {
+          "id": "double-load",
+          "text": "Every booking now sends the provider twice the traffic"
+        },
+        {
+          "id": "no-limit",
+          "text": "The ability to ever stop sending to a dead address"
+        }
+      ],
+      "answer": "not-yet",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d24-price-spoiled",
+      "decision": 24,
+      "card": "price",
+      "option": "D",
+      "texts": [
+        "A search page reads each result's price from one of three copies of a store. If no answer comes within 15 ms, it now asks another copy as well and uses whichever replies first. The slowest pages became far faster. The price is that the store now serves some reads twice, about 3% extra work, which would turn harmful if the copies were ever busy. What does this choice cost?"
+      ],
+      "choices": [
+        {
+          "id": "extra-load",
+          "text": "Some extra read load on the store"
+        },
+        {
+          "id": "stale-write",
+          "text": "Prices being written twice"
+        },
+        {
+          "id": "slower-tail",
+          "text": "Slower responses for the slowest pages"
+        }
+      ],
+      "answer": "extra-load",
+      "spoiled": true,
+      "how": "The text tells the cost: 'The price is that the store now serves some reads twice, about 3% extra work'."
+    },
+    {
+      "id": "d24-compare-clean",
+      "decision": 24,
+      "card": "compare",
+      "texts": [
+        "A pharmacy system's supplier service began answering slowly one morning. The app, the gateway and the service client were each set to try three times. Within minutes the supplier was receiving many times its usual traffic and stopped answering altogether, though only a fraction of its machines had had trouble at first. Removing the attempts in two of the three places let it recover. The pharmacists could not place orders for an hour.",
+        "A ticket shop's seat-map service stumbled during a big sale. Every waiting browser asked again immediately, the web tier repeated its own calls, and so did the library beneath it. Traffic to the seat maps climbed far above what buyers alone would cause, and the service stayed down long after the original hiccup had passed. Engineers at the shop had never counted the layers before."
+      ],
+      "choices": [
+        {
+          "id": "multiply",
+          "text": "Repeated attempts at several layers multiply load on a struggling service"
+        },
+        {
+          "id": "unsafe",
+          "text": "Repeating the action would change data twice"
+        },
+        {
+          "id": "too-slow-user",
+          "text": "Users are not willing to wait for any answer"
+        },
+        {
+          "id": "one-machine",
+          "text": "A single slow copy delays a few requests"
+        }
+      ],
+      "answer": "multiply",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d24-compare-spoiled",
+      "decision": 24,
+      "card": "compare",
+      "texts": [
+        "A game shop's payment call timed out, and the client sent it again. The first one had in fact succeeded, so the player was charged twice, because charging is not safe to repeat. Support refunded 40 players that weekend. The payment provider was healthy apart from a few slow answers, and only one layer of the shop's software made the second attempt. The shop's two developers want to know what they overlooked.",
+        "A warehouse tool asked a label printer service to print, heard nothing, and asked again. Two identical labels came out and one parcel was shipped twice, since printing is not an action that can safely be done a second time. The network fault lasted only a moment, and no other component was resending. The warehouse lead asked how to stop it happening during the holiday rush."
+      ],
+      "choices": [
+        {
+          "id": "unsafe",
+          "text": "The action cannot safely be repeated"
+        },
+        {
+          "id": "multiply",
+          "text": "Attempts at many layers multiply the load"
+        },
+        {
+          "id": "overload",
+          "text": "The other side was overloaded"
+        }
+      ],
+      "answer": "unsafe",
+      "spoiled": true,
+      "how": "Both cases say the reason: 'charging is not safe to repeat'; 'not an action that can safely be done a second time'."
+    },
+    {
+      "id": "d70-price-clean",
+      "decision": 70,
+      "card": "price",
+      "option": "A",
+      "texts": [
+        "An estate agency's assistant answers questions about one flat at a time. The developers decided to send the whole file for that flat with every question: listing, survey, lease and past enquiries, about 30 pages. Answers are now grounded and nothing needs to be built to pick out passages. Buyers often ask five or six questions in a row, and the lease has clauses buried deep in its middle. What did the agency take on?"
+      ],
+      "choices": [
+        {
+          "id": "repeat-cost",
+          "text": "Paying and waiting for all 30 pages on every question, with a risk that buried clauses are missed"
+        },
+        {
+          "id": "stale",
+          "text": "Answers stay out of date until the model is trained again"
+        },
+        {
+          "id": "pipeline",
+          "text": "A search system that has to be kept in step with the files"
+        },
+        {
+          "id": "no-facts",
+          "text": "The model no longer has the lease in front of it"
+        }
+      ],
+      "answer": "repeat-cost",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d70-price-spoiled",
+      "decision": 70,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A help desk trained a small model on 50,000 past replies so that it writes in the house style at a tenth of the cost. The tone is now right. When the vendor retired the base model, however, the team had to gather the examples again, retrain and re-test everything, losing three weeks, and they will have to do the same next time. What did the team sign up for?"
+      ],
+      "choices": [
+        {
+          "id": "retrain",
+          "text": "Redoing training and testing whenever the base model changes"
+        },
+        {
+          "id": "long-prompt",
+          "text": "Sending a very long prompt with each request"
+        },
+        {
+          "id": "search",
+          "text": "Running a search system over the replies"
+        }
+      ],
+      "answer": "retrain",
+      "spoiled": true,
+      "how": "The text tells the cost: 'had to gather the examples again, retrain and re-test everything, losing three weeks'."
+    },
+    {
+      "id": "d28-price-clean",
+      "decision": 28,
+      "card": "price",
+      "option": "D",
+      "texts": [
+        "A car rental firm has databases in Asia and South America. It decided that each customer's profile may be changed only in the database of the country where the customer registered; the other side forwards any edit there. Contradictory edits have stopped. Most customers rent at home, but business travellers update licence details at foreign desks, and the link between the continents has failed twice this year. What did the firm give up?"
+      ],
+      "choices": [
+        {
+          "id": "abroad",
+          "text": "Edits from abroad are slower, and fail while the link is down"
+        },
+        {
+          "id": "silent-loss",
+          "text": "One of two simultaneous edits now vanishes without notice"
+        },
+        {
+          "id": "ask-people",
+          "text": "Staff must now choose between two versions of profiles"
+        },
+        {
+          "id": "home-slow",
+          "text": "Customers renting at home wait for the other continent"
+        }
+      ],
+      "answer": "abroad",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d28-price-spoiled",
+      "decision": 28,
+      "card": "price",
+      "option": "A",
+      "texts": [
+        "A note field on delivery stops can be edited by drivers and dispatchers, including offline. The team let whichever save arrives later replace the earlier one. It took an afternoon to build and nobody is ever asked to choose. However, when both write at once, one person's note is silently thrown away, and last week a gate code was lost that way. What did the team give up?"
+      ],
+      "choices": [
+        {
+          "id": "lost-edit",
+          "text": "One of two simultaneous notes, without anyone being told"
+        },
+        {
+          "id": "offline",
+          "text": "The ability to edit offline"
+        },
+        {
+          "id": "prompts",
+          "text": "Uninterrupted work, since drivers must pick a version"
+        }
+      ],
+      "answer": "lost-edit",
+      "spoiled": true,
+      "how": "The text tells the cost: 'one person's note is silently thrown away'."
+    },
+    {
+      "id": "d28-compare-clean",
+      "decision": 28,
+      "card": "compare",
+      "texts": [
+        "Two nurses on different wards, both cut off by a network fault, edit one patient's care note. One records a new allergy, the other changes the feeding instructions in the same paragraph. When the network returns, the system shows both versions to the next nurse, who writes the final one. The ward staff accepted the extra step without complaint. Missing either line could harm the patient during the night shift.",
+        "Two translators working on planes rewrite the same clause of a treaty draft in different ways. On landing, neither version is discarded or stitched into the other; the editor is shown the pair and decides. This delays publication by a day now and then, and the publisher considers that acceptable. Each version reflects a real judgement about meaning, and the difference could matter once the governments sign the treaty."
+      ],
+      "choices": [
+        {
+          "id": "no-safe-rule",
+          "text": "Both changes matter, no rule can combine them safely, and someone can judge"
+        },
+        {
+          "id": "one-writer",
+          "text": "Each record only ever has one writer"
+        },
+        {
+          "id": "harmless",
+          "text": "Losing one of the changes would not matter"
+        },
+        {
+          "id": "belongs",
+          "text": "Each record clearly belongs to one place"
+        }
+      ],
+      "answer": "no-safe-rule",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d28-compare-spoiled",
+      "decision": 28,
+      "card": "compare",
+      "texts": [
+        "A museum's two ticket gates count visitors while disconnected from each other. Afterwards the system adds both gates' counts together, because additions can be combined without losing anything. Each gate keeps its own tally, so the total is right however late the connection returns, and nobody has to be asked. The museum uses the figure to plan cleaning rounds and to report to its funders each month.",
+        "Two friends save different songs to a shared playlist while offline. When they reconnect, the app keeps every song from both, since additions to a collection can simply be combined by a rule. No question is put to either friend and nothing added is lost. The app's single developer describes this as the least surprising behaviour for a playlist that two people build together over weeks."
+      ],
+      "choices": [
+        {
+          "id": "combinable",
+          "text": "The changes can be combined by a rule"
+        },
+        {
+          "id": "harmless",
+          "text": "Losing a change is harmless"
+        },
+        {
+          "id": "judge",
+          "text": "Only a person can decide between them"
+        }
+      ],
+      "answer": "combinable",
+      "spoiled": true,
+      "how": "Both cases state the reason: 'additions can be combined'; 'can simply be combined by a rule'."
+    },
+    {
+      "id": "d31-price-clean",
+      "decision": 31,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A bus company's planners used to run their punctuality studies on the live ticketing database. The team now copies the day's data each night into a separate analytics database built for large questions. Planners can join years of trips with roadworks and weather, and ticket sales no longer stall. Some depot controllers had also been glancing at the old reports during the afternoon to spot late routes. What did the company give up?"
+      ],
+      "choices": [
+        {
+          "id": "fresh",
+          "text": "Seeing today's figures before tomorrow"
+        },
+        {
+          "id": "history",
+          "text": "Asking questions that span several years"
+        },
+        {
+          "id": "sales",
+          "text": "Keeping ticket sales unaffected by studies"
+        },
+        {
+          "id": "new-q",
+          "text": "Asking questions nobody planned in advance"
+        }
+      ],
+      "answer": "fresh",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d31-price-spoiled",
+      "decision": 31,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A utility now updates neighbourhood power-demand totals continuously as meter readings arrive, so controllers can shed load within seconds. To do it, two engineers run an always-on processing system, handle readings that turn up hours late by correcting totals already shown, and are paged at night when it falls behind. The old morning report needed none of this. What is the price of the new numbers?"
+      ],
+      "choices": [
+        {
+          "id": "operate",
+          "text": "Running an always-on system and correcting for late data"
+        },
+        {
+          "id": "stale",
+          "text": "Figures that are a day old"
+        },
+        {
+          "id": "db-load",
+          "text": "Heavy questions slowing the billing database"
+        }
+      ],
+      "answer": "operate",
+      "spoiled": true,
+      "how": "The text tells the cost: 'run an always-on processing system, handle readings that turn up hours late... paged at night'."
+    }
+  ]
+}

@@ -1,0 +1,1375 @@
+{
+  "fixture": "FIXTURE: made-up scenarios that test the give-away rule, half of them spoiled on purpose. Not course content: nothing here was checked against a source.",
+  "decisions": [
+    {
+      "number": 1,
+      "question": "How much scale do we design for now?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Simplest thing for today's load",
+          "winsWhen": "Growth is a guess and replacing the design later is cheap, so build the simplest thing that carries today's load and write down its limit.",
+          "givenAwayBy": [
+            "simplest thing",
+            "keep it simple",
+            "MVP",
+            "good enough for now",
+            "YAGNI",
+            "over-engineering"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Room for about 10×",
+          "winsWhen": "Growth is visible in the numbers and a rewrite takes months, so leave room for about ten times the load and plan the rewrite after that.",
+          "givenAwayBy": ["10×", "10x", "tenfold", "ten times", "order of magnitude", "headroom"]
+        },
+        {
+          "id": "C",
+          "name": "Final scale from day one",
+          "winsWhen": "The load is contracted or has a fixed date, or the choice is nearly impossible to undo, so build for the final scale from the start.",
+          "givenAwayBy": [
+            "final scale",
+            "from day one",
+            "full scale",
+            "peak from the start",
+            "future-proof",
+            "one-way door"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 23,
+      "question": "How do we make sure a retry does not do it twice?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Safe to repeat",
+          "winsWhen": "The action can be written as 'make it so' instead of 'add one', so running it again changes nothing.",
+          "givenAwayBy": [
+            "upsert",
+            "unique constraint",
+            "unique record",
+            "set the value",
+            "naturally idempotent",
+            "safe to repeat",
+            "PUT"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Caller's key stored with the change",
+          "winsWhen": "The action creates or charges something and callers retry, so a key from the caller is saved together with the change.",
+          "givenAwayBy": [
+            "idempotency key",
+            "Idempotency-Key",
+            "request id",
+            "request token",
+            "client token",
+            "deduplication key",
+            "replay the first answer"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Platform's exactly-once mode",
+          "winsWhen": "Everything stays inside one streaming platform, so its exactly-once mode covers the whole path.",
+          "givenAwayBy": [
+            "exactly-once",
+            "exactly once",
+            "transactional producer",
+            "Kafka transactions",
+            "read_committed",
+            "EOS"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Send once, accept a loss",
+          "winsWhen": "One lost message is harmless, so send it once and never repeat.",
+          "givenAwayBy": [
+            "fire-and-forget",
+            "fire and forget",
+            "at most once",
+            "at-most-once",
+            "UDP",
+            "StatsD",
+            "never retry",
+            "best effort"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 36,
+      "question": "How does a new version reach users?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Stop, replace, start",
+          "winsWhen": "A short break is fine, or two versions must never run together.",
+          "givenAwayBy": [
+            "recreate",
+            "stop-the-world",
+            "maintenance window",
+            "downtime is fine",
+            "stop and restart",
+            "never run side by side"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Rolling, machine by machine",
+          "winsWhen": "Both versions can run side by side and faults show quickly.",
+          "givenAwayBy": [
+            "rolling",
+            "rolling update",
+            "one at a time",
+            "machine by machine",
+            "in batches",
+            "maxSurge"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Canary: small share first",
+          "winsWhen": "There is enough traffic to compare and a bad release hurts many people.",
+          "givenAwayBy": [
+            "canary",
+            "canarying",
+            "small share",
+            "1% of users",
+            "percentage rollout",
+            "compare with the rest",
+            "Argo Rollouts"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Blue-green: two copies and a switch",
+          "winsWhen": "Going back must be instant and paying for two copies for a while is fine.",
+          "givenAwayBy": [
+            "blue-green",
+            "blue/green",
+            "two environments",
+            "duplicate environment",
+            "flip the load balancer",
+            "instant switch back",
+            "standby copy"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 57,
+      "question": "Do we search by words, by meaning, or both?",
+      "options": [
+        {
+          "id": "A",
+          "name": "By words (full-text)",
+          "winsWhen": "People type names, codes or exact terms and must see why something matched.",
+          "givenAwayBy": [
+            "full-text",
+            "BM25",
+            "keyword search",
+            "inverted index",
+            "exact match",
+            "Lucene",
+            "tsvector"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "By meaning (vectors)",
+          "winsWhen": "People describe what they want in their own words or another language, and tests show the model handles our kind of text.",
+          "givenAwayBy": [
+            "embeddings",
+            "vector search",
+            "semantic",
+            "by meaning",
+            "pgvector",
+            "nearest neighbour",
+            "similarity search"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Both, lists joined",
+          "winsWhen": "Questions come in both kinds and a missed result costs more than a second index.",
+          "givenAwayBy": [
+            "hybrid",
+            "rank fusion",
+            "RRF",
+            "both kinds of search",
+            "combine the two",
+            "merge the lists"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 75,
+      "question": "What may the agent do without asking a person?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Only read and suggest",
+          "winsWhen": "The agent is new, or a wrong act cannot be undone and no fixed limit or approver can hold it.",
+          "givenAwayBy": [
+            "read-only",
+            "suggest only",
+            "drafts only",
+            "copilot",
+            "advisory",
+            "recommendation mode",
+            "no write access"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Act alone within set limits",
+          "winsWhen": "The act is small or can be undone, and code outside the model can enforce a stated limit.",
+          "givenAwayBy": [
+            "within limits",
+            "guardrails",
+            "hard cap",
+            "spending cap",
+            "autonomously",
+            "allowlist",
+            "policy engine"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Ask a person before each act",
+          "winsWhen": "The act is costly, public or final, and there are few enough for a person to read each one.",
+          "givenAwayBy": [
+            "human-in-the-loop",
+            "human in the loop",
+            "approval",
+            "sign-off",
+            "confirm before",
+            "review queue",
+            "a person checks"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "question": "Where does the cached copy live?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Browser or edge (CDN)",
+          "winsWhen": "Many people far away get the same bytes and a link can carry a version.",
+          "givenAwayBy": [
+            "CDN",
+            "edge",
+            "Cloudflare",
+            "CloudFront",
+            "Cache-Control",
+            "browser cache",
+            "versioned link",
+            "points of presence"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Shared cache next to the services",
+          "winsWhen": "Servers must agree on the value, or the data is too big for each server's memory.",
+          "givenAwayBy": [
+            "Redis",
+            "Memcached",
+            "shared cache",
+            "distributed cache",
+            "ElastiCache",
+            "Valkey",
+            "cache cluster"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Each server's own memory",
+          "winsWhen": "The data is small, read on nearly every request, and may differ between servers for a while.",
+          "givenAwayBy": [
+            "in-process",
+            "in-memory",
+            "local cache",
+            "in the process",
+            "Caffeine",
+            "LRU map",
+            "on the heap"
+          ]
+        }
+      ]
+    },
+    {
+      "number": 50,
+      "question": "What does our code run on?",
+      "options": [
+        {
+          "id": "A",
+          "name": "Virtual machines",
+          "winsWhen": "The software needs the whole machine or a special system, there are a few steady servers, or old software moves as it is.",
+          "givenAwayBy": [
+            "virtual machine",
+            "VM",
+            "EC2",
+            "lift and shift",
+            "bare instance",
+            "kernel module",
+            "whole machine"
+          ]
+        },
+        {
+          "id": "B",
+          "name": "Containers on our own cluster",
+          "winsWhen": "We need fine control over how many services run together, and a team exists to look after the cluster.",
+          "givenAwayBy": [
+            "Kubernetes",
+            "k8s",
+            "EKS",
+            "GKE",
+            "AKS",
+            "Helm",
+            "service mesh",
+            "cluster"
+          ]
+        },
+        {
+          "id": "C",
+          "name": "Platform that runs our code",
+          "winsWhen": "We do not need control of the machines or the cluster.",
+          "givenAwayBy": [
+            "PaaS",
+            "managed platform",
+            "Cloud Run",
+            "App Service",
+            "Heroku",
+            "Fargate",
+            "App Runner",
+            "Fly.io"
+          ]
+        },
+        {
+          "id": "D",
+          "name": "Functions on demand",
+          "winsWhen": "Work comes in bursts or rarely, each piece is short and keeps nothing between calls, and a slow first start is acceptable or worth paying to avoid.",
+          "givenAwayBy": [
+            "Lambda",
+            "serverless",
+            "FaaS",
+            "Cloud Functions",
+            "Azure Functions",
+            "cold start",
+            "pay per invocation",
+            "scale to zero"
+          ]
+        }
+      ]
+    }
+  ],
+  "scenarios": [
+    {
+      "id": "d1-clean-1",
+      "decision": 1,
+      "card": "fork",
+      "text": "Four people are building a booking tool for dog groomers. Twelve salons use it today, making about 300 bookings a day on one application server and one Postgres database. One founder hopes a pet-shop chain will sign next year, but talks have only just started. Releases go out daily, the data fits on a laptop, and moving to another design would take about two weeks. The team is arguing over whether to split the data by region before the next release.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d1-clean-2",
+      "decision": 1,
+      "card": "fork",
+      "text": "A parcel locker company handles 40,000 pickups a day, and the figure has risen 12% every month for the past year. The tracking service writes each locker event to one database, now at 30% of what it can take. The last time the team of nine replaced a core service, it took seven months while new features waited. Nobody has a signed deal that would change the curve, and the next hardware order is for more lockers in the same two cities.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d1-clean-3",
+      "decision": 1,
+      "card": "fork",
+      "text": "A streaming service has bought the rights to a national football final on 14 June and sold the advertising against 3 million viewers watching at once. Today its busiest evening reaches 80,000. The contract sets penalties if the stream fails, and there is no second chance to show the match. Six engineers own video delivery and sign-in. One proposes improving things step by step as audiences grow over the spring.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d1-clean-4",
+      "decision": 1,
+      "card": "fork",
+      "text": "A dairy cooperative wants a record of milk collections: 60 farms, one tanker visit each per day, entered by drivers on a tablet. Membership has stayed between 55 and 65 farms for ten years. One developer, two days a week, will look after it. A consultant suggests a message queue and several services in case the cooperative merges with its neighbours, something the board has mentioned twice and never voted on.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d1-spoiled-1",
+      "decision": 1,
+      "card": "fork",
+      "text": "A recipe app has 2,000 weekly users and two developers. Nobody can say whether it will take off; a food magazine might mention it, or might not. Changing the storage later would take a few days. The current server is mostly idle, and the older developer points out that they can start with the most basic setup that handles today's traffic, note where it will break, and revisit it if that day ever comes.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "States the option's own answer and reason: 'start with the most basic setup that handles today's traffic, note where it will break'."
+    },
+    {
+      "id": "d1-spoiled-2",
+      "decision": 1,
+      "card": "fork",
+      "text": "A ride-share service for hospital staff has grown from 500 to 4,000 trips a week in eight months, and the graph has not flattened. Rebuilding the matching service would take the five engineers about half a year. The operations lead has no signed expansion, only the trend. In the planning meeting someone asks whether the new design could comfortably take ten times today's trips before anyone has to rebuild it again.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "A character asks for the answer: 'comfortably take ten times today's trips before anyone has to rebuild it again'."
+    },
+    {
+      "id": "d1-spoiled-3",
+      "decision": 1,
+      "card": "fork",
+      "text": "A government office will open online tax filing on 1 March for all 8 million households, replacing paper forms by law. The filing deadline is 30 April and cannot move. The pilot last year served 20,000 households from a single database. Since the full audience is already known and fixed by statute, the eleven-person team has to decide what to build before the doors open, sized for everyone who will ever come through them, right from the first day.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Says the solution in other words: 'sized for everyone who will ever come through them, right from the first day'."
+    },
+    {
+      "id": "d23-clean-1",
+      "decision": 23,
+      "card": "fork",
+      "text": "A smart-thermostat company's phone app lets people choose the temperature for each room. On weak home Wi-Fi the app often times out and sends the change again, sometimes three times. Today each tap on the plus button sends a message meaning 'one degree warmer', and users report bedrooms reaching 27 degrees overnight. The app always knows the number it is showing on screen. The team of three controls both the app and the server.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d23-clean-2",
+      "decision": 23,
+      "card": "fork",
+      "text": "A ticket seller's mobile app calls its server to buy seats; the server charges the card through an outside payment provider and creates the order. When a train goes into a tunnel the app gets no reply and tries again, sometimes minutes later. Last weekend 31 fans were charged twice. Some people really do buy the same two seats' worth of standing tickets twice in a row, for friends, so identical orders are not always mistakes.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d23-clean-3",
+      "decision": 23,
+      "card": "fork",
+      "text": "A game studio counts each player's kills from match events. The events arrive on one Kafka topic, a stream job adds them up, and the running totals go to another Kafka topic that the leaderboard reads. Nothing is sent to any outside system. When the job restarts after a crash, some totals jump because events are counted again. Players compete for seasonal rewards, so both inflated and missing kills bring complaints.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d23-clean-4",
+      "decision": 23,
+      "card": "fork",
+      "text": "A greenhouse grower's 500 sensors each report air humidity every five seconds to a server that draws charts for the staff. The radio link drops now and then. The sensors run on coin batteries meant to last two years, and have very little memory. Alarms for frost and overheating come from a separate wired system. A new firmware version is being planned, and someone has to choose what a sensor does when it hears no reply.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d23-spoiled-1",
+      "decision": 23,
+      "card": "fork",
+      "text": "A clinic's booking page creates an appointment and sends a paid reminder package when a patient presses Confirm. Slow connections lead people to press twice, and the front desk finds double bookings every Monday. The developers already generate an idempotency key in the browser for their payment calls and are pleased with how it works there. A patient may legitimately book two appointments on one day, for example a blood test and a consultation.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team already uses the winning tool and it is named: 'already generate an idempotency key in the browser for their payment calls'."
+    },
+    {
+      "id": "d23-spoiled-2",
+      "decision": 23,
+      "card": "fork",
+      "text": "A warehouse system receives messages from handheld scanners saying where each pallet now stands. Scanners resend whenever the signal returns, sometimes an hour later, and stock counts have drifted because every message is treated as one more pallet arriving. The team of four owns the scanner software. One developer notes that if each message simply stated which shelf the pallet is on, hearing it five times would leave the same picture as hearing it once.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Gives the option's own reason almost verbatim: 'hearing it five times would leave the same picture as hearing it once'."
+    },
+    {
+      "id": "d23-spoiled-3",
+      "decision": 23,
+      "card": "fork",
+      "text": "A podcast app sends a tiny 'still listening' ping every ten seconds, used only to draw a rough chart of which minutes people skip. Phones often lose signal on the underground. The current code queues failed pings and resends them, which drains batteries and fills the logs. With millions of pings a day, losing a few would not change the chart at all, so the product owner asks why the app cannot just send each one and forget about it.",
+      "answer": "D",
+      "spoiled": true,
+      "how": "A character asks for the solution: 'just send each one and forget about it', after 'losing a few would not change the chart at all'."
+    },
+    {
+      "id": "d36-clean-1",
+      "decision": 36,
+      "card": "fork",
+      "text": "A school district's timetable system is used by office staff from 7:00 to 17:00 on weekdays and by nobody at night. It runs on one server, and one part-time developer releases it about once a month. The new version reads the class lists in a different shape, so the old program would corrupt records if it ran against them. Last month an attempt to keep the service up during a release took the whole weekend to untangle.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d36-clean-2",
+      "decision": 36,
+      "card": "fork",
+      "text": "A map tile service runs on eight identical machines behind a load balancer and gets about 20 requests a second. The new version only changes how road labels are drawn; old and new can answer requests side by side, and a broken build shows up as errors within a minute. The budget has no room for extra machines, and users would notice if the maps went blank during working hours. Three developers release twice a week.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d36-clean-3",
+      "decision": 36,
+      "card": "fork",
+      "text": "A bank's card app serves 4 million customers, with about 2,000 requests a second at any hour. A release last spring passed every test and then failed payments for one particular phone model, which nobody noticed for three hours while every customer was on the new build. The next release changes how balances are fetched; old and new versions can run together. A platform team already gathers error rates and response times for each running version.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d36-clean-4",
+      "decision": 36,
+      "card": "fork",
+      "text": "An auction house runs live bidding two evenings a month, with a few hundred bidders. Between lots there may be only seconds, and a faulty release during a sale could cost a lot's final price and end in court; the director wants the previous version back within seconds if anything looks wrong. Releases happen the afternoon before a sale. Running a second set of servers for a day would add about 40 euros. Both versions use the same unchanged database.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d36-spoiled-1",
+      "decision": 36,
+      "card": "fork",
+      "text": "A newsroom's publishing tool serves 90 journalists and runs on a single server. It is idle between 2:00 and 5:00 every night, and nobody minds if it is unreachable for a few minutes then. The two developers have been talking about fancier release methods after a conference. The new version changes how drafts are saved, and the old and new code cannot safely share them. The team's usual maintenance window is Sunday night.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "The team already has the winning practice and names it: 'usual maintenance window', with 'nobody minds if it is unreachable for a few minutes'."
+    },
+    {
+      "id": "d36-spoiled-2",
+      "decision": 36,
+      "card": "fork",
+      "text": "A food delivery company takes 600 orders a second at dinner time. A bad release once broke checkout for every customer for half an hour. The next version changes the fee calculation and can run beside the current one. The head of operations asks whether the new build could first be given to a handful of users, with its failures watched against everyone else's, before the rest of the country gets it.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "A character asks for the solution in other words: 'first be given to a handful of users, with its failures watched against everyone else's'."
+    },
+    {
+      "id": "d36-spoiled-3",
+      "decision": 36,
+      "card": "fork",
+      "text": "A parking payment service runs on six servers and gets modest traffic, a few requests a second. The next release fixes a typo on receipts and adds a new city to a list. Old and new code read the same data without trouble, and errors would appear in the logs at once. The developers see no reason for extra hardware; swapping the servers over a few at a time keeps the others answering drivers meanwhile.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Says the solution in passing: 'swapping the servers over a few at a time keeps the others answering'."
+    },
+    {
+      "id": "d57-clean-1",
+      "decision": 57,
+      "card": "fork",
+      "text": "A car parts wholesaler has 200,000 items. Mechanics phone less these days and search the website instead, mostly pasting part numbers such as 7L6-698-151 or typing a maker's name with a model year. When a result looks wrong they want to see what in the listing matched, because fitting the wrong brake pad is their liability. The catalogue team of two updates thousands of listings every night. Search today is a slow scan of the database.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d57-clean-2",
+      "decision": 57,
+      "card": "fork",
+      "text": "A travel company lists 8,000 holiday cottages with owner-written descriptions in English. Visitors write things like 'somewhere quiet where the dog can run' or ask in Dutch and German, and often find nothing although suitable cottages exist. A trial with 300 real past searches showed that an off-the-shelf language model ranked a fitting cottage near the top far more often than the current search. Place names are picked from a map, not typed.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d57-clean-3",
+      "decision": 57,
+      "card": "fork",
+      "text": "An IT help centre holds 30,000 articles. About half the searches are error codes like 0x80070057 or product names; the other half are complaints like 'laptop screen goes black after lunch'. Each failed search tends to become a support call costing about 12 euros, and there are 900 searches an hour. The team already runs a word index that handles the codes well but misses most of the complaints. They can afford another index and its nightly refresh.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d57-clean-4",
+      "decision": 57,
+      "card": "fork",
+      "text": "A law firm's staff search 2 million past contracts. They type client names, matter numbers and exact clause wording, and in a dispute they must be able to show why a document did or did not appear. A vendor offers a demonstration in which a model finds 'related' clauses from a loose description; in the firm's own test on 50 past queries it often returned contracts for the wrong client. One person maintains the system.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d57-spoiled-1",
+      "decision": 57,
+      "card": "fork",
+      "text": "A museum's online collection holds 90,000 objects. Visitors rarely know the curators' terms: they type things like 'blue jug with a bird on it', and the catalogue calls it a ewer with avian decoration. A test on 200 real queries went well. The museum already stores embeddings of every description for its 'similar objects' panel, refreshed each night, and two developers wonder what the search box should use.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team already has the winning tool and it is named: 'already stores embeddings of every description'."
+    },
+    {
+      "id": "d57-spoiled-2",
+      "decision": 57,
+      "card": "fork",
+      "text": "A pharmacy chain's staff search a stock list by drug name, strength and barcode number. They must be certain why an item came up, since handing over a near match could harm a patient. Search has to return the exact term the pharmacist typed, with the matching letters highlighted. A supplier has suggested a smarter model-based search, and the four-person team is weighing it against improving what they have.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's reason and solution: 'must be certain why an item came up' and 'return the exact term the pharmacist typed'."
+    },
+    {
+      "id": "d57-spoiled-3",
+      "decision": 57,
+      "card": "fork",
+      "text": "A recruitment site has 500,000 CVs. Recruiters sometimes type a certificate code or a software name, and sometimes a sentence such as 'someone who has calmed angry customers'. Missing a good candidate can lose a placement worth thousands, and the team can run a second index. The product manager's note says each kind of search catches what the other misses, so the best answer may be to run the two and blend their results.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Says the solution outright: 'run the two and blend their results'."
+    },
+    {
+      "id": "d75-clean-1",
+      "decision": 75,
+      "card": "fork",
+      "text": "An online shoe shop's assistant handles 700 'my parcel is late' chats a day. The three support staff want it to give delivery-fee refunds and small vouchers, which average 6 euros and are what a person grants nine times out of ten. The payment service can refuse any amount above a figure set in its own settings and allow only one per order. A mistaken voucher is annoying but costs little. Customers hate waiting until morning.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d75-clean-2",
+      "decision": 75,
+      "card": "fork",
+      "text": "A housing association wants an agent to send eviction warning letters when rent is overdue. About six cases a month reach that stage. Tenants have often agreed a payment plan by phone that is only in a caseworker's notes, and a letter sent wrongly has legal weight and cannot be taken back once received. Caseworkers know the files and have said they would happily spend ten minutes on each case if the drafting were done for them.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d75-clean-3",
+      "decision": 75,
+      "card": "fork",
+      "text": "A farm is trialling an agent that reads soil and weather data and controls the valves and fertiliser pumps for 40 fields. It was installed last week and nobody has compared its choices with the grower's. An overdose of fertiliser can kill a season's crop and seep into the river, and the right amount depends on so many things that the grower cannot write down a safe number. The grower walks the fields daily and sets the pumps by hand now.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d75-clean-4",
+      "decision": 75,
+      "card": "fork",
+      "text": "A software team lets an agent tidy its issue tracker: adding labels, linking duplicates and closing tickets untouched for a year. It handles around 300 changes a day. Every change is kept in the history and can be reversed with one click. The tracker's access settings can limit the agent to these actions and to 50 closures a day. When the team tried reading each proposed change first, they were clicking yes without looking within a week.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d75-spoiled-1",
+      "decision": 75,
+      "card": "fork",
+      "text": "A regional newspaper wants an agent to post breaking news alerts to 200,000 phones. There are perhaps five such alerts a day, and a wrong one about a death or a crime cannot be recalled once it has buzzed in people's pockets. The night editor is always on duty. The newsroom already has a sign-off button in its publishing system that every article passes through, and the developers are asked how the agent should fit in.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "The team already has the winning mechanism and it is named: 'already has a sign-off button'."
+    },
+    {
+      "id": "d75-spoiled-2",
+      "decision": 75,
+      "card": "fork",
+      "text": "A hospital pharmacy is testing a new agent that looks through patient charts for dangerous drug combinations. It has run for only two weeks, and a wrong change to a prescription could not be undone once the dose is given. Pharmacists differ on many cases, so no fixed rule captures what is safe. The lead pharmacist says that for now it should point things out to the staff and leave every change to them.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "A character states the solution: 'point things out to the staff and leave every change to them'."
+    },
+    {
+      "id": "d75-spoiled-3",
+      "decision": 75,
+      "card": "fork",
+      "text": "A gym chain's chat agent gets 400 requests a day to freeze or unfreeze memberships. A freeze is free and can be reversed at any time. Staff approve nearly all of them unread. The membership system can itself reject anything longer than three months or a second freeze within a year. Since the act is small, easy to undo and the system holds a firm ceiling on it, the manager wonders why a person is still involved.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "Repeats the option's reason as the decision page has it: 'the act is small, easy to undo and the system holds a firm ceiling on it'."
+    },
+    {
+      "id": "d7-clean-1",
+      "decision": 7,
+      "card": "fork",
+      "text": "A language-learning company's lessons include 40,000 short audio clips. Learners on four continents play the same files, and those in Brazil and Indonesia complain that clips take seconds to start from the single server in Frankfurt. A clip is never edited; when a voice actor re-records one it is saved under a new name and the lesson points to that. Nothing in a clip depends on who is listening. The team has two developers.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d7-clean-2",
+      "decision": 7,
+      "card": "fork",
+      "text": "An airline check-in system runs on 30 application servers. Each needs to know which seats on a flight are briefly held while a passenger finishes paying. A passenger's next click may land on any server, and when two servers have different pictures, the same seat is offered twice and gate staff sort it out. The holds change constantly and expire after ten minutes. The permanent bookings database is already close to its limit at busy times.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d7-clean-3",
+      "decision": 7,
+      "card": "fork",
+      "text": "A payments gateway checks every one of its 9,000 requests a second against a table of 200 country and currency rules. The table is 50 kB, edited by the compliance team about twice a week, and they have agreed that a change may take up to five minutes to apply everywhere. Twelve servers run the service. The lookup over the network to the rules database now accounts for a third of each request's time.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d7-clean-4",
+      "decision": 7,
+      "card": "fork",
+      "text": "A sports statistics site computes a profile for each of 3 million amateur runners: race history, rankings and charts, about 40 GB in all. Building one takes two seconds of database work. Its ten servers have 4 GB of memory each and requests for any runner can arrive at any of them. Runners complain that their own page is slow, and the database is busiest on Monday mornings after weekend races. Profiles include private training notes.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d7-spoiled-1",
+      "decision": 7,
+      "card": "fork",
+      "text": "A hotel booking site's search results show a small flag and name for each of 250 countries. Every request reads this list, it changes a few times a year, and nobody would care if one server showed an old name for an hour. Each of the six servers has memory to spare. A developer points out that the list is tiny enough for every process to just keep its own copy and reread it now and then.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Says the solution in passing: 'every process to just keep its own copy'."
+    },
+    {
+      "id": "d7-spoiled-2",
+      "decision": 7,
+      "card": "fork",
+      "text": "A concert seller's 25 servers all need the current number of tickets left for each show, and fans complain when one page says 'sold out' while the next still sells. The company already runs Redis for login sessions, with plenty of spare memory and an engineer who knows it well. The counts change several times a second during a big sale, and the database struggles to answer every page view directly.",
+      "answer": "B",
+      "spoiled": true,
+      "how": "The team already has and knows the winning tool: 'already runs Redis for login sessions'."
+    },
+    {
+      "id": "d7-spoiled-3",
+      "decision": 7,
+      "card": "fork",
+      "text": "A furniture shop serves the same product photos to visitors in 30 countries from one data centre in Sweden, and buyers in Australia wait several seconds. The photos are identical for everybody and each new version gets a new file name. The marketing lead asks whether copies could be held in places physically close to the shoppers, so that pictures do not have to cross the planet every time.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "A character asks for the solution in other words: 'copies could be held in places physically close to the shoppers'."
+    },
+    {
+      "id": "d50-clean-1",
+      "decision": 50,
+      "card": "fork",
+      "text": "A radio station's scheduling and playout program is fifteen years old, runs on a particular older version of Windows Server, and talks to a sound card driver that the vendor installs deep in the system. The vendor no longer changes the code. The office server it lives on is failing, and the station wants it in a cloud data centre within a month. The station has one IT person, and the load is the same all day, every day.",
+      "answer": "A",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d50-clean-2",
+      "decision": 50,
+      "card": "fork",
+      "text": "A logistics company runs 140 small services built by twelve product teams. Several must sit together on the same hardware for speed, some need graphics processors, and each team wants its own limits and network rules. A group of six engineers already does nothing but run shared infrastructure and is on call for it. Load is heavy and fairly steady around the clock. The current mix of hand-built servers makes every release a negotiation.",
+      "answer": "B",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d50-clean-3",
+      "decision": 50,
+      "card": "fork",
+      "text": "A charity's donation site is one web application and one background worker, written in Python by two developers who also answer the phones on appeal days. Traffic is light but constant, with visitors all day and nightly report jobs that run for forty minutes. Nothing about it needs special hardware or system settings. Last year a forgotten security update on their hand-managed server took the site down for a weekend.",
+      "answer": "C",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d50-clean-4",
+      "decision": 50,
+      "card": "fork",
+      "text": "A wedding photography service turns each uploaded photo into three smaller sizes. Uploads arrive in floods of several thousand on Sunday evenings and almost nothing comes in from Tuesday to Thursday. Each photo takes about four seconds to process, needs nothing from the previous one, and couples expect their gallery within an hour or so, not instantly. One developer looks after everything, and the two servers bought for the job sit idle most of the week.",
+      "answer": "D",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d50-spoiled-1",
+      "decision": 50,
+      "card": "fork",
+      "text": "A museum sends each online ticket buyer a PDF. On most days there are forty sales; when a blockbuster exhibition opens there are five thousand in an hour. Making one PDF takes two seconds and keeps nothing afterwards. The single developer has used AWS Lambda for the museum's newsletter signup for two years and likes it, and a delay of a second or two on the first ticket of the morning would bother no one.",
+      "answer": "D",
+      "spoiled": true,
+      "how": "The developer already knows the winning tool and it is named: 'has used AWS Lambda for the museum's newsletter signup'."
+    },
+    {
+      "id": "d50-spoiled-2",
+      "decision": 50,
+      "card": "fork",
+      "text": "A three-person start-up has a web app and a small API for tracking beehive visits. Traffic is steady and modest. Nobody wants to patch operating systems or learn how to run a cluster, and nothing in the software needs a say over the machines. They would like to hand over their code and have someone else keep it running, restart it when it crashes and add a copy when it gets busy.",
+      "answer": "C",
+      "spoiled": true,
+      "how": "Says the solution in other words and the option's reason: 'hand over their code and have someone else keep it running' and 'nothing in the software needs a say over the machines'."
+    },
+    {
+      "id": "d50-spoiled-3",
+      "decision": 50,
+      "card": "fork",
+      "text": "A trading firm runs a market data recorder on four servers with a steady load all day. It depends on a custom kernel module for precise timestamps, which only works if the team controls the whole operating system underneath. The team of three has managed servers for years. A new colleague wonders whether a more modern hosting style would save money, and asks them to decide before the hardware lease ends.",
+      "answer": "A",
+      "spoiled": true,
+      "how": "Repeats the option's reason: 'custom kernel module' and 'controls the whole operating system underneath'."
+    }
+  ],
+  "choiceCards": [
+    {
+      "id": "d1-price-clean",
+      "decision": 1,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A meal-kit company's orders have doubled twice in eighteen months. Replacing its order service would take the six developers about five months. They have chosen to redesign it now so that it can carry roughly ten times today's weekly orders, and to plan another redesign once traffic gets near that. Nothing is signed that promises a particular volume, and the warehouse team is waiting for a new substitutions feature."
+      ],
+      "choices": [
+        {
+          "id": "second-rewrite",
+          "text": "Extra work and complexity now, and still a rewrite later if growth goes on"
+        },
+        {
+          "id": "no-limit-known",
+          "text": "Nobody will know where the design stops working"
+        },
+        {
+          "id": "cannot-shrink",
+          "text": "The choice can never be changed once orders are stored"
+        },
+        {
+          "id": "outage-soon",
+          "text": "The service is likely to be overloaded within weeks"
+        }
+      ],
+      "answer": "second-rewrite",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d1-price-spoiled",
+      "decision": 1,
+      "card": "price",
+      "option": "A",
+      "texts": [
+        "A two-person team runs a sign-up system for community allotments. They chose the smallest design that serves today's 800 members and wrote down that it will struggle past about 5,000. If the city adopts it, they will have to stop adding features and rebuild it in a hurry. For now nobody knows whether the city is interested, and a change of design would take about a week."
+      ],
+      "choices": [
+        {
+          "id": "rebuild-later",
+          "text": "If growth does come, they must rebuild under pressure"
+        },
+        {
+          "id": "idle-capacity",
+          "text": "They pay every month for capacity they never use"
+        },
+        {
+          "id": "slow-features",
+          "text": "Every new feature takes longer because of the extra moving parts"
+        }
+      ],
+      "answer": "rebuild-later",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'they will have to stop adding features and rebuild it in a hurry'."
+    },
+    {
+      "id": "d23-price-clean",
+      "decision": 23,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A money transfer app's server moves funds through a partner bank. Phones retry when the signal drops. The team chose to have the app send a unique key with each transfer, and the server saves that key in the same database transaction as the transfer record, answering a repeat with the first result. The service handles about 50 transfers a second, and most retries arrive within a few minutes."
+      ],
+      "choices": [
+        {
+          "id": "key-store",
+          "text": "A store of keys to keep and expire, and a repeat after expiry runs again"
+        },
+        {
+          "id": "lost-transfers",
+          "text": "Some transfers are silently lost when the signal drops"
+        },
+        {
+          "id": "one-platform",
+          "text": "No outside bank can be part of the transfer"
+        },
+        {
+          "id": "no-new-records",
+          "text": "Users can never make two transfers of the same amount"
+        }
+      ],
+      "answer": "key-store",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d23-price-spoiled",
+      "decision": 23,
+      "card": "price",
+      "option": "D",
+      "texts": [
+        "A fitness watch sends a step-rate sample to the server every few seconds, used for a live graph. The team chose to send each sample once and never try again, knowing that whenever the connection drops the graph will simply have holes that can never be filled in. Battery life matters to buyers, and the official daily step total is synced separately from the watch's own memory."
+      ],
+      "choices": [
+        {
+          "id": "gaps",
+          "text": "Samples lost on the way stay lost, leaving gaps"
+        },
+        {
+          "id": "double-count",
+          "text": "Some samples are counted twice"
+        },
+        {
+          "id": "key-upkeep",
+          "text": "The server must store and expire a key for every sample"
+        }
+      ],
+      "answer": "gaps",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'the graph will simply have holes that can never be filled in'."
+    },
+    {
+      "id": "d36-price-clean",
+      "decision": 36,
+      "card": "price",
+      "option": "D",
+      "texts": [
+        "A stock exchange's information website must be able to return to the previous version within seconds, because wrong figures on screen cause real trouble. The team runs the new release on a second complete set of servers beside the live one, tests it there, and then moves all visitors across in one step, keeping the old set ready for a day. Traffic is high during market hours. The release leaves the database unchanged."
+      ],
+      "choices": [
+        {
+          "id": "double-pay",
+          "text": "Paying for two full sets for a while, and everyone meets a missed fault at once"
+        },
+        {
+          "id": "downtime",
+          "text": "The site is unavailable for several minutes at every release"
+        },
+        {
+          "id": "slow-back",
+          "text": "Going back means rebuilding the old version machine by machine"
+        }
+      ],
+      "answer": "double-pay",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d36-price-spoiled",
+      "decision": 36,
+      "card": "price",
+      "option": "A",
+      "texts": [
+        "A library's loan system is used only during opening hours. The team chose to shut it down, install the new version and start it again each Monday before the doors open, which means the catalogue and loans are completely unavailable for about ten minutes each time. This way the old and new programs, which store loan records differently, never touch the data at the same moment. One developer does the work."
+      ],
+      "choices": [
+        {
+          "id": "gap",
+          "text": "A break in service at every release"
+        },
+        {
+          "id": "mixed",
+          "text": "Old and new versions must understand each other's data"
+        },
+        {
+          "id": "double",
+          "text": "A second set of servers must be paid for"
+        },
+        {
+          "id": "metrics",
+          "text": "Enough traffic is needed to compare the two versions"
+        }
+      ],
+      "answer": "gap",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'completely unavailable for about ten minutes each time'."
+    },
+    {
+      "id": "d57-price-clean",
+      "decision": 57,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A university library's catalogue gets searches of two sorts: exact titles, authors and shelf numbers, and loose questions such as 'books on why cities flood'. A missed source can sink a student's thesis. The two-person team chose to run a word index and a model-based index side by side and join the two ranked lists into one. The catalogue holds a million records and gains a few thousand a month."
+      ],
+      "choices": [
+        {
+          "id": "two-indexes",
+          "text": "Two indexes to build, refresh, pay for and tune when results look odd"
+        },
+        {
+          "id": "no-codes",
+          "text": "Shelf numbers can no longer be found reliably"
+        },
+        {
+          "id": "own-words",
+          "text": "Students must use the catalogue's own wording"
+        }
+      ],
+      "answer": "two-indexes",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d57-price-spoiled",
+      "decision": 57,
+      "card": "price",
+      "option": "A",
+      "texts": [
+        "A hardware distributor chose search that matches the words and part codes people type, because fitters paste codes and need to see what matched. It accepts that a customer who describes a part in everyday language, without using any of the catalogue's words, will often find nothing even though the item is in stock. The team of two maintains a list of synonyms and spelling variants."
+      ],
+      "choices": [
+        {
+          "id": "described",
+          "text": "People who describe a thing in other words may miss it"
+        },
+        {
+          "id": "opaque",
+          "text": "Nobody can tell why a result appeared"
+        },
+        {
+          "id": "vector-cost",
+          "text": "Every listing must be processed by a model whenever it changes"
+        }
+      ],
+      "answer": "described",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'a customer who describes a part in everyday language ... will often find nothing'."
+    },
+    {
+      "id": "d75-price-clean",
+      "decision": 75,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A property manager's agent can order repairs from outside contractors, at anything from 100 to 5,000 euros a job. The team chose that it prepares each order and a named employee reads and releases it before anything is sent. There are about eight orders a day. Tenants report problems at all hours, including burst pipes at night and heating failures over holiday weekends, and contractors start work as soon as an order arrives."
+      ],
+      "choices": [
+        {
+          "id": "waiting",
+          "text": "Work waits until someone is free to read the order, and that time is paid for daily"
+        },
+        {
+          "id": "unchecked-spend",
+          "text": "A wrong order can go out with nobody having seen it"
+        },
+        {
+          "id": "no-drafts",
+          "text": "Staff must still write every order from scratch"
+        },
+        {
+          "id": "code-limit",
+          "text": "A money limit must be built into the ordering system"
+        }
+      ],
+      "answer": "waiting",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d75-price-spoiled",
+      "decision": 75,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A phone company lets its chat agent add data top-ups of up to 5 euros to a customer's account without asking anyone, with the billing system refusing anything larger or more than one a day. The company accepts that some customers will be given a top-up they should not have had, and that nobody will notice until the monthly figures are read. Agents handle 3,000 chats a day."
+      ],
+      "choices": [
+        {
+          "id": "some-wrong",
+          "text": "Some wrong acts happen unseen, each held to the limit"
+        },
+        {
+          "id": "queue",
+          "text": "Customers wait for a staff member to read each request"
+        },
+        {
+          "id": "unbounded",
+          "text": "A single mistake can cost any amount"
+        }
+      ],
+      "answer": "some-wrong",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'some customers will be given a top-up they should not have had, and that nobody will notice'."
+    },
+    {
+      "id": "d7-price-clean",
+      "decision": 7,
+      "card": "price",
+      "option": "C",
+      "texts": [
+        "A ride-hailing company's fare service reads a small table of city surcharges on every request. The team chose to have each of its 40 servers hold the table itself and reload it every two minutes. The table is edited by staff a few times a week and by an automatic rule during storms. Passengers can compare prices by refreshing the screen, and their requests go to whichever server is free."
+      ],
+      "choices": [
+        {
+          "id": "disagree",
+          "text": "For a while, different servers can quote different prices"
+        },
+        {
+          "id": "network-hop",
+          "text": "Every request makes an extra trip over the network"
+        },
+        {
+          "id": "one-failure",
+          "text": "One cache service failing takes the table from every server"
+        },
+        {
+          "id": "too-big",
+          "text": "The table will not fit in a server's memory"
+        }
+      ],
+      "answer": "disagree",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d7-price-spoiled",
+      "decision": 7,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A social club app keeps each member's permission list in a separate cache service that all of its servers ask. The team chose this so that a removed member loses access everywhere together, although every request now pays an extra network round trip and the app stumbles if that one service goes down. There are eight servers, and the lists are read on nearly every page."
+      ],
+      "choices": [
+        {
+          "id": "hop",
+          "text": "An extra network call and one more service that can fail"
+        },
+        {
+          "id": "differ",
+          "text": "Servers disagree about who is a member"
+        },
+        {
+          "id": "stuck-browser",
+          "text": "Old copies sit in members' browsers where they cannot be removed"
+        }
+      ],
+      "answer": "hop",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'every request now pays an extra network round trip and the app stumbles if that one service goes down'."
+    },
+    {
+      "id": "d50-price-clean",
+      "decision": 50,
+      "card": "price",
+      "option": "D",
+      "texts": [
+        "A tax adviser's firm needs to turn scanned receipts into text. Hundreds arrive in the week before each quarterly deadline and a handful otherwise. The single developer chose to run the conversion as small pieces of code that the cloud provider starts for each receipt and stops afterwards, paying only while they run. Each receipt takes a few seconds, and clients upload from a web page and look at the result later."
+      ],
+      "choices": [
+        {
+          "id": "limits",
+          "text": "Run-time limits, occasional slow starts and nothing kept between calls"
+        },
+        {
+          "id": "patching",
+          "text": "Operating system updates become the developer's job"
+        },
+        {
+          "id": "idle-bill",
+          "text": "Servers are paid for through the quiet weeks"
+        },
+        {
+          "id": "cluster-care",
+          "text": "Someone has to look after a cluster"
+        }
+      ],
+      "answer": "limits",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d50-price-spoiled",
+      "decision": 50,
+      "card": "price",
+      "option": "B",
+      "texts": [
+        "A media company with 60 services chose to run them as containers on a cluster that it manages itself. It gains fine control over placement and networking, but from now on several engineers must spend their time upgrading, securing and being woken up for the cluster itself instead of building features. The load is steady, and nine product teams share the hardware."
+      ],
+      "choices": [
+        {
+          "id": "upkeep",
+          "text": "Ongoing people and skill needed to run the cluster"
+        },
+        {
+          "id": "no-control",
+          "text": "No say over which services run together"
+        },
+        {
+          "id": "time-limit",
+          "text": "Long jobs are cut off after a fixed time"
+        }
+      ],
+      "answer": "upkeep",
+      "spoiled": true,
+      "how": "The text already tells the cost: 'several engineers must spend their time upgrading, securing and being woken up for the cluster itself'."
+    },
+    {
+      "id": "d23-compare-clean",
+      "decision": 23,
+      "card": "compare",
+      "texts": [
+        "A smart-lock service receives commands from a phone app that often resends them on weak signal. The team changed the command from 'toggle the lock' to 'lock' or 'unlock', naming the state wanted. Since then, residents no longer come home to find a door that was closed and then opened again by a late second copy. The server keeps no record of which messages it has already seen.",
+        "A school's attendance system gets marks from teachers' tablets, which sync again whenever Wi-Fi returns. Instead of adding one absence per message, each message now says that a given pupil was absent for a given lesson, and the table allows only one row for that pair. Totals are counted from the rows. Repeats arriving days later change nothing to anyone's record."
+      ],
+      "choices": [
+        {
+          "id": "state-not-step",
+          "text": "The action describes the result wanted, so doing it again changes nothing"
+        },
+        {
+          "id": "caller-key",
+          "text": "The server remembers each attempt's key and replays the first answer"
+        },
+        {
+          "id": "loss-ok",
+          "text": "A missing message does no harm, so nothing is resent"
+        },
+        {
+          "id": "platform",
+          "text": "The whole path stays inside one streaming platform"
+        }
+      ],
+      "answer": "state-not-step",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d23-compare-spoiled",
+      "decision": 23,
+      "card": "compare",
+      "texts": [
+        "A hotel's booking server charges a deposit through a card company. A repeated request cannot be made harmless by rewording it, since each charge takes new money, so the booking page sends a ticket number for the attempt and the server saves it with the charge. A second arrival of the same number gets the first answer back, even hours afterwards.",
+        "A busy print shop's order service creates a new paid print job each time it is called. Because creating and charging cannot be phrased as setting a value, the kiosk attaches a reference to each attempt, stored together with the job. When the kiosk retries after a timeout, the service recognises the reference and does not print or bill again."
+      ],
+      "choices": [
+        {
+          "id": "remember-attempt",
+          "text": "The action creates or charges, so each attempt needs a remembered name"
+        },
+        {
+          "id": "set-state",
+          "text": "Repeating the action naturally changes nothing"
+        },
+        {
+          "id": "lose-one",
+          "text": "Losing one is cheaper than doing it twice"
+        }
+      ],
+      "answer": "remember-attempt",
+      "spoiled": true,
+      "how": "Both cases state the reason: 'each charge takes new money' and 'creating and charging cannot be phrased as setting a value'."
+    },
+    {
+      "id": "d36-compare-clean",
+      "decision": 36,
+      "card": "compare",
+      "texts": [
+        "A search page for a large online shop gets thousands of visits a minute. A new ranking version first served three visitors in every hundred for an afternoon, while the team watched how often people clicked and bought compared with everyone else. It turned out to hide sold items badly on one browser, and was withdrawn before most shoppers had seen it. The rest of the week went to the fix.",
+        "A national weather app changes the code that sends storm warnings. The new version handled one region's messages for two hours while its delivery times and errors were set beside those of the other regions. Only after that did it take over further regions, one group after another. Millions of people rely on the warnings, and both versions read the same data."
+      ],
+      "choices": [
+        {
+          "id": "limit-harm",
+          "text": "A bad release would hurt many, and live traffic can reveal it while few are exposed"
+        },
+        {
+          "id": "never-together",
+          "text": "The two versions must never run at the same time"
+        },
+        {
+          "id": "cost-first",
+          "text": "Extra machines are unaffordable, so any order of replacing will do"
+        },
+        {
+          "id": "instant-back",
+          "text": "Every user must be moved across and back in a single step"
+        }
+      ],
+      "answer": "limit-harm",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d36-compare-spoiled",
+      "decision": 36,
+      "card": "compare",
+      "texts": [
+        "A small firm's payroll program changes how salaries are stored, and the old code would garble the new records, so the two must never run together. The company therefore closes it on Friday evening, swaps in the new version and reopens it on Monday. Nobody needs payroll over the weekend, so the break costs nothing that anyone notices or complains about.",
+        "A museum's ticket gates get new software that speaks a different format to the database, one the previous version cannot read. Because mixing old and new would corrupt entries, staff switch every gate off after closing time, update them all and power them on before opening. A few hours without gates at night troubles no one, since the doors are locked."
+      ],
+      "choices": [
+        {
+          "id": "no-mixing",
+          "text": "Two versions cannot coexist, and a break is harmless"
+        },
+        {
+          "id": "learn-traffic",
+          "text": "Real traffic is needed to judge the new version"
+        },
+        {
+          "id": "fast-back",
+          "text": "Going back has to be instant at any cost"
+        }
+      ],
+      "answer": "no-mixing",
+      "spoiled": true,
+      "how": "The cases word the reason: 'the two must never run together' and 'mixing old and new would corrupt entries', with a harmless break."
+    },
+    {
+      "id": "d7-compare-clean",
+      "decision": 7,
+      "card": "compare",
+      "texts": [
+        "A news site's front-page fonts, style files and logo are fetched by readers around the world, millions of times a day. Each release gives changed files new names. The team tells readers' machines and relay servers near them to hold the files for a year. The Sydney office noticed pages appearing much faster, and the company's own servers now see a small fraction of the earlier requests for these files.",
+        "A game publisher ships the same 2 GB texture pack to every player of a title. Players in South America used to wait far longer than those near the head office. The publisher now lets copies sit at many sites around the world, each pack's address carrying its build number, so a new build is simply a new address. Accounts and save files are handled elsewhere."
+      ],
+      "choices": [
+        {
+          "id": "same-bytes-far",
+          "text": "Everyone far away gets identical files, and a changed file gets a new address"
+        },
+        {
+          "id": "must-agree",
+          "text": "Servers must see the same fast-changing value at once"
+        },
+        {
+          "id": "small-hot",
+          "text": "Tiny data is read on every request and may differ between servers"
+        },
+        {
+          "id": "too-big-memory",
+          "text": "Personal data is too large for each server's memory"
+        }
+      ],
+      "answer": "same-bytes-far",
+      "spoiled": false,
+      "how": ""
+    },
+    {
+      "id": "d7-compare-spoiled",
+      "decision": 7,
+      "card": "compare",
+      "texts": [
+        "A bank keeps a count of failed password tries for each account, because all its login servers must agree on the number; otherwise an attacker gets a fresh set of guesses on every server. The servers all look the count up in one fast store beside them, and add to it there when a try fails, locking the account after five.",
+        "A ride-hailing company limits each of its drivers to a set number of job refusals per hour. Its dispatch servers have to agree on how many have been used, or a driver could refuse again simply by reaching a different server. So they all read and update one quick store that sits next to them, and reset it on the hour."
+      ],
+      "choices": [
+        {
+          "id": "agree",
+          "text": "All servers must see the same value"
+        },
+        {
+          "id": "far-users",
+          "text": "Users far away need the same bytes quickly"
+        },
+        {
+          "id": "differ-ok",
+          "text": "A slightly old copy on each server is harmless"
+        }
+      ],
+      "answer": "agree",
+      "spoiled": true,
+      "how": "The wording says the reason: 'all its login servers must agree on the number' and 'have to agree on how many have been used'."
+    }
+  ]
+}

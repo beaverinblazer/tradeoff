@@ -6,6 +6,9 @@ import { addMissingQuotes, addPickProblems, keyBase, pickFields, runsOf } from '
 
 const card = { id: Slug, decision: CodeNumber, domain: Slug, text: Text };
 
+/** Words the give-away check would refuse, quoted from the text, and why the card needs them. */
+const namesAnswer = z.array(z.strictObject({ words: Text, why: Text })).default([]);
+
 /** The case for one of the decision's options. */
 const optionCase = { answer: OptionId, why: Text, cost: Text, whatFlips: Text };
 
@@ -15,6 +18,7 @@ const Fork = z
   .strictObject({
     ...card,
     card: z.literal('fork'),
+    namesAnswer,
     reasons: Choices,
     key: z.strictObject({
       ...keyBase,
@@ -34,6 +38,7 @@ const Messy = z
   .strictObject({
     ...card,
     card: z.literal('messy'),
+    namesAnswer,
     /** The constraints in conflict, in the scenario's own words. */
     constraints: z.array(Text).min(3, 'a messy case has at least 3 constraints'),
     key: z.strictObject({ ...keyBase, ...pickFields(optionCase) }),
@@ -128,6 +133,7 @@ const Price = z
   .strictObject({
     ...card,
     card: z.literal('price'),
+    namesAnswer,
     /** The option that was chosen; the choices are what it may have given up. */
     option: OptionId,
     choices: Choices,
@@ -142,6 +148,7 @@ const Compare = z
     id: Slug,
     decision: CodeNumber,
     card: z.literal('compare'),
+    namesAnswer,
     cases: z.tuple([
       z.strictObject({ domain: Slug, text: Text }),
       z.strictObject({ domain: Slug, text: Text }),
@@ -169,6 +176,7 @@ const NoteCard = z
     domain: Slug,
     text: Text,
     card: z.literal('note'),
+    namesAnswer,
     choices: Choices,
     key: choiceKey,
   })

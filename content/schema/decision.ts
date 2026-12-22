@@ -19,6 +19,11 @@ const Option = z.strictObject({
   winsWhen: Text,
   /** What choosing it costs. */
   costs: Text,
+  /**
+   * The words that belong to it and would give it away in a scenario: product names, abbreviations,
+   * words that say it outright. Empty when it has none, never left out.
+   */
+  givenAwayBy: z.array(Text),
 });
 
 /** A row of the decision page: what each option means for one dimension, such as replay. */
