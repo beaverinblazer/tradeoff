@@ -18,12 +18,13 @@ in one go, so everything ships finished: content, tests, docs.
 - `docs/story/`: the course as one story, an outline of every episode and AI session, a few files by
   unit; its README has the company's numbers over time, which every episode must fit.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
-  test page, served as it is; `app/preview/` has made-up examples for the dev server, not built);
-  `app/src/content/` loads the course, for every screen; `app/src/schedule/` decides what comes back
-  when, as pure functions; `app/src/cards/` has the card screens and their grading; `app/src/day/`
-  is Today and the running day, `app/src/episode/` the episode screen; `app/src/progress/` saves,
-  exports and imports the learner's log, and only ever adds to it. `tools/`: the deploy script, the
-  site check and their tests. `mise.toml` and `./tradeoff`: every command.
+  test page, served as it is; `app/preview/` shows the content's diagrams and made-up examples in
+  the dev server, not built); `app/src/content/` loads the course, for every screen;
+  `app/src/schedule/` decides what comes back when, as pure functions; `app/src/cards/` has the card
+  screens and their grading; `app/src/day/` is Today and the running day, `app/src/episode/` the
+  episode screen; `app/src/progress/` saves, exports and imports the learner's log, and only ever
+  adds to it. `tools/`: the deploy script, the site check and their tests. `mise.toml` and
+  `./tradeoff`: every command.
 
 ## Hard rules
 - No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at

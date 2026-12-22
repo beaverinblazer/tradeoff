@@ -98,13 +98,24 @@ CLOUDFLARE_API_TOKEN=...
 CLOUDFLARE_ACCOUNT_ID=...
 ```
 
+To see what would be sent (the commit and the files), with no token and nothing sent:
+
+```bash
+./tradeoff deploy --dry-run
+```
+
 Then, on the owner's word, from the clone:
 
 ```bash
 ./tradeoff deploy
 ```
 
-It runs the checks, then builds the checked-out `main` for itself (never an older build), checks the
-build, and publishes `app/dist` as the `main` branch. It refuses any other branch, an uncommitted
-change and a missing `.env`, and publishes nothing if the build or its check fails. Every worktree
-of the clone reads the same `.env`.
+It runs `./tradeoff check`, builds the checked-out `main` for itself (never an older build), writes
+the commit into the build as `version.txt`, checks the build and publishes `app/dist` as the `main`
+branch. It then asks `https://tradeoffapp.pages.dev/version.txt`, up to ten times, until it serves
+that commit, and fails if it never does: the upload has happened by then, so look at the site.
+
+It sends nothing from another branch, with an uncommitted change, when `main` differs from `main` on
+`origin`, when the checks, the build or its check fail, or without the `.env`. It looks at the
+checkout again just before the upload, so a change made while it was checking and building stops it
+too. A dry run holds the same rules, but needs no `.env`. Every worktree of the clone reads the same `.env`.

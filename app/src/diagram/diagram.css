@@ -37,6 +37,8 @@
   font-family: var(--font);
   font-size: 13px;
   font-weight: 600;
+  /* The layout adds up letter widths, which pairs kerned apart would exceed. */
+  font-kerning: none;
   text-anchor: middle;
 }
 

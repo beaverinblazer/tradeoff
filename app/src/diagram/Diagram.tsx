@@ -5,6 +5,7 @@ import {
   LABEL,
   type Layout,
   NOTE,
+  PHONE,
   type PlacedArrow,
   type PlacedBox,
   layout,
@@ -31,15 +32,12 @@ export interface DiagramProps {
   marks?: Marks;
 }
 
-/** A phone 360px wide, less the page's sides: the width until the real one is known. */
-const PHONE = 328;
-
 /** How many px one of the layout's units is: more when the learner's browser has larger text. */
 const unit = () =>
   Math.max(1, (parseFloat(getComputedStyle(document.documentElement).fontSize) || 16) / 16);
 const rem = (units: number) => `${units / 16}rem`;
 
-/** The width there is to draw in, in the layout's units, as it changes. */
+/** The width there is to draw in, in the layout's units, as it changes; a phone's until known. */
 function useRoom() {
   const frame = useRef<HTMLDivElement>(null);
   const [room, setRoom] = useState(PHONE);

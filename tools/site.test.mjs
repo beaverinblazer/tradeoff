@@ -58,6 +58,10 @@ test('a hashed script and stylesheet in assets/ are allowed', () => {
   assert.deepEqual(siteProblems(built, publicDir), []);
 });
 
+test("the deploy's version file is allowed at the top of the build", () => {
+  assert.deepEqual(siteProblems(site({ ...good, 'version.txt': 'abc\n' }), publicDir), []);
+});
+
 test('a stray file anywhere in the build is refused, each by name', () => {
   const strays = [
     '.DS_Store',

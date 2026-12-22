@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import { readCss, rulesOf } from '../css-rules.ts';
-import { LABEL, NOTE, TOUCH } from './layout.ts';
+import { LABEL, NOTE, PHONE, TOUCH } from './layout.ts';
 
 const css = readCss(new URL('./diagram.css', import.meta.url));
 const tokens = readCss(new URL('../tokens.css', import.meta.url));
@@ -20,6 +20,17 @@ describe('the diagram’s styles', () => {
     expect(LABEL.size).toBe(NOTE.size);
     expect(rule('.diagram .canvas text')).toContain(`font-size: ${LABEL.size}px;`);
     expect(rule('.diagram .canvas .note text')).not.toContain('font-size');
+  });
+
+  it('letters are not kerned, so a line is as wide as the layout adds it up to be', () => {
+    expect(rule('.diagram .canvas text')).toContain('font-kerning: none;');
+  });
+
+  it('the phone the layout knows is 360px less the screen’s sides', () => {
+    expect(tokens).toContain('--space-3: 16px;');
+    const app = readCss(new URL('../app.css', import.meta.url));
+    expect(rulesOf(app)('.screen')).toContain('padding: var(--space-4) var(--space-3);');
+    expect(PHONE).toBe(360 - 2 * 16);
   });
 
   it('nothing moves for a learner who asked for less motion', () => {
