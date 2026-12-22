@@ -98,6 +98,10 @@
     {
       "decision": 25,
       "why": "That one is about what people see when a part is down. This one is about how many people see it."
+    },
+    {
+      "decision": 35,
+      "why": "There a whole region is gone, whatever you have done. Here a fault travels: a bad release, a slow part, a customer who goes mad."
     }
   ],
   "keepInMind": [

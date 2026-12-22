@@ -149,6 +149,10 @@
       "why": "This one keeps one answer that many people ask for. That one makes a list for each person, and asks when the work is done."
     },
     {
+      "decision": 18,
+      "why": "That one asks how old an answer may be. This one asks how to make it fast. A copy that is fast is often a little old."
+    },
+    {
       "decision": 42,
       "why": "A cached copy may be thrown away and fetched again. A second field in the record must be kept right."
     }

@@ -1,0 +1,54 @@
+{
+  "decision": 28,
+  "setting": "Things that are changed in two regions, or on two phones without a signal. Each step is about another one.",
+  "steps": [
+    {
+      "change": "In which language a person reads the app. If one of two changes gets lost, they set it again.",
+      "best": "A",
+      "why": "Two changes to it within seconds are rare, and the later one is most likely what the person wants. If it is wrong, they see it at once and tap again. Every other way would cost more than that tap.",
+      "youPay": "One change vanishes without a word."
+    },
+    {
+      "change": "A family’s basket, filled on two phones.",
+      "best": "B",
+      "why": "If the last one won, the curry or the cake would be gone, and somebody would go hungry. But both can be in the basket. So put in what either phone has added. If that is too much, they see it before they pay.",
+      "youPay": "A dish that was taken out can come back."
+    },
+    {
+      "change": "The allergy notes of one customer, changed by two people at once. One wrote “no nuts”, the other “nuts are fine, no milk”.",
+      "best": "C",
+      "why": "A rule could keep the stricter note, and would be wrong about the milk or the nuts one day. Both can’t be true, and nothing in the data says which is. Somebody in the family knows. So show both and ask, before the next order.",
+      "youPay": "Somebody must decide, and until then there are two."
+    },
+    {
+      "change": "A customer’s account. It belongs to one country, and if a change from elsewhere takes a little longer, that is fine.",
+      "best": "D",
+      "why": "Nearly all changes come from the country where the customer lives. If that region takes every change to the account, two can’t clash any more, and nobody has to write a rule or answer a question.",
+      "youPay": "A slower change from abroad, and none while the home region is cut off."
+    },
+    {
+      "change": "The last position of a courier. Only that courier’s phone writes it.",
+      "best": "A",
+      "why": "With one writer there are no two opinions, only an older and a newer position. The newer one is right, whichever arrives first, and the phone itself knows which it is. An older one may go.",
+      "youPay": "An older position is gone, and that is what we want."
+    }
+  ],
+  "sources": [
+    {
+      "source": "cassandra-dynamo",
+      "for": "Every copy takes writes, and of two changes the one with the later time counts, so all depends on the clocks"
+    },
+    {
+      "source": "dynamo-paper",
+      "for": "Two carts are merged so that nothing added is lost, though something deleted can come back"
+    },
+    {
+      "source": "couchdb-conflicts",
+      "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+    },
+    {
+      "source": "cockroach-regional-tables",
+      "for": "Each row has a home region: quick there, slower from elsewhere"
+    }
+  ]
+}

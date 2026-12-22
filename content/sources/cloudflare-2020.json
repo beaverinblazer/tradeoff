@@ -1,0 +1,7 @@
+{
+  "id": "cloudflare-2020",
+  "title": "Cloudflare: A Byzantine failure in the real world (2020)",
+  "url": "https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world/",
+  "kind": "postmortem",
+  "opened": "2026-12-22"
+}

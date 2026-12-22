@@ -1,0 +1,7 @@
+{
+  "id": "postgres-connections",
+  "title": "PostgreSQL: Connections and authentication",
+  "url": "https://www.postgresql.org/docs/current/runtime-config-connection.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

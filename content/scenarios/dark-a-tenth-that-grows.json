@@ -1,0 +1,20 @@
+{
+  "id": "dark-a-tenth-that-grows",
+  "card": "shift",
+  "decision": 35,
+  "domain": "documents",
+  "text": "A company for shared documents has promised to be back within half an hour if its region goes dark. In a second region a tenth of the machines are running. In a trial the others were asked for there, and twelve minutes later all of them were at work. That costs €8,000 a month. For all machines, all the time, it would be €60,000.",
+  "option": "B",
+  "newFact": "A neighbour in the same region had the same plan, and in May the region really went dark. Everybody asked for machines elsewhere at once, and the neighbour got its last one after three hours. For €45,000 a month the provider keeps the missing machines free for you.",
+  "key": {
+    "answer": "less",
+    "why": "The second region is still right: building everything anew would take even longer. But the cheap form of it, a tenth that grows, rested on machines that are there when you ask, and on that day everybody asks. So either the promise becomes three hours, or the machines are kept free, and then it costs €53,000 instead of €8,000.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "If the second region has to grow first, the way back depends on getting machines on that day; enough of them beforehand costs more and is safer"
+      }
+    ]
+  }
+}

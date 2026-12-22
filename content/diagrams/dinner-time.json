@@ -1,0 +1,289 @@
+{
+  "id": "dinner-time",
+  "title": "Dinner time",
+  "boxes": [
+    {
+      "id": "north-customers",
+      "label": "Customers in the north",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1,
+      "until": 3
+    },
+    {
+      "id": "south-customers",
+      "label": "Customers in the south",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "north-region",
+      "label": "Northern region",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "second-north",
+      "label": "Second region for the north",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "south-region",
+      "label": "Southern region",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "order-servers",
+      "label": "Servers that take orders",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "asks-for-more",
+      "label": "Asks for new servers",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "order-database",
+      "label": "Database with the orders",
+      "kind": "store",
+      "column": 0,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "bill",
+      "label": "The bill: €910,000 a month",
+      "kind": "external",
+      "column": 1,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "bill-servers",
+      "label": "Servers: €330,000",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "bill-traffic",
+      "label": "Traffic: €300,000",
+      "kind": "external",
+      "column": 2,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "bill-databases",
+      "label": "Databases: €190,000",
+      "kind": "store",
+      "column": 0,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "bill-rest",
+      "label": "All the rest: €90,000",
+      "kind": "external",
+      "column": 2,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "servers",
+      "label": "Servers in building 1",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 5
+    },
+    {
+      "id": "cache",
+      "label": "Cache in building 1",
+      "kind": "cache",
+      "column": 0,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "orders",
+      "label": "Orders in building 1",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "menu-store",
+      "label": "Menu store in building 2",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "orders-copy",
+      "label": "Copies of the orders in buildings 2 and 3",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 5
+    }
+  ],
+  "arrows": [
+    {
+      "id": "north-lost",
+      "start": "north-customers",
+      "end": "north-region",
+      "label": "no answer since 18:40",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "south-fine",
+      "start": "south-customers",
+      "end": "south-region",
+      "kind": "waits",
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "north-again",
+      "start": "north-customers",
+      "end": "north-region",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "north-copies",
+      "start": "north-region",
+      "end": "second-north",
+      "label": "every change, some seconds later",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "north-orders",
+      "start": "north-customers",
+      "end": "order-servers",
+      "label": "three times as many after a goal",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "watches",
+      "start": "asks-for-more",
+      "end": "order-servers",
+      "label": "looks how busy they are",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "servers-database",
+      "start": "order-servers",
+      "end": "order-database",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "sum-servers",
+      "start": "bill-servers",
+      "end": "bill",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "sum-traffic",
+      "start": "bill-traffic",
+      "end": "bill",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "sum-databases",
+      "start": "bill-databases",
+      "end": "bill",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "sum-rest",
+      "start": "bill-rest",
+      "end": "bill",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "servers-cache",
+      "start": "servers",
+      "end": "cache",
+      "label": "40,000 terabytes",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "servers-menus",
+      "start": "servers",
+      "end": "menu-store",
+      "label": "14,000 terabytes",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "servers-orders",
+      "start": "servers",
+      "end": "orders",
+      "label": "2,000 terabytes",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "orders-copies",
+      "start": "orders",
+      "end": "orders-copy",
+      "label": "1,000 terabytes",
+      "kind": "waits",
+      "from": 5
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "two-kinds-of-clock",
+  "area": "correctness-and-agreement",
+  "title": "Two kinds of clock",
+  "text": "A computer has two clocks. One tells the time of day. It is set right again and again, and then it can jump, also backwards. The other only counts how long the machine has been running. It never jumps, but its number means nothing on any other machine.\nSo measure how long something takes with the second one. And if you compare the times of day of two machines, remember that they are never quite the same, by milliseconds or, if nobody looks after them, by minutes.",
+  "decisions": [28, 29],
+  "sources": [
+    {
+      "source": "linux-clock-gettime",
+      "for": "One clock tells the time and can be set; the other only goes forward, and doesn’t count while the machine sleeps"
+    },
+    {
+      "source": "cloudflare-2017",
+      "for": "A program took for granted that time never goes back, and one night it did"
+    },
+    {
+      "source": "cassandra-dynamo",
+      "for": "How many copies must answer a read or a write is chosen each time, and which change is the later one depends on clocks"
+    }
+  ],
+  "ddia": [9]
+}

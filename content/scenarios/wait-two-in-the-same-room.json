@@ -1,0 +1,40 @@
+{
+  "id": "wait-two-in-the-same-room",
+  "card": "fork",
+  "decision": 17,
+  "domain": "energy",
+  "text": "A firm trades in electricity. Its deals are written into a database of three machines. Two of them stand in one room, the third across the street, a millisecond away. A deal is confirmed as soon as two of the three have it, and those are nearly always the two in the room. In January a pipe burst above them. The deals of the last seconds existed nowhere else, and that cost €30,000. It was the second time in ten years. The machine across the street is down for about two hours a year. An hour without deals costs €1,500. Across the street there is no space for more.",
+  "reasons": [
+    {
+      "id": "wet-together",
+      "text": "One accident can take both machines that have the deal"
+    },
+    {
+      "id": "one-may-be-down",
+      "text": "One of the three may be down at any time, and the deals still go on"
+    },
+    {
+      "id": "twice-in-ten-years",
+      "text": "Twice in ten years is seldom"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "wet-together",
+    "decidedBy": ["the two in the room", "a pipe burst above them"],
+    "why": "Two of three sounds safer than one certain machine. But it doesn’t say which two, and the two quickest stand under the same pipe. That costs about €6,000 a year. If each deal waits for the machine across the street, nothing confirmed can drown any more, and the two hours in which it is down cost €3,000. What counts is not how many have it, but what they have in common.",
+    "cost": "No deals for two hours a year, while the machine across the street is down.",
+    "whatFlips": "If there were a third building with space for one of the two, two of three would be right again.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      },
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

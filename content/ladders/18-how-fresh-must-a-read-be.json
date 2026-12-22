@@ -1,0 +1,44 @@
+{
+  "decision": 18,
+  "setting": "Things we read could come from a copy of the database that is some seconds behind. Each step is another one.",
+  "steps": [
+    {
+      "change": "The number of ratings under a restaurant.",
+      "best": "A",
+      "why": "Whether it says 1,204 or 1,206 changes nothing that anybody does. The copy has time for it, and the main database keeps its strength for the orders.",
+      "youPay": "It is sometimes a little behind."
+    },
+    {
+      "change": "“My orders”, opened right after ordering. For three seconds the new order isn’t there.",
+      "best": "B",
+      "why": "Only the person who has just ordered knows that something is missing, and orders again. Other people’s orders may come later. So this page needs one thing only: a copy that already has this customer’s last order.",
+      "youPay": "Remembering what each person last wrote, or reading from the leader for a little while after it."
+    },
+    {
+      "change": "The allergy note that the kitchen cooks by. The customer may have changed it ten seconds ago, and nothing checks it later.",
+      "best": "C",
+      "why": "The cook isn’t the one who wrote it, so “my own changes” don’t help. The cook acts on it, and there is no second look before the plate goes out. This read must have everything that was written before it.",
+      "youPay": "A slower and dearer read, and none at all while the leader is gone."
+    },
+    {
+      "change": "“3 portions left” on the menu. The order itself checks the number once more.",
+      "best": "A",
+      "why": "People do act on this one. But the order takes a portion only if one is left, and it looks at the newest number to do so. The menu is a hint, and a hint may be some seconds old.",
+      "youPay": "Now and then an order is refused at the last step."
+    }
+  ],
+  "sources": [
+    {
+      "source": "dynamodb-read-consistency",
+      "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+    },
+    {
+      "source": "mongodb-causal",
+      "for": "A session can be sure to read its own writes, also from a copy"
+    },
+    {
+      "source": "dynamodb-items",
+      "for": "A write that is made only if a condition holds against the newest version"
+    }
+  ]
+}

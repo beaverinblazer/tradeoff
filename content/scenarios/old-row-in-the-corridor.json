@@ -1,0 +1,40 @@
+{
+  "id": "old-row-in-the-corridor",
+  "card": "fork",
+  "decision": 18,
+  "domain": "events",
+  "text": "On a site for concert tickets, organisers draw the plan of their hall. All plans are read from copies, between two and five seconds behind. About sixty times a day, an organiser moves a row of seats, doesn’t see it move, and moves it again. Then the row stands in the corridor, and somebody rings us up, which costs €8 a call. Plans are opened four million times a day, nearly always by people who buy. About 3,000 times it is an organiser who has just changed one. To read all plans from the main database would cost €9,000 a month.",
+  "reasons": [
+    {
+      "id": "only-the-one",
+      "text": "Only the one who has just moved something misses it"
+    },
+    {
+      "id": "calls-cost-more",
+      "text": "The calls cost more than the machines"
+    },
+    {
+      "id": "buyers-dont-mind",
+      "text": "Those who buy don’t mind a plan that is five seconds old"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "only-the-one",
+    "decidedBy": ["doesn’t see it move", "nearly always by people who buy"],
+    "why": "The calls cost about €14,000 a month, so even reading everything from the main database would pay. But why pay for four million plans, when 3,000 of them are the trouble? For a minute after a change, that organiser reads from the main database, and everybody else from the copies. That costs next to nothing.",
+    "cost": "Something has to remember who has just changed what. And a colleague of the organiser, on another computer, still sees the old plan for some seconds.",
+    "whatFlips": "If two organisers always worked on one plan together, each would need the other’s changes at once.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "mongodb-causal",
+        "for": "A session can be sure to read its own writes, also from a copy"
+      },
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

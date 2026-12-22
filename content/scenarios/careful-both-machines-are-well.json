@@ -1,0 +1,40 @@
+{
+  "id": "careful-both-machines-are-well",
+  "card": "note",
+  "note": "a-small-careful-store",
+  "domain": "documents",
+  "text": "A law firm’s invoices are sent by one of two machines. Which one, stands in a small, careful store: a name that is good for 30 seconds. The machine whose name it is renews it every ten, and without a valid name nothing is sent. On Monday, three of the store’s five machines are down for ten minutes. Both sending machines are well.",
+  "choices": [
+    {
+      "id": "first-goes-on",
+      "text": "The first machine goes on sending, for nobody else has put a name there"
+    },
+    {
+      "id": "second-takes",
+      "text": "The second machine takes over after 30 seconds, as it is meant to"
+    },
+    {
+      "id": "nobody-sends",
+      "text": "After half a minute nobody sends, until the store has a majority again"
+    },
+    {
+      "id": "both-send",
+      "text": "Both send, and some clients get their invoice twice"
+    }
+  ],
+  "key": {
+    "answer": "nobody-sends",
+    "why": "To renew the name is a change, and two of five can’t confirm one. So after 30 seconds without a renewal the first machine has to stop by its own clock, although nothing is wrong with it. The second can’t put its name there either, for the same reason. Whatever needs leave from the small store stands still with it. Ten minutes don’t matter for invoices. Where they do, the store’s machines belong in three buildings, so that hardly anything takes three of them at once.",
+    "runs": ["nobody-sends", "nobody-sends", "nobody-sends"],
+    "sources": [
+      {
+        "source": "etcd-failures",
+        "for": "Without a majority nothing is written, and so nothing is renewed"
+      },
+      {
+        "source": "chubby-paper",
+        "for": "A small store of five machines, used for choosing a leader and for names"
+      }
+    ]
+  }
+}

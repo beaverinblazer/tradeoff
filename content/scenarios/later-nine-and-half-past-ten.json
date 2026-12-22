@@ -1,0 +1,32 @@
+{
+  "id": "later-nine-and-half-past-ten",
+  "card": "note",
+  "note": "later-or-at-the-same-time",
+  "domain": "logistics",
+  "text": "Two foremen check the same container, both with a tablet without a signal. At nine, one writes: “Seal broken.” At half past ten, the other writes: “Dry inside.” Both clocks are right. At noon both tablets send what they have, and the program has to decide if one note replaces the other.",
+  "choices": [
+    {
+      "id": "later-replaces",
+      "text": "The one of half past ten replaces the other, since it is an hour and a half newer"
+    },
+    {
+      "id": "neither-knew",
+      "text": "For the program they are at the same time, and it must keep both or join them"
+    },
+    {
+      "id": "noon-decides",
+      "text": "The one that arrives second at noon is the newer one"
+    }
+  ],
+  "key": {
+    "answer": "neither-knew",
+    "why": "The later note is later, that is true. But whoever wrote it hadn’t seen the first one, so it can’t have been meant as a correction. “At the same time” doesn’t mean the same minute here. It means that neither knew of the other. If the second foreman had read “seal broken” first, their note would replace it.",
+    "runs": ["neither-knew", "neither-knew", "neither-knew"],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+      }
+    ]
+  }
+}

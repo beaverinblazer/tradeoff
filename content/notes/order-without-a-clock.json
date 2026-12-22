@@ -1,0 +1,14 @@
+{
+  "id": "order-without-a-clock",
+  "area": "correctness-and-agreement",
+  "title": "Order without a clock",
+  "text": "Several machines want to put their events in one order, without trusting their clocks. So each one counts. Every event gets the next number, and every message carries the number of its sender. Whoever gets a message with a higher number than its own goes on counting from there. So an answer always has a higher number than the question, on any machine.\nThe reverse isn’t true. A higher number doesn’t mean that something happened later: perhaps the two never heard of each other. If two numbers are equal, the names of the machines decide, so that all sort in the same way.",
+  "decisions": [28],
+  "sources": [
+    {
+      "source": "lamport-time-clocks",
+      "for": "Numbers that go up with each step and each message put causes before effects, but a higher number alone proves nothing"
+    }
+  ],
+  "ddia": [10]
+}

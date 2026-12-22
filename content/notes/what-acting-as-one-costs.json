@@ -1,0 +1,18 @@
+{
+  "id": "what-acting-as-one-costs",
+  "area": "correctness-and-agreement",
+  "title": "What it costs to act as one",
+  "text": "If far copies are to act as one, they have to talk before they answer. So each change waits for a trip, also on days when all is well.\nAnd if the line between them is cut, one side can’t ask the other any more. Then it has two ways: it answers, and may be wrong, or it says “not now”. If there are three places, the two that still hear each other may go on, and the one that is alone has to say no. This holds only for what must be right everywhere. What each side can decide by itself goes on in both.",
+  "decisions": [16, 18],
+  "sources": [
+    {
+      "source": "cap-perspectives",
+      "for": "When the line is cut, a service either answers and may be wrong, or stays right and doesn’t answer"
+    },
+    {
+      "source": "coordination-avoidance",
+      "for": "Which rules need the copies to talk to each other first, and which don’t"
+    }
+  ],
+  "ddia": [10]
+}

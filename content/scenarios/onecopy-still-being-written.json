@@ -1,0 +1,36 @@
+{
+  "id": "onecopy-still-being-written",
+  "card": "note",
+  "note": "as-if-there-were-one-copy",
+  "domain": "payments",
+  "text": "A store behaves as if there were one copy only. A bank changes an interest rate from 2 to 3 percent, and the write takes two seconds, from 10:00:00 to 10:00:02. At 10:00:01 a branch reads 3. A moment later, while the write is still going on, another branch reads the rate too.",
+  "choices": [
+    {
+      "id": "two-or-three",
+      "text": "It may read 2 or 3, as long as the write hasn’t been confirmed"
+    },
+    {
+      "id": "must-be-three",
+      "text": "It must read 3"
+    },
+    {
+      "id": "must-be-two",
+      "text": "It must read 2, for the new rate isn’t valid before 10:00:02"
+    },
+    {
+      "id": "must-wait",
+      "text": "It must wait until 10:00:02 and gets no answer before"
+    }
+  ],
+  "key": {
+    "answer": "must-be-three",
+    "why": "While a write is going on, a reader may see the old or the new value. But with the first one who sees the new one, the matter is settled. With one copy, a value can’t be 3 and then 2 again. If the first branch had read 2, the second could have read either.",
+    "runs": ["must-be-three", "must-be-three", "must-be-three"],
+    "sources": [
+      {
+        "source": "etcd-guarantees",
+        "for": "What it means that a read always gives the newest confirmed value, and that this costs a round of asking"
+      }
+    ]
+  }
+}

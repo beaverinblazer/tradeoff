@@ -1,0 +1,7 @@
+{
+  "id": "raft-paper",
+  "title": "Ongaro and Ousterhout, In Search of an Understandable Consensus Algorithm (2014)",
+  "url": "https://raft.github.io/raft.pdf",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}

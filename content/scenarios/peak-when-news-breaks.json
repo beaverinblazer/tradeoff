@@ -1,0 +1,24 @@
+{
+  "id": "peak-when-news-breaks",
+  "card": "shift",
+  "decision": 37,
+  "domain": "video",
+  "text": "When something happens in the world, viewers rush to a news site. Ninety seconds later the rush is at its height, and nobody knows when the next one comes. A new machine needs six minutes. So the site always runs four times as many as on a quiet day, for €40,000 a month.",
+  "option": "A",
+  "newFact": "The program has been rewritten. A new machine now answers its first viewer ten seconds after the load begins to rise. For an hour of such a machine, the provider takes twice as much.",
+  "key": {
+    "answer": "much-less",
+    "why": "The three quarters that stand idle were only there because six minutes are longer than ninety seconds. Ten seconds are not. The quiet day costs twice as much now, €20,000 instead of €10,000, and the rushes add a few hours. That is still about half of €40,000. The higher price would only matter if there were something happening in the world all the time.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "azure-autoscaling",
+        "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+      },
+      {
+        "source": "aws-predictive-scaling",
+        "for": "Whether new machines come in time depends on how long they take to start"
+      }
+    ]
+  }
+}

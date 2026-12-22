@@ -1,0 +1,25 @@
+{
+  "id": "some-seconds-behind",
+  "unit": 12,
+  "place": 5,
+  "title": "Some seconds behind",
+  "story": "After that week we have looked for everything that reads from a copy. On the kitchen’s screen there are four such things: the photo of the dish, its ratings, how many portions are left, and the note that the customer has written. The copy is usually a second behind. On a bad evening it was forty.\n\n“And?” says the cook. “I look at the note, and I cook.” The portions are only there so that the cook can plan. Whoever orders is checked once more against the real number.",
+  "diagram": {
+    "id": "north-and-south",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the arrow that has to change.",
+    "key": {
+      "answer": "wish-copy",
+      "why": "Everybody can change a note until the cook begins. If somebody has just added “no nuts” and the copy is ten seconds behind, the cook reads the old note, cooks, and nobody looks again. So this one has to come from the database that takes the orders. It is one read for each dish, and it isn’t dear. A photo from yesterday is still a photo of the dish. A rating more or less changes nothing. And if the number of portions is old, the check at ordering catches it. The question is never only how old something is. It is what somebody does with it, and who looks afterwards.",
+      "runs": ["wish-copy", "wish-copy", "wish-copy"]
+    }
+  },
+  "ladder": {
+    "decision": 18,
+    "steps": [3, 4]
+  },
+  "notes": ["order-without-a-clock"]
+}

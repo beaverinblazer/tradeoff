@@ -1,0 +1,18 @@
+{
+  "id": "counting-votes",
+  "area": "copies-and-splitting",
+  "title": "Counting votes for reads and writes",
+  "text": "In some stores there is no leader: whoever writes sends it to all copies and waits until some of them have said yes. Whoever reads asks some of them and takes the newest answer. With five copies, three yeses for a write and three answers for a read, at least one of those asked has the latest. In general: both numbers together must be more than there are copies. Smaller numbers are quicker, and may show something old.\nGaps are left. While a write is under way, one reader may see the new value and the next one the old. A write with too few yeses is reported as failed, but some copies may have it. And in Dynamo, other machines may stand in for copies that are gone. Then the sum no longer holds.",
+  "decisions": [16, 18],
+  "sources": [
+    {
+      "source": "dynamo-paper",
+      "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+    },
+    {
+      "source": "cassandra-dynamo",
+      "for": "A write always goes to all copies; what is chosen each time is only how many answers it waits for, and the same for reads"
+    }
+  ],
+  "ddia": [6]
+}

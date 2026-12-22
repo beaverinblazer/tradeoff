@@ -1,0 +1,54 @@
+{
+  "id": "the-evening-of-the-final",
+  "number": 30,
+  "kind": "your-design",
+  "title": "The evening of the final",
+  "version": 2,
+  "unit": 14,
+  "after": "goal",
+  "decisions": [27, 37],
+  "persona": "You are an experienced engineer who reviews a colleague’s sketch. You like football, and you have spent three finals in front of a screen full of numbers. You are friendly and exact, and you like to ask “and in the tenth second after the goal?”. You never design it for me.",
+  "case": "Sketch the evening of the cup final: what is ready before the first whistle, what grows during the match, and what we switch off if it isn’t enough.\nWhat we know:\n- The match begins on Saturday at 20:00, with a break from 20:45 to 21:00. Everybody orders in the break.\n- From 19:00 to 20:00, orders climb slowly from 200 to 400 a second. In the break we expect 800, and after it 400 again. After a goal there are three times as many as just before, within ten seconds, and about five minutes later it is over. There are no goals in the break.\n- A server carries 10 orders a second and costs 50 cents an hour. A new one works two minutes after it was asked for. On a normal Saturday we have 60.\n- The provider gives us 100 servers at most, unless we ask for more a week before.\n- The database with the orders carries 1,000 orders a second. That can’t be changed by Saturday.\n- Picking dishes for each person makes up a third of the servers’ work and a quarter of the database’s. Without it, 3 orders in 100 get a little smaller.\n- Somebody who waits longer than about eight seconds closes the app.\nDraw the evening as a line from 18:00 to 23:00, with the servers under it. Write down one number that you worked out, and one thing that you decided against.",
+  "guide": [
+    {
+      "dimension": "Ready before the rush",
+      "scores": [
+        "No servers before the match, or “enough”",
+        "More servers, without a number or a time",
+        "Has a number, and asks for the servers before the first whistle",
+        "Works the number out from the goal, not from the average, and makes sure that the provider’s limit allows it",
+        "Does that, and says what it costs and when they stop again"
+      ]
+    },
+    {
+      "dimension": "What grows, and what can’t",
+      "scores": [
+        "Everything grows by itself",
+        "Lets the servers grow after a goal",
+        "Sees that two minutes are too long for a goal",
+        "Tells the slow climb, the break and the goal apart, and says for each if new servers come in time",
+        "Does that, and works out what the database can carry, which no server changes"
+      ]
+    },
+    {
+      "dimension": "What gives when it isn’t enough",
+      "scores": [
+        "Nothing: it will be enough",
+        "“Then it gets slower”",
+        "Names something that is left out or turned away",
+        "Says what goes first, from when on, and what customers see",
+        "Does that, works out how far it reaches, and says what comes after it"
+      ]
+    },
+    {
+      "dimension": "Answering the review",
+      "scores": [
+        "Gives in, or repeats the sketch",
+        "Answers another question",
+        "Answers with an opinion",
+        "Answers with a fact or a number from the case",
+        "Does that, and says what would change the choice"
+      ]
+    }
+  ]
+}

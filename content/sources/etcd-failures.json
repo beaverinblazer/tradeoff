@@ -1,0 +1,7 @@
+{
+  "id": "etcd-failures",
+  "title": "etcd: Failure modes",
+  "url": "https://etcd.io/docs/v3.5/op-guide/failures/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "couchdb-conflicts",
+  "title": "Apache CouchDB: Replication and conflict model",
+  "url": "https://docs.couchdb.org/en/stable/replication/conflicts.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

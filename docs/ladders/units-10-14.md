@@ -224,7 +224,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | Load climbs over an hour in the evening, on a different day each week. A server is ready in a minute | **B** follow the load | Always a little late, and limits to tune | Azure: autoscaling |
 | 2 | Lunch comes at 12:00 every working day, faster than new servers can start | **C** follow the clock | A plan to keep right, and idle machines on a quiet day | AWS: predictive scaling; Azure: autoscaling |
-| 3 | During a match, orders triple within seconds of a goal, and nobody knows when one falls | **A** spare capacity | Machines that stand idle most of the time | AWS Builders' Library: static stability, only for losing a zone |
+| 3 | Football: somewhere there is a match whenever people order. Orders triple within seconds of a goal, and nobody knows when one falls | **A** spare capacity | Machines that stand idle most of the time | AWS Builders' Library: static stability, only for losing a zone |
 | 4 | The peak is a different one: rain, which nobody can put in a calendar, and which fills the app over half an hour | ↩ **B** follow the load | Always a little late, and limits to tune | Azure: autoscaling |
 
 ### 63. The bill is too high. What do we change?
@@ -236,5 +236,5 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | It rose by 40% in a year, and orders rose by 60% | **A** nothing | A large number to explain | FinOps Framework: unit economics |
 | 2 | A look inside: a third of the machines do nothing at night | **C** use less | Time to find them, and care not to stop something in use | FinOps Framework: usage optimization |
 | 3 | What is left runs all day, and will still be there in two years | **B** pay less for the same | A promise for one to three years | FinOps Framework: rate optimization; AWS: Savings Plans |
-| 4 | One part, traffic between zones, now makes a third of the bill. The work to avoid it would pay for itself in four months | **D** a cheaper design | Four months of engineers' time, and new faults | FinOps Framework: usage optimization |
+| 4 | One part, traffic between zones, now makes a third of the bill. Two people could avoid it in four months, and one month later that would have paid for their time | **D** a cheaper design | Four months of engineers' time, and new faults | FinOps Framework: usage optimization |
 | 5 | The next idea would take two people half a year and save 300 euros a month | ↩ **A** nothing | A bill that stays as it is | FinOps Framework: usage optimization |

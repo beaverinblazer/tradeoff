@@ -1,0 +1,7 @@
+{
+  "id": "cloudflare-2017",
+  "title": "Cloudflare: How and why the leap second affected Cloudflare DNS (2017)",
+  "url": "https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/",
+  "kind": "postmortem",
+  "opened": "2026-12-22"
+}

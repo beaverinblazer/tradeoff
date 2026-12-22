@@ -1,0 +1,44 @@
+{
+  "id": "dead-builds-that-stand-still",
+  "card": "fork",
+  "decision": 30,
+  "domain": "platform",
+  "text": "A service builds and tests the programs of 200 small firms. Its list of jobs is in a database on one rented machine. The disk is a separate thing. If the machine dies, the landlord’s system puts the same disk on another one, and after six minutes all goes on. That happens three times a year. About once in ten years the disk itself will break. Then last night’s backup is needed, and that takes three hours. A minute without jobs costs €150. For €900 a month there would be two more machines, in two other buildings. Then one of them could go on after half a minute.",
+  "reasons": [
+    {
+      "id": "minutes-cheaper",
+      "text": "The minutes of a whole year cost less than the machines that would save them"
+    },
+    {
+      "id": "half-a-minute",
+      "text": "Half a minute is twelve times shorter than six minutes"
+    },
+    {
+      "id": "once-in-ten",
+      "text": "Three hours without jobs are too long for 200 firms, even if it is only once in ten years"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "minutes-cheaper",
+    "decidedBy": [
+      "after six minutes all goes on",
+      "A minute without jobs costs €150",
+      "For €900 a month"
+    ],
+    "why": "Three times six minutes cost €2,700 a year. Three hours once in ten years cost €27,000, so another €2,700 a year. Together that is half of what the two machines cost: €10,800. Half a minute is much shorter, that is true. But you don’t pay for the ratio, you pay for the minutes. And with the machines there would be something new that can break and has to be understood.",
+    "cost": "About €5,400 a year, and once in ten years an afternoon on which nothing is built.",
+    "whatFlips": "If a minute cost €400, or if the machine died every month, the two machines would pay for themselves.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Backups are the simplest and cheapest way back, and the slowest"
+      },
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      }
+    ]
+  }
+}

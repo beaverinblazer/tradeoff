@@ -1,0 +1,32 @@
+{
+  "id": "push-the-same-fifty-films",
+  "note": "what-breaks-first",
+  "domain": "video",
+  "text": "A site has 200,000 films. Before Christmas it is tested: 5,000 pretended viewers a second open films, always out of the same list of fifty. All of them get their film quickly. The machines in front keep in memory what was last asked for.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "store-not-asked",
+      "text": "The store with the films has hardly been tested"
+    },
+    {
+      "id": "five-thousand-safe",
+      "text": "5,000 real viewers a second will be served just as well"
+    },
+    {
+      "id": "fifty-are-harder",
+      "text": "Real viewers will be easier, as they don’t all want the same"
+    }
+  ],
+  "key": {
+    "answer": "store-not-asked",
+    "why": "After the first few seconds the fifty films lay in memory, and hardly any request went further. Real viewers open thousands of different ones, and many of them have to come from the store. That may well be the part that gives way first. A better test takes last Christmas’s list of what people really opened.",
+    "runs": ["store-not-asked", "store-not-asked", "store-not-asked"],
+    "sources": [
+      {
+        "source": "sre-cascading-failures",
+        "for": "Push each part until it breaks, slowly and all at once, and see if it recovers when the load falls again"
+      }
+    ]
+  }
+}

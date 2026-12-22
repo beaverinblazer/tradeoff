@@ -1,0 +1,169 @@
+{
+  "number": 28,
+  "unit": 12,
+  "area": "copies-and-splitting",
+  "question": "Two places changed the same thing without seeing each other. Which change stays?",
+  "options": [
+    {
+      "id": "A",
+      "name": "The last one wins",
+      "winsWhen": "Losing a change is harmless, or each record has only one writer.",
+      "costs": "One change vanishes, and nobody is told.",
+      "givenAwayBy": [
+        "last one wins",
+        "last write wins",
+        "last-write-wins",
+        "LWW",
+        "later one wins",
+        "latest wins"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Merge both by a rule",
+      "winsWhen": "Both changes can be true together: things in a basket, counts, sets.",
+      "costs": "The rule can be wrong now and then: something that was taken out comes back.",
+      "givenAwayBy": ["merge", "merged", "merging", "CRDT", "conflict-free", "union"]
+    },
+    {
+      "id": "C",
+      "name": "Keep both and ask",
+      "winsWhen": "Both matter, only one can be right, and no rule can tell which.",
+      "costs": "Somebody must decide, and until then there are two.",
+      "givenAwayBy": [
+        "keep both",
+        "keeps both",
+        "both versions",
+        "conflict copy",
+        "ask the user",
+        "let a person choose"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Prevent it: each record has one home (one region takes its writes)",
+      "winsWhen": "Each record clearly belongs to one place, and a longer trip from elsewhere is fine.",
+      "costs": "Slower changes from elsewhere, and none while the home can’t be reached.",
+      "givenAwayBy": [
+        "home region",
+        "one home",
+        "owner region",
+        "regional by row",
+        "home of the record"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What can get lost",
+      "values": {
+        "A": "A whole change",
+        "B": "Usually only a deletion",
+        "C": "Nothing",
+        "D": "Nothing"
+      }
+    },
+    {
+      "name": "Who has work with it",
+      "values": {
+        "A": "Nobody",
+        "B": "Whoever writes the rule",
+        "C": "A person, each time",
+        "D": "Nobody"
+      }
+    },
+    {
+      "name": "Changing it without a signal",
+      "values": {
+        "A": "Works",
+        "B": "Works",
+        "C": "Works",
+        "D": "Doesn’t work"
+      }
+    },
+    {
+      "name": "What it needs",
+      "values": {
+        "A": "Clocks that agree, or one writer",
+        "B": "Changes that fit together",
+        "C": "Somebody who knows, and answers",
+        "D": "Records with a clear place"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "A clock that runs fast",
+        "B": "Two values of which only one can be right",
+        "C": "A thousand questions and nobody to ask",
+        "D": "The home is cut off"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does it cost if one of the two changes is gone?",
+    "Can both be true at the same time?",
+    "Is there somebody who knows which is right, and will they answer?",
+    "Must people be able to change it without a connection?"
+  ],
+  "whatFlips": [
+    "A record that belongs to one place, such as a customer’s account, moves the last one or a rule to one home.",
+    "People who change it without a signal rule out one home.",
+    "A value of which only one can be right moves a rule to asking.",
+    "Questions that nobody answers move asking back to the last one, or to a rule."
+  ],
+  "confusedWith": [
+    {
+      "decision": 16,
+      "why": "That one decides if two places may change the same thing at all. A rule such as “never below zero” is settled there."
+    },
+    {
+      "decision": 21,
+      "why": "There, one database sees both changes and can stop one. Here, each place has already said yes."
+    },
+    {
+      "decision": 49,
+      "why": "Two changes can be joined well, and the sum can still break a promise. Whether that may happen is asked there."
+    }
+  ],
+  "keepInMind": [
+    "Look at the parts. If one changes the address and the other the phone number, nothing clashes, as long as each part is saved by itself.",
+    "Send what was done, “three taken out”, and not the result, “97 left”. What was done can be added up.",
+    "“The last one” means the one with the later time. Ask whose clock that is.",
+    "If you keep both, show it. CouchDB picks one and hides the other until somebody asks for it."
+  ],
+  "lens": {
+    "questions": [
+      "Two phones without a signal change this record. What is there afterwards?",
+      "Which change is gone, and who would notice?",
+      "By which clock is the later one later?",
+      "Who gets the question, and what happens until they answer?"
+    ],
+    "warningSigns": [
+      "“The database resolves conflicts”, and nobody knows how.",
+      "A number is saved as a result, although two places count it.",
+      "Money or medicine under a rule that is mostly right.",
+      "Two versions are kept, and no page shows it."
+    ],
+    "strongAnswer": "“Baskets are joined: a dish too many is seen before paying. For allergy notes we keep both and ask, because no rule is safe. A customer’s account has one home. And a courier’s position is the last one that this phone has sent.”"
+  },
+  "sources": [
+    {
+      "source": "dynamo-paper",
+      "for": "Two carts are merged so that nothing added is lost, though something deleted can come back"
+    },
+    {
+      "source": "couchdb-conflicts",
+      "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+    },
+    {
+      "source": "cassandra-dynamo",
+      "for": "Every copy takes writes, and of two changes the one with the later time counts, so all depends on the clocks"
+    },
+    {
+      "source": "cockroach-regional-tables",
+      "for": "Each row has a home region: quick there, slower from elsewhere"
+    }
+  ],
+  "ddia": [6, 9]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "clash-shelf-twelve",
+  "card": "price",
+  "decision": 28,
+  "domain": "logistics",
+  "option": "A",
+  "text": "Two halls keep one list of pallets. An entry holds the weight, the place and the time of its last change. When the line between the halls is down, both go on writing. Afterwards, if they have different entries for a pallet, the one with the later time counts, and nobody has to decide anything. On Monday, while the line is down, the first hall corrects the weight of a pallet: 900 kilos, not 400. Two minutes later the second hall moves the same pallet to shelf 12, which bears 1,000. On Tuesday the list says “shelf 12, 400 kilos”. Somebody puts a second pallet of 400 kilos beside it, and the shelf bends.",
+  "choices": [
+    {
+      "id": "both-stay",
+      "text": "That two changes which don’t clash both stay"
+    },
+    {
+      "id": "nobody-decides",
+      "text": "That the list is complete without anybody having to decide"
+    },
+    {
+      "id": "goes-on-alone",
+      "text": "That each hall can go on when it is cut off"
+    },
+    {
+      "id": "same-list",
+      "text": "That both halls have the same list in the end"
+    }
+  ],
+  "key": {
+    "answer": "both-stay",
+    "why": "One hall changed the weight, the other the place, and nobody contradicted anybody. But the later time counts for the whole entry, and the later entry still had the old weight in it. So the correction went, without a word, and both halls have the same wrong list. This price gets smaller if weight and place each have a time of their own.",
+    "runs": ["both-stay", "both-stay", "both-stay"],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Each thing is stored as one piece, and with “last write wins” the piece with the latest time is the one that stays"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "cut-twenty-five-and-ninety",
+  "card": "note",
+  "note": "what-acting-as-one-costs",
+  "domain": "stays",
+  "text": "A site for holiday homes keeps its bookings in three cities. The machine in Lyon takes them, and a booking counts as soon as one of the other two has it as well. A trip to Turin and back takes 25 milliseconds, one to Oslo and back 90. Next week the machine in Turin will be off for two days.",
+  "choices": [
+    {
+      "id": "still-25",
+      "text": "A booking waits for 25 milliseconds as before"
+    },
+    {
+      "id": "waits-90",
+      "text": "A booking waits for 90 milliseconds then"
+    },
+    {
+      "id": "none-at-all",
+      "text": "No booking counts, because one of the three is missing"
+    },
+    {
+      "id": "waits-115",
+      "text": "A booking waits for 115 milliseconds, for it goes round by Turin"
+    }
+  ],
+  "key": {
+    "answer": "waits-90",
+    "why": "On ordinary days Turin is always first, and Oslo only follows. Without Turin, each booking has to wait for Oslo, nearly four times as long. Nothing fails. But who promises a speed should work it out for the day on which the near one is gone.",
+    "runs": ["waits-90", "waits-90", "waits-90"],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      }
+    ]
+  }
+}

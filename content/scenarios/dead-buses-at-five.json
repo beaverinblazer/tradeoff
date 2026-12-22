@@ -1,0 +1,40 @@
+{
+  "id": "dead-buses-at-five",
+  "card": "fork",
+  "decision": 30,
+  "domain": "energy",
+  "text": "A bus company charges 90 buses each night. A database says which bus gets power when. It is on three machines in three depots, and every change is in at least two of them. One of the three takes the changes. When it broke down one evening, the late shift chose another machine by hand. That took four minutes, and they were proud of it. From midnight to five nobody is there, and charging stops after ten minutes without the database. The nearest colleague lives fifty minutes away. The buses go out at five, and a bus with an empty battery stays in the yard. To set up the database again from a backup takes two hours.",
+  "reasons": [
+    {
+      "id": "nobody-there",
+      "text": "At night there are only the machines, and what one confirms is safe with a second"
+    },
+    {
+      "id": "late-shift",
+      "text": "The late shift has done it by hand, and quickly"
+    },
+    {
+      "id": "seldom",
+      "text": "Machines seldom break down between midnight and five"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "nobody-there",
+    "decidedBy": [
+      "every change is in at least two of them",
+      "From midnight to five nobody is there",
+      "charging stops after ten minutes"
+    ],
+    "why": "The four minutes of the late shift are a good time. But they begin when somebody stands in front of it, and at two in the morning that is after fifty minutes of driving. The three machines are always there. They can choose a new one among themselves, as long as two of them hear each other. Nothing gets lost by that, since each change is in two depots.",
+    "cost": "All three machines must be looked after. If two are gone, charging stops, although the third is well.",
+    "whatFlips": "If somebody were in the depot day and night, their four minutes would do.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      }
+    ]
+  }
+}

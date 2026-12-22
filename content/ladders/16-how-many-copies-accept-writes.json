@@ -1,0 +1,48 @@
+{
+  "decision": 16,
+  "setting": "The company runs in two regions, far apart. Each step is about another kind of data.",
+  "steps": [
+    {
+      "change": "How many portions are left of a dish. The last one may not be sold twice.",
+      "best": "A",
+      "why": "If each region could sell the last portion, both would, in the same second, and each would be right by what it knows. Only a place that sees every sale can say no to the second. The wait is the price of that no.",
+      "youPay": "The far region waits on every write, and nobody can order while the leader is gone."
+    },
+    {
+      "change": "The couriers’ shift notes. Each region must go on when the line between them is cut, and two notes about the same shift can simply stand one below the other.",
+      "best": "B",
+      "why": "With one leader, the other region couldn’t write a note as soon as the line is cut. There is no rule here that two notes together could break. So each region writes its own at once and tells the other when it can.",
+      "youPay": "Clashes that something must settle."
+    },
+    {
+      "change": "What people tap in the app, all day long. Every one must be taken even while a machine is failing, and if two differ, the later one is good enough.",
+      "best": "C",
+      "why": "A leader in each region still leaves a gap: when its machine dies, that region takes nothing until another has taken over. If every copy takes writes, the others just go on. The rule for clashes is as simple as can be, and here nobody misses what it loses.",
+      "youPay": "Reads that may differ for a while, and a write that can vanish behind a later one."
+    },
+    {
+      "change": "Vouchers. Each may be used once.",
+      "best": "A",
+      "why": "It is the last portion again. Two regions, or two copies, can each find the voucher unused in the same second. One place has to cross it out, and the other has to ask there.",
+      "youPay": "The far region waits on every write."
+    }
+  ],
+  "sources": [
+    {
+      "source": "dynamodb-global-tables",
+      "for": "Two ways to write in several regions: tell the others later, or wait for another region at each write"
+    },
+    {
+      "source": "dynamo-paper",
+      "for": "Taking every write even while machines fail, and settling clashes later"
+    },
+    {
+      "source": "cassandra-dynamo",
+      "for": "Every copy takes writes, and of two changes the one with the later time counts"
+    },
+    {
+      "source": "coordination-avoidance",
+      "for": "Which rules can be kept without asking each other, and which can’t"
+    }
+  ]
+}

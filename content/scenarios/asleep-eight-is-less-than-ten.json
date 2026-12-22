@@ -1,0 +1,40 @@
+{
+  "id": "asleep-eight-is-less-than-ten",
+  "card": "note",
+  "note": "a-program-that-stops",
+  "domain": "energy",
+  "text": "A program steers the heating of 900 flats, round after round. For each round it gets a permit that is good for ten seconds, and a round takes four. The team has looked at a whole year: the longest time that the program ever stood still was eight seconds. “Eight is less than ten,” says the plan, “so no round ever goes on without a permit.”",
+  "choices": [
+    {
+      "id": "two-to-spare",
+      "text": "The plan is right, and two seconds are even left to spare"
+    },
+    {
+      "id": "already-possible",
+      "text": "A pause like last year’s is already enough for it to happen"
+    },
+    {
+      "id": "until-longer",
+      "text": "The plan is right until a longer pause comes, and that is rare"
+    },
+    {
+      "id": "look-in-between",
+      "text": "The plan is right only if the program looks at its permit in the middle"
+    }
+  ],
+  "key": {
+    "answer": "already-possible",
+    "why": "The work needs time as well. Four seconds of it and eight of standing still are twelve, and the permit is good for ten. So the last commands of such a round come two seconds too late, perhaps in the middle of somebody else’s. To look in the middle doesn’t rule it out, for the pause can come right after the look. And next year’s longest pause may be a longer one.",
+    "runs": ["already-possible", "already-possible", "already-possible"],
+    "sources": [
+      {
+        "source": "gce-live-migration",
+        "for": "A machine that is moved stands still for a moment, and then its clock jumps forward"
+      },
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "A program that stood still goes on in the belief that its lock is still good"
+      }
+    ]
+  }
+}

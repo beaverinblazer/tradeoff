@@ -1,0 +1,7 @@
+{
+  "id": "dynamodb-items",
+  "title": "Amazon DynamoDB: Working with items, with conditional writes",
+  "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/WorkingWithItems.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,162 @@
+{
+  "number": 30,
+  "unit": 12,
+  "area": "correctness-and-agreement",
+  "question": "The database that takes the writes doesn’t answer any more. Who decides that it is dead, and that a copy takes over?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Nobody: restart it, or restore it from a backup",
+      "winsWhen": "The time that takes is cheaper than a second machine.",
+      "costs": "You are gone for as long as it takes, and a restore must have been practised.",
+      "givenAwayBy": ["restart", "restarts", "restarted", "restore it", "cold start"]
+    },
+    {
+      "id": "B",
+      "name": "A person decides",
+      "winsWhen": "A wrong switch loses data or makes two leaders, and some minutes are bearable.",
+      "costs": "The minutes until somebody is awake and sure.",
+      "givenAwayBy": [
+        "a person decides",
+        "manual failover",
+        "manual switch",
+        "on-call engineer switches"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A majority decides by vote (consensus)",
+      "winsWhen": "Some minutes are too long, the copies are up to date, and there are three places to vote from.",
+      "costs": "At least three machines, a switch now and then for nothing, and no writes without a majority.",
+      "givenAwayBy": [
+        "consensus",
+        "quorum",
+        "Raft",
+        "Paxos",
+        "etcd",
+        "ZooKeeper",
+        "Patroni",
+        "automatic failover",
+        "leader election",
+        "majority",
+        "vote"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Gone for how long",
+      "values": {
+        "A": "Minutes to hours",
+        "B": "Some minutes, more at night",
+        "C": "Seconds to a minute"
+      }
+    },
+    {
+      "name": "A false alarm",
+      "values": {
+        "A": "Costs a restart",
+        "B": "Is seen by somebody who thinks",
+        "C": "Costs a short pause"
+      }
+    },
+    {
+      "name": "If only the line is cut",
+      "values": {
+        "A": "Nothing is switched",
+        "B": "A phone call finds out",
+        "C": "The larger side goes on, the smaller one stops"
+      }
+    },
+    {
+      "name": "What it needs",
+      "values": {
+        "A": "A backup that has been tried",
+        "B": "Somebody on duty, and written steps",
+        "C": "Three places that don’t fail together"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The backup can’t be read",
+        "B": "The phone lies in another room",
+        "C": "Two of three are gone, and the healthy one may not write"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does a minute without writes cost?",
+    "Does the copy have everything that was confirmed?",
+    "Are there three places that fail one at a time?",
+    "Who can tell a dead machine from a cut line, and how fast?"
+  ],
+  "whatFlips": [
+    "Copies that are up to date make a wrong switch harmless, and a person is no longer needed for it.",
+    "A copy far away and seconds behind moves a vote to a person.",
+    "With only two places there is no majority without both. Then a person decides.",
+    "If an hour without writes costs less than a second machine, nobody has to decide."
+  ],
+  "confusedWith": [
+    {
+      "decision": 17,
+      "why": "That one decides what the copy has when the leader dies. Only then can you say if a switch is harmless."
+    },
+    {
+      "decision": 29,
+      "why": "It is the same question for a small job: which of several workers may do it now. Here it is asked about the database that everybody writes to."
+    },
+    {
+      "decision": 34,
+      "why": "That one says how long you may be gone. This one says who makes sure of it."
+    },
+    {
+      "decision": 35,
+      "why": "That one moves everything to another region: servers, data and customers. This one moves the lead from one machine to its copy."
+    }
+  ],
+  "keepInMind": [
+    "The old leader may still be alive. Before a copy takes over, make sure that the old one can’t write any more.",
+    "Whoever watches can be cut off as well. If a single program decides, it may declare a healthy database dead.",
+    "To wait longer before you switch means fewer false alarms and a longer pause after a real death.",
+    "Switch on purpose, on a quiet Tuesday. What was never tried doesn’t work at four in the morning."
+  ],
+  "lens": {
+    "questions": [
+      "How many seconds of silence count as dead, and what else can be silent for that long?",
+      "What does the copy not have yet at that moment?",
+      "What stops the old leader when it wakes up?",
+      "When did we last switch on purpose?"
+    ],
+    "warningSigns": [
+      "One script on one machine decides.",
+      "Two copies and a vote: if one is gone, nobody has a majority.",
+      "The copy is on another continent, and the switch happens by itself.",
+      "The restore takes an hour, says the plan, and nobody has tried it."
+    ],
+    "strongAnswer": "“Three copies stand in three buildings of one region, and a confirmed order is in at least two. So they may vote, and orders stop for half a minute. We never go to the far region by ourselves: its copy is seconds behind, and a person decides that with a phone in hand.”"
+  },
+  "sources": [
+    {
+      "source": "github-2018",
+      "for": "After 43 seconds without a line, both sites held writes that the other lacked, and putting that right took a day"
+    },
+    {
+      "source": "postgres-failover",
+      "for": "PostgreSQL doesn’t find out by itself that the main server is dead, and an old one that comes back must be told"
+    },
+    {
+      "source": "etcd-failures",
+      "for": "A new leader is chosen without a person; without a majority nothing is written"
+    },
+    {
+      "source": "aws-dr-options",
+      "for": "Backups are the simplest and cheapest way back, and the slowest"
+    },
+    {
+      "source": "raft-paper",
+      "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+    }
+  ],
+  "ddia": [6, 9, 10]
+}

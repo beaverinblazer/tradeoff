@@ -1,0 +1,29 @@
+{
+  "id": "dark-thirty-medicine-cupboards",
+  "card": "messy",
+  "decision": 35,
+  "domain": "clinics",
+  "text": "In 40 hospitals, nurses open the medicine cupboards with a program. If it is gone, a guard brings a key, and that is bearable for twenty minutes. The program needs 30 machines, and 30 more in another region would cost €18,000 a month. €7,000 is there. What a nurse has taken out may not be missing afterwards if it is older than a minute. To set everything up on new machines took four hours in a trial. In another trial the data were already there, five machines were running, and it took eleven minutes until there were thirty. Five machines and the data cost €5,000.",
+  "constraints": [
+    "bearable for twenty minutes",
+    "€7,000 is there",
+    "may not be missing afterwards if it is older than a minute"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Four hours are far too long, so somebody must be waiting in the other region. But it needn’t be thirty. Five machines and data that are always up to date cost €5,000, and eleven minutes later there are thirty. Both regions at work would have to be able to carry everybody: that is the €18,000 that nobody has.",
+    "cost": "Twenty-five machines have to come at the very moment when everybody else in the dark region wants some too. In the trial nobody else was asking.",
+    "whatFlips": "If a guard were bearable for only five minutes, all thirty would have to be running, and the money would have to be found.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+      },
+      {
+        "source": "aws-dr-strategies",
+        "for": "How long each way takes: building up from copies within hours or a day, a small region that is running within minutes"
+      }
+    ]
+  }
+}
