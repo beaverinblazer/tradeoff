@@ -1,0 +1,20 @@
+{
+  "id": "limit-nine-hundred-shops",
+  "card": "shift",
+  "decision": 26,
+  "domain": "payments",
+  "text": "40,000 shops send their payments to a payment company, each with a key of its own. Each key may send 100 calls a second. When one shop’s program goes mad, only that shop is stopped.",
+  "option": "B",
+  "newFact": "A company that builds web shops has joined. Its 900 shops send their payments with one key, the builder’s.",
+  "key": {
+    "answer": "less",
+    "why": "For 40,000 shops everything is as before. But if one of the 900 goes mad, it uses up the 100 calls, and the other 899 can’t take money although they did nothing. So the limit still fits most callers, and for this one it counts the wrong thing. The builder’s calls should also say which shop they are for, so that each of them can have a share.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "Limits can have several levels, for example for a customer and for each of its own users"
+      }
+    ]
+  }
+}

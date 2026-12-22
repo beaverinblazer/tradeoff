@@ -1,0 +1,33 @@
+{
+  "id": "limit-two-hundred-exports",
+  "card": "messy",
+  "decision": 26,
+  "domain": "documents",
+  "text": "It is four o’clock on the last day of the month. A law firm’s program asks for 200 of its thickest files as printable copies, all at once. Each copy keeps a worker busy for two minutes. There are 60 workers, and the other customers usually need about 15 of them. The law firm has paid for 500 copies a day and needs these by six. The others’ files take between ten seconds and a minute. Now everybody waits.",
+  "constraints": ["There are 60 workers", "needs these by six", "between ten seconds and a minute"],
+  "key": {
+    "answer": "C",
+    "why": "A worker is what is short, so count workers: no customer may have more than 20 at the same time. Then the law firm’s 200 copies take ten rounds of two minutes, so 20 minutes, and it is done by twenty past four. The others have 40 workers and need 15. Nobody is refused who has paid. A number of copies says less here, because one copy can take ten seconds or two minutes.",
+    "cost": "The service has to know who holds how many workers, and the law firm waits 20 minutes instead of about seven.",
+    "whatFlips": "If all copies took the same two minutes, ten a minute for each customer would come to the same thing, and the gateway could count it.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "The law firm’s plan is known, so let it start ten copies a minute. At two minutes each that keeps 20 workers busy, and all 200 are under way within 20 minutes. It is counted at the door, and no worker has to know about it.",
+        "cost": "It fits these thick files. For somebody with 200 thin ones, ten a minute would be too strict: they would wait 20 minutes for what is done in a few.",
+        "whatFlips": "If the files keep differing so much, a number of copies a minute is wrong for one customer or the other."
+      }
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "Expensive work needs a limit of its own, or is counted by what it costs"
+      },
+      {
+        "source": "azure-throttling",
+        "for": "A no has to be cheap; what is counted should be what is really short"
+      }
+    ]
+  }
+}

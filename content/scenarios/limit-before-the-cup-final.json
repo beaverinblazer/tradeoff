@@ -1,0 +1,40 @@
+{
+  "id": "limit-before-the-cup-final",
+  "card": "fork",
+  "decision": 26,
+  "domain": "events",
+  "text": "Tickets for the cup final go on sale. 60,000 addresses that nobody knows each ask for free seats 40 times a second, all evening. None of them signs in. The gateway has 400 processors, and to read a call and refuse it takes one of them two milliseconds. The search for free seats is what takes the longest. On the same evening 8,000 students of one university, who all share a single address, are after tickets as well.",
+  "reasons": [
+    {
+      "id": "students-too",
+      "text": "Behind one address there can be thousands of honest people, so an address says nothing"
+    },
+    {
+      "id": "refusing-too-dear",
+      "text": "To say no that often is already more than the gateway can do"
+    },
+    {
+      "id": "seat-search",
+      "text": "The search for seats is what is short, so it should say itself when it has enough"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "refusing-too-dear",
+    "why": "60,000 times 40 are 2.4 million calls a second. To refuse each of them for two milliseconds takes 4,800 processors, and the gateway has 400. So they have to be stopped before they get there, and all that is known out there is the address. Further in, it would be worse still. The students are a real loss: their address asks more than 40 times a second too. But it is one address, and it can be let through by hand.",
+    "cost": "The students are shut out until somebody notices, and other shared addresses with them.",
+    "whatFlips": "If buyers had to sign in before they see a seat, and the gateway had room for that, a count for each person would spare the students.",
+    "decidedBy": ["each ask for free seats 40 times a second", "one of them two milliseconds"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "cloudflare-rate-limits",
+        "for": "Counting by address at the edge, and that visitors behind one address are counted together"
+      },
+      {
+        "source": "azure-throttling",
+        "for": "A no has to be cheap; what is counted should be what is really short"
+      }
+    ]
+  }
+}

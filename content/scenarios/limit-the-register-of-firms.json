@@ -1,0 +1,40 @@
+{
+  "id": "limit-the-register-of-firms",
+  "card": "fork",
+  "decision": 26,
+  "domain": "public",
+  "text": "A city lets companies look things up in its register of firms, against a contract: up to 10,000 questions a day. Each question carries the number of the contract and takes the database five milliseconds, whatever it is about. On Monday one company asked 400,000 times. Its program runs in a rented data centre, on 3,000 machines that are thrown away every hour and replaced by new ones. Last year the city got rid of a nosy stranger within an afternoon: it blocked all 12 of his addresses.",
+  "reasons": [
+    {
+      "id": "database-suffers",
+      "text": "The database is what suffers, so it should decide when it has had enough"
+    },
+    {
+      "id": "blocked-before",
+      "text": "Whoever asks too much can be blocked before the question even gets in, as last year"
+    },
+    {
+      "id": "same-contract",
+      "text": "The machines come and go, but the contract stays the same"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "same-contract",
+    "why": "3,000 machines are 133 questions each: none of them stands out, and an hour later they have other addresses. What stays is the number of the contract, and the contract also says what is allowed. So count there, before the register. All questions cost the same, so a number of questions is a fair measure. A limit at the database would know that it is too much, but not that it is one company’s fault.",
+    "cost": "Somebody has to keep the numbers of the contracts, and all gateways have to count together.",
+    "whatFlips": "If one question could search all firms at once and took 5,000 times as long, 10,000 a day would mean nothing any more.",
+    "decidedBy": ["carries the number of the contract", "thrown away every hour"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "Each customer gets a limit of its own, so that one can’t take the others’ share"
+      },
+      {
+        "source": "cloudflare-rate-limits",
+        "for": "Counting by address at the edge, and that visitors behind one address are counted together"
+      }
+    ]
+  }
+}
