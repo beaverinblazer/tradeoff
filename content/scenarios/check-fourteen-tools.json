@@ -1,0 +1,43 @@
+{
+  "id": "check-fourteen-tools",
+  "card": "fork",
+  "decision": 44,
+  "domain": "platform",
+  "text": "The programmers of a company use fourteen tools: for errors, for costs, for test machines. Four were bought, and nobody can change anything in them. From May on, only people who have done a two-hour course may use any of the tools. Who has done it stands in the staff list. All fourteen are reached through one address, and nothing else leads to them. Since the same rule holds in fourteen places, a colleague would like to write it down once and let each tool ask for it.",
+  "reasons": [
+    {
+      "id": "only-the-person",
+      "text": "The rule needs only the person, and there is a place that everybody passes anyway"
+    },
+    {
+      "id": "fourteen-times-same",
+      "text": "The same rule fourteen times must be kept in one place, and each tool has to ask there"
+    },
+    {
+      "id": "tool-knows-best",
+      "text": "Each tool knows best what somebody can break in it, so it has to look itself"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The colleague is right that the rule should be written down once. But four of the tools can’t be taught to ask. And no tool knows anything that this rule would need: it is about a person and a course, and not about what somebody opens. So one check at the common address does it, for the bought ones too.",
+    "cost": "It is all or nothing. It can’t say who may do what inside a tool.",
+    "whatFlips": "If the rule became “only the errors of your own team”, somebody would have to look at the single error, and that is not possible at the address.",
+    "reason": "only-the-person",
+    "decidedBy": [
+      "Four were bought, and nobody can change anything in them",
+      "All fourteen are reached through one address"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "The gateway makes an early, coarse check; each service still checks access to its own records"
+      },
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+      }
+    ]
+  }
+}

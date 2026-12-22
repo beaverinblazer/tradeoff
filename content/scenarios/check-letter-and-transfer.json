@@ -1,0 +1,48 @@
+{
+  "id": "check-letter-and-transfer",
+  "card": "compare",
+  "decision": 44,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "At an office for building permits, a clerk may correct a decision as long as the letter hasn’t been posted. After that only a court can change it. Four hundred clerks work with the program."
+    },
+    {
+      "domain": "payments",
+      "text": "A shop can call back a payout until the bank has fetched it. The bank comes at a different time each day. Every shop may call back its own payouts, and there are 9,000 shops."
+    }
+  ],
+  "choices": [
+    {
+      "id": "how-far-it-got",
+      "text": "Whether it is allowed depends on how far the thing itself has got"
+    },
+    {
+      "id": "who-is-asking",
+      "text": "Whether it is allowed depends on what kind of person is asking"
+    },
+    {
+      "id": "time-of-day",
+      "text": "Whether it is allowed depends on the time of day at which somebody asks"
+    },
+    {
+      "id": "too-many-people",
+      "text": "Whether it is allowed is hard to say because so many people may ask"
+    }
+  ],
+  "key": {
+    "answer": "how-far-it-got",
+    "why": "The clerk is the same before and after the letter is posted, and so is the shop. What has changed is the decision, and the payout. Only the service that keeps them knows if the letter is in the post or the bank has been there. So that service has to ask, at the moment when it changes something. The bank does come at some time of day, but nobody knows at which, so the clock doesn’t help.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "The gateway makes an early, coarse check; each service still checks access to its own records"
+      },
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Rules in the code of the service suit a small set of rules; changing them means releasing that service"
+      }
+    ]
+  }
+}

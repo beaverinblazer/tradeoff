@@ -1,0 +1,39 @@
+{
+  "id": "check-own-table-programs",
+  "card": "fork",
+  "decision": 44,
+  "domain": "logistics",
+  "text": "A warehouse stores the goods of fourteen companies. All movements of goods are in one table. The app for the companies has shown each one only its own goods for years, without a mistake. Now ninety people in these companies want to work with the numbers in their own table programs. Each gets a sign-in of their own to a copy of that table, and writes the questions to it themselves. Two of the fourteen companies are competitors, and one of them has already asked how that will be done.",
+  "reasons": [
+    {
+      "id": "no-program-between",
+      "text": "Between the ninety people and the table there is no program of ours that could look"
+    },
+    {
+      "id": "app-has-the-rule",
+      "text": "The app has done it right for years, so its check should be used for this too"
+    },
+    {
+      "id": "rule-in-common",
+      "text": "The app and the table programs need the same rule, so it must be kept in common"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The app’s check is good, but nobody passes it any more. The questions come straight from ninety table programs, and any of them may ask for everything. A common rule would have to be asked by somebody, and a table program doesn’t ask. What is left is the place that every question has to reach: the table. It must give out only the rows of the company to which the sign-in belongs.",
+    "cost": "The rule now lives in the app and at the table, and both must be changed together.",
+    "whatFlips": "If the ninety got their numbers through the app, as a file, its check would be enough.",
+    "reason": "no-program-between",
+    "decidedBy": [
+      "writes the questions to it themselves",
+      "Two of the fourteen companies are competitors"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-row-security",
+        "for": "Row rules filter every normal query, but administrators and usually the table’s owner skip them"
+      }
+    ]
+  }
+}

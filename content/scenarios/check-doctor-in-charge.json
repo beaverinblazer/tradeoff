@@ -1,0 +1,44 @@
+{
+  "id": "check-doctor-in-charge",
+  "card": "fork",
+  "decision": 44,
+  "domain": "clinics",
+  "text": "Six services of a program for clinics have a rule with the same name: “only the doctor in charge may change this”. In the laboratory, that is the doctor who ordered the test. For medicines it is the one who signed the prescription, and in the operating theatre the one on today’s plan. Each service has its own team, and a team changes its rule about twice a year, when its own part of the clinic asks for it. “Six times the same rule!” says a new colleague. “Let’s put it in one place.”",
+  "reasons": [
+    {
+      "id": "only-the-name",
+      "text": "The six have only the name in common, and each needs what its own service knows"
+    },
+    {
+      "id": "six-copies",
+      "text": "Six copies of one rule will drift apart, so all of them must ask at one place"
+    },
+    {
+      "id": "six-too-many",
+      "text": "Six services with six checks are too much work, and there is one door in front of them all"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Read the three sentences again: these are three rules, and probably six. Put together, they would be one large rule with six cases, and it would need the test, the prescription and the plan from three services. Each change for the laboratory would touch the operating theatre. One set of rules is good for rules that are really the same and have to change on the same day. These don’t.",
+    "cost": "Six teams have to remember their check themselves, and somebody has to test all six.",
+    "whatFlips": "If a new law gave “in charge” one meaning for the whole clinic, the colleague would be right.",
+    "reason": "only-the-name",
+    "decidedBy": [
+      "the doctor who ordered the test",
+      "the one who signed the prescription",
+      "a team changes its rule about twice a year, when its own part of the clinic asks for it"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Rules in the code of the service suit a small set of rules; changing them means releasing that service"
+      },
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+      }
+    ]
+  }
+}

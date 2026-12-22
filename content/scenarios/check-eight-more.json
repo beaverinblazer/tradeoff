@@ -1,0 +1,20 @@
+{
+  "id": "check-eight-more",
+  "card": "shift",
+  "decision": 44,
+  "domain": "assistant",
+  "text": "An assistant answers questions for 900 companies. It is made of three services, all by one team. They share a small library with the rules about who may see which document. The rules have changed once in two years. Some in the team find the library a bit much.",
+  "option": "D",
+  "newFact": "Two other teams are building eight more services that open the same documents. The first large customer wants to change its rules every month.",
+  "key": {
+    "answer": "much-more",
+    "why": "With one team, three services and one change in two years, copies would have done as well, and “a bit much” was fair. With eleven services, three teams and a change each month, copies would mean eleven changes a month, by people who don’t sit together. Now the library is exactly what is needed. All services of the two new teams have to use it from the first day.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+      }
+    ]
+  }
+}

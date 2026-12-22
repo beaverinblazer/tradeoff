@@ -1,0 +1,41 @@
+{
+  "id": "check-nineteen-minutes",
+  "card": "price",
+  "decision": 44,
+  "domain": "clinics",
+  "text": "Twenty services of a program for clinics used to have their own rules about who may see what. Since March all of them ask one new service, and a change of the rules is made in an afternoon. On a Wednesday in May, forty clinics can’t open any patient’s record between 9:12 and 9:31. The records are all there. The twenty services run, the databases answer, and everybody is properly signed in.",
+  "option": "D",
+  "choices": [
+    {
+      "id": "one-stands-still",
+      "text": "That the clinics can go on working when one small part stands still"
+    },
+    {
+      "id": "no-means-no",
+      "text": "That nobody sees a record while it is unclear if they may"
+    },
+    {
+      "id": "same-everywhere",
+      "text": "That a new rule holds in all twenty services at the same time"
+    },
+    {
+      "id": "who-was-refused",
+      "text": "That one can find out afterwards who wanted to see what"
+    }
+  ],
+  "key": {
+    "answer": "one-stands-still",
+    "why": "For nineteen minutes the new service gave no answer, and so the twenty said no, as they should. With rules of their own, each of them could have gone on alone. That is what the change has cost. One can win some of it back: run the service in several copies, or give each of the twenty the rules to work out itself. To say yes when nobody answers would be the wrong way out.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+      },
+      {
+        "source": "zanzibar",
+        "for": "A shared permission service is on the way of every request, so it must answer fast and stay up; without its answer, services must refuse"
+      }
+    ]
+  }
+}

@@ -1,0 +1,181 @@
+{
+  "number": 44,
+  "unit": 6,
+  "area": "security-and-privacy",
+  "question": "Where is the main permission check?",
+  "options": [
+    {
+      "id": "A",
+      "name": "At the gateway, before any service",
+      "winsWhen": "The rule is only about who is calling: signed in, on a paying plan, allowed into the admin area.",
+      "costs": "It knows nothing about single records.",
+      "givenAwayBy": [
+        "at the gateway",
+        "API gateway",
+        "in the gateway",
+        "proxy",
+        "at the front door",
+        "at the edge"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Inside the service that owns the data",
+      "winsWhen": "The rule depends on the record, and the service that keeps it is the one that knows it.",
+      "costs": "Every service must do its own check, and any one can forget it.",
+      "givenAwayBy": [
+        "in the service",
+        "inside the service",
+        "in each service",
+        "in the code of the service"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "In the database, row by row",
+      "winsWhen": "One forgotten filter would show one customer’s data to another, and the program doesn’t connect as an administrator or the owner of the table.",
+      "costs": "Rules in two places, and a program that must never connect as the owner.",
+      "givenAwayBy": [
+        "row-level security",
+        "row level security",
+        "RLS",
+        "row security",
+        "row policies",
+        "row by row",
+        "database policies"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "One shared set of rules that every service asks",
+      "winsWhen": "Many services share the same rules, and these must change in one place.",
+      "costs": "Everybody depends on it, and no answer has to mean no.",
+      "givenAwayBy": [
+        "shared rules",
+        "one set of rules",
+        "policy engine",
+        "policy service",
+        "permission service",
+        "policy decision point",
+        "OPA",
+        "Open Policy Agent",
+        "Zanzibar",
+        "Cedar"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it knows",
+      "values": {
+        "A": "Who is calling, and which page",
+        "B": "The record itself",
+        "C": "The row and the customer it belongs to",
+        "D": "What the services tell it"
+      }
+    },
+    {
+      "name": "One forgotten check",
+      "values": {
+        "A": "Can’t happen on the way through it",
+        "B": "Shows data to the wrong person",
+        "C": "Shows nothing",
+        "D": "Still possible: a service must ask"
+      }
+    },
+    {
+      "name": "Changing a rule",
+      "values": {
+        "A": "In one place",
+        "B": "In each service that has it",
+        "C": "In each table that has it",
+        "D": "In one place"
+      }
+    },
+    {
+      "name": "Who walks past it",
+      "values": {
+        "A": "Everything that calls a service directly",
+        "B": "Another program that reads the same tables",
+        "C": "Administrators and the owner of the table",
+        "D": "A service that doesn’t ask"
+      }
+    },
+    {
+      "name": "What it costs a request",
+      "values": {
+        "A": "Very little",
+        "B": "Very little",
+        "C": "One more condition in each query",
+        "D": "Little beside the service, more over the network"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Does the rule depend on the record, or only on who is calling?",
+    "How many services have the very same rule, and how often it changes.",
+    "What happens after one forgotten check, and how many places there are to forget it.",
+    "What a request may wait, and what happens when nobody answers."
+  ],
+  "whatFlips": [
+    "“Only their own orders” moves a check at the gateway into the service.",
+    "A filter that was forgotten once, and showed the wrong data, puts a net in the database under the service.",
+    "The same rule copied into a fifth service moves it to one shared set of rules."
+  ],
+  "confusedWith": [
+    {
+      "decision": 46,
+      "why": "That one asks how the rules are written down: roles, facts or links. This one asks where somebody looks at them."
+    },
+    {
+      "decision": 47,
+      "why": "First: may this program call at all? Then: may the person behind it see this record?"
+    },
+    {
+      "decision": 75,
+      "why": "What an agent is allowed to do is one question. What it should ask about first is another."
+    },
+    {
+      "decision": 92,
+      "why": "That is the proof of who somebody is. It says nothing about what they may do."
+    }
+  ],
+  "keepInMind": [
+    "These stack. A check at the gateway is a good first one, but never the only one for records, and the database is a second net under the service.",
+    "When the check gives no answer, the answer is no.",
+    "A hidden button is no check. Whoever knows the address can still call it."
+  ],
+  "lens": {
+    "questions": [
+      "I am signed in, and I change one number in the address. Which part says no?",
+      "Which services have this same rule, and how do you know that all of them have the newest one?",
+      "Which account does the program use at the database?",
+      "What do services do when the part with the rules doesn’t answer?"
+    ],
+    "warningSigns": [
+      "“The gateway checks that,” about a rule that needs the record.",
+      "The same condition, written by hand in two hundred queries.",
+      "A program that signs in to the database as the owner of all tables.",
+      "“If the check is down, we let people through, so that nobody has to wait.”"
+    ],
+    "strongAnswer": "“The gateway only asks if you are signed in. Whether this invoice is yours, the invoice service asks, because it has the invoice. And if somebody forgets that in a query, the database gives back no rows. We tried it: we took the check out in a test, and the page stayed empty.”"
+  },
+  "sources": [
+    {
+      "source": "owasp-microservices-security",
+      "for": "The gateway makes an early, coarse check; each service still checks access to its own records"
+    },
+    {
+      "source": "owasp-authorization-patterns",
+      "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+    },
+    {
+      "source": "postgres-row-security",
+      "for": "Row rules filter every normal query, but administrators and usually the table’s owner skip them"
+    },
+    {
+      "source": "zanzibar",
+      "for": "A shared permission service is on the way of every request, so it must answer fast and stay up; without its answer, services must refuse"
+    }
+  ]
+}

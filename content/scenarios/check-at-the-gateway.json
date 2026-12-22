@@ -1,0 +1,53 @@
+{
+  "id": "check-at-the-gateway",
+  "card": "ask",
+  "decision": 44,
+  "domain": "platform",
+  "text": "“Permissions? The gateway takes care of them,” says the team that built a tool for looking at error reports. “Nobody gets past it.” That is all you are told.",
+  "questions": [
+    {
+      "id": "needs-the-record",
+      "text": "Is there a rule that depends on the single report?",
+      "worth": 3,
+      "why": "If people may see only the reports of their own team, the gateway can’t know it: it sees an address and not the report."
+    },
+    {
+      "id": "another-way-in",
+      "text": "What can call the services without going through the gateway?",
+      "worth": 3,
+      "why": "Another service, a job at night, an old address: whoever comes that way is asked nothing at all."
+    },
+    {
+      "id": "how-many-requests",
+      "text": "How many requests does it look at in a second?",
+      "worth": 1,
+      "why": "It says if the gateway is large enough, and not if it is the right place."
+    },
+    {
+      "id": "which-product",
+      "text": "Which product is it?",
+      "worth": 0,
+      "why": "They all do this in much the same way."
+    },
+    {
+      "id": "how-many-rules",
+      "text": "How many rules are there in it?",
+      "worth": 1,
+      "why": "A long list would be a sign. But even one rule can be in the wrong place."
+    }
+  ],
+  "key": {
+    "why": "“Nobody gets past it” holds two claims. The first is that the gateway knows enough to decide, and that is only true for rules about the caller. The second is that there is no other way in. Ask for both, and leave the products to somebody else.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "The gateway makes an early, coarse check; each service still checks access to its own records"
+      },
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+      }
+    ]
+  }
+}
