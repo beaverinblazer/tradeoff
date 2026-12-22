@@ -7,21 +7,21 @@
   "questions": [
     {
       "id": "what-it-costs-them",
-      "text": "What does somebody lose whose account is closed, and how do they get it back?",
+      "text": "What does somebody lose whose account is closed, and can it be undone?",
       "worth": 3,
       "why": "Tickets for tonight, money, or only a button? And is it put right in an hour or never? The whole answer hangs on it."
     },
     {
       "id": "who-can-say-no",
-      "text": "Does a person look at it, with which facts, and how often do they say no?",
+      "text": "Who looks at its cases, with which facts, and how often do they find it was wrong?",
       "worth": 3,
-      "why": "It tells you who really decides today, whatever the drawing says."
+      "why": "It tells you two things at once: who really decides today, and how many people are hit by mistake."
     },
     {
       "id": "what-it-goes-by",
-      "text": "What does it go by, and how often is it wrong?",
+      "text": "What does it go by: the number of tickets, the card, the address?",
       "worth": 2,
-      "why": "A teacher who buys 30 tickets for a class looks like a trader. It says how many are hit, and only the first question says how hard."
+      "why": "A teacher who buys 30 tickets for a class looks like a trader. Good to know, but one sees it sooner in the cases that turned out wrong."
     },
     {
       "id": "how-many-a-day",
@@ -43,7 +43,7 @@
     }
   ],
   "key": {
-    "why": "How good the program is seems to be the first question, and it is the third. First comes what a mistake does to somebody, and if it can be undone. Then who could stop it. With these two, you know whether the program may close accounts by itself, may only hold back a purchase, or may only point.",
+    "why": "How the program works seems to be the first question, and it is the third. First comes what a mistake does to somebody, and if it can be undone. Then who would notice it, and could stop it. With these two, you know whether the program may close accounts by itself, may only hold back a purchase, or may only point.",
     "runs": [],
     "sources": [
       {

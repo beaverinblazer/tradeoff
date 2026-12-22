@@ -21,7 +21,11 @@
   "key": {
     "answer": "stops-with-work",
     "why": "For the next job, one has to know who is near and on duty. On Sunday nobody is on duty, so nothing should come in. That nobody talks about it would be worse: then they are seen and don’t know it. And whoever asks their own staff will mostly hear a yes that means little. In Italy a delivery company was fined in 2024, among other things because its app sent on riders’ positions while they weren’t working.",
-    "runs": [],
+    "runs": [
+      "stops-with-work",
+      "stops-with-work",
+      "stops-with-work"
+    ],
     "sources": [
       {
         "source": "garante-riders",

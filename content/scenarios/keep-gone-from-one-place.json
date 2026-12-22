@@ -33,7 +33,11 @@
   "key": {
     "answer": "a-second-place",
     "why": "Both kept their word in the place they were thinking of. But data travels: into lists of faults, into exports, to firms that help. So before anybody promises 30 days, somebody has to draw where the data goes. The job then needs the whole drawing, and the firm outside needs a letter that says: this one too.",
-    "runs": [],
+    "runs": [
+      "a-second-place",
+      "a-second-place",
+      "a-second-place"
+    ],
     "sources": [
       {
         "source": "gdpr",

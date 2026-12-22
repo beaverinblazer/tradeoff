@@ -43,7 +43,11 @@
       "answer": "not-at-all",
       "reason": "need-the-shifts",
       "why": "288 of 300 sounds like a yes. But the twelve asked the right question. Whoever says no fears for Friday evening, and on Friday evening one earns the most. So the others didn’t say yes to a chart, they said yes to their rent. An EU law on platform work says the same: such a yes can’t be taken as free. (The countries had to bring it into their own law by 2 December 2026.) To say it openly is better than in silence, but the routes were kept for cold soup. And the chart can’t even tell why somebody is slower: a hill, a bad knee, or a careful ride. If the shifts need a better plan, let’s talk with the couriers about it, and not about them.",
-      "runs": []
+      "runs": [
+        "not-at-all",
+        "not-at-all",
+        "not-at-all"
+      ]
     }
   },
   "ladder": {

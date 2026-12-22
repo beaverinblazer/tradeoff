@@ -14,7 +14,11 @@
     "key": {
       "answer": "found-to-score",
       "why": "The score says where to look, and the two look there. That is still all right: with two people one has to begin somewhere. But what they find goes back into the score, as if it were news from the whole city. It is only news from the places to which the score had sent them. So the districts by the river get worse each week, on paper, and the others look clean because nobody was there. The curve shows how much we look. Let the two choose every fifth case by chance, from everywhere, and count what is found for each check. If the river still leads then, we know something. If not, the score has been wrong about many people, and it should go.",
-      "runs": []
+      "runs": [
+        "found-to-score",
+        "found-to-score",
+        "found-to-score"
+      ]
     }
   },
   "ladder": {

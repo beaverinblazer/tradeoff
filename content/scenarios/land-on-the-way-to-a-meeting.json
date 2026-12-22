@@ -21,7 +21,11 @@
   "key": {
     "answer": "not-gone-out",
     "why": "It sounds like the support team far away, and it is the other case. There, another company gets to see the data. Here nobody does but the city, for Kadri is the city, also in a hotel. That is how the EU’s data protection board sees it. The laptop can still be stolen, but that is another question. And if Kadri sends the permit to somebody at the conference, it has gone out.",
-    "runs": [],
+    "runs": [
+      "not-gone-out",
+      "not-gone-out",
+      "not-gone-out"
+    ],
     "sources": [
       {
         "source": "edpb-transfers",

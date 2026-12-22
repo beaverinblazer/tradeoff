@@ -7,20 +7,20 @@
   "choices": [
     {
       "id": "yes-it-can",
-      "text": "It can, because the answer has been lying there since 2019"
+      "text": "The buyer finds years of lunches there, though nobody ever meant to collect them"
     },
     {
       "id": "not-what-for",
-      "text": "It can’t, because the box was put in for something else"
+      "text": "The buyer finds no lunches there, since the box was only ever for lost freight"
     },
     {
       "id": "only-from-now",
-      "text": "It can see that from now on, if the box gets a new setting"
+      "text": "The buyer finds lunches from now on, as soon as the box has a new setting"
     }
   ],
   "key": {
     "answer": "yes-it-can",
-    "why": "The box was for lost freight, and it saved lunches too. What it was for stands on a paper, and the data doesn’t know about it. Whether the buyer may use it is another question, and the drivers would like not to have to ask it. If the company had kept two weeks, as lost freight needs, there would be nothing to see. The best protection against a later owner is that it’s gone.",
+    "why": "The box was for lost freight, and it saved lunches too. What it was for stands on a paper, and the data doesn’t know about it. Whether the buyer may use it is another question, and the drivers would like not to have to ask it. If the company had kept two weeks, as lost freight needs, there would be hardly anything to see. The best protection against a later owner is that it’s gone.",
     "runs": [],
     "sources": [
       {

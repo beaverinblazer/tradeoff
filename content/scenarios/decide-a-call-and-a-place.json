@@ -9,7 +9,11 @@
   "key": {
     "answer": "much-less",
     "why": "A call too many costs a thank you. A place on the list costs months, and perhaps health. That the program has become better changes little: of 1,000 people, 30 would now lose something that a call can’t give back. So the same program with the same number is right for the one and wrong for the other. It is what hangs on it that decides, and not how often it is right.",
-    "runs": [],
+    "runs": [
+      "much-less",
+      "much-less",
+      "much-less"
+    ],
     "sources": [
       {
         "source": "gdpr",

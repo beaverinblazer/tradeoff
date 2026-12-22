@@ -44,7 +44,20 @@
   ],
   "key": {
     "why": "“Encrypted” says that there is a key, and leaves out who has it. So ask for names. Often it comes out that the disks are locked, which is good, and that everybody in support can still read your contracts.",
-    "runs": [],
+    "runs": [
+      [
+        "who-has-the-key",
+        "who-is-kept-out"
+      ],
+      [
+        "who-has-the-key",
+        "who-is-kept-out"
+      ],
+      [
+        "who-has-the-key",
+        "who-is-kept-out"
+      ]
+    ],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

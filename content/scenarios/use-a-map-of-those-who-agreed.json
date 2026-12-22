@@ -26,7 +26,11 @@
   "key": {
     "answer": "speaks-for-all",
     "why": "9,900 houses are many, and they are not a small picture of 90,000. Those who agree have something to show. The old quarters had said nothing, and on the map that looked like “uses nothing”. It is the usual price of asking, and a larger number doesn’t cure it. Totals for each street would have shown the old quarters, without looking into a single house. And whoever asks should put beside each answer how many said nothing.",
-    "runs": [],
+    "runs": [
+      "speaks-for-all",
+      "speaks-for-all",
+      "speaks-for-all"
+    ],
     "sources": [
       {
         "source": "edpb-consent",

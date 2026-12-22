@@ -28,7 +28,11 @@
       "if it objects, a person looks, within four hours, also at night",
       "10 would be through by then, with €3,000 each"
     ],
-    "runs": [],
+    "runs": [
+      "A",
+      "A",
+      "A"
+    ],
     "sources": [
       {
         "source": "gdpr",

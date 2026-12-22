@@ -15,7 +15,11 @@
     "why": "The twelve open the tables, so locked disks don’t stop them, and the desks have to read, so the key can’t be with the citizens alone. That leaves the program. The rest is choosing the fields: the personal number, for it is always typed in exactly, and the support, for a night once a month is bearable. The name stays as it is, or 3,000 searches a day would find nothing. To encrypt everything would sound safer, and nobody at the desks could work.",
     "cost": "A night of counting each month, a key to look after, and the twelve still see the names.",
     "whatFlips": "If the desks had to find people by a part of the number, encrypting it would break their work, and the twelve would have to be kept out in another way.",
-    "runs": [],
+    "runs": [
+      "B",
+      "B",
+      "B"
+    ],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

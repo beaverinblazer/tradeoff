@@ -29,7 +29,11 @@
       "by any word in it",
       "After a minute the tablet locks itself"
     ],
-    "runs": [],
+    "runs": [
+      "A",
+      "A",
+      "A"
+    ],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

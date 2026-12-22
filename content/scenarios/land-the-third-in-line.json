@@ -21,7 +21,11 @@
   "key": {
     "answer": "follow-the-letter",
     "why": "The rule doesn’t end at the first border. It travels with the letter, to each country in line, and that the first one is safe says nothing about the second. So the contract should say who may be next, and that nobody comes next without being asked about. And on the clinics’ list there should be everybody who can read a letter, and not only those who send a bill.",
-    "runs": [],
+    "runs": [
+      "follow-the-letter",
+      "follow-the-letter",
+      "follow-the-letter"
+    ],
     "sources": [
       {
         "source": "gdpr",

@@ -21,7 +21,11 @@
   "key": {
     "answer": "nobody-knows",
     "why": "People wanted an answer, and for that they had to tick the rest too. So the 80,000 say how many wanted an assistant. For an answer one needs no tick at all: that is what they came for. The other two are questions of their own, with a box each, and without them the assistant still works. After that, the partner’s question has an answer. It will be a smaller number, and a true one.",
-    "runs": [],
+    "runs": [
+      "nobody-knows",
+      "nobody-knows",
+      "nobody-knows"
+    ],
     "sources": [
       {
         "source": "gdpr",

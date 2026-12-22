@@ -15,7 +15,11 @@
     "why": "The files fill 20 hours more a week: €800, or about €3,500 a month. In the same month 25 patients leave, and with them €10,000 a year. So the clinic pays more than it gets, and those who pay with their time are the ones who are ill the longest. For the hours, it is enough to know how many won’t come, and not who. With weekday, hour and weather, 70 of the 120 are filled. To ask doesn’t help, since those who stay away also stay away from the question.",
     "cost": "20 empty hours a week more than with the files, €800.",
     "whatFlips": "If nobody left and nobody waited longer, for example because the clinic only sent those patients a second reminder, looking into the files could fit.",
-    "runs": [],
+    "runs": [
+      "C",
+      "C",
+      "C"
+    ],
     "sources": [
       {
         "source": "anonymisation-opinion",

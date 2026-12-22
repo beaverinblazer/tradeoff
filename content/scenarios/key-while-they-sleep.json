@@ -28,7 +28,11 @@
       "another firm looks after",
       "At night one phone in three is switched off"
     ],
-    "runs": [],
+    "runs": [
+      "B",
+      "B",
+      "B"
+    ],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

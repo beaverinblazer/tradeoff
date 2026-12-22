@@ -28,7 +28,11 @@
       "costs people half a minute",
       "it was the right person after all"
     ],
-    "runs": [],
+    "runs": [
+      "A",
+      "A",
+      "A"
+    ],
     "sources": [
       {
         "source": "gdpr",

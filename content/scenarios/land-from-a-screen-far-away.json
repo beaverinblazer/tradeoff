@@ -21,7 +21,11 @@
   "key": {
     "answer": "left-each-night",
     "why": "What somebody reads on a screen has arrived there. The EU’s data protection board says so in as many words, with support as its example. That needn’t be forbidden: there are contracts for it. But “never leave” is not true. One can also change the work: most faults can be found without a document, with an error number, and for the rest somebody in the EU gets up.",
-    "runs": [],
+    "runs": [
+      "left-each-night",
+      "left-each-night",
+      "left-each-night"
+    ],
     "sources": [
       {
         "source": "edpb-transfers",

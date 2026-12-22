@@ -28,7 +28,11 @@
       "used the ordinary page",
       "The three also run the database, and nobody else can open it"
     ],
-    "runs": [],
+    "runs": [
+      "A",
+      "A",
+      "A"
+    ],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",
