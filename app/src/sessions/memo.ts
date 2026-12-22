@@ -1,5 +1,5 @@
-// What this browser remembers about AI sessions, apart from the learner's log and never exported: the
-// chat app, the sessions put off, and the Defend whose result is still to come.
+// What this browser remembers, apart from the learner's log and never exported: the chat app, the
+// sessions put off, the episode asked for on top of the day, and the Defend whose result is still to come.
 import { CodeNumber, Day, OptionId, Slug } from '@tradeoff/content/schema';
 import { useState } from 'preact/hooks';
 import { z } from 'zod';
@@ -26,6 +26,8 @@ const Memo = z.object({
   chat: ChatApp.optional().catch(undefined),
   /** The day each session was put off, by its number. */
   putOff: z.record(z.string(), Day).default({}).catch({}),
+  /** One more episode, and the day it was asked for on. */
+  asked: z.object({ day: Day, episode: Slug }).optional().catch(undefined),
   defend: WaitingDefend.optional().catch(undefined),
 });
 export type Memo = z.output<typeof Memo>;

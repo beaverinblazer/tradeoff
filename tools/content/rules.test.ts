@@ -70,8 +70,6 @@ refused(
 // References
 
 for (const [path, place, value, missing] of [
-  ['course.json', 'tests.weekZero[0]', 'gone', 'scenario "gone"'],
-  ['course.json', 'tests.final[0]', 'gone', 'scenario "gone"'],
   ['decisions/13-fixture.json', 'unit', 9, 'unit "9"'],
   ['decisions/13-fixture.json', 'confusedWith[0].decision', 70, 'decision "70"'],
   ['decisions/13-fixture.json', 'sources[0].source', 'gone', 'source "gone"'],
@@ -111,6 +109,18 @@ for (const [path, place, value, missing] of [
     `there is no ${missing}`,
   );
 }
+
+test('every reference resolves: both tests', () => {
+  const changes = { 'tests.weekZero[6]': 'gone', 'tests.final[6]': 'gone' };
+  assert.deepEqual(
+    problemsAfter('course.json', changes),
+    ['tests.weekZero[6]', 'tests.final[6]'].map((at) => ({
+      file: 'course.json',
+      at,
+      reason: 'there is no scenario "gone"',
+    })),
+  );
+});
 
 test('every reference resolves: a ladder’s decision', () => {
   const lost = itemWith('ladders/13-fixture.json', { decision: 70 });
@@ -202,15 +212,57 @@ for (const [what, changes, parts] of [
   });
 }
 
+// The two tests
+
+for (const [what, path, reason] of [
+  ['every control', 'scenarios/fixture-test-94.json', 'asks nothing about control decision 94'],
+  [
+    'a taught decision too',
+    'scenarios/fixture-test-13.json',
+    'asks nothing about a taught decision',
+  ],
+] as const) {
+  test(`the tests ask about ${what}`, () => {
+    assert.deepEqual(problemsAfter(path, { decision: 90 }), [
+      { file: 'course.json', at: 'tests.weekZero', reason },
+    ]);
+  });
+}
+refused(
+  'there is a final test before a closing unit that has an episode',
+  'course.json',
+  { 'tests.final': [] },
+  'tests.final',
+  'is empty, and the closing unit teaches the controls after it',
+);
+
+test('while the closing unit is not written, the final test may wait, and both tests too', () => {
+  const unwritten = {
+    'episodes/fixture-closing.json': undefined,
+    'scenarios/fixture-control.json': undefined,
+  };
+  for (const tests of [{ 'tests.final': [] }, { 'tests.weekZero': [], 'tests.final': [] }]) {
+    const files = filesWith({ ...unwritten, 'course.json': itemWith('course.json', tests) });
+    assert.deepEqual(contentProblems(files, TODAY), []);
+  }
+});
+
 // Controls
 
 test('the closing unit holds exactly five decisions', () => {
   const sixth = itemWith('decisions/94-fixture.json', { number: 95 });
   for (const [files, count] of [
-    [filesWith({ 'decisions/94-fixture.json': undefined }), 4],
+    [
+      filesWith({
+        'decisions/94-fixture.json': itemWith('decisions/94-fixture.json', { unit: 1 }),
+      }),
+      4,
+    ],
     [filesWith({ 'decisions/95-fixture.json': sixth }), 6],
   ] as const) {
-    assert.deepEqual(contentProblems(files, TODAY), [
+    // A sixth control has no question in the tests either.
+    const found = contentProblems(files, TODAY).filter(({ at }) => at === 'units');
+    assert.deepEqual(found, [
       {
         file: 'course.json',
         at: 'units',

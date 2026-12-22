@@ -2,6 +2,7 @@
 import type { Citation, Decision, Note } from '@tradeoff/content/schema';
 import type { ComponentChildren } from 'preact';
 import { type Library, sourcesOf } from '../cards/library.ts';
+import { WhenOffline } from '../offline/WhenOffline.tsx';
 import { dayInWords } from '../progress/words.ts';
 import { type Listed, type Standing, whenItComes } from './standing.ts';
 
@@ -117,24 +118,27 @@ function ConfusedWith({ others }: { others: readonly { one: Listed; why: string 
 /** Each source once, with everything it is cited for. */
 function Sources({ citations, library }: { citations: readonly Citation[]; library: Library }) {
   return (
-    <ul class="sources">
-      {sourcesOf(citations, library).map(({ id, title, url }) => (
-        <li key={id}>
-          <a href={url} target="_blank" rel="noreferrer">
-            <span>
-              {title}
-              <span class="unseen"> (opens in a new tab)</span>
-            </span>
-          </a>
-          <p>
-            {citations
-              .filter(({ source }) => source === id)
-              .map((citation) => citation.for)
-              .join('; ')}
-          </p>
-        </li>
-      ))}
-    </ul>
+    <>
+      <ul class="sources">
+        {sourcesOf(citations, library).map(({ id, title, url }) => (
+          <li key={id}>
+            <a href={url} target="_blank" rel="noreferrer">
+              <span>
+                {title}
+                <span class="unseen"> (opens in a new tab)</span>
+              </span>
+            </a>
+            <p>
+              {citations
+                .filter(({ source }) => source === id)
+                .map((citation) => citation.for)
+                .join('; ')}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <WhenOffline>These pages open once you have a connection.</WhenOffline>
+    </>
   );
 }
 

@@ -13,24 +13,27 @@ export type DayNow = (history?: History) => Day;
 export function useDayNow(content: Content, store: ProgressStore): DayNow {
   const deck = useMemo(() => deckOf(content), [content]);
   return useCallback(
-    (history = store.state.history) => dayOf(content, deck, history, new Date(), readMemo().putOff),
+    (history = store.state.history) => {
+      const { putOff, asked } = readMemo();
+      return dayOf(content, deck, history, new Date(), putOff, asked);
+    },
     [content, deck, store],
   );
 }
 
-/** Today's date, also in a tab that was left open overnight. */
-export function useToday(): LocalDay {
+/** Today's date, also in a tab that was left open overnight, and a way to look at the clock again. */
+export function useToday(): [LocalDay, () => void] {
   const [today, setToday] = useState(() => localDay(new Date()));
+  const look = useCallback(() => {
+    setToday(localDay(new Date()));
+  }, []);
   useEffect(() => {
-    const look = () => {
-      setToday(localDay(new Date()));
-    };
     document.addEventListener('visibilitychange', look);
     addEventListener('focus', look);
     return () => {
       document.removeEventListener('visibilitychange', look);
       removeEventListener('focus', look);
     };
-  }, []);
-  return today;
+  }, [look]);
+  return [today, look];
 }

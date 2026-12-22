@@ -1,5 +1,6 @@
 import type { TargetedEvent } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { fetchNewest } from '../offline/updates.ts';
 import type { History } from '../schedule/history.ts';
 import { problemOf } from './database.ts';
 import { readFile } from './file.ts';
@@ -101,6 +102,8 @@ function ImportPart({ store }: { store: ProgressStore }) {
     // So that choosing the same file again counts as a choice.
     input.value = '';
     if ('refused' in content) {
+      // So that the reload the learner is told to do brings the newer version.
+      if (content.refused === 'newer') void fetchNewest();
       setSaid(`${file.name}: ${REFUSALS[content.refused]} Nothing was changed.`);
       return;
     }
@@ -205,7 +208,24 @@ function KeepingPart({ store }: { store: ProgressStore }) {
   );
 }
 
-/** Export, import, and what the browser keeps. */
+function InstallPart() {
+  return (
+    <section>
+      <h2>On your home screen</h2>
+      <p>
+        You can add Tradeoff to your phone’s home screen or your computer’s apps: look for “Add to
+        Home Screen”, “Add to Dock” or “Install” in the browser’s menu or its share menu.
+      </p>
+      <p>
+        An app added from Safari, on an iPhone, an iPad or a Mac, starts with no progress: it keeps
+        its own, apart from Safari’s. To go on where you are, export here, then import the file
+        there.
+      </p>
+    </section>
+  );
+}
+
+/** Export, import, what the browser keeps, and the app on the home screen. */
 export function Backup({ store }: { store: ProgressStore }) {
   return (
     <div class="backup">
@@ -217,6 +237,7 @@ export function Backup({ store }: { store: ProgressStore }) {
       <ExportPart store={store} />
       <ImportPart store={store} />
       <KeepingPart store={store} />
+      <InstallPart />
     </div>
   );
 }

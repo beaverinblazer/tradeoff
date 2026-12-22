@@ -1,6 +1,7 @@
 // What a screen that needs the course shows until the course is there, and if it never comes.
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
+import { ReloadButton } from '../offline/ReloadButton.tsx';
 import type { Content } from './content.ts';
 
 type Loading =
@@ -30,6 +31,32 @@ function useContent(coming: Promise<Content | undefined>): Loading {
   return state;
 }
 
+/** A phone on a slow network may need a minute for the course, the first time. */
+export const SLOW_AFTER = 2_000;
+
+function OnItsWay() {
+  const [isSlow, setIsSlow] = useState(false);
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      setIsSlow(true);
+    }, SLOW_AFTER);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, []);
+  return (
+    <>
+      <p class="empty">Loading the course…</p>
+      {isSlow && (
+        <p class="empty">
+          On a slow connection this can take a minute. It is downloaded once, and again only when it
+          has changed.
+        </p>
+      )}
+    </>
+  );
+}
+
 interface CourseGateProps {
   content: Promise<Content | undefined>;
   /** The screen's name, its heading until the screen itself is there. */
@@ -44,7 +71,7 @@ export function CourseGate({ content, title, children }: CourseGateProps) {
     <>
       <h1>{title}</h1>
       <div role="status">
-        {state.is === 'loading' && <p class="empty">One moment…</p>}
+        {state.is === 'loading' && <OnItsWay />}
         {state.is === 'empty' && (
           <p>There is nothing to learn here yet: the course is still being written.</p>
         )}
@@ -54,17 +81,7 @@ export function CourseGate({ content, title, children }: CourseGateProps) {
           </p>
         )}
       </div>
-      {state.is === 'failed' && (
-        <button
-          type="button"
-          class="button main"
-          onClick={() => {
-            location.reload();
-          }}
-        >
-          Try again
-        </button>
-      )}
+      {state.is === 'failed' && <ReloadButton text="Try again" isMain />}
     </>
   );
 }

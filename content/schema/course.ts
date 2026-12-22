@@ -13,7 +13,7 @@ export const Course = z
   .strictObject({
     units: z.array(Unit).min(1),
     domains: z.array(z.strictObject({ id: Slug, name: Text })),
-    /** Scenarios kept for the tests in week 0 and after the capstone. */
+    /** Scenarios kept for the tests in week 0 and after the capstone: the same in both. */
     tests: z.strictObject({ weekZero: z.array(Slug), final: z.array(Slug) }),
   })
   .superRefine(({ units, domains, tests }, ctx) => {
@@ -35,6 +35,17 @@ export const Course = z
       for (const id of repeated(tests[test])) {
         ctx.addIssue({ code: 'custom', path: ['tests', test], message: `"${id}" is listed twice` });
       }
+    }
+    // Two sets of questions can't be known to be equally hard, so the final test repeats the first.
+    const first = new Set(tests.weekZero);
+    const final = new Set(tests.final);
+    const isSame = final.size === first.size && tests.final.every((id) => first.has(id));
+    if (final.size > 0 && !isSame) {
+      ctx.addIssue({
+        code: 'custom',
+        path: ['tests', 'final'],
+        message: 'the final test must ask the scenarios of the week-0 test, or none yet',
+      });
     }
     for (const id of repeated(domains.map((domain) => domain.id))) {
       ctx.addIssue({ code: 'custom', path: ['domains'], message: `"${id}" is listed twice` });

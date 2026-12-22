@@ -11,6 +11,7 @@ import {
   manyDecisions,
   scenario,
   scenariosOf,
+  session,
   theCard,
   topicsOf,
 } from './fixture.ts';
@@ -512,6 +513,113 @@ it('a full day is 20 minutes at most, however much waits', () => {
   expect(one.plan.messy).toBeDefined();
   expect(one.plan.episode).toBe('later');
   expect(one.plan.seconds).toBe(540 + 60 + 180 + 360);
+});
+
+// One more episode, on top of a day that is done
+
+it('one more episode is offered once nothing is left of the day', () => {
+  const one = allDue(3, manyDecisions(6));
+  const offered = () => one.plan.more;
+  expect(offered()).toBeUndefined();
+  while (one.plan.reviews.length > 0) {
+    one.answers(one.plan.reviews[0]);
+    expect(offered()).toBeUndefined();
+  }
+  one.does('teach-4');
+  expect(offered()).toBeUndefined();
+  expect(one.answersAll().plan.more).toEqual({ episode: 'teach-5' });
+});
+
+it('no more is offered while reviews are left after the episode', () => {
+  const one = allDue(3, manyDecisions(5)).does('teach-4');
+  while (one.plan.fresh.length > 0) one.answers(one.plan.fresh[0]);
+  expect(one.plan.reviews).not.toEqual([]);
+  expect(one.plan.more).toBeUndefined();
+});
+
+it('no more is offered while a messy case is left', () => {
+  const one = climb(new Learner(messyDeck({ 1: 1, 2: 0 }), START).does('teach-1'), 1, 4);
+  one.does('teach-2');
+  while (one.plan.fresh.length > 0) one.answers(one.plan.fresh[0]);
+  expect(one.plan).toMatchObject({ reviews: [], more: undefined });
+  expect(one.answers(one.plan.messy).plan.more).toEqual({ episode: 'later' });
+});
+
+it('one more episode comes only when asked for, as often as it is asked for', () => {
+  const one = new Learner(manyDecisions(4), START).does('teach-1').answersAll();
+  expect(one.plan.episode).toBeUndefined();
+  for (const next of ['teach-2', 'teach-3', 'teach-4']) {
+    expect(one.plan.more).toEqual({ episode: next });
+    one.goesOn();
+    expect(one.plan.episode).toBeUndefined();
+    one.answersAll();
+  }
+});
+
+it('one more episode was asked for on one day only: the next day is planned as usual', () => {
+  const one = new Learner(manyDecisions(4), START).does('teach-1').answersAll();
+  one.asked = { day: START, episode: 'teach-2' };
+  expect(one.plan.episode).toBe('teach-2');
+  one.on(NEXT).does('teach-2').answersAll();
+  one.asked = { day: START, episode: 'teach-3' };
+  expect(one.plan.episode).toBeUndefined();
+});
+
+it('after one more episode come the first scenarios of what it opened, in their usual time', () => {
+  // The 6 cards of two decisions take the 3 minutes of the first episode.
+  const one = new Learner(manyDecisions(3), START).does('teach-1', 'teach-2');
+  expect(secondsOf(one.plan.fresh)).toBe(180);
+  one.answersAll().goesOn();
+  expect(topicsOf(one.plan.fresh)).toEqual([3, 3, 3]);
+
+  // What is left over from before counts in the same 3 minutes.
+  const full = new Learner(manyDecisions(9), START);
+  full.does(...Array.from({ length: 8 }, (_, i) => `teach-${i + 1}`)).answersAll();
+  expect(secondsOf(full.goesOn().plan.fresh)).toBe(180);
+});
+
+it('one more episode adds no reviews, also when more are due than fitted', () => {
+  const one = allDue(40, manyDecisions(43)).does('teach-41').answersAll();
+  one.goesOn();
+  expect(one.plan.reviews).toEqual([]);
+  expect(topicsOf(one.plan.fresh)).toEqual([42, 42, 42]);
+});
+
+it('a session that waits is offered before the episode after it', () => {
+  const deck = deckWith({
+    episodes: [episode('first', 1), episode('second', 2)],
+    sessions: [session(1, 'first')],
+  });
+  const one = new Learner(deck, START).does('first');
+  expect(one.plan).toMatchObject({ session: undefined, more: { session: 1 } });
+  // Not even an episode that was asked for comes before it.
+  one.asked = { day: START, episode: 'second' };
+  expect(one.plan).toMatchObject({ episode: undefined, more: { session: 1 } });
+  one.asked = undefined;
+  const history = one.history;
+  one.endsSession();
+  expect(one.plan.more).toEqual({ episode: 'second' });
+  one.goesOn();
+  one.asked = undefined;
+  one.history = history;
+  expect(one.putsOff(1).plan.more).toEqual({ episode: 'second' });
+  one.putOff = {};
+  expect(one.on(NEXT).plan).toMatchObject({ session: 1, more: undefined });
+});
+
+it('nothing more is offered behind the final test, or after the last episode', () => {
+  const one = new Learner(withControls(), START);
+  one.does('teach-1', 'names-a-control').answersAll();
+  expect(one.plan).toMatchObject({ finalTest: ['test-90', 'test-1'], more: undefined });
+  one.answers(inTest('test-90', 90, 'final-test')).answers(inTest('test-1', 1, 'final-test'));
+  expect(one.plan.more).toEqual({ episode: 'closing' });
+  expect(one.goesOn().answersAll().plan.more).toBeUndefined();
+});
+
+it('an episode dated tomorrow, by a clock or a journey, gives new decisions no more time', () => {
+  const one = new Learner(manyDecisions(9), NEXT).does('teach-9').on(START);
+  one.does(...Array.from({ length: 8 }, (_, i) => `teach-${i + 1}`)).answersAll();
+  expect(one.history.answers).toHaveLength(6);
 });
 
 // The controls and the tests

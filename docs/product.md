@@ -85,6 +85,8 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 
 **Missed days** don't pile up: reviews are capped, and Today picks up where you are.
 
+**With time left** the learner may go on once the day is done: one more episode, as often as they like. It is an offer, and the day counts as done without it.
+
 **After the course** Today shows about 5 minutes of reviews, plus one AI session a month.
 
 ## Content: the story, the units, the decisions
@@ -173,6 +175,7 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 - **A messy case** comes from decisions that have reached the 16-day interval. It is the decision's review if that is due. One you have seen returns only as such a review, once it is the one seen longest ago of all the decision's cards.
 - **Slow cards** are messy cases and Defend cards, 3 a day in all. A Defend takes its time from the reviews, so the day stays within its 20 minutes.
 - **The closing unit** opens after every earlier episode and the final test.
+- **One more episode** may follow once nothing of the day is left. It brings the first scenarios of what it opened, in 3 minutes of their own, and no reviews. An AI session that waits is offered before the episode after it, and nothing is offered behind the final test. The next day is planned as usual.
 
 **How a day runs** (`app/src/day/`):
 
@@ -182,7 +185,9 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 - **How far it is** is told in time, in the bar as in the words next to it: an episode is one thing to do, but most of the day. A review that comes back after a wrong answer says “once more”.
 - **An AI session that is due** stands in the episode's place, and once it is done the day has no episode. A mock review is extra: the episode still comes. When an episode was already done that day, the session waits for the next one. It has an address of its own, so it is still there when a phone reloads the page behind the chat app, and it leads back into the day.
 - **A day that crosses midnight** ends on Today after the card or episode at hand; the new day starts with the button. An episode finished after midnight is the new day's episode.
+- **The two tests** are not part of the day's time. Today offers them over its list (see Measuring whether it works).
 - **At the end** Today says what was done, and nothing about how long it took or about days that were missed.
+- **Going on** is offered under that, with what comes next and about how long it takes. The episode asked for, and the day it was asked on, are kept in this browser, apart from the log: a reload leads back to it, and the next day it is simply the next episode. Meanwhile Today still says that the day is done.
 
 **How an episode runs** (`app/src/episode/`):
 
@@ -232,7 +237,7 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 
 **When a session comes** (`app/src/schedule/sessions.ts`):
 
-- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. A mock review is extra: its day has its episode too. There is one session a day, and the final test waits for the last one.
+- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. A mock review is extra: its day has its episode too. There is one session a day, unless the learner goes on after the day is done, and the final test waits for the last one.
 - **It can be put off.** “Not now” lets the next episode come at once. The session stays in the list of AI sessions and comes up again after a week. What was put off is kept in this browser, apart from the log.
 - **It can be done again** from the list, as often as the learner wants.
 
@@ -293,7 +298,20 @@ Checks that tell judgment from memorisation:
 - **Do you know when you are right?** How often each confidence tap was right in the last 28 days. Confidence means something when the surest taps are right at least 10 points more often than the least sure and the middle fits between them. High that is right less than 80% of the time is said.
 - **How far the course is,** and the decisions that have reached the 16-day interval.
 - **AI sessions,** once one has scores: the points of each, in the order they were done, as coaching notes, and which the learner tapped in.
-- **Days learned, and the streak.** The streak counts days learned, and a break of up to 3 days does not end it, so four days a week keep it. After a longer break the screen shows the days learned and no streak, and says nothing of what was missed.
+- **Days learned, and the streak.** A day with only a test counts as learned. The streak counts days learned, and a break of up to 3 days does not end it, so four days a week keep it. After a longer break the screen shows the days learned and no streak, and says nothing of what was missed.
+
+- **The first test and the final test,** once the final one is done: both results side by side, as right answers and not in percent, and what they say about the course.
+
+**How the two tests run** (`app/src/measuring/`, `app/src/schedule/first-test.ts` and `final-test.ts`):
+
+- **What they ask.** Both ask the same scenarios: one or more on each of the 5 controls, and some on decisions the course teaches. They are kept for the tests and never come up in the course. Two sets of questions can't be known to be equally hard, for the app collects no answers. Meeting a question twice lifts a score by itself ([Hausknecht et al. 2007](https://ecommons.cornell.edu/handle/1813/76037), its abstract), but it does so on the controls too, and only the difference is read as the course's.
+- **The first test** is offered on Today before the first episode, with what it is for and how long it takes: a minute a question. “Not now” leaves one line with a way in; “Skip it for good”, there or on the line, leaves nothing, and can be taken back on the same screen. The choice is kept in this browser. Once the course has begun, there is only the line.
+- **It closes** a week after the first episode. Until then it no longer asks about a decision that an episode has taught, and it closes early when only questions on controls would be left.
+- **The final test** is offered once everything before the last unit is done, and opens that unit. It waits for an AI session that is due.
+- **Nothing is given away.** A card in a test says only that the answer is in. The first test's result stays closed until the final test is done, and the learner is told so. Both tests ask in one order, which is not the content's: a taught decision and a control in each pair of questions, in either order, so a test left halfway still has both sides. A card names its domain, but not its kind, for a first-time learner has not met the kinds. That some questions are on decisions the course leaves out is said only with the results.
+- **Leaving halfway** keeps the answers: each is in the log at once.
+- **What is compared** are the questions with an answer in both tests, and in the first one only answers from before the decision was taught. Without a first test, or with one side of it missing, the results say what can't be compared.
+- **What is claimed.** The course gets credit only when the taught decisions gained clearly more than the controls, and then as a hint, not as proof: at least two answers with 5 questions a side, three with 10, growing with the square root, as chance does. With 5 a side, chance alone gives such a difference about one time in four or five; with 10, somewhat less often, and a real effect shows a little more easily.
 
 **Rules for changing course,** fixed in advance because four mocks for one person are noisy:
 

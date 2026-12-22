@@ -2,6 +2,7 @@
 // when that fails. The app itself sends nothing: the learner opens a link and presses Send there.
 import type { RefObject, TargetedMouseEvent } from 'preact';
 import { useEffect, useId, useRef, useState } from 'preact/hooks';
+import { WhenOffline } from '../offline/WhenOffline.tsx';
 import type { ChatApp } from '../schedule/history.ts';
 import { CHATS } from './chat.ts';
 import { canShare, copyLater, copyNow, share } from './clipboard.ts';
@@ -84,6 +85,9 @@ export function HandOff({ prompt, start, chat, onChat, givesAway }: HandOffProps
   const byHand = `If its box is empty, paste the prompt there. If no chat opened, go to ${home} yourself and paste.`;
   return (
     <div class="hand-off" ref={box}>
+      <WhenOffline>
+        {name} needs a connection. This page stays as it is: start when you are back online.
+      </WhenOffline>
       <p class="actions">
         <a class="button main" href={link(prompt)} {...newTab} onClick={copyFirst}>
           {start}

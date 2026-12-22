@@ -39,6 +39,8 @@ describe('how far the course is', () => {
     expect(text).toContain('You have done every episode.');
     expect(text).toContain('going on with the reviews is what helps');
     expect(text).not.toContain('leave new episodes');
+    // The last unit was begun before this version had a final test: there is no result of it.
+    expect(text).not.toContain('The first test and the final test');
   });
 
   it('counts a decision as settled when it waits 16 days or more, not when it opens', () => {

@@ -1,6 +1,7 @@
 // The part of a card that is read once it is answered.
 import type { Source } from '@tradeoff/content/schema';
 import type { ComponentChildren, RefObject } from 'preact';
+import { WhenOffline } from '../offline/WhenOffline.tsx';
 import { type Feedback, type Group, RESULT_WORDS, type Row } from './feedback.ts';
 import { Sign } from './Sign.tsx';
 
@@ -69,6 +70,7 @@ export function Sources({ sources, title, checked }: SourcesProps) {
           </li>
         ))}
       </ul>
+      <WhenOffline>These pages open once you have a connection.</WhenOffline>
       {checked !== undefined && <p class="hint">Last checked on {dayInWords(checked)}.</p>}
     </div>
   );

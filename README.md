@@ -9,9 +9,9 @@ design reviews, teach-backs) that run in the chat app you already have: Claude o
 No account, no API key; your progress stays in your browser.
 
 Planned home: <https://tradeoffapp.pages.dev>. Status: the app runs a whole day (reviews, messy
-case, episode, new decisions), has a page for each decision and a progress screen, and keeps and
-backs up progress; the content and the other features follow. The live site is the
-[device test](docs/proofs/README.md#device-test) at `/device-test/`.
+case, episode, new decisions), has a page for each decision and a progress screen, keeps and backs up
+progress, runs offline and can be installed; the content and the other features follow. The live site
+is the [device test](docs/proofs/README.md#device-test) at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
 - Tests run before building: [`docs/proofs/`](docs/proofs/README.md)
@@ -98,6 +98,51 @@ loads, when `content/` is still empty and when loading failed. What it gives, a 
 the scheduler's content and the cards' `library`. `fixture.ts` there is a small made-up course that
 passes the content check, for tests and preview pages; the site check refuses a build with any made-up
 text in it.
+
+## Offline and new versions
+
+After the first visit the app opens and runs with no network, and it can be installed: its manifest and
+icons are in `app/public/`. The icon is `icons/icon.svg`; the PNGs are made from it, on a Mac with
+`sips -s format png -z 192 192 icon.svg --out icon-192.png`.
+
+`app/worker/` is the service worker. The build writes it as `sw.js`: its first line is the release, a
+version made from the contents of every file, and the list of the files with a hash of each.
+
+- **What it answers for.** Only the files in its list, and what is in `assets/`. The device test page,
+  `version.txt` and everything else go to the site, as if there were no worker.
+- **A version is whole or not used.** It is downloaded beside the one in use, each file checked against
+  its hash and the page against the version it names (Pages answers for a missing file with the app's
+  page). What did not change comes from the copy before it, so the course is downloaded again only when
+  it changed. A download that stops goes on the next time; until it is whole the old version stays.
+- **When it takes over.** As soon as it is whole, for every page opened after that, so nothing can hold it
+  up: no open tab, no broken page. A tab that is open keeps running what it has loaded, and goes over when
+  the learner moves to another screen (`app/src/offline/updates.ts`): never on a card or in an episode,
+  between the day and a session, or with something unsaved.
+- **How it is found.** The browser asks for `sw.js` when a page opens; an open app asks too, after loading,
+  every hour while it is on the screen, when it is looked at again after an hour and when it is back online. So a learner who opens
+  the app after a deploy starts on the old version, and has the new one some seconds later, at the next
+  screen.
+- **The learner's log** is not the worker's: it only touches the caches named `tradeoff-app-…`, one for
+  each version, and `tradeoff-used`, which says which of them was in use last. It keeps the last two.
+
+The dev server has no worker. To try one, run `./tradeoff build` and `./tradeoff preview`; the browser
+then keeps that build for `localhost:4173` until you clear its site data.
+
+## Undoing a bad release
+
+1. Revert the bad commit on `main` (`git revert <commit>`), and deploy. That is an update like any other.
+   Where the page itself was broken, the first opening fetches the good version and the second shows it.
+2. If the worker itself does harm, set `OFFLINE` to `false` in `app/worker/switch.ts` and deploy. The site
+   then ships a worker that deletes the app's copies and removes itself, and the app works online only.
+   Leave it so until everyone has been there once. Setting it back brings offline back.
+
+Neither touches anyone's progress. What not to do:
+
+- **Never roll back in Cloudflare to a deployment from before the service worker, and never ship a site
+  without `sw.js`.** A browser keeps the worker it has when the new one is missing, so its learners would
+  stay on the bad version for good. The site check refuses such a build.
+- Don't go back to before a raised `VERSION` of the progress log (`app/src/progress/log.ts`): the older app
+  can't open the newer log, and says so. Fix forward instead.
 
 ## Deploying
 

@@ -1,4 +1,5 @@
 // The figures that show whether it works. Partial credit counts as half a right answer.
+import { episodesDone } from './boxes.ts';
 import type { LocalDay } from './days.ts';
 import type { Deck } from './deck.ts';
 import {
@@ -106,14 +107,46 @@ export function calibration({ answers }: History, period: Period = {}): Record<C
   return { low: at('low'), medium: at('medium'), high: at('high') };
 }
 
-/** The two tests, the controls apart from the decisions the course taught. */
-export function testAccuracy({ controls }: Deck, { answers }: History) {
+/** The decisions the course taught, and the controls. */
+export interface Sides {
+  taught: Tally;
+  controls: Tally;
+}
+
+export interface TestResults {
+  /** The whole final test. */
+  final: Sides;
+  /** Only the questions with an answer in both tests, so that both are about the same ones. */
+  both: { first: Sides; final: Sides };
+}
+
+/**
+ * The two tests, the controls apart from the decisions the course taught. A question's first answer
+ * counts, and in the first test only one given before any episode had taught what it is about.
+ */
+export function testResults({ controls, taughtBy }: Deck, history: History): TestResults {
+  const done = episodesDone(history);
+  const wasTaught = ({ topic, at }: Answer) =>
+    (taughtBy.get(topic) ?? []).some((id) => (done.get(id)?.at ?? at) < at);
   const test = (part: Part) => {
-    const own = answers.filter((answer) => answer.part === part);
-    return {
-      controls: tally(own.filter(({ topic }) => controls.has(topic))),
-      taught: tally(own.filter(({ topic }) => !controls.has(topic))),
-    };
+    const once = new Map<string, Answer>();
+    for (const answer of inOrder(history.answers)) {
+      if (answer.part === part && !once.has(answer.scenario)) once.set(answer.scenario, answer);
+    }
+    return [...once.values()];
   };
-  return { weekZero: test('week-zero-test'), final: test('final-test') };
+  const first = test('week-zero-test').filter((answer) => !wasTaught(answer));
+  const final = test('final-test');
+  const sides = (answers: readonly Answer[]): Sides => ({
+    taught: tally(answers.filter(({ topic }) => !controls.has(topic))),
+    controls: tally(answers.filter(({ topic }) => controls.has(topic))),
+  });
+  const alsoIn = (other: readonly Answer[]) => {
+    const scenarios = new Set(other.map(({ scenario }) => scenario));
+    return ({ scenario }: Answer) => scenarios.has(scenario);
+  };
+  return {
+    final: sides(final),
+    both: { first: sides(first.filter(alsoIn(final))), final: sides(final.filter(alsoIn(first))) },
+  };
 }

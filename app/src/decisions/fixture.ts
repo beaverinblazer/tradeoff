@@ -373,7 +373,7 @@ export const course: Content = {
       kind: i + 1 === CLOSING ? 'closing' : i + 1 === CAPSTONE ? 'capstone' : 'normal',
     })),
     domains: range(12).map((n) => ({ id: `domain-${n}`, name: `FIXTURE ${n}` })),
-    tests: { weekZero: [], final: ['test-90', 'test-1'] },
+    tests: { weekZero: ['test-90', 'test-1'], final: ['test-90', 'test-1'] },
   }),
   domains: [],
   ladders: [],
