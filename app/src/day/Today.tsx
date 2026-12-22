@@ -5,7 +5,9 @@ import { FinalTestOffer, FirstTestOffer } from '../measuring/Offers.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
-import { type Day, type DayPart, aboutMinutes, totals } from './day.ts';
+import { localDay } from '../schedule/days.ts';
+import { changeMemo } from '../sessions/memo.ts';
+import { type Day, type DayPart, aboutMinutes, titleOf, totals } from './day.ts';
 import { useDayNow, useToday } from './useDay.ts';
 import './day.css';
 
@@ -29,19 +31,27 @@ export function NotReady({ store }: { store: ProgressStore }) {
 
 export function Today({ content, store }: DayProps) {
   const { ready, history } = useProgress(store);
-  const today = useToday();
+  const [today, look] = useToday();
   const dayNow = useDayNow(content, store);
   // Worked out again when the log or the date changes.
   const day = useMemo(() => (ready ? dayNow() : undefined), [ready, history, today, dayNow]);
   if (!day) return <NotReady store={store} />;
+  /** Past midnight another day would begin: that is shown first, for the learner to start. */
+  const onTop = (go: () => void) => {
+    if (localDay(new Date()) === day.day) go();
+    else look();
+  };
   return (
     <div class="day">
       <h1>Today</h1>
       <FirstTestOffer content={content} store={store} today={today} />
       <FinalTestOffer content={content} store={store} today={today} isNext={!day.next} />
-      {day.next && <Ahead day={day} />}
-      {/* With the final test to do, it is not true that nothing is. */}
-      {!day.next && !(day.waitsForTest && day.parts.length === 0) && <Over day={day} />}
+      {day.next && !day.isOnTop ? (
+        <Ahead day={day} />
+      ) : (
+        // With only the final test to do, it is not true that nothing is.
+        !(day.waitsForTest && day.parts.length === 0) && <Over day={day} onTop={onTop} />
+      )}
       {content.sessions.length > 0 && (
         <p>
           <a class="button" href="#/sessions">
@@ -53,6 +63,10 @@ export function Today({ content, store }: DayProps) {
   );
 }
 
+const goOn = () => {
+  location.hash = '#/day';
+};
+
 function Ahead({ day }: { day: Day }) {
   const { done, left, secondsLeft } = totals(day);
   return (
@@ -63,13 +77,7 @@ function Ahead({ day }: { day: Day }) {
           : `${done} of ${done + left} done, ${aboutMinutes(secondsLeft)} left.`}
       </p>
       <Parts parts={day.parts} />
-      <button
-        type="button"
-        class="button main"
-        onClick={() => {
-          location.hash = '#/day';
-        }}
-      >
+      <button type="button" class="button main" onClick={goOn}>
         {done === 0 ? 'Start' : 'Go on'}
       </button>
     </>
@@ -103,8 +111,14 @@ const doneIn = ({ id, title, done }: DayPart): string => {
   return id === 'messy' ? 'a messy case' : title;
 };
 
+interface OverProps {
+  day: Day;
+  /** Goes on, if it is still the day on the screen. */
+  onTop: (go: () => void) => void;
+}
+
 /** Nothing is left: calm, and no word about other days. */
-function Over({ day }: { day: Day }) {
+function Over({ day, onTop }: OverProps) {
   const { done } = totals(day);
   return (
     <section>
@@ -113,9 +127,11 @@ function Over({ day }: { day: Day }) {
         <>
           <p>You did:</p>
           <ul>
-            {day.parts.map((part) => (
-              <li key={part.title}>{doneIn(part)}</li>
-            ))}
+            {day.parts
+              .filter((part) => part.done > 0)
+              .map((part) => (
+                <li key={part.title}>{doneIn(part)}</li>
+              ))}
           </ul>
         </>
       )}
@@ -124,6 +140,56 @@ function Over({ day }: { day: Day }) {
           ? 'You have done every episode. Reviews come back when it is their time.'
           : 'What comes next is here when you are.'}
       </p>
+      <OnTop day={day} onTop={onTop} />
     </section>
+  );
+}
+
+/** For a learner with time left: an offer of what comes next, or what they went on with. */
+function OnTop({ day: { day, parts, next, more }, onTop }: OverProps) {
+  if (next) {
+    return (
+      <>
+        <p>
+          You can go on {next.part === 'episode' ? `with ${titleOf(next)}` : 'where you left off'},{' '}
+          {aboutMinutes(totals({ parts }).secondsLeft)}.
+        </p>
+        <button
+          type="button"
+          class="button"
+          onClick={() => {
+            onTop(goOn);
+          }}
+        >
+          Go on
+        </button>
+      </>
+    );
+  }
+  if (!more) return null;
+  return (
+    <>
+      <p>
+        If you want to go on now, next is {titleOf(more)}, {aboutMinutes(more.seconds)}.
+      </p>
+      {more.part === 'session' ? (
+        <a class="button" href={`#/session/${more.session.number}`}>
+          To the AI session
+        </a>
+      ) : (
+        <button
+          type="button"
+          class="button"
+          onClick={() => {
+            onTop(() => {
+              changeMemo({ asked: { day, episode: more.episode.id } });
+              goOn();
+            });
+          }}
+        >
+          One more episode
+        </button>
+      )}
+    </>
   );
 }

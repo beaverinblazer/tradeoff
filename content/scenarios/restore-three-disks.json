@@ -1,0 +1,24 @@
+{
+  "id": "restore-three-disks",
+  "card": "shift",
+  "decision": 45,
+  "domain": "platform",
+  "text": "A team looks after the code of a bank. Every change can be brought back, and once a day a copy goes to an account that needs two people to open. It was made after an administrator’s password had been stolen.",
+  "option": "C",
+  "newFact": "The provider writes that from now on it keeps every disk on three machines, at no extra cost.",
+  "key": {
+    "answer": "same",
+    "why": "Three machines help when a disk breaks. But if somebody deletes the code, it is deleted on all three. The copy behind the two people was made for exactly that case, a stolen password, and nothing about it has changed. More copies of the live data are not a backup.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "cisa-ransomware",
+        "for": "Attackers try to delete or lock every backup they can reach, so one should be offline"
+      },
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      }
+    ]
+  }
+}

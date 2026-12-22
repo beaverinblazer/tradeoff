@@ -1,0 +1,39 @@
+{
+  "id": "test-restore-stock-list",
+  "card": "fork",
+  "decision": 45,
+  "domain": "logistics",
+  "text": "A store keeps goods for eighty companies. Its database knows on which of 40,000 shelves everything stands, and about 300 things a minute are moved. If the list were a day old, two hundred people would have to count shelves for four days, and no truck could leave. In May a program with a mistake moved everything to shelf 1, at noon. The backups are kept by a second person, whose account can do nothing else, and the first person’s account can’t open them.",
+  "reasons": [
+    {
+      "id": "day-of-counting",
+      "text": "Being even some hours behind would mean counting shelves for days"
+    },
+    {
+      "id": "eighty-owners",
+      "text": "The goods belong to eighty companies, so a copy must be kept away from the store"
+    },
+    {
+      "id": "list-can-be-made",
+      "text": "The list can be made again by counting, so last night’s is good enough"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "With 300 moves a minute, last night’s list is wrong by noon in more than a hundred thousand places. Only the minute before the mistake is any use. That one person could destroy the data and the backups together is already taken care of: there are two people, with separate accounts.",
+    "cost": "Every move must be kept until the next copy, with no gap. The moves made after the mistake must be entered again.",
+    "whatFlips": "If one account could delete the list and the backups, a copy beyond its reach would be needed too.",
+    "reason": "day-of-counting",
+    "decidedBy": [
+      "about 300 things a minute are moved",
+      "would have to count shelves for four days"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      }
+    ]
+  }
+}

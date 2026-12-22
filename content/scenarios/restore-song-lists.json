@@ -1,0 +1,56 @@
+{
+  "id": "restore-song-lists",
+  "card": "fork",
+  "decision": 45,
+  "domain": "community",
+  "text": "Nine hundred choirs keep their song lists in a small app: what they rehearse, and for which concert. Most of them change something once a week. Last spring a faulty version of the app emptied the table on a Tuesday afternoon, and there was no backup at all. “All of it again, from the papers in our cupboard?” wrote one choir. “That took us every Sunday for a month.” Two people look after the app in their evenings, on a small rented server.",
+  "reasons": [
+    {
+      "id": "typed-again",
+      "text": "What is new since yesterday can be typed in again in minutes"
+    },
+    {
+      "id": "middle-of-the-day",
+      "text": "The accident came in the middle of a day, so every minute must be covered"
+    },
+    {
+      "id": "two-in-the-evening",
+      "text": "Two tired people can easily destroy everything, the backup too"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Nobody should have to type every Sunday for a month again. But most choirs change something once a week, so on any one day only one in seven would lose anything, and not much. One copy a night is enough for that, and two people can look after it in their evenings. Covering every minute would mean more to run and to watch, and it would save the choirs some typing. If everything went at once, copy and all, the papers are still in the cupboard.",
+    "cost": "After an accident, some choirs type in what they changed that day.",
+    "whatFlips": "If the app also took payments for concert tickets, a lost day couldn’t be typed in again.",
+    "reason": "typed-again",
+    "decidedBy": [
+      "Most of them change something once a week",
+      "Two people look after the app in their evenings"
+    ],
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "A lost day hurts no choir, but losing everything once more would. The server is small and rented, and two people work on it when they are tired. If the nightly copy lies on the same server, one wrong evening takes both. A second copy somewhere else costs a few euros a month.",
+        "cost": "One more thing to set up and to test, for two people who have only their evenings.",
+        "whatFlips": "If the nightly copy already lay with another company, one more would add little.",
+        "reason": "two-in-the-evening",
+        "decidedBy": ["on a small rented server", "took us every Sunday for a month"]
+      }
+    ],
+    "runs": ["A", "C", "A"],
+    "contested": {
+      "why": "All agree that one copy a night is often enough. They split over the rare case in which the copy goes too. Some say the papers in the cupboard are the last way back. Others say that a month of Sundays for 900 choirs is worth one more cheap copy."
+    },
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      },
+      {
+        "source": "aws-what-to-back-up",
+        "for": "Choose the protection by what the data is worth, and by whether it can be made again"
+      }
+    ]
+  }
+}

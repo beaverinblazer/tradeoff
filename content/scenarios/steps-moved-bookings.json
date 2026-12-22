@@ -1,0 +1,38 @@
+{
+  "id": "steps-moved-bookings",
+  "card": "fork",
+  "decision": 73,
+  "domain": "assistant",
+  "text": "A company’s assistant changes hotel bookings when guests write that their plans have changed. It works out for itself what to do after each finding. The team has read the records of 4,000 cases. In 3,900 of them it read the message, found the booking, looked for a free room, changed the booking and wrote back. The other hundred ended with a person anyway. A case costs 30 cents and takes 40 seconds, and sometimes it looks for the same booking three times.",
+  "reasons": [
+    {
+      "id": "same-every-time",
+      "text": "The records show that the way is nearly always the same"
+    },
+    {
+      "id": "works-already",
+      "text": "It works in 3,900 of 4,000 cases, so there is nothing to change"
+    },
+    {
+      "id": "text-comes-in",
+      "text": "Guests write in their own words, so everything rests on understanding language"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The freedom to choose was needed as long as the way was unknown. The 4,000 records now show it: five things, one after the other. Code can do them in that order, and use a model to read the message and to write back. That is quicker and cheaper, and no booking is looked for three times.",
+    "cost": "If guests begin to ask for something else, a programmer has to write code for it.",
+    "whatFlips": "If the records showed forty different ways, there would be nothing to write down.",
+    "reason": "same-every-time",
+    "decidedBy": [
+      "In 3,900 of them it read the message, found the booking, looked for a free room, changed the booking and wrote back"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      }
+    ]
+  }
+}

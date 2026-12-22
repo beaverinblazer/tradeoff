@@ -1,0 +1,64 @@
+{
+  "decision": 6,
+  "setting": "The page that lists a city’s restaurants. It is slow because of what it reads from the main database.",
+  "steps": [
+    {
+      "change": "You look at the query plan. One query reads the whole table, every time.",
+      "best": "E",
+      "why": "The database does far too much work for one answer. An index takes it straight to the right rows, and nothing new has to be bought or looked after. Every other choice would only hide the slow query or repeat it somewhere else.",
+      "youPay": "A little more work on every write."
+    },
+    {
+      "change": "Every query is quick now. But at lunch the same few lists are read thousands of times a second. A minute old is fine.",
+      "best": "A",
+      "why": "No single read is slow any more. There are just far too many of the same one. Read each list once a minute, hand out the copy to everybody else, and the database hardly notices lunch.",
+      "youPay": "Lists that are up to a minute old, and one slow read each time a copy runs out."
+    },
+    {
+      "change": "A restaurant that closes for the evening must be gone on the very next read, and that read must be fast too. All such changes go through one of our services.",
+      "best": "B",
+      "why": "A copy that runs out after a minute is a minute late. Since every change goes through one service, that service can put the new list into the copy while it saves it. If one slow read after a change were fine, it could also just delete the copy.",
+      "youPay": "Every change is written twice, also for lists that nobody opens."
+    },
+    {
+      "change": "The page now also shows each restaurant’s average delivery time this month, added up from millions of rows. An hour old is fine.",
+      "best": "D",
+      "why": "An average needs all of its rows, so an index can’t save the work. And kept copies would still be made from millions of rows, each time while somebody waits. Do the sum once an hour, save the result, and the page reads one small number.",
+      "youPay": "A number as old as its last refresh, and the work of refreshing it."
+    },
+    {
+      "change": "People can now filter the page, and hardly any two of them do it the same way. Some seconds old is now fine for all of it.",
+      "best": "C",
+      "why": "A kept answer helps only if somebody asks the same thing again, and here hardly anybody does. The questions are all quick, but there are too many for one database. So let copies of the database answer some of them.",
+      "youPay": "Whole copies to pay for, each a little behind."
+    },
+    {
+      "change": "Among the filters is a new one, “open after midnight”. For it, the database reads the whole table.",
+      "best": "E",
+      "why": "It is the first step again. On each copy, too, this one query reads everything, so more copies would only do the same useless work in more places. One more index, and it is a query like the others.",
+      "youPay": "One more index to keep up on every write."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-explain",
+      "for": "Seeing that a query reads the whole table"
+    },
+    {
+      "source": "postgres-indexes",
+      "for": "What an index saves, and what it adds to every change"
+    },
+    {
+      "source": "aws-caching-strategies",
+      "for": "A copy that expires, and a copy updated with every write"
+    },
+    {
+      "source": "azure-materialized-view",
+      "for": "Results prepared beforehand, for questions of a known form"
+    },
+    {
+      "source": "aws-read-replicas",
+      "for": "Copies of the database for a large number of reads"
+    }
+  ]
+}

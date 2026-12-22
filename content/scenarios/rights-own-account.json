@@ -1,0 +1,32 @@
+{
+  "id": "rights-own-account",
+  "card": "note",
+  "note": "agent-tools-and-rights",
+  "domain": "documents",
+  "text": "In a program for shared documents, an assistant answers questions about them. It has an account of its own that can read every document of the firm. Somebody in the warehouse asks: “What do our directors earn?”",
+  "choices": [
+    {
+      "id": "askers-rights",
+      "text": "It should search with the rights of the person who asks"
+    },
+    {
+      "id": "train-it-better",
+      "text": "It should learn which questions are improper"
+    },
+    {
+      "id": "no-salaries",
+      "text": "The document with the salaries should be taken out of the program"
+    }
+  ],
+  "key": {
+    "answer": "askers-rights",
+    "why": "The program knows very well who may open which document. But it is asked by the assistant’s account, and that one may open all of them. If the question comes with the asker’s own rights, the old rules hold, for salaries and for everything else that nobody has thought of.",
+    "runs": ["askers-rights", "askers-rights", "askers-rights"],
+    "sources": [
+      {
+        "source": "owasp-excessive-agency",
+        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+      }
+    ]
+  }
+}

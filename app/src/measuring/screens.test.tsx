@@ -337,6 +337,19 @@ describe('the final test', () => {
     ]);
   });
 
+  it('stands before the last unit also for a learner who asks for one more episode', async () => {
+    const kept = content.scenarios.filter(({ id }) => QUESTIONS.includes(id));
+    await seed(course(BEFORE_LAST, new Date(2026, 11, 1, 8)));
+    await open('#/today', { ...content, scenarios: kept, sessions: [] });
+    expect(page()).toContain('That’s it for today');
+    expect(screen.queryByRole('button', { name: 'One more episode' })).toBeNull();
+    await goTo('#/test/final');
+    answers(QUESTIONS.length);
+    await goTo('#/today');
+    expect(page()).toContain('next is Episode 3.1');
+    expect(screen.getByRole('button', { name: 'One more episode' })).toBeTruthy();
+  });
+
   it('left halfway, it keeps the answers, and the last unit stays closed', async () => {
     localStorage.setItem('tradeoff-sessions', JSON.stringify({ putOff: { 1: '2026-12-01' } }));
     await seed(course());

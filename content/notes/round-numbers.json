@@ -1,0 +1,13 @@
+{
+  "id": "round-numbers",
+  "area": "scale-and-choosing",
+  "title": "Estimating with round numbers",
+  "text": "You don’t need exact numbers to judge a design. You need to know if it is 10, 1,000 or 100,000. A day has 86,400 seconds, so call it 100,000: a million requests a day are about ten a second.\nThat is the average, and people don’t come evenly. So ask how much busier the busiest minute is. Storage works the same way: number of things, times size, times days. If the result is ten times too much for the design, you can stop there.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "sre-large-system-design",
+      "for": "Rough, reasonable numbers are enough to turn a drawing into machines, and to rule designs out"
+    }
+  ]
+}

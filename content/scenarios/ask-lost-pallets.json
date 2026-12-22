@@ -1,0 +1,36 @@
+{
+  "id": "ask-lost-pallets",
+  "card": "note",
+  "note": "ask-before-drawing",
+  "domain": "logistics",
+  "text": "A warehouse asks for a system that “never loses a pallet”. You ask what a really bad day looks like. A truck that can’t leave, they say: €40 for each minute at the gate. And a pallet that can’t be found? It turns up by the next morning.",
+  "choices": [
+    {
+      "id": "gate-first",
+      "text": "What may never stop is the gate, and that comes first in the design"
+    },
+    {
+      "id": "pallets-first",
+      "text": "Knowing where each pallet is comes first, for that is what they asked for"
+    },
+    {
+      "id": "both-equal",
+      "text": "Both are equally important, because both were named"
+    }
+  ],
+  "key": {
+    "answer": "gate-first",
+    "why": "What people ask for first is not always what hurts most. The question about a bad day found it: the waiting truck costs money by the minute, and the lost pallet costs a night of patience.",
+    "runs": ["gate-first", "gate-first", "gate-first"],
+    "sources": [
+      {
+        "source": "azure-reliability-principles",
+        "for": "Agree on the important flows, the targets and the expected load, and let the design follow from them"
+      },
+      {
+        "source": "sre-service-levels",
+        "for": "Start from what users care about, not from what is easy to measure"
+      }
+    ]
+  }
+}

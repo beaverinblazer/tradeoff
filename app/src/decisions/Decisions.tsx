@@ -118,7 +118,7 @@ export function Decisions({
   ...props
 }: Pick<DecisionsProps, 'content' | 'detail'> & { store: ProgressStore }) {
   const { ready, history } = useProgress(store);
-  const today = useToday();
+  const [today] = useToday();
   return (
     <div class="decisions">
       {ready ? (

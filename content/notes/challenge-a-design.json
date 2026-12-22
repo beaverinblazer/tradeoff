@@ -1,0 +1,17 @@
+{
+  "id": "challenge-a-design",
+  "area": "scale-and-choosing",
+  "title": "Challenging a design, and writing down why",
+  "text": "Every design stands on some assumptions. Look for the one that would ruin it if it were wrong, and ask how you could find out this week. You are looking for risks, not for a perfect forecast.\nLeave the design with the people who made it: you bring the question, they find the answer. Then write down what was decided, what was turned down and why. When a decision changes, write a new record and leave the old one as it was.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "atam",
+      "for": "A review looks for risks early, and does not try to predict everything exactly"
+    },
+    {
+      "source": "azure-decision-record",
+      "for": "Record the context, the options and the reason, and add a new record when a decision changes"
+    }
+  ]
+}

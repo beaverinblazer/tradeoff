@@ -1,0 +1,32 @@
+{
+  "id": "simple-map-company",
+  "card": "note",
+  "note": "simple-and-easy-to-change",
+  "domain": "stays",
+  "text": "A site for holiday homes shows maps from an outside company. Search, booking and the letters to guests each speak to that company directly, in its own terms. In May it asks for three times as much money. A competitor would be cheaper.",
+  "choices": [
+    {
+      "id": "leaving-is-hard",
+      "text": "Going to the competitor is a large job, because so many parts know who draws the maps"
+    },
+    {
+      "id": "maps-are-dear",
+      "text": "Good maps are expensive, and no design can change that"
+    },
+    {
+      "id": "draw-our-own",
+      "text": "The site should have drawn its own maps from the start"
+    }
+  ],
+  "key": {
+    "answer": "leaving-is-hard",
+    "why": "Buying maps was a good choice, and it still is. But three parts were built around one seller, so changing the seller means changing all three. If only one small part knew the company, May would be a week of work. Whoever can leave can also haggle.",
+    "runs": ["leaving-is-hard", "leaving-is-hard", "leaving-is-hard"],
+    "sources": [
+      {
+        "source": "sre-simplicity",
+        "for": "Difficulty that belongs to the problem and difficulty we add, small releases, and code as a liability"
+      }
+    ]
+  }
+}

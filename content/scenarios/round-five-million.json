@@ -1,0 +1,32 @@
+{
+  "id": "round-five-million",
+  "card": "note",
+  "note": "round-numbers",
+  "domain": "community",
+  "text": "An app for clubs gets 5 million requests a day. Its one server can take 500 a second. “Five million!” says somebody. “It must be full.”",
+  "choices": [
+    {
+      "id": "mostly-idle",
+      "text": "On average the server is about a tenth full, and the busiest minute is the next question"
+    },
+    {
+      "id": "far-too-much",
+      "text": "Millions a day are more than one server can ever take"
+    },
+    {
+      "id": "just-full",
+      "text": "The server is just about full, so the next member is one too many"
+    }
+  ],
+  "key": {
+    "answer": "mostly-idle",
+    "why": "5 million divided by 100,000 seconds is 50 a second, a tenth of 500. Large numbers for a whole day often turn out small by the second. Now ask about the peak: at ten times the average, the server really would be full.",
+    "runs": ["mostly-idle", "mostly-idle", "mostly-idle"],
+    "sources": [
+      {
+        "source": "sre-large-system-design",
+        "for": "Rough, reasonable numbers are enough to turn a drawing into machines, and to rule designs out"
+      }
+    ]
+  }
+}

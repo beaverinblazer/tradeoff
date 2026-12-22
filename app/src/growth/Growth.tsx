@@ -139,7 +139,7 @@ export function GrowthView({ content, history, today }: GrowthProps) {
 
 export function Growth({ store, content }: { store: ProgressStore; content: Content }) {
   const { ready, history } = useProgress(store);
-  const today = useToday();
+  const [today] = useToday();
   return (
     <div class="growth">
       <h1>Progress</h1>

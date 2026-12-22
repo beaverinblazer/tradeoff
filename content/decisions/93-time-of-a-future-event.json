@@ -1,0 +1,100 @@
+{
+  "number": 93,
+  "unit": 20,
+  "area": "storing-data",
+  "question": "What do we store for the time of a future event?",
+  "options": [
+    {
+      "id": "A",
+      "name": "The exact moment (UTC)",
+      "winsWhen": "The moment is the same for everyone: a live broadcast, or a job that a machine starts.",
+      "costs": "It must be turned into local time for everybody who reads it.",
+      "givenAwayBy": ["UTC", "exact moment", "timestamp", "GMT"]
+    },
+    {
+      "id": "B",
+      "name": "The local time plus the name of its time zone",
+      "winsWhen": "People turn up by the clock on the wall there: an appointment or a class.",
+      "costs": "The exact moment has to be worked out late, with the rules that hold then.",
+      "givenAwayBy": ["time zone name", "zone name", "named time zone", "IANA", "local time"]
+    },
+    {
+      "id": "C",
+      "name": "A plain date or time, with no zone",
+      "winsWhen": "It means the same reading of the clock wherever you are: a birthday or a public holiday.",
+      "costs": "It can’t be put in order with exact moments, or start anything by itself.",
+      "givenAwayBy": ["plain date", "plain time", "floating time", "no zone", "without a zone"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "If a country changes its clock rules",
+      "values": {
+        "A": "The time on the wall moves",
+        "B": "The time on the wall stays",
+        "C": "Nothing changes"
+      }
+    },
+    {
+      "name": "Can a machine start by it?",
+      "values": {
+        "A": "Yes, directly",
+        "B": "Yes, once the moment is worked out",
+        "C": "No, it needs a place first"
+      }
+    },
+    {
+      "name": "Putting events in order",
+      "values": {
+        "A": "Easy",
+        "B": "Work out the moments first",
+        "C": "Only against other plain dates"
+      }
+    },
+    {
+      "name": "What a person reads",
+      "values": {
+        "A": "Must be translated",
+        "B": "Is what was agreed",
+        "C": "Is what was agreed"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Is it tied to one place, or is it the same moment everywhere?",
+    "What should happen if that place changes its clock rules before the day?",
+    "Do people act on it, or a machine?"
+  ],
+  "whatFlips": [
+    "If people come to a place at that time, an exact moment becomes a local time with its zone.",
+    "If a machine must start at one moment for everybody, a local time becomes the exact moment.",
+    "If it should hold wherever the person is, the zone goes."
+  ],
+  "keepInMind": [
+    "“+02:00” is not a time zone. It says how far the clock was from UTC on one day, and not what it will be next March.",
+    "Times that lie in the past are easier: there, the exact moment is nearly always enough."
+  ],
+  "lens": {
+    "questions": [
+      "If the government gives up summer time, should this move?",
+      "Who acts on this time, and where are they?",
+      "Which zone is meant, and where is that written?"
+    ],
+    "warningSigns": [
+      "One rule for every time in the system: “always UTC”.",
+      "An offset is stored and called a time zone.",
+      "A birthday that falls on the day before for some users."
+    ],
+    "strongAnswer": "“The class is at 18:00 in Lisbon, whatever happens to the clocks. So we store 18:00 and Europe/Lisbon, and work out the exact moment for the reminder shortly before.”"
+  },
+  "sources": [
+    {
+      "source": "w3c-time-zones",
+      "for": "A future event needs its zone and not only an offset, because zone rules can change; and when a time needs no zone"
+    },
+    {
+      "source": "rfc-5545",
+      "for": "The three forms: without a zone, in UTC, and local time with a zone"
+    }
+  ]
+}

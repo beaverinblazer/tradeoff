@@ -1,0 +1,37 @@
+{
+  "id": "steps-old-programs",
+  "card": "price",
+  "decision": 73,
+  "domain": "platform",
+  "text": "A company has 900 old programs that must move to a new version of a library. An agent works on them, one after another. It reads, changes, builds, tests and tries again, and it decides for itself how. A program counts as done when all of its tests pass.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "way-and-bill",
+      "text": "Knowing beforehand how a run will go and what it will cost"
+    },
+    {
+      "id": "strange-programs",
+      "text": "Coping with programs that nobody has described"
+    },
+    {
+      "id": "proof-at-the-end",
+      "text": "Seeing afterwards if a program works"
+    },
+    {
+      "id": "work-without-people",
+      "text": "Getting on with it while nobody is watching"
+    }
+  ],
+  "key": {
+    "answer": "way-and-bill",
+    "why": "Odd programs are its strength, the tests show if the result is right, and it can work at night. What can’t be said any more is what program 412 will need: three minutes or four hours, and with which changes on the way. So give each run a limit, for time and for money, and stop it there.",
+    "runs": ["way-and-bill", "way-and-bill", "way-and-bill"],
+    "sources": [
+      {
+        "source": "anthropic-effective-agents",
+        "for": "Fixed paths for well-defined tasks, agents where the steps can’t be predicted, and the simplest solution first"
+      }
+    ]
+  }
+}

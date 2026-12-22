@@ -1,0 +1,7 @@
+{
+  "id": "postgres-continuous-archiving",
+  "title": "PostgreSQL: Continuous archiving and point-in-time recovery",
+  "url": "https://www.postgresql.org/docs/current/continuous-archiving.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

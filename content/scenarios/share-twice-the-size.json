@@ -1,0 +1,32 @@
+{
+  "id": "share-twice-the-size",
+  "card": "note",
+  "note": "how-machines-share",
+  "domain": "payments",
+  "text": "A database runs on one computer with 32 processors and is nearly full. The largest model for sale has 64. It costs four times as much, and nothing in the program would have to change.",
+  "choices": [
+    {
+      "id": "easy-but-last",
+      "text": "It is the simplest next step, and there is none after it"
+    },
+    {
+      "id": "small-ones-same",
+      "text": "A few small computers would do the same, also without a change"
+    },
+    {
+      "id": "never-worth-it",
+      "text": "Four times the price for twice the size is never worth it"
+    }
+  ],
+  "key": {
+    "answer": "easy-but-last",
+    "why": "One large computer is simple, because every processor sees the same memory. That simplicity is worth money. Small computers would be cheaper, but then the data must be divided and the program must know how. The large one buys time, and this time it is the last.",
+    "runs": ["easy-but-last", "easy-but-last", "easy-but-last"],
+    "sources": [
+      {
+        "source": "shared-nothing",
+        "for": "Three ways to build a system from many processors, and what each is good and bad at"
+      }
+    ]
+  }
+}

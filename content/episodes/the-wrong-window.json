@@ -1,0 +1,43 @@
+{
+  "id": "the-wrong-window",
+  "unit": 8,
+  "place": 6,
+  "title": "The wrong window",
+  "story": "It is 23:00. Somebody who has been awake since five wants to empty one last table in the test system, and then go to bed. It was the other window.\n\nIn Lisbon, where people eat late, 1,400 restaurants have nothing on the menu any more. “No problem,” says Marek, “we have backups.” Everybody looks at Liis, who set them up two years ago. “We do,” says Liis slowly. “I think.”",
+  "diagram": {
+    "id": "road-to-live",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "GitLab, January 2017. Late in the evening an engineer deletes the files of the live database, meaning to clean up another server. The company makes daily backups, takes snapshots of whole disks and has a second database that follows the first. And yet its site is down for about 18 hours, and about six hours of changes are lost. Why?",
+    "choices": [
+      {
+        "id": "nobody-tested",
+        "text": "The daily backups had been failing for some time, and nobody had the job of testing them"
+      },
+      {
+        "id": "good-but-slow",
+        "text": "The backups were good, but bringing them back took 18 hours"
+      },
+      {
+        "id": "copied-everywhere",
+        "text": "The second database repeated the deletion, and the backups were made from it"
+      },
+      {
+        "id": "same-server",
+        "text": "The daily backups lay on the same server, and were deleted with the files"
+      }
+    ],
+    "key": {
+      "answer": "nobody-tested",
+      "why": "The daily backup used a version of a program that didn’t match the database, so it had been stopping with an error. The emails that should have said so were rejected. So there was no good daily backup to bring back, neither quickly nor slowly. The second database had just been emptied, because it had fallen behind. What saved the company was a snapshot that somebody had made by hand about six hours earlier, for another purpose. The users’ code was safe; comments, issues and new accounts from those hours were not. Each kind of backup looked fine on its own. What was missing was a person whose job it was to try them out."
+    },
+    "postmortem": "gitlab-2017"
+  },
+  "ladder": {
+    "decision": 45,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["breaking-it-on-purpose"]
+}

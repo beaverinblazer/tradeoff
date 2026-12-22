@@ -1,0 +1,43 @@
+{
+  "id": "scale-loading-bays",
+  "card": "fork",
+  "decision": 1,
+  "domain": "logistics",
+  "text": "A company stores goods for sixty shops. Trucks book their loading bay in its system, about 900 a day. For two years that number has risen by a quarter every three months. The system can take about 1,300. The last time the team replaced it, that took eight months. The two largest shops bring a third of the trucks. Their contracts end in spring, and nobody knows if they will stay.",
+  "reasons": [
+    {
+      "id": "growth-outweighs",
+      "text": "The growth soon makes up for the two shops, and a new design is slow to build"
+    },
+    {
+      "id": "two-may-leave",
+      "text": "A third of the trucks may be gone in spring, so nobody can say yet what to build for"
+    },
+    {
+      "id": "sixty-are-known",
+      "text": "All sixty shops are known, so the largest size they can ever need can be worked out"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "If the two shops stay, the system is full in five months. If they leave, a third of the trucks is gone, but at a quarter more every three months it is back after half a year, and the system is full in about ten. So their answer changes when it is full, not whether. A new design takes eight months, which is too long to wait and see. Ten times today lasts for two and a half years or more.",
+    "cost": "If the two shops leave, much of the new room stands empty for half a year longer. And one day the system must be replaced all the same.",
+    "whatFlips": "If the two shops brought nearly all of the trucks, or a new design took two weeks, their answer in spring would be worth waiting for.",
+    "reason": "growth-outweighs",
+    "decidedBy": [
+      "For two years that number has risen by a quarter every three months",
+      "that took eight months"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "dean-wsdm-2009",
+        "for": "Design for about ten times, and plan a rewrite before about a hundred times"
+      },
+      {
+        "source": "azure-performance-principles",
+        "for": "Plan capacity from what was measured and what can be forecast"
+      }
+    ]
+  }
+}

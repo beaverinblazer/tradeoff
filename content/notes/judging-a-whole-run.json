@@ -1,0 +1,14 @@
+{
+  "id": "judging-a-whole-run",
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "title": "Judging a whole run: the result, and the way there",
+  "text": "An agent says at the end: “Done, your table is booked.” That is a sentence and not a booking. Look into the booking system to see if the table is really there.\nJudge the result first. The way there may surprise you and still be good, so don’t mark a run as wrong only because it took another path. But some things may never happen on the way, whatever the result: check for those too. And run each task several times. What worked once may work only every second time.",
+  "decisions": [73],
+  "sources": [
+    {
+      "source": "anthropic-agent-evals",
+      "for": "Look at the result in the real system, not at what the agent says; judge the result before the path; run each task several times; read the records"
+    }
+  ]
+}

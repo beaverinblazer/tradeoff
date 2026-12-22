@@ -1,0 +1,32 @@
+{
+  "id": "round-ten-o-clock",
+  "card": "note",
+  "note": "round-numbers",
+  "domain": "events",
+  "text": "A ticket seller gets 86,000 orders on a Friday. Half of them arrive in the ten minutes after ten in the morning.",
+  "choices": [
+    {
+      "id": "about-seventy",
+      "text": "The system must carry about 70 a second"
+    },
+    {
+      "id": "about-one",
+      "text": "The system must carry about 1 a second"
+    },
+    {
+      "id": "about-seven",
+      "text": "The system must carry about 7 a second"
+    }
+  ],
+  "key": {
+    "answer": "about-seventy",
+    "why": "43,000 orders in 600 seconds are about 70 a second. Spread over the whole day it would be 1. The average is right, and it is useless here: nobody ever meets the average buyer at the average hour.",
+    "runs": ["about-seventy", "about-seventy", "about-seventy"],
+    "sources": [
+      {
+        "source": "sre-large-system-design",
+        "for": "Rough, reasonable numbers are enough to turn a drawing into machines, and to rule designs out"
+      }
+    ]
+  }
+}

@@ -1,0 +1,169 @@
+{
+  "units": [
+    {
+      "number": 1,
+      "title": "Scale and choosing",
+      "kind": "normal"
+    },
+    {
+      "number": 2,
+      "title": "APIs",
+      "kind": "normal"
+    },
+    {
+      "number": 3,
+      "title": "Traffic and caching",
+      "kind": "normal"
+    },
+    {
+      "number": 4,
+      "title": "Storing data",
+      "kind": "normal"
+    },
+    {
+      "number": 5,
+      "title": "Services and messages",
+      "kind": "normal"
+    },
+    {
+      "number": 6,
+      "title": "Who may do what",
+      "kind": "normal"
+    },
+    {
+      "number": 7,
+      "title": "When things are slow or full",
+      "kind": "normal"
+    },
+    {
+      "number": 8,
+      "title": "Running and changing it",
+      "kind": "normal"
+    },
+    {
+      "number": 9,
+      "title": "Doing it exactly right",
+      "kind": "normal"
+    },
+    {
+      "number": 10,
+      "title": "Apps and real time",
+      "kind": "normal"
+    },
+    {
+      "number": 11,
+      "title": "Search, feeds and places",
+      "kind": "normal"
+    },
+    {
+      "number": 12,
+      "title": "Copies of the data",
+      "kind": "normal"
+    },
+    {
+      "number": 13,
+      "title": "Splitting the data",
+      "kind": "normal"
+    },
+    {
+      "number": 14,
+      "title": "Surviving, and what it costs",
+      "kind": "normal"
+    },
+    {
+      "number": 15,
+      "title": "Data that flows",
+      "kind": "normal"
+    },
+    {
+      "number": 16,
+      "title": "Personal data",
+      "kind": "normal"
+    },
+    {
+      "number": 17,
+      "title": "AI features",
+      "kind": "normal"
+    },
+    {
+      "number": 18,
+      "title": "AI agents",
+      "kind": "normal"
+    },
+    {
+      "number": 19,
+      "title": "Capstone",
+      "kind": "capstone"
+    },
+    {
+      "number": 20,
+      "title": "Closing unit",
+      "kind": "closing"
+    }
+  ],
+  "domains": [
+    {
+      "id": "payments",
+      "name": "Payments"
+    },
+    {
+      "id": "events",
+      "name": "Event tickets"
+    },
+    {
+      "id": "stays",
+      "name": "Holiday stays"
+    },
+    {
+      "id": "community",
+      "name": "Clubs and hobbies"
+    },
+    {
+      "id": "video",
+      "name": "Video"
+    },
+    {
+      "id": "documents",
+      "name": "Team documents"
+    },
+    {
+      "id": "platform",
+      "name": "Developer platform"
+    },
+    {
+      "id": "energy",
+      "name": "Energy meters and chargers"
+    },
+    {
+      "id": "logistics",
+      "name": "Warehouses and freight"
+    },
+    {
+      "id": "clinics",
+      "name": "Clinics"
+    },
+    {
+      "id": "public",
+      "name": "Public services"
+    },
+    {
+      "id": "assistant",
+      "name": "AI assistant"
+    }
+  ],
+  "tests": {
+    "weekZero": [
+      "test-scale-lesson-videos",
+      "test-reads-charger-prices",
+      "test-restore-stock-list",
+      "test-steps-hospital-letters",
+      "test-acts-ending-contracts",
+      "test-time-check-ups",
+      "test-code-tariffs",
+      "test-delete-folders",
+      "test-share-door-code",
+      "test-stand-in-bank"
+    ],
+    "final": []
+  }
+}

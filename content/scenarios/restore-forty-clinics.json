@@ -1,0 +1,39 @@
+{
+  "id": "restore-forty-clinics",
+  "card": "fork",
+  "decision": 45,
+  "domain": "clinics",
+  "text": "Forty clinics keep their patients’ records in one system. Its backups can bring back any minute of the last two weeks, and last month somebody tried it: it took two hours. The database, the backups and the network are all looked after with the same administrator’s password. In autumn, criminals got into a hospital in the next town and locked everything they could open. The clinics have no money for more than one improvement this year.",
+  "reasons": [
+    {
+      "id": "one-password",
+      "text": "Whoever has that one password can take the backups away too"
+    },
+    {
+      "id": "two-hours",
+      "text": "Two hours are too long for forty clinics without records"
+    },
+    {
+      "id": "two-weeks",
+      "text": "Two weeks are too short, for some mistakes are noticed later"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Against mistakes, these clinics are well prepared, and they have even tried it out. But all of it hangs on one password. Criminals look for the backups first, for without them people pay. So the one improvement is a copy which that password can’t touch.",
+    "cost": "One more copy to pay for and to test. Bringing back forty clinics from it takes longer than two hours.",
+    "whatFlips": "If the backups already lay with another company, under other passwords, a quicker way back would be worth more.",
+    "reason": "one-password",
+    "decidedBy": [
+      "all looked after with the same administrator’s password",
+      "locked everything they could open"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "cisa-ransomware",
+        "for": "Attackers try to delete or lock every backup they can reach, so one should be offline"
+      }
+    ]
+  }
+}

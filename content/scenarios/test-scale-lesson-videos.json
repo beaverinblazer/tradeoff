@@ -1,0 +1,43 @@
+{
+  "id": "test-scale-lesson-videos",
+  "card": "fork",
+  "decision": 1,
+  "domain": "video",
+  "text": "On a video site for teachers, 4,000 lessons were added in the first year, 9,000 in the second and 21,000 in the third. The part that makes smaller versions of each video is full on Sunday evenings. When the team last replaced it, that took five months. A ministry is “interested” in using the site for every school in the country, which would mean sixty times as many videos.",
+  "reasons": [
+    {
+      "id": "measured-and-slow",
+      "text": "The number has more than doubled each year, and a new design takes months"
+    },
+    {
+      "id": "every-school",
+      "text": "The number of schools is known, so the largest size the site can ever reach is known too"
+    },
+    {
+      "id": "sundays-only",
+      "text": "It is full on one evening a week, so nothing has to change yet"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Three years of numbers show the growth, and five months of work mean that it can’t wait for the last moment. Room for about ten times lasts for more than two years. The ministry has only said that it is interested, and there is no size or date to build for.",
+    "cost": "Machines and work for videos that will come only next year, and another redesign after that.",
+    "whatFlips": "A signed contract with the ministry, with a starting date.",
+    "reason": "measured-and-slow",
+    "decidedBy": [
+      "4,000 lessons were added in the first year, 9,000 in the second and 21,000 in the third",
+      "that took five months"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "dean-wsdm-2009",
+        "for": "Design for about ten times, and plan a rewrite before about a hundred times"
+      },
+      {
+        "source": "azure-performance-principles",
+        "for": "Plan capacity from what was measured and what can be forecast"
+      }
+    ]
+  }
+}

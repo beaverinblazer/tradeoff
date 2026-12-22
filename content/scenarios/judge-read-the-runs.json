@@ -1,0 +1,32 @@
+{
+  "id": "judge-read-the-runs",
+  "card": "note",
+  "note": "judging-a-whole-run",
+  "domain": "assistant",
+  "text": "A new version of an assistant solves 40% of the test cases. The old one solved 70%. Somebody wants to go back to the old one at once. Nobody has read a single one of the failed runs.",
+  "choices": [
+    {
+      "id": "read-some-first",
+      "text": "Look at ten of them first, for the mistake may be on our side"
+    },
+    {
+      "id": "go-back-now",
+      "text": "Go back now, because the numbers are clear"
+    },
+    {
+      "id": "more-cases",
+      "text": "Add a thousand cases, so that the number becomes more exact"
+    }
+  ],
+  "key": {
+    "answer": "read-some-first",
+    "why": "A number says that something is different, not what. Perhaps the new version really is worse. Perhaps it writes “€20.00” where the test expects “20 euros”. Ten runs take half an hour to read, and then you know which.",
+    "runs": ["read-some-first", "read-some-first", "read-some-first"],
+    "sources": [
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Look at the result in the real system, not at what the agent says; judge the result before the path; run each task several times; read the records"
+      }
+    ]
+  }
+}

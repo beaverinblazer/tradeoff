@@ -1,0 +1,32 @@
+{
+  "id": "challenge-old-record",
+  "card": "note",
+  "note": "challenge-a-design",
+  "domain": "documents",
+  "text": "Two years ago a team decided to keep all texts in one database, and wrote down why. Now there are fifty times as many, and the team has decided on something else. The old record is no longer right.",
+  "choices": [
+    {
+      "id": "add-a-new-one",
+      "text": "Write a new record with today’s reasons, and leave the old record alone"
+    },
+    {
+      "id": "correct-it",
+      "text": "Correct the old record, so that nobody finds two answers to the same question"
+    },
+    {
+      "id": "throw-it-out",
+      "text": "Take the old record out, for it can only confuse people"
+    }
+  ],
+  "key": {
+    "answer": "add-a-new-one",
+    "why": "The old record was right when it was written, and it still tells you something: which facts led to that choice. If you overwrite it, nobody can see any more what changed.",
+    "runs": ["add-a-new-one", "add-a-new-one", "add-a-new-one"],
+    "sources": [
+      {
+        "source": "azure-decision-record",
+        "for": "Record the context, the options and the reason, and add a new record when a decision changes"
+      }
+    ]
+  }
+}

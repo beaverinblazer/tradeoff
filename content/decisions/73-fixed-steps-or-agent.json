@@ -1,0 +1,133 @@
+{
+  "number": 73,
+  "unit": 18,
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "question": "Do we fix the steps, or let the model choose them?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One call to a model",
+      "winsWhen": "One good prompt, perhaps with facts looked up beforehand, does the job.",
+      "costs": "One try. If the answer needs a second look or another source, nobody takes it.",
+      "givenAwayBy": [
+        "one call",
+        "single call",
+        "one prompt",
+        "single prompt",
+        "one question to a model"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Fixed steps in code, with a model inside some of them (a workflow)",
+      "winsWhen": "The steps are known, and each must be checked, repeated or explained, even if one of them needs judgement.",
+      "costs": "Every new kind of case needs new code.",
+      "givenAwayBy": [
+        "fixed steps",
+        "workflow",
+        "pipeline",
+        "state machine",
+        "hard-coded steps",
+        "prompt chain"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "An agent that picks its next step until it is done",
+      "winsWhen": "Nobody can know the steps or their number, the result can be checked, and risky steps can be undone or need approval.",
+      "costs": "More time and money, a different path each time, and mistakes that can build on each other.",
+      "givenAwayBy": [
+        "agent",
+        "agentic",
+        "autonomous",
+        "picks its next step",
+        "chooses its next step",
+        "decides its next step"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who decides the next step",
+      "values": {
+        "A": "There is only one",
+        "B": "Your code",
+        "C": "The model, after each result"
+      }
+    },
+    {
+      "name": "What a run costs",
+      "values": {
+        "A": "Little, and always about the same",
+        "B": "A known sum",
+        "C": "Differs, sometimes a lot"
+      }
+    },
+    {
+      "name": "Can you show afterwards why?",
+      "values": {
+        "A": "Only what went in and what came out",
+        "B": "Yes, step by step",
+        "C": "Only by reading the whole run"
+      }
+    },
+    {
+      "name": "A case nobody thought of",
+      "values": {
+        "A": "A poor answer",
+        "B": "It stops, or goes to a person",
+        "C": "It may find a way"
+      }
+    },
+    {
+      "name": "How to test it",
+      "values": {
+        "A": "Examples with good answers",
+        "B": "Each step by itself",
+        "C": "Whole runs, each of them several times"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Can you write the steps down before you start?",
+    "Can somebody check the result, and how quickly?",
+    "What a wrong step does, and if it can be undone.",
+    "How much one run may cost, and how long it may take."
+  ],
+  "whatFlips": [
+    "If the records show the same path every time, an agent becomes fixed steps.",
+    "If new exceptions need new code every week, fixed steps may become an agent.",
+    "If a step can’t be undone and nobody approves it, an agent goes back to fixed steps."
+  ],
+  "keepInMind": [
+    "Start with the simplest thing that works, and add steps or freedom only when that has been measured to help.",
+    "A step that needs judgement is no reason for an agent. Fixed steps can have a model in one of them.",
+    "Keep the record of each run. It shows if the path is really different every time."
+  ],
+  "lens": {
+    "questions": [
+      "Can you write the steps on the board now?",
+      "How does anybody see that the result is right?",
+      "What did the last twenty runs do, step by step?",
+      "Which step can’t be taken back?"
+    ],
+    "warningSigns": [
+      "“It finds its own way”, for a task with four known steps.",
+      "Nobody has read the record of a single run.",
+      "The number of rounds, or the cost of a run, has no upper limit.",
+      "One call would do, but nobody has tried it."
+    ],
+    "strongAnswer": "“We read 200 old cases, and 190 went through the same five steps. So the code does the five steps, and a model writes the letter in the fourth. The other ten go to a person. If they become a hundred, we think again.”"
+  },
+  "sources": [
+    {
+      "source": "anthropic-effective-agents",
+      "for": "Begin with the simplest solution; fixed paths suit well-defined tasks, and agents suit open problems whose number of steps can’t be predicted"
+    },
+    {
+      "source": "openai-agents-guide",
+      "for": "Agents are for work that resisted ordinary automation: judgement, rules that have become too many, and a lot of free text"
+    }
+  ]
+}

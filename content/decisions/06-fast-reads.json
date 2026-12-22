@@ -1,0 +1,173 @@
+{
+  "number": 6,
+  "unit": 3,
+  "area": "traffic-and-caching",
+  "question": "How do we make reads fast for hot data?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Keep a copy that expires (cache with expiry)",
+      "winsWhen": "The same few items are read again and again, and slightly old is fine.",
+      "costs": "Answers that are a little old, and a slow read each time a copy runs out.",
+      "givenAwayBy": [
+        "cache with expiry",
+        "cache-aside",
+        "TTL",
+        "time to live",
+        "expiry",
+        "lazy loading",
+        "Redis",
+        "Memcached"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Update the copy with every write (write-through cache)",
+      "winsWhen": "A change must be there on the very next read, that read must be fast too, and all writes go through one place.",
+      "costs": "Every change is written twice, also for things that nobody reads.",
+      "givenAwayBy": [
+        "write-through",
+        "write through",
+        "updated on every write",
+        "Redis",
+        "Memcached"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Read from copies of the database (read replicas)",
+      "winsWhen": "Reads vary too much to keep answers ready, and a few seconds old is fine.",
+      "costs": "Whole copies to pay for, and each is a little behind.",
+      "givenAwayBy": ["read replica", "replica", "standby", "follower"]
+    },
+    {
+      "id": "D",
+      "name": "Work the result out beforehand (precomputed view)",
+      "winsWhen": "The query is slow because it puts a lot of data together, and its form is known.",
+      "costs": "A result as old as its last refresh, and the work of refreshing it.",
+      "givenAwayBy": [
+        "precomputed",
+        "materialized view",
+        "materialised view",
+        "summary table",
+        "rollup",
+        "worked out beforehand",
+        "in advance"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "No new part: add an index and tune the main database",
+      "winsWhen": "A few badly served queries cause the pain, whatever the load, and writes can carry a little more work.",
+      "costs": "A little more work on every write, and one more index to look after.",
+      "givenAwayBy": ["index", "missing index", "tune", "tuning", "EXPLAIN", "VACUUM"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How old an answer may be",
+      "values": {
+        "A": "Up to the time you set",
+        "B": "Not old, if every write goes through it",
+        "C": "Usually seconds, sometimes more",
+        "D": "As old as the last refresh",
+        "E": "Not old at all"
+      }
+    },
+    {
+      "name": "What it helps",
+      "values": {
+        "A": "The same thing, read very often",
+        "B": "The same thing, read very often",
+        "C": "Many different reads",
+        "D": "Heavy sums of a known form",
+        "E": "Single slow queries"
+      }
+    },
+    {
+      "name": "New parts to run",
+      "values": {
+        "A": "A cache",
+        "B": "A cache",
+        "C": "One or more databases",
+        "D": "A job that refreshes",
+        "E": "None"
+      }
+    },
+    {
+      "name": "What it does to writes",
+      "values": {
+        "A": "Nothing",
+        "B": "Each one is done twice",
+        "C": "Each one is copied to every database",
+        "D": "Some work at each refresh",
+        "E": "A little more work on each"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "Many readers find the copy gone at once",
+        "B": "The second write fails",
+        "C": "A copy falls far behind",
+        "D": "The refresh stops, and nobody notices",
+        "E": "The table outgrows what one machine can do"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Is it slow for one visitor alone, or only in a crowd?",
+    "How often the very same thing is read.",
+    "How old an answer may be before it does harm.",
+    "Who writes: one program of yours, or many that you don’t control."
+  ],
+  "whatFlips": [
+    "A query plan that shows the whole table being read moves any other choice to an index.",
+    "“It must be right, and fast, on the very next read” moves a copy that expires to a copy updated with every write.",
+    "Questions that hardly ever repeat move a cache to copies of the database.",
+    "A number that is added up from millions of rows moves an index to a result worked out beforehand."
+  ],
+  "keepInMind": [
+    "Look at the query plan first. It takes a few minutes, and an index may be all you need.",
+    "A cache can hide a slow query, but whoever comes first after the copy has run out still waits for it.",
+    "Copies of the database share out the reads. Every one of them still has to do all the writes."
+  ],
+  "lens": {
+    "questions": [
+      "How long does the query take for one visitor, at a quiet hour?",
+      "What does the query plan say?",
+      "How often is the same thing read before it changes?",
+      "What happens in the minute after the cache has been emptied?"
+    ],
+    "warningSigns": [
+      "A cache on the drawing, and no number for how slow it is without one.",
+      "Nobody can say how old the answer may be.",
+      "The answer to every slow page is another copy of the database.",
+      "Several programs write the data, and only one of them knows about the cache."
+    ],
+    "strongAnswer": "“The query takes 4 milliseconds, so the query isn’t the problem. We read the same 200 lists 5,000 times a second, and a list may be a minute old. So we keep each list for a minute, and the database sees three or four reads a second.”"
+  },
+  "sources": [
+    {
+      "source": "aws-caching-strategies",
+      "for": "Lazy loading, write-through and expiry, with what each of them costs"
+    },
+    {
+      "source": "postgres-indexes",
+      "for": "Indexes make reads faster, add work to every change, and should be removed when nobody uses them"
+    },
+    {
+      "source": "postgres-explain",
+      "for": "How to see the plan of a query, and whether it reads the whole table"
+    },
+    {
+      "source": "azure-materialized-view",
+      "for": "When a result worked out beforehand fits, and when it doesn’t"
+    },
+    {
+      "source": "aws-read-replicas",
+      "for": "Copies for read-heavy load, updated a little later than the main database"
+    }
+  ],
+  "ddia": [2, 3, 4, 13]
+}

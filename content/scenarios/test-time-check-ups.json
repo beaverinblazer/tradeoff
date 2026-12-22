@@ -1,0 +1,43 @@
+{
+  "id": "test-time-check-ups",
+  "card": "fork",
+  "decision": 93,
+  "domain": "clinics",
+  "text": "A group of clinics in Lisbon and Madrid books check-ups up to two years ahead. The bookings are read by people in both cities, by the patients’ phones and by the program that sends a reminder one hour before. Spain and Portugal have both talked about no longer changing their clocks in spring and autumn. A patient who has a letter saying “9:00” comes at nine.",
+  "reasons": [
+    {
+      "id": "clock-in-that-city",
+      "text": "Patients come by the clock in that city, also if its rules change"
+    },
+    {
+      "id": "one-for-all",
+      "text": "Two countries, phones and a program must all mean the same point in time"
+    },
+    {
+      "id": "nine-is-nine",
+      "text": "Nine o’clock is nine o’clock, so nothing more is needed"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "What was agreed is nine o’clock in Lisbon, and not a point on the world’s clock. If Portugal gives up changing its clocks, the letter still says 9:00, and the patient still comes at nine. So keep the nine and the place. The reminder needs the exact point in time, but that can be worked out shortly before.",
+    "cost": "Whoever needs the exact point in time must work it out, with the rules that hold then.",
+    "whatFlips": "If it were a talk that both cities watch live on a screen, the same point in time would count for all.",
+    "reason": "clock-in-that-city",
+    "decidedBy": [
+      "talked about no longer changing their clocks",
+      "A patient who has a letter saying “9:00” comes at nine"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "w3c-time-zones",
+        "for": "Future events should keep local time and zone, because the rules can change"
+      },
+      {
+        "source": "rfc-5545",
+        "for": "Local time with a zone, for events tied to a place"
+      }
+    ]
+  }
+}

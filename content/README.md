@@ -65,6 +65,77 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 
 Not checked: whether the course is complete.
 
+## Writing an item
+
+Learnt from the sample, the first content written.
+
+**An order that works, for one decision:** open its sources and note what each one really says; then the
+page, the ladder, the cards, and last the episodes with their diagram. Then go through all of it in
+`./tradeoff dev`, 360px wide, before the next decision.
+
+**Text**
+
+- A scenario is shown as one paragraph, about 50 to 90 words. Stories and notes keep their line breaks (`\n`).
+- Begin with who does what, and give one odd, concrete detail (the choir, the brass bands). It is what
+  keeps two cards of a decision apart.
+- Say in plain words what a number leads to in the case, not that it is large.
+- Do the sums of each `why` again on paper: a day has about 100,000 seconds, and growth adds up quickly.
+- What is said of a source stays inside what it says. "About six hours" and "about 50 cases" are better
+  than a number the page doesn't have.
+
+**Cards**
+
+- A fork has one fact for each wrong option that makes it tempting, and one that rules it out. If the
+  second is missing, the blind runs call that option "nearly as good".
+- Exactly one reason decides. A second reason that is true and also speaks for the answer makes the card
+  unfair: turn it into one that is true but beside the point, or that is wrong.
+- A shift is `less` only if the choice still fits most of the case. If it has lost its ground, it is
+  `much-less`, and the runs will say so. Spread the directions: `same` and `more` are easily forgotten.
+- A note card is read as "It follows that …", so its choices are consequences, about equally long.
+- The last sentence of a scenario gives the most away. Often the card is better without it.
+- Read all new cards once more next to the week-0 tests of the five controls (`scenarios/test-*.json`).
+  The check can't see that a card teaches the same thing in another trade; one in the sample did.
+- A ladder step can't hold a second right answer. Name it in the step's `why`, or mark the step as
+  contested if experts really split.
+
+**Diagrams**
+
+- Steps are numbered by the episode's place in its unit, so that episodes written later fit in between.
+- Put the part with the most arrows in the middle column, and what it reads in the right one.
+
+**The story's people** in the episodes written so far: Liis, one of the first three engineers, who thinks
+before speaking, and Marek, who says what others think. Neither has a pronoun or a title anywhere. The
+learner is "you", and leads the reviews.
+
+**Ten rules, from the review of the sample**
+
+1. Every fork has one fact that speaks for a wrong option and is still true at the end. If all facts point
+   the same way, it is not a scenario.
+2. Tell what happens, not what it means: "whoever buys is told at that moment", not "half a minute late
+   does no harm". The learner draws the conclusion.
+3. In at least two cards of a decision a number does the ruling out, so that it has to be worked out.
+4. For each decision: three quick cards, five that need a look, two that make you stop. Note which is which.
+   Three blind runs that agree show a clear key, not a good card.
+5. The right choice is the longest one about as often as chance would have it: a third, and never more than
+   two in five. Count it over reasons, notes, prices and compare cards. Never the longest is a sign as well.
+6. A wrong choice is something a colleague has really said. No jokes among choices or questions. In a compare
+   card, wrong choices are true of one of the two cases.
+7. At most one shift in three is `much-less`.
+8. No twins. Put a decision's cards, its episode and its week-0 test side by side, and write down the one
+   fact that decides each. If two are the same, change one, and never the test.
+9. Work time limits through from end to end: the time to make it, plus the time it is kept, plus the time
+   until the next look. The same for growth: is the next design ready before this one is full?
+10. In a card about what an agent may do, name the act itself. Otherwise "suggest" and "ask first" become the
+    same thing.
+
+And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is better.
+
+**The blind runs.** Give each run the text of the card as the learner sees it, with choices and reasons
+shuffled and numbered, since their ids can name the answer. Mix about twenty items of different decisions
+on a sheet, and never two cards of one note. Ask also for the second-best answer and why, and
+how much weighing it took (1 to 3) and between which two: that shows weak and easy cards even where all
+three agree. An item is contested only if the runs differ.
+
 ## Checking a diagram
 
 1. `./tradeoff check:content` lays out every step of every diagram as the app does on a phone 360px

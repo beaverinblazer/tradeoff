@@ -1,0 +1,40 @@
+{
+  "decision": 73,
+  "setting": "The support team’s work with complaints, one task after another.",
+  "steps": [
+    {
+      "change": "A long complaint should be shortened to three lines, for the person who answers it.",
+      "best": "A",
+      "why": "Everything that is needed is in the complaint. There is nothing to look up and nothing to decide afterwards, and the person who reads the three lines has the whole text next to them. One call does it.",
+      "youPay": "One try, with nothing looked up."
+    },
+    {
+      "change": "Handle a refund: find the order, check the rule, write the answer. Always these three, in this order.",
+      "best": "B",
+      "why": "Now something has to be looked up and checked, but the way is known. Code can go it the same way each time, and a model writes the answer in the last step. If somebody asks why there was no refund, you can show what was checked.",
+      "youPay": "Each new kind of case needs new code."
+    },
+    {
+      "change": "Untangle a dispute over several orders, payments and messages. Nobody can say how many steps it takes. The result can be checked, and a person approves every payment.",
+      "best": "C",
+      "why": "What was found in one place decides where to look next, so nobody can write the steps down. An agent may choose them here, because the two dangers are covered: a wrong result is seen, and money moves only after a yes.",
+      "youPay": "More time and money for each case, and another path each time."
+    },
+    {
+      "change": "A year later you read the records. For disputes about missing dishes, it took the same five steps every time.",
+      "best": "B",
+      "why": "Nobody knew the way before, and now it is known. For these disputes, code can take the five steps, more quickly and for less, and you can explain each one. The agent was a good way to find the path. For the other disputes it stays.",
+      "youPay": "Each new kind of case needs new code again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "anthropic-effective-agents",
+      "for": "One call, fixed paths and agents, and when each of them is enough"
+    },
+    {
+      "source": "openai-agents-guide",
+      "for": "The kinds of work for which an agent is worth it"
+    }
+  ]
+}

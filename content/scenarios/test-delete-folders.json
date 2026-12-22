@@ -1,0 +1,47 @@
+{
+  "id": "test-delete-folders",
+  "card": "fork",
+  "decision": 96,
+  "domain": "documents",
+  "text": "In a program for shared documents, about 600 folders a day are deleted. Each week some forty people write that it was the wrong one. Most of them notice within a day or two. Now and then a folder was deleted by a mistake in the program itself. When a customer leaves, the contract says that everything must be gone within 60 days. Beyond that, no law says that anything must be kept.",
+  "reasons": [
+    {
+      "id": "forty-a-week",
+      "text": "Forty people a week delete the wrong folder, and they notice soon"
+    },
+    {
+      "id": "must-be-gone",
+      "text": "The contract says that everything must go, so nothing may stay"
+    },
+    {
+      "id": "proof-later",
+      "text": "If there is a quarrel, somebody may have to prove what was in a folder"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Forty wrong folders a week are the normal case and not an accident. Nearly all of them are missed within days, so a few weeks of being able to undo are enough. After that a job erases them, and the 60 days in the contract are kept.",
+    "cost": "Every part of the program must remember not to show these folders. And if the job stops, nothing is ever really gone.",
+    "whatFlips": "If hardly anybody ever wrote, the extra work in every query wouldn’t be worth it.",
+    "reason": "forty-a-week",
+    "decidedBy": [
+      "some forty people write that it was the wrong one",
+      "notice within a day or two"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "sre-data-integrity",
+        "for": "Mark first and erase after a delay, against mistakes by users and programs"
+      },
+      {
+        "source": "google-aip-164",
+        "for": "Bringing back within a stated time"
+      },
+      {
+        "source": "brandur-soft-deletion",
+        "for": "The price: every query must remember it"
+      }
+    ]
+  }
+}

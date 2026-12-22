@@ -1,0 +1,57 @@
+{
+  "id": "scale-city-gardens",
+  "card": "ask",
+  "decision": 1,
+  "domain": "public",
+  "text": "“The new site for renting a small garden from the city must scale,” says the request. “It has to be ready for the future.” That is all it says about size.",
+  "questions": [
+    {
+      "id": "requests-now",
+      "text": "How many requests come in now on the busiest day, and is that number growing?",
+      "worth": 3,
+      "why": "It turns “the future” into a number. A few hundred requests in spring and a hundred thousand lead to different designs."
+    },
+    {
+      "id": "price-of-again",
+      "text": "If the site turns out to be too small, how long would it take to replace it?",
+      "worth": 3,
+      "why": "If the answer is some weeks, you can start small without fear. If it is a year, some room is worth paying for."
+    },
+    {
+      "id": "people-in-city",
+      "text": "How many people live in the city?",
+      "worth": 1,
+      "why": "It sets an upper limit, but few of them want a garden. The requests of last year say much more."
+    },
+    {
+      "id": "which-cloud",
+      "text": "Which cloud will the site run on?",
+      "worth": 0,
+      "why": "Any of them can run a small or a large site. This can wait."
+    },
+    {
+      "id": "several-machines",
+      "text": "Can it run on several machines from the start?",
+      "worth": 0,
+      "why": "That is already an answer. How much it has to answer for, nobody has said yet."
+    }
+  ],
+  "key": {
+    "why": "Two things decide how much scale to design for: how sure the growth is, and what it costs to be wrong. The word “scale” answers neither. The first two questions ask for exactly these.",
+    "runs": [
+      ["requests-now", "price-of-again"],
+      ["requests-now", "price-of-again"],
+      ["requests-now", "price-of-again"]
+    ],
+    "sources": [
+      {
+        "source": "azure-performance-principles",
+        "for": "Plan capacity from what was measured and what can be forecast"
+      },
+      {
+        "source": "azure-cost-principles",
+        "for": "Designing beyond planned growth may not pay off"
+      }
+    ]
+  }
+}

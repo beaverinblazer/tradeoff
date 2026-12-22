@@ -1,0 +1,32 @@
+{
+  "id": "cache-large-photos",
+  "card": "note",
+  "note": "what-a-full-cache-throws-away",
+  "domain": "community",
+  "text": "A small cache holds the start pages of 30,000 clubs, each only a few kilobytes. It throws out what has gone unused for the longest time. Since Monday, photos in full size are put there too, each a thousand times as large as a page.",
+  "choices": [
+    {
+      "id": "pages-pushed-out",
+      "text": "Each photo can push out about a thousand pages"
+    },
+    {
+      "id": "one-for-one",
+      "text": "Each photo pushes out one page, so little changes"
+    },
+    {
+      "id": "photos-go-first",
+      "text": "The photos are thrown out first, because they are the largest"
+    }
+  ],
+  "key": {
+    "answer": "pages-pushed-out",
+    "why": "The limit counts bytes and not things. A single photo needs as much room as a thousand pages, and this rule doesn’t ask how large something is. Things of very different sizes are often better off in separate caches.",
+    "runs": ["pages-pushed-out", "pages-pushed-out", "pages-pushed-out"],
+    "sources": [
+      {
+        "source": "redis-eviction",
+        "for": "A cache has a limit, and a rule for what goes when it is reached: by last use, by how often it is used, at random, or nothing at all"
+      }
+    ]
+  }
+}
