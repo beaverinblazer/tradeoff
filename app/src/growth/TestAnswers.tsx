@@ -2,6 +2,7 @@
 // unit is done, since it teaches half of what they ask.
 import { FeedbackBody } from '../cards/FeedbackView.tsx';
 import { Scene } from '../cards/Asked.tsx';
+import { domainOf } from '../cards/Card.tsx';
 import { type Feedback, RESULT_WORDS, readAgain } from '../cards/feedback.ts';
 import { type Given, grade } from '../cards/grade.ts';
 import { questionOf } from '../cards/question.ts';
@@ -81,7 +82,8 @@ function givenIn(scenario: Scenario, answer: Answer | undefined, content: Conten
 function noteOn(scenario: Scenario, answer: Answer | undefined, given: Given | undefined) {
   if (!answer) return 'You did not answer this question.';
   const was = `Your answer was ${RESULT_WORDS[answer.result].toLowerCase()}.`;
-  if (!given) return `${was} Which one it was is not saved, or no longer on the card.`;
+  if (!answer.picks) return `${was} Which one it was is not saved.`;
+  if (!given) return `${was} The one you chose is no longer on the card.`;
   return grade(scenario, given) === answer.result
     ? undefined
     : `${was} The card has changed since, so it would count differently today.`;
@@ -101,7 +103,8 @@ function Question({ scenario, answer, content }: QuestionProps) {
   return (
     <details class="card">
       <summary>
-        {answer && <Sign result={answer.result} spoken />} {question.heading}
+        {answer && <Sign result={answer.result} spoken />} {question.heading} ·{' '}
+        {domainOf(scenario, content)}
       </summary>
       <div class="again">
         <p class="about">{question.about}</p>

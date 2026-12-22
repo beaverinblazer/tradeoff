@@ -25,7 +25,7 @@ export interface CardProps {
 }
 
 /** All a test says of a card: the names of the kinds are the course's, and not met before it. */
-const domainOf = (scenario: Scenario, library: Library) =>
+export const domainOf = (scenario: Scenario, library: Library) =>
   scenario.card === 'compare' ? 'Two cases' : domainName(scenario.domain, library);
 
 /** A new scenario is a new card: nothing of the last one stays. */

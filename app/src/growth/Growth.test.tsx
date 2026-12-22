@@ -214,6 +214,24 @@ describe('the questions of the final test with their answers', () => {
     expect(taught).not.toContain('You chose');
   });
 
+  it('a choice that is no longer on the card is said to be gone', () => {
+    const chosen = { ...testCard('test-90', 90), picks: ['Z'], reason: 'first' };
+    show(
+      upToFinalTest()
+        .answers(chosen)
+        .does(...closing()),
+    );
+    const control = folded()[1]?.textContent;
+    expect(control).toContain('Your answer was right. The one you chose is no longer on the card.');
+    expect(control).toContain('The best answer');
+  });
+
+  it('each names its domain while folded, for two may ask the same', () => {
+    show(afterTheCourse());
+    const summaries = folded().map((one) => one.querySelector('summary')?.textContent);
+    expect(summaries[1]).toMatch(/control 90\? · FIXTURE 1$/);
+  });
+
   it('a question that is new since the test is said to have no answer', () => {
     show(
       upToFinalTest()

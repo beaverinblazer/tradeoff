@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { type History, type Scoring, emptyHistory, recordSession } from '../schedule/history.ts';
 import { readFile } from './file.ts';
 import { answer, answers, everyKind, minute } from './fixture.ts';
-import { append, join, keyOf, readLog, sizeOf, without } from './log.ts';
+import { VERSION, append, join, keyOf, readLog, sizeOf, without } from './log.ts';
 
 /** Every other entry of each list, starting at the first or the second. */
 const half = (log: History, start: 0 | 1): History => {
@@ -111,6 +111,10 @@ describe('what was chosen in a test', () => {
         });
       }
     }
+  });
+
+  it('raised the version, for a build of version 2 can’t read an answer that holds a choice', () => {
+    expect(VERSION).toBeGreaterThanOrEqual(3);
   });
 
   it('is kept for the tests only, and a reason only with a choice', () => {

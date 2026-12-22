@@ -208,7 +208,8 @@ Neither touches anyone's progress. What not to do:
   without `sw.js`.** A browser keeps the worker it has when the new one is missing, so its learners would
   stay on the bad version for good. The site check refuses such a build.
 - Don't go back to before a raised `VERSION` of the progress log (`app/src/progress/log.ts`): the older app
-  can't open the newer log, and says so. Fix forward instead.
+  can't open the newer log, and has no day for a learner until the site goes forward again. It is at 3. So a
+  revert leaves that file and `app/src/schedule/history.ts` as they are, and takes back the rest.
 
 ## Deploying
 
