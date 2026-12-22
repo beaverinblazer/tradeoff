@@ -242,7 +242,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | It goes into one file a day, which people only read | **B** lock with a time limit | Now and then two do it after all | Redis: distributed locks |
 | 2 | The bank now pays from the file. A worker froze, woke up after its lock had ended, and wrote over the newer file. The storage can compare a value sent with each write | **C** lock plus rising number | Everything that is written to must check the number | Redis: distributed locks |
 | 3 | The result is no longer a file but one database record for each restaurant and day | **A** database rule | It works only where the result is one record | [PostgreSQL: constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) |
-| 4 | It is a file again, and people only read it | ↩ **B** lock with a time limit | Now and then two do it after all | Redis: distributed locks |
+| 4 | It is a file again, and the bank no longer pays from it: people only read it | ↩ **B** lock with a time limit | Now and then two do it after all | Redis: distributed locks |
 
 ### 49. Must this rule never be broken, or may we break it and repair it?
 

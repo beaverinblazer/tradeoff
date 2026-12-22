@@ -174,7 +174,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | It fills a third of its machine and grows by a few percent a month | **A** not yet | A larger machine now and then, and one that everything depends on | MongoDB: sharding |
 | 2 | Couriers' positions now cause most of the writes, soon more than the machine can take, and nothing is joined with them | **B** some tables on their own | No change that covers both databases at once | [Azure: data partitioning](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data) |
 | 3 | Writing orders alone will outgrow the largest sensible machine within months, and most requests are about one restaurant | **C** shard | A long move, questions that must ask every shard, and shards to balance | MongoDB: sharding; Citus: what it is |
-| 4 | New orders level off, and people reading old ones now fill the machine | ↩ **A** not yet | Copies or a cache to look after instead (see 6) | Azure: PostgreSQL read replicas; MongoDB: sharding, which says that sharding spreads reads too |
+| 4 | New orders level off, and people reading old ones now keep the machine busy | ↩ **A** not yet | Copies or a cache to look after instead (see 6) | Azure: PostgreSQL read replicas; MongoDB: sharding, which says that sharding spreads reads too |
 
 **Split:** step 3, if there is still a year of room. One side starts now, since moving under pressure is worse. The other waits, since the price of sharding is paid every day from then on.
 

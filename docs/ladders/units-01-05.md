@@ -16,6 +16,8 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 4 | A signed contract brings 50 times the orders on 1 September | **C** the final scale | Months of work before the first extra order, and a costly mistake if the contract falls through | [Google SRE book, ch. 27](https://sre.google/sre-book/reliable-product-launches/), only for asking for capacity well ahead |
 | 5 | The part in question is a new page for party orders. Nobody knows whether anyone will open it, and it can be replaced in a week | ↩ **A** today's load | Doing it again later, which is cheap here | Scalability! But at what COST? |
 
+**Also right at step 2:** **B**, since orders that double every three months pass 10 times today's load within a year.
+
 ### 2. Do we build it, rent it as a managed service, or run open source ourselves?
 
 **Setting:** software that plans the couriers' routes. One of our engineers has run open source like it before.

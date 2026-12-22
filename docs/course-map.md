@@ -314,7 +314,7 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 
 | No. | Decision | Options |
 | --- | --- | --- |
-| [33](#33-how-long-do-we-keep-personal-data-and-in-what-form) | How long do we keep personal data, and in what form? | keep it / keep, then delete or summarise / don't collect |
+| [33](#33-how-long-do-we-keep-personal-data-and-in-what-form) | How long do we keep personal data, and in what form? | keep it as long as a law or contract says / keep it for a time we set, then delete or summarise / don't collect |
 | [65](#65-we-want-to-use-data-for-something-it-was-not-collected-for-may-we) | We want to use data for something it was not collected for. May we? | it fits the old use / ask first / only totals / don't |
 | [66](#66-may-a-machine-decide-this-about-a-person) | May a machine decide this about a person? **Contested** | the machine decides / it suggests, a person decides / no score at all |
 | [64](#64-who-holds-the-key-that-can-read-this-data) | Who holds the key that can read this data? | the storage / our application / only the users |
@@ -1270,8 +1270,8 @@ and answer keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** Keep it in full | A law or an open contract requires it, such as invoices |
-| **B.** Keep it for a stated time, then delete or summarise it | It is useful now, but only totals matter later |
+| **A.** Keep it in full for as long as a law or contract says | A law or an open contract requires it, such as invoices |
+| **B.** Keep it for a time we set ourselves, then delete or summarise it | It is useful now, but only totals matter later |
 | **C.** Don't collect it, or remove the person at the start | Nobody can name what it is for |
 
 - **What decides:** the stated purpose; legal duties both ways; harm if it leaks; can every copy be found and deleted.
