@@ -1,0 +1,63 @@
+{
+  "id": "again-until-the-bank-answers",
+  "card": "ask",
+  "decision": 24,
+  "domain": "payments",
+  "text": "Each night a company pays 40,000 shops their money, with one order to the bank for each shop. “Now and then the bank doesn’t answer,” says the team. “It’s no problem. We simply send it again until it does.” That is all you are told.",
+  "questions": [
+    {
+      "id": "done-already",
+      "text": "What does the bank do if it had already carried out the first order?",
+      "worth": 3,
+      "why": "No answer doesn’t mean no payment. If the bank can’t recognise the second order, the shop gets its money twice."
+    },
+    {
+      "id": "bank-overloaded",
+      "text": "How often do you send, and what makes you stop?",
+      "worth": 3,
+      "why": "If the bank is silent because it has too much to do, 40,000 orders that keep coming will keep it down."
+    },
+    {
+      "id": "others-too",
+      "text": "Does anything between you and the bank also send again?",
+      "worth": 2,
+      "why": "Then the tries multiply: three times three is nine. It makes both dangers larger, but is not one of its own."
+    },
+    {
+      "id": "how-long-wait",
+      "text": "After how many seconds do you call it “no answer”?",
+      "worth": 1,
+      "why": "If that is too short, orders are sent again that were only slow. Useful, but only once a second order does no harm."
+    },
+    {
+      "id": "how-many-next-year",
+      "text": "How many shops will there be next year?",
+      "worth": 0,
+      "why": "The danger is there with one shop: it can be paid twice tonight."
+    },
+    {
+      "id": "during-the-day",
+      "text": "Could the orders go out during the day?",
+      "worth": 0,
+      "why": "The bank would be silent now and then at noon as well."
+    }
+  ],
+  "key": {
+    "why": "“Send it again until it works” hides two questions: what if the first one worked, and what if the bank is silent because of us? The first costs money, the second the night. The time of day changes neither.",
+    "runs": [
+      ["done-already", "bank-overloaded"],
+      ["done-already", "bank-overloaded"],
+      ["done-already", "bank-overloaded"]
+    ],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "A repeated call that has side effects is only safe if it is recognised as a repeat; tries need a limit"
+      },
+      {
+        "source": "stripe-low-level-errors",
+        "for": "After a lost connection nobody knows whether the charge was made: send it again only with the same key"
+      }
+    ]
+  }
+}

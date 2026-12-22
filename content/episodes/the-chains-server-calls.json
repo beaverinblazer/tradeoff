@@ -1,0 +1,43 @@
+{
+  "id": "the-chains-server-calls",
+  "unit": 6,
+  "place": 7,
+  "title": "The chain’s server calls",
+  "story": "The pizza chain has a new server, and from Monday on it wants to fetch its orders from us by itself. The first request arrives on Friday, for a try. It says: “Hello, this is the pizza chain.” “I could say that too,” says Liis.\n\nSo it needs something to show. Marek asks the chain who would look after such a thing at their end. “Our trainee,” they say, “until the end of the month.” Liis puts down the pencil and tells us what became of four small things that nobody was looking after.",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Cloudflare, November 2023. A stranger reads the company’s internal wiki and its list of bugs, and makes an account there that looks like all the others. Four weeks before, another company had been broken into, the one that looks after its sign-ins. Cloudflare knew that, and had set out to replace thousands of keys. How did the stranger get in?",
+    "choices": [
+      {
+        "id": "left-as-they-were",
+        "text": "A few of the keys had been left as they were, because they were thought to be unused"
+      },
+      {
+        "id": "second-break-in",
+        "text": "The other company was broken into a second time, and the new keys were stolen as well"
+      },
+      {
+        "id": "typed-into-false-page",
+        "text": "Somebody on the staff typed the password and the code into a false page"
+      },
+      {
+        "id": "hole-in-the-wiki",
+        "text": "The program for the wiki had a hole, through which anybody could read it"
+      }
+    ],
+    "key": {
+      "answer": "left-as-they-were",
+      "why": "It was one token and three accounts that belong to programs, out of thousands. They were thought to be unused, so nobody replaced them. They were not unused, and in November somebody else used them too. A person whose account is used by a stranger may notice it. A program never does. So each key needs somebody who looks after it, and a list of what uses it. And if one may have leaked, it is ended, above all when nobody knows what it is for. Afterwards Cloudflare replaced more than 5,000 of them."
+    },
+    "postmortem": "cloudflare-2023"
+  },
+  "ladder": {
+    "decision": 47,
+    "steps": [1, 2]
+  },
+  "notes": ["an-app-that-acts-for-you"]
+}

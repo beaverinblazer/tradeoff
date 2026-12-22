@@ -1,0 +1,48 @@
+{
+  "id": "check-letter-and-transfer",
+  "card": "compare",
+  "decision": 44,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "At an office for building permits, a clerk may correct a decision as long as the letter hasn’t been posted. After that only a court can change it. Four hundred clerks work with the program."
+    },
+    {
+      "domain": "payments",
+      "text": "A shop can call back a payout until the bank has fetched it. The bank comes at a different time each day. Every shop may call back its own payouts, and there are 9,000 shops."
+    }
+  ],
+  "choices": [
+    {
+      "id": "how-far-it-got",
+      "text": "Whether it is allowed depends on how far the thing itself has got"
+    },
+    {
+      "id": "whose-it-is",
+      "text": "Whether it is allowed depends on whose it is"
+    },
+    {
+      "id": "time-of-day",
+      "text": "Whether it is allowed depends on the time of day at which somebody asks"
+    },
+    {
+      "id": "decided-outside",
+      "text": "Whether it is allowed is decided outside, by the post or by the bank"
+    }
+  ],
+  "key": {
+    "answer": "how-far-it-got",
+    "why": "The clerk is the same before and after the letter is posted, and so is the shop. What has changed is the decision, and the payout. The post and the bank decide nothing: they take the thing one step further, and the rule about that step is ours. Whose it is counts too, but only for the shops, and it doesn’t change when the bank comes. Only the service that keeps the decision or the payout knows how far it has got. So that service has to ask, at the moment when it changes something.",
+    "runs": ["how-far-it-got", "how-far-it-got", "how-far-it-got"],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "The gateway makes an early, coarse check; each service still checks access to its own records"
+      },
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Rules in the code of the service suit a small set of rules; changing them means releasing that service"
+      }
+    ]
+  }
+}

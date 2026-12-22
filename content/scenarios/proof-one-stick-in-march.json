@@ -1,0 +1,44 @@
+{
+  "id": "proof-one-stick-in-march",
+  "card": "fork",
+  "decision": 92,
+  "domain": "platform",
+  "text": "With an internal tool, 300 people of a company look at customers’ data. It is one program on four servers, with about 20 clicks a second in all. The proof that each click carries is good until the evening. In March somebody was dismissed at 10:00, and the account was closed at 10:02. By 10:06, 600 customers’ files had been copied onto a private stick. “Four servers,” says a colleague, “so each of them has to be able to check the proof by itself.”",
+  "reasons": [
+    {
+      "id": "next-click",
+      "text": "Minutes were too long here, and to look something up at each click costs next to nothing"
+    },
+    {
+      "id": "four-servers",
+      "text": "Four servers do the checking, so none of them should have to ask somewhere else first"
+    },
+    {
+      "id": "a-few-minutes",
+      "text": "If the proof is good for only a few minutes, a closed account is soon worthless"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "600 files in four minutes: a proof that is good for five would have been enough for all of them. So it must be the next click, and for that each click has to ask a list that says who is still in. 20 questions a second are nothing for a small store. The four servers are no obstacle either: they are one program, and all four can ask the same store.",
+    "cost": "If the store is down, 300 people can’t work. And one more thing to run.",
+    "whatFlips": "If the tool grew into a dozen programs with thousands of clicks a second, that one store would be asked too often, and one would have to live with some minutes.",
+    "reason": "next-click",
+    "decidedBy": [
+      "By 10:06",
+      "600 customers’ files had been copied",
+      "about 20 clicks a second in all"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "owasp-session-management",
+        "for": "The session is ended on the server; deleting the cookie does not stop a stolen copy"
+      },
+      {
+        "source": "owasp-json-web-tokens",
+        "for": "A signed token that must end early needs a stored list, and then it is no longer checked by itself alone"
+      }
+    ]
+  }
+}

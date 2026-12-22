@@ -1,0 +1,54 @@
+{
+  "id": "still-there-on-monday",
+  "unit": 6,
+  "place": 5,
+  "title": "Still there on Monday",
+  "story": "From Friday on, cashiers may no longer see the phone numbers of customers. The order service changes its rule by noon, the back office by four, and there is cake.\n\nOn Monday a cashier in Gdynia calls a customer about a forgotten umbrella. The number was on the receipt. We look: receipts, reports and the page for support still show it. Five services have this rule, each wrote it in its own words, and three never heard of Friday. The gateway noticed nothing either. It sees who is calling and which address, and hands the answers through unopened.",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "The next rule like this comes in March. What do we change?",
+    "choices": [
+      {
+        "id": "one-set",
+        "text": "One set of rules that all five services ask"
+      },
+      {
+        "id": "at-the-gateway",
+        "text": "The rule goes to the gateway, for all five"
+      },
+      {
+        "id": "test-for-each",
+        "text": "Each service gets a test for its own copy of the rule"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "five-copies",
+        "text": "The same rule is in five places, and each change has to find all of them"
+      },
+      {
+        "id": "all-pass",
+        "text": "Every request goes through this one place, so nobody can be forgotten"
+      },
+      {
+        "id": "would-have-failed",
+        "text": "It would have failed on Friday and shown us the three that were missing"
+      }
+    ],
+    "key": {
+      "answer": "one-set",
+      "reason": "five-copies",
+      "why": "The gateway sees every request, but not the phone number in the answer, and it would have to learn all pages of all five services. A test for each copy sounds careful. But it only knows the rule that its team has written into it. On Friday, three tests would have been green and wrong, because nobody had told those teams either. If all five ask in one place, a change is made once and holds everywhere. The price: this place has to be quick and must hardly ever be down, for now all five wait for it.",
+      "runs": ["one-set", "one-set", "one-set"]
+    }
+  },
+  "ladder": {
+    "decision": 44,
+    "steps": [4, 5]
+  },
+  "notes": ["when-we-look-at-customers-data"]
+}

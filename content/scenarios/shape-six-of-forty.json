@@ -1,0 +1,40 @@
+{
+  "id": "shape-six-of-forty",
+  "card": "fork",
+  "decision": 15,
+  "domain": "payments",
+  "text": "In a payment company the form of some message changes forty times a month. 34 of these changes go through the common build, which refuses whatever old readers couldn’t read. Six come from a firm that was bought in spring and will build in its own way for another twenty months. Two of these six break something every month, and each time four people are busy for two days. To move its builds now would take five people three months. A common place where every new form must be allowed first takes one person four days a month.",
+  "reasons": [
+    {
+      "id": "all-forty",
+      "text": "Only a place that all forty pass can stop the two"
+    },
+    {
+      "id": "six-are-few",
+      "text": "34 of 40 are checked, and what is left is a small part"
+    },
+    {
+      "id": "move-them-first",
+      "text": "The firm must build like everybody else, and then the check sees its changes too"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Two breakages, four people, two days: that is 16 days of work a month, or 320 in twenty months. The common place costs 4 a month, or 80. To move the builds now takes five people for three months, about 300 days, and after that the check in the build would be enough. So for these twenty months the common place is the cheapest by far. The six are a small part of the changes and all of the trouble.",
+    "cost": "For twenty months, 34 changes a month wait for a checkpoint that they don’t need.",
+    "whatFlips": "If the firm’s builds were moved in three months anyway, it would hardly be worth setting up the common place.",
+    "reason": "all-forty",
+    "decidedBy": ["Two of these six break something every month", "for another twenty months"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "confluent-when-registry",
+        "for": "A registry is for systems that are not brought out together; what breaks when nobody checks"
+      },
+      {
+        "source": "buf-breaking",
+        "for": "A check in the build finds a change that old readers or stored messages can’t bear"
+      }
+    ]
+  }
+}

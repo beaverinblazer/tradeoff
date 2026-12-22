@@ -1,0 +1,36 @@
+{
+  "id": "crash-every-wednesday",
+  "card": "note",
+  "note": "going-on-after-a-crash",
+  "domain": "public",
+  "text": "An office sends out forms to be signed. If one isn’t back after 14 days, a reminder should go out. For each form, the program sets an alarm clock in its own memory. Every Wednesday night the machines are restarted. How many reminders go out?",
+  "choices": [
+    {
+      "id": "none",
+      "text": "None, as no clock lives for 14 days"
+    },
+    {
+      "id": "most",
+      "text": "Nearly all, except those due on a Wednesday night"
+    },
+    {
+      "id": "late",
+      "text": "All of them, but some are up to a week late"
+    }
+  ],
+  "key": {
+    "answer": "none",
+    "why": "In any 14 days there are two Wednesdays, and each of them wipes out the alarm clocks. Nobody gets an error: the forms simply don’t come back, and nobody asks for them. Whatever has to wait longer than a program lives belongs outside of it: write down the day on which it is due, and look each day what has come due. If the wait were an hour, only a few reminders would be lost each week.",
+    "runs": ["none", "none", "none"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "Save after each step how far the work has come, so that another copy can go on"
+      },
+      {
+        "source": "azure-durable-orchestrations",
+        "for": "Timers that are stored outlive a restart"
+      }
+    ]
+  }
+}

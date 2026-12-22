@@ -1,0 +1,40 @@
+{
+  "id": "shape-twelve-t",
+  "card": "fork",
+  "decision": 15,
+  "domain": "logistics",
+  "text": "The programs of 180 shipping companies write into the message system of a freight harbour: truck, gate, weight. How a message must look is described on a page with examples. The harbour has offered its check to all of them, and 150 run it in their builds. The other thirty change something about twice a year, and one change in ten doesn’t fit. In March one of them sent “12 t” as the weight, where 12000 had always stood. Nine programs of the harbour stopped, for four hours. A checkpoint could stand at the entrance. Its maker admits that it is down for two hours a year, and then nobody can send anything.",
+  "reasons": [
+    {
+      "id": "some-never-check",
+      "text": "Some never check, and only a place that all must pass can stop them"
+    },
+    {
+      "id": "clearer-page",
+      "text": "The page must be so clear that nobody can misunderstand it"
+    },
+    {
+      "id": "works-in-the-build",
+      "text": "The check in the build works for nearly all, and the rest will follow"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The check in the build is good, and 150 companies use it. But the other thirty make about sixty changes a year, and six of those don’t fit. If each stops the harbour for as long as the one in March, that is 24 hours a year. The checkpoint is down for two. It refuses whatever doesn’t fit, and the company that sent it learns of it at once, instead of nine programs that can do nothing about it. A clearer page helps those who read it. The thirty have had a page and an offer.",
+    "cost": "A system that must always be there. When it is down, all 180 companies wait.",
+    "whatFlips": "If the thirty ran the harbour’s check in their builds too, that would be enough.",
+    "reason": "some-never-check",
+    "decidedBy": ["one change in ten doesn’t fit", "down for two hours a year"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "confluent-when-registry",
+        "for": "A registry is for systems that are not brought out together; what breaks when nobody checks"
+      },
+      {
+        "source": "confluent-schema-evolution",
+        "for": "Which changes old and new programs can still read, and what to do about the others"
+      }
+    ]
+  }
+}

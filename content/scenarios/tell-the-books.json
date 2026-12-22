@@ -1,0 +1,30 @@
+{
+  "id": "tell-the-books",
+  "card": "messy",
+  "decision": 13,
+  "domain": "payments",
+  "text": "A payment company saves 200 payments a second in its database, and six other programs hear of each through an event log, from which they also work out past months again. Twice since May, a payment was saved and none of the six ever heard of it. The books may miss no payment, and hold none that never took place. “Then let’s write to the log first,” says a colleague, “and our own database reads from it like the six.” On a bad day a reader is half a minute behind. A shop that has just sent money back looks for it on the very next page.",
+  "constraints": [
+    "a payment was saved and none of the six ever heard of it",
+    "hold none that never took place",
+    "On a bad day a reader is half a minute behind",
+    "looks for it on the very next page"
+  ],
+  "key": {
+    "answer": "D",
+    "why": "The log is good, and it stays. What fails is the step into it: a payment is saved, and before it is written to the log, the program stops. Save the payment and a line for the log in one step, and let a small program carry the lines over. Then the books hear of each payment, and of none that wasn’t saved. The colleague’s way would do that too. But then the company’s own database would be a reader as well, up to half a minute behind, and the shop would look for its money in vain.",
+    "cost": "200 more lines a second to write and to clear away, and the six still see a payment twice now and then.",
+    "whatFlips": "If nobody looked at a payment in the first minute, writing to the log first would be the shorter way.",
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Two writes in two places can disagree; saving the message with the record solves that"
+      },
+      {
+        "source": "kafka-introduction",
+        "for": "Events are kept for a set time and can be read as often as needed"
+      }
+    ]
+  }
+}

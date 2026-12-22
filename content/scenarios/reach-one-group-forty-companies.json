@@ -1,0 +1,24 @@
+{
+  "id": "reach-one-group-forty-companies",
+  "card": "shift",
+  "decision": 48,
+  "domain": "assistant",
+  "text": "An assistant serves 900 companies from nine separate systems, 100 companies in each. Questions never leave the system of their company. Twice this year a system failed, and each time eight out of nine noticed nothing.",
+  "option": "C",
+  "newFact": "Three large groups have bought the assistant for all their companies, and those are spread over all nine systems. One question in ten now has to look into several of them.",
+  "key": {
+    "answer": "less",
+    "why": "For nine questions in ten all is as before, and a failure still stays in one system. The tenth now needs several systems at once: it is slower, and it fails as soon as one of them does. If that stays at three groups, each group can be moved into one system. If it becomes the rule, the companies are the wrong place to cut.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-sharding",
+        "for": "Work that needs several parts at once is slower and harder; keep what belongs together in one part"
+      },
+      {
+        "source": "aws-cells",
+        "for": "Complete copies for a part of the customers keep a fault or a bad release from reaching the others"
+      }
+    ]
+  }
+}

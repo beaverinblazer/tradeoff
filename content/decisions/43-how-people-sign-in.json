@@ -1,0 +1,158 @@
+{
+  "number": 43,
+  "unit": 6,
+  "area": "security-and-privacy",
+  "question": "How do people prove who they are when they sign in?",
+  "options": [
+    {
+      "id": "A",
+      "name": "With a password of ours, and a second factor",
+      "winsWhen": "People have no other account that we can rely on, many can’t use a key in their device, and we can run sign-in and the way back safely.",
+      "costs": "Passwords to guard, and people who can still be tricked into typing them somewhere else.",
+      "givenAwayBy": [
+        "own password",
+        "own passwords",
+        "second factor",
+        "two-factor",
+        "2FA",
+        "MFA",
+        "one-time code",
+        "authenticator app"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "With a key in their own device (a passkey)",
+      "winsWhen": "Stolen or reused passwords are the main danger, people have recent devices, and there is a safe way back for whoever loses one.",
+      "costs": "A safe way back for everybody who has lost a device.",
+      "givenAwayBy": [
+        "passkey",
+        "passkeys",
+        "WebAuthn",
+        "FIDO",
+        "FIDO2",
+        "security key",
+        "fingerprint",
+        "face scan"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Through a provider that signs them in for us",
+      "winsWhen": "They already have an account with a provider or with their company, or we don’t want to hold passwords at all.",
+      "costs": "We depend on it: if it is down or broken into, so are we.",
+      "givenAwayBy": [
+        "identity provider",
+        "single sign-on",
+        "SSO",
+        "OpenID Connect",
+        "OIDC",
+        "SAML",
+        "OAuth",
+        "sign in with",
+        "Okta",
+        "Entra",
+        "social login"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "A false page that looks like ours",
+      "values": {
+        "A": "Gets the password and the code",
+        "B": "Gets nothing",
+        "C": "Depends on how the provider signs people in"
+      }
+    },
+    {
+      "name": "What we have to guard",
+      "values": {
+        "A": "Password hashes and second factors",
+        "B": "Public keys, useless to a thief",
+        "C": "What connects us with the provider"
+      }
+    },
+    {
+      "name": "The way back in",
+      "values": {
+        "A": "Ours to build and to defend",
+        "B": "Ours to build and to defend",
+        "C": "The provider’s work"
+      }
+    },
+    {
+      "name": "When somebody leaves a company",
+      "values": {
+        "A": "We hear of it if somebody tells us",
+        "B": "We hear of it if somebody tells us",
+        "C": "The company ends the account itself; what is open here is ours to end"
+      }
+    },
+    {
+      "name": "Who can’t use it",
+      "values": {
+        "A": "Hardly anybody",
+        "B": "People with old or shared devices",
+        "C": "People without such an account"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Who the people are, and which devices and accounts they already have.",
+    "What a stolen account can do, and how accounts get stolen here.",
+    "Who helps somebody who is locked out, and how that person proves who they are."
+  ],
+  "whatFlips": [
+    "Customers that want to decide themselves who gets in move a sign-in of ours to a provider.",
+    "A wave of false sign-in pages moves passwords to a key in the device.",
+    "People who share a computer, or have only an old one, move the key back to a password with a second factor."
+  ],
+  "confusedWith": [
+    {
+      "decision": 47,
+      "why": "That one is about programs that call each other. Here it is people."
+    },
+    {
+      "decision": 92,
+      "why": "This is about the moment at the door. That one asks what people show at each step afterwards, and how it is taken back."
+    }
+  ],
+  "keepInMind": [
+    "The first two are often offered side by side. The question is what people use when they don’t think about it.",
+    "The way back is a door too, and thieves try the weakest one. A key in the device is worth no more than the email that replaces it.",
+    "A long password helps against guessing. It doesn’t help against a page that asks for it."
+  ],
+  "lens": {
+    "questions": [
+      "Somebody has lost their phone and calls us. What happens, step by step?",
+      "What does a false page get out of a person who falls for it?",
+      "Whose list says who works at this company, and when do we hear of a change?",
+      "What can’t we do while the provider is down?"
+    ],
+    "warningSigns": [
+      "Two pages about signing in, and one line about “forgot password”.",
+      "Accounts of people who left the company long ago.",
+      "New rules for passwords as the answer to false sign-in pages."
+    ],
+    "strongAnswer": "“Our customers are firms. Each has its own list of staff, so the firm signs its people in and we hold no password. If the firm’s provider is down, new sign-ins wait and open work goes on. Whoever is taken off the list loses access here within ten minutes; we built that part ourselves.”"
+  },
+  "sources": [
+    {
+      "source": "nist-authentication",
+      "for": "Passwords and codes that are typed in can be passed on by a false page; a key bound to the real address can’t"
+    },
+    {
+      "source": "mandiant-snowflake-2024",
+      "for": "Passwords stolen years earlier still opened accounts that had no second factor"
+    },
+    {
+      "source": "entra-revoke-access",
+      "for": "Ending an account at the provider does not by itself end a session that the application has given out"
+    },
+    {
+      "source": "okta-2023",
+      "for": "A provider can be broken into itself, and some of its customers with it"
+    }
+  ]
+}

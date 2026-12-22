@@ -1,0 +1,44 @@
+{
+  "id": "tell-nine-wrong-days",
+  "card": "fork",
+  "decision": 13,
+  "domain": "logistics",
+  "text": "In a large warehouse every pallet that moves is reported, 700 times a second. Three programs work with these reports: the stock, the screens at the gates and the bills. A report is gone once all three have it. In May the program for the bills counted wrongly for nine days, and clerks worked them out by hand. Their overtime cost €9,000. In July a fourth program came along, for an insurer, who pays €5,000 a month from the day on which it can look back over ninety days. It had to begin with none. To keep ninety days of reports would cost €1,500 a month.",
+  "reasons": [
+    {
+      "id": "wanted-again",
+      "text": "What has been read once is wanted again later"
+    },
+    {
+      "id": "four-receivers",
+      "text": "Four programs want each report, and one sender can’t serve four"
+    },
+    {
+      "id": "none-may-fail",
+      "text": "A report that gets lost makes the stock wrong, so it must be saved with the movement"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "To keep the reports costs €18,000 a year. The nine wrong days alone don’t pay for that: they cost €9,000. But the insurer’s program could have earned from its first day, and three months without it are another €15,000. A year like this one pays for it. With ninety days of reports, the bills go back and count again, and a new program starts at the beginning. Four receivers alone would be no reason: a queue can hand a copy to each of them. And that reports got lost, nobody has said.",
+    "cost": "€1,500 a month for five billion reports, and a system that is harder to run than a simple queue.",
+    "whatFlips": "If new programs were content to begin today, €9,000 once would not pay for it, and a queue would do.",
+    "reason": "wanted-again",
+    "decidedBy": [
+      "look back over ninety days",
+      "Their overtime cost €9,000",
+      "would cost €1,500 a month"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "kafka-introduction",
+        "for": "Events are kept for a set time and can be read as often as needed"
+      },
+      {
+        "source": "kafka-design",
+        "for": "A reader can go back and read again, for example after a mistake has been repaired"
+      }
+    ]
+  }
+}

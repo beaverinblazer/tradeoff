@@ -1,0 +1,32 @@
+{
+  "id": "arrived-six-or-seven",
+  "card": "note",
+  "note": "what-a-connection-promises",
+  "domain": "community",
+  "text": "In a club’s app Mia writes “Let’s meet at six”. Her train enters a tunnel. The app waits, opens a new connection and sends her next message through it: “No, at seven.” In the network, the first message is still on its way.",
+  "choices": [
+    {
+      "id": "order-is-kept",
+      "text": "The club reads them in the order in which Mia wrote them"
+    },
+    {
+      "id": "first-is-dropped",
+      "text": "The first message is thrown away, because its connection is over"
+    },
+    {
+      "id": "may-turn-round",
+      "text": "The club may read “at six” last, and come at six"
+    }
+  ],
+  "key": {
+    "answer": "may-turn-round",
+    "why": "The right order is promised within one connection, and these are two. The new one knows nothing of the old one, and the old message may still get there. If the order matters, it has to be in the messages themselves, for example as a number that the app gives to each.",
+    "runs": ["may-turn-round", "may-turn-round", "may-turn-round"],
+    "sources": [
+      {
+        "source": "rfc-9293",
+        "for": "What a TCP connection promises: bytes in order and without gaps while it lasts; when it gives up; that checks on a quiet line are optional and off by default"
+      }
+    ]
+  }
+}

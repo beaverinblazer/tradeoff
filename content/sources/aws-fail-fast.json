@@ -1,0 +1,7 @@
+{
+  "id": "aws-fail-fast",
+  "title": "AWS Well-Architected: Fail fast and limit queues",
+  "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_fail_fast.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

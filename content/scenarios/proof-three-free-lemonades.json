@@ -1,0 +1,43 @@
+{
+  "id": "proof-three-free-lemonades",
+  "card": "fork",
+  "decision": 92,
+  "domain": "events",
+  "text": "At a festival, 1,200 helpers sign in on their phones when their shift of six hours begins. With the phone they open gates, order food and take things from the store. That is eleven small programs of eleven firms, each running in a container somewhere on the field. The line from the containers to the office breaks down several times a day, for up to twenty minutes. Last year some forty helpers went home early, and their phones went on opening everything until the shift was over. Three free lemonades were the damage.",
+  "reasons": [
+    {
+      "id": "check-alone",
+      "text": "Each program must be able to decide alone, and the end of the shift is early enough"
+    },
+    {
+      "id": "one-truth",
+      "text": "Eleven firms are involved, so there has to be one list in the office that all of them believe"
+    },
+    {
+      "id": "six-hours",
+      "text": "Six hours are too long for any proof, so it should be renewed every few minutes"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "When the line is down, a program that has to ask the office leaves the helpers standing at the gate. So the proof must be enough by itself. It would be nice to shut somebody out within minutes, but renewing needs the same line, and it breaks for twenty minutes at a time. And what does it save? Three lemonades. So give out a proof for one shift and let it run out.",
+    "cost": "Whoever goes home early, or loses the phone, still has open gates until the shift is over.",
+    "whatFlips": "If one of the programs paid out money, a proof for six hours would be too long for that one.",
+    "reason": "check-alone",
+    "decidedBy": [
+      "breaks down several times a day, for up to twenty minutes",
+      "Three free lemonades were the damage"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+      },
+      {
+        "source": "owasp-json-web-tokens",
+        "for": "A signed token that must end early needs a stored list, and then it is no longer checked by itself alone"
+      }
+    ]
+  }
+}

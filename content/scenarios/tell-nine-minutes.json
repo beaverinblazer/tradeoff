@@ -1,0 +1,36 @@
+{
+  "id": "tell-nine-minutes",
+  "card": "fork",
+  "decision": 13,
+  "domain": "logistics",
+  "text": "A truck with a container stops at the gate of a harbour. The gate’s program asks the program of the customs office, which takes 80 milliseconds, and the barrier opens or stays down. 6,000 containers a day leave, and customs stops about twelve. To fetch one back from the road costs €2,500. In March the customs program was down for nine minutes. About forty trucks stood there, the queue lasted until evening, and the hauliers sent a bill for €24,000. “Open at once and ask a minute later,” says a colleague. “Then one can break down without the other.”",
+  "reasons": [
+    {
+      "id": "gone-by-then",
+      "text": "A truck that should have been kept is gone before the answer comes"
+    },
+    {
+      "id": "one-takes-both",
+      "text": "A part that breaks down must never take another one with it"
+    },
+    {
+      "id": "too-short",
+      "text": "80 milliseconds are so short that no driver of a truck notices them"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The colleague is right that the two hang together. But do the sum: twelve containers a day, fetched back for €2,500 each, are €30,000, and that every day. The breakdown cost €24,000, once. So the barrier waits for the answer. What to do when no answer comes is a question of its own. For nine minutes the gate could open without asking, if customs agrees: of forty trucks, most likely none would have been stopped.",
+    "cost": "When the customs program is down, the gate needs a rule for what to do without it.",
+    "whatFlips": "If the containers stood in a yard behind the gate for another hour anyway, customs could still stop them there, and no truck would have to wait for the answer.",
+    "reason": "gone-by-then",
+    "decidedBy": ["customs stops about twelve", "To fetch one back from the road costs €2,500"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "The sender waits for an answer it needs; otherwise messages keep one part’s breakdown from spreading"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "decision": 47,
+  "setting": "The programs that call the order service, and how it knows that they may.",
+  "steps": [
+    {
+      "change": "Think back to the first year. It is one small system and one team. Nothing in it is sensitive, and nothing outside can reach it.",
+      "best": "A",
+      "why": "Whoever is in this network is one of three people, and there is nothing to take. Keys and identities would be work every month, for a danger that nobody can name. But say aloud that it is a risk, and write down when to look again.",
+      "youPay": "Whoever gets in may call everything: a risk taken knowingly."
+    },
+    {
+      "change": "The server of one restaurant chain must now call the order service, from outside.",
+      "best": "B",
+      "why": "It is not in our network, so it has to show something. There is one caller, and we know the people there. A key that only the two sides know is enough, if somebody at each side looks after it.",
+      "youPay": "An owner for the key, and a way to replace it in minutes."
+    },
+    {
+      "change": "And inside? The callers there are now forty services of six teams. If one is broken into, it must not open the rest.",
+      "best": "C",
+      "why": "The network says nothing any more: an intruder in one of the forty is in it too. And keys between forty services would be hundreds. So each service gets a proof of who it is, good for a short time and renewed by itself, and the order service lets in only those it expects.",
+      "youPay": "Something that hands out and renews identities, and may not fail."
+    },
+    {
+      "change": "The next caller is outside again: one partner, whose old system can’t renew anything by itself.",
+      "best": "B",
+      "why": "It is the second step again. An identity that runs out every hour is of no use to a system that can’t fetch a new one. One caller, one key, one person at each side who looks after it.",
+      "youPay": "An owner for the key again, and a way to replace it in minutes."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nist-zero-trust",
+      "for": "Being on the private network should earn no trust by itself; whoever gets in there can move on without hindrance"
+    },
+    {
+      "source": "cloudflare-2023",
+      "for": "One token and three accounts for programs had leaked, were not replaced because they were thought to be unused, and let a stranger in"
+    },
+    {
+      "source": "google-beyondprod",
+      "for": "Each service has an identity of its own, and a separate short ticket carries the user’s; so a service that is broken into can do less"
+    },
+    {
+      "source": "owasp-secrets-management",
+      "for": "A secret needs an owner and a way to be replaced quickly: both keys work for a while, then the old one is ended"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "number": 27,
+  "unit": 7,
+  "area": "failure-and-overload",
+  "question": "More work arrives than we can do. What gives?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Put it in a queue",
+      "winsWhen": "It is a short rush, and the work is worth the same afterwards.",
+      "costs": "Everything in the queue comes later. And a queue that never gets empty only hides the trouble.",
+      "givenAwayBy": ["queue", "waiting line", "backlog", "buffer", "work it off"]
+    },
+    {
+      "id": "B",
+      "name": "Refuse some of it early, the least important first",
+      "winsWhen": "The rush lasts, or a late answer is worth nothing.",
+      "costs": "Some people are turned away, and somebody has to decide who.",
+      "givenAwayBy": ["load shedding", "shed load", "refuse some", "turn some away", "reject early"]
+    },
+    {
+      "id": "C",
+      "name": "Do less for each",
+      "winsWhen": "A simpler answer is nearly as good, and much cheaper to make.",
+      "costs": "A worse answer for everybody, and a second way of making it that has to be kept in order.",
+      "givenAwayBy": ["do less", "simpler answer", "lower quality", "degraded", "cheaper version"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who notices",
+      "values": {
+        "A": "Everybody: they wait",
+        "B": "A few, very much",
+        "C": "Everybody, a little"
+      }
+    },
+    {
+      "name": "What it needs to work",
+      "values": {
+        "A": "A quieter time soon after",
+        "B": "A quick way to say no, and an order of importance",
+        "C": "A cheaper way that has been tried out"
+      }
+    },
+    {
+      "name": "If the rush doesn’t end",
+      "values": {
+        "A": "The wait gets longer and longer",
+        "B": "Goes on working",
+        "C": "Goes on working, up to its own limit"
+      }
+    },
+    {
+      "name": "If the answer is needed now",
+      "values": {
+        "A": "Useless",
+        "B": "Good for those who get in",
+        "C": "Good, if the simpler one will do"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How long an answer stays worth something.",
+    "How long the rush lasts, and whether there is a quiet time after it.",
+    "How much worse a cheaper answer really is.",
+    "Whether some of the work matters less than the rest."
+  ],
+  "whatFlips": [
+    "If more comes in over a whole day than you can do in a day, a queue only puts off the decision.",
+    "Once people wait at a screen, a queue longer than their patience is work for nobody.",
+    "If the simpler answer does as well in a trial, stop asking which people to turn away."
+  ],
+  "confusedWith": [
+    {
+      "decision": 25,
+      "why": "There something else is broken, and we work round it. Here everything works, and there is too much to do."
+    },
+    {
+      "decision": 26,
+      "why": "That one stops a single caller who takes too much. Here nobody takes too much, and it is still too much for us."
+    }
+  ],
+  "keepInMind": [
+    "More machines are the better answer if they come in time. This one is for the minutes until then, and for the day when there are no more.",
+    "Give every queue a longest wait, and throw away what has waited longer.",
+    "Decide on a quiet day who comes first. At noon on Friday everybody is important.",
+    "Saying no costs something too. Say it before the work has begun."
+  ],
+  "lens": {
+    "questions": [
+      "What is this answer worth in a minute, and in an hour?",
+      "How much comes in on a whole day, and how much can we do in one?",
+      "What could we leave out so that hardly anybody would miss it?",
+      "Whom do we turn away first, and who has decided that?"
+    ],
+    "warningSigns": [
+      "“Nothing is lost, it all goes into the queue.”",
+      "Machines that are all busy, and people who get nothing.",
+      "A queue without a limit, and nobody who watches its age.",
+      "Everything has the highest priority."
+    ],
+    "strongAnswer": "“People leave after four seconds, so a queue of eight is work for nobody. In a trial the best sellers did as well as the personal picks, so everyone gets those until one o’clock. If even that is too much, we turn away new visitors first, not people who are paying.”"
+  },
+  "sources": [
+    {
+      "source": "azure-load-leveling",
+      "for": "A queue evens out a short rush; it doesn’t suit work that needs an answer at once, and it grows if more comes in than is done"
+    },
+    {
+      "source": "aws-load-shedding",
+      "for": "An overloaded server should refuse some work early, the least important first, and drop what is already too late"
+    },
+    {
+      "source": "aws-queue-backlogs",
+      "for": "A queue that has grown long keeps everybody waiting for old work, and takes long to catch up"
+    },
+    {
+      "source": "sre-handling-overload",
+      "for": "Under overload, answer with less, or refuse by importance"
+    },
+    {
+      "source": "sre-cascading-failures",
+      "for": "Short queues, early refusals and simpler answers keep a server up"
+    }
+  ],
+  "ddia": [2, 12]
+}

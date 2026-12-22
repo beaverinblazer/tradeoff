@@ -1,0 +1,51 @@
+{
+  "decision": 14,
+  "setting": "The company’s own program, from its first line on.",
+  "steps": [
+    {
+      "change": "One team of three writes it. What belongs together changes every month: the baskets have just moved from the menus to the orders.",
+      "best": "A",
+      "why": "Every border you draw now will be wrong in a month. Inside one program, moving something is an afternoon’s work. Between services it would be a change on both sides and one on the way between them.",
+      "youPay": "Parts that grow into each other if nobody watches."
+    },
+    {
+      "change": "Four teams work in it now, and the parts have kept their shape for a year. They release together every evening, and nobody waits.",
+      "best": "B",
+      "why": "Four teams who use each other’s tables break each other’s work. That takes borders, not a network. If a tool refuses every call that goes past another part’s front door, the teams are safe from each other. And an order can still be saved in one step.",
+      "youPay": "Rules that a tool must check with every build, and still one release for all."
+    },
+    {
+      "change": "Some releases wait a week, because somebody’s part isn’t ready. By now the company has people who can run many services.",
+      "best": "C",
+      "why": "Now it is the common release that hurts, and no border inside the program helps with that. If each team can release alone, only its own work waits for it. The parts are cut where the borders have been for a year.",
+      "youPay": "Calls that can fail, steps that span several services, and much more to run and to watch.",
+      "contested": {
+        "why": "One side says that releasing alone is worth all of this. The other side stays with one program: switch off what isn’t ready, release the rest every day, and spread it over machines only when it is deployed. Then no two versions ever have to fit each other. Both sides have seen the other’s way go wrong."
+      }
+    },
+    {
+      "change": "Teams are joined. One team now looks after six of the services, and nearly every change touches three of them.",
+      "best": "B",
+      "why": "The gain was that nobody waits for another team. Here there is no other team, so all that is left is the price: three releases for one change, and calls that can fail. What the same people change together belongs together, with its borders kept.",
+      "youPay": "The work of putting them back together, and one release for the six again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-microservices",
+      "for": "Independent releases, fault isolation, and the skills it takes; what changes together should be deployed together"
+    },
+    {
+      "source": "modern-cloud-applications",
+      "for": "Why borders in the code and borders in the network are two different things"
+    },
+    {
+      "source": "spring-modulith-verification",
+      "for": "Borders inside one program that a tool checks"
+    },
+    {
+      "source": "goodbye-microservices",
+      "for": "One team with many services, and its way back"
+    }
+  ]
+}

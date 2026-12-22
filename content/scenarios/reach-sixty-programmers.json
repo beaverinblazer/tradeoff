@@ -1,0 +1,40 @@
+{
+  "id": "reach-sixty-programmers",
+  "card": "fork",
+  "decision": 48,
+  "domain": "platform",
+  "text": "A company’s 60 programmers share one system for building and testing their programs. Three times last year one of them started something so large that nobody else could do anything for an hour. An hour of a programmer costs about €60. To give each team room of its own would keep two people busy for two months, which is about €35,000. No customer uses the system or can notice it. The programmers have written “never again” on the wall of the kitchen.",
+  "reasons": [
+    {
+      "id": "teams-alike",
+      "text": "The teams do the same kind of work, so each could easily have room of its own"
+    },
+    {
+      "id": "cheaper-to-bear",
+      "text": "Three such hours cost less than what it takes to prevent them"
+    },
+    {
+      "id": "never-again",
+      "text": "Whatever has happened three times will happen again, and the programmers are tired of it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "cheaper-to-bear",
+    "why": "60 people times three hours times €60 are €10,800 a year. The work would cost €35,000, so it would pay after more than three years, if nothing else changes. Until then a smaller thing helps: whoever starts something large does it in the evening. That it will happen again is true. It is only cheaper than the cure.",
+    "cost": "About three lost hours a year, and the writing on the wall stays.",
+    "whatFlips": "With 600 programmers the same three hours would cost €108,000 a year, and the work would have paid for itself after four months.",
+    "decidedBy": ["nobody else could do anything for an hour", "about €35,000"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-when-cells",
+        "for": "What copies cost: more machines, a layer in front, special tools; worth it only where failures are very dear"
+      },
+      {
+        "source": "azure-bulkhead",
+        "for": "A pool for each kind of work or customer keeps one of them from using up all the room, and leaves some of it idle"
+      }
+    ]
+  }
+}

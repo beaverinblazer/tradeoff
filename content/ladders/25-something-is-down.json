@@ -1,0 +1,60 @@
+{
+  "decision": 25,
+  "setting": "The page where a customer orders.",
+  "steps": [
+    {
+      "change": "“People also ordered” is down. In that box we suggest a drink to go with the pizza. About three orders in a hundred get larger because of it.",
+      "best": "B",
+      "why": "Everybody came to order, and nobody came for that box. So the page appears without it, and three orders in a hundred stay a little smaller. An error would lose the other 97 as well. And an old suggestion isn’t worth a second path.",
+      "youPay": "A few drinks not sold, and a page built so that a part of it can be missing."
+    },
+    {
+      "change": "The menu service is down. Restaurants change their menus once or twice a day, and we have kept the last one of each.",
+      "best": "C",
+      "why": "Without a menu nobody can order, so the page without that part is useless. And a menu from an hour ago is nearly always still right. Show it, and say from when it is.",
+      "youPay": "Now and then somebody orders a dish that is gone, and the kitchen has to call.",
+      "contested": {
+        "why": "Some would rather show an error: the kept menus are used only when something is broken, so nobody knows whether they work. The answer is to use them every day, and then they are no longer a second path."
+      }
+    },
+    {
+      "change": "The payment provider is down, and it is the only one we have. For some payments it has not said whether the money was taken.",
+      "best": "A",
+      "why": "There is no old answer to “did the money arrive?”, and a guess costs somebody €20. Let people look at the menu, but say clearly that paying doesn’t work, before they have typed in a card. And say to those in between that we are checking.",
+      "youPay": "Lost orders, as long as it lasts."
+    },
+    {
+      "change": "We now have two providers. The second one takes a tenth of all payments every day, and last month it took all of them for an evening, as a test.",
+      "best": "C",
+      "why": "This path is not a hope. It worked ten minutes ago, and it has shown that it can carry everything. Send all new payments there. Those without an answer stay where they are until we know.",
+      "youPay": "Two contracts, two systems, and the work of keeping both in use.",
+      "contested": {
+        "why": "Some would put the same work and money into one provider and one good path. Two systems that both take money are twice as much to keep in order, on every day of the year."
+      }
+    },
+    {
+      "change": "To save money, the second provider got no more payments. That was a year ago. Now the first one is down.",
+      "best": "A",
+      "why": "In a year keys have run out, addresses have moved, and our own code has changed a hundred times. Perhaps it works. But the worst hour of the year is a bad time to find out, with other people’s money. So say that paying doesn’t work, and test the second one on Monday.",
+      "youPay": "Lost orders, and a contract that was paid for nothing."
+    }
+  ],
+  "sources": [
+    {
+      "source": "aws-graceful-degradation",
+      "for": "When a part that isn’t needed is missing, show the page without it; or use older data"
+    },
+    {
+      "source": "azure-circuit-breaker",
+      "for": "A default value, another way or a clear error while the service is down"
+    },
+    {
+      "source": "stripe-low-level-errors",
+      "for": "After a lost connection nobody knows whether a payment was made, so it can’t be guessed"
+    },
+    {
+      "source": "aws-avoiding-fallback",
+      "for": "A path used only in an emergency is untested and risky; if two paths exist, let both carry real work all the time"
+    }
+  ]
+}

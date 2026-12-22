@@ -1,0 +1,24 @@
+{
+  "id": "toomuch-small-pictures",
+  "card": "shift",
+  "decision": 27,
+  "domain": "platform",
+  "text": "Programmers put pictures on a platform, and a program makes a small preview of each. At noon more pictures come in than it can do. They wait, and by the evening all of them are done. Until its preview is there, a picture shows up as a grey box.",
+  "option": "A",
+  "newFact": "Since this month 110,000 pictures a day come in. The machines can do 100,000 in a day and a night.",
+  "key": {
+    "answer": "much-less",
+    "why": "A queue moves work from a busy hour into a quiet one. Now there is no quiet hour any more. Every day 10,000 more are left over, so after ten days a picture waits a whole day for its preview, and after a month three days. The queue doesn’t solve that, it only hides it for a while. More machines, a cheaper preview or fewer pictures: one of them it has to be.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "azure-load-leveling",
+        "for": "A queue evens out a short rush, and grows without end if more comes in than is done"
+      },
+      {
+        "source": "aws-queue-backlogs",
+        "for": "Once more comes in than is done, the queue grows, and catching up needs room to spare"
+      }
+    ]
+  }
+}

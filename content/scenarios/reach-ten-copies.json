@@ -1,0 +1,63 @@
+{
+  "id": "reach-ten-copies",
+  "card": "ask",
+  "decision": 48,
+  "domain": "documents",
+  "text": "“We’ll split our system into ten complete copies, with 300 customers in each,” says a team that runs a program for documents. “Then never more than a tenth can be down.” That is all you are told.",
+  "questions": [
+    {
+      "id": "still-shared",
+      "text": "What do all ten still use together?",
+      "worth": 3,
+      "why": "The sign-in, the settings, the layer in front: if one of them is down, all ten are. That decides whether “a tenth” is true."
+    },
+    {
+      "id": "last-failures",
+      "text": "What caused the last failures, and would each have stayed in one copy?",
+      "worth": 3,
+      "why": "If it was the data centre’s network each time, ten copies in there all go down together."
+    },
+    {
+      "id": "work-between",
+      "text": "How often does a customer need something that lies in another copy?",
+      "worth": 2,
+      "why": "If often, the copies depend on each other again. With documents it is probably rare, but shared folders are worth a look."
+    },
+    {
+      "id": "who-looks-after",
+      "text": "Who will look after ten instead of one?",
+      "worth": 1,
+      "why": "It costs time and tools, and has to be planned. But it doesn’t say whether the promise holds."
+    },
+    {
+      "id": "why-ten",
+      "text": "Why ten, and not eight?",
+      "worth": 0,
+      "why": "An eighth or a tenth: first it has to be true at all."
+    },
+    {
+      "id": "names-of-copies",
+      "text": "How do we decide which copy a new customer goes into?",
+      "worth": 0,
+      "why": "The emptiest one will do for the beginning."
+    }
+  ],
+  "key": {
+    "why": "“Never more than a tenth” is a promise about everything that the ten do not share. So look for what they do share, and go through the last failures one by one. What is left after that is the true number.",
+    "runs": [
+      ["still-shared", "last-failures"],
+      ["last-failures", "still-shared"],
+      ["still-shared", "last-failures"]
+    ],
+    "sources": [
+      {
+        "source": "aws-cells",
+        "for": "Complete copies for a part of the customers keep a fault or a bad release from reaching the others"
+      },
+      {
+        "source": "aws-when-cells",
+        "for": "What copies cost: more machines, a layer in front, special tools; worth it only where failures are very dear"
+      }
+    ]
+  }
+}

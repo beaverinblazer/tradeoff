@@ -1,0 +1,36 @@
+{
+  "id": "log-ten-days-away",
+  "card": "note",
+  "note": "what-an-event-log-promises",
+  "domain": "energy",
+  "text": "A log keeps the readings of electricity meters for seven days. The program that works out the bills has stood still for ten days, because nobody could find the fault. The log went on collecting all the time. Now the program starts again, at the place where it had stopped.",
+  "choices": [
+    {
+      "id": "three-days-gone",
+      "text": "The first three of these days are missing for good"
+    },
+    {
+      "id": "all-there",
+      "text": "Everything is there, because the program remembers how far it had come"
+    },
+    {
+      "id": "only-from-now",
+      "text": "It gets only what comes in from this day on"
+    }
+  ],
+  "key": {
+    "answer": "three-days-gone",
+    "why": "The place it had come to is still written down, but what stood there has been thrown away. Ten days away and seven days kept: three days are missing, and they must come from the meters or from a backup. So the time for which a log keeps things is also the time you have to repair a reader. Seven days sound long until the first of them is a holiday.",
+    "runs": ["three-days-gone", "three-days-gone", "three-days-gone"],
+    "sources": [
+      {
+        "source": "kafka-introduction",
+        "for": "Messages stay after they are read, for as long as you set, and those with the same key go into the same part"
+      },
+      {
+        "source": "kafka-design",
+        "for": "Each part has one reader in a group at a time, and the group’s place in it is a single number that can be set back"
+      }
+    ]
+  }
+}

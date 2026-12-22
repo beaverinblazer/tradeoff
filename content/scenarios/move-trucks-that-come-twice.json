@@ -1,0 +1,24 @@
+{
+  "id": "move-trucks-that-come-twice",
+  "card": "shift",
+  "decision": 39,
+  "domain": "logistics",
+  "text": "A freight company has a new program that plans how its 900 trucks a day are loaded. A wrong plan costs about €4,000, because the truck has to come back. The plans of the old program have been right for years. As soon as a plan is ready, either program orders the truck from a haulier. A truck that has been ordered twice comes twice, and both want to be paid.",
+  "option": "C",
+  "newFact": "In the new program, the ordering can be switched off. It then only writes its plans into a file.",
+  "key": {
+    "answer": "much-more",
+    "why": "Two things already spoke for it: a wrong plan is dear, and the old plans can serve as a measure. One thing made it impossible, the 900 trucks that would have come a second time each day. Now the new program can do all of its work and touch nothing outside. So let it plan every truck for some weeks, and look at each plan that differs before the first truck is loaded by it. What stays untested until the end is the ordering, so switch that on for a few trucks first.",
+    "runs": ["much-more", "much-more", "much-more"],
+    "sources": [
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Two versions get the same data, their results are compared, and a person goes through the differences"
+      },
+      {
+        "source": "flagger-mirroring",
+        "for": "Requests may be handled twice only if that does no harm"
+      }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "id": "proof-badge-at-the-bed",
+  "card": "fork",
+  "decision": 92,
+  "domain": "clinics",
+  "text": "In a hospital, a nurse holds a badge to the screen beside each bed. That takes a second, and one stays about five minutes. The screen then talks to fifteen services of different makers, and those can’t all ask one place each time. The badges are looked up when they are held to a screen, so one that is reported lost opens no screen from then on. But what is open stays open. The rule of the house is that twenty minutes after such a report nothing may be open any more. A supplier has offered a system that renews the proof in the background all day.",
+  "reasons": [
+    {
+      "id": "badge-again",
+      "text": "The nurse is at the next bed with the badge before a short proof would have to be renewed"
+    },
+    {
+      "id": "within-minutes",
+      "text": "It must end within minutes, so the screen has to fetch a new proof again and again"
+    },
+    {
+      "id": "health-data",
+      "text": "These are patients’ records, so each of the fifteen services must ask who is still allowed"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "“Within minutes” sounds like renewing. But renewing is there to spare people from signing in, and here they sign in at each bed, with one movement of the hand. So a proof for fifteen minutes is enough: it lasts longer than a visit, and it runs out before the twenty minutes are over. The lost badge itself opens nothing any more. A second token would be one more thing that can be stolen.",
+    "cost": "Whoever stays at a bed for longer than fifteen minutes has to hold the badge up again.",
+    "whatFlips": "If people signed in once in the morning with a password, they wouldn’t do it again every quarter of an hour, and the supplier would be right.",
+    "reason": "badge-again",
+    "decidedBy": [
+      "That takes a second, and one stays about five minutes",
+      "twenty minutes after such a report"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+      },
+      {
+        "source": "owasp-json-web-tokens",
+        "for": "A signed token that must end early needs a stored list, and then it is no longer checked by itself alone"
+      },
+      {
+        "source": "rfc-9700",
+        "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+      }
+    ]
+  }
+}

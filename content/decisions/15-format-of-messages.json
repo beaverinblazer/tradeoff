@@ -1,0 +1,144 @@
+{
+  "number": 15,
+  "unit": 5,
+  "area": "services-and-messages",
+  "question": "How strictly do we control the format of messages and stored data?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Agree on it by word (free-form JSON)",
+      "winsWhen": "One team has both ends in its hands, brings them out together, and the data is gone after minutes or hours.",
+      "costs": "A mistake shows only when a reader stumbles over it.",
+      "givenAwayBy": ["free-form JSON", "free JSON", "free-form", "schemaless", "by word of mouth"]
+    },
+    {
+      "id": "B",
+      "name": "A schema in the code, checked in every build",
+      "winsWhen": "Several teams share the data, or it is kept and read again, and every program that writes it goes through our builds.",
+      "costs": "A description to keep up to date, and a check that slows down each change a little.",
+      "givenAwayBy": [
+        "schema in the code",
+        "schema",
+        "Protobuf",
+        "Avro",
+        "JSON Schema",
+        "compatibility check",
+        "Buf"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A registry that refuses what doesn’t fit (schema registry)",
+      "winsWhen": "Many write it, some from builds we don’t control, so only a common checkpoint sees every change.",
+      "costs": "One more system that everybody who writes depends on.",
+      "givenAwayBy": ["schema registry", "registry", "Confluent", "Apicurio"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who notices a mistake first",
+      "values": {
+        "A": "The reader, when it is too late",
+        "B": "The one who made it, before the release",
+        "C": "The checkpoint, before the new form is used"
+      }
+    },
+    {
+      "name": "Whose changes are checked",
+      "values": {
+        "A": "Nobody’s",
+        "B": "Those that go through our builds",
+        "C": "Everybody’s"
+      }
+    },
+    {
+      "name": "Reading it after three years",
+      "values": {
+        "A": "If somebody still remembers",
+        "B": "Yes, with the description of that time",
+        "C": "Yes, the registry has all versions"
+      }
+    },
+    {
+      "name": "What there is to run",
+      "values": {
+        "A": "Nothing",
+        "B": "A step in the build",
+        "C": "A system that must always be there"
+      }
+    },
+    {
+      "name": "A quick change of the form",
+      "values": {
+        "A": "In a minute",
+        "B": "If old readers can still read it",
+        "C": "The same, and the registry must agree"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Who writes it, and do all of these programs go through builds of ours?",
+    "How long is it kept, and will it be read again by somebody who wasn’t there?",
+    "Can the two ends be brought out together, or does one of them stay behind?",
+    "What did the last wrong message cost, and how long until it was noticed?"
+  ],
+  "whatFlips": [
+    "Data that is kept for months moves an agreement by word to a schema in the code.",
+    "The first program that writes from outside our builds moves a schema in the code to a registry.",
+    "When all who write go through the same build again, a check there is enough.",
+    "One writer and one reader in the same team, and messages that are gone at once: an agreement by word will do."
+  ],
+  "confusedWith": [
+    {
+      "decision": 4,
+      "why": "There a caller can ask for the old version of an answer. A stored message can’t be asked for another one: it stays as it was written."
+    },
+    {
+      "decision": 51,
+      "why": "The rows of a table can be written again. A message that is stored stays as it is, and every reader has to live with it."
+    }
+  ],
+  "keepInMind": [
+    "Count those who write, not those who read. A mistake comes in where something is written.",
+    "A check compares form, not meaning. If “amount” turns from euros into cents, everything still fits.",
+    "Say which side is brought out first. If new readers can read old messages, begin with the readers. If old readers can read new ones, begin with the writers."
+  ],
+  "lens": {
+    "questions": [
+      "Who can write into this, and would you hear of it if they changed the form?",
+      "What happens to a reader if this field is missing tomorrow?",
+      "Can somebody who joins in three years read what we write today?",
+      "Which change would your check refuse? When did it last do so?"
+    ],
+    "warningSigns": [
+      "The form is described on a page, and the page is from last year.",
+      "“We only renamed it.”",
+      "A registry for two programs of the same team.",
+      "Messages are kept for years, and only one person knows what “status 7” meant."
+    ],
+    "strongAnswer": "“We write all of these messages ourselves and keep them for a year. So the form is described in the code, and the build refuses any change that last year’s readers or messages couldn’t bear. If partners begin to write as well, our build won’t see their changes. Then we need a checkpoint where the messages come in.”"
+  },
+  "sources": [
+    {
+      "source": "confluent-when-registry",
+      "for": "What goes wrong without an agreed form, and that a registry is for systems that are not brought out together"
+    },
+    {
+      "source": "confluent-schema-evolution",
+      "for": "Which changes old and new programs can bear, and which side is upgraded first"
+    },
+    {
+      "source": "azure-message-encoding",
+      "for": "JSON can be read without a schema; a schema is a contract, and keeping a store for schemas has its cost"
+    },
+    {
+      "source": "buf-breaking",
+      "for": "A check in the build that compares a schema with its past version"
+    },
+    {
+      "source": "protobuf-proto3",
+      "for": "Which changes to a message are safe"
+    }
+  ],
+  "ddia": [5]
+}

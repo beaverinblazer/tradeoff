@@ -1,0 +1,36 @@
+{
+  "id": "without-this-mornings-blood",
+  "card": "fork",
+  "decision": 25,
+  "domain": "clinics",
+  "text": "On a ward a program does one thing: it works out how much of a blood thinner each of the 40 patients gets, from the blood value of that morning. At one o’clock the laboratory’s computer stops answering, and nobody knows for how long. Yesterday’s values are still there. Last month a nurse compared: with the value of the day before, one dose in five would have been wrong. The medicine is due at six. Without the program a nurse has to call the laboratory, write the value down and look the dose up in a printed table. That takes six minutes for each patient.",
+  "reasons": [
+    {
+      "id": "four-in-five",
+      "text": "With yesterday’s value four doses in five are right, and that is better than no dose at all"
+    },
+    {
+      "id": "phone-in-time",
+      "text": "The old value is wrong too often, and the nurses still have time to do it by hand"
+    },
+    {
+      "id": "rest-is-useful",
+      "text": "The nurses can go on working with the rest of the page until the values are back"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "phone-in-time",
+    "why": "40 patients at six minutes each are four hours. It is one o’clock, so the last dose is known at five, an hour before the medicine is due. So the program says that it has no values from this morning and can’t work out a dose, and the ward picks up the phone. Yesterday’s value would mean eight wrong doses, and nobody would know which. And a page that does one thing has no rest.",
+    "cost": "Somebody sits at the phone for four hours.",
+    "whatFlips": "If the medicine were due at two and a missing dose were more dangerous than a wrong one, yesterday’s value, clearly marked, would be the better choice.",
+    "decidedBy": ["one dose in five would have been wrong", "The medicine is due at six"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-circuit-breaker",
+        "for": "While a service is down, answer with an error, an older or default value, or another way, depending on the case"
+      }
+    ]
+  }
+}

@@ -1,0 +1,148 @@
+{
+  "number": 24,
+  "unit": 7,
+  "area": "failure-and-overload",
+  "question": "A call got no answer in time. What do we do?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Give up quickly and say so",
+      "winsWhen": "The other side is overloaded, or the answer is worth nothing in a few seconds.",
+      "costs": "Somebody goes without, and has to be told.",
+      "givenAwayBy": ["fail fast", "give up", "stop trying", "no retries", "without retries"]
+    },
+    {
+      "id": "B",
+      "name": "Try again a few times, with growing random waits and a limit",
+      "winsWhen": "Calls get lost now and then, the other side has room, and doing it twice does no harm.",
+      "costs": "A longer wait, and more load on the other side just when it may be struggling.",
+      "givenAwayBy": ["retry", "retries", "retrying", "backoff", "jitter", "growing random waits"]
+    },
+    {
+      "id": "C",
+      "name": "Put it in a queue and finish it later",
+      "winsWhen": "Nobody waits for the answer, but it has to happen in the end.",
+      "costs": "A queue to run and to watch. And some of it happens late, or twice.",
+      "givenAwayBy": ["queue", "finish it later", "outbox", "dead letter", "in the background"]
+    },
+    {
+      "id": "D",
+      "name": "Ask a second copy after a short wait",
+      "winsWhen": "It only reads, equal copies have room, and a few calls are slow by bad luck.",
+      "costs": "A few more calls in all, and one of the two answers thrown away.",
+      "givenAwayBy": ["hedged", "hedging", "second copy", "backup request", "ask another copy"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How long the caller waits",
+      "values": {
+        "A": "Until the time limit, once",
+        "B": "Several time limits, and the waits between them",
+        "C": "Hardly at all",
+        "D": "A little longer than usual"
+      }
+    },
+    {
+      "name": "More load on the other side",
+      "values": {
+        "A": "None",
+        "B": "Up to as many times as you try",
+        "C": "The same calls, spread over a longer time",
+        "D": "A few in a hundred"
+      }
+    },
+    {
+      "name": "Does it happen in the end?",
+      "values": {
+        "A": "No, unless somebody asks again",
+        "B": "If the trouble is short",
+        "C": "Yes, unless the other side refuses it",
+        "D": "Yes, unless all copies are in trouble"
+      }
+    },
+    {
+      "name": "If the other side is overloaded",
+      "values": {
+        "A": "Helps it",
+        "B": "Makes it worse",
+        "C": "Helps, if the queue is emptied slowly",
+        "D": "Makes it worse"
+      }
+    },
+    {
+      "name": "Must it be safe to do twice?",
+      "values": {
+        "A": "No, but nobody knows whether it was done",
+        "B": "Yes",
+        "C": "Yes",
+        "D": "Yes: only for reading"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Why there is no answer: lost on the way, slow by bad luck, or too much to do.",
+    "Whether doing it twice does harm.",
+    "How long somebody is waiting, and what the answer is worth after that.",
+    "Who else on the way is already trying again."
+  ],
+  "whatFlips": [
+    "When a large part of all calls gets no answer, trying again adds to the trouble: give up.",
+    "If a second try would charge or send something twice, make that safe first, or don’t try again.",
+    "Once nobody waits for the answer any more, the work can move to a queue."
+  ],
+  "confusedWith": [
+    {
+      "decision": 13,
+      "why": "That one is chosen in advance: is an answer needed at all? This one is about a call that should have had one."
+    },
+    {
+      "decision": 25,
+      "why": "That one is about what the user sees once we have stopped trying. This one is about whether to go on trying, and how."
+    }
+  ],
+  "keepInMind": [
+    "No answer is not a no. The work may have been done, and only the answer got lost.",
+    "Every call to another machine needs a time limit. Without one, whoever waits is stuck as well.",
+    "Let the waits grow, and add some chance to each. Otherwise everybody comes back at the same moment.",
+    "Try again in one place only. Three tries in each of five layers are 243 calls at the bottom."
+  ],
+  "lens": {
+    "questions": [
+      "When no answer comes, what has usually happened on the other side?",
+      "What if it was done, and we do it again?",
+      "Who above and below us tries again too?",
+      "When do we stop, and what does the caller hear then?"
+    ],
+    "warningSigns": [
+      "Tries without a limit, or without a pause.",
+      "“We’ve set it to three tries everywhere, to be safe.”",
+      "A call with no time limit at all.",
+      "A time limit that somebody guessed."
+    ],
+    "strongAnswer": "“Only the order service tries again: twice, after about 100 and 300 milliseconds, each with some chance in it. The price is only read, so asking twice is safe. If more than one call in ten is a second try, it stops, because then the other side is ill and not the line. The customer hears after two seconds.”"
+  },
+  "sources": [
+    {
+      "source": "aws-timeouts-retries",
+      "for": "Trying again helps with short, rare faults and harms a side that is overloaded; growing waits, some chance in them, and one single place that tries again"
+    },
+    {
+      "source": "sre-handling-overload",
+      "for": "When much of the other side is overloaded, don’t try again: let the error go up. A limit on tries, and on their share of all calls"
+    },
+    {
+      "source": "sre-cascading-failures",
+      "for": "How layers that each try again multiply the calls, and why waits need chance and a limit"
+    },
+    {
+      "source": "aws-lambda-async-errors",
+      "for": "Work that nobody waits for goes into a queue, is tried again for hours, and may be done twice"
+    },
+    {
+      "source": "tail-at-scale",
+      "for": "A second request to another copy after a short wait cuts the slowest answers for a few per cent more load"
+    }
+  ],
+  "ddia": [2, 8, 9]
+}

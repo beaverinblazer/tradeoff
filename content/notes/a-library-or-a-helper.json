@@ -1,0 +1,17 @@
+{
+  "id": "a-library-or-a-helper",
+  "area": "services-and-messages",
+  "title": "A library or a helper beside it",
+  "text": "Calls between services need the same care everywhere: try again, encrypt, write down who called whom. That can be done by a library inside each service. Or by a helper, a small program that runs beside each service and through which all its calls go.\nThe helper works for every language, and you can change it without touching the service. But it takes memory beside each copy and some time for each call. And it sees only calls, not what they mean. A library costs less and knows more, but you need one for each language, and every service has to take up each new version.",
+  "decisions": [14],
+  "sources": [
+    {
+      "source": "azure-sidecar",
+      "for": "A helper beside each service works for every language and for programs that can’t do it themselves, and it costs memory and time"
+    },
+    {
+      "source": "azure-interservice",
+      "for": "What a helper layer does for calls between services, and that not every call may be repeated"
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "id": "without-todays-price",
+  "card": "shift",
+  "decision": 25,
+  "domain": "stays",
+  "text": "A site shows holiday homes with their prices. If the price service is down, it shows the last price it knows and the hour it is from. A guest who books then pays the host’s price of that moment. In one day about one price in 50 changes, by €15 on average.",
+  "option": "C",
+  "newFact": "Many hosts now let a program set their prices. In one day about one price in five changes, by €15 on average.",
+  "key": {
+    "answer": "less",
+    "why": "An older price is only as good as the price is steady. After an hour hardly any will be wrong even now, and the booking still puts it right. But after a day it is one in five instead of one in 50, and every fifth guest gets a surprise at the last step. So it still fits a short failure and hardly a long one. The older price needs an age limit now.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-circuit-breaker",
+        "for": "While a service is down, answer with an error, an older or default value, or another way, depending on the case"
+      },
+      {
+        "source": "aws-graceful-degradation",
+        "for": "Show the rest when a part that isn’t needed is missing"
+      }
+    ]
+  }
+}

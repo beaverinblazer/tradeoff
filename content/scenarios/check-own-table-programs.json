@@ -1,0 +1,39 @@
+{
+  "id": "check-own-table-programs",
+  "card": "fork",
+  "decision": 44,
+  "domain": "logistics",
+  "text": "A warehouse stores the goods of fourteen companies. All movements of goods are in one table. The app for the companies has shown each one only its own goods for years, without a mistake. Now ninety people in these companies want to use table programs of their own, and write their questions to that table themselves. That would take five weeks to build. Instead, the app could make a file for each company every night. That would take three days, and for seventy of the ninety it would do. The other twenty decide all day long, by what has moved in the last few minutes, where their trucks go. They work for the two largest companies, which are competitors.",
+  "reasons": [
+    {
+      "id": "no-program-between",
+      "text": "Between the ninety people and the table there is no program of ours that could look"
+    },
+    {
+      "id": "app-has-the-rule",
+      "text": "The app has done it right for years, and with a file every night it would do so here too"
+    },
+    {
+      "id": "rule-in-common",
+      "text": "The app and the table programs need the same rule, so it must be kept in common"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Three days against five weeks, and the app’s check has earned its trust. For seventy people the file is the right thing, and they can have it next week. But no file from last night says where a truck should go now, and neither does one from an hour ago. So the twenty have to ask the table itself, past the app, and from a table program anybody may ask for everything, the competitor’s goods too. A common rule would have to be asked by somebody, and a table program doesn’t ask. What is left is the place that every question has to reach. It must give out only the rows of the company to which the sign-in belongs.",
+    "cost": "Five weeks. And the rule now lives in the app and at the table, and both must be changed together.",
+    "whatFlips": "If all ninety were happy with a file every night, the app’s check would be enough.",
+    "reason": "no-program-between",
+    "decidedBy": [
+      "write their questions to that table themselves",
+      "by what has moved in the last few minutes"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "postgres-row-security",
+        "for": "Row rules filter every normal query, but administrators and usually the table’s owner skip them"
+      }
+    ]
+  }
+}

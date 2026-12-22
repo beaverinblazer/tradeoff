@@ -1,0 +1,20 @@
+{
+  "id": "limit-dates-for-passports",
+  "card": "shift",
+  "decision": 26,
+  "domain": "public",
+  "text": "On a city’s page people look for a free date to get a passport. Resellers’ programs ask 600 times a minute, and a person perhaps ten times. Whoever goes above 60 a minute is refused at the edge for the rest of the day. Hardly anybody shares an address here.",
+  "option": "A",
+  "newFact": "Since the summer twice as many people have been looking for a date. Each still asks about ten times a minute.",
+  "key": {
+    "answer": "same",
+    "why": "The limit looks at one address at a time. A person is at ten and a program at 600, and the line in between is still at 60. How many people there are doesn’t matter for that. More people may be too much for the page one day, but this limit neither causes that nor cures it.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "cloudflare-rate-limits",
+        "for": "Counting by address at the edge, and that visitors behind one address are counted together"
+      }
+    ]
+  }
+}

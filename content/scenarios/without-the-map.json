@@ -1,0 +1,20 @@
+{
+  "id": "without-the-map",
+  "card": "shift",
+  "decision": 25,
+  "domain": "community",
+  "text": "Under each match, a club’s page has a map of the place. If the map service is down, the page appears without the map. The trainer then usually gets some calls: “Where do we have to go?”",
+  "option": "B",
+  "newFact": "The street and number now stand in words above the map as well.",
+  "key": {
+    "answer": "more",
+    "why": "The map was more than an extra: some people found the place only with it. Now the words tell them, and the map has become a convenience. So the page without it is an even better answer than before. That is often the cheapest work: not a second map, but a page that needs the first one less.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "aws-graceful-degradation",
+        "for": "Show the rest when a part that isn’t needed is missing"
+      }
+    ]
+  }
+}

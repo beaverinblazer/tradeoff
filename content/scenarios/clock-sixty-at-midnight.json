@@ -1,0 +1,32 @@
+{
+  "id": "clock-sixty-at-midnight",
+  "card": "note",
+  "note": "work-at-a-set-time",
+  "domain": "documents",
+  "text": "Sixty teams of a company have a job that runs each night, and all sixty chose midnight. Each needs three minutes when it is alone. At midnight the database is so busy that the search takes half a minute, and it lasts until twenty past. Nobody needs a result before six in the morning.",
+  "choices": [
+    {
+      "id": "spread",
+      "text": "Give each job another minute between midnight and five"
+    },
+    {
+      "id": "two-o-clock",
+      "text": "Move all of them to two o’clock, when fewer people search"
+    },
+    {
+      "id": "larger",
+      "text": "Buy a database that is large enough for sixty jobs at once"
+    }
+  ],
+  "key": {
+    "answer": "spread",
+    "why": "Sixty jobs of three minutes are three hours of work, and there are six hours until the morning. The only reason for the crowd is that everybody likes round numbers. At two o’clock it would be the same crowd, with fewer people to see it. A larger database would stand idle for the rest of the day.",
+    "runs": ["spread", "spread", "spread"],
+    "sources": [
+      {
+        "source": "sre-periodic-scheduling",
+        "for": "Some jobs may be left out and some may not; a missed run is easier to repair than a double one; and don’t start everything at midnight"
+      }
+    ]
+  }
+}

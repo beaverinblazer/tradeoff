@@ -1,0 +1,57 @@
+{
+  "id": "tell-everything-decoupled",
+  "card": "ask",
+  "decision": 13,
+  "domain": "platform",
+  "text": "Every program in the company is built by one build tool. When it has finished, it calls three others: the chat, the security check and the release tool. “We want an event log between them,” says the team. “Then everything is decoupled.” You have time for two questions.",
+  "questions": [
+    {
+      "id": "who-waits",
+      "text": "Does the build tool do anything with the answers of the three?",
+      "worth": 3,
+      "why": "If a build may only go on after the security check has said yes, that one stays a call. If the answers are thrown away, nothing speaks against sending messages."
+    },
+    {
+      "id": "who-reads-again",
+      "text": "Who would read an event a second time, and what for?",
+      "worth": 3,
+      "why": "That is what an event log can do and a simple queue can’t. If nobody can name such a reader, the smaller thing is enough."
+    },
+    {
+      "id": "how-many-builds",
+      "text": "How many builds are there on a busy day?",
+      "worth": 1,
+      "why": "Good to know for the size. But it hardly decides here: one company’s builds are few for a queue and for a log."
+    },
+    {
+      "id": "which-product",
+      "text": "Which product would you take, and who else uses it?",
+      "worth": 0,
+      "why": "That comes after the question whether you need one."
+    },
+    {
+      "id": "how-decoupled",
+      "text": "How far apart should the parts be in the end?",
+      "worth": 0,
+      "why": "“Decoupled” is a wish without a measure. The answer will be “as far as possible”, and you know as much as before."
+    }
+  ],
+  "key": {
+    "why": "“Decoupled” sounds good and decides nothing. The first question finds out if somebody needs an answer. Then a call has to stay, whatever is built. The second finds out if a queue would do, which is a good deal less to run.",
+    "runs": [
+      ["who-waits", "who-reads-again"],
+      ["who-reads-again", "who-waits"],
+      ["who-reads-again", "who-waits"]
+    ],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "The sender waits for an answer it needs; otherwise messages keep one part’s breakdown from spreading"
+      },
+      {
+        "source": "kafka-introduction",
+        "for": "Events are kept for a set time and can be read as often as needed"
+      }
+    ]
+  }
+}

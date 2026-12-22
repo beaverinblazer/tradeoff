@@ -1,0 +1,32 @@
+{
+  "id": "silent-only-an-error",
+  "card": "note",
+  "note": "why-silence-tells-so-little",
+  "domain": "stays",
+  "text": "A site books holiday homes. For each booking its service blocks the home, takes the money and writes to the host, in that order. This time it answers after two seconds: “An unexpected error has occurred.”",
+  "choices": [
+    {
+      "id": "nothing-happened",
+      "text": "Nothing has happened, because the service has said so itself"
+    },
+    {
+      "id": "may-have-paid",
+      "text": "The guest may already have paid, although the booking looks as if it had failed"
+    },
+    {
+      "id": "only-the-email",
+      "text": "Only the message to the host is missing, because it comes last"
+    }
+  ],
+  "key": {
+    "answer": "may-have-paid",
+    "why": "An error is an answer, but it doesn’t say how far the service had got. It may have failed before the first step or after the second. So it tells you hardly more than silence does. Before anyone books again, the site has to look: is the home blocked, and has the money arrived?",
+    "runs": ["may-have-paid", "may-have-paid", "may-have-paid"],
+    "sources": [
+      {
+        "source": "stripe-low-level-errors",
+        "for": "After a lost connection, or an error on the other side, it isn’t clear whether the work was done"
+      }
+    ]
+  }
+}

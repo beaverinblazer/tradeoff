@@ -1,0 +1,58 @@
+{
+  "decision": 39,
+  "setting": "The company replaces systems that it has outgrown, one after another.",
+  "steps": [
+    {
+      "change": "The tool with which restaurants sign up. It is small, on Sundays nobody uses it, and the old one can be switched back on within minutes.",
+      "best": "A",
+      "why": "To run two of them for weeks would be more work than the tool itself. Do it on a Sunday, look at it on Monday, and go back if it doesn’t work. The worst that can happen is a restaurant that has to sign up again.",
+      "youPay": "A short break, and all the risk on one day."
+    },
+    {
+      "change": "The whole order system. It is large, it is used every minute, and all requests to it pass one gateway.",
+      "best": "B",
+      "why": "Nobody can say on which Sunday all of that would work. But the gateway can send every request to the old or to the new side. So one piece moves, and then the next, and if one of them is wrong, only this piece goes back.",
+      "youPay": "Two systems for a long time, and data that must be kept in step."
+    },
+    {
+      "change": "The piece that works out the couriers’ pay. A wrong sum is costly, the old sums are right, and working one out pays nobody yet.",
+      "best": "C",
+      "why": "Here the old system is worth more than any test: it has the right answer for each courier and each month. Let both work out the pay, pay by the old one, and look at every difference. When there have been none for a while, the new one takes over. The move as a whole still goes piece by piece.",
+      "youPay": "The work is done twice, and somebody explains every difference."
+    },
+    {
+      "change": "The piece that charges the customers’ cards. A second run would charge them a second time, and it can’t be held back.",
+      "best": "B",
+      "why": "What reaches the outside world can’t be done twice just to look at it. So real payments have to show if the new part works. Send it one in a hundred at first, look at each, and then more.",
+      "youPay": "Mistakes show only on real payments, so begin with few."
+    },
+    {
+      "change": "The hall in which the old system stands will be closed in six weeks. For the pieces that are still left, we would need five months.",
+      "best": "A",
+      "why": "Moving in pieces takes a side that stays, and it is going to be gone. So what is left moves on one day. The six weeks go into practice: move the data, let the full load onto the new side, and go back again, until it is boring.",
+      "youPay": "All the risk on one day, and a way back that has to be practised."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-strangler-fig",
+      "for": "Piece by piece through a gateway, and when it doesn’t fit: small systems, or an old one that must go soon"
+    },
+    {
+      "source": "swe-book-larger-testing",
+      "for": "Comparing the results of two versions on the same data"
+    },
+    {
+      "source": "github-move-fast",
+      "for": "Comparing old and new on live requests until no difference is left"
+    },
+    {
+      "source": "flagger-mirroring",
+      "for": "Requests that write or charge can’t simply be copied"
+    },
+    {
+      "source": "tsb-2018",
+      "for": "What a failed move can cost"
+    }
+  ]
+}

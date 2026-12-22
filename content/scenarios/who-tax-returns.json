@@ -1,0 +1,44 @@
+{
+  "id": "who-tax-returns",
+  "card": "fork",
+  "decision": 46,
+  "domain": "public",
+  "text": "A tax office has 38 districts and nine million returns. A clerk may work on a return if it comes from the clerk’s own district, if the firm’s income is below the clerk’s limit (there are four), and if it isn’t the return of a relative. All of this stands in the return and in the staff files. Until now there is one role for each district and limit. In January the limits change, as every year, and one person spends most of the month on it.",
+  "reasons": [
+    {
+      "id": "facts-are-there",
+      "text": "Everything that decides already stands in the return and in the file of the clerk"
+    },
+    {
+      "id": "clear-jobs",
+      "text": "District and limit are clear jobs, and it takes only a month a year to keep them in order"
+    },
+    {
+      "id": "single-returns",
+      "text": "In the end it is about single returns, so each clerk must be tied to the ones they may open"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "38 districts times four limits are 152 roles, and not one of them knows whose cousin somebody is. Ties between clerks and returns would know it, but there would be millions, and each new return needs some. Nobody gives anybody anything here. The right follows from three facts that are written down already. One rule compares them, and in January four numbers are changed in it.",
+    "cost": "If somebody asks who can open one certain return, the rule has to be tried on every clerk.",
+    "whatFlips": "If a clerk handed single cases to a colleague by choice, no fact would explain it, and it would have to be written down as a tie.",
+    "reason": "facts-are-there",
+    "decidedBy": [
+      "there are four",
+      "if it isn’t the return of a relative",
+      "All of this stands in the return and in the staff files"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "nist-attribute-access",
+        "for": "Roles can multiply until many of them have only a few members; rules about facts can use the time and the place"
+      },
+      {
+        "source": "nist-attribute-access",
+        "for": "With rules about facts it is hard to say beforehand who has access to a given thing, and some laws ask for just that"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "decision": 92,
+  "setting": "What each request from a phone or a browser shows, so that we know who it comes from.",
+  "steps": [
+    {
+      "change": "There is one application, and it checks each request itself. When somebody is shut out, the very next click must be refused.",
+      "best": "A",
+      "why": "Only a look at our own list tells us what is true now. With one application, that is one quick question for each request, and the list is right beside it. A token that says everything itself would go on saying it after we have changed our minds.",
+      "youPay": "A look-up on every request, and nobody gets any further if the list is down."
+    },
+    {
+      "change": "Twelve services now check each request, and it takes too long if all of them ask the same list. People sign in once a shift. If somebody is shut out, the end of the shift is early enough.",
+      "best": "B",
+      "why": "Let the proof carry its own answer: who this is, until when, and a signature. Each service checks it alone and asks nobody. The proof runs out with the shift, and here that is soon enough.",
+      "youPay": "Until it runs out, nothing can take it back."
+    },
+    {
+      "change": "Now a stolen account must be shut within five minutes. People still want to sign in only once a shift.",
+      "best": "C",
+      "why": "A token that is good for five minutes is worthless five minutes later. Nobody wants to sign in every five minutes, so the phone holds a second, stored token and fetches a new short one by itself. Shut the account, and the next renewal is refused. The twelve services still ask nobody.",
+      "youPay": "Every phone renews all the time, and each stored token has to be replaced when it is used."
+    },
+    {
+      "change": "And the page where our own staff change bank details? One application checks it, and access must end at once.",
+      "best": "A",
+      "why": "It is the first step again. Five minutes are plenty of time to change a bank account. One application asks one list, a few times a minute, and nothing speaks for a token here.",
+      "youPay": "A look-up on every request to this page."
+    }
+  ],
+  "sources": [
+    {
+      "source": "owasp-session-management",
+      "for": "The session is ended on the server; deleting the cookie does not stop a stolen copy"
+    },
+    {
+      "source": "owasp-json-web-tokens",
+      "for": "A signed token that must end early needs a stored list, and then it is no longer checked by itself alone"
+    },
+    {
+      "source": "rfc-9700",
+      "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+    }
+  ]
+}

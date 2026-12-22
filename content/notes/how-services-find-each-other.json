@@ -1,0 +1,14 @@
+{
+  "id": "how-services-find-each-other",
+  "area": "services-and-messages",
+  "title": "How services find each other",
+  "text": "Servers come and go, and their addresses with them. So a caller asks a list: who does the payments just now? That list is never quite true. A server that has just died still stands in it, and one that has just started doesn’t yet.\nSo two things belong together: the list says who might be there, and a check says who answers. A server that is in the list and doesn’t answer gets no more calls. One that answers but has dropped out of the list can still be used. And each caller should keep the last list it got, because the list can fail as well.",
+  "decisions": [14],
+  "sources": [
+    {
+      "source": "envoy-service-discovery",
+      "for": "The list of servers is allowed to be a little wrong, and a check of each server decides together with it"
+    }
+  ],
+  "ddia": [5]
+}

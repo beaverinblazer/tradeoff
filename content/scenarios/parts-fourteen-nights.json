@@ -1,0 +1,43 @@
+{
+  "id": "parts-fourteen-nights",
+  "card": "fork",
+  "decision": 14,
+  "domain": "stays",
+  "text": "Five teams work on one program for holiday homes and release it together twice a week. That is often enough for all of them. But no one dares to touch the prices, because forty places in the other parts reach right into them. One proposal is five services, for then nobody can reach in. In a trial, a call between two services took 4 milliseconds. To show the price of two weeks, the prices ask the calendar, the discounts and the taxes, once for each night. That page may take 200 milliseconds, and today it takes 120.",
+  "reasons": [
+    {
+      "id": "only-a-border",
+      "text": "What is missing is a border that holds, and a border needs no network"
+    },
+    {
+      "id": "somebody-reaches-in",
+      "text": "As long as it is one program, somebody will always reach in"
+    },
+    {
+      "id": "releases-are-fine",
+      "text": "The common release goes well, so there is nothing to put right"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Fourteen nights and three questions are 42 calls, and at 4 milliseconds each that is 168 more: the page would take nearly 290. One could ask for all nights at once, but that means tidying up the way the parts talk, and this can be done without a network. Five services would keep people out. So does a tool that refuses every build in which one part reaches into another. The releases are fine, and that is just why nothing speaks for more than a border.",
+    "cost": "Forty places have to be put right, and somebody must stand by the rule when a team is in a hurry.",
+    "whatFlips": "If teams had to wait for each other’s releases, a border inside the program would no longer be enough.",
+    "reason": "only-a-border",
+    "decidedBy": [
+      "That is often enough for all of them",
+      "forty places in the other parts reach right into them"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "spring-modulith-verification",
+        "for": "A tool can refuse calls that go past a part’s front door, inside one program"
+      },
+      {
+        "source": "modern-cloud-applications",
+        "for": "The costs of cutting an application into services: slower calls, borders that are hard to move, changes that no longer go out together"
+      }
+    ]
+  }
+}

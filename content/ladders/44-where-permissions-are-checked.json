@@ -1,0 +1,54 @@
+{
+  "decision": 44,
+  "setting": "The services behind the company’s apps, and who may see and do what in them.",
+  "steps": [
+    {
+      "change": "The rule is only this: nobody orders without being signed in.",
+      "best": "A",
+      "why": "For this rule nobody has to look at an order. It is only about who is knocking, and all of them knock at the same door. So one check there is enough, and the services behind it are spared the noise.",
+      "youPay": "This check knows nothing about single records."
+    },
+    {
+      "change": "Now customers may open only their own orders.",
+      "best": "B",
+      "why": "Whose order is number 4711? The gateway sees a number and a person, and can’t tell if they belong together. The order service has the order in its hand. So it asks one more question before it answers.",
+      "youPay": "Every service must do its own check, and any one can forget it."
+    },
+    {
+      "change": "It has happened: one filter was forgotten in a query, and a restaurant saw another one’s sales. The program’s account at the database is not the owner of the tables.",
+      "best": "C",
+      "why": "The service goes on checking. But somebody will forget a filter again, on some Friday. If the table itself gives out only the rows of the restaurant that is asking, a forgotten filter ends in an empty page and not in a letter from a lawyer.",
+      "youPay": "Rules in two places, and a program that must never connect as the owner, who skips them."
+    },
+    {
+      "change": "Meanwhile five services have copies of the same rules, and each change has to be made five times.",
+      "best": "D",
+      "why": "Five copies are five chances to be late. Keep the rules in one place, and let all five ask. That can be a library in each service that reads the same rules, or a service of its own.",
+      "youPay": "If it is a service, every request waits for it, and no answer has to mean no."
+    },
+    {
+      "change": "The next rule is about the caller alone: only partners on a paying plan may use the partners’ interface.",
+      "best": "A",
+      "why": "It is the first step again. The plan belongs to the caller and not to any record, so it can be asked at the door, once, before anybody has done any work.",
+      "youPay": "Again, it knows nothing about single records."
+    }
+  ],
+  "sources": [
+    {
+      "source": "owasp-microservices-security",
+      "for": "The gateway makes an early, coarse check; each service still checks access to its own records"
+    },
+    {
+      "source": "postgres-row-security",
+      "for": "Row rules filter every normal query, but administrators and usually the table’s owner skip them"
+    },
+    {
+      "source": "owasp-authorization-patterns",
+      "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+    },
+    {
+      "source": "zanzibar",
+      "for": "A shared permission service is on the way of every request, so it must answer fast and stay up; without its answer, services must refuse"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "partly-two-thousand-machines",
+  "card": "note",
+  "note": "part-of-it-works",
+  "domain": "video",
+  "text": "A video company has 2,000 machines. One of them breaks about once in three years, so people hardly ever think of it. A new program needs all 2,000 to be working, and it takes three days to make its result.",
+  "choices": [
+    {
+      "id": "hardly-ever",
+      "text": "It will hardly ever fail, because a machine works for three years"
+    },
+    {
+      "id": "once-a-month",
+      "text": "It will fail about once a month, and then it can be started again"
+    },
+    {
+      "id": "hardly-a-result",
+      "text": "It will hardly ever get as far as a result"
+    }
+  ],
+  "key": {
+    "answer": "hardly-a-result",
+    "why": "Three years are about 1,100 days. With 2,000 machines, nearly two of them break on an average day, so five or six in three days. What is rare for one machine is daily life for many. So a program on 2,000 machines must be able to do without a few, or save its state often enough to go on from there.",
+    "runs": ["hardly-a-result", "hardly-a-result", "hardly-a-result"],
+    "sources": [
+      {
+        "source": "nersc-checkpoint",
+        "for": "Long calculations save their state from time to time and go on from there after a failure"
+      },
+      {
+        "source": "aws-distributed-challenges",
+        "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+      }
+    ]
+  }
+}

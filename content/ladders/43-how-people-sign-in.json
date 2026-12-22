@@ -1,0 +1,48 @@
+{
+  "decision": 43,
+  "setting": "Signing in to the delivery company. We are able to run sign-in and the way back into an account safely. Each step is about other people.",
+  "steps": [
+    {
+      "change": "First the customers. They have all kinds of phones, many of them old, and no other account that we could rely on.",
+      "best": "A",
+      "why": "Whatever they use, it has to work on every phone, and a password does. The second factor is there for the day the password has leaked from some other site. Those with a newer phone can still be offered more.",
+      "youPay": "Passwords to guard, and people who can still be tricked into typing them somewhere else."
+    },
+    {
+      "change": "Now the couriers. All of them have a recent phone, and several have fallen for a false sign-in page.",
+      "best": "B",
+      "why": "A password can be typed into any page that asks for it, and so can a code. A key in the phone answers only the address it was made for. There is nothing left to type, so there is nothing to give away.",
+      "youPay": "A safe way back for everybody who loses a phone."
+    },
+    {
+      "change": "Now the staff of a large chain. The chain wants to decide itself who gets in, and its people already have company accounts.",
+      "best": "C",
+      "why": "The chain knows first who has started and who has left. If its own provider signs people in, a new cook needs no account from us, and one who has left can’t sign in here any more.",
+      "youPay": "We depend on that provider: if it is down or broken into, so are we. And leaving there does not end what is already open here."
+    },
+    {
+      "change": "Now small restaurants. They have no company accounts, and one old computer beside the till that everybody uses.",
+      "best": "A",
+      "why": "There is no company to sign people in, and an old computer that five people share is a poor place for anybody’s key. It is the first step again: something that everybody can type, and a second factor.",
+      "youPay": "Passwords to guard again, for the people who are easiest to trick."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nist-authentication",
+      "for": "Passwords and codes that are typed in can be passed on by a false page; a key bound to the real address can’t"
+    },
+    {
+      "source": "mandiant-snowflake-2024",
+      "for": "Passwords stolen years earlier still opened accounts that had no second factor"
+    },
+    {
+      "source": "entra-revoke-access",
+      "for": "Ending an account at the provider does not by itself end a session that the application has given out"
+    },
+    {
+      "source": "okta-2023",
+      "for": "A provider can be broken into itself, and some of its customers with it"
+    }
+  ]
+}

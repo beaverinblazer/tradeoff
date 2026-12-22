@@ -1,0 +1,43 @@
+{
+  "id": "then-came-the-cards",
+  "unit": 5,
+  "place": 7,
+  "title": "Then came the cards",
+  "story": "For two months the old and the new pay slips have agreed to the cent. There was a small party, and somebody sent a jar of honey.\n\nThe next part charges the cards of our customers. The plan for it has one page so far, and there is a date at the bottom. Before we write the second page, Liis puts a report on the table. It is about a bank that moved house. “Read it before the date gets any older,” says Liis, and goes to make tea.",
+  "diagram": {
+    "id": "after-the-order",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "TSB, a bank in the United Kingdom, April 2018. The bank moves the data of its customers to a new system. At once many of them can’t get at their money: not in the branches, not by phone, not online. All branches are affected, and many of the 5.2 million customers. Only in December is everything as usual again.",
+    "choices": [
+      {
+        "id": "data-mixed-up",
+        "text": "Part of the data was lost or mixed up on the way, so the accounts no longer fitted their owners"
+      },
+      {
+        "id": "not-ready",
+        "text": "The data had arrived well, but the new system failed as soon as people used it"
+      },
+      {
+        "id": "both-booked",
+        "text": "The old and the new system ran side by side for a while, and both booked the same payments"
+      },
+      {
+        "id": "everybody-looked",
+        "text": "The news of the move made far more customers than usual log in on the same day, just to look"
+      }
+    ],
+    "key": {
+      "answer": "not-ready",
+      "why": "The move that everybody was afraid of went well: the data arrived. What failed was the new system, on its first day of real work. The regulators later found that the bank had not planned and controlled the move well enough, nor the risk that came with the firm that ran much of the technology. It paid £48.65 million in fines and £32.7 million to its customers. So “the data is over there” is only half a move. The other half is a new side that has done the real work before anybody depends on it, and a way back that has been tried."
+    },
+    "postmortem": "tsb-2018"
+  },
+  "ladder": {
+    "decision": 39,
+    "steps": [4, 5]
+  },
+  "notes": ["work-at-a-set-time"]
+}

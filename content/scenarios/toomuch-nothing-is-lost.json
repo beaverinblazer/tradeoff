@@ -1,0 +1,63 @@
+{
+  "id": "toomuch-nothing-is-lost",
+  "card": "ask",
+  "decision": 27,
+  "domain": "assistant",
+  "text": "“If too many people ask at once, their questions wait in a queue,” says a team that has built an assistant for an online shop. “So nothing is lost, and we don’t need a limit.” That is all you are told.",
+  "questions": [
+    {
+      "id": "how-long-do-they-stay",
+      "text": "How long does somebody wait for an answer before leaving?",
+      "worth": 3,
+      "why": "If they leave after ten seconds and the queue is two minutes long, nothing is lost except all the customers."
+    },
+    {
+      "id": "whole-day",
+      "text": "How many questions come in on a whole day, and how many can you answer?",
+      "worth": 3,
+      "why": "If more come in than you answer, the queue never gets empty again, however good it is."
+    },
+    {
+      "id": "see-their-place",
+      "text": "Do people see how many are before them?",
+      "worth": 2,
+      "why": "If they do, some stay longer, and others leave in good time. It makes the wait easier to bear and not shorter."
+    },
+    {
+      "id": "normal-day",
+      "text": "How long is the queue on a normal afternoon?",
+      "worth": 1,
+      "why": "Good to compare with later. But the trouble begins on the day that isn’t normal."
+    },
+    {
+      "id": "which-queue",
+      "text": "Which program is the queue built with?",
+      "worth": 0,
+      "why": "All of them keep things safe. None of them makes people wait gladly."
+    },
+    {
+      "id": "text-kept",
+      "text": "How long do you keep the text of the questions?",
+      "worth": 0,
+      "why": "That matters for other reasons. It doesn’t change how long anybody waits."
+    }
+  ],
+  "key": {
+    "why": "“Nothing is lost” is true for the questions and says nothing about the people. A queue is only as good as the answer is late. So ask how long people stay, and whether the queue ever gets empty.",
+    "runs": [
+      ["whole-day", "how-long-do-they-stay"],
+      ["whole-day", "how-long-do-they-stay"],
+      ["how-long-do-they-stay", "whole-day"]
+    ],
+    "sources": [
+      {
+        "source": "azure-load-leveling",
+        "for": "A queue evens out a short rush, and grows without end if more comes in than is done"
+      },
+      {
+        "source": "aws-load-shedding",
+        "for": "Refuse early what is too much, the least important first, and don’t work on what is already too late"
+      }
+    ]
+  }
+}

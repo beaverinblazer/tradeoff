@@ -120,6 +120,10 @@
     {
       "decision": 50,
       "why": "That asks what a program runs on. A bought program and one of your own both have to run on something."
+    },
+    {
+      "decision": 14,
+      "why": "That one asks how to cut up a program of our own. This one asks whether it should be our own at all."
     }
   ],
   "keepInMind": [

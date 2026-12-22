@@ -1,0 +1,48 @@
+{
+  "decision": 27,
+  "setting": "It is 12:00, and all our machines are running. The work is to pick the dishes that we suggest to each person.",
+  "steps": [
+    {
+      "change": "The picks go into an email that is sent tomorrow morning. The rush lasts ten minutes, and the afternoon is quiet.",
+      "best": "A",
+      "why": "Nobody looks at these picks before tomorrow. So they can wait until two o’clock, and be exactly as good. To refuse some, or to make them worse, would give something away for nothing.",
+      "youPay": "Everything in the queue is done later, and somebody has to notice if it doesn’t get empty."
+    },
+    {
+      "change": "Now the picks are for the screen. Each one takes eight seconds at the moment, and people leave after four. Without picks, fewer people order.",
+      "best": "B",
+      "why": "With a queue the machines would work on picks for people who have left, and nobody would get any in time. So take in only as many as can be done in four seconds. The others get the page without picks, and at once.",
+      "youPay": "Some people are turned away, so decide on a quiet day who comes first."
+    },
+    {
+      "change": "We tried something: half of the people saw the city’s best sellers instead of their own picks. They ordered just as much. The best sellers are worked out once an hour for everybody.",
+      "best": "C",
+      "why": "If the cheap answer does as well, nobody has to be turned away. One list for the whole city instead of one for each person is nearly no work. It is a little less nice, and the orders say that this doesn’t matter at noon.",
+      "youPay": "A plainer page, and a second way of making it that has to be kept in order."
+    },
+    {
+      "change": "A football final and rain: now even the page with the best sellers is asked for twice as often as we can send it out.",
+      "best": "B",
+      "why": "There is nothing left to leave out: this is already the cheapest page. And a queue would again be longer than people’s patience. So half have to hear a quick no, and the other half get a page that works. If we try to serve all of them, nobody gets one.",
+      "youPay": "Every second person is turned away, and somebody has decided who."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-load-leveling",
+      "for": "A queue for a rush, if nobody needs the answer at once"
+    },
+    {
+      "source": "aws-fail-fast",
+      "for": "Don’t let old requests pile up that nobody waits for any more; refuse early instead"
+    },
+    {
+      "source": "aws-load-shedding",
+      "for": "Refuse early what goes beyond the limit, so that the rest is still served in time; the least important first"
+    },
+    {
+      "source": "sre-handling-overload",
+      "for": "Answer with less when there is too much, and refuse once even that is too much"
+    }
+  ]
+}

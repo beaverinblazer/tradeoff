@@ -1,0 +1,32 @@
+{
+  "id": "list-in-forty-programs",
+  "card": "note",
+  "note": "how-services-find-each-other",
+  "domain": "logistics",
+  "text": "A freight company has one service that knows all the routes. It runs on one machine, and its address stands in the settings of forty programs. Twice a year it moves to another machine. Then two people change forty settings in a day, and one is always forgotten. The last time, the invoices had no routes for two days.",
+  "choices": [
+    {
+      "id": "one-name",
+      "text": "Give all forty a name to ask for, and say in one place where it leads"
+    },
+    {
+      "id": "with-checks",
+      "text": "Bring in a system that keeps a list and checks every service every few seconds"
+    },
+    {
+      "id": "write-down",
+      "text": "Write down which forty programs they are, so that none is forgotten"
+    }
+  ],
+  "key": {
+    "answer": "one-name",
+    "why": "What hurts is that one fact stands in forty places. A name, looked up in the network’s own address book, puts it into one. A list with checks can do more, but it is for servers that come and go all day long, and this one moves twice a year. The written list would be the forty-first place that has to be right. If there were twenty copies that came and went with the traffic, a list with checks would be worth it.",
+    "runs": ["one-name", "one-name", "one-name"],
+    "sources": [
+      {
+        "source": "envoy-service-discovery",
+        "for": "The list of servers is allowed to be a little wrong, and a check of each server decides together with it"
+      }
+    ]
+  }
+}

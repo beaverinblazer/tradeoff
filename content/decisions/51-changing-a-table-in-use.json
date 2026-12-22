@@ -110,6 +110,14 @@
     {
       "decision": 36,
       "why": "Code can be back within minutes. A table that has changed often can’t, so it changes on its own day, before or after the code."
+    },
+    {
+      "decision": 15,
+      "why": "A stored message stays as it was written. The rows of a table can be written again."
+    },
+    {
+      "decision": 39,
+      "why": "There a whole system is replaced. Here one table changes, and the system around it stays."
     }
   ],
   "keepInMind": [

@@ -130,6 +130,10 @@
     {
       "decision": 38,
       "why": "That wakes somebody when users are hurt. A careful release finds the fault while only a few have met it."
+    },
+    {
+      "decision": 39,
+      "why": "There one system takes the place of another, over months. Here a new version of the same system goes out, within hours or days."
     }
   ],
   "keepInMind": [

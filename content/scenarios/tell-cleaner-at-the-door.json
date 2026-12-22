@@ -1,0 +1,40 @@
+{
+  "id": "tell-cleaner-at-the-door",
+  "card": "fork",
+  "decision": 13,
+  "domain": "stays",
+  "text": "A site for holiday homes saves each new booking and tells the cleaning firm, the key box and the host, 3,000 times a day. About once a week the program used to stop between the two, and guests came to a home that no one had cleaned. So now it tells the others first and saves afterwards. Twice a week the saving fails, because the night has just been taken, and a cleaner unlocks a home where people are asleep. If the three hear of a booking some minutes late, that is early enough. Two people look after the site.",
+  "reasons": [
+    {
+      "id": "second-can-fail",
+      "text": "Whichever of the two comes first, the other one can fail"
+    },
+    {
+      "id": "three-to-tell",
+      "text": "Three others must hear of each booking, and none of them has to answer at once"
+    },
+    {
+      "id": "try-once-more",
+      "text": "An announcement that fails only has to be tried again until it gets through"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "The team has tried both orders, and each has its own accident. The way out is to make one step of the two: the booking and a line “tell the others” go into the same database together, or neither does. A small program picks up the lines and tells the three. To try again doesn’t help, for a program that has just stopped tries nothing. And with 3,000 bookings a day, two people need no further system for this.",
+    "cost": "A small program must empty the table all day. If it stops after telling and before crossing out, the three hear of a booking twice.",
+    "whatFlips": "If a forgotten announcement did no harm, because the cleaning firm fetched the whole list each morning anyway, saving first and telling afterwards would be enough.",
+    "reason": "second-can-fail",
+    "decidedBy": ["used to stop between the two", "Twice a week the saving fails"],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Two writes in two places can disagree; saving the message with the record solves that"
+      },
+      {
+        "source": "postgres-select",
+        "for": "Several workers can empty a table without getting in each other’s way"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "after-eleven-accounts",
+  "card": "note",
+  "note": "the-first-day-after-a-break-in",
+  "domain": "video",
+  "text": "For nine days, a stranger had an administrator’s key at a video company. On the tenth day it is noticed. Five minutes later the key is replaced, and the old one opens nothing any more. In those nine days, eleven new accounts were made for colleagues, about as many as usual.",
+  "choices": [
+    {
+      "id": "may-still-be-in",
+      "text": "The stranger may still get in, with one of the eleven"
+    },
+    {
+      "id": "only-way-in",
+      "text": "The stranger is out, since the key was the only thing that was stolen"
+    },
+    {
+      "id": "usual-number",
+      "text": "The stranger is out, or there would be more new accounts than usual"
+    }
+  ],
+  "key": {
+    "answer": "may-still-be-in",
+    "why": "With an administrator’s key one can make further keys, and a clever guest does that on the first day. That there were eleven, as usual, says little: one more or less in nine days strikes nobody. So go through all eleven and ask who wanted each. At Cloudflare in 2023, the intruder did make an account of their own.",
+    "runs": ["may-still-be-in", "may-still-be-in", "may-still-be-in"],
+    "sources": [
+      {
+        "source": "cloudflare-2023",
+        "for": "An intruder made an account of their own to be able to come back, and keys that were not replaced let them in"
+      },
+      {
+        "source": "nist-incident-response",
+        "for": "Containing a break-in, keeping the evidence, and finding out how far it went"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "twelve-questions-at-the-door",
+  "unit": 6,
+  "place": 1,
+  "title": "Twelve questions at the door",
+  "story": "Twelve services now stand behind our gateway, and none of them trusts the others. Before it lifts a finger, each one asks the sign-in store: “Who is this?” At lunch, 15,000 requests a second arrive. On its way, each of them passes through four services on average.\n\nSince we opened in Warsaw, the store has been the busiest machine in the company. “It’s a flat with twelve rooms and a doorman in each,” says Marek, “and they all phone the same aunt.” Liis would like to know how often the aunt’s phone rings.",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "How many questions a second does the sign-in store get at lunch?",
+    "unit": "questions a second",
+    "key": {
+      "low": 55000,
+      "high": 65000,
+      "why": "15,000 requests, and each is asked about four times on its way: 60,000 questions a second. Not one of them is about food. And if the store stops for a moment, all twelve services stand at a closed door, though nothing is wrong with them. Twice as many services on the way would mean twice as many questions, without a single order more. So the question for the ladder is: does somebody have to be asked each time, or can the visitor bring the answer along?"
+    }
+  },
+  "ladder": {
+    "decision": 92,
+    "steps": [1, 2]
+  },
+  "notes": ["hashing-encrypting-signing"]
+}

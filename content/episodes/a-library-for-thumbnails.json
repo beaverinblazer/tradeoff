@@ -1,0 +1,54 @@
+{
+  "id": "a-library-for-thumbnails",
+  "unit": 6,
+  "place": 8,
+  "title": "A library for thumbnails",
+  "story": "One of our services makes small photos out of large ones. It does that with a free library, which somebody has looked after for years, in the evenings, for nothing. Since last night, somebody else looks after it.\n\nOur service fetched the new version at six this morning. It still makes lovely small photos. It is in the same private network as our other services, and one of those pays the couriers. “It can’t get at the money,” says Marek. “It does photos.” Liis looks for the place on the drawing where it says so. The last time we replaced a key that several services share, it took nine days.",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Any of our forty services may be next. What do we ask of a service that calls another?",
+    "choices": [
+      {
+        "id": "own-short-lived",
+        "text": "An identity of its own, which runs out within the hour"
+      },
+      {
+        "id": "inside-network",
+        "text": "That the call comes from inside our network"
+      },
+      {
+        "id": "knows-the-key",
+        "text": "The secret key of the service that it calls"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "already-inside",
+        "text": "The stranger is inside already, and one stolen service must not open the rest for long"
+      },
+      {
+        "id": "closed-outside",
+        "text": "Nobody gets into the network from outside, so whoever is in there is one of us"
+      },
+      {
+        "id": "only-two-know",
+        "text": "Only the two of them know it, so a stranger has nothing to show"
+      }
+    ],
+    "key": {
+      "answer": "own-short-lived",
+      "reason": "already-inside",
+      "why": "The stranger didn’t climb over the wall. We fetched them ourselves, at six in the morning. So “from inside” says nothing any more. A key for each service that is called sounds better. But the photo service has the keys that it needs, and now the stranger has them too, for nine days at least. With an identity of its own, the photo service can show only that it is the photo service, and the pay service has no business with photos. What is stolen today is worthless in an hour, unless the stranger is still inside. So it doesn’t replace throwing the library out.",
+      "runs": ["own-short-lived", "own-short-lived", "own-short-lived"]
+    }
+  },
+  "ladder": {
+    "decision": 47,
+    "steps": [3, 4]
+  },
+  "notes": ["think-like-a-burglar", "code-we-did-not-write"]
+}

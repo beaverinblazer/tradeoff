@@ -1,0 +1,17 @@
+{
+  "id": "bots-with-good-manners",
+  "area": "security-and-privacy",
+  "title": "Bots with good manners",
+  "text": "Most bots break nothing. They sign in, search and buy as people do, only more of it. Some try out passwords that were stolen elsewhere, because many people use one password in several places. Others buy up all the tickets.\nNo single sign gives them away. A limit for each address doesn’t help if they come from thousands. So look at several things together: the device, the pace, how many sign-ins fail. And ask what the bot earns here. If it costs more than that, it goes away by itself.",
+  "decisions": [43],
+  "sources": [
+    {
+      "source": "owasp-credential-stuffing",
+      "for": "Trying stolen passwords from elsewhere, why a limit per address isn’t enough, and what to look at instead"
+    },
+    {
+      "source": "owasp-automated-threats",
+      "for": "Bots that use a page as it was meant to be used, such as buying up tickets"
+    }
+  ]
+}

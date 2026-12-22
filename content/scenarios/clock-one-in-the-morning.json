@@ -1,0 +1,36 @@
+{
+  "id": "clock-one-in-the-morning",
+  "card": "note",
+  "note": "work-at-a-set-time",
+  "domain": "platform",
+  "text": "The machine that starts all jobs was down from ten in the evening until one. At midnight it should have started the monthly pay of 400 people; it is certain that nothing has been paid. And every five minutes a job should have deleted old files. What should happen at one o’clock?",
+  "choices": [
+    {
+      "id": "pay-and-one",
+      "text": "The pay runs late, and the clean-up runs once"
+    },
+    {
+      "id": "all-of-them",
+      "text": "All 37 runs that were missed are made up for, one after another"
+    },
+    {
+      "id": "next-turn",
+      "text": "Both wait for their next turn, so that nothing runs twice"
+    }
+  ],
+  "key": {
+    "answer": "pay-and-one",
+    "why": "The next turn of the pay is in a month, and 400 people won’t wait for that. The next turn of the clean-up is in five minutes, and one run deletes what 36 would have deleted. So the same gap gets two answers. That is why each job should say beforehand what happens when its time was missed.",
+    "runs": ["pay-and-one", "pay-and-one", "pay-and-one"],
+    "sources": [
+      {
+        "source": "sre-periodic-scheduling",
+        "for": "Some jobs may be left out and some may not; a missed run is easier to repair than a double one; and don’t start everything at midnight"
+      },
+      {
+        "source": "kubernetes-cronjob",
+        "for": "What happens to runs that were missed or that overlap, and that a job may start twice"
+      }
+    ]
+  }
+}

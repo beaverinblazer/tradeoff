@@ -1,0 +1,7 @@
+{
+  "id": "aws-sqs-visibility",
+  "title": "Amazon SQS: Visibility timeout",
+  "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

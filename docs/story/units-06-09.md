@@ -115,7 +115,7 @@ The menu service is down for ten minutes. Restaurants change their menus once or
 
 - **Ladder:** 25, steps 1–3
 - **Exercise (fork):** What should people see: the last menu we have, marked as old; an error that says what is wrong; or the page without its menu? *Answer:* the last menu we have. *Reason:* it is nearly always still true. Experts split here: some don't trust a second path that is hardly ever used.
-- **Diagram:** adds the page with its three parts: the menu, “people also ordered” and the payment.
+- **Diagram:** adds the service behind “people also ordered”, so that all three parts of the page are there.
 - **Notes:** N44
 
 ### 7.4 The other contract
@@ -129,7 +129,7 @@ It is Friday, and the payment provider is down. Somebody remembers a second prov
 
 ### 7.5 Strangers at the counter
 
-Since Monday the search answers slowly. Most of the requests come from thousands of addresses that we have never seen, each asks for pages that don't exist, and none of them signs in. They get as far as the order system before anyone says no.
+Since Monday the search answers slowly. Most of the requests come from 2,000 addresses that we have never seen, each asks eight times a second for pages that don't exist, and none of them signs in. They get as far as the order system before anyone says no.
 
 - **Ladder:** 26, steps 1–2
 - **Exercise (fork):** Where do we stop them: at the edge of our network, at the gateway by customer, or inside each service? *Answer:* at the edge. *Reason:* they have no customer's name to count by, and each step further in costs us more.
@@ -141,8 +141,8 @@ Since Monday the search answers slowly. Most of the requests come from thousands
 A partner's program has asked for a report over a whole year, eighty times in one minute. Nobody has broken a rule. The database is at its limit, and lunch is getting slow for everyone.
 
 - **Ladder:** 26, steps 3–4
-- **Exercise (flaw):** Tap the part where one more limit would have helped. *Answer:* the report service, the only one that knows what a report costs.
-- **Diagram:** adds the partner and the report service. Every part now shows its limit: the edge has one for each address, the gateway 100 calls a minute for each partner, the services have none.
+- **Exercise (flaw):** Tap the service in which one more limit would have helped. *Answer:* the report service, the only one that knows what a report costs.
+- **Diagram:** adds the partner and the report service. Two parts show their limit: the edge has one for each address, the gateway 100 calls a minute for each partner.
 - **Notes:** N41
 
 ### 7.7 Eight seconds at noon
@@ -150,13 +150,13 @@ A partner's program has asked for a report over a whole year, eighty times in on
 It is 12:00, and every machine we have is running. The page that picks dishes for each person takes eight seconds, and people leave after four. In last month's trial 31 people in 100 ordered when they saw their own picks, 31 when they saw the city's best sellers, and 24 when they saw an empty space.
 
 - **Ladder:** 27, steps 1–4
-- **Exercise (fork):** What do we do for the next hour: let people wait in line, show everyone the best sellers, or turn half of them away? *Answer:* show the best sellers. *Reason:* it costs almost nothing to make, and people order as much.
+- **Exercise (fork):** What do we do for the next hour: let people wait in line, show everyone the best sellers, or pick for half of them and show the others none? *Answer:* show the best sellers. *Reason:* it costs almost nothing to make, and people order as much.
 - **Diagram:** adds the service that picks dishes.
 - **Notes:** none
 
 ### 7.8 Why did the menus stop?
 
-The payment provider took thirty seconds for each answer. After five minutes no menu opened either, though menus have nothing to do with paying.
+The payment provider took thirty seconds for each answer. Less than half a minute later no menu opened either, though menus have nothing to do with paying.
 
 - **Ladder:** 48, steps 1–4
 - **Exercise (flaw):** Tap the part through which the trouble reached the menus. *Answer:* the 400 workers that all kinds of work share.
@@ -258,7 +258,7 @@ Last night the phone rang twenty times for the person on duty. Twenty times a se
 
 ### AI sessions of unit 8
 
-- After 8.4, **your design**: sketch how Lisbon's customers move to our system without a lost order. Decisions 36 and, from unit 5, 39.
+- After 8.4, **your design**: sketch how Lisbon's customers move to our system without a lost order. Decisions 36 and 39.
 - After 8.9, **boss fight**: *One evening for the big table*. Hidden flaws: a change that holds a lock on 300 million rows at dinner time (51), a small share of customers first in a country too small to compare (36), and backups that nobody has ever brought back (45).
 
 ## Unit 9: Doing it exactly right

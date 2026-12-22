@@ -1,0 +1,32 @@
+{
+  "id": "list-has-stopped",
+  "card": "note",
+  "note": "how-services-find-each-other",
+  "domain": "assistant",
+  "text": "An assistant runs on forty small services. Where each of them can be found stands in a list, which each service fetches every minute and keeps in memory. At noon the service with the list stops. All the others are well.",
+  "choices": [
+    {
+      "id": "last-list",
+      "text": "Go on with the list they have, and leave out whoever doesn’t answer"
+    },
+    {
+      "id": "stop-calling",
+      "text": "Stop calling each other until the list is back, for an address may be wrong"
+    },
+    {
+      "id": "ask-around",
+      "text": "Ask all the others for their addresses, and build a new list from that"
+    }
+  ],
+  "key": {
+    "answer": "last-list",
+    "why": "A list from a minute ago is nearly always right, and where it is wrong, a check shows it. It gets worse with each hour, but slowly. To stop calling would turn one service that fails into forty. The list helps the others to find each other. It must not be what they stand on.",
+    "runs": ["last-list", "last-list", "last-list"],
+    "sources": [
+      {
+        "source": "envoy-service-discovery",
+        "for": "The list of servers is allowed to be a little wrong, and a check of each server decides together with it"
+      }
+    ]
+  }
+}

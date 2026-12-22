@@ -1,0 +1,48 @@
+{
+  "id": "shape-green-on-this-side",
+  "card": "compare",
+  "decision": 15,
+  "cases": [
+    {
+      "domain": "platform",
+      "text": "The team for sign-ins gives a field in its messages a better name. All its tests are green. The report on costs has been empty since then, and its team finds out after three days. Forty million such messages are written each day."
+    },
+    {
+      "domain": "payments",
+      "text": "A shop program begins to write amounts with a comma instead of a point. Its team sees nothing unusual. An old program, which hardly anybody dares to touch, reads the messages for the books. For a week it books every amount with a comma as zero."
+    }
+  ],
+  "choices": [
+    {
+      "id": "made-here-felt-there",
+      "text": "The mistake is made on one side and felt on the other"
+    },
+    {
+      "id": "too-many-to-check",
+      "text": "There are too many messages for anybody to look at them"
+    },
+    {
+      "id": "old-reader",
+      "text": "The program that reads is too old to be changed"
+    },
+    {
+      "id": "numbers-as-text",
+      "text": "Numbers are sent as text, so there is more than one way to write them"
+    }
+  ],
+  "key": {
+    "answer": "made-here-felt-there",
+    "why": "Only the first case has forty million messages, and only the second an old reader and a comma. In both, everything looks fine to the people who made the change, and somebody else pays days later. That is why asking for more care changes little. A check has to tell the one who writes, before the release, what it will do to those who read.",
+    "runs": ["made-here-felt-there", "made-here-felt-there", "made-here-felt-there"],
+    "sources": [
+      {
+        "source": "confluent-when-registry",
+        "for": "A renamed field or a changed type is noticed only by those who read"
+      },
+      {
+        "source": "buf-breaking",
+        "for": "A check in the build finds a change that old readers or stored messages can’t bear"
+      }
+    ]
+  }
+}

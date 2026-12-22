@@ -119,6 +119,14 @@
     {
       "decision": 51,
       "why": "There all the callers are ours, so we can say when each of them changes. Here they are other people’s."
+    },
+    {
+      "decision": 15,
+      "why": "Messages that are stored can’t be asked for in another version. That one asks who makes sure that old and new ones can still be read."
+    },
+    {
+      "decision": 39,
+      "why": "There the interface stays as it is, and the system behind it is replaced. Here the system stays, and what the callers see changes."
     }
   ],
   "keepInMind": [

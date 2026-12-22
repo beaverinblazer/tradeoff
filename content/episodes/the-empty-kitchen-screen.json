@@ -1,0 +1,53 @@
+{
+  "id": "the-empty-kitchen-screen",
+  "unit": 5,
+  "place": 5,
+  "title": "The empty kitchen screen",
+  "story": "At 17:40 every kitchen screen in Finland goes blank. The cooks look at the screens, and then at each other. In Tampere one of them opens the door and asks the couriers what they have come for.\n\nFor some weeks now the order service has been a program of its own. When an order comes, it writes a message, and the kitchen screen reads it. That afternoon another of our teams had tidied up: the field “dish” is now called “item”. It really is the better name. We write all these messages ourselves, and we keep them for a year, because the reports read them again.",
+  "diagram": {
+    "id": "after-the-order",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What stops the next blank screen?",
+    "choices": [
+      {
+        "id": "handbook",
+        "text": "A rule in the handbook about changing messages, which every team signs"
+      },
+      {
+        "id": "description",
+        "text": "A description of each message in the code, against which every build is checked"
+      },
+      {
+        "id": "gatekeeper",
+        "text": "A separate system that every message has to pass, and that sends the wrong ones back"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "all-ours",
+        "text": "Only our own programs write them, so we can stop a mistake before it is released"
+      },
+      {
+        "id": "one-door",
+        "text": "Every message has to come through one place, so none can slip past"
+      },
+      {
+        "id": "people-care",
+        "text": "Whoever has signed a rule thinks of it at the right moment"
+      }
+    ],
+    "key": {
+      "answer": "description",
+      "reason": "all-ours",
+      "why": "The team that tidied up was careful. It just didn’t know who reads “dish”. A signature wouldn’t have told it. A build that says “the kitchen screen still needs this field” does, on the same afternoon and before any cook hears of it. A separate system would refuse the message too, but only at 17:40, when the new program is already running and has nothing else to send. It is worth its trouble when strangers write messages, from builds that we never see. So far there are no strangers.",
+      "runs": ["description", "description", "description"]
+    }
+  },
+  "ladder": {
+    "decision": 15,
+    "steps": [1, 2, 3, 4]
+  }
+}

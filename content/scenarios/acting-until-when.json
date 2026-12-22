@@ -1,0 +1,36 @@
+{
+  "id": "acting-until-when",
+  "card": "note",
+  "note": "an-app-that-acts-for-you",
+  "domain": "energy",
+  "text": "An app shows drivers how full their car is. The charging company gives it a token that is good for 60 minutes, and a new one each time the old one has run out, as long as the driver agrees. The charging stations look only at the token. At 10:05 the app fetches a new one. At 10:10 a driver takes the yes back.",
+  "choices": [
+    {
+      "id": "five-past-eleven",
+      "text": "The app can ask about the car until 11:05"
+    },
+    {
+      "id": "at-once",
+      "text": "The app can ask about the car until 10:10"
+    },
+    {
+      "id": "ten-past-eleven",
+      "text": "The app can ask about the car until 11:10"
+    }
+  ],
+  "key": {
+    "answer": "five-past-eleven",
+    "why": "Taking back the yes stops the next token, not the one that is already out. That one was fetched at 10:05 and is good for an hour, whatever happens at 10:10. If 55 minutes are too long, the tokens must be shorter, or the stations must ask somebody each time.",
+    "runs": ["five-past-eleven", "five-past-eleven", "five-past-eleven"],
+    "sources": [
+      {
+        "source": "rfc-6749",
+        "for": "The user signs in at the service itself, and the other app gets a token for a part of it, never the password"
+      },
+      {
+        "source": "rfc-9700",
+        "for": "Give a token only the rights it needs, and how today’s apps should use this"
+      }
+    ]
+  }
+}

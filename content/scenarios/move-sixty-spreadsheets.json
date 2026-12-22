@@ -1,0 +1,20 @@
+{
+  "id": "move-sixty-spreadsheets",
+  "card": "shift",
+  "decision": 39,
+  "domain": "documents",
+  "text": "A company moves the program for its customers’ contracts to a new one, one kind of contract after another. In front there is an entrance that sends every request to the right side. The first two kinds have moved, and nobody noticed. For these, the old program’s tables are no longer kept up.",
+  "option": "B",
+  "newFact": "Sixty spreadsheets of the sales people and two programs of the accountants read the old program’s tables directly. No one had known of them.",
+  "key": {
+    "answer": "less",
+    "why": "The way rests on the entrance: whoever asks there gets the right side. Sixty-two readers go in through the back door, and with each kind that moves they see more old numbers, without an error. So it goes on more slowly from now on. They must be found and moved, or the old tables must be fed from the new side for as long. The way itself isn’t wrong. All kinds on one day would have hit the sixty-two on that same day.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      }
+    ]
+  }
+}

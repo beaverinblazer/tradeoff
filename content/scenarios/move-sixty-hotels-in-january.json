@@ -1,0 +1,43 @@
+{
+  "id": "move-sixty-hotels-in-january",
+  "card": "fork",
+  "decision": 39,
+  "domain": "stays",
+  "text": "Sixty hotels belong to one company, and each of their desks sells rooms in all of them. One program gives out the rooms. It is to be replaced. Nobody can change the old one any more: it tells no other program what it has sold, and it will never hear of a room that the new one has sold. In January most hotels are nearly empty, and at night there are about ten bookings an hour. The team has practised twice: moving the data took three hours, and going back took forty minutes. For a week, the clerks of one hotel typed each booking into both. One in twelve differed, and each time it was a typing mistake. “Let’s begin with one hotel by the sea,” says one of them. “Then 59 are safe.”",
+  "reasons": [
+    {
+      "id": "sold-by-both",
+      "text": "As long as both give out rooms, one of them sells what the other has sold"
+    },
+    {
+      "id": "fifty-nine-safe",
+      "text": "If one hotel goes first, a mistake stays in that hotel"
+    },
+    {
+      "id": "both-for-a-week",
+      "text": "If both ran for a week on the same bookings, every mistake would show"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "One hotel first sounds safe. But all sixty desks sell its rooms, and they would have to ask two programs, one of which knows nothing of the other. In the end two families stand in front of one door. To let both do the same work and compare has been tried: people had to type everything twice, and what showed were their own mistakes, not those of the program. So all sixty move in the same night. What makes this bearable are a quiet night in January, some thirty bookings in three hours that can be written on paper, and a way back that has been walked twice.",
+    "cost": "If something goes wrong, it goes wrong in sixty hotels at once, and the way back takes forty minutes.",
+    "whatFlips": "If each desk sold only its own rooms, one hotel after another would be the calm way.",
+    "reason": "sold-by-both",
+    "decidedBy": [
+      "each of their desks sells rooms in all of them",
+      "it will never hear of a room that the new one has sold"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      },
+      {
+        "source": "tsb-2018",
+        "for": "What it costs when a new system fails on its first day"
+      }
+    ]
+  }
+}

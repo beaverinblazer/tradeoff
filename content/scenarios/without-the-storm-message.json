@@ -1,0 +1,40 @@
+{
+  "id": "without-the-storm-message",
+  "card": "messy",
+  "decision": 25,
+  "domain": "community",
+  "text": "Storm this afternoon. In an app for sports clubs, 60 trainers cancel today’s training. But the service that sends the messages is down. It is half past three, and the first children leave home at four. The app could send text messages through a phone company instead. That was last tried two months ago: it worked, and one number in eight was wrong. Nobody hears back which ones. Or it tells the trainers that no family has heard yet. Each has 14 families to call, three minutes for each.",
+  "constraints": [
+    "the first children leave home at four",
+    "one number in eight was wrong",
+    "three minutes for each"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "By four a trainer has reached ten families of 14. That is fewer than the text messages reach, but the trainer knows which four are missing, and can look out for those children. After the text messages about 105 of 840 families know nothing, and nobody knows which. Above all, the app must not say “cancelled, everybody has been told”.",
+    "cost": "60 trainers are on the phone for half an hour, and four families in 14 hear nothing before four.",
+    "whatFlips": "If the text messages reported back which ones had not arrived, the trainers would only have to call those: about two families each, so six minutes.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "Within a minute about twelve families of 14 know, and by phone it would be ten after half an hour. The path was tried only two months ago, and then it worked. The app also has to tell the trainers that some numbers are wrong. If the families are asked to answer, the trainers can use the half hour for those who don’t.",
+        "cost": "About 105 families may hear nothing, and nobody can be sure that the path still works.",
+        "whatFlips": "If it had never been tried, or if half of the numbers were wrong, the calls would be the better way."
+      }
+    ],
+    "contested": {
+      "why": "Texts reach more families, about twelve of 14 against ten. But after a call the trainer knows who has not heard, and after a text nobody does. Some count the families who know, others the children whom nobody is looking out for."
+    },
+    "runs": ["A", "C", "A"],
+    "sources": [
+      {
+        "source": "aws-avoiding-fallback",
+        "for": "A path that is hardly ever used is untested, and often fails when it is needed; one that runs all the time is known"
+      },
+      {
+        "source": "aws-graceful-degradation",
+        "for": "Show the rest when a part that isn’t needed is missing"
+      }
+    ]
+  }
+}

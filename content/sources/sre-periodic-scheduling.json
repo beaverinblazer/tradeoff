@@ -1,0 +1,7 @@
+{
+  "id": "sre-periodic-scheduling",
+  "title": "Google SRE book: Distributed periodic scheduling with cron",
+  "url": "https://sre.google/sre-book/distributed-periodic-scheduling/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

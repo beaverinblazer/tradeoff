@@ -1,0 +1,54 @@
+{
+  "id": "the-bookkeeper-of-two",
+  "unit": 6,
+  "place": 6,
+  "title": "The bookkeeper of two",
+  "story": "Somebody in Tampere owns nine restaurants and would like to have a Sunday off. From May on, a bookkeeper is to look after two of them, with their orders, invoices and staff. One is at the harbour, the other at the airport, and the two have nothing in common but a tired owner. Of the other seven, the bookkeeper should see nothing. Today, a bookkeeper sees whatever the owner sees.\n\n“Then we need a role,” says Marek. “Bookkeeper of two.” Liis writes it on the board and leaves a lot of room below. The next letter is from Oulu: fourteen cafés, three bookkeepers, and in summer they swap.",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How do we write down what the bookkeeper may see?",
+    "choices": [
+      {
+        "id": "link-to-each",
+        "text": "A link from the bookkeeper to each of the two"
+      },
+      {
+        "id": "role-of-its-own",
+        "text": "A role of its own, “bookkeeper of two”"
+      },
+      {
+        "id": "compare-facts",
+        "text": "A rule that compares facts about the person with facts about the restaurant"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "what-belongs",
+        "text": "The right follows from what belongs to what: the restaurant, and all that is in it"
+      },
+      {
+        "id": "easy-to-understand",
+        "text": "A name on the board is understood by everybody, in the back office too"
+      },
+      {
+        "id": "no-lists",
+        "text": "One rule holds for all restaurants, and nobody has to keep a list for it"
+      }
+    ],
+    "key": {
+      "answer": "link-to-each",
+      "reason": "what-belongs",
+      "why": "“Bookkeeper of two” doesn’t say which two. So Oulu would need three more roles, and new ones in summer, and soon the board is full. A rule needs a fact that these two share and the other seven don’t, and there is none: the only fact is that somebody chose them. That is a link, from this person to this restaurant. Orders, invoices and staff hang on the restaurant and come along. In summer you take away one link and add another. The price: nobody can read any more what a bookkeeper may do from a single line. You have to ask, and follow the links.",
+      "runs": ["link-to-each", "link-to-each", "link-to-each"]
+    }
+  },
+  "ladder": {
+    "decision": 46,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["who-did-what"]
+}

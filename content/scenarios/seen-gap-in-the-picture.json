@@ -1,0 +1,37 @@
+{
+  "id": "seen-gap-in-the-picture",
+  "card": "price",
+  "decision": 52,
+  "domain": "payments",
+  "text": "At a payment firm, a transfer passes eleven services of seven teams. For months some were slow, and nobody knew where. Since June the firm can look at a picture of a slow transfer, with every step below the one before. Two of the services turned out to be slow, and they are quick again. In spring, all seven teams had put off a week of other work. One service was bought, and nobody can change it. In each picture there is a hole at that place, sometimes two seconds long.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "every-service",
+      "text": "Every service has to do its part, also one that has no trouble of its own"
+    },
+    {
+      "id": "private",
+      "text": "Things about people get into it, and somebody must keep them out"
+    },
+    {
+      "id": "beforehand",
+      "text": "It answers only questions that somebody thought of beforehand"
+    },
+    {
+      "id": "sample",
+      "text": "Only some of the transfers are kept, and the rest are lost"
+    }
+  ],
+  "key": {
+    "answer": "every-service",
+    "why": "The picture holds together only if each service takes a number from the one before and passes it on. So all the teams had work with it, whether their service was slow or not. The bought one passes nothing on, and there the path has a hole. Most firms do keep only some of the paths, but neither the spring nor the hole comes from that.",
+    "runs": ["every-service", "every-service", "every-service"],
+    "sources": [
+      {
+        "source": "dapper",
+        "for": "A path holds together because every service on the way passes on the same number"
+      }
+    ]
+  }
+}

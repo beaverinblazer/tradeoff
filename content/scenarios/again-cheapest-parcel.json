@@ -1,0 +1,37 @@
+{
+  "id": "again-cheapest-parcel",
+  "card": "price",
+  "decision": 24,
+  "domain": "logistics",
+  "text": "A shop shows its customers the cheapest way to send a parcel. To do so it asks six parcel companies at once. Whoever hasn’t answered after half a second isn’t shown. The page has been fast ever since. On Thursday between two and three, 1,100 parcels went out for €1.30 more than usual.",
+  "option": "A",
+  "choices": [
+    {
+      "id": "slowest-sets-pace",
+      "text": "That the slowest of the six decides how fast the page is"
+    },
+    {
+      "id": "late-like-absent",
+      "text": "That a company with a hiccup counts as one with no offer"
+    },
+    {
+      "id": "asked-too-often",
+      "text": "That the companies get more questions than there are parcels"
+    },
+    {
+      "id": "price-out-of-date",
+      "text": "That a price is shown which the company has changed since"
+    }
+  ],
+  "key": {
+    "answer": "late-like-absent",
+    "why": "The usual cheapest one was slow for an hour, perhaps by a tenth of a second. The page didn’t wait and didn’t ask again. It showed the others, and nobody noticed. That is what a short time limit costs: 1,100 times €1.30 is €1,430 for an hour. The rule can still be right. But somebody should count how often each company is left out.",
+    "runs": ["late-like-absent", "late-like-absent", "late-like-absent"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "A time limit that is too low turns answers that are only a little late into failures"
+      }
+    ]
+  }
+}

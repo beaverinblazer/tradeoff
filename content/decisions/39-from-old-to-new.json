@@ -1,0 +1,166 @@
+{
+  "number": 39,
+  "unit": 5,
+  "area": "services-and-messages",
+  "question": "How do we move from the old system to the new one?",
+  "options": [
+    {
+      "id": "A",
+      "name": "All at once, on a set day (big bang)",
+      "winsWhen": "The system is small, or old and new can’t both be live, and a failed switch can be undone or borne.",
+      "costs": "All the risk on one day.",
+      "givenAwayBy": ["all at once", "big bang", "on a set day", "cutover", "in one go"]
+    },
+    {
+      "id": "B",
+      "name": "Piece by piece, with both in use (strangler fig)",
+      "winsWhen": "The system is large or risky, requests can be sent to either side, and the old one may live on for a while.",
+      "costs": "Two systems for a long time, and data that must be kept in step between them.",
+      "givenAwayBy": [
+        "piece by piece",
+        "strangler fig",
+        "strangler",
+        "step by step",
+        "gradually",
+        "incrementally",
+        "bit by bit"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Let both do the same work, compare, then switch (parallel run)",
+      "winsWhen": "A wrong result is costly, the old results can be trusted, and doing the work twice does no harm.",
+      "costs": "Everything runs twice, and somebody must explain every difference.",
+      "givenAwayBy": [
+        "parallel run",
+        "in parallel",
+        "shadow traffic",
+        "shadow",
+        "mirroring",
+        "dark launch",
+        "side by side",
+        "compare the results"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "If the new one is wrong",
+      "values": {
+        "A": "Everybody notices on the same day",
+        "B": "Those notice who already use that piece",
+        "C": "Nobody notices except us"
+      }
+    },
+    {
+      "name": "The way back",
+      "values": {
+        "A": "Must be practised, and gets longer with every hour",
+        "B": "Send that piece’s requests back to the old one",
+        "C": "Not needed: the old one has never left"
+      }
+    },
+    {
+      "name": "How long both are there",
+      "values": {
+        "A": "A day, or a few weeks to be safe",
+        "B": "Months, sometimes years",
+        "C": "Weeks for each piece"
+      }
+    },
+    {
+      "name": "What it needs",
+      "values": {
+        "A": "A quiet hour and a practised plan",
+        "B": "A place in front that can send each request to either side",
+        "C": "Old results that are right, and work that can be done twice"
+      }
+    },
+    {
+      "name": "What you learn on the way",
+      "values": {
+        "A": "Nothing before the day",
+        "B": "With each piece, how the next will go",
+        "C": "Every case in which the two differ"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Can each request be sent to the old or to the new system, and by whom?",
+    "What does a failed day cost, and how long is the way back?",
+    "Are the old results right, so that they can serve as a measure?",
+    "What happens outside if the work is done twice: nothing, or a second payment?",
+    "How long may the old system live?"
+  ],
+  "whatFlips": [
+    "Programs that reach past the entrance, straight into the old system, take away the way piece by piece until they are found.",
+    "Work that charges or sends something can’t be done twice, unless the second result is held back.",
+    "Old results that are often wrong are no measure, so comparing with them doesn’t help.",
+    "An old system that must be gone in a few weeks moves piece by piece to all at once."
+  ],
+  "confusedWith": [
+    {
+      "decision": 4,
+      "why": "There the callers stay and the contract with them changes. Here the contract stays, and what is behind it changes."
+    },
+    {
+      "decision": 14,
+      "why": "That one asks what it should look like in the end. This one asks how to get there while people use it."
+    },
+    {
+      "decision": 79,
+      "why": "That one asks whether anything has to be replaced at all. Ask it first."
+    },
+    {
+      "decision": 36,
+      "why": "That one is about the next version of the same system, within hours or days. This one is about another system, and takes months."
+    },
+    {
+      "decision": 51,
+      "why": "That one changes a single table inside a system that stays. This one replaces the system."
+    }
+  ],
+  "keepInMind": [
+    "The ways can be mixed: go piece by piece, and compare each piece before it takes over.",
+    "The move is over when the old system is switched off. Give that a date and a name.",
+    "Moving the data and being ready for the load are two things. Try both before the day."
+  ],
+  "lens": {
+    "questions": [
+      "It is noon on the first day, and it doesn’t work. What do you do, and what about the orders since eight?",
+      "Who talks to the old system without going through the entrance?",
+      "How do you know that the old results are right?",
+      "What is still running on the old one in a year?"
+    ],
+    "warningSigns": [
+      "A date, and no way back.",
+      "“It worked with the test data.”",
+      "Two years on the way, and nobody counts what is still to be moved.",
+      "The payments are to be run twice, “only to compare”."
+    ],
+    "strongAnswer": "“The menus go first, city by city, because the gateway can send each city to either side. For the couriers’ pay both programs do the sums for two months, and we look at every difference. The card payments can’t be run twice, so we begin with one in a hundred. And on 1 March the old one goes off.”"
+  },
+  "sources": [
+    {
+      "source": "azure-strangler-fig",
+      "for": "Replacing a system piece by piece, and when that doesn’t fit: small systems, requests that can’t be redirected, an old system that must go soon"
+    },
+    {
+      "source": "github-move-fast",
+      "for": "Old and new code run on the same live requests; people always get the old answer, and each difference is looked at"
+    },
+    {
+      "source": "swe-book-larger-testing",
+      "for": "Two copies get the same data and their results are compared; a person goes through the differences"
+    },
+    {
+      "source": "flagger-mirroring",
+      "for": "Requests may be copied only if it does no harm to handle them twice"
+    },
+    {
+      "source": "tsb-2018",
+      "for": "What a failed move can cost, even when the data has moved well"
+    }
+  ],
+  "ddia": [2]
+}

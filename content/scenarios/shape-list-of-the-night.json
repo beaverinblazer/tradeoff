@@ -1,0 +1,43 @@
+{
+  "id": "shape-list-of-the-night",
+  "card": "fork",
+  "decision": 15,
+  "domain": "video",
+  "text": "Every night, a program at a video site writes a list of films that need new preview pictures. An hour later a second one reads the list and deletes it. One team has both and releases them together. What stands in the list changes about every two weeks. Three times last year the two didn’t fit together: the pictures came a day late, and somebody put it right in twenty minutes. “We describe every message, and the build checks it,” says a colleague from the invoices. “That takes two hours for each change, and it has saved us more than once.”",
+  "reasons": [
+    {
+      "id": "cheap-to-miss",
+      "text": "A mistake here costs less than the care that would prevent it"
+    },
+    {
+      "id": "changes-so-often",
+      "text": "What changes every two weeks needs a check more than anything else"
+    },
+    {
+      "id": "one-rule",
+      "text": "One rule for all messages is easier to keep than one for each kind"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Twenty-six changes a year at two hours each are 52 hours. They would prevent three mistakes of twenty minutes, one hour in all, and some pictures that come a day late. For the invoices the same two hours are well spent, because a wrong invoice costs more than a late picture. Here one team has both ends, brings them out together, and the list is gone by morning. So nobody ever has to read an old one.",
+    "cost": "About three times a year the pictures are a day late.",
+    "whatFlips": "If the lists were kept, or if another team read them, the two hours would soon be worth it.",
+    "reason": "cheap-to-miss",
+    "decidedBy": [
+      "somebody put it right in twenty minutes",
+      "One team has both and releases them together"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-message-encoding",
+        "for": "JSON can be read without a schema; a schema and a store for it have their cost"
+      },
+      {
+        "source": "confluent-when-registry",
+        "for": "A registry is for systems that are not brought out together; what breaks when nobody checks"
+      }
+    ]
+  }
+}

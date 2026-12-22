@@ -1,0 +1,32 @@
+{
+  "id": "helper-charged-again",
+  "card": "note",
+  "note": "a-library-or-a-helper",
+  "domain": "payments",
+  "text": "A shop has put a helper beside each service, and it sends a call again when there is no answer after a second. Since then, about three customers a week have been charged twice. On bad days the payment service needs a second and a half for its answer.",
+  "choices": [
+    {
+      "id": "service-says",
+      "text": "The services must say which calls may be sent again, and this one may not"
+    },
+    {
+      "id": "two-seconds",
+      "text": "The helper must wait for two seconds before it sends a call again"
+    },
+    {
+      "id": "back-to-library",
+      "text": "The helper must go, and a library should send the calls again"
+    }
+  ],
+  "key": {
+    "answer": "service-says",
+    "why": "To the helper, a payment is a call like any other. That it takes money is something only the services know, so they have to say it. With two seconds it goes well until the first day on which the answer takes three. And a library that sends every call again would charge twice just as well. If each payment had a number of its own, by which the payment service saw that it had done this one already, it could be sent again without harm.",
+    "runs": ["service-says", "service-says", "service-says"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "What a helper layer does for calls between services, and that not every call may be repeated"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "who-tidied-up",
+  "card": "price",
+  "decision": 46,
+  "domain": "documents",
+  "text": "In a program for shared documents, people let others into a folder, and whoever is let in sees all that lies in it, down to the last page. On Tuesday somebody tidies up, and moves the folder “Pay talks” from their own space into the folder “Office”. On Wednesday eleven people know what the director earns. Nobody has let anybody in, and the program did exactly what it always does.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "harmless-move",
+      "text": "That one can move things around without changing who sees them"
+    },
+    {
+      "id": "single-folder",
+      "text": "That a colleague can be let into one folder and see nothing else"
+    },
+    {
+      "id": "ask-backwards",
+      "text": "That one can ask which people a folder is open to"
+    },
+    {
+      "id": "own-decision",
+      "text": "That people decide themselves whom they let in, without asking an administrator"
+    }
+  ],
+  "key": {
+    "answer": "harmless-move",
+    "why": "The right passes down from the folder above. That is what makes sharing so pleasant: let somebody in once, and all the rest follows. But it also means that a new place brings new readers. The eleven had been let into “Office” long ago. A good program knows this beforehand, since it can ask who will be able to see it, and says at the move: “Eleven more people will see this.”",
+    "runs": ["harmless-move", "harmless-move", "harmless-move"],
+    "sources": [
+      {
+        "source": "zanzibar",
+        "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+      }
+    ]
+  }
+}

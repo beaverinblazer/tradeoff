@@ -1,0 +1,311 @@
+{
+  "id": "friday-twelve-o-clock",
+  "title": "Friday, 12:00",
+  "boxes": [
+    {
+      "id": "phone",
+      "label": "Phone app",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "strangers",
+      "label": "2,000 strange addresses",
+      "kind": "external",
+      "column": 0,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "partner",
+      "label": "Partner’s program",
+      "kind": "external",
+      "column": 2,
+      "row": 2,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "edge",
+      "label": "Edge of our network",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "gateway",
+      "label": "Gateway",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "orders",
+      "label": "Order service",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 1,
+      "until": 7
+    },
+    {
+      "id": "workers",
+      "label": "400 workers for all kinds of work",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 8
+    },
+    {
+      "id": "menus",
+      "label": "Menu service, 3 copies",
+      "kind": "service",
+      "column": 0,
+      "row": 3,
+      "from": 2
+    },
+    {
+      "id": "also-ordered",
+      "label": "“People also ordered”",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "reports",
+      "label": "Report service",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "database",
+      "label": "Database, 32 processors",
+      "kind": "store",
+      "column": 2,
+      "row": 4,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "picks",
+      "label": "Service that picks dishes",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 7
+    },
+    {
+      "id": "provider",
+      "label": "Payment provider",
+      "kind": "external",
+      "column": 1,
+      "row": 4,
+      "from": 1
+    },
+    {
+      "id": "second-provider",
+      "label": "Second provider",
+      "kind": "external",
+      "column": 0,
+      "row": 4,
+      "from": 4,
+      "until": 4
+    }
+  ],
+  "arrows": [
+    {
+      "id": "phone-gateway-tries",
+      "start": "phone",
+      "end": "gateway",
+      "label": "up to 3 tries",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "gateway-orders-tries",
+      "start": "gateway",
+      "end": "orders",
+      "label": "up to 3 tries",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "orders-provider-tries",
+      "start": "orders",
+      "end": "provider",
+      "label": "up to 3 tries",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "phone-gateway",
+      "start": "phone",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 2,
+      "until": 4
+    },
+    {
+      "id": "gateway-orders",
+      "start": "gateway",
+      "end": "orders",
+      "kind": "waits",
+      "from": 2,
+      "until": 7
+    },
+    {
+      "id": "orders-provider",
+      "start": "orders",
+      "end": "provider",
+      "kind": "waits",
+      "from": 2,
+      "until": 7
+    },
+    {
+      "id": "orders-menus",
+      "start": "orders",
+      "end": "menus",
+      "kind": "waits",
+      "from": 2,
+      "until": 7
+    },
+    {
+      "id": "orders-also",
+      "start": "orders",
+      "end": "also-ordered",
+      "kind": "waits",
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "orders-second",
+      "start": "orders",
+      "end": "second-provider",
+      "label": "last used a year ago",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "strangers-edge",
+      "start": "strangers",
+      "end": "edge",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "phone-edge",
+      "start": "phone",
+      "end": "edge",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "phone-edge-limit",
+      "start": "phone",
+      "end": "edge",
+      "label": "300 calls a minute for each address",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "phone-edge-later",
+      "start": "phone",
+      "end": "edge",
+      "kind": "waits",
+      "from": 7
+    },
+    {
+      "id": "edge-gateway",
+      "start": "edge",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "partner-gateway",
+      "start": "partner",
+      "end": "gateway",
+      "label": "100 calls a minute for each partner",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "gateway-reports",
+      "start": "gateway",
+      "end": "reports",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "reports-database",
+      "start": "reports",
+      "end": "database",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "orders-database",
+      "start": "orders",
+      "end": "database",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "orders-picks",
+      "start": "orders",
+      "end": "picks",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "gateway-workers",
+      "start": "gateway",
+      "end": "workers",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "workers-menus",
+      "start": "workers",
+      "end": "menus",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "workers-provider",
+      "start": "workers",
+      "end": "provider",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "workers-picks",
+      "start": "workers",
+      "end": "picks",
+      "kind": "waits",
+      "from": 8
+    }
+  ]
+}

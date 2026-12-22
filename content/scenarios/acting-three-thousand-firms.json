@@ -1,0 +1,36 @@
+{
+  "id": "acting-three-thousand-firms",
+  "card": "note",
+  "note": "an-app-that-acts-for-you",
+  "domain": "documents",
+  "text": "An office program reads contracts from a store for documents. 3,000 firms have agreed to that, each on the store’s own page. On Tuesday the maker of the office program writes to all of them: strangers were in its database for a week, and the door is closed again now.",
+  "choices": [
+    {
+      "id": "end-the-tokens",
+      "text": "The store has to end all tokens of this program"
+    },
+    {
+      "id": "new-passwords",
+      "text": "The 3,000 firms have to choose new passwords for the store"
+    },
+    {
+      "id": "door-is-closed",
+      "text": "Nothing more has to be done, because the strangers can’t get back in"
+    }
+  ],
+  "key": {
+    "answer": "end-the-tokens",
+    "why": "What the strangers could take there are the tokens, and with those they need no door at the office program: they can go straight to the store. The firms never typed their passwords there, so these are not lost. When the tokens are ended, each firm has to agree once more. It is a nuisance, and it is over in a day.",
+    "runs": ["end-the-tokens", "end-the-tokens", "end-the-tokens"],
+    "sources": [
+      {
+        "source": "rfc-6749",
+        "for": "The user signs in at the service itself, and the other app gets a token for a part of it, never the password"
+      },
+      {
+        "source": "circleci-2023",
+        "for": "What a company did after a break-in: end every key, and ask customers to do the same"
+      }
+    ]
+  }
+}

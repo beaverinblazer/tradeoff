@@ -1,0 +1,21 @@
+{
+  "id": "going-on-after-a-crash",
+  "area": "services-and-messages",
+  "title": "Going on after a crash",
+  "text": "Some work has several steps and lasts for minutes or weeks, and in the middle of it the program is restarted. So after each step, store what came of it, somewhere outside the program. Whoever goes on reads that and begins with the next step.\nThere are tools that do this for you. After a crash, many of them run the code again from the top and put in the stored results for the steps that are done. That only works if the code takes the same way as before. So a look at the clock, a random number or a question to somebody else must be a step of its own.",
+  "decisions": [13],
+  "sources": [
+    {
+      "source": "azure-durable-orchestrations",
+      "for": "After a restart the code runs again from the top, and finished steps give back their stored results"
+    },
+    {
+      "source": "azure-durable-constraints",
+      "for": "The code must take the same way each time, so no clock and no chance outside a step"
+    },
+    {
+      "source": "azure-interservice",
+      "for": "Save after each step how far the work has come, so that another copy can go on"
+    }
+  ]
+}

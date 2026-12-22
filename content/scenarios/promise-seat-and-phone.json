@@ -1,0 +1,32 @@
+{
+  "id": "promise-seat-and-phone",
+  "card": "note",
+  "note": "hashing-encrypting-signing",
+  "domain": "events",
+  "text": "A ticket seller puts the seat, the buyer’s name and the phone number into the square code on the ticket, and signs it. The scanners at the door check the signature. Fans like to post a photo of their ticket weeks before the concert.",
+  "choices": [
+    {
+      "id": "phone-readable",
+      "text": "Strangers can read the phone number from the photo"
+    },
+    {
+      "id": "only-nonsense",
+      "text": "Strangers get only nonsense from the photo, since they don’t have the key"
+    },
+    {
+      "id": "change-seat",
+      "text": "Strangers can change the seat in the code and get in with it"
+    }
+  ],
+  "key": {
+    "answer": "phone-readable",
+    "why": "A changed seat is noticed at the door, that is what the signature is for. But it hides nothing: any phone that can read square codes shows the number. So put into it only what a stranger may know, such as the number of the ticket.",
+    "runs": ["phone-readable", "phone-readable", "phone-readable"],
+    "sources": [
+      {
+        "source": "owasp-json-web-tokens",
+        "for": "A signed token isn’t hidden: whoever has it can read what it says"
+      }
+    ]
+  }
+}

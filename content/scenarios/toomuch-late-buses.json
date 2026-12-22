@@ -1,0 +1,20 @@
+{
+  "id": "toomuch-late-buses",
+  "card": "shift",
+  "decision": 27,
+  "domain": "public",
+  "text": "On a city’s page people look up when their bus really comes. To know that, the page has to ask where each bus is. When it rains, too many people ask at once. Then the page shows the times of the printed timetable instead, and says so. When it rains, one bus in three is more than five minutes late.",
+  "option": "C",
+  "newFact": "Since the spring the buses have lanes of their own. Now one bus in twenty is more than five minutes late, in the rain as well.",
+  "key": {
+    "answer": "much-more",
+    "why": "The printed time was the cheap answer, and for one person in three it was wrong enough to miss the bus or stand in the rain. Now it is good enough for 19 in 20. So the price of doing less has nearly gone, and the page saves as much work as before. It is worth asking again from time to time how good the cheap answer has become.",
+    "runs": ["much-more", "much-more", "much-more"],
+    "sources": [
+      {
+        "source": "sre-handling-overload",
+        "for": "Under overload, a simpler and cheaper answer is better than none"
+      }
+    ]
+  }
+}

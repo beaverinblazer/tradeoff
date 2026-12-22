@@ -1,0 +1,32 @@
+{
+  "id": "helper-how-many-calls",
+  "card": "note",
+  "note": "a-library-or-a-helper",
+  "domain": "events",
+  "text": "In a ticket shop, the library in the order service makes up to three attempts when a call fails. Since Monday there has also been a helper beside the service. It too makes up to three attempts for each call that it gets. On Friday the seat service is down. How many calls does it get for one order?",
+  "choices": [
+    {
+      "id": "nine",
+      "text": "Nine"
+    },
+    {
+      "id": "six",
+      "text": "Six"
+    },
+    {
+      "id": "three",
+      "text": "Three, because the helper sees that it is always the same call"
+    }
+  ],
+  "key": {
+    "answer": "nine",
+    "why": "Each of the library’s three attempts goes through the helper, and it makes three of each. So a service that is in trouble gets nine times the calls, just when it can bear them least. The helper can’t see that the second call is the first one again. Attempts belong in one place, so switch them off in the other.",
+    "runs": ["nine", "nine", "nine"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "What a helper layer does for calls between services, and that not every call may be repeated"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "log-line-one-is-late",
+  "card": "note",
+  "note": "what-an-event-log-promises",
+  "domain": "public",
+  "text": "A city’s 900 buses report each stop and each open door to a log with many parts. The key is the number of the line. Line 1 alone has 300 buses, and its part is always twenty minutes behind, while others have hardly anything to do. For each bus, the messages must be read in order.",
+  "choices": [
+    {
+      "id": "bus",
+      "text": "Take the number of the bus as the key"
+    },
+    {
+      "id": "no-key",
+      "text": "Send without a key, so that the messages spread evenly over all the parts"
+    },
+    {
+      "id": "district",
+      "text": "Take the part of the city where the bus is just now"
+    }
+  ],
+  "key": {
+    "answer": "bus",
+    "why": "The order is needed for each bus, not for each line. So the bus is the smallest thing that has to stay together, and 900 of them spread well. Without a key the parts would be even, and a door would close before it opened. With the part of the city as the key, a bus would change its place in the log as soon as it crossed the river, and its order would be lost there.",
+    "runs": ["bus", "bus", "bus"],
+    "sources": [
+      {
+        "source": "kafka-introduction",
+        "for": "Messages stay after they are read, for as long as you set, and those with the same key go into the same part"
+      },
+      {
+        "source": "kafka-design",
+        "for": "Each part has one reader in a group at a time, and the group’s place in it is a single number that can be set back"
+      }
+    ]
+  }
+}

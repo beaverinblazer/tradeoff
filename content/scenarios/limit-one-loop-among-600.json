@@ -1,0 +1,36 @@
+{
+  "id": "limit-one-loop-among-600",
+  "card": "fork",
+  "decision": 26,
+  "domain": "assistant",
+  "text": "An assistant answers questions for 600 companies. Its servers manage 1,000 a second, and whatever goes beyond that they refuse, no matter whose it is. On a normal day 500 a second come in, and all of them are about equally hard. On Tuesday a programmer at one company wrote a loop that asked 900 times a second. It all came from a single address, but that belongs to a cloud from which 40 other companies ask too.",
+  "reasons": [
+    {
+      "id": "one-address",
+      "text": "It all comes from one address, so it can be stopped out there"
+    },
+    {
+      "id": "others-pay",
+      "text": "The servers refuse whatever comes, so 599 companies pay for one programmer’s loop"
+    },
+    {
+      "id": "servers-know",
+      "text": "The servers know best how much they can do, and so they should decide what to refuse"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "others-pay",
+    "why": "Together about 1,400 questions a second came in, and 1,000 can be answered. So two in seven were refused, and most companies had done nothing out of the ordinary. The servers did stay up, so their limit did its work. But it doesn’t know who is to blame. A count for each company does: the loop hits its own limit, and the other 599 don’t notice. The address would have stopped it too, together with 40 others.",
+    "cost": "Every company needs a number of its own, somebody has to answer when they ask for more, and all gateways must count together.",
+    "whatFlips": "If one company sent a few questions, each with a whole book attached, it would stay under any number and fill the servers all the same.",
+    "decidedBy": ["no matter whose it is", "from which 40 other companies ask too"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "A limit for each customer means that one customer’s jump doesn’t slow down the others"
+      }
+    ]
+  }
+}

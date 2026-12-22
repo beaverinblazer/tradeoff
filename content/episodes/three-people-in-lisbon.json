@@ -46,7 +46,7 @@
     "key": {
       "answer": "platform",
       "reason": "steady",
-      "why": "Three people with one program don’t want to know about updates of a system, and a platform takes that off their hands. Two machines would be cheap to rent, but each needs somebody who looks after it, and a cluster needs that even more. Functions would be cheaper, by €55 a month, because a hundred orders are few. But for that the three would have to take apart a program that is replaced in spring. Until then, the best thing is the one that changes least.",
+      "why": "Three people with one program don’t want to know about updates of a system, and a platform takes that off their hands. Two machines would be cheap to rent, but each needs somebody who looks after it, and a cluster needs that even more. Functions would be cheaper, by €55 a month, because a hundred orders are few. But for that the three would have to take a whole program apart, for a few months. Until spring, the best thing is the one that changes least.",
       "runs": ["platform", "platform", "platform"]
     }
   },

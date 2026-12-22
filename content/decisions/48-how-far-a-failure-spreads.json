@@ -1,0 +1,143 @@
+{
+  "number": 48,
+  "unit": 7,
+  "area": "failure-and-overload",
+  "question": "How far may one failure spread?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Everything shared, one fault hits all",
+      "winsWhen": "It is small, or a bad hour for everyone is bearable.",
+      "costs": "One slow part, one bad customer or one bad release takes everything down.",
+      "givenAwayBy": ["everything shared", "share everything", "one big system", "no isolation"]
+    },
+    {
+      "id": "B",
+      "name": "Separate pools for each kind of work or customer",
+      "winsWhen": "One slow service or one customer keeps using up everybody’s room.",
+      "costs": "Room that stands idle in one pool while another one is full.",
+      "givenAwayBy": [
+        "separate pools",
+        "bulkhead",
+        "bulkheads",
+        "own pool",
+        "pool of its own",
+        "partitioned pools"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Several complete copies, each for a part of the customers",
+      "winsWhen": "A failure must never reach everyone, and nearly all work stays inside one copy.",
+      "costs": "A layer that sends each request to its copy, tools to look after many copies, and a higher bill.",
+      "givenAwayBy": [
+        "complete copies",
+        "cells",
+        "cell-based",
+        "cellular",
+        "full copies",
+        "stamps",
+        "shard"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Whom one fault reaches",
+      "values": {
+        "A": "Everybody",
+        "B": "Whoever uses this kind of work",
+        "C": "The customers of one copy"
+      }
+    },
+    {
+      "name": "A bad release",
+      "values": {
+        "A": "Hits all at once",
+        "B": "Mostly hits all at once",
+        "C": "Stops at the first copy, if releases go one by one"
+      }
+    },
+    {
+      "name": "Room that stands idle",
+      "values": {
+        "A": "The least",
+        "B": "Some in each pool",
+        "C": "Some in each copy, of everything"
+      }
+    },
+    {
+      "name": "Work that needs everybody’s data",
+      "values": {
+        "A": "Simple",
+        "B": "Simple",
+        "C": "Hard: it has to ask every copy"
+      }
+    },
+    {
+      "name": "What there is to look after",
+      "values": {
+        "A": "One system",
+        "B": "One system with more limits to set",
+        "C": "Many systems, and the layer in front of them"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What it costs when everybody is hit at once, and how often that happens.",
+    "What has caused it so far: one slow part, one customer, or a bad release.",
+    "Whether nearly all work stays with one customer or one city.",
+    "Whether there are people and tools to look after many copies."
+  ],
+  "whatFlips": [
+    "If the same slow service has stopped everything twice, give it room of its own.",
+    "If bad releases are the trouble, pools don’t help. Copies do, but only if they get a release one after another.",
+    "If much of the work needs all customers’ data at once, copies get in its way."
+  ],
+  "confusedWith": [
+    {
+      "decision": 25,
+      "why": "That one is about what people see when a part is down. This one is about how many people see it."
+    }
+  ],
+  "keepInMind": [
+    "Look for what is still shared: the sign-in, a settings file, the layer in front. That is how far a fault can still get.",
+    "Whatever sends requests to their copy must be the simplest thing you have, because it is shared by all.",
+    "A pool only helps with a time limit. Otherwise it is full as well, and only its own work stands still.",
+    "Start with the one part that has hurt you. Nobody has to split everything at once."
+  ],
+  "lens": {
+    "questions": [
+      "If this part gets slow, what else stops?",
+      "What do all of them still share?",
+      "Which failure of last year would this have kept small?",
+      "Who looks after ten of these?"
+    ],
+    "warningSigns": [
+      "Menus don’t open because paying is slow.",
+      "One customer’s big day is everybody’s bad day.",
+      "Ten copies that all get the new version in the same minute.",
+      "A split that nobody can connect with a failure that has really happened."
+    ],
+    "strongAnswer": "“Twice a slow payment provider has kept all our workers busy. So calls to it get 60 of the 400 workers, and a time limit of three seconds. Then menus go on opening. For full copies we are too small: one city, and an hour is bearable. If a bad release ever hits five cities at once, we talk again.”"
+  },
+  "sources": [
+    {
+      "source": "azure-bulkhead",
+      "for": "Give each service or customer a pool of its own, so that one that is slow can’t use up everything; it uses resources less well"
+    },
+    {
+      "source": "aws-cells",
+      "for": "Several independent copies behind a thin layer; a fault or a bad release stays in one of them"
+    },
+    {
+      "source": "aws-when-cells",
+      "for": "Copies cost more to build and to run, so they are for the most critical systems"
+    },
+    {
+      "source": "slack-cells",
+      "for": "How a company came to be able to take one part of its system out of use after a fault that was hard to see"
+    }
+  ],
+  "ddia": [2]
+}

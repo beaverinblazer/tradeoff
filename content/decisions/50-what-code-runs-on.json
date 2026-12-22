@@ -129,6 +129,10 @@
     {
       "decision": 2,
       "why": "That asks whose software it is. A bought program and one of your own both have to run on something."
+    },
+    {
+      "decision": 14,
+      "why": "That asks how the code is cut up. Each part has to run on something, whether there is one or sixty."
     }
   ],
   "keepInMind": [

@@ -1,0 +1,31 @@
+{
+  "id": "a-year-please",
+  "unit": 7,
+  "place": 6,
+  "title": "A year, please",
+  "story": "A partner’s program has asked for a report over a whole year, once for each of its restaurants. There are eighty, so it asked eighty times in one minute. The partner’s contract says 100 calls a minute.\n\nThe database is at its limit, and lunch is getting slow for everyone. “They have done nothing wrong,” says Marek. “I’ve read it twice. I was hoping they had.”\n\nTo look up the orders of one evening, the database works for 40 milliseconds. For a year, it works for 20 seconds.",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the service in which one more limit would have helped.",
+    "key": {
+      "answer": "reports",
+      "why": "The database has 32 processors, so it can work for 1,920 seconds in every minute. Eighty reports of 20 seconds are 1,600 of them. For the gateway they were 80 calls of 100, as harmless as 80 single evenings. The report service is the one that knows what a year costs. Two reports at a time for each partner, and the eighty would have been done after a quarter of an hour, and nobody at lunch would have noticed. A stricter limit at the gateway would have stopped partners who only want small things.",
+      "accepted": [
+        {
+          "answer": "gateway",
+          "why": "It can be done here too, if the gateway counts reports apart from all other calls. Then it has to know which calls are dear, and somebody has to tell it whenever that changes. The report service knows it anyway."
+        }
+      ],
+      "runs": ["reports", "reports", "reports"]
+    }
+  },
+  "ladder": {
+    "decision": 26,
+    "steps": [3, 4]
+  },
+  "notes": ["ways-to-count-for-a-limit"]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "parts-in-the-banks-cellar",
+  "card": "messy",
+  "decision": 14,
+  "domain": "assistant",
+  "text": "Fourteen people in two teams build an assistant for customer service, as one program on four machines. Twice this spring, a change to the answers broke the bills, for both count questions with the same code. “The bills must get out of here,” says one team. The two release together every day, and neither has ever waited. A bank would sign tomorrow if it got the whole assistant into its own cellar, looked after by two people of the bank. Searching the documents needs 10 GB of memory and all the rest 2. Each machine has 32.",
+  "constraints": [
+    "a change to the answers broke the bills",
+    "neither has ever waited",
+    "looked after by two people of the bank",
+    "needs 10 GB of memory and all the rest 2"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The bills broke because two parts share something that belongs to neither, and a border in the program puts an end to that: the answers may only ask the bills through their front door. A release of their own would solve a problem that nobody has, for neither team waits. The search needs five times as much memory as the rest, but 12 GB fit easily on a machine with 32. And two people in a bank’s cellar will thank you for one program instead of several.",
+    "cost": "A mistake in one part can still stop the whole assistant, and the tool that guards the border has to be looked after.",
+    "whatFlips": "If one team wanted to release every hour and the other only once a month, the bills would be better off on their own.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "spring-modulith-verification",
+        "for": "A tool can refuse calls that go past a part’s front door, inside one program"
+      },
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      },
+      {
+        "source": "modern-cloud-applications",
+        "for": "The costs of cutting an application into services: slower calls, borders that are hard to move, changes that no longer go out together"
+      }
+    ]
+  }
+}

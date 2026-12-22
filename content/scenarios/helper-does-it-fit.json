@@ -1,0 +1,32 @@
+{
+  "id": "helper-does-it-fit",
+  "card": "note",
+  "note": "a-library-or-a-helper",
+  "domain": "video",
+  "text": "A video site has 300 copies of small services. A helper beside each would take 60 MB of memory. All machines together have 15 GB free. A call that goes through helpers takes 2 milliseconds longer. A page makes five calls, one after another; today it takes 185 milliseconds, and it may take 200. Does it fit?",
+  "choices": [
+    {
+      "id": "memory-short",
+      "text": "The time is enough, the memory isn’t"
+    },
+    {
+      "id": "time-short",
+      "text": "The memory is enough, the time isn’t"
+    },
+    {
+      "id": "both-fit",
+      "text": "Both are enough, because such a helper is small"
+    }
+  ],
+  "key": {
+    "answer": "memory-short",
+    "why": "300 times 60 MB is 18 GB, and 15 are free. Five times 2 milliseconds is 10, and 15 are left. A helper is small, but there are as many of them as there are copies, and with small services it may be nearly as large as the service beside it. Do both sums before you decide, not after.",
+    "runs": ["memory-short", "memory-short", "memory-short"],
+    "sources": [
+      {
+        "source": "azure-sidecar",
+        "for": "A helper beside each service works for every language and for programs that can’t do it themselves, and it costs memory and time"
+      }
+    ]
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "id": "without-the-reviews",
+  "card": "price",
+  "decision": 25,
+  "domain": "stays",
+  "text": "On a page for holiday homes the guests’ reviews come from a service of their own. When it is down, the page shows the photos, the price and the button, and it looks as tidy as ever. On Saturday that was so for three hours, and 210 people booked. One family took a house by a lake. On Monday they called: seven earlier guests had written about the mould.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "whole-page-goes",
+      "text": "That one service which is down takes the whole page with it"
+    },
+    {
+      "id": "old-reviews",
+      "text": "That people read reviews that are no longer true"
+    },
+    {
+      "id": "bookings-lost",
+      "text": "That fewer people book in those hours, because they trust the page less"
+    },
+    {
+      "id": "nobody-was-told",
+      "text": "That people decide on less than usual, and nobody has told them that something is missing"
+    }
+  ],
+  "key": {
+    "answer": "nobody-was-told",
+    "why": "To show the page without its reviews was not wrong: 210 people could book. But the page looked complete. The family would have waited until Sunday, or asked the host, if one line had said: “We can’t show the reviews at the moment.” What is left out has to leave a trace.",
+    "runs": ["nobody-was-told", "nobody-was-told", "nobody-was-told"],
+    "sources": [
+      {
+        "source": "aws-graceful-degradation",
+        "for": "Show the rest when a part that isn’t needed is missing"
+      }
+    ]
+  }
+}

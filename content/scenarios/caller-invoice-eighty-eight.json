@@ -1,0 +1,45 @@
+{
+  "id": "caller-invoice-eighty-eight",
+  "card": "price",
+  "decision": 47,
+  "domain": "payments",
+  "text": "In a program for shops, each service now has an identity of its own that runs out after an hour. The invoice service takes calls from the shop page and from nobody else. On Monday a florist types another number into the address of the shop page and reads the invoice of a butcher. The shop page had passed the number on. The invoice service had checked everything that it was told to check.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "for-whom",
+      "text": "That the invoice service knows for whom it is being asked"
+    },
+    {
+      "id": "which-program",
+      "text": "That the invoice service knows which program is asking"
+    },
+    {
+      "id": "stolen-proof",
+      "text": "That a stolen proof is soon worthless"
+    },
+    {
+      "id": "strange-callers",
+      "text": "That other services can’t read invoices"
+    }
+  ],
+  "key": {
+    "answer": "for-whom",
+    "why": "It really was the shop page that called, and the shop page is allowed to. But the shop page calls for thousands of shops, and nobody told the invoice service that it was the florist this time. An identity for services says which program is asking. When the answer depends on the person, a proof of the person has to come along, one that the invoice service can check itself. And then it has to ask one more question: is number 88 the florist’s?",
+    "runs": ["for-whom", "for-whom", "for-whom"],
+    "sources": [
+      {
+        "source": "google-beyondprod",
+        "for": "Each service has an identity of its own, and a separate short ticket carries the user’s; so a service that is broken into can do less"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Services prove themselves with certificates or short tokens, and handing these out and renewing them is the hard part; the user’s identity is passed on separately"
+      },
+      {
+        "source": "rfc-8693",
+        "for": "A service can swap a token for a new one, to call another service on a user’s behalf"
+      }
+    ]
+  }
+}
