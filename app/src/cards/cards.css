@@ -8,6 +8,11 @@
   margin: 0;
 }
 
+/* It takes the focus when its text is clicked, so that the keys go on working; no ring for that. */
+.card {
+  outline: none;
+}
+
 .card,
 .card .question,
 .card .feedback {
@@ -107,7 +112,7 @@
   box-shadow: inset 0 0 0 1px var(--accent);
 }
 
-.card .choice:has(input:disabled) {
+.card .choice:has(input[aria-disabled='true']) {
   border-color: var(--line);
   background: none;
   color: var(--muted);

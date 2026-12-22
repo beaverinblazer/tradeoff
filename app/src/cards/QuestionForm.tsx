@@ -17,6 +17,8 @@ interface ChoicesProps {
 /** A group of native radio buttons, or of checkboxes when more than one is asked for. */
 function Choices({ label, items, chosen, onChoose, lettered = false, most = 1 }: ChoicesProps) {
   const name = useId();
+  /** Closed, not disabled: a disabled box would drop the focus out of the card, and the keys with it. */
+  const isClosed = (id: string) => most > 1 && chosen.length >= most && !chosen.includes(id);
   return (
     <fieldset>
       <legend>{label}</legend>
@@ -26,7 +28,11 @@ function Choices({ label, items, chosen, onChoose, lettered = false, most = 1 }:
             type={most > 1 ? 'checkbox' : 'radio'}
             name={name}
             checked={chosen.includes(id)}
-            disabled={most > 1 && chosen.length >= most && !chosen.includes(id)}
+            aria-disabled={isClosed(id)}
+            onClick={(event) => {
+              // Or the browser would tick a box that is not chosen.
+              if (isClosed(id)) event.preventDefault();
+            }}
             onChange={() => {
               onChoose(id);
             }}

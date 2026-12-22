@@ -85,13 +85,18 @@ describe('the order', () => {
     expect(shuffled(items, 'one')).toEqual(shuffled([...items].reverse(), 'one'));
   });
 
-  it('puts what the writer put first in every place about as often', () => {
-    const places = [0, 0, 0, 0];
-    for (let i = 0; i < 400; i += 1) {
-      const place = shuffled(items, `scenario-${i}`).findIndex(({ id }) => id === 'a');
-      places[place] = (places[place] ?? 0) + 1;
+  it('puts each one in every place about as often', () => {
+    for (const list of [items, fork.reasons]) {
+      for (const { id: written } of list) {
+        const places = [0, 0, 0, 0];
+        for (let i = 0; i < 2000; i += 1) {
+          const place = shuffled(list, `scenario-${i}`).findIndex(({ id }) => id === written);
+          places[place] = (places[place] ?? 0) + 1;
+        }
+        // Even would be 500.
+        for (const times of places) expect(times, written).toBeGreaterThan(400);
+      }
     }
-    for (const times of places) expect(times).toBeGreaterThan(60);
   });
 
   it('is shuffled for reasons, choices and questions, and kept for options', () => {

@@ -156,6 +156,20 @@ describe('the keyboard alone', () => {
     },
   );
 
+  it('what is chosen with a key shows as chosen', () => {
+    show(fork);
+    press('b');
+    press('1');
+    const chosen = screen.getAllByRole<HTMLInputElement>('radio').map(({ checked }) => checked);
+    expect(chosen).toEqual([false, true, false, false, true, false, false, false]);
+  });
+
+  it('a click on the card’s text leaves the focus in the card, for the keys', () => {
+    show(fork);
+    expect(screen.getByRole('article').tabIndex).toBe(-1);
+    expect(screen.getByRole('article').hasAttribute('tabindex')).toBe(true);
+  });
+
   it('keys typed into the cost are only text', () => {
     show(messy);
     screen.getByRole('textbox').focus();
@@ -267,6 +281,9 @@ describe('a screen reader', () => {
     tap('button', 'High');
     const marks = [...container.querySelectorAll('mark')].map(({ textContent }) => textContent);
     expect(marks[0]).toBe('marked: Four services');
+    expect(container.querySelector('.scene')?.textContent).toContain(
+      'Marked: the words that decide it.',
+    );
     const said = [...container.querySelectorAll('dd')].map(({ textContent }) => textContent);
     expect(said.slice(0, 2)).toEqual([
       'Right: B. Queue',
@@ -289,7 +306,7 @@ describe('picking two questions', () => {
   it('says how many are picked, and closes the others until one is let go', () => {
     show(ask);
     const boxes = screen.getAllByRole<HTMLInputElement>('checkbox');
-    const closed = () => boxes.map(({ disabled }) => disabled);
+    const closed = () => boxes.map((box) => box.getAttribute('aria-disabled') === 'true');
     expect(screen.getByRole('status').textContent).toContain('0 of 2');
     press('1');
     press('2');
@@ -297,6 +314,21 @@ describe('picking two questions', () => {
     expect(closed()).toEqual([false, false, true, true]);
     press('1');
     expect(closed()).toEqual([false, false, false, false]);
+  });
+
+  it('a third tap ticks nothing, and no box is disabled, which would drop the focus and the keys', () => {
+    show(ask);
+    const boxes = screen.getAllByRole<HTMLInputElement>('checkbox');
+    const ticked = () => boxes.map(({ checked }) => checked);
+    boxes[0]?.focus();
+    press('2');
+    press('3');
+    // False: the browser is told not to tick it, so not even a screen reader hears a tick.
+    expect(fireEvent.click(there(boxes[0]))).toBe(false);
+    expect(ticked()).toEqual([false, true, true, false]);
+    expect(boxes.some(({ disabled }) => disabled)).toBe(false);
+    press('m');
+    expect(onAnswer).toHaveBeenCalledOnce();
   });
 });
 

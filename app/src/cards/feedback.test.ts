@@ -75,6 +75,17 @@ describe('the reason', () => {
   });
 });
 
+describe('the sign of the option', () => {
+  it('is its own: the right option stays right next to a wrong reason', () => {
+    const feedback = after(fork, { picks: ['B'], reason: 'again' });
+    expect(feedback.result).toBe('partial');
+    expect(feedback.groups[0]?.rows.slice(0, 2).map(({ sign }) => sign)).toEqual([
+      'right',
+      'wrong',
+    ]);
+  });
+});
+
 describe('another answer than the best', () => {
   it('that holds too makes its own case after the best one’s', () => {
     const feedback = after(fork, { picks: ['C'], reason: 'again' });
@@ -150,6 +161,16 @@ describe('an ask card', () => {
     expect(why?.rows).toEqual([{ label: 'Why', text: ask.key.why }]);
     expect(others).toMatchObject({ title: 'The other questions', isFolded: true });
     expect(others?.rows.map(({ label }) => label)).toEqual(['Changes nothing']);
+  });
+
+  it('opens both of the best when neither was chosen', () => {
+    const [open] = after(ask, { picks: ['many', 'language'] }).groups;
+    expect(open?.rows.map(({ label, isYours }) => [label, isYours])).toEqual([
+      ['Decides it', false],
+      ['Changes a lot', false],
+      ['Changes little', true],
+      ['Changes nothing', true],
+    ]);
   });
 
   it('says of each question why it is worth that', () => {

@@ -51,7 +51,7 @@ function OneCard({ scenario, library, onAnswer, onNext, hidesAnswer = false }: C
     setGiven((now) => ({ ...now, reason: one }));
   };
   const answer = (confidence: Confidence) => {
-    if (isAnswered || missingFrom(question, given) !== undefined) return;
+    if (missingFrom(question, given) !== undefined) return;
     setAnswered(true);
     onAnswer({ result: grade(scenario, given), confidence });
   };
@@ -74,7 +74,7 @@ function OneCard({ scenario, library, onAnswer, onNext, hidesAnswer = false }: C
   };
 
   return (
-    <article class="card" aria-labelledby={id} onKeyDown={onKeyDown}>
+    <article class="card" tabIndex={-1} aria-labelledby={id} onKeyDown={onKeyDown}>
       <p class="about" ref={start}>
         {question.about}
       </p>
