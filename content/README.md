@@ -198,7 +198,11 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
 42. The guide of an AI session scores what a move achieves, never one particular move. Play it with a good learner
     whose design is another one.
 43. A figure or a firm that comes back in a ladder, a card and a session has the same facts everywhere.
-44. Units written at the same time are compared card by card, by shape and not by words, before they are reviewed.
+44. When a fact rules out a way "through X", say that everything goes through X. A repair, also one the reviewer
+    proposed, is tested against the same objection as the text it replaces.
+45. Cards made hard by a price drift towards one sum: minutes saved times a wage, against a fee. Count that shape for
+    each decision, as you count the longest choice.
+46. Units written at the same time are compared card by card, by shape and not by words, before they are reviewed.
 
 **The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
 a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.

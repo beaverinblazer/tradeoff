@@ -33,7 +33,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Thirty people in the office watch it, and it changes a few times a minute | **A** every change to everyone | Work that grows with watchers times changes | [Azure SignalR: performance](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-concept-performance), only for the cost; Discord: Maxjourney |
-| 2 | The match begins, and the number changes hundreds of times a second | **B** a summary every moment | The numbers in between are never shown | Lightstreamer: General Concepts |
+| 2 | The match begins, and the number changes a hundred times a second | **B** a summary every moment | The numbers in between are never shown | Lightstreamer: General Concepts |
 | 3 | It is now on everyone's phone: a million people watch, and some seconds late is fine | **C** watchers fetch a shared copy | It is always some seconds old, and the same for all | Fastly: Request collapsing |
 | 4 | The match is over: only the thirty in the office still watch, and it changes a few times a minute | ↩ **A** every change to everyone | Work that grows with watchers times changes | [Azure SignalR: performance](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-concept-performance), only for the cost; Discord: Maxjourney |
 

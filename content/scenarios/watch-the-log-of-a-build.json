@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 55,
   "domain": "platform",
-  "text": "When a program is built, the machine writes down what it is doing, up to 3,000 lines a second. On release days, 200 programmers have the page open and watch. Any line may be the one that explains a fault, so none may be missing. When the page was three seconds behind in a test, people stopped broken builds too late. Half a second didn’t bother anybody. The server that feeds the pages can send 50,000 messages a second, long or short. The network company that hands out the firm’s other pages keeps each copy for at least three seconds.",
+  "text": "When a program is built, the machine writes down what it is doing, up to 3,000 lines a second. On release days, 200 programmers have the page open and watch. Any line may be the one that explains a fault, so none may be missing. When the page was three seconds behind in a test, people stopped broken builds too late. Half a second didn’t bother anybody. The server that feeds the pages can send 50,000 messages a second, long or short. All the firm’s pages go out through a network company, which keeps each copy for at least three seconds.",
   "reasons": [
     {
       "id": "packed-together",
