@@ -1,6 +1,6 @@
 // One card: the question, and once it is answered, what the answer was worth and why.
 import type { Scenario } from '@tradeoff/content/schema';
-import type { RefObject } from 'preact';
+import type { ComponentChildren, RefObject } from 'preact';
 import { useLayoutEffect, useId, useRef, useState } from 'preact/hooks';
 import type { Answer, Confidence } from '../schedule/history.ts';
 import { AnsweredCard, FeedbackView } from './FeedbackView.tsx';
@@ -15,10 +15,15 @@ import './cards.css';
 export interface CardProps {
   scenario: Scenario;
   library: Library;
-  /** Once, when the answer is given: with the planned card, it is the answer to record. */
-  onAnswer: (answer: Pick<Answer, 'result' | 'confidence'>) => void;
+  /**
+   * Once, when the answer is given: with the planned card, it is the answer to record. What was
+   * picked comes apart from it, since the log does not hold it.
+   */
+  onAnswer: (answer: Pick<Answer, 'result' | 'confidence'>, given: Given) => void;
   /** The learner has read the answer. */
   onNext: () => void;
+  /** More to do with an answered card, above Next; never in a test. */
+  more?: (given: Given, confidence: Confidence) => ComponentChildren;
   /** In a test: the card says only that the answer is in. */
   hidesAnswer?: boolean;
 }
@@ -26,9 +31,12 @@ export interface CardProps {
 /** A new scenario is a new card: nothing of the last one stays. */
 export const Card = (props: CardProps) => <OneCard key={props.scenario.id} {...props} />;
 
-function OneCard({ scenario, library, onAnswer, onNext, hidesAnswer = false }: CardProps) {
+function OneCard(props: CardProps) {
+  const { scenario, library, onAnswer, onNext, more, hidesAnswer = false } = props;
   const [given, setGiven] = useState<Given>({ picks: [] });
-  const [isAnswered, setAnswered] = useState(false);
+  /** The confidence tap, which gives the answer. */
+  const [tapped, setTapped] = useState<Confidence>();
+  const isAnswered = tapped !== undefined;
   const question = questionOf(scenario, library);
   const feedback = isAnswered && !hidesAnswer ? feedbackOf(scenario, given, library) : undefined;
 
@@ -52,8 +60,8 @@ function OneCard({ scenario, library, onAnswer, onNext, hidesAnswer = false }: C
   };
   const answer = (confidence: Confidence) => {
     if (missingFrom(question, given) !== undefined) return;
-    setAnswered(true);
-    onAnswer({ result: grade(scenario, given), confidence });
+    setTapped(confidence);
+    onAnswer({ result: grade(scenario, given), confidence }, given);
   };
 
   const onKeyDown = (event: KeyboardEvent) => {
@@ -62,7 +70,7 @@ function OneCard({ scenario, library, onAnswer, onNext, hidesAnswer = false }: C
     if (!(target instanceof Element) || target.matches('input[type="text"]')) return;
     if (isAnswered) {
       // On a link or a button, Enter is that one's own.
-      if (key === 'Enter' && !target.closest('a, button, summary')) onNext();
+      if (key === 'Enter' && !target.closest('a, button, summary, textarea')) onNext();
       return;
     }
     const meant = shortcut(question, key);
@@ -97,7 +105,11 @@ function OneCard({ scenario, library, onAnswer, onNext, hidesAnswer = false }: C
       {isAnswered && !feedback && (
         <AnsweredCard headingRef={result} heading="Your answer is in" onNext={onNext} />
       )}
-      {feedback && <FeedbackView headingRef={result} feedback={feedback} onNext={onNext} />}
+      {feedback && tapped && (
+        <FeedbackView headingRef={result} feedback={feedback} onNext={onNext}>
+          {more?.(given, tapped)}
+        </FeedbackView>
+      )}
     </article>
   );
 }

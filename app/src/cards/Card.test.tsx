@@ -112,7 +112,8 @@ describe('what a card reports', () => {
     tap('radio', 'C. Event log');
     tap('radio', /read again/);
     tap('button', 'Low');
-    expect(onAnswer).toHaveBeenCalledExactlyOnceWith({ result: 'partial', confidence: 'low' });
+    expect(onAnswer).toHaveBeenCalledOnce();
+    expect(onAnswer.mock.calls[0]?.[0]).toEqual({ result: 'partial', confidence: 'low' });
     const planned = { topic: 13, scenario: fork.id, card: 'fork', part: 'review' } as const;
     const [given] = there(onAnswer.mock.calls[0]);
     const { answers } = recordAnswer(emptyHistory(), { ...planned, ...given }, new Date());
@@ -373,5 +374,42 @@ describe('after the answer', () => {
     const folded = screen.getByText('The other questions').closest('details');
     expect(folded?.open).toBe(false);
     expect(folded?.textContent).toContain('Which language');
+  });
+});
+
+describe('what goes on after a card', () => {
+  const more = vi.fn<NonNullable<CardProps['more']>>(() => <textarea aria-label="more" />);
+
+  it('the answer comes with what was picked', () => {
+    show(messy);
+    tap('radio', /Queue/);
+    type('a broker');
+    tap('button', 'High');
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith(
+      { result: 'right', confidence: 'high' },
+      { picks: ['B'], cost: 'a broker' },
+    );
+  });
+
+  it('more can be done with an answered card, and not before', () => {
+    show(messy, { more });
+    expect(more).not.toHaveBeenCalled();
+    answerByTouch(messy);
+    expect(more).toHaveBeenCalledWith({ picks: ['A'], cost: 'a broker' }, 'medium');
+    expect(screen.getByLabelText('more')).toBeTruthy();
+  });
+
+  it('never in a test', () => {
+    show(messy, { more, hidesAnswer: true });
+    answerByTouch(messy);
+    expect(more).not.toHaveBeenCalled();
+  });
+
+  it('Enter in a text there does not leave the card', () => {
+    show(messy, { more });
+    answerByTouch(messy);
+    screen.getByLabelText('more').focus();
+    press('Enter');
+    expect(onNext).not.toHaveBeenCalled();
   });
 });
