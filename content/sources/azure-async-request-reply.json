@@ -1,0 +1,7 @@
+{
+  "id": "azure-async-request-reply",
+  "title": "Microsoft Azure: Asynchronous Request-Reply pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

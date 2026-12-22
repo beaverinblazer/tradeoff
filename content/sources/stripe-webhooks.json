@@ -1,0 +1,7 @@
+{
+  "id": "stripe-webhooks",
+  "title": "Stripe: Receive events in your webhook endpoint",
+  "url": "https://docs.stripe.com/webhooks",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}
