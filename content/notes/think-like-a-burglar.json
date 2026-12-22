@@ -1,0 +1,13 @@
+{
+  "id": "think-like-a-burglar",
+  "area": "security-and-privacy",
+  "title": "Think like a burglar",
+  "text": "Before you build something, walk round the drawing once as a burglar would. Four questions help. What are we building? What can go wrong? What do we do about it? Was that enough?\nLook first at the arrows that come from outside. What could arrive there that nobody has planned for: someone else’s number, ten thousand in a minute, a photo that isn’t a photo? Then rank what you have found, by how likely it is and how bad. You won’t close every window. But know which ones you leave open.",
+  "decisions": [44, 47],
+  "sources": [
+    {
+      "source": "owasp-threat-modeling",
+      "for": "Four questions, looking at what comes from outside, and ranking by how likely and how bad"
+    }
+  ]
+}

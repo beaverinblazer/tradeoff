@@ -1,0 +1,32 @@
+{
+  "id": "strangers-code-two-quiet-years",
+  "card": "note",
+  "note": "code-we-did-not-write",
+  "domain": "clinics",
+  "text": "After a scare, a clinic fixed the versions of all 300 libraries in its program. Since then nothing changes unless somebody changes it. That was two years ago, and there hasn’t been a single fault. For 14 of the 300, a repair has been published in the meantime, each with a description of the hole.",
+  "choices": [
+    {
+      "id": "fourteen-open",
+      "text": "The program has 14 holes, and everybody can read where"
+    },
+    {
+      "id": "nothing-comes-in",
+      "text": "The program is safe, because no bad version can get in any more"
+    },
+    {
+      "id": "no-fault",
+      "text": "The holes don’t matter here, or there would have been a fault in two years"
+    }
+  ],
+  "key": {
+    "answer": "fourteen-open",
+    "why": "Fixing the versions keeps out what is new, the bad and the good. And a hole isn’t a fault: all runs well until somebody uses it. The description is written for those who repair, and others read it as well. So fixed versions need somebody who takes the repairs, every week, and on purpose.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-supply-chain",
+        "for": "A list of all that is in there, fixed versions, and watching for known holes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "look-three-in-the-morning",
+  "card": "note",
+  "note": "when-we-look-at-customers-data",
+  "domain": "clinics",
+  "text": "In a hospital, a doctor may open the record of a patient on another ward only after somebody in charge there has agreed. It is 3:00. A patient from the third floor collapses in the hall, and the nearest doctor is from the first. In charge of the third floor tonight is somebody who is in the operating room, until five.",
+  "choices": [
+    {
+      "id": "open-and-report",
+      "text": "There has to be a way in without a yes, which others hear of at once"
+    },
+    {
+      "id": "open-for-all",
+      "text": "All doctors have to be able to open all records at any time, day and night"
+    },
+    {
+      "id": "rule-is-a-rule",
+      "text": "The doctor has to wait, because a rule with a way round it is no rule"
+    }
+  ],
+  "key": {
+    "answer": "open-and-report",
+    "why": "A lock that costs a life will be taken off, and then it is off for everybody. So there is a glass to break: the doctor gets in at once, says why, and in the morning somebody looks at it. Those who only want to know what a neighbour has will think twice. All records open for all, always, would have no such morning.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-customer-lockbox",
+        "for": "How one company lets its support look at customers’ data: a request with a reason, a yes, and only for a while"
+      },
+      {
+        "source": "owasp-logging",
+        "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+      }
+    ]
+  }
+}

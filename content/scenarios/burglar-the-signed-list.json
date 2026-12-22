@@ -1,0 +1,32 @@
+{
+  "id": "burglar-the-signed-list",
+  "card": "note",
+  "note": "think-like-a-burglar",
+  "domain": "documents",
+  "text": "Two years ago a team went through its program for contracts and asked what could go wrong. It found 31 points, dealt with all of them, and everybody signed the list. Since last winter, contracts can also come in by email, and an AI writes a summary of each.",
+  "choices": [
+    {
+      "id": "not-on-the-list",
+      "text": "The list says nothing about two new ways in"
+    },
+    {
+      "id": "dealt-with",
+      "text": "The list still holds, since all of its points were dealt with"
+    },
+    {
+      "id": "once-a-year",
+      "text": "The list is too old, for such a list has to be made anew every year"
+    }
+  ],
+  "key": {
+    "answer": "not-on-the-list",
+    "why": "The 31 points were right for the drawing of that day. Since then, anybody who knows the email address can send something in, and the AI reads it. No calendar would have told the team that. What makes such a list old is a new arrow on the drawing, after two years or after two weeks.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-threat-modeling",
+        "for": "Four questions, looking at what comes from outside, and ranking by how likely and how bad"
+      }
+    ]
+  }
+}

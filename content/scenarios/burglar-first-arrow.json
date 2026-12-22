@@ -1,0 +1,32 @@
+{
+  "id": "burglar-first-arrow",
+  "card": "note",
+  "note": "think-like-a-burglar",
+  "domain": "energy",
+  "text": "A drawing with three arrows: charging stations send how much was charged to a server. The server writes it into a database. Once a month the accounts office gets a list from there. The stations stand on private land, and whoever owns the land is paid by the amount. There is an hour to talk about what could go wrong.",
+  "choices": [
+    {
+      "id": "the-stations",
+      "text": "The hour should begin at the stations"
+    },
+    {
+      "id": "the-database",
+      "text": "The hour should begin at the database, since everything is kept there"
+    },
+    {
+      "id": "the-list",
+      "text": "The hour should begin at the list, because money is paid by it"
+    }
+  ],
+  "key": {
+    "answer": "the-stations",
+    "why": "The first arrow comes from a box that we don’t watch, and it stands with somebody who earns more if it says more. The other two run between our own machines. The list will be paid exactly as it is, right or wrong, and the mistake has long been in it by then. The database is worth a look too, later in the hour.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-threat-modeling",
+        "for": "Four questions, looking at what comes from outside, and ranking by how likely and how bad"
+      }
+    ]
+  }
+}

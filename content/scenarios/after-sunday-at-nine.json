@@ -1,0 +1,32 @@
+{
+  "id": "after-sunday-at-nine",
+  "card": "note",
+  "note": "the-first-day-after-a-break-in",
+  "domain": "clinics",
+  "text": "On Sunday at 9:00, a clinic in the EU finds out that strangers have copied letters to its patients. It happened on the Thursday before. “How many letters? We’ll know in a week,” says the team. The person who usually writes to the authority is back on Wednesday at noon.",
+  "choices": [
+    {
+      "id": "wednesday-at-nine",
+      "text": "The report is due on Wednesday at 9:00, with whatever is known by then"
+    },
+    {
+      "id": "already-late",
+      "text": "The report is late already, for the time has run since Thursday"
+    },
+    {
+      "id": "in-a-week",
+      "text": "The report is due in a week, when the number of letters is known"
+    }
+  ],
+  "key": {
+    "answer": "wednesday-at-nine",
+    "why": "The 72 hours run from the moment the clinic knows of it, not from the break-in, so they end on Wednesday at 9:00. Noon is too late, and somebody else has to write. The number of letters can follow. What counts first is that it happened, what kind of letters they are, and what is being done.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr-33",
+        "for": "The authority is told within 72 hours of noticing, unless a risk to people is unlikely; the rest may follow in steps"
+      }
+    ]
+  }
+}

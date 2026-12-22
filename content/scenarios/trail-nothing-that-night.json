@@ -1,0 +1,32 @@
+{
+  "id": "trail-nothing-that-night",
+  "card": "note",
+  "note": "who-did-what",
+  "domain": "payments",
+  "text": "€30,000 went to an account that nobody at the company knows. The log of what administrators do has no entry for that hour. The company has four administrators. They look after the payments, and after the machine with the log.",
+  "choices": [
+    {
+      "id": "proves-nothing",
+      "text": "The empty log says nothing for the four, and nothing against them"
+    },
+    {
+      "id": "none-of-them",
+      "text": "It was none of the four, or there would be an entry"
+    },
+    {
+      "id": "one-of-them",
+      "text": "It was one of the four, since nobody else can take out an entry"
+    }
+  ],
+  "key": {
+    "answer": "proves-nothing",
+    "why": "Any of the four could have done it and tidied up. But perhaps it was somebody who came in by another way, and there never was an entry. The log can’t tell the two apart. If a copy had gone at once to a place where the four can’t change anything, an empty hour would mean something. That protects the four as well.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-logging",
+        "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+      }
+    ]
+  }
+}

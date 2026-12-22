@@ -1,0 +1,32 @@
+{
+  "id": "look-six-at-a-time",
+  "card": "note",
+  "note": "when-we-look-at-customers-data",
+  "domain": "stays",
+  "text": "On a page for holiday homes, 200 people in support could open the data of any of two million guests. Since May, each of them can only open guests whose question they are working on. That is about six at a time. One evening a stranger gets the password of one of the 200, and is noticed within minutes.",
+  "choices": [
+    {
+      "id": "about-six",
+      "text": "The stranger could open about six guests"
+    },
+    {
+      "id": "twelve-hundred",
+      "text": "The stranger could open about 1,200 guests, six for each of the 200"
+    },
+    {
+      "id": "none-at-all",
+      "text": "The stranger could open no guest, since no question was given to them"
+    }
+  ],
+  "key": {
+    "answer": "about-six",
+    "why": "The stranger is now one of the 200, with that person’s questions, and so with about six guests. The other 199 have their own. Before May it would have been two million. The new rule doesn’t keep the thief out. It decides what the theft is worth.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-customer-lockbox",
+        "for": "How one company lets its support look at customers’ data: a request with a reason, a yes, and only for a while"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "acting-manage-account",
+  "card": "note",
+  "note": "an-app-that-acts-for-you",
+  "domain": "stays",
+  "text": "A host connects a calendar app to the page where the rooms are offered. The page asks: “Allow this app to manage your account?” The host clicks yes. The password was typed only on the page itself. On the page, whoever manages an account also sets where the money goes. In autumn the maker of the calendar app is broken into.",
+  "choices": [
+    {
+      "id": "redirect-money",
+      "text": "The thieves can have the host’s money sent to themselves"
+    },
+    {
+      "id": "only-calendar",
+      "text": "The thieves can see and change the calendar, as that is what the app is for"
+    },
+    {
+      "id": "no-password",
+      "text": "The thieves can do nothing on the page, for the app has never had the password"
+    }
+  ],
+  "key": {
+    "answer": "redirect-money",
+    "why": "Not giving away the password was right, but the yes was too large. What counts is not what an app is for, but what its token allows. The page should have asked for “read and change the calendar”. Then the thieves would have had a calendar.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-6749",
+        "for": "The user signs in at the service itself, and the other app gets a token for a part of it, never the password"
+      },
+      {
+        "source": "rfc-9700",
+        "for": "Give a token only the rights it needs, and how today’s apps should use this"
+      }
+    ]
+  }
+}

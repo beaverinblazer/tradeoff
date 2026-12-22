@@ -1,0 +1,21 @@
+{
+  "id": "hashing-encrypting-signing",
+  "area": "security-and-privacy",
+  "title": "Hashing, encrypting, signing",
+  "text": "Encrypting hides something, and with the key it comes back. So it is as safe as the place where the key is kept.\nHashing has no way back. That is why passwords are hashed: hash what was typed, and compare. But whoever steals the list can still guess, and so for passwords the hash has to be slow.\nSigning hides nothing. It shows who wrote something, and that it hasn’t been changed since. Anybody can read what is signed.",
+  "decisions": [92],
+  "sources": [
+    {
+      "source": "owasp-password-storage",
+      "for": "Passwords are hashed and not encrypted, because hashing has no way back, and with a slow hash, because a stolen list can be guessed at"
+    },
+    {
+      "source": "owasp-cryptographic-storage",
+      "for": "Keep the key in another place than the data it opens"
+    },
+    {
+      "source": "owasp-json-web-tokens",
+      "for": "A signed token isn’t hidden: whoever has it can read what it says"
+    }
+  ]
+}

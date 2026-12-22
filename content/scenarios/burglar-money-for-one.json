@@ -1,0 +1,32 @@
+{
+  "id": "burglar-money-for-one",
+  "card": "note",
+  "note": "think-like-a-burglar",
+  "domain": "public",
+  "text": "A tax office has money to close one of three gaps this year, and each costs about the same to close. The first would do €2 million of damage, about once in ten years. The second does €900 of damage every week. The third does €60,000, twice a year.",
+  "choices": [
+    {
+      "id": "rare-one",
+      "text": "The one that comes once in ten years is first"
+    },
+    {
+      "id": "weekly-one",
+      "text": "The one that comes every week is first, since it is sure to come"
+    },
+    {
+      "id": "twice-a-year",
+      "text": "The one that comes twice a year is first"
+    }
+  ],
+  "key": {
+    "answer": "rare-one",
+    "why": "Per year, that is €200,000 for the first, about €47,000 for the second and €120,000 for the third. The weekly one hurts the most to look at and does the least. The ten years are a guess, of course. But even at once in fifteen years the first would still be ahead.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-threat-modeling",
+        "for": "Four questions, looking at what comes from outside, and ranking by how likely and how bad"
+      }
+    ]
+  }
+}

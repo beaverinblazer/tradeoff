@@ -1,0 +1,32 @@
+{
+  "id": "bots-all-locked",
+  "card": "note",
+  "note": "bots-with-good-manners",
+  "domain": "public",
+  "text": "On a town’s page, an account is locked for a day after five wrong passwords. The user name is the number of the household, from 1 to 40,000. On the last day for parking permits, every account in the town is locked.",
+  "choices": [
+    {
+      "id": "one-small-program",
+      "text": "One small program can do this in a few hours, without knowing any password"
+    },
+    {
+      "id": "list-stolen",
+      "text": "Somebody must have stolen the list of passwords"
+    },
+    {
+      "id": "all-forgot",
+      "text": "Too many people wanted to sign in on the last day, and mistyped"
+    }
+  ],
+  "key": {
+    "answer": "one-small-program",
+    "why": "Five wrong tries for 40,000 numbers are 200,000 requests. At ten a second, that is five and a half hours. The lock was meant to keep strangers out, and now a stranger uses it to keep everybody out. It is better to slow down each further try, and to look at where the tries come from.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-credential-stuffing",
+        "for": "Trying stolen passwords from elsewhere, why a limit per address isn’t enough, and what to look at instead"
+      }
+    ]
+  }
+}

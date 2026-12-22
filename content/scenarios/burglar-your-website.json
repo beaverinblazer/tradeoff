@@ -1,0 +1,32 @@
+{
+  "id": "burglar-your-website",
+  "card": "note",
+  "note": "think-like-a-burglar",
+  "domain": "stays",
+  "text": "On a page for holiday rooms, hosts can now type in the address of their website, and the page shows a picture of it. To make the picture, a server of the company opens the address. It stands in the company’s own network, next to the one with the salaries. In the test, 40 hosts got 40 pretty pictures.",
+  "choices": [
+    {
+      "id": "inside-address",
+      "text": "Whoever asks for a picture can get one of the company’s own rooms"
+    },
+    {
+      "id": "only-an-address",
+      "text": "Nothing can happen, since an address that hosts type in is only text and not a program"
+    },
+    {
+      "id": "spelling-check",
+      "text": "It is enough to check if the address is spelled as addresses are"
+    }
+  ],
+  "key": {
+    "answer": "inside-address",
+    "why": "The test asked if it works, with 40 hosts who wanted it to. A burglar asks whose hand opens the address: it is a server that is allowed into rooms where the host isn’t. And the address of the salaries is spelled quite correctly. So the server that takes pictures should stand where it can reach nothing of ours.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-threat-modeling",
+        "for": "Four questions, looking at what comes from outside, and ranking by how likely and how bad"
+      }
+    ]
+  }
+}

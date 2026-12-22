@@ -1,0 +1,32 @@
+{
+  "id": "bots-one-in-two-hundred",
+  "card": "note",
+  "note": "bots-with-good-manners",
+  "domain": "stays",
+  "text": "On a page for holiday homes there are 60,000 tries to sign in on a Sunday night, each with another name. They come from 20,000 addresses. One try in 200 works. On other nights there are 3,000 tries, and nearly all of them work. The page allows ten tries an hour from one address.",
+  "choices": [
+    {
+      "id": "three-hundred",
+      "text": "About 300 accounts are open to strangers, and the limit has stopped nobody"
+    },
+    {
+      "id": "limit-held",
+      "text": "The limit has worked, since 199 of 200 tries came to nothing"
+    },
+    {
+      "id": "guessing",
+      "text": "Somebody is guessing passwords, and will get into each account sooner or later"
+    }
+  ],
+  "key": {
+    "answer": "three-hundred",
+    "why": "Three tries from each address: the limit never saw anything. The 199 failed because these people use another password here, not because of the limit. And whoever guesses tries many passwords for one name, not one for each name. This is a list stolen elsewhere. The 300 need a new password today, and the page a better eye for such nights.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-credential-stuffing",
+        "for": "Trying stolen passwords from elsewhere, why a limit per address isn’t enough, and what to look at instead"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "trail-sixteen-twenty",
+  "card": "note",
+  "note": "who-did-what",
+  "domain": "logistics",
+  "text": "In the office of a warehouse, seven people use one account called “office”. At 16:20 a truck with medicine was sent to the wrong town. Five of the seven were on duty. The log is complete, and nobody can change it: “16:20, office, new destination.”",
+  "choices": [
+    {
+      "id": "five-remain",
+      "text": "The log is right, and it was one of five"
+    },
+    {
+      "id": "by-the-roster",
+      "text": "With the list of who was on duty, the log says who it was"
+    },
+    {
+      "id": "log-was-changed",
+      "text": "Somebody must have changed the log, or there would be a name in it"
+    }
+  ],
+  "key": {
+    "answer": "five-remain",
+    "why": "The log can only write down what it sees, and it sees “office”. It is of no use to protect a log well if it has nothing to say. Seven accounts would have cost an hour once. They would also help the four who didn’t do it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-logging",
+        "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "command-o-brien",
+  "card": "note",
+  "note": "text-that-turns-into-a-command",
+  "domain": "clinics",
+  "text": "At a clinic, a patient called O’Brien can’t be saved. The program says “error near Brien”. Written as OBrien, it works. The front desk has put a note on the screen: “Leave out the little stroke!”",
+  "choices": [
+    {
+      "id": "part-of-command",
+      "text": "What is typed there ends up in the command, so all the data is at risk"
+    },
+    {
+      "id": "cannot-store",
+      "text": "The database has no way to store such a character"
+    },
+    {
+      "id": "refuse-stroke",
+      "text": "The form should refuse the stroke, and then the matter is settled"
+    }
+  ],
+  "key": {
+    "answer": "part-of-command",
+    "why": "In a command, the little stroke says where a text ends. So for the database the name was over after the O, and “Brien” was the next word of the command. O’Brien did that by accident. Others would do it on purpose, and there are other ways than this character. If the name is given as a value, it is saved as it is spelled.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-sql-injection",
+        "for": "Hand over text as a value, apart from the command; names of columns come from a list of your own"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "command-by-night",
+  "card": "note",
+  "note": "text-that-turns-into-a-command",
+  "domain": "events",
+  "text": "Two people at a ticket seller worked for a month on a check: each form on the page refuses whatever looks like a command. Since June, partners have also sent lists of guests as files. At night a program puts each line into a command for the same database.",
+  "choices": [
+    {
+      "id": "where-it-is-used",
+      "text": "The weak place is still there, and there is only a guard on one of the ways to it"
+    },
+    {
+      "id": "partners-are-known",
+      "text": "The files are safe, because they come from partners and not from strangers"
+    },
+    {
+      "id": "same-check-again",
+      "text": "The same check has to be put in front of the night program, and then all ways are closed"
+    }
+  ],
+  "key": {
+    "answer": "where-it-is-used",
+    "why": "The file goes past the check, and the next way in will do so too. Partners copy their lists from somewhere as well. A check for each way in has to be thought of each time, and guesses what a command looks like. If the text is given to the database as a value, it doesn’t matter by which way it came.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-sql-injection",
+        "for": "Hand over text as a value, apart from the command; names of columns come from a list of your own"
+      },
+      {
+        "source": "owasp-injection",
+        "for": "Text that a program takes for a part of the command"
+      }
+    ]
+  }
+}

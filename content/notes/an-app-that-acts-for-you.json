@@ -1,0 +1,17 @@
+{
+  "id": "an-app-that-acts-for-you",
+  "area": "security-and-privacy",
+  "title": "An app that acts for you",
+  "text": "A restaurant’s till wants to read its orders from us. The quick way is to type our password into the till. Then it can do whatever the owner can, and only a new password stops it.\nThe better way: the till sends the owner to our page. They sign in there and see what the till asks for: “read orders”. If they say yes, the till gets a token for that and for nothing else. It never sees the password. The token runs out soon, the till may fetch new ones, and the owner can take back the yes on any day.",
+  "decisions": [46, 47],
+  "sources": [
+    {
+      "source": "rfc-6749",
+      "for": "The user signs in at the service itself, and the other app gets a token for a part of it, never the password"
+    },
+    {
+      "source": "rfc-9700",
+      "for": "Give a token only the rights it needs, and how today’s apps should use this"
+    }
+  ]
+}

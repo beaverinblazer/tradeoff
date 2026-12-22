@@ -1,0 +1,17 @@
+{
+  "id": "when-we-look-at-customers-data",
+  "area": "security-and-privacy",
+  "title": "When we look at customers’ data",
+  "text": "Support has to help people, and so support can often open every account, at any hour and without a reason. It nearly always goes well. When it doesn’t, all customers are open at once.\nThe other way: nobody sees anything until there is a reason. Whoever has to look asks for one customer, says why, and gets in for an hour. For very private things, a second person says yes, or the customer does. All this is written down, and somebody reads it. And often an error number would have been enough, and nobody would have had to look at all.",
+  "decisions": [44, 46],
+  "sources": [
+    {
+      "source": "azure-customer-lockbox",
+      "for": "How one company lets its support look at customers’ data: a request with a reason, a yes, and only for a while"
+    },
+    {
+      "source": "owasp-logging",
+      "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+    }
+  ]
+}

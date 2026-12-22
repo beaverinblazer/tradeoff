@@ -1,0 +1,32 @@
+{
+  "id": "command-lovely-view",
+  "card": "note",
+  "note": "text-that-turns-into-a-command",
+  "domain": "stays",
+  "text": "A guest writes about a room: “Lovely view!”, and behind it hides a small program. The database is given the review as a value and stores every letter correctly. The next day, 400 people open the page of this room.",
+  "choices": [
+    {
+      "id": "their-browsers",
+      "text": "It can run in 400 browsers, if the page doesn’t show it as text"
+    },
+    {
+      "id": "stored-as-text",
+      "text": "It can do nothing any more, because the database has taken it as text"
+    },
+    {
+      "id": "on-the-server",
+      "text": "It runs once, on the server, when the review is stored"
+    }
+  ],
+  "key": {
+    "answer": "their-browsers",
+    "why": "The first wall held: the database wasn’t fooled. But the text travels on, and the next one to read it is a browser, for which other things are commands. So each place that uses the text needs its own wall. Being stored safely doesn’t make it harmless.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-cross-site-scripting",
+        "for": "Text from people must be made harmless at the place where the page shows it"
+      }
+    ]
+  }
+}

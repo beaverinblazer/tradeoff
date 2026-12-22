@@ -1,0 +1,32 @@
+{
+  "id": "after-forty-minutes",
+  "card": "note",
+  "note": "the-first-day-after-a-break-in",
+  "domain": "events",
+  "text": "On Saturday morning, a ticket seller finds a strange program on a server that keeps its log on its own disk. Sales for a concert begin at noon. The team wipes the server and sets it up again, which takes forty minutes, and at noon everything runs. On Monday somebody asks whose data was read.",
+  "choices": [
+    {
+      "id": "nobody-can-say",
+      "text": "Nobody can say that any more"
+    },
+    {
+      "id": "nobodys",
+      "text": "Nobody’s, for the strange program was gone before the sale"
+    },
+    {
+      "id": "those-before-noon",
+      "text": "That of everybody who bought a ticket before Saturday noon, and no one else’s"
+    }
+  ],
+  "key": {
+    "answer": "nobody-can-say",
+    "why": "The server was the witness, and it was wiped. How long had the program been there? What did it send, and where to? The team now has to act as if everything on that server had been read. A copy of the disk would have taken a little longer. Another server for the sale and this one unplugged would have been better still.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-incident-response",
+        "for": "Containing a break-in, keeping the evidence, and finding out how far it went"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "promise-in-the-taxi",
+  "card": "note",
+  "note": "hashing-encrypting-signing",
+  "domain": "clinics",
+  "text": "A clinic encrypts its patients’ phone numbers in the database. The program needs the key for every reminder that it sends, so the key is in the same database, in a table called “settings”. On Friday a copy of the whole database is left in a taxi.",
+  "choices": [
+    {
+      "id": "like-any-other",
+      "text": "The numbers can be read like all the rest"
+    },
+    {
+      "id": "nobody-guesses",
+      "text": "The numbers are safe, since nobody can guess a key as long as that"
+    },
+    {
+      "id": "only-the-rest",
+      "text": "The rest of the copy can be read, but not the numbers"
+    }
+  ],
+  "key": {
+    "answer": "like-any-other",
+    "why": "Nobody has to guess a key that lies beside the lock. Encrypting helps when the thief gets one of the two and not the other. If the key had been kept outside the database, the copy in the taxi would have been useless, at least for the numbers.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "Keep the key in another place than the data it opens"
+      }
+    ]
+  }
+}

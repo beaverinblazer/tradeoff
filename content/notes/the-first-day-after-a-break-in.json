@@ -1,0 +1,25 @@
+{
+  "id": "the-first-day-after-a-break-in",
+  "area": "security-and-privacy",
+  "title": "The first day after a break-in",
+  "text": "Shut the door, but don’t tidy up. End the keys and sign-ins that the stranger used. Keep the logs and a copy of the machine, for they are the only witnesses. Then find out how far the stranger could get, and what was left behind, such as a new account. If no log can rule out that something was read, act as if it was.\nAnd tell those who must know. In the EU, a leak of personal data goes to the authority within 72 hours of noticing it, unless it is unlikely to harm anybody. What you don’t know yet, you may send later.",
+  "decisions": [92, 47],
+  "sources": [
+    {
+      "source": "nist-incident-response",
+      "for": "Containing a break-in, keeping the evidence, and finding out how far it went"
+    },
+    {
+      "source": "gdpr-33",
+      "for": "The authority is told within 72 hours of noticing, unless a risk to people is unlikely; the rest may follow in steps"
+    },
+    {
+      "source": "circleci-2023",
+      "for": "What a company did after a break-in: end every key, and ask customers to do the same"
+    },
+    {
+      "source": "cloudflare-2023",
+      "for": "An intruder made an account of their own to be able to come back, and keys that were not replaced let them in"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "promise-petunia",
+  "card": "note",
+  "note": "hashing-encrypting-signing",
+  "domain": "community",
+  "text": "In a forum for gardeners, a member has forgotten the password. Support writes back within five minutes, and is very kind: “It is Petunia7. Shall we change it for you?”",
+  "choices": [
+    {
+      "id": "can-read-all",
+      "text": "All the passwords there can be read"
+    },
+    {
+      "id": "worked-out",
+      "text": "The forum has worked this one password out from its hash, which takes minutes if it’s short"
+    },
+    {
+      "id": "safely-sent",
+      "text": "All is well if the email went to the member and to nobody else"
+    }
+  ],
+  "key": {
+    "answer": "can-read-all",
+    "why": "Support doesn’t sit down and guess. The forum keeps the passwords so that they can be read, and so can whoever steals the list. Many members will use the same one for their email. A forum that hashes can’t answer the question at all. It can only offer to set a new one.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-password-storage",
+        "for": "Passwords are hashed and not encrypted, because hashing has no way back, and with a slow hash, because a stolen list can be guessed at"
+      }
+    ]
+  }
+}

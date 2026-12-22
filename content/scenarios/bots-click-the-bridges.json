@@ -1,0 +1,36 @@
+{
+  "id": "bots-click-the-bridges",
+  "card": "note",
+  "note": "bots-with-good-manners",
+  "domain": "community",
+  "text": "A forum for runners gives a voucher of €5 to every new member. Since May, thousands have signed up who have never run a step. Now everybody has to solve a puzzle first: click on all the bridges. There are firms where people solve such puzzles for others, 1,000 of them for €2.",
+  "choices": [
+    {
+      "id": "fifth-of-a-cent",
+      "text": "A new account now costs the bots a fifth of a cent more, and brings in €5"
+    },
+    {
+      "id": "only-people",
+      "text": "No more bots will get in, since only people can solve the puzzle"
+    },
+    {
+      "id": "harder-puzzles",
+      "text": "The puzzles have to be harder, until it is no longer worth it"
+    }
+  ],
+  "key": {
+    "answer": "fifth-of-a-cent",
+    "why": "€2 for 1,000 puzzles is 0.2 cents each. People do solve them, just not the people the forum thinks of. If the puzzle were a hundred times as dear, it would still be 20 cents against €5, and real runners would have gone by then. What helps is on the other side: the voucher comes after the first run, or after a month.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-credential-stuffing",
+        "for": "Trying stolen passwords from elsewhere, why a limit per address isn’t enough, and what to look at instead"
+      },
+      {
+        "source": "owasp-automated-threats",
+        "for": "Bots that use a page as it was meant to be used, such as buying up tickets"
+      }
+    ]
+  }
+}
