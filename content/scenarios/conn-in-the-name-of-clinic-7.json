@@ -1,0 +1,32 @@
+{
+  "id": "conn-in-the-name-of-clinic-7",
+  "note": "no-connection-left",
+  "domain": "clinics",
+  "text": "Each of forty clinics has its own copy of a program. When it starts, it tells the database once: “I speak for clinic 7.” From then on, whatever is asked on that connection gets only the patients of clinic 7. The database forgets it only when the connection is closed. Since Monday a pool has stood in between. It keeps 40 connections open all the time. After each question it takes the connection back and lends it to whoever asks next.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "own-clinic-still",
+      "text": "Each program still gets its own patients, for the pool knows who is asking"
+    },
+    {
+      "id": "somebody-elses",
+      "text": "Now and then a program gets the patients of another clinic"
+    },
+    {
+      "id": "a-little-slower",
+      "text": "The patients stay the right ones, but each question takes a little longer"
+    }
+  ],
+  "key": {
+    "answer": "somebody-elses",
+    "why": "What was said on a connection stays with it, and the connection now goes from hand to hand. Whoever gets the one of clinic 7 next sees the patients of clinic 7. Nothing fails and no alarm rings, and that is the worst of it. So say it anew each time, together with the question, and let it hold only for that one. Before you put a pool in between, look for everything that a program says only once.",
+    "runs": ["somebody-elses", "somebody-elses", "somebody-elses"],
+    "sources": [
+      {
+        "source": "pgbouncer-features",
+        "for": "A pool that lends a connection for one group of changes breaks what a program has set on its connection"
+      }
+    ]
+  }
+}
