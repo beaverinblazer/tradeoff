@@ -3,24 +3,24 @@
   "card": "note",
   "note": "who-runs-the-pieces",
   "domain": "platform",
-  "text": "A job has 1,000 pieces of one minute each and runs on 100 machines. One of these has a damaged disk and is ten times slower. In the last minute, it takes one of the last pieces. All others are done, and wait. What shortens the job most next time?",
+  "text": "A job has 1,000 pieces of one minute each and runs on 100 machines. One of these has a damaged disk and is ten times slower. In the last minute, it takes one of the last pieces. All others are done, and wait. How is the job done sooner next time?",
   "choices": [
     {
       "id": "start-it-twice",
       "text": "The last pieces are also started on a machine that is free"
     },
     {
-      "id": "twice-as-many",
-      "text": "There are 200 machines for it, not 100"
+      "id": "ten-each",
+      "text": "Each machine gets its ten pieces at the start, and then no more"
     },
     {
-      "id": "wait-less",
-      "text": "The slow machine gets its pieces first, and not last"
+      "id": "longer-pieces",
+      "text": "The job has 500 pieces of two minutes, and not 1,000 of one"
     }
   ],
   "key": {
     "answer": "start-it-twice",
-    "why": "With 100 machines the pieces take about ten minutes, and then everybody waits up to nine more for one. With 200 it would be five minutes, and then up to nine: 14 instead of 19, for twice the machines. If the last piece is also given to a second machine, it takes a minute there, and whichever is first counts: about eleven, for next to nothing. If the slow one always came first, it would still hold a piece at the end, for it always has one.",
+    "why": "With 100 machines the pieces take about ten minutes, and then everybody waits up to ten more for one. If that piece is also given to a second machine, it takes a minute there, and whichever is first counts: about eleven minutes instead of twenty, for next to nothing. With ten pieces for each machine from the start, the slow one alone would need 100 minutes. With pieces twice as long, it would need twenty for a single one. (With 200 machines it would be about ten, but for twice the machines.)",
     "runs": ["start-it-twice", "start-it-twice", "start-it-twice"],
     "sources": [
       {

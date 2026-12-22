@@ -21,7 +21,7 @@
   "key": {
     "answer": "C",
     "reason": "over-before-it-looks",
-    "why": "The database gets round to each charger once in five minutes, and a plug has two. So even if it did nothing else day and night, it would see about two hot plugs in five in time, and miss the rest. With a copy, each could take half of the chargers and get round in 150 seconds. That still misses one plug in five. With two copies it is 100 seconds, and that is in time, just. But two copies are €8,000 a month, and the database would have no time for anything else. The program is €7,000, and sees a hot plug after some seconds. Last year’s three plugs cost €240,000, so it is worth it.",
+    "why": "The database gets round to each charger once in five minutes, and a plug has two. So even if it did nothing else day and night, it would see about two hot plugs in five in time, and miss the rest. With a copy, each could take half of the chargers and get round in 150 seconds. That still misses one plug in five, €48,000 a year, so with the copy it comes to €8,000 a month. With two copies it is 100 seconds, and that is in time, just. But they are €8,000 a month too, and the database would have no time for anything else. The program is €7,000, and sees a hot plug after some seconds. Last year’s three plugs cost €240,000, so it is worth it.",
     "cost": "A program that somebody has to look after at night, and an answer for reports that arrive late or not at all.",
     "whatFlips": "If the chargers could switch themselves off when they get hot, nobody would have to watch them from afar.",
     "decidedBy": ["it melts two minutes later", "that takes five minutes", "€4,000 a month"],

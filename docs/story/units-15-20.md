@@ -66,7 +66,7 @@ Four other teams now read the changes of our tables too: the thank-you mails, th
 A screen on the wall shows how many orders came in during the last minute. At the peak it is 440 a second. We have measured that one order in a thousand reaches the screen's program too late to be counted. If the program waited a minute longer, it would be one in ten thousand.
 
 - **Ladder:** 62, steps 1–2
-- **Exercise (estimate):** If the program waited a minute longer, how many more orders would it count for the busiest minute? *Answer:* about 24 (21 to 27), out of 26,400, for a screen that is always a minute old.
+- **Exercise (estimate):** If the program waited a minute longer, how many more orders would it count for the busiest minute? *Answer:* about 24 (22 to 25), out of 26,400, for a screen that is always a minute old.
 - **Diagram:** adds the screen, and the late orders beside it.
 - **Notes:** N101
 

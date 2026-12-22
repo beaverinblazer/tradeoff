@@ -13,8 +13,8 @@
     "question": "If the program waited a minute longer, how many more orders would it count for the busiest minute?",
     "unit": "orders",
     "key": {
-      "low": 21,
-      "high": 27,
+      "low": 22,
+      "high": 25,
       "why": "440 a second are 26,400 in a minute. A thousandth of that is about 26, and a ten-thousandth about 3. So the wait would bring some 24 orders, and the screen would always show an old minute. Nobody who stands there with a coffee would do anything else if it said 26,397 and not 26,374. Or we could correct it afterwards, and then a number would change that nobody looks at any more. So here it is right to leave them out. But we know that only because somebody has measured it. If it were one in ten, or always the same city, the screen would tell stories."
     }
   },
