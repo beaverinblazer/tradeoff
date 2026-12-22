@@ -1,0 +1,41 @@
+{
+  "id": "fresh-two-million-letters",
+  "card": "price",
+  "decision": 8,
+  "domain": "video",
+  "text": "On a video site, every new picture gets a name of its own, and copies of it may stay anywhere for a year. Last night a newsletter with a picture of the week went out to two million people. This morning it turns out that the picture belongs to another film.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "newsletter-stays",
+      "text": "That the newsletters can be put right from here"
+    },
+    {
+      "id": "site-within-moments",
+      "text": "That the site’s own pages soon show the right picture"
+    },
+    {
+      "id": "quick-again",
+      "text": "That pictures open quickly for people who come back"
+    },
+    {
+      "id": "never-mixed",
+      "text": "That the old picture and the new one don’t get mixed up"
+    }
+  ],
+  "key": {
+    "answer": "newsletter-stays",
+    "why": "The new picture has a new name, and the site’s pages learn it in a moment. The letters are out, and they point to the old name. Even if somebody put the right picture under that name, many phones have a copy already and won’t ask again for a year. Whoever uses new names gives up changing what is out there.",
+    "runs": ["newsletter-stays", "newsletter-stays", "newsletter-stays"],
+    "sources": [
+      {
+        "source": "mdn-http-caching",
+        "for": "Files that get a new address with each version can be kept for very long"
+      },
+      {
+        "source": "mdn-http-caching",
+        "for": "A copy that is out can’t be deleted from here, except in a cache we run ourselves"
+      }
+    ]
+  }
+}

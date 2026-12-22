@@ -1,0 +1,30 @@
+{
+  "id": "where-film-plans",
+  "card": "messy",
+  "decision": 7,
+  "domain": "video",
+  "text": "Before a film can start, a server needs a plan of its pieces. To make a plan takes six seconds and costs two cents. Viewers never see it. All 10,000 plans fit into the memory of each of the 25 servers, where reading one takes no time at all. Each server needs nearly all of them within an hour. Four times a day a new version of the program goes out, and every server starts again with nothing in its memory. Last spring, a machine that all servers needed was down for an hour.",
+  "constraints": [
+    "costs two cents",
+    "fit into the memory of each of the 25 servers",
+    "Four times a day a new version",
+    "was down for an hour"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "A server’s memory is the closest place there is, and there is room. But it is emptied four times a day, in 25 places. That is a million plans a day, or €20,000, to work out the same 10,000 things. Kept once, outside the servers, a plan survives every new version and is made a single time. All of them together cost €200.",
+    "cost": "A short trip for each plan, and one more machine that everything depends on. A small copy in each server of what it has just used would help on the day when that machine is down.",
+    "whatFlips": "If a plan cost next to nothing to make, or a new version came once a month, each server could have its own.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-caching-challenges",
+        "for": "Copies inside each server: quick and simple, but they differ, start empty, and ask the source more often the more servers there are"
+      },
+      {
+        "source": "aws-caching-challenges",
+        "for": "A cache outside the servers: one value for all, more room, and one more system that can fail"
+      }
+    ]
+  }
+}

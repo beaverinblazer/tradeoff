@@ -1,0 +1,44 @@
+{
+  "id": "fresh-put-back",
+  "card": "compare",
+  "decision": 8,
+  "cases": [
+    {
+      "domain": "events",
+      "text": "A concert moves to another hall. At 10:00:00 the office saves the change, and the copy of the page is deleted. The log says so. Still, the page names the old hall until the evening. The log also says that a slow request began to read the page at 9:59:58 and was done at 10:00:02."
+    },
+    {
+      "domain": "platform",
+      "text": "Somebody may no longer release programs. The name is taken off the list, and the copy of the list is deleted. An hour later the name is in the copy again, but not in the database. Just then a report had been reading the list. It took eight seconds, and at the end it kindly left a copy for the others."
+    }
+  ],
+  "choices": [
+    {
+      "id": "read-before",
+      "text": "Something had read the old value before the change and put it back after the delete"
+    },
+    {
+      "id": "delete-lost",
+      "text": "The delete got lost on its way, so the old copy was never taken away"
+    },
+    {
+      "id": "another-writer",
+      "text": "Another program wrote the old value into the database once more"
+    },
+    {
+      "id": "limit-missing",
+      "text": "The copy has no time limit, or this mistake could not have happened"
+    }
+  ],
+  "key": {
+    "answer": "read-before",
+    "why": "Each step was right, and only their order was unlucky. The reader looked before the change and was done after the delete, so the old value moved into the empty place. A time limit would have ended the mistake sooner, but not prevented it. Facebook’s cache gives each reader who finds nothing a kind of ticket. A delete makes the ticket worthless, and a value without a good ticket isn’t taken.",
+    "runs": ["read-before", "read-before", "read-before"],
+    "sources": [
+      {
+        "source": "memcache-at-facebook",
+        "for": "Leases: only one request fetches a missing item, and an old value can’t be put back after a delete"
+      }
+    ]
+  }
+}

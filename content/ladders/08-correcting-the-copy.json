@@ -1,0 +1,54 @@
+{
+  "decision": 8,
+  "setting": "Copies of menus in a cache that all servers share. The sooner a dish that has sold out is gone, the better, but five minutes do no harm.",
+  "steps": [
+    {
+      "change": "Restaurant chains write their menus straight into our database, with programs of their own.",
+      "best": "A",
+      "why": "We don’t see the changes, so there is no moment at which we could do something. But we can decide how long we believe a copy. After five minutes it is thrown away, whoever may have changed what.",
+      "youPay": "A menu can be wrong for up to five minutes, and it is read again even if nothing has changed."
+    },
+    {
+      "change": "All changes now go through our own back office.",
+      "best": "B",
+      "why": "Now we know the exact moment. The program that saves the new menu also deletes the copy, and the next reader fetches the new one. Writing the new menu straight into the cache is right as well, if not even the first reader may wait.",
+      "youPay": "One slow read after each change. And if a delete gets lost, the old menu stays, so keep a time limit too."
+    },
+    {
+      "change": "At 12:00 thousands of people ask for the same menu in the second when it goes missing, and the database falls over.",
+      "best": "D",
+      "why": "A missing copy is harmless if one person asks. If thousands do, all of them are sent to the database with the same question. So only one request goes, and until it is back, the others get the menu from a moment ago.",
+      "youPay": "Some people see the old menu a moment longer."
+    },
+    {
+      "change": "Now it is about photos of dishes. Now and then a restaurant uploads a new one.",
+      "best": "C",
+      "why": "Photos lie in browsers too, where no delete will ever reach them. If each new photo gets a new name, no copy can be wrong. The old name shows the old photo, and nobody asks for it any more.",
+      "youPay": "Every page must learn the new name, and the old files pile up."
+    },
+    {
+      "change": "Menus again, in a quiet town. A partner’s system writes them into the database by itself.",
+      "best": "A",
+      "why": "No crowd, and again nobody who tells us of a change. Here a set time does the job and nothing else is needed. The cleverer ways would only be more to look after.",
+      "youPay": "A menu can be wrong for up to the set time again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "aws-caching-strategies",
+      "for": "What a time limit promises, and writing the new value straight into the cache"
+    },
+    {
+      "source": "memcache-at-facebook",
+      "for": "Delete after a write, and one request that fetches while others wait or take the old value"
+    },
+    {
+      "source": "rfc-5861",
+      "for": "The old answer goes on for a set time while a new one is fetched"
+    },
+    {
+      "source": "mdn-http-caching",
+      "for": "A new name for each version of a picture, and copies in browsers that can’t be deleted"
+    }
+  ]
+}

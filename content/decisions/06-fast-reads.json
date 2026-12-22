@@ -127,6 +127,16 @@
     "Questions that hardly ever repeat move a cache to copies of the database.",
     "A number that is added up from millions of rows moves an index to a result worked out beforehand."
   ],
+  "confusedWith": [
+    {
+      "decision": 7,
+      "why": "That one asks where a copy should lie. First decide if a copy is the right cure."
+    },
+    {
+      "decision": 8,
+      "why": "That one asks how a copy is put right when the data changes. Deleting it at each change is a near relative of the write-through cache: it is simpler, and the next reader waits."
+    }
+  ],
   "keepInMind": [
     "Look at the query plan first. It takes a few minutes, and an index may be all you need.",
     "A cache can hide a slow query, but whoever comes first after the copy has run out still waits for it.",

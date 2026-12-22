@@ -120,7 +120,12 @@
     "Something slow to load that each server keeps in memory moves it to sharing by key.",
     "One key with a third of all requests moves it away from the key again, or needs a limit for each server, with the rest going to the next one."
   ],
-  "confusedWith": [],
+  "confusedWith": [
+    {
+      "decision": 7,
+      "why": "That one asks where a copy lies. With a cache that all servers share, it no longer matters which server a request reaches, and the rule by key has lost its reason."
+    }
+  ],
   "keepInMind": [
     "Whichever way you choose, somebody must decide that a server is ill and take it out. The faster it fails, the more urgent that is.",
     "Even a balancer that counts knows only what is in progress, not how hard it is. Google found that this can still leave one server with twice the work of another.",

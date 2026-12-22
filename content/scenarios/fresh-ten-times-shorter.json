@@ -1,0 +1,67 @@
+{
+  "id": "fresh-ten-times-shorter",
+  "card": "ask",
+  "decision": 8,
+  "domain": "public",
+  "text": "“After a change, some people still see the old page,” says a team that runs an agency’s website. “So from tomorrow we’ll keep the copies for one minute and not for ten.” That is all you are told.",
+  "questions": [
+    {
+      "id": "who-writes",
+      "text": "Who can change the data, and do all of them go through your program?",
+      "worth": 3,
+      "why": "If all do, the copy can be deleted at the moment of the change, and nobody has to choose a number of minutes."
+    },
+    {
+      "id": "what-harm",
+      "text": "What goes wrong if somebody sees the old page for ten minutes?",
+      "worth": 3,
+      "why": "For a new photo of the town hall nothing, and then ten minutes were fine. For a closing time it may be a wasted trip, and then one minute is too long as well."
+    },
+    {
+      "id": "how-many-missing",
+      "text": "How many people ask for the page while a new copy is being made?",
+      "worth": 3,
+      "why": "With one minute this happens ten times as often. If hundreds ask at once, the cure is worse than the complaint."
+    },
+    {
+      "id": "why-not-two",
+      "text": "Why one minute, and not two?",
+      "worth": 1,
+      "why": "It asks for a reason, and that is good. But it accepts that a number of minutes is the answer."
+    },
+    {
+      "id": "how-many-pages",
+      "text": "How many pages does the website have?",
+      "worth": 0,
+      "why": "It says how much room the copies take. The complaint is about their age."
+    },
+    {
+      "id": "which-people",
+      "text": "Do these people use a phone or a computer?",
+      "worth": 0,
+      "why": "An old copy is just as old on both."
+    }
+  ],
+  "key": {
+    "why": "Making the time shorter is the first thing everybody tries. It may be right. But first find out if there is a moment at which you know of the change, how much an old page hurts, and what it costs to make ten times as many copies.",
+    "runs": [
+      ["who-writes", "what-harm"],
+      ["who-writes", "what-harm"],
+      ["who-writes", "what-harm"]
+    ],
+    "sources": [
+      {
+        "source": "memcache-at-facebook",
+        "for": "Deleting the copy after each write, and not updating it"
+      },
+      {
+        "source": "aws-caching-strategies",
+        "for": "A copy that expires may be old, but never older than the time that was set"
+      },
+      {
+        "source": "aws-caching-challenges",
+        "for": "Many requests for the same missing item at once, and letting only one of them fetch it"
+      }
+    ]
+  }
+}

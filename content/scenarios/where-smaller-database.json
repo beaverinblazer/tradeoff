@@ -1,0 +1,41 @@
+{
+  "id": "where-smaller-database",
+  "card": "price",
+  "decision": 7,
+  "domain": "stays",
+  "text": "For a year now, one cache has answered 97 of 100 reads for all servers of a site for holiday homes. In January the team moved the database to a much smaller machine. That saves €3,000 a month, and there hasn’t been a single complaint.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "without-it",
+      "text": "That guests can still book if it is down for an hour"
+    },
+    {
+      "id": "same-values",
+      "text": "That all servers show a guest the same thing"
+    },
+    {
+      "id": "quick-start",
+      "text": "That a new server is quick from its first minute on"
+    },
+    {
+      "id": "large-enough",
+      "text": "That the copies may be larger than one server’s memory"
+    }
+  ],
+  "key": {
+    "answer": "without-it",
+    "why": "The database now carries three reads in a hundred. If the cache is empty one morning, it gets all hundred, more than thirty times as many, on a smaller machine. What began as a help has become a part that nothing works without. That can be worth €3,000 a month. But then somebody should have said it aloud, and tried it out.",
+    "runs": ["without-it", "without-it", "without-it"],
+    "sources": [
+      {
+        "source": "aws-caching-challenges",
+        "for": "A service can come to depend on its cache, and then a cold or missing cache takes the database down"
+      },
+      {
+        "source": "aws-caching-challenges",
+        "for": "A cache outside the servers: one value for all, more room, and one more system that can fail"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "where-jumping-numbers",
+  "card": "compare",
+  "decision": 7,
+  "cases": [
+    {
+      "domain": "events",
+      "text": "A father wants tickets for the circus. He opens the page three times: 12 seats left, then 31, then 12 again. Each of these numbers was right at some moment in the last five minutes. Nobody has given a ticket back."
+    },
+    {
+      "domain": "assistant",
+      "text": "“That chair costs €400,” says the assistant of a furniture shop. “Really?” asks the customer. “No, €460.” The price went up at noon. It is ten past twelve now, and what the servers know is renewed every quarter of an hour."
+    }
+  ],
+  "choices": [
+    {
+      "id": "own-copies",
+      "text": "Each server has a copy of its own, and the next question reaches another one"
+    },
+    {
+      "id": "too-old",
+      "text": "The copy is kept too long, so that everybody sees a value that is no longer right"
+    },
+    {
+      "id": "too-quick",
+      "text": "The value changes so quickly that a copy is wrong as soon as it is made"
+    },
+    {
+      "id": "two-writers",
+      "text": "Two people change the value at once, and one of them undoes what the other did"
+    }
+  ],
+  "key": {
+    "answer": "own-copies",
+    "why": "Old values alone don’t jump. If all servers shared one copy, the father would see an old number, but he would see the same one each time, until the new one came. Here he meets another server, with a copy of another age. The seats do change quickly, but the price of the chair changed once in a day.",
+    "runs": ["own-copies", "own-copies", "own-copies"],
+    "sources": [
+      {
+        "source": "aws-caching-challenges",
+        "for": "Copies inside each server: quick and simple, but they differ, start empty, and ask the source more often the more servers there are"
+      }
+    ]
+  }
+}

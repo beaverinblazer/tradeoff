@@ -1,0 +1,159 @@
+{
+  "number": 7,
+  "unit": 3,
+  "area": "traffic-and-caching",
+  "question": "Where does the cached copy live?",
+  "options": [
+    {
+      "id": "A",
+      "name": "In people’s browsers, or in places close to them (CDN)",
+      "winsWhen": "Many people get the same bytes far away, or one person gets them again and again, and a changed file can have a new address.",
+      "costs": "A copy that is out can hardly be called back, and on the way to people only what everybody may see can be kept.",
+      "givenAwayBy": [
+        "CDN",
+        "content delivery network",
+        "browser cache",
+        "in the browser",
+        "edge cache",
+        "at the edge",
+        "Cloudflare",
+        "CloudFront"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "In one cache that all servers share",
+      "winsWhen": "All servers must show the same value, or it is too large, or too dear to make, for each server to have its own.",
+      "costs": "A trip over the network each time, and one more system that can fail.",
+      "givenAwayBy": [
+        "shared cache",
+        "central cache",
+        "common cache",
+        "Redis",
+        "Memcached",
+        "Valkey"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "In each server’s own memory",
+      "winsWhen": "It is small, needed on nearly every request, and may differ from server to server for a while.",
+      "costs": "As many copies as servers. They differ, they start empty, and each asks the source for itself.",
+      "givenAwayBy": [
+        "own memory",
+        "local cache",
+        "in-process",
+        "in-memory cache",
+        "each server’s memory",
+        "on each server"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "The way to it",
+      "values": {
+        "A": "None, or a short one",
+        "B": "A trip to another machine, often about a millisecond",
+        "C": "None"
+      }
+    },
+    {
+      "name": "Who shares a copy",
+      "values": {
+        "A": "One person, or everybody in a region",
+        "B": "All servers",
+        "C": "Whoever reaches this server"
+      }
+    },
+    {
+      "name": "Room",
+      "values": {
+        "A": "Nearly without limit close to people, little in a browser",
+        "B": "As much as you pay for",
+        "C": "What the program leaves over"
+      }
+    },
+    {
+      "name": "Calling a copy back",
+      "values": {
+        "A": "Possible in places you rent, not in a browser",
+        "B": "Easy: there is one",
+        "C": "Every server has to be told"
+      }
+    },
+    {
+      "name": "After a new version of the program",
+      "values": {
+        "A": "Still there",
+        "B": "Still there",
+        "C": "Empty on every server"
+      }
+    },
+    {
+      "name": "With twice as many servers",
+      "values": {
+        "A": "Nothing changes",
+        "B": "The source is asked no more often",
+        "C": "The source is asked twice as often"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Is it the same for everybody, for a group, or for one person?",
+    "How large it all is, compared with the memory a server has to spare.",
+    "What happens if two servers show two different values for a minute.",
+    "How often it is needed: once a page, or hundreds of times.",
+    "What a new copy costs, and how many servers would each make their own."
+  ],
+  "whatFlips": [
+    "Something personal can’t be kept on the way to people, though it may stay in the browser of its owner.",
+    "A list that outgrows a server’s memory moves to a cache that all of them share.",
+    "Many more servers move it there too, because each one asks the source for itself.",
+    "Hundreds of look-ups for one answer move it into the server, because each trip counts."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "That one asks if a copy is the right cure at all. This one asks where to put it."
+    },
+    {
+      "decision": 8,
+      "why": "That one asks how a copy is put right after a change. The place decides which ways you have: nobody can delete a file in a stranger’s browser."
+    },
+    {
+      "decision": 9,
+      "why": "If every request about a thing goes to the same server, that server’s own memory is enough for it. A cache that all share makes that rule unnecessary."
+    }
+  ],
+  "keepInMind": [
+    "Places can be combined: a shared cache, and in each server a small copy of what it has just used. It saves trips, and it helps while the shared one is away.",
+    "Something that would be lost with the copy is not a copy. A basket that exists only in one server’s memory is data in the wrong place.",
+    "Try out what happens when the cache is empty, before it happens by itself. A database that has been resting for a year may not carry the load any more."
+  ],
+  "lens": {
+    "questions": [
+      "Who may see this, and who could see it if the copy lay on the way?",
+      "How much memory does it need, multiplied by the number of servers?",
+      "What does a person see who reaches two servers, one after the other?",
+      "What happens in the first minute after the cache has been emptied?"
+    ],
+    "warningSigns": [
+      "A number that jumps back and forth when the page is opened again.",
+      "Personal pages in a cache close to people, and no word on how they are kept apart.",
+      "Every new version of the program brings the database to its knees.",
+      "Nobody has tried to run without the cache since it was built."
+    ],
+    "strongAnswer": "“The photos are the same for everybody, so they lie close to people, each version with its own name. The baskets must be the same on every server, so they go into the shared cache. The list of zones is tiny and we need it all the time. Every server has its own, and for a minute after a change they may disagree.”"
+  },
+  "sources": [
+    {
+      "source": "aws-caching-challenges",
+      "for": "Copies inside each server and in a separate cache: differing values, empty starts, load that grows with the number of servers, one more system to run"
+    },
+    {
+      "source": "mdn-http-caching",
+      "for": "Private and shared copies, what may be stored in which, and files whose address changes with each version"
+    }
+  ]
+}

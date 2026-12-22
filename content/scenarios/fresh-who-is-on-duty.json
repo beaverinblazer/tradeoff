@@ -1,0 +1,24 @@
+{
+  "id": "fresh-who-is-on-duty",
+  "card": "shift",
+  "decision": 8,
+  "domain": "platform",
+  "text": "A company’s internal page shows who is on duty tonight. People swap their shifts on this very page. With each swap, it deletes the copy that all servers use. Otherwise a copy stays as it is.",
+  "option": "B",
+  "newFact": "From Monday the staff department enters sick people with a program it has bought. It writes straight into the same table, and it can’t be changed.",
+  "key": {
+    "answer": "much-less",
+    "why": "Deleting the copy was perfect while every change was made on this page. Now somebody falls ill, the table is right, and the page shows the old name for as long as nobody swaps a shift. A copy that nobody takes away needs a time after which it goes by itself.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "memcache-at-facebook",
+        "for": "Deleting the copy after each write, and not updating it"
+      },
+      {
+        "source": "aws-caching-strategies",
+        "for": "A copy that expires may be old, but never older than the time that was set"
+      }
+    ]
+  }
+}
