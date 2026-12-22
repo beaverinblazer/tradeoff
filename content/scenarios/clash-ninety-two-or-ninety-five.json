@@ -1,0 +1,39 @@
+{
+  "id": "clash-ninety-two-or-ninety-five",
+  "card": "fork",
+  "decision": 28,
+  "domain": "logistics",
+  "text": "Two warehouses send out boxes from one shared stock. Each writes down how many are left. When the line between them is down, each goes on with its own number. This morning both said 100. Now one says 92 and the other 95. That happens to about 200 kinds of goods a day. “Let’s take the later number,” says one clerk. “The lower one is safer,” says another. To count a shelf takes four minutes. If the number is too high, a box is promised that isn’t there, and that costs €25.",
+  "reasons": [
+    {
+      "id": "both-took",
+      "text": "Both have taken boxes, and what both took can be added up"
+    },
+    {
+      "id": "later-knows-more",
+      "text": "Whoever wrote later has seen more"
+    },
+    {
+      "id": "only-the-shelf",
+      "text": "Only a look at the shelf shows what is really there"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "both-took",
+    "decidedBy": [
+      "both said 100",
+      "one says 92 and the other 95"
+    ],
+    "why": "Eight were taken here and five there, so 87 are left. Neither of the two numbers is right, and neither clerk is. If each warehouse writes down what it has taken, and not what is left, the two lists can be joined at any time and in any order. To count 200 shelves would take thirteen hours a day.",
+    "cost": "Until the line is back, both believe that there is more than there is.",
+    "whatFlips": "If the two had changed the name of the goods, and not a number, there would be nothing to add up.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Two carts are merged so that nothing added is lost, though something deleted can come back"
+      }
+    ]
+  }
+}

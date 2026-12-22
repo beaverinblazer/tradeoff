@@ -1,0 +1,24 @@
+{
+  "id": "old-credit-at-the-charger",
+  "card": "shift",
+  "decision": 18,
+  "domain": "energy",
+  "option": "C",
+  "text": "Before a car charger starts, it asks how much credit the customer has left. The answer always comes from the main database, because the copies are up to five seconds behind, and last year some customers used that: they had credit for one car and started three. Nobody got that money back. In the evening the main database is so busy that a start takes two seconds.",
+  "newFact": "Since June each start sets €30 aside, in one step in the main database. If less than that is left, the charger doesn’t start.",
+  "key": {
+    "answer": "much-less",
+    "why": "The question before the start was the only guard, so it had to have the newest answer. Now the start itself is the guard: it looks and takes in one step, and the third car gets nothing, whatever the screen said before. The credit on the screen has become a hint. It may come from a copy, and the main database has one question less in the evening.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamodb-items",
+        "for": "A write that is made only if a condition holds against the newest version"
+      },
+      {
+        "source": "dynamodb-read-consistency",
+        "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+      }
+    ]
+  }
+}

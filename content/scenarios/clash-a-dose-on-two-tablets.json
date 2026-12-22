@@ -1,0 +1,39 @@
+{
+  "id": "clash-a-dose-on-two-tablets",
+  "card": "fork",
+  "decision": 28,
+  "domain": "clinics",
+  "text": "Nurses visit patients at home. Their tablets often have no signal. About nine times a month, two of them change the same plan of medicines on one day without knowing of each other. Then a pharmacist rings both, which takes 25 minutes. Until then the patient gets nothing new, and so far that has never been a problem. A programmer offers a rule: of two doses, take the lower. It would have been right in 100 of last year’s 108 cases. In eight a patient would have had too little for some days. An hour of the pharmacist costs €50.",
+  "reasons": [
+    {
+      "id": "eight-a-year",
+      "text": "In eight cases a year the rule would be wrong, and nobody would notice"
+    },
+    {
+      "id": "nearly-always-right",
+      "text": "A rule that is right in 100 of 108 cases is good enough"
+    },
+    {
+      "id": "later-has-seen",
+      "text": "Whoever came later has seen the patient last"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "eight-a-year",
+    "decidedBy": [
+      "In eight a patient would have had too little",
+      "a pharmacist rings both"
+    ],
+    "why": "The telephone costs 45 hours a year, about €2,250. For that, eight patients get what they need. The rule looks good because it is nearly always right. But when it is wrong, it says nothing: the plan looks like any other. The two nurses know why they changed it, and that isn’t in the data. As long as nine calls a month are possible, they are cheap.",
+    "cost": "25 minutes of a pharmacist’s time for each case, and a patient who waits for the new dose.",
+    "whatFlips": "If it happened ninety times a day, nobody could make the calls. Then it would have to be prevented, so that only one of the two may change a plan.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "couchdb-conflicts",
+        "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+      }
+    ]
+  }
+}

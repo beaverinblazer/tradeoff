@@ -1,0 +1,30 @@
+{
+  "id": "clash-plates-for-the-summer-party",
+  "card": "messy",
+  "decision": 28,
+  "domain": "community",
+  "text": "In an app for clubs, there are lists for parties: who brings what. Everybody may add and cross out, also without a signal. In 500 lists a week, two people have changed something without seeing each other. For a while the later list simply stood, and each week 300 things that somebody had added were gone. People ate from their hands. Then the app showed both lists and asked. One in five answered, and the others came to the party with two lists. If the app puts everything on one list that anybody has added, about 60 things a week are back that had been crossed out.",
+  "constraints": [
+    "Everybody may add and cross out, also without a signal",
+    "300 things that somebody had added were gone",
+    "One in five answered",
+    "60 things a week are back"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "300 forgotten plates or 60 second potato salads: that is the choice, and it isn’t only 300 against 60. A salad too many is eaten. Asking would be right if people answered, but four in five don’t. And since they change lists in cellars and on trains, nobody can take the changes in one place only. So everything goes onto one list. If a name stands beside each thing, whoever has crossed it out sees that it is back.",
+    "cost": "Now and then something is back that was crossed out, and somebody brings it.",
+    "whatFlips": "If crossing out meant “somebody here can’t bear nuts”, a thing that comes back would be worse than one that is missing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Two carts are merged so that nothing added is lost, though something deleted can come back"
+      },
+      {
+        "source": "couchdb-conflicts",
+        "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "old-cards-that-are-blocked",
+  "card": "fork",
+  "decision": 18,
+  "domain": "payments",
+  "text": "Whoever loses a bank card can block it in an app. That happens 1,100 times a day. At each payment, the shop’s till asks if the card is blocked, and a copy of the database answers. Most of the time the copy is a second behind, on busy evenings a minute and a half. About four times a day a thief pays in just that time, for €140 on average, and the card company bears the loss. To ask the main database takes twelve milliseconds more for each payment, and larger machines for €11,000 a month.",
+  "reasons": [
+    {
+      "id": "nobody-asks-again",
+      "text": "The till acts on the answer, and nobody asks again later"
+    },
+    {
+      "id": "mostly-a-second",
+      "text": "Most of the time the copy is only a second behind"
+    },
+    {
+      "id": "sees-own-block",
+      "text": "Whoever blocks a card wants to see at once that it is blocked"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "nobody-asks-again",
+    "decidedBy": [
+      "About four times a day a thief pays in just that time",
+      "the card company bears the loss"
+    ],
+    "why": "Four times €140 on thirty days are €16,800, and the machines cost €11,000. It isn’t the average that hurts but the busy evening, when the copy is far behind and the thieves are out as well. The person who blocks the card isn’t the one who reads, so it doesn’t help that they see their own change. The till has to get what is true now.",
+    "cost": "€11,000 a month, a little more time for each payment, and an answer for the minutes when the main database is down.",
+    "whatFlips": "If it happened twice a day, or if the copy were never more than a second behind, the copy would be good enough.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamodb-read-consistency",
+        "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+      },
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

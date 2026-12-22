@@ -1,0 +1,163 @@
+{
+  "number": 18,
+  "unit": 12,
+  "area": "copies-and-splitting",
+  "question": "How fresh must this read be?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Any copy will do, though it may be seconds old (eventual)",
+      "winsWhen": "Nobody acts on the exact value, or something checks it again before harm is done.",
+      "costs": "Sometimes people see what was true a moment ago.",
+      "givenAwayBy": [
+        "eventual",
+        "eventually consistent",
+        "any copy will do",
+        "stale",
+        "stale read"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "At least what this person has just done (read your own writes)",
+      "winsWhen": "People look at what they have just changed, and others don’t need it at once.",
+      "costs": "Something must remember what each person last changed, and it holds for that person only.",
+      "givenAwayBy": [
+        "read your own writes",
+        "read-your-writes",
+        "own writes",
+        "own changes first",
+        "causal",
+        "causally consistent",
+        "session guarantee",
+        "sticky"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Always the latest (strong)",
+      "winsWhen": "Somebody acts on it, an old value does harm, and nothing checks it later.",
+      "costs": "A slower and dearer read, and none at all while the leader is gone.",
+      "givenAwayBy": [
+        "strong",
+        "strongly consistent",
+        "strong read",
+        "always the latest",
+        "linearizable",
+        "linearisable"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How old it may be",
+      "values": {
+        "A": "Usually seconds, on a bad day minutes",
+        "B": "My own changes are in it, others may be missing",
+        "C": "Every finished write is in it"
+      }
+    },
+    {
+      "name": "Where it can be read",
+      "values": {
+        "A": "On any copy",
+        "B": "On a copy that has my last change",
+        "C": "On the leader, or by asking several"
+      }
+    },
+    {
+      "name": "While the leader is gone",
+      "values": {
+        "A": "Goes on",
+        "B": "Mostly goes on",
+        "C": "Fails"
+      }
+    },
+    {
+      "name": "What it costs",
+      "values": {
+        "A": "Least",
+        "B": "A little memory for each person",
+        "C": "Most: more time, and more load in one place"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "A copy falls far behind, and nobody watches it",
+        "B": "The same person takes another device",
+        "C": "Everybody reads from one machine at the peak"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does whoever reads it do next?",
+    "Is the value checked again when something is written?",
+    "What does one old value cost, and how often does it happen?",
+    "How far behind are the copies on a bad day?"
+  ],
+  "whatFlips": [
+    "“My order has disappeared” moves any copy to at least one’s own changes.",
+    "If another person or program reads what I have just changed, my own changes aren’t enough.",
+    "A write that checks the value once more moves the latest back to any copy.",
+    "If the value will be used in ten minutes, five seconds more or less change nothing."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "That one is about speed. A copy that makes reads quick also makes them old, and here you ask how old they may be."
+    },
+    {
+      "decision": 17,
+      "why": "That one waits when something is written. This one chooses when it is read."
+    },
+    {
+      "decision": 21,
+      "why": "The last seat and the money that is left belong there. Even the freshest read can be old by the time you write."
+    }
+  ],
+  "keepInMind": [
+    "Choose for each read, not for the whole system. One page can have four values with three answers.",
+    "“A second behind” is a normal day. Ask for the worst one, and let an alarm watch it.",
+    "In DynamoDB a read that may be a little old costs half as much (2026).",
+    "If you show an old value, you can say so: “as of 10:40” takes most of the harm away."
+  ],
+  "lens": {
+    "questions": [
+      "What does the reader do with it in the next minute?",
+      "What happens if this value is a minute old?",
+      "Does the write look at it once more?",
+      "Who opens this page right after changing something?"
+    ],
+    "warningSigns": [
+      "Everything is read from the leader, “to be safe”.",
+      "A page checks the stock, and the order doesn’t.",
+      "People press twice, because what they did isn’t there yet.",
+      "Nobody can say how far behind the copies are today."
+    ],
+    "strongAnswer": "“The portions on the menu may be some seconds old, because the order checks them again. My orders must have my last order in them. The allergy note is read from the leader every time: the cook acts on it, and nobody looks again.”"
+  },
+  "sources": [
+    {
+      "source": "dynamodb-read-consistency",
+      "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+    },
+    {
+      "source": "mongodb-causal",
+      "for": "A session can be sure to read its own writes, also from a copy"
+    },
+    {
+      "source": "postgres-warm-standby",
+      "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+    },
+    {
+      "source": "dynamodb-items",
+      "for": "A write that is made only if a condition holds against the newest version"
+    }
+  ],
+  "ddia": [
+    6,
+    10,
+    13
+  ]
+}

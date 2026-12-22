@@ -1,0 +1,37 @@
+{
+  "id": "old-line-on-the-laptop",
+  "card": "price",
+  "decision": 18,
+  "domain": "documents",
+  "option": "B",
+  "text": "In a program for shared documents, people used to change a line and not see it for some seconds. That has been put right: the browser remembers the last change it has sent, and asks only copies that have it already. The complaints have stopped. On Thursday Mia adds a line on the phone, puts the phone away and opens the laptop. The line isn’t there. Mia types it once more, and in the evening it is there twice.",
+  "choices": [
+    {
+      "id": "other-device",
+      "text": "That a change is there at once on the same person’s other devices"
+    },
+    {
+      "id": "own-screen",
+      "text": "That people see their change at once where they have made it"
+    },
+    {
+      "id": "copies-help",
+      "text": "That the copies can answer most of the readers"
+    },
+    {
+      "id": "same-in-the-end",
+      "text": "That in the end everybody sees the same text"
+    }
+  ],
+  "key": {
+    "answer": "other-device",
+    "why": "The browser on the phone knows about the change. The one on the laptop doesn’t, so it takes whatever the next copy has. For the program, the two are different readers. To cover them, the last change would have to be remembered for the person, in a place that both devices ask, and that is one more thing to run. On the phone all is well, and some seconds later on the laptop too.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-causal",
+        "for": "A session can be sure to read its own writes, also from a copy"
+      }
+    ]
+  }
+}

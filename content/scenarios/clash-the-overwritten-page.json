@@ -1,0 +1,53 @@
+{
+  "id": "clash-the-overwritten-page",
+  "card": "ask",
+  "decision": 28,
+  "domain": "documents",
+  "text": "“A colleague’s text was overwritten last week,” writes a team. “Can’t we simply say that the later change always wins?” That is the whole message. You may ask two questions.",
+  "questions": [
+    {
+      "id": "what-is-gone",
+      "text": "What is gone when one of the two changes goes, and would anybody notice?",
+      "worth": 3,
+      "why": "If it is a colour, let the later one win. If it is an afternoon’s work, the answer is no."
+    },
+    {
+      "id": "both-together",
+      "text": "Can two such changes stand together without harm?",
+      "worth": 3,
+      "why": "Two paragraphs can. Two different sums in one field can’t. That decides between a rule and a person."
+    },
+    {
+      "id": "how-often",
+      "text": "How often does it happen?",
+      "worth": 1,
+      "why": "It says how much work a person would have with it. First you need to know if one is needed."
+    },
+    {
+      "id": "whose-clock",
+      "text": "By which clock is the later one later?",
+      "worth": 1,
+      "why": "A good question once you want the later one to win. That isn’t settled yet."
+    },
+    {
+      "id": "can-the-store",
+      "text": "Can the store do that?",
+      "worth": 0,
+      "why": "Nearly every store can. The question is if it should."
+    }
+  ],
+  "key": {
+    "why": "“The later one wins” is a rule for things that nobody will miss. The team has just had a case in which somebody did. So ask what the changes are: what is lost with one of them, and if both could stay.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "couchdb-conflicts",
+        "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+      },
+      {
+        "source": "dynamo-paper",
+        "for": "Two carts are merged so that nothing added is lost, though something deleted can come back"
+      }
+    ]
+  }
+}

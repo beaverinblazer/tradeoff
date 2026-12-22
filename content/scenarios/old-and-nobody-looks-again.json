@@ -1,0 +1,44 @@
+{
+  "id": "old-and-nobody-looks-again",
+  "card": "compare",
+  "decision": 18,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "A town pays rent for people who can’t. On the first of the month a program reads the landlords’ account numbers and sends the money. Some landlords change their number on the last evening. A bank that gets money for a closed account may take weeks to send it back."
+    },
+    {
+      "domain": "energy",
+      "text": "A street’s power is off for a repair. A worker’s tablet shows which houses are cut off from the line. Colleagues in the control room switch houses on and off all day long. The worker looks at the tablet, and opens the box of number 14."
+    }
+  ],
+  "choices": [
+    {
+      "id": "last-look",
+      "text": "Somebody acts on this look, and none comes after it"
+    },
+    {
+      "id": "own-change",
+      "text": "People want to see what they have just changed themselves"
+    },
+    {
+      "id": "at-once",
+      "text": "Everything has to be done within a second"
+    },
+    {
+      "id": "many-readers",
+      "text": "Many people read the same thing at the same time"
+    }
+  ],
+  "key": {
+    "answer": "last-look",
+    "why": "The one costs weeks, the other perhaps a life. But the question is the same: what stands between an old value and the harm? In both cases, nothing. The program and the worker aren’t the ones who changed something, and a tenth of a second for the newest answer is no price here. If the worker always measured first, that would be the later look, and the tablet could be a hint.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamodb-read-consistency",
+        "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+      }
+    ]
+  }
+}

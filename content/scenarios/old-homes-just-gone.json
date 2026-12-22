@@ -1,0 +1,43 @@
+{
+  "id": "old-homes-just-gone",
+  "card": "fork",
+  "decision": 18,
+  "domain": "stays",
+  "text": "On a site for holiday homes, the page of each home is read from a copy, some seconds behind. People press “Book” 30,000 times a day. About a hundred times the home was taken in just those seconds. The booking looks into the main database, and they read: “Sorry, this one has just gone.” One in four of them leaves the site. It earns €11 on a booking. “We show them something that isn’t true,” says a colleague. If the pages were read from the main database, it would need machines for €14,000 a month more.",
+  "reasons": [
+    {
+      "id": "looked-at-again",
+      "text": "The booking looks again, and those who leave cost less than the machines"
+    },
+    {
+      "id": "acts-on-it",
+      "text": "People act on what the page says, so it has to be true"
+    },
+    {
+      "id": "own-booking",
+      "text": "Whoever has just booked must see that the home is theirs"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "looked-at-again",
+    "decidedBy": [
+      "The booking looks into the main database",
+      "One in four of them leaves the site"
+    ],
+    "why": "A hundred times a day, a quarter of them, €11 each: that is €275 a day, about €8,000 a month. The machines cost €14,000 and wouldn’t even save all of it. While somebody looks at the photos for three minutes, the home can go as well. No home is given twice, since the booking checks. If you want to do something for the hundred, show them the house next door.",
+    "cost": "A hundred people a day hear at the last step that they are too late.",
+    "whatFlips": "If the booking didn’t look again, or if most of the hundred left for good, the sum would turn round.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamodb-read-consistency",
+        "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+      },
+      {
+        "source": "dynamodb-items",
+        "for": "A write that is made only if a condition holds against the newest version"
+      }
+    ]
+  }
+}
