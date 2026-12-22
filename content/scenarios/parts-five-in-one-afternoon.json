@@ -1,0 +1,48 @@
+{
+  "id": "parts-five-in-one-afternoon",
+  "card": "compare",
+  "decision": 14,
+  "cases": [
+    {
+      "domain": "video",
+      "text": "Six people look after the subtitles of a video site, in nine services. For a new language they change five of these on one afternoon and release them in the right order. One of the nine does a hundred times the work of the others, and has eight machines."
+    },
+    {
+      "domain": "documents",
+      "text": "Three people look after eleven services for invoices. There used to be four teams. When a country gets a new tax, one person needs a day, because seven of them must go live one after another. Why there are eleven, nobody can say who is still there."
+    }
+  ],
+  "choices": [
+    {
+      "id": "same-hands",
+      "text": "What the same people change together has been pulled apart"
+    },
+    {
+      "id": "uneven-work",
+      "text": "Some parts have far more to do than the others"
+    },
+    {
+      "id": "nobody-knows",
+      "text": "The people who knew the reasons have left"
+    },
+    {
+      "id": "too-few-people",
+      "text": "A service needs a team, and there are more services than teams can be formed"
+    }
+  ],
+  "key": {
+    "answer": "same-hands",
+    "why": "One service with a hundred times the work is a good reason for a border, and only the first case has it. That people have left explains only the second. In both, one change by one pair of hands turns into five or seven releases. Separate services spare teams from waiting for each other, and here there is no other team. So put together what changes together. The busy one with its eight machines may stay on its own.",
+    "runs": ["same-hands", "same-hands", "same-hands"],
+    "sources": [
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      },
+      {
+        "source": "goodbye-microservices",
+        "for": "What one team lived through with many services, and after joining them again"
+      }
+    ]
+  }
+}

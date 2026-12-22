@@ -1,0 +1,36 @@
+{
+  "id": "crash-three-steps-done",
+  "card": "note",
+  "note": "going-on-after-a-crash",
+  "domain": "documents",
+  "text": "A program prepares a contract. It gets the terms from the bank, then a number from the land office, then a date from the notary. In step 4 all of this is printed, and in step 5 it is sent. After each step the program writes down “step 1 done”, “step 2 done”. After step 3 its machine fails, and another one goes on.",
+  "choices": [
+    {
+      "id": "nothing-to-print",
+      "text": "It knows that three steps are done, but not what to print"
+    },
+    {
+      "id": "goes-on",
+      "text": "It goes on with step 4, because the three before are done"
+    },
+    {
+      "id": "steps-again",
+      "text": "It does step 3 again, because it can’t know if that was finished"
+    }
+  ],
+  "key": {
+    "answer": "nothing-to-print",
+    "why": "“Done” says that there was a number, and not which one. The terms, the number and the date were only in the memory of the machine that failed. To ask for them again would mean a second number from the land office and perhaps a second date. So store with each step what came of it, and not only that it happened.",
+    "runs": ["nothing-to-print", "nothing-to-print", "nothing-to-print"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "Save after each step how far the work has come, so that another copy can go on"
+      },
+      {
+        "source": "azure-durable-orchestrations",
+        "for": "After a restart the code runs again from the top, and finished steps give back their stored results"
+      }
+    ]
+  }
+}

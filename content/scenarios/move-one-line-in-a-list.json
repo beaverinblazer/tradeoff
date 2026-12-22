@@ -1,0 +1,48 @@
+{
+  "id": "move-one-line-in-a-list",
+  "card": "compare",
+  "decision": 39,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "300,000 customers look at their electricity use on a page. On Tuesday all of them get the new one. The old page goes on running for a month, and one line in a list decides which of the two people see. On Monday the team changed the line and changed it back, twice, in the middle of the day."
+    },
+    {
+      "domain": "documents",
+      "text": "The search in a firm’s help pages is replaced over lunch, when hardly anybody uses it. The old one stays on the same machine. In the morning somebody started it again as a test, and it took a minute. About twenty people search for something each day."
+    }
+  ],
+  "choices": [
+    {
+      "id": "back-in-a-minute",
+      "text": "If it fails, the old one is back in a moment, and that has been tried"
+    },
+    {
+      "id": "hardly-used",
+      "text": "So few people use it that a mistake would hardly be noticed"
+    },
+    {
+      "id": "quiet-hour",
+      "text": "It happens at an hour when nobody is there"
+    },
+    {
+      "id": "watched-for-a-month",
+      "text": "The two run beside each other until everybody trusts the new one"
+    }
+  ],
+  "key": {
+    "answer": "back-in-a-minute",
+    "why": "One of them has 300,000 users and moves in the middle of the week, so neither a small number nor a quiet hour is what they share. And only one keeps both running for a month. But both can say what they would do if it failed, how long that would take, and that they have done it once. Then even a large page can change on one day.",
+    "runs": ["back-in-a-minute", "back-in-a-minute", "back-in-a-minute"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      },
+      {
+        "source": "tsb-2018",
+        "for": "What it costs when a new system fails on its first day"
+      }
+    ]
+  }
+}

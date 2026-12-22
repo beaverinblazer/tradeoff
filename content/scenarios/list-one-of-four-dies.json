@@ -1,0 +1,32 @@
+{
+  "id": "list-one-of-four-dies",
+  "card": "note",
+  "note": "how-services-find-each-other",
+  "domain": "events",
+  "text": "Four servers sell tickets and share 200 calls a second evenly. One of them dies. The list takes it out after half a minute. The callers also check each server themselves, every five seconds, and stop using one after two failed checks. About how many calls go to the dead server at most?",
+  "choices": [
+    {
+      "id": "five-hundred",
+      "text": "About 500"
+    },
+    {
+      "id": "fifteen-hundred",
+      "text": "About 1,500"
+    },
+    {
+      "id": "none",
+      "text": "Hardly any, because the other three take over"
+    }
+  ],
+  "key": {
+    "answer": "five-hundred",
+    "why": "The dead one gets 50 calls a second. After ten seconds at most, two checks have failed and the callers leave it out: 500 calls. Without the checks it would have been half a minute, and 1,500. The other three do take over, but only once somebody has noticed. If that is still too many, a call that fails can go to another server at once.",
+    "runs": ["five-hundred", "five-hundred", "five-hundred"],
+    "sources": [
+      {
+        "source": "envoy-service-discovery",
+        "for": "The list of servers is allowed to be a little wrong, and a check of each server decides together with it"
+      }
+    ]
+  }
+}

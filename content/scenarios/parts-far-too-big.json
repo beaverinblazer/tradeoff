@@ -1,0 +1,57 @@
+{
+  "id": "parts-far-too-big",
+  "card": "ask",
+  "decision": 14,
+  "domain": "video",
+  "text": "“The upload program has become far too big,” says a team. “We are going to cut it into services.” They have drawn a plan with eight boxes. You have time for two questions.",
+  "questions": [
+    {
+      "id": "what-could-you-not",
+      "text": "What did you want to do last month and couldn’t, because it is one program?",
+      "worth": 3,
+      "why": "“We waited nine days for a release” or “it takes everything down when it crashes” would be reasons to cut. “It is hard to understand” is one for borders, and a network wouldn’t help."
+    },
+    {
+      "id": "changed-together",
+      "text": "Which of the eight would the last fifty changes have touched?",
+      "worth": 3,
+      "why": "If most changes touch three boxes, the borders are in the wrong place, and each change would become three releases."
+    },
+    {
+      "id": "what-runs-them",
+      "text": "What are the eight going to run on?",
+      "worth": 1,
+      "why": "Somebody has to know it before the first one goes live. But it doesn’t tell you whether to cut."
+    },
+    {
+      "id": "how-many-lines",
+      "text": "How many lines of code does the program have?",
+      "worth": 0,
+      "why": "No number of lines is too many as such. It is what the size keeps you from doing that counts."
+    },
+    {
+      "id": "how-long",
+      "text": "How long will the cutting take?",
+      "worth": 1,
+      "why": "It matters for the plan. First you need to know what you would get for the time."
+    }
+  ],
+  "key": {
+    "why": "“Too big” is a feeling. The first question looks for what lies behind it, and sometimes nothing does. The second checks the borders against what really happened, and that is cheaper on paper than after the cut.",
+    "runs": [
+      ["changed-together", "what-could-you-not"],
+      ["changed-together", "what-could-you-not"],
+      ["what-could-you-not", "changed-together"]
+    ],
+    "sources": [
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      },
+      {
+        "source": "modern-cloud-applications",
+        "for": "The costs of cutting an application into services: slower calls, borders that are hard to move, changes that no longer go out together"
+      }
+    ]
+  }
+}

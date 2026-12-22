@@ -1,0 +1,40 @@
+{
+  "id": "move-letters-nobody-misses",
+  "card": "fork",
+  "decision": 39,
+  "domain": "clinics",
+  "text": "Each night a program goes through the 60,000 patients of a group of clinics and decides who gets a letter: a vaccination, a check-up, nothing. Every month doctors look at fifty of its hardest decisions, and they haven’t found a mistake in years. A new program is going to take over. What is hard to get right, such as a child with two vaccination plans, is about one patient in 20,000. Any town’s patients can be sent to either program, and the smallest town has 1,200. What a program decides goes into a list first, and in the morning a clerk sends the list to the post.",
+  "reasons": [
+    {
+      "id": "rare-ones",
+      "text": "What is rare turns up only when all patients are looked at"
+    },
+    {
+      "id": "one-small-town",
+      "text": "If one small town goes first, a mistake hits only a few patients"
+    },
+    {
+      "id": "rules-first",
+      "text": "Before anything moves, all the rules of the old program must be written down"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "To begin with a small town sounds careful. But among 1,200 patients there is most likely not one of the hard ones: it would go well and prove nothing. In all the towns together there are about three. The old program gets them right, as the doctors have seen. So let both make their list each night, post the old one, and lay the two next to each other. A name that is on only one of them is a rule that was forgotten, or a mistake of the new program. That does no harm, because a list is not yet a letter.",
+    "cost": "Both run each night, and for some weeks somebody has to explain every name that differs.",
+    "whatFlips": "If the program sent its letters by itself while deciding, everybody would get two, and the second run would have to be kept from the post first.",
+    "reason": "rare-ones",
+    "decidedBy": ["about one patient in 20,000", "the smallest town has 1,200"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Two versions get the same data, their results are compared, and a person goes through the differences"
+      },
+      {
+        "source": "github-move-fast",
+        "for": "Old and new run on the same requests, people get the old answer, and each difference is looked at"
+      }
+    ]
+  }
+}

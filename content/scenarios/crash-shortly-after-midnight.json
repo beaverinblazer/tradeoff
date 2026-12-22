@@ -1,0 +1,36 @@
+{
+  "id": "crash-shortly-after-midnight",
+  "card": "note",
+  "note": "going-on-after-a-crash",
+  "domain": "events",
+  "text": "A ticket costs €80 until the end of May and €100 from June on. At 23:50 on 31 May somebody orders one. A tool runs the order, and it stores the result of each step. Step 1 confirms by mail: “€80”. Between the steps, the code itself looks at the date again and again. At 23:55 the machine restarts, and at 00:05 the tool runs the code from the top.",
+  "choices": [
+    {
+      "id": "charges-hundred",
+      "text": "It charges €100, because it is June by now, although the mail said €80"
+    },
+    {
+      "id": "charges-eighty",
+      "text": "It charges €80, because step 1 is done and stored"
+    },
+    {
+      "id": "second-mail",
+      "text": "It sends a second mail, for it begins again from the top"
+    }
+  ],
+  "key": {
+    "answer": "charges-hundred",
+    "why": "The mail doesn’t go out again: step 1 is done, and its result is put in. But the look at the date is no step. So nothing was stored of it, and the code looks again, and now it is June. Work out the price once, in a step, and let everything after it use what was stored.",
+    "runs": ["charges-hundred", "charges-hundred", "charges-hundred"],
+    "sources": [
+      {
+        "source": "azure-durable-orchestrations",
+        "for": "After a restart the code runs again from the top, and finished steps give back their stored results"
+      },
+      {
+        "source": "azure-durable-constraints",
+        "for": "The code must take the same way each time, so no clock and no chance outside a step"
+      }
+    ]
+  }
+}

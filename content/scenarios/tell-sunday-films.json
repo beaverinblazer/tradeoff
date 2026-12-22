@@ -1,0 +1,36 @@
+{
+  "id": "tell-sunday-films",
+  "card": "fork",
+  "decision": 13,
+  "domain": "video",
+  "text": "Creators upload films to a video site, and each film has to be turned into six sizes. The machines for this manage 300 films an hour. Usually 100 an hour come in, but on Sundays between six and ten in the evening it is 900. A film must be ready by noon the next day. Until then its page says “being prepared”, with a button “start again”. On Sunday evenings the site’s database has no room for more work. Once a film has its six sizes, nobody looks at the request again.",
+  "reasons": [
+    {
+      "id": "catch-up",
+      "text": "The work may lie there for some hours, and the quiet time is long enough to catch up"
+    },
+    {
+      "id": "too-few-machines",
+      "text": "900 films an hour are three times what the machines manage, so the rest would never get done"
+    },
+    {
+      "id": "saved-with-film",
+      "text": "No film may be forgotten, so the request must be saved together with the upload"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "In four hours 3,600 films come in and 1,200 are done, so at ten 2,400 are waiting. After that 300 an hour are done and 100 come in, so 200 an hour are worked off. That takes twelve hours: at ten on Monday the last one is ready, two hours early. So let the requests wait in a line, and buy no machines for four hours a week. If a request gets lost, there is the button, so it needn’t be saved with the upload in a database that is full already.",
+    "cost": "On Sundays creators wait half a day, and somebody must watch how long the line gets.",
+    "whatFlips": "If creators were promised their film within an hour, waiting would no longer do, and the site would need machines for Sunday evening.",
+    "reason": "catch-up",
+    "decidedBy": ["manage 300 films an hour", "ready by noon the next day"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-queue-load-leveling",
+        "for": "A queue lets a rush be worked off at a steady pace"
+      }
+    ]
+  }
+}

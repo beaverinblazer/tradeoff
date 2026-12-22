@@ -1,0 +1,37 @@
+{
+  "id": "shape-length-of-the-film",
+  "card": "price",
+  "decision": 15,
+  "domain": "video",
+  "text": "At a video site, the form of every message is kept in a registry, and it refuses whatever the readers of older forms couldn’t deal with. On Friday afternoon, the team for uploads sees that the length of a film is sent as text, and should always have been a number. The program is put right in ten minutes. The registry says no. Nine other programs read the length.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "on-its-own",
+      "text": "That a team can put its own message right whenever it wants to"
+    },
+    {
+      "id": "films-of-last-year",
+      "text": "That the messages about last year’s films can still be read"
+    },
+    {
+      "id": "own-way-of-building",
+      "text": "That each team may build its programs in the way it likes"
+    },
+    {
+      "id": "who-reads-what",
+      "text": "That somebody can look up what a message looks like"
+    }
+  ],
+  "key": {
+    "answer": "on-its-own",
+    "why": "The no is a nuisance, and it is what the registry is for: nine programs would have stopped on a Friday evening. The way out takes longer than ten minutes. A new field with the number goes beside the old one, the nine move over one by one, and then the text can go. The other three things haven’t been given up. They are easier with a registry, or it doesn’t mind.",
+    "runs": ["on-its-own", "on-its-own", "on-its-own"],
+    "sources": [
+      {
+        "source": "confluent-schema-evolution",
+        "for": "Which changes old and new programs can still read, and what to do about the others"
+      }
+    ]
+  }
+}

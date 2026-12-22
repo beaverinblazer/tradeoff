@@ -1,0 +1,54 @@
+{
+  "id": "saved-but-never-heard",
+  "unit": 5,
+  "place": 2,
+  "title": "Saved, but never heard",
+  "story": "A customer in Espoo has paid €34 and has been waiting for two hours. We look. The order is in our database, neat and complete. The kitchen has never heard of it.\n\nThere are about four of these a day, out of 200,000. It is always the same: the order part has saved the order, and before it can put the news into the queue, the program is restarted, because there is a new version. Then it comes back, fresh and cheerful, and knows nothing of Espoo. “So we release less often,” says someone. Everybody looks at the ceiling.",
+  "diagram": {
+    "id": "after-the-order",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we change?",
+    "choices": [
+      {
+        "id": "three-tries",
+        "text": "Try up to three times to put the news into the queue"
+      },
+      {
+        "id": "save-together",
+        "text": "Save the news together with the order, and send it on from there"
+      },
+      {
+        "id": "tell-first",
+        "text": "Put the news into the queue first, and save the order after that"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "both-or-neither",
+        "text": "Then the order and its news are both there, or neither is"
+      },
+      {
+        "id": "kitchen-sooner",
+        "text": "Then the kitchen hears of each order as early as possible"
+      },
+      {
+        "id": "queue-away",
+        "text": "Then it does no harm if the queue is away for a moment"
+      }
+    ],
+    "key": {
+      "answer": "save-together",
+      "reason": "both-or-neither",
+      "why": "To try three times helps when the queue doesn’t answer. But here nobody tries even once: the program that should do it has just been stopped. If the news goes first, the accident only changes sides, and one day a kitchen cooks an order that isn’t in any database. So the order and a line “tell the others” are saved in one step. A small program goes through these lines and puts them into the queue. If it is stopped, the line is still there when it comes back.",
+      "runs": ["save-together", "save-together", "save-together"]
+    }
+  },
+  "ladder": {
+    "decision": 13,
+    "steps": [3, 4, 5]
+  },
+  "notes": ["what-an-event-log-promises", "a-message-that-keeps-failing"]
+}

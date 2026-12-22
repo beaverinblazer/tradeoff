@@ -1,0 +1,36 @@
+{
+  "id": "log-sixty-days-back",
+  "card": "note",
+  "note": "what-an-event-log-promises",
+  "domain": "community",
+  "text": "The log of an app for clubs keeps each sign-up for 90 days. A program reads it and sends each new member a letter. Now another team wants to count the sign-ups of the past 60 days. “Be careful,” says someone. “These have all been read already.”",
+  "choices": [
+    {
+      "id": "own-place",
+      "text": "It reads from 60 days back, and the program with the letters doesn’t notice"
+    },
+    {
+      "id": "wait-sixty",
+      "text": "It has to wait for 60 days, as what has been read is gone"
+    },
+    {
+      "id": "letters-again",
+      "text": "It can go back 60 days, but then all these letters go out again"
+    }
+  ],
+  "key": {
+    "answer": "own-place",
+    "why": "In a log, reading takes nothing away. The new program is a group of its own with a place of its own, so it can begin wherever it likes within the 90 days. The letters would only go out again if their own group went back. In a queue, a message is usually gone once it has been handled, and the careful colleague would be right. If the new program ran in the same group as the letters, the two would share the messages, and each would get only a part.",
+    "runs": ["own-place", "own-place", "own-place"],
+    "sources": [
+      {
+        "source": "kafka-introduction",
+        "for": "Messages stay after they are read, for as long as you set, and those with the same key go into the same part"
+      },
+      {
+        "source": "kafka-design",
+        "for": "Each part has one reader in a group at a time, and the group’s place in it is a single number that can be set back"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "thirty-rules-for-a-pay-slip",
+  "unit": 5,
+  "place": 6,
+  "title": "Thirty rules for a pay slip",
+  "story": "The old program gets smaller. All requests now come to a gateway, and it sends each one to the old program or to a new service. The menus have moved, and the search has too. Next is the part that works out what our 8,000 couriers earn.\n\nIt has thirty rules: for rain, for Sundays, for the hill in Vilnius. Twenty-two are written down. The other eight are only in the code, and whoever wrote them keeps bees now. The old sums are right, the couriers check them to the cent. A wrong one can cost somebody the rent. And working out a sum pays nobody yet: the money goes out on the fifth.",
+  "diagram": {
+    "id": "after-the-order",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How does the new part take over?",
+    "choices": [
+      {
+        "id": "beside",
+        "text": "It works out every slip beside the old one, until the sums agree"
+      },
+      {
+        "id": "one-sunday",
+        "text": "On one Sunday, for everybody"
+      },
+      {
+        "id": "city-by-city",
+        "text": "One city after another, beginning with a small one"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "right-and-harmless",
+        "text": "The old sums are right, and to work them out twice does no harm"
+      },
+      {
+        "id": "few-at-first",
+        "text": "If something is wrong, it hits only the couriers of one city"
+      },
+      {
+        "id": "one-program",
+        "text": "Two programs for the same thing are twice the work"
+      }
+    ],
+    "key": {
+      "answer": "beside",
+      "reason": "right-and-harmless",
+      "why": "City by city sounds careful. But in the first city somebody would have to notice the wrong sums, and that would be a courier, on the fifth. We have something better: a program that knows all thirty rules, also the eight. So the new part works out each slip as well, nobody is paid by it, and we look at every difference. The first will probably be the hill in Vilnius. When there have been none for two months, the new one takes over. That is more work, and it is paid for in computing and not in rents.",
+      "runs": ["beside", "beside", "beside"]
+    }
+  },
+  "ladder": {
+    "decision": 39,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["going-on-after-a-crash"]
+}

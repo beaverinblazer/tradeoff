@@ -1,0 +1,36 @@
+{
+  "id": "crash-two-thousand-under-way",
+  "card": "note",
+  "note": "going-on-after-a-crash",
+  "domain": "energy",
+  "text": "To change to another electricity supplier takes thirty days. A tool runs each change as one process, and about 70 begin each day. The team wants to add a check of the address between the first and the second step. After each release the tool runs the code of every process again from the top, and puts in the stored results in their order.",
+  "choices": [
+    {
+      "id": "old-ones-stay",
+      "text": "Let those under way end with the old code, and use the new one for new changes"
+    },
+    {
+      "id": "all-new",
+      "text": "Give all of them the new code, because finished steps come from the store anyway"
+    },
+    {
+      "id": "wait-until-none",
+      "text": "Wait with the release until no change is under way"
+    }
+  ],
+  "key": {
+    "answer": "old-ones-stay",
+    "why": "About 2,100 changes are under way on any day, so to wait for an empty day means to wait for ever. And with the new code, the second result in the store belongs to a step that is now the third. The best that can happen then is an error. So both versions run beside each other for thirty days, and after that the old one goes.",
+    "runs": ["old-ones-stay", "old-ones-stay", "old-ones-stay"],
+    "sources": [
+      {
+        "source": "azure-durable-versioning",
+        "for": "What can go wrong when the code changes while processes are under way, and how to keep the old version for them"
+      },
+      {
+        "source": "azure-durable-orchestrations",
+        "for": "After a restart the code runs again from the top, and finished steps give back their stored results"
+      }
+    ]
+  }
+}

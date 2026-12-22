@@ -1,0 +1,57 @@
+{
+  "id": "shape-something-broke-again",
+  "card": "ask",
+  "decision": 15,
+  "domain": "logistics",
+  "text": "“We need a schema registry for our messages,” says a team that works for a warehouse. “Last week something broke again.” You have time for two questions.",
+  "questions": [
+    {
+      "id": "who-writes",
+      "text": "Who writes these messages, and do all of these programs go through your builds?",
+      "worth": 3,
+      "why": "If they do, a check in the build sees every change, and there is nothing more to run. If strangers write too, only a common checkpoint does."
+    },
+    {
+      "id": "what-broke",
+      "text": "What broke last week, and what would have stopped it?",
+      "worth": 3,
+      "why": "Perhaps it was a renamed field. Perhaps it was a full disk, or a number with the right form and the wrong meaning. No registry would have stopped the last two."
+    },
+    {
+      "id": "which-format",
+      "text": "Is it JSON, Avro or Protobuf?",
+      "worth": 1,
+      "why": "It matters for the tools later on. All three can be checked in a build and in a registry."
+    },
+    {
+      "id": "how-many-messages",
+      "text": "How many messages are there in a day?",
+      "worth": 0,
+      "why": "One message in the wrong form is enough. The number says nothing about how strict to be."
+    },
+    {
+      "id": "which-registry",
+      "text": "Which registry do the others in the trade use?",
+      "worth": 0,
+      "why": "That is a question for the day on which you know that you need one."
+    }
+  ],
+  "key": {
+    "why": "The team has had a bad week and brings a product. One question looks at the bad week: would the product have helped? The other looks at who writes, for that decides where a check has to stand.",
+    "runs": [
+      ["what-broke", "who-writes"],
+      ["what-broke", "who-writes"],
+      ["what-broke", "who-writes"]
+    ],
+    "sources": [
+      {
+        "source": "confluent-when-registry",
+        "for": "A registry is for systems that are not brought out together; what breaks when nobody checks"
+      },
+      {
+        "source": "buf-breaking",
+        "for": "A check in the build finds a change that old readers or stored messages can’t bear"
+      }
+    ]
+  }
+}

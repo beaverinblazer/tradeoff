@@ -1,0 +1,14 @@
+{
+  "id": "a-message-that-keeps-failing",
+  "area": "services-and-messages",
+  "title": "A message that keeps failing",
+  "text": "Some messages fail however often you try: a date that doesn’t exist, a customer that nobody knows. Then there are three ways. Stop, and everything behind it waits. Skip it, and it is lost. Or set it aside after some tries, in a place of its own, and go on. Then somebody has to look there.\nWhat decides is what comes after it. If the later messages make sense without this one, set it aside. If some don’t, at least those must wait. And if suddenly all of them fail, the fault isn’t in the messages. Then stop, and wait.",
+  "decisions": [13],
+  "sources": [
+    {
+      "source": "aws-sqs-dead-letter",
+      "for": "Set a message aside after a number of tries, not where the exact order matters, and mind how long it is kept there"
+    }
+  ],
+  "ddia": [12]
+}

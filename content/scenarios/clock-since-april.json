@@ -1,0 +1,32 @@
+{
+  "id": "clock-since-april",
+  "card": "note",
+  "note": "work-at-a-set-time",
+  "domain": "clinics",
+  "text": "Each night a job copies the day’s X-ray pictures into an archive. In April someone changed a password, and since then the job hasn’t even started. In September a doctor looks for a picture from June. The clinic has forty such jobs, and each sends a mail when it fails. What would have shown it in April?",
+  "choices": [
+    {
+      "id": "nothing-new",
+      "text": "An alarm when the archive has got nothing new for a day"
+    },
+    {
+      "id": "more-people",
+      "text": "Sending the mail about a failed job to more people"
+    },
+    {
+      "id": "mail-each-time",
+      "text": "A mail after each run that went well"
+    }
+  ],
+  "key": {
+    "answer": "nothing-new",
+    "why": "The job didn’t fail. It never ran, and what doesn’t run can’t send a mail, to however many people. With a mail after each good run, forty would come every night, and somebody would have to notice that one of them isn’t there. So don’t watch the job, watch what it should have done.",
+    "runs": ["nothing-new", "nothing-new", "nothing-new"],
+    "sources": [
+      {
+        "source": "sre-periodic-scheduling",
+        "for": "Watch the effect of a job apart from the job itself"
+      }
+    ]
+  }
+}

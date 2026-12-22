@@ -1,0 +1,56 @@
+{
+  "id": "parts-every-other-tuesday",
+  "card": "fork",
+  "decision": 14,
+  "domain": "documents",
+  "text": "Six teams build one program for shared documents. Its inner borders have been the same for a year. It is released on Tuesdays, but in the last half year 14 of 26 releases came two days late, because some team’s part wasn’t ready. One change in four still needs two teams. In a trial, whatever wasn’t ready was switched off and the rest went out: six times on time, and twice it had to be taken back, because something switched off did harm. A team of eight looks after the company’s nine other programs, day and night.",
+  "reasons": [
+    {
+      "id": "held-up",
+      "text": "Every other week, five teams wait for the sixth"
+    },
+    {
+      "id": "two-teams-needed",
+      "text": "One change in four would have to be made on both sides of a border"
+    },
+    {
+      "id": "nothing-lost",
+      "text": "Two days late is no harm when documents are what it is about"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Everything that is needed for a cut is there: borders that have held for a year, a release that waits every other week, and eight people who know how to run many programs. After the cut, the team that isn’t ready holds up only itself. One change in four will be harder than today. It needs two releases, in the right order. But three in four will wait for nobody.",
+    "cost": "A quarter of the changes get slower, calls can fail, and there are six programs to watch where there was one.",
+    "whatFlips": "If half of the changes needed two teams, the cut would hold up more than it frees.",
+    "reason": "held-up",
+    "decidedBy": [
+      "14 of 26 releases came two days late",
+      "Its inner borders have been the same for a year"
+    ],
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "The trial shows another way: switch off what isn’t ready and release the rest. Six times out of eight that worked at the first try, and it can be learnt. Then the six teams keep one program, in which nothing has to fit two versions, and the change that needs two teams stays one change.",
+        "cost": "Switches that must be tested both on and off, and now and then a release that is taken back for all six.",
+        "whatFlips": "If releases went on waiting with the switches too.",
+        "reason": "two-teams-needed",
+        "decidedBy": ["One change in four still needs two teams", "six times on time"]
+      }
+    ],
+    "contested": {
+      "why": "Both sides want the same: that no team waits for another. One gets it by cutting the program up, and pays with calls that fail and changes that need two releases. The other keeps one program and releases it more often, with switches. Good engineers weigh the two bills differently, and both ways have worked."
+    },
+    "runs": ["B", "C", "B"],
+    "sources": [
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      },
+      {
+        "source": "modern-cloud-applications",
+        "for": "The costs of cutting an application into services: slower calls, borders that are hard to move, changes that no longer go out together"
+      }
+    ]
+  }
+}

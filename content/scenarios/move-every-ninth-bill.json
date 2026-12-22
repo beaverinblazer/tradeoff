@@ -1,0 +1,43 @@
+{
+  "id": "move-every-ninth-bill",
+  "card": "fork",
+  "decision": 39,
+  "domain": "energy",
+  "text": "A new program is going to work out the bills of 300,000 electricity customers. The old one has never coped with the law of last year, and every ninth of its bills is wrong. Before a customer gets a bill from the new one, says the plan, both work it out, and somebody clears up each difference. That takes a clerk twenty minutes. The new rules have been checked by an auditor, with 400 examples done by hand. Every customer can be sent to either program, and a wrong bill can be put right a month later.",
+  "reasons": [
+    {
+      "id": "no-measure",
+      "text": "The old bills can’t show whether the new ones are right"
+    },
+    {
+      "id": "until-they-agree",
+      "text": "A bill is too important to go out before two programs agree on it"
+    },
+    {
+      "id": "away-from-the-old",
+      "text": "Every ninth bill is wrong, so all customers must be moved this month"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Every ninth of 300,000 bills makes 33,000 differences a month, and at twenty minutes each that is 11,000 hours of work. At the end you would know once more that the old program is wrong. So begin with a thousand customers, let clerks work out some dozens of these bills by hand, and move more each month. And all of them this month? The auditor’s 400 examples are a good start, but they are not 300,000 customers. If a kind was forgotten, it is better to learn it from a thousand.",
+    "cost": "For some months, part of the customers still get wrong bills from the old program.",
+    "whatFlips": "If the old bills were right except for one kind that can be told apart, both could work out all the others, and the differences would be few.",
+    "reason": "no-measure",
+    "decidedBy": [
+      "every ninth of its bills is wrong",
+      "Every customer can be sent to either program"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Two versions get the same data, their results are compared, and a person goes through the differences"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fails-the-money-came-in",
+  "card": "note",
+  "note": "a-message-that-keeps-failing",
+  "domain": "payments",
+  "text": "A bank’s program works through messages in order, some thousands an hour. Number 7 says that money has come into an account, but the amount can’t be read. Number 8 is a rent to be paid from the same account. Number 9 is about somebody else.",
+  "choices": [
+    {
+      "id": "hold-this-account",
+      "text": "Set 7 aside, hold back 8, and go on with 9"
+    },
+    {
+      "id": "only-seven",
+      "text": "Set 7 aside and go on with 8, as each message stands for itself"
+    },
+    {
+      "id": "all-wait",
+      "text": "Let all of them wait until 7 has been put right, as the order must hold"
+    }
+  ],
+  "key": {
+    "answer": "hold-this-account",
+    "why": "Without number 7, there may not be enough money for the rent. It would be sent back, and the landlord would write a letter, all because of one amount that couldn’t be read. So 8 has to wait. But the order matters only within an account. To let thousands wait for one amount would punish everybody for it.",
+    "runs": ["hold-this-account", "hold-this-account", "hold-this-account"],
+    "sources": [
+      {
+        "source": "aws-sqs-dead-letter",
+        "for": "Set a message aside after a number of tries, not where the exact order matters, and mind how long it is kept there"
+      }
+    ]
+  }
+}

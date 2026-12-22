@@ -1,0 +1,44 @@
+{
+  "id": "move-twelve-kinds-of-permit",
+  "card": "fork",
+  "decision": 39,
+  "domain": "public",
+  "text": "An agency gives out twelve kinds of permit, about 2,000 a working day, with a system that is nineteen years old. A clerk needs ten minutes for each. All applications pass one entrance, and it can send each kind wherever it is told to. In the new system the fishing permits are ready now, and building permits, the last, will be in two years. To run both costs €30,000 a month more than one. “So let’s wait and do it on one weekend,” says the treasurer. “That saves €720,000.” If the system stands still, clerks write permits by hand and manage 300 a day. Whoever waits longer than a week gets the fee of €60 back. When a neighbouring country moved its permits on one weekend, it took five weeks until everything ran.",
+  "reasons": [
+    {
+      "id": "one-kind-only",
+      "text": "If something goes wrong, eleven kinds go on as before"
+    },
+    {
+      "id": "two-cost-more",
+      "text": "Two systems for two years cost more than one weekend is worth"
+    },
+    {
+      "id": "agree-first",
+      "text": "Each permit can be worked out by both until the two agree"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The treasurer’s sum is right, and one line is missing in it. If all twelve kinds move on one weekend and it goes as it did next door, 1,700 applications a day are left lying for five weeks. Those of the first four weeks wait longer than a week: 34,000 fees of €60, or about €2 million. Even at one chance in two that is more than €720,000. If the fishing permits fail alone, the clerks can do those by hand, and everybody learns something for the next kind. To work out each permit twice would take the clerks 330 hours more every day.",
+    "cost": "€720,000, and two years in which data has to be kept in step.",
+    "whatFlips": "If both together cost €100,000 a month more, two years of that would be dearer than even a weekend that fails.",
+    "reason": "one-kind-only",
+    "decidedBy": [
+      "manage 300 a day",
+      "gets the fee of €60 back",
+      "it took five weeks until everything ran"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      },
+      {
+        "source": "tsb-2018",
+        "for": "What it costs when a new system fails on its first day"
+      }
+    ]
+  }
+}

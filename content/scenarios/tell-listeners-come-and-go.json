@@ -1,0 +1,48 @@
+{
+  "id": "tell-listeners-come-and-go",
+  "card": "compare",
+  "decision": 13,
+  "cases": [
+    {
+      "domain": "platform",
+      "text": "When a new version of a program goes live, the release tool tells the chat, the list of costs and a few others. Most versions go live on Thursday afternoon, and then the chat can’t keep up. In the last year the list of the others changed fourteen times, and each time the release tool got a new version itself."
+    },
+    {
+      "domain": "stays",
+      "text": "When a host changes a price, the map, the newsletter and nine partner sites want to know. Every few weeks a partner joins or leaves, and the program that saves the prices is changed and tested for it. A new partner also wants to see the price changes of the past week."
+    }
+  ],
+  "choices": [
+    {
+      "id": "sender-is-changed",
+      "text": "Each time a listener comes or goes, there is work on the part that has the news"
+    },
+    {
+      "id": "too-many-at-once",
+      "text": "The news comes in waves that are too much for the listeners"
+    },
+    {
+      "id": "old-news",
+      "text": "Whoever joins later wants to read the news that came before"
+    },
+    {
+      "id": "needs-answer",
+      "text": "The part that has the news needs the listeners’ answer"
+    }
+  ],
+  "key": {
+    "answer": "sender-is-changed",
+    "why": "Only the chat drowns on Thursdays, and only a new partner asks for the past week. What both have in common is a sender that carries a list of everybody who listens. If it only says “this happened”, and whoever is interested signs up for it, the fifteenth change happens without it.",
+    "runs": ["sender-is-changed", "sender-is-changed", "sender-is-changed"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "With messages, the sender doesn’t need to know who receives them, and several can sign up"
+      },
+      {
+        "source": "azure-publisher-subscriber",
+        "for": "One queue for each receiver, filled by the sender, gets hard to manage as receivers are added"
+      }
+    ]
+  }
+}

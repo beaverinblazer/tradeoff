@@ -1,0 +1,41 @@
+{
+  "id": "tell-cancelled-concert",
+  "card": "price",
+  "decision": 13,
+  "domain": "events",
+  "text": "A concert is cancelled. The organiser presses a button, one message for each of the 9,000 buyers goes into a queue, and the page says “Thank you”. A second program takes the messages and sends the money back. On Friday the buyers from the balcony write: four days, and no money. The second program can’t read seats with a letter in front, and has stumbled over each of theirs since Monday.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "sender-hears",
+      "text": "That whoever starts something hears of it when it goes wrong"
+    },
+    {
+      "id": "without-a-rush",
+      "text": "That 9,000 payments are made at a pace the bank can take"
+    },
+    {
+      "id": "organiser-goes-on",
+      "text": "That the organiser can go on working while the money is sent back"
+    },
+    {
+      "id": "while-it-is-down",
+      "text": "That a concert can be cancelled while the second program is down"
+    }
+  ],
+  "key": {
+    "answer": "sender-hears",
+    "why": "With a direct call, the organiser would have seen “seat B12: failed” on Monday. “Thank you” only means that the messages have been left somewhere. The other three are what the queue is good at. What was given up has to be put back by other means: something that counts the messages which fail again and again, and tells a person on Monday, not on Friday.",
+    "runs": ["sender-hears", "sender-hears", "sender-hears"],
+    "sources": [
+      {
+        "source": "azure-queue-load-leveling",
+        "for": "Messages go one way only; messages that can’t be processed must be set aside and watched"
+      },
+      {
+        "source": "aws-sqs-dead-letter",
+        "for": "Messages that fail again and again can be set aside, with an alarm"
+      }
+    ]
+  }
+}

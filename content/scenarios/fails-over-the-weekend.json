@@ -1,0 +1,32 @@
+{
+  "id": "fails-over-the-weekend",
+  "card": "note",
+  "note": "a-message-that-keeps-failing",
+  "domain": "clinics",
+  "text": "A laboratory’s messages are kept for four days, counted from when they were sent. That also holds for the place where broken ones are set aside after a day of tries. One was sent on Thursday at six in the evening. Monday is a holiday, and on Tuesday morning at eight somebody looks for it.",
+  "choices": [
+    {
+      "id": "gone",
+      "text": "It was deleted on Monday evening"
+    },
+    {
+      "id": "until-evening",
+      "text": "It is there until six in the evening"
+    },
+    {
+      "id": "until-taken",
+      "text": "It lies there until somebody takes it out"
+    }
+  ],
+  "key": {
+    "answer": "gone",
+    "why": "The clock started on Thursday, not when it was set aside on Friday. Four days from Thursday evening is Monday evening, and on Tuesday the place is empty and looks as if all were well. So keep things there much longer than in the queue, and let somebody be told as soon as one arrives.",
+    "runs": ["gone", "gone", "gone"],
+    "sources": [
+      {
+        "source": "aws-sqs-dead-letter",
+        "for": "In an ordinary queue the time runs on from when the message was first sent, so set a longer time for the place where broken ones go"
+      }
+    ]
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "number": 13,
+  "unit": 5,
+  "area": "services-and-messages",
+  "question": "How does a service tell other parts of the system about an event?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Call the other part directly (HTTP or gRPC)",
+      "winsWhen": "Whoever sends can’t go on without the other side’s answer.",
+      "costs": "If the other side is down or slow, so is the sender.",
+      "givenAwayBy": [
+        "direct call",
+        "calls it directly",
+        "synchronous",
+        "request-response",
+        "HTTP call",
+        "gRPC",
+        "REST call"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Put a message into a queue (queue or pub/sub)",
+      "winsWhen": "The work can wait, comes in bursts or goes to several receivers, and nobody needs the message a second time.",
+      "costs": "A broker to run, news that is a little late, and messages that come twice.",
+      "givenAwayBy": [
+        "message queue",
+        "queue",
+        "pub/sub",
+        "publish-subscribe",
+        "message broker",
+        "SQS",
+        "RabbitMQ",
+        "Service Bus"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Write it to an event log (such as Kafka)",
+      "winsWhen": "Receivers must read old events again, or later ones will want the past.",
+      "costs": "More to learn and to run than a queue, a choice of how long events are kept, and order only within one part of the log.",
+      "givenAwayBy": [
+        "event log",
+        "event stream",
+        "Kafka",
+        "Event Hubs",
+        "Kinesis",
+        "Pulsar",
+        "replay"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Save it in a table, in the same step as the data (outbox)",
+      "winsWhen": "The message must exist exactly when the saved record does. If there are few, the table is all you need. If there are many, it feeds a queue or a log.",
+      "costs": "A table that something must empty, more writes for the database, and messages that come twice.",
+      "givenAwayBy": [
+        "outbox",
+        "transactional outbox",
+        "same transaction",
+        "in one transaction",
+        "change data capture",
+        "CDC",
+        "SKIP LOCKED"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Does the sender wait?",
+      "values": {
+        "A": "Yes, for the answer",
+        "B": "No",
+        "C": "No",
+        "D": "No, only for its own database"
+      }
+    },
+    {
+      "name": "Who can hear it",
+      "values": {
+        "A": "Whoever the sender calls",
+        "B": "Whoever has signed up by then",
+        "C": "Everybody, also later",
+        "D": "Whatever collects from the table"
+      }
+    },
+    {
+      "name": "Reading it again",
+      "values": {
+        "A": "Not possible",
+        "B": "Not once it is done",
+        "C": "As long as it is kept",
+        "D": "Until it is deleted"
+      }
+    },
+    {
+      "name": "The receiver is down",
+      "values": {
+        "A": "The sender fails too",
+        "B": "The message waits",
+        "C": "The event waits, for as long as events are kept",
+        "D": "The line waits in the table"
+      }
+    },
+    {
+      "name": "What there is to run",
+      "values": {
+        "A": "Nothing new",
+        "B": "A broker",
+        "C": "A log on several machines",
+        "D": "A small program that empties the table"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Can the sender go on without the answer?",
+    "How many receivers are there, and how often does that change?",
+    "Will anybody read an event again, days or months later?",
+    "Must the message and the saved record always agree?",
+    "How many events come in the busiest minute, and who looks after what carries them?"
+  ],
+  "whatFlips": [
+    "“Show me the result now” moves a queue back to a direct call.",
+    "A second and a third receiver move a direct call to a queue.",
+    "“Work it out again from last month’s events” moves a queue to an event log.",
+    "“Saved, but never announced” puts a table in front of the queue or the log."
+  ],
+  "confusedWith": [
+    {
+      "decision": 5,
+      "why": "That one is about news for outsiders and for screens. They can’t read from our queue, so they need a door of their own."
+    },
+    {
+      "decision": 12,
+      "why": "That one asks what is true: the present value or the changes. This one only asks how the news travels."
+    },
+    {
+      "decision": 14,
+      "why": "That one asks whether to split at all. Only parts that run apart have to send each other anything."
+    },
+    {
+      "decision": 22,
+      "why": "That one is about several steps that must all happen or be undone. Here one part only tells the others what has happened."
+    },
+    {
+      "decision": 24,
+      "why": "There the call is the right way, and once in a while no answer comes. This one asks whether it should be a call at all."
+    },
+    {
+      "decision": 79,
+      "why": "A broker is one more system. A table in the database you run may be queue enough."
+    }
+  ],
+  "keepInMind": [
+    "Whatever carries the messages, some come twice. A receiver must notice that and do the work only once.",
+    "Whoever doesn’t wait doesn’t hear of failures either. Somebody must watch what has been left lying.",
+    "One event can take two ways: a direct call to the part whose answer is needed, and a message for all the others."
+  ],
+  "lens": {
+    "questions": [
+      "Who waits here for whose answer, and what if none comes?",
+      "The program stops right after saving. Who hears of the order then?",
+      "What does a receiver do with a message that comes twice?",
+      "Who would read an event of last month, and what for?"
+    ],
+    "warningSigns": [
+      "A chain of direct calls, and most of the answers are thrown away.",
+      "First save, then send, and between the two lines nothing but hope.",
+      "An event log, and nobody who has ever read anything twice.",
+      "A queue between two parts, and a person on the screen who waits for the result."
+    ],
+    "strongAnswer": "“The customer has to see if the kitchen takes the order, so that is a direct call. The points and the messages can come a minute later, so they go through a queue. The order and its message are saved in one step, and each receiver remembers the numbers it has already done.”"
+  },
+  "sources": [
+    {
+      "source": "azure-interservice",
+      "for": "When to call directly and when to send messages, and what each costs"
+    },
+    {
+      "source": "azure-queue-load-leveling",
+      "for": "A queue lets work wait during a rush, and doesn’t fit if the caller needs the answer"
+    },
+    {
+      "source": "kafka-introduction",
+      "for": "Events stay after they have been read, for a set time and for any number of readers"
+    },
+    {
+      "source": "aws-transactional-outbox",
+      "for": "Saving the record and the message in one step; receivers must still expect repeats"
+    },
+    {
+      "source": "aws-sqs-visibility",
+      "for": "A message in a queue is deleted once it is done, and comes back if it isn’t"
+    }
+  ],
+  "ddia": [5, 12]
+}

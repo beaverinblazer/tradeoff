@@ -1,0 +1,24 @@
+{
+  "id": "tell-three-writes",
+  "card": "shift",
+  "decision": 13,
+  "domain": "events",
+  "text": "A ticket seller saves each order together with a line “send the tickets”, in one step. A small program picks up the lines, passes them on and deletes them. So each order means three writes: the order, the line, and deleting the line. Since then no order has been forgotten. The database can take 5,000 writes a second, and on the busiest evening of the year there are 300 orders a second.",
+  "option": "D",
+  "newFact": "From spring, the seller also has the tickets of a football league. On the first day of sale, 1,500 orders a second are expected.",
+  "key": {
+    "answer": "less",
+    "why": "Today the busiest second has 900 writes. In spring it will have 4,500, and at 5,000 the database is full. Two thirds of that is only for telling others. The reason for the table hasn’t gone: a paid order without a ticket is as bad as ever. So it still fits, but with little room. A way that writes less gets interesting, such as reading the orders from the database’s own list of changes.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Two writes in two places can disagree; saving the message with the record solves that"
+      },
+      {
+        "source": "aws-transactional-outbox",
+        "for": "Reading the database’s own changes saves the extra table"
+      }
+    ]
+  }
+}

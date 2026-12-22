@@ -117,6 +117,14 @@
   ],
   "confusedWith": [
     {
+      "decision": 13,
+      "why": "That one is about how the news travels. Here the question is what happens to the earlier steps if a later one fails."
+    },
+    {
+      "decision": 14,
+      "why": "That one asks whether to split at all. If two steps must hold together at every moment, perhaps they shouldn’t have been split."
+    },
+    {
       "decision": 23,
       "why": "That one is about a single step that is sent twice. Here there are many steps, and each of them needs that answer too."
     },

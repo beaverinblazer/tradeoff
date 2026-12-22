@@ -1,0 +1,40 @@
+{
+  "id": "move-twenty-two-printers",
+  "card": "fork",
+  "decision": 39,
+  "domain": "logistics",
+  "text": "In a warehouse, 22 printers get their labels from a small program. All of them have the same address burnt in, and nobody can give them another. A new program is ready and has worked for two weeks with a newer printer in the office. From Saturday evening until Monday morning the warehouse is closed. The old program could be back at its address within five minutes. On a working day 400 labels an hour are printed, and a parcel with a wrong one costs €12 to fetch back. “First the labels for small boxes, then those for pallets,” says a colleague. That would need something in front that looks at each label: a week’s work, about €4,000.",
+  "reasons": [
+    {
+      "id": "small-and-five-minutes",
+      "text": "It is small, and the way back is short"
+    },
+    {
+      "id": "less-at-stake",
+      "text": "If the small boxes go first, less can go wrong on the first day"
+    },
+    {
+      "id": "paper-does-no-harm",
+      "text": "A label can be printed twice, so both could print until they agree"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The colleague’s way is right for large systems. Here, do the sum for a bad Monday. Say it takes a quarter of an hour until somebody notices, and five minutes until the old one is back: about 130 wrong labels, or €1,600. That is less than half of what the week’s work costs, and the trial went well. On Sunday the new one gets the address, and somebody prints ten labels of each kind. To print everything twice for weeks would need something in front as well, and somebody who compares the labels.",
+    "cost": "If it goes wrong, it goes wrong for all 22 printers at the same time, for some minutes.",
+    "whatFlips": "If the way back took half a day, about 1,600 parcels could go wrong, almost €20,000. Then the week’s work in front would pay.",
+    "reason": "small-and-five-minutes",
+    "decidedBy": [
+      "back at its address within five minutes",
+      "400 labels an hour are printed",
+      "about €4,000"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      }
+    ]
+  }
+}

@@ -107,6 +107,14 @@
     {
       "decision": 10,
       "why": "That one asks which kind of store suits the data. This one asks whether it is worth running one more."
+    },
+    {
+      "decision": 13,
+      "why": "That one may end with a message broker, which is one more system. So ask this one before you bring it in."
+    },
+    {
+      "decision": 39,
+      "why": "If the answer here is “something new”, that one asks how to get from the old to the new."
     }
   ],
   "keepInMind": [

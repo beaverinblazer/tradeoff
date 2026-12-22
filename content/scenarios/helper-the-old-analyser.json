@@ -1,0 +1,32 @@
+{
+  "id": "helper-the-old-analyser",
+  "card": "note",
+  "note": "a-library-or-a-helper",
+  "domain": "clinics",
+  "text": "By summer, all calls inside a hospital’s network must be encrypted. Fourteen services are written in one language and use one library, whose new version can do it: one line and a release for each. The fifteenth was bought nine years ago, and the firm that made it is gone. There are two people for all of this.",
+  "choices": [
+    {
+      "id": "one-helper",
+      "text": "The new library for fourteen, and a helper beside the fifteenth"
+    },
+    {
+      "id": "helper-for-all",
+      "text": "A helper beside all fifteen, so that all of them work in the same way"
+    },
+    {
+      "id": "replace-it",
+      "text": "The new library for fourteen, and by summer a new program for the fifteenth"
+    }
+  ],
+  "key": {
+    "answer": "one-helper",
+    "why": "Nobody can put a library into a program that nobody can change. A helper doesn’t need to: it stands before it and encrypts what goes in and out. For the other fourteen one line is enough, and fifteen helpers are fifteen more programs for two people. To have it all alike is nice, but nobody asked for it. If the fourteen were written in five languages, a helper beside each would be less work than five libraries.",
+    "runs": ["one-helper", "one-helper", "one-helper"],
+    "sources": [
+      {
+        "source": "azure-sidecar",
+        "for": "A helper beside each service works for every language and for programs that can’t do it themselves, and it costs memory and time"
+      }
+    ]
+  }
+}

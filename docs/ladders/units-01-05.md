@@ -265,10 +265,10 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | One team writes and reads them, and they live for minutes | **A** free JSON | A mistake shows only when a reader breaks | needs a source: when no schema is enough |
+| 1 | One team writes and reads them, and they live for minutes | **A** free JSON | A mistake shows only when a reader breaks | Confluent: when a registry; Azure: message encoding |
 | 2 | They are now kept for a year and read again | **B** schema in code | A schema to maintain, and a check in the build | Protocol Buffers guide |
 | 3 | Partners now write them too, from builds we don't control | **C** registry that blocks | One more system that every writer depends on | Confluent: schema evolution |
-| 4 | The messages are a different kind: one writer and one reader in the same team, and gone within minutes | ↩ **A** free JSON | A mistake shows only when the reader breaks | needs a source: when no schema is enough |
+| 4 | The messages are a different kind: one writer and one reader in the same team, and gone within minutes | ↩ **A** free JSON | A mistake shows only when the reader breaks | Confluent: when a registry; Azure: message encoding |
 
 ### 39. How do we move from the old system to the new one?
 

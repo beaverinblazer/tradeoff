@@ -93,6 +93,10 @@
   ],
   "confusedWith": [
     {
+      "decision": 13,
+      "why": "That one is chosen in advance: is an answer needed at all? This one is about a call that should have had one."
+    },
+    {
       "decision": 23,
       "why": "That one makes sure that a second try doesn’t do the work twice. This one is about whether to send it at all, and when."
     },

@@ -1,0 +1,7 @@
+{
+  "id": "postgres-select",
+  "title": "PostgreSQL: SELECT, with the locking clause and SKIP LOCKED",
+  "url": "https://www.postgresql.org/docs/current/sql-select.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

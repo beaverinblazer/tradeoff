@@ -84,6 +84,10 @@
     {
       "decision": 42,
       "why": "A receipt needs one moment, not all of them. One value that was copied and stays can be all the history you need."
+    },
+    {
+      "decision": 13,
+      "why": "That one asks how news travels from part to part. You can send events and still keep only the current state."
     }
   ],
   "keepInMind": [

@@ -1,0 +1,34 @@
+{
+  "id": "shape-sixty-towns",
+  "card": "messy",
+  "decision": 15,
+  "domain": "energy",
+  "text": "A company sends out news of its 8,000 car chargers: free, taken, broken. One of its own programs writes the messages. Three others of the company read them, and so do the programs of sixty towns. In June the team took out a field that no one in the company used, and eleven towns had an empty map for a week. Some towns need half a year for a change. “Sixty strangers,” says a colleague, “that takes something at the door that lets nothing wrong through.” One person looks after everything the messages run on, next to other work.",
+  "constraints": [
+    "One of its own programs writes the messages",
+    "eleven towns had an empty map for a week",
+    "Some towns need half a year for a change",
+    "One person looks after everything the messages run on"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "There are sixty strangers, but they only read. All that can go wrong comes from one program, and the company builds that one itself. So the build is the door. If the form stands in the code, and each build checks that the readers of half a year ago can still read what is written now, June doesn’t happen again. Something at the door would check the same single program a second time, and the one person would have to look after that as well.",
+    "cost": "A field can’t go until the slowest town has stopped using it.",
+    "whatFlips": "If the towns began to write as well, for example when a charger is blocked by roadworks, the company’s build would no longer see every change.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "confluent-schema-evolution",
+        "for": "Which changes old and new programs can still read, and what to do about the others"
+      },
+      {
+        "source": "buf-breaking",
+        "for": "A check in the build finds a change that old readers or stored messages can’t bear"
+      },
+      {
+        "source": "confluent-when-registry",
+        "for": "A registry is for systems that are not brought out together; what breaks when nobody checks"
+      }
+    ]
+  }
+}

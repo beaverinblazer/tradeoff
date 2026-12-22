@@ -1,0 +1,18 @@
+{
+  "id": "what-an-event-log-promises",
+  "area": "services-and-messages",
+  "title": "What an event log promises",
+  "text": "An event log is a row of messages to which you can only add. Reading takes nothing away. Each group of readers remembers how far it has come, and it may go back. So many groups can read the same messages, each at its own speed, until the time for which they are kept is over.\nTo carry more, a log is cut into parts. In the usual kind of group, each part has one reader, so more readers than parts don’t help. The order holds only inside a part. Whatever must stay in order needs the same key, because the key decides the part.",
+  "decisions": [13],
+  "sources": [
+    {
+      "source": "kafka-introduction",
+      "for": "Messages stay after they are read, for as long as you set, and those with the same key go into the same part"
+    },
+    {
+      "source": "kafka-design",
+      "for": "Each part has one reader in a group at a time, and the group’s place in it is a single number that can be set back"
+    }
+  ],
+  "ddia": [12]
+}

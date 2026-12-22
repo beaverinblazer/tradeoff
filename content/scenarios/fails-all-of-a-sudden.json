@@ -1,0 +1,32 @@
+{
+  "id": "fails-all-of-a-sudden",
+  "card": "note",
+  "note": "a-message-that-keeps-failing",
+  "domain": "events",
+  "text": "A program tries each message five times, ten seconds apart, and then sets it aside. At two o’clock the database that it writes to stops for twenty minutes. When it is back, the queue is empty, and 40,000 ticket orders lie in the place for broken messages.",
+  "choices": [
+    {
+      "id": "should-have-waited",
+      "text": "Nothing was wrong with the orders, so it should have stopped and waited"
+    },
+    {
+      "id": "ten-tries",
+      "text": "Five tries were too few, and with ten the orders would have gone through"
+    },
+    {
+      "id": "as-planned",
+      "text": "It went as planned, for no order was lost, and that is what the place is for"
+    }
+  ],
+  "key": {
+    "answer": "should-have-waited",
+    "why": "Ten tries, ten seconds apart, last less than two minutes, and the database was away for twenty. It is true that nothing is lost. But the place is meant for the few that somebody has to look at, and now the three that are really broken lie under 40,000 good ones. If one message fails, it is probably the message. If all of them fail, it is something else, and it is better to stop.",
+    "runs": ["should-have-waited", "should-have-waited", "should-have-waited"],
+    "sources": [
+      {
+        "source": "aws-sqs-dead-letter",
+        "for": "Set a message aside after a number of tries, not where the exact order matters, and mind how long it is kept there"
+      }
+    ]
+  }
+}

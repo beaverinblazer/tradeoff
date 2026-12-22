@@ -1,0 +1,32 @@
+{
+  "id": "list-looked-up-once",
+  "card": "note",
+  "note": "how-services-find-each-other",
+  "domain": "stays",
+  "text": "The booking programs of a hotel group look up the name of the payment service when they start, and keep the address from then on. They run for weeks. On Tuesday at eleven, the name is pointed to a new machine. At noon the old one is switched off. Everybody who asks for the name after eleven gets the new address at once. What happens at noon?",
+  "choices": [
+    {
+      "id": "old-address",
+      "text": "Nearly every program goes on calling the old address, and can’t pay any more"
+    },
+    {
+      "id": "one-hour-enough",
+      "text": "Nothing, because an hour is enough for the news to get around"
+    },
+    {
+      "id": "one-call",
+      "text": "In each program one payment fails, and then it asks for the name again"
+    }
+  ],
+  "key": {
+    "answer": "old-address",
+    "why": "The new address gets around only to those who ask. These programs asked weeks ago and never will again, until somebody restarts them. So the name was changed in one place, and the old address lives on in every program. Let them ask again every minute or so, and after each call that fails.",
+    "runs": ["old-address", "old-address", "old-address"],
+    "sources": [
+      {
+        "source": "envoy-service-discovery",
+        "for": "A name is looked up again and again, every few seconds unless you set it otherwise"
+      }
+    ]
+  }
+}
