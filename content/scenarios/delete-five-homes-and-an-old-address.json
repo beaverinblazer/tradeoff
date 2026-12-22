@@ -33,7 +33,7 @@
   "key": {
     "answer": "one-forgot",
     "why": "In both, the row is still there with a mark on it, and nearly every page leaves it out. The yearly letter doesn’t, and neither does the check for addresses. Such marks have to be remembered in each new query, by people who weren’t there when it was agreed. And in the second case there is one more question: why is anything still there after a year?",
-    "runs": [],
+    "runs": ["one-forgot", "one-forgot", "one-forgot"],
     "sources": [
       {
         "source": "brandur-soft-deletion",

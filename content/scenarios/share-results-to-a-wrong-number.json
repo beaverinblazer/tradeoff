@@ -28,7 +28,7 @@
       "the number is wrong or belongs to somebody else by now",
       "Behind it stands what was found in the blood"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-shared-access",

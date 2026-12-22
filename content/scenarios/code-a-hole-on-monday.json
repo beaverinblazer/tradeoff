@@ -28,7 +28,7 @@
       "Today five versions are in use",
       "The last of the nine services had the closed version after five weeks"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "swe-book-version-control",

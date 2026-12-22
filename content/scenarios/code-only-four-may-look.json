@@ -7,9 +7,9 @@
   "text": "A freight company keeps the code of all its services in one place. All sixty programmers can read everything. Changes often touch several services, and the tests take six minutes.",
   "newFact": "The customs office now lets the company clear goods by itself, with one of the services. Only four people, whom it has checked, may see the code of that one.",
   "key": {
-    "answer": "less",
-    "why": "One of the services must get out, for within one place it is hard to hide a part from 56 people. For all the others nothing has changed: their changes still touch several of them, and nobody has to be kept out. So one place is right for a little less than before. What the hidden service shares with the others now has to be published for it.",
-    "runs": [],
+    "answer": "much-less",
+    "why": "“One place for all of it” can’t stay as it is, not for a day, for within one place it is hard to hide a part from 56 people. So that service gets a place of its own, and what it shares with the others has to be published for it. That is all, though: the changes to the others still touch several of them, and nobody has to be kept out there. They stay together.",
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "google-monolithic-codebase",

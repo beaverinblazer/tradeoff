@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 93,
   "domain": "public",
-  "text": "Whoever turns eighteen may ask for a passport alone, also at an embassy far away. The program knows everybody’s birthday, and it saved each one as midnight at home, in Vienna. In Vancouver it is then three in the afternoon of the day before. So the embassy there sees 2 May on its screen for somebody who was born on 3 May, and that is what gets printed. A clerk proposes to save the embassy’s city with each birthday, so that the hours can be worked out.",
+  "text": "Whoever turns eighteen may ask for a passport alone, also at an embassy far away. The program knows everybody’s birthday, and it saved each one as midnight at home, in Vienna. In Vancouver it is then three in the afternoon of the day before. So the embassy there sees 2 May on its screen for somebody who was born on 3 May, and that is what gets printed. “We need the embassy’s city too,” says a clerk, “then the hours can be worked out.”",
   "reasons": [
     {
       "id": "same-everywhere",
@@ -28,7 +28,7 @@
       "saved each one as midnight at home",
       "sees 2 May on its screen for somebody who was born on 3 May"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "w3c-time-zones",

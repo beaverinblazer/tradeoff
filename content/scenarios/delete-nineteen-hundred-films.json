@@ -28,7 +28,7 @@
       "Fifty people a week write that it was the wrong one",
       "In April a mistake in the site’s own program deleted 1,900 films in an hour"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "sre-data-integrity",

@@ -33,7 +33,7 @@
   "key": {
     "answer": "place-not-kept",
     "why": "In September, 18:00 in Oslo was two hours ahead of the world’s time, and in November it is one. Whoever keeps “two hours ahead” gets 17:00. With the heating it is the same in spring, the other way round. The number was right on the day when it was written down. What should have been kept is the place, for the place knows when its clocks change. Where the computer stands doesn’t matter then.",
-    "runs": [],
+    "runs": ["place-not-kept", "place-not-kept", "place-not-kept"],
     "sources": [
       {
         "source": "w3c-time-zones",

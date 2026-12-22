@@ -28,7 +28,7 @@
       "will stop for just these twenty minutes",
       "the chargers of one country stopped an hour late"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "rfc-5545",

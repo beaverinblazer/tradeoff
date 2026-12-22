@@ -28,7 +28,7 @@
       "The hall is rented from 19:00 to 23:00",
       "Portugal may stop changing its clocks before then"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "w3c-time-zones",

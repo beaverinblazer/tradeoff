@@ -26,7 +26,7 @@
   "key": {
     "answer": "simple-order",
     "why": "Nine o’clock on the islands is ten o’clock in the capital, so the hearing at 09:30 comes first. The hours in the list are right, each for its own town, but they don’t stand on one line. Whoever wants to know what comes first must work out the moment of each and compare those. If the system had kept moments, sorting would be easy. But then every new rule for the clocks would send witnesses to closed doors.",
-    "runs": [],
+    "runs": ["simple-order", "simple-order", "simple-order"],
     "sources": [
       {
         "source": "rfc-5545",

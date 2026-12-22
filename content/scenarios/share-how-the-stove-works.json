@@ -15,7 +15,7 @@
     "why": "A stranger who reads this page knows how to light a stove. There is nothing on it that needs a wall, so every wall only shuts out people who should get in: the five on the ferry, the cleaner, the neighbour. If the address does go astray, it can be switched off and a new one made, as last year. That was one evening for a whole island. As long as the code for the door is never written on it, an address that nobody can guess is enough.",
     "cost": "Whoever has the address can read the page, and a new one has to be sent to everybody.",
     "whatFlips": "If the code for the door stood on it, the page would have to close when the guests leave.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "w3c-capability-urls",

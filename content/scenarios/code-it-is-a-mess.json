@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“A mess” is a feeling, and it may be a right one. The first question turns it into a number: how often do the walls get in the way? The second one asks for the price, which nobody mentions because it comes later. If both answers are good, the team should go ahead.",
-    "runs": [],
+    "runs": [
+      ["how-many-touch", "who-looks-after"],
+      ["how-many-touch", "who-looks-after"],
+      ["how-many-touch", "who-looks-after"]
+    ],
     "sources": [
       {
         "source": "swe-book-version-control",

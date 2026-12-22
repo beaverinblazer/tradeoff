@@ -15,7 +15,7 @@
     "why": "Nearly every change touches two or three services, so it should be one change, tested as one. What speaks against it looks strong and isn’t. That one service goes live three weeks later than the others is a matter of releasing, and doesn’t depend on where its code lies. The other language can live in a folder of its own. And the ministry wants to see something, not to hide something. Four minutes for all tests are bearable without clever tools.",
     "cost": "For three weeks the ministry’s service speaks an older version, so the others must understand both.",
     "whatFlips": "If the ministry allowed only three named people to see its service, that one would have to be apart.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "google-monolithic-codebase",

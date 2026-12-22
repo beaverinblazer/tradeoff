@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 98,
   "domain": "public",
-  "text": "A town’s program keeps its citizens in a database. The 1,100 tests keep them in a simple list in memory instead, and are done in fifty seconds. Seven mistakes got through to people this year. In five of them the program and the database had misunderstood each other: a name with two dots was sorted wrongly, and two clerks who saved at the same moment undid each other’s work. To start an empty database takes a minute, once for all tests. With it, the tests about saving and sorting took six minutes in a trial.",
+  "text": "A town’s program keeps its citizens in a database. The 1,100 tests use a simple list in memory instead, and take fifty seconds. Seven mistakes got through to people this year. In five of them the program and the database had misunderstood each other: a name with two dots was sorted wrongly, and two clerks who saved at the same moment undid each other’s work. To start an empty database takes a minute, once for all tests. With it, the tests about saving and sorting took fourteen minutes in a trial, and two programmers began to skip them.",
   "reasons": [
     {
       "id": "between-the-two",
@@ -20,15 +20,15 @@
   ],
   "key": {
     "answer": "C",
-    "why": "Five of seven mistakes were in the one place where the tests don’t look. The list doesn’t sort as the database does, and it has never seen two clerks at once. It could learn the dots, but not the next thing that nobody has thought of. So the tests that have to do with saving and sorting get a database, small and empty. Seven minutes with the start are bearable if they run with each change and not with each key. The others can keep their list and their fifty seconds.",
-    "cost": "Some minutes more for each change, and a database that has to be started for the tests.",
+    "why": "Five of seven mistakes were in the one place where the tests don’t look. The list doesn’t sort as the database does, and it has never seen two clerks at once. It could learn the dots, but not the next thing that nobody has thought of. So the tests that have to do with saving and sorting get a database, small and empty. A quarter of an hour is too long for a programmer who waits, but not for a change that goes live tomorrow. So they run by themselves before that, where nobody can skip them. The others can keep their list and their fifty seconds.",
+    "cost": "A quarter of an hour more for each change, and a database that has to be started for the tests.",
     "whatFlips": "If the mistakes lay in the rules for fees, and never in the saving, the list would be good enough.",
     "reason": "between-the-two",
     "decidedBy": [
       "In five of them the program and the database had misunderstood each other",
       "once for all tests"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "swe-book-larger-testing",

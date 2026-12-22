@@ -25,7 +25,7 @@
     "whatFlips": "If a second program ordered machines for the same game, each would undo what the other had just ordered.",
     "reason": "how-many-in-all",
     "decidedBy": ["Nothing and nobody else orders machines for this game", "“seven in all”"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "aws-safe-retries",

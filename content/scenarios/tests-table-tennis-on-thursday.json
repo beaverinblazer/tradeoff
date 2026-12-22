@@ -26,7 +26,7 @@
   "key": {
     "answer": "others-day-off",
     "why": "The weather service has a bad day, and so all tests are red. It is the same thread as in May, seen from the other end: the tests now notice whatever happens there, the good and the bad. With the old list they would have been green on Thursday, and also on a day when the service had changed its answers. A way between: the many tests use the list, and a few ask the weather service, but don’t hold up a release.",
-    "runs": [],
+    "runs": ["others-day-off", "others-day-off", "others-day-off"],
     "sources": [
       {
         "source": "swe-book-test-doubles",

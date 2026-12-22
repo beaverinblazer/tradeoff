@@ -7,9 +7,9 @@
   "text": "A company cleans the solar panels on sixty roofs, in five countries. People from the town come up on the first Monday of each month at nine, when the caretaker opens the roof. For each roof the plan holds nine o’clock and the town.",
   "newFact": "From May on, robots do it at night, without a caretaker. One van of water serves them all from afar: the next robot starts when the one before has finished, across all five countries.",
   "key": {
-    "answer": "much-less",
-    "why": "Nine o’clock and the town were right because a person with a key stood there. Now nobody comes, and no door is opened. What counts is the order: one robot after the other, on one line of time across five countries. For that, each start is one moment. It would even be known only when the robot before has finished. The town’s clock is still good for one thing, telling the neighbours why there is a noise on the roof.",
-    "runs": [],
+    "answer": "less",
+    "why": "Nine o’clock and the town were right because a person with a key stood there. Now nobody comes, and no door is opened. What counts is the order: one robot after the other, on one line of time across five countries. For that, each start is one moment. What is left for the clock of a town is the edge of the night: no robot should still be at work when people come to the office there.",
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "w3c-time-zones",

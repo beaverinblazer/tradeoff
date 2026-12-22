@@ -3,15 +3,15 @@
   "card": "fork",
   "decision": 96,
   "domain": "documents",
-  "text": "In a program for contracts, clerks delete about 200 drafts a day. A deleted draft gets a mark and can be brought back with one click. That has happened four times this year, and each time it saved an hour of writing. 140 queries read the drafts, and each has to leave out those with a mark. This year three forgot. One of them showed a customer a price that had been dropped long ago, which cost €9,000. If there is a quarrel, a draft must still be found for a year.",
+  "text": "In a program for contracts, clerks delete about 200 drafts a day. A deleted draft gets a mark and can be brought back with one click. That happens about once a week and saves an hour of writing. 140 queries read the drafts, and each has to leave out those with a mark. Last year three forgot. One of them showed a customer an old price, which cost €4,000. In a separate place, somebody in support would need twenty minutes to fetch a draft. If there is a quarrel, a draft must still be found for a year.",
   "reasons": [
     {
-      "id": "hardly-ever-back",
-      "text": "Hardly anybody wants one back, and each forgotten mark shows what should be gone"
+      "id": "never-in-a-list",
+      "text": "What is deleted must never turn up in a list, and some query will always forget the mark"
     },
     {
-      "id": "four-were-glad",
-      "text": "Clerks do delete by mistake, and four of them were glad this year"
+      "id": "once-a-week",
+      "text": "Clerks delete the wrong draft every week, and one click puts it right"
     },
     {
       "id": "no-draft-no-harm",
@@ -20,12 +20,15 @@
   ],
   "key": {
     "answer": "C",
-    "why": "The mark has helped four times and saved about four hours. It was forgotten three times, and once that cost €9,000. With 140 queries it will be forgotten again. Moved to a place of its own, a draft can’t slip into any list. If there is a quarrel, or a clerk is sorry, somebody can still look it up there, only not with one click. To delete it for good would be cleanest, but for a year it must still be found.",
-    "cost": "To bring one back takes a person some minutes, and the second place must be emptied when the year is over.",
-    "whatFlips": "If forty clerks a week wanted a draft back, the one click would be worth the care in every query.",
-    "reason": "hardly-ever-back",
-    "decidedBy": ["That has happened four times this year", "This year three forgot"],
-    "runs": [],
+    "why": "The sums lie close together. In a separate place a clerk can still get a draft back, only slower: fifty times twenty minutes are about seventeen hours a year. The mark costs more care than time, in 140 queries and in each new one, and last year three forgot it, once for €4,000. A draft that lies elsewhere can’t slip into any list, whoever writes the next query. To delete it for good would be cleanest, but for a year it must still be found.",
+    "cost": "Seventeen hours of support a year, clerks who wait, and a second place that must be emptied when the year is over.",
+    "whatFlips": "If forty clerks a week wanted a draft back, support would do little else, and the one click would be worth the care.",
+    "reason": "never-in-a-list",
+    "decidedBy": [
+      "Last year three forgot",
+      "somebody in support would need twenty minutes to fetch a draft"
+    ],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "brandur-soft-deletion",

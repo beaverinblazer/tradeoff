@@ -26,7 +26,7 @@
   "key": {
     "answer": "another-place",
     "why": "The store did what it was meant to do: no one met the old files any more. And so no one thought of them either. The locks were as old as the store, and nobody had written the program that empties it. If the files had stayed among the live ones, they would at least have been behind the same lock. A second place needs a name beside it: who guards it, and who empties it each spring.",
-    "runs": [],
+    "runs": ["another-place", "another-place", "another-place"],
     "sources": [
       {
         "source": "gdpr-17",

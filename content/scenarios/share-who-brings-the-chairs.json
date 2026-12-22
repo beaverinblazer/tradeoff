@@ -25,7 +25,7 @@
     "whatFlips": "If telephone numbers stood beside the names, or children were among the helpers, it would need more than an address.",
     "reason": "go-round",
     "decidedBy": ["It has no telephone numbers on it", "new helpers join until the last day"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "w3c-capability-urls",

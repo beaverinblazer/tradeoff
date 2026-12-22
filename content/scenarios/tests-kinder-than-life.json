@@ -33,7 +33,7 @@
   "key": {
     "answer": "too-kind",
     "why": "The bank is slow and the register has long names, and both have always been so. But whoever writes a program that plays them thinks of a good day. A thousand more tests with Anna, Ben and Carl would all have been green. It has to learn the bad days too, slow answers, none at all, strange names. And now and then the same tests have to go to the bank and the register themselves.",
-    "runs": [],
+    "runs": ["too-kind", "too-kind", "too-kind"],
     "sources": [
       {
         "source": "swe-book-larger-testing",

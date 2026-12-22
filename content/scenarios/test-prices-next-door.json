@@ -28,7 +28,7 @@
       "changes its answers about every two weeks",
       "tests every change of its own and says there is room for more"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "pact-when-to-use",

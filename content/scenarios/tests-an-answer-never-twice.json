@@ -15,7 +15,7 @@
     "why": "These tests ask if the team’s own part works, and not if the model is clever. For that, saved answers will do: a good one, an empty one, one that breaks off. With the model itself, it would be 30,000 questions a day, €600, and tests that are red today and green tomorrow without any change. A firm with millions of customers won’t test for this one. But March must not come again. So a few questions go to the model each night, and if an answer no longer fits the form, somebody hears of it at breakfast.",
     "cost": "The saved answers grow old, and only the few questions at night show it.",
     "whatFlips": "If the tests were to say how good the answers are, only the model itself could show that.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "swe-book-test-doubles",

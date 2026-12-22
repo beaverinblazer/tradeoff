@@ -28,7 +28,7 @@
       "It answers within ten milliseconds, always in the same way",
       "A meter itself costs €60"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "swe-book-test-doubles",

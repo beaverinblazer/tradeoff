@@ -28,7 +28,7 @@
       "For two years, people may still go to court over it",
       "Twice this year one of them forgot"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "brandur-soft-deletion",

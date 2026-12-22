@@ -33,7 +33,7 @@
   "key": {
     "answer": "asks-nobody",
     "why": "Nobody guessed anything, and both pages were in use that week. The patient lost a sheet, the agent pressed a button, and neither meant any harm. An address is like a key: it fits, whoever holds it. If that is bearable, let it end soon. If it isn’t, the page has to ask who is there.",
-    "runs": [],
+    "runs": ["asks-nobody", "asks-nobody", "asks-nobody"],
     "sources": [
       {
         "source": "azure-shared-access",

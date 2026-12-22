@@ -28,7 +28,7 @@
       "people saw the first episode an hour before all others",
       "On the site a counter runs for everybody"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "w3c-time-zones",

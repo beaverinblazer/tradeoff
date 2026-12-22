@@ -26,7 +26,7 @@
   "key": {
     "answer": "many-give-up",
     "why": "The code answers a question that the town asks: who has read it? The street had another one: what is going on? For somebody who stands in the kitchen with a phone, a code by email is a reason to do it later, and later is never. The digging of a road is no secret, so a simple address in the letter would have told more people. If the town has to prove something to a few, it can ask those few.",
-    "runs": [],
+    "runs": ["many-give-up", "many-give-up", "many-give-up"],
     "sources": [
       {
         "source": "w3c-capability-urls",

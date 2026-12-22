@@ -25,7 +25,7 @@
     "whatFlips": "If the papers took one click, it would be enough to look at that moment whether the hour is free.",
     "reason": "time-to-finish",
     "decidedBy": ["which takes about twelve minutes", "one in three never finished"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "building-on-quicksand",

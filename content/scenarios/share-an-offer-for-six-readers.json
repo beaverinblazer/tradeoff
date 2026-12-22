@@ -25,7 +25,7 @@
     "whatFlips": "If one offer in the wrong hands cost the firm a whole customer, the code would be worth the lost signatures.",
     "reason": "passed-on-for-now",
     "decidedBy": ["An offer is good for fourteen days", "half as many were signed"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "w3c-capability-urls",

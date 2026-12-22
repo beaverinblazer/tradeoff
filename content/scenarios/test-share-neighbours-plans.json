@@ -25,7 +25,7 @@
     "whatFlips": "If no court asked any more, a simple address in the letter would be enough.",
     "reason": "who-and-when",
     "decidedBy": ["The judge asked the town who had opened them"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-shared-access",

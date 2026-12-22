@@ -28,7 +28,7 @@
       "repairs them within the week",
       "switches its computers off at eight in the evening"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-interservice",

@@ -28,7 +28,7 @@
       "The host has twenty-four hours to say yes",
       "A program looks every minute which requests are over"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "rfc-5545",

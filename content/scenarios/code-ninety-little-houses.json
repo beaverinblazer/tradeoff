@@ -28,7 +28,7 @@
       "each of these costs four hours more",
       "Two people would have to look after them for good"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "swe-book-version-control",

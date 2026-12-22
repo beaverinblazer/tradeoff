@@ -33,7 +33,7 @@
   "key": {
     "answer": "touches-little",
     "why": "Both have everything in one place, and that is not a mistake. But then something must know what a change can reach: the comma reaches no service, and the player needs no 60 gigabytes. Faster computers would help for a year. Such tools are the price of one place. Whoever doesn’t want to pay it pays with people who wait.",
-    "runs": [],
+    "runs": ["touches-little", "touches-little", "touches-little"],
     "sources": [
       {
         "source": "google-monolithic-codebase",

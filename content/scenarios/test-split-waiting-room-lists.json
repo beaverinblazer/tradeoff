@@ -28,7 +28,7 @@
       "each screen fetches the list anew every five seconds",
       "takes one processor for 50 milliseconds"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "mongodb-sharding",

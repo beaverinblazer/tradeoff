@@ -28,7 +28,7 @@
       "the others within twelve",
       "opened again after fourteen months, from another country"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "w3c-capability-urls",

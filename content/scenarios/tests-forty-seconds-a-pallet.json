@@ -28,7 +28,7 @@
       "A crane needs forty seconds to move a pallet",
       "The team has the hall to itself on Sundays, for an hour"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "swe-book-test-doubles",

@@ -25,7 +25,7 @@
     "whatFlips": "If the firms left, and every third change touched several services, one place for all would be worth the move.",
     "reason": "hardly-together",
     "decidedBy": ["nine touched more than one service", "which may not see anything else"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "google-monolithic-codebase",

@@ -28,7 +28,7 @@
       "the guest sends the photo again, which takes a minute",
       "That happens 7,000 times a day"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "gdpr-17",

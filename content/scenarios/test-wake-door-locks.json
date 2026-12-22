@@ -25,7 +25,7 @@
     "whatFlips": "If it ended at noon, a note for the morning would be enough.",
     "reason": "sure-and-soon",
     "decidedBy": ["it ends at 07:00", "The first people come to the office at eight"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "sre-monitoring",

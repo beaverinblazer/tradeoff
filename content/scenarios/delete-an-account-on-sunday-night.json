@@ -15,7 +15,7 @@
     "why": "To be off every page and to be gone are two things. The name can disappear in the same second, while the account still lies there for some weeks and can come back. One in nine is more than forty people a day, and a stolen phone would otherwise cost somebody their photos for good. After thirty days at the latest, a program really erases everything. Whoever wants that today says so and gets it today. Another place for old accounts would help nobody, for no law and no quarrel asks for them.",
     "cost": "Every page must leave these people out, and the program that erases must never quietly stop.",
     "whatFlips": "If hardly anybody came back, the account could go the same evening.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "google-aip-164",

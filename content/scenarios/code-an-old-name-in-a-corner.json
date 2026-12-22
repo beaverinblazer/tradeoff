@@ -3,7 +3,7 @@
   "card": "price",
   "decision": 95,
   "domain": "platform",
-  "text": "Since March, each of the platform’s twelve services has had its code in a place of its own, with its own tools. The teams are quicker than ever. In June the platform got a new name. Ana changed it in the shared code within ten minutes, and wrote to all teams that there was a new version. In September a customer sends a picture of an invoice. In its corner stands the old name.",
+  "text": "Since March, each of the platform’s twelve services has had its code in a place of its own, with its own tools. The teams are quicker than ever. In June the platform got a new name. Ana changed it within ten minutes, in the part that all twelve use, and wrote to the teams that there was a new version. In September a customer sends a picture of an invoice. In its corner stands the old name.",
   "option": "B",
   "choices": [
     {
@@ -26,7 +26,7 @@
   "key": {
     "answer": "same-day",
     "why": "Ana was done in ten minutes, and yet it wasn’t done. The invoices still used the version from May, for nobody there had had a reason to take a new one. With the code in one place there would have been only one version. Now somebody has to run after the last team, or a program has to open the change in each of the twelve. The teams really are quicker. This is what it costs.",
-    "runs": [],
+    "runs": ["same-day", "same-day", "same-day"],
     "sources": [
       {
         "source": "swe-book-version-control",

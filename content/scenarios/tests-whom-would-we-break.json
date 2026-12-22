@@ -28,7 +28,7 @@
       "Its own 900 tests are green each time",
       "“Tell us what you use,” says the accounts team"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "pact-when-to-use",
