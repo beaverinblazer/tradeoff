@@ -310,7 +310,7 @@ The first team wants to bring milk and bread from forty small stores of our own,
 
 ### 19.2 Lunch for forty companies
 
-The second team sells lunch to companies. Each company pays one bill a month, and forty companies have signed. The design has a database for each company, a queue for the orders and a stream for the bill. All of them order between ten and eleven in the morning.
+The second team sells lunch to companies. Each company pays one bill a month, and forty companies have signed. The design has a database for each company, a queue for the orders and a stream for the bill. The companies all order between ten and eleven in the morning.
 
 - **Ladder:** none. It mixes 1, 13, 31, 60 and 62.
 - **Exercise (estimate):** Forty companies with 250 people each, and three out of five people order: how many orders a second is that, in this hour? *Answer:* about 1.7 (1.5 to 2). At lunch we take 475.
