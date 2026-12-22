@@ -1,0 +1,29 @@
+{
+  "id": "limit-scans-by-six",
+  "card": "messy",
+  "decision": 26,
+  "domain": "documents",
+  "text": "It is four o’clock on the last day of the month. A law firm’s program sends 1,200 files, all at once, and wants a printable copy of each. The files are scans of 500 megabytes, and the line into the service can take in 60 of them a minute. The other customers send about 20 a minute. A copy then keeps a worker busy for two seconds, and there are 60 workers. Each call says at its beginning whose it is, and the file comes after that. The law firm has paid for 5,000 copies a day and needs these by six. It shares its address with eleven other firms in the building. Now everybody waits.",
+  "constraints": [
+    "can take in 60 of them a minute",
+    "needs these by six",
+    "shares its address with eleven other firms"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "What is short is the line, not the workers: 60 workers could make 1,800 copies a minute, and only 60 files get in. So a no has to come before the file does, and the gateway can say it as soon as it has read whose call it is. With 30 files a minute for each customer, the law firm is done in 40 minutes, long before six, and the others have room for their 20. A limit among the workers would only turn away files that have already filled the line. A limit for the address would stop eleven firms that did nothing.",
+    "cost": "The law firm waits 40 minutes instead of about half an hour, and its program has to learn to send the rest later.",
+    "whatFlips": "If the files were small, and a copy took ten seconds or ten minutes, the workers would be short. Then the service itself would have to count how many of them a customer keeps busy.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "Each customer gets a limit of its own, so that one can’t take the others’ share"
+      },
+      {
+        "source": "azure-throttling",
+        "for": "A no has to be cheap; what is counted should be what is really short"
+      }
+    ]
+  }
+}

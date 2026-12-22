@@ -1,0 +1,44 @@
+{
+  "decision": 26,
+  "setting": "The side of the order system that the world can reach.",
+  "steps": [
+    {
+      "change": "Thousands of addresses that we have never seen send junk all day. None of them signs in, and each sends far more than a person could.",
+      "best": "A",
+      "why": "We know nothing about them except their address, and they deserve none of our work. At the edge a no costs next to nothing. At the gateway there is no customer to count by, and inside a service each junk call would already have cost something.",
+      "youPay": "Now and then a whole office or school is shut out, because it shares one address."
+    },
+    {
+      "change": "Now it is about partners: their programs fetch menus and orders. Each has a plan with a number of calls. Twenty of them use the same cloud, and so the same few addresses.",
+      "best": "B",
+      "why": "The address no longer says who it is, but the partner’s key does. So count at the gateway, for each partner, what their plan allows. The calls all cost about the same, so counting them is fair.",
+      "youPay": "Every partner needs a key, and all gateways have to share one count."
+    },
+    {
+      "change": "Partners can now ask for a report over a whole year. One report costs as much as 500 other calls.",
+      "best": "C",
+      "why": "100 calls a minute can now mean 100 small calls or 100 reports, and the reports are as much work as 50,000 small calls. Only the report service knows what it is about to do. So it counts the cost, or allows each partner two reports at a time.",
+      "youPay": "The call has already come all the way in, and somebody has to measure what each kind costs."
+    },
+    {
+      "change": "The yearly reports are now made at night, and by day partners only pick up the finished file. So every call costs about the same again.",
+      "best": "B",
+      "why": "The reason for measuring is gone. Where one call is like the next, the simple count is just as fair. It also says no earlier, before a call has got to the service.",
+      "youPay": "Keys for all partners, and one count for all gateways."
+    }
+  ],
+  "sources": [
+    {
+      "source": "cloudflare-rate-limits",
+      "for": "Requests counted by address at the edge, and that several people can share an address"
+    },
+    {
+      "source": "aws-fairness",
+      "for": "A limit for each customer, and separate or cost-based limits for expensive calls"
+    },
+    {
+      "source": "azure-throttling",
+      "for": "Where limits can sit, how several gateways count together, and that requests may have to be weighed by cost"
+    }
+  ]
+}

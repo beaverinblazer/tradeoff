@@ -1,0 +1,32 @@
+{
+  "id": "silent-second-label",
+  "card": "note",
+  "note": "why-silence-tells-so-little",
+  "domain": "logistics",
+  "text": "In a parcel hall a clerk presses “print label”. The program asks the printer and waits for five seconds. Then it says: “Printing has failed. Please try again.” The printer stands two rooms away.",
+  "choices": [
+    {
+      "id": "surely-nothing",
+      "text": "No label has been printed, or the printer would have answered"
+    },
+    {
+      "id": "printer-is-off",
+      "text": "The printer is off or broken, so somebody has to go and look first"
+    },
+    {
+      "id": "perhaps-a-label",
+      "text": "There may be a label in the printer, and the program says more than it knows"
+    }
+  ],
+  "key": {
+    "answer": "perhaps-a-label",
+    "why": "The program knows only that five seconds have passed. Perhaps the printer got nothing. Perhaps it printed, and its “done” got lost or came after six seconds. If the clerk presses again, one parcel may get two labels and travel to two places. An honest text would be: “No answer from the printer. Please see if there is a label.”",
+    "runs": ["perhaps-a-label", "perhaps-a-label", "perhaps-a-label"],
+    "sources": [
+      {
+        "source": "aws-distributed-challenges",
+        "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+      }
+    ]
+  }
+}

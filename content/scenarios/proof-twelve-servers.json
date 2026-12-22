@@ -1,0 +1,24 @@
+{
+  "id": "proof-twelve-servers",
+  "card": "shift",
+  "decision": 92,
+  "domain": "events",
+  "text": "The office of a concert hall works with one program on three servers. Each click looks in a small store to see who is signed in, and that takes a millisecond. If the office closes an account, the next click is refused, and that has been needed twice.",
+  "option": "A",
+  "newFact": "From autumn on, the program runs on twelve servers. The office now has three times as many people.",
+  "key": {
+    "answer": "same",
+    "why": "Twelve servers sound like twelve places that check. But it is still one program that asks one store, and three times as many clicks from an office are still few. It would be different if twelve different programs each asked the store for every click, and one click went through five of them. Then somebody would have to count.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "owasp-session-management",
+        "for": "The session is ended on the server; deleting the cookie does not stop a stolen copy"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+      }
+    ]
+  }
+}

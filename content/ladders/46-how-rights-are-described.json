@@ -1,0 +1,40 @@
+{
+  "decision": 46,
+  "setting": "The back office in which restaurants look after their orders, their staff and their money.",
+  "steps": [
+    {
+      "change": "There are three clear jobs: cook, cashier and bookkeeper. Each has the same rights over every record of a kind.",
+      "best": "A",
+      "why": "Three jobs, three roles. Everybody understands them, and a new cashier gets one word and can begin. Nothing in the case asks for more.",
+      "youPay": "Each exception will ask for one more role."
+    },
+    {
+      "change": "Refunds above 50 euros are now allowed only during opening hours, and only in the person’s own country.",
+      "best": "B",
+      "why": "The amount stands in the refund, the country in the person’s file, and the hour on the clock. No role knows any of them. So write the sentence down as a rule, and look at the facts when somebody presses the button.",
+      "youPay": "It gets hard to say who can open a given thing."
+    },
+    {
+      "change": "The owner of nine restaurants gives the bookkeeper two of them, with everything that belongs to those two.",
+      "best": "C",
+      "why": "Nothing about the bookkeeper or the restaurants explains why it is these two. The owner has decided so. A link from the bookkeeper to each of the two says exactly that, and orders, invoices and staff follow from the restaurant they belong to.",
+      "youPay": "A store of links that every check must ask."
+    },
+    {
+      "change": "Now to the tool with which the company looks after its own stock. There are three clear jobs, and each has the same rights over everything.",
+      "best": "A",
+      "why": "It is the first step again. Nobody shares anything here, and no right depends on the hour. Whoever builds links for this tool builds them for nobody.",
+      "youPay": "If exceptions come, they will ask for roles again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "nist-attribute-access",
+      "for": "Roles can multiply until many of them have only a few members; rules about facts can use the time and the place"
+    },
+    {
+      "source": "zanzibar",
+      "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+    }
+  ]
+}

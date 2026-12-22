@@ -1,0 +1,36 @@
+{
+  "id": "toomuch-batteries-in-cellars",
+  "card": "fork",
+  "decision": 27,
+  "domain": "energy",
+  "text": "Every fifteen minutes the price of electricity changes, and a program works out for each of 40,000 batteries whether it should charge or sell. On windy days that takes twenty minutes. For the old price nobody needs a result. There is a rougher way of working it out, in half the time. It brings in 15 per cent less, about €9,000 on such a day. 16,000 of the batteries are small ones in people’s cellars, and together they bring in three per cent of the money.",
+  "reasons": [
+    {
+      "id": "rough-fits",
+      "text": "The rougher way takes only ten minutes, so every battery gets its result in time"
+    },
+    {
+      "id": "few-bring-little",
+      "text": "Two in five batteries bring in hardly any of the money"
+    },
+    {
+      "id": "catches-up",
+      "text": "When the wind drops, there is time to work out what has been left over"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "few-bring-little",
+    "why": "Without the 16,000 small ones, 24,000 are left, and they take twelve of the fifteen minutes. That costs three per cent of the money, about €1,800 a day. The rougher way costs €9,000. It is fair to everybody, and it is five times as dear. What is left over for later is worth nothing, because the price is a new one by then.",
+    "cost": "About €1,800 on a windy day, and 16,000 people whose battery does nothing. Somebody should tell them.",
+    "whatFlips": "If all batteries were about the same size, leaving out two in five would cost far more than 15 per cent. Then the rougher way would be better.",
+    "decidedBy": ["three per cent of the money", "For the old price nobody needs a result"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-load-shedding",
+        "for": "Refuse early what is too much, the least important first, and don’t work on what is already too late"
+      }
+    ]
+  }
+}

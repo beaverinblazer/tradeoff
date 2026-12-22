@@ -1,0 +1,37 @@
+{
+  "id": "toomuch-two-hundred-thousand-fans",
+  "card": "messy",
+  "decision": 27,
+  "domain": "events",
+  "text": "At ten o’clock 40,000 seats for a concert go on sale. About 200,000 people will be there, and most of them want two. The shop can serve 60 buyers a second. Whoever comes in first is served first. At the last concert everyone waited in front of a page that said “please be patient”. The seats were gone after six minutes, and some people waited for an hour, had taken the morning off, and then wrote to the newspaper. The concert will not be given a second time.",
+  "constraints": [
+    "The shop can serve 60 buyers a second",
+    "some people waited for an hour",
+    "most of them want two"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "40,000 seats at two each are 20,000 buyers, and at 60 a second they are served in five and a half minutes. So of 200,000 people, 180,000 can’t get anything, and that is known at one minute past ten. Let in perhaps 30,000, in case some change their minds, and tell all the others at once that it will not work out today. A page that asks for patience would be a lie to nine in ten.",
+    "cost": "170,000 people hear a no in the first minute. And if more of the 30,000 give up than expected, seats are left and have to be offered again.",
+    "whatFlips": "If there were a second concert, or if many buyers gave up while paying, waiting would be worth something for more people.",
+    "accepted": [
+      {
+        "answer": "A",
+        "why": "It is over in six minutes, and the shop never gets more than its 60 a second. Everybody sees their place, first come, first served, and if somebody gives up, the next one moves on. Once the seats are gone, the page says so at once, and nobody waits for an hour.",
+        "cost": "180,000 people wait up to six minutes for nothing, and a line of 200,000 has to be built and tried out.",
+        "whatFlips": "If the sale took two hours, a line without a chance would be a bad joke."
+      }
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-load-shedding",
+        "for": "Refuse early what is too much, the least important first, and don’t work on what is already too late"
+      },
+      {
+        "source": "aws-fail-fast",
+        "for": "Don’t keep requests waiting that can’t be served in time any more"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "ends-two-encrypted-lines",
+  "card": "note",
+  "note": "from-end-to-end",
+  "domain": "clinics",
+  "text": "A lab sends its results to 300 doctors. Each one goes through a message service that another firm runs. The line from the lab to this firm is encrypted, and so is the line from the firm to the doctor. “So nobody but the two of us can read a result,” says the lab.",
+  "choices": [
+    {
+      "id": "firm-can-read",
+      "text": "The firm in the middle can read each result, and so can a burglar there"
+    },
+    {
+      "id": "lab-is-right",
+      "text": "The lab is right, for a result is encrypted on every stretch of its way"
+    },
+    {
+      "id": "same-key",
+      "text": "The lab would be right if both lines were encrypted with the same key"
+    },
+    {
+      "id": "line-can-be-read",
+      "text": "Whoever listens on one of the two lines can read each result"
+    }
+  ],
+  "key": {
+    "answer": "firm-can-read",
+    "why": "Each line keeps strangers on the way out. But the first line ends at the firm. There the result is opened, and then closed again for the second line. In between it lies readable on the firm’s machine. If only the lab and the doctor may read it, the lab must encrypt the result itself, and only the doctor may have the key. Then the firm carries something that it can’t read.",
+    "runs": ["firm-can-read", "firm-can-read", "firm-can-read"],
+    "sources": [
+      {
+        "source": "end-to-end-arguments",
+        "for": "If the network encrypts, the data is readable where it arrives there; only the two ends can keep it from everybody else"
+      }
+    ]
+  }
+}

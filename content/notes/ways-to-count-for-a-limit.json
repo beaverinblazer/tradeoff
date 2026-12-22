@@ -1,0 +1,17 @@
+{
+  "id": "ways-to-count-for-a-limit",
+  "area": "failure-and-overload",
+  "title": "Ways to count for a limit",
+  "text": "“At most 100 a minute” sounds clear. But if the count starts anew with every full minute, 100 calls can come in the last second and 100 in the next one: 200 in two seconds, and nobody has broken the rule. A window that moves along with the time doesn’t let that happen, but has to remember more.\nMost common is a bucket of coins. Each call takes one, and new ones drop in at a steady pace until the bucket is full. So whoever has been quiet may be quick for a moment, and nobody can be quick for long. The pace says what is fair, and the size of the bucket says how much of a rush you allow.",
+  "decisions": [26],
+  "sources": [
+    {
+      "source": "azure-throttling",
+      "for": "Counting per fixed minute lets a burst through where two minutes meet; moving windows and buckets; counters on several servers have to agree"
+    },
+    {
+      "source": "aws-fairness",
+      "for": "A bucket that fills at a steady rate and allows a short burst; a limit divided among several servers"
+    }
+  ]
+}

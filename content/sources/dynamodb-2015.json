@@ -1,0 +1,7 @@
+{
+  "id": "dynamodb-2015",
+  "title": "Amazon DynamoDB: Summary of the service disruption (2015)",
+  "url": "https://aws.amazon.com/message/5467D2/",
+  "kind": "postmortem",
+  "opened": "2026-12-22"
+}

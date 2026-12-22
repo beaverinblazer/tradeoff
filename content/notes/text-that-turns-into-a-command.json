@@ -1,0 +1,21 @@
+{
+  "id": "text-that-turns-into-a-command",
+  "area": "security-and-privacy",
+  "title": "Text that turns into a command",
+  "text": "A search box takes any text. The program puts it into a command for the database. If nothing keeps the two apart, the database can’t tell our words from the visitor’s, and does what the visitor wrote. A browser is no better: if a review contains a small program, it runs for everybody who reads the review.\nIt helps to check what people type, but that isn’t the wall. The wall is where the text is used. Give the database the text as a value, apart from the command. Let the page show it as text, whatever it says.",
+  "decisions": [44],
+  "sources": [
+    {
+      "source": "owasp-sql-injection",
+      "for": "Hand over text as a value, apart from the command; names of columns come from a list of your own"
+    },
+    {
+      "source": "owasp-injection",
+      "for": "Text that a program takes for a part of the command"
+    },
+    {
+      "source": "owasp-cross-site-scripting",
+      "for": "Text from people must be made harmless at the place where the page shows it"
+    }
+  ]
+}

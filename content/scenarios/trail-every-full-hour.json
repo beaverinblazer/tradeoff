@@ -1,0 +1,32 @@
+{
+  "id": "trail-every-full-hour",
+  "card": "note",
+  "note": "who-did-what",
+  "domain": "platform",
+  "text": "A server writes down who comes and what they do. At every full hour, this log is copied to a place where nothing can be changed. One day a stranger gets in at 13:40, takes the list of customers at 14:20, and empties the log on the server at 14:50.",
+  "choices": [
+    {
+      "id": "came-not-what",
+      "text": "The copy shows that somebody came, but not what they took"
+    },
+    {
+      "id": "came-and-took",
+      "text": "The copy shows that somebody came, and what they took"
+    },
+    {
+      "id": "shows-neither",
+      "text": "The copy shows neither, since the log was emptied"
+    }
+  ],
+  "key": {
+    "answer": "came-not-what",
+    "why": "The copy of 14:00 has the entry of 13:40, and nobody can take it out again. The entry of 14:20 waited for 15:00, and by then it was gone. So the time between two copies is the time a burglar has for tidying up. If each line goes off at once, there is nothing left to tidy.",
+    "runs": ["came-not-what", "came-not-what", "came-not-what"],
+    "sources": [
+      {
+        "source": "owasp-logging",
+        "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+      }
+    ]
+  }
+}

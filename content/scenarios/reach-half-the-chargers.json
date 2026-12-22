@@ -1,0 +1,29 @@
+{
+  "id": "reach-half-the-chargers",
+  "card": "messy",
+  "decision": 48,
+  "domain": "energy",
+  "text": "300,000 car chargers in one country are looked after by one system and a team of eight. In May a new version had a mistake, and within 20 minutes all chargers were out of order. Those who run the power grid now demand that never more than 50,000 stop at once. A charger knows nothing of the others. Only one command a night goes to all of them. The new version had been tried out for a week on test chargers, and there it had worked.",
+  "constraints": [
+    "never more than 50,000 stop at once",
+    "within 20 minutes all chargers were out of order",
+    "Only one command a night goes to all of them"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The mistake was in the program itself, so it was wherever the program runs. Rooms for different kinds of work wouldn’t have stopped it. With eight systems of 37,500 chargers each, and one getting the new version first, May would have been a bad day for one eighth. The one command a night can be sent eight times. Six systems would be too few: exactly 50,000 each, and no room to grow.",
+    "cost": "Eight systems for a team of eight. That only works if all are set up and changed by the same program, never by hand.",
+    "whatFlips": "If chargers had to agree with each other every second, as in a shared car park, the cuts would have to follow the car parks.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-cells",
+        "for": "Complete copies for a part of the customers keep a fault or a bad release from reaching the others"
+      },
+      {
+        "source": "aws-when-cells",
+        "for": "What copies cost: more machines, a layer in front, special tools; worth it only where failures are very dear"
+      }
+    ]
+  }
+}

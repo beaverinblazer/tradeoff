@@ -1,0 +1,40 @@
+{
+  "id": "without-the-fraud-score",
+  "card": "fork",
+  "decision": 25,
+  "domain": "payments",
+  "text": "Another company judges each card payment: is it fraud or not? At noon it stops answering. 100,000 payments an hour come in, and each one earns €0.50. One in 1,000 is fraud, and that costs €80. Since summer ten simple rules of our own have judged every payment too, only for comparison. They find eight frauds in ten and wrongly refuse one honest payment in 500. The other company finds nine in ten.",
+  "reasons": [
+    {
+      "id": "nobody-checked",
+      "text": "A payment that hasn’t been properly checked can cost far more than it earns"
+    },
+    {
+      "id": "fraud-is-rare",
+      "text": "Fraud is so rare that an hour without any check costs less than an hour without payments"
+    },
+    {
+      "id": "known-for-months",
+      "text": "What the ten rules miss, and whom they refuse wrongly, has been known since summer"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "known-for-months",
+    "why": "Work out an hour. Refuse everything: 100,000 times €0.50, so €50,000. Let everything through: 100 frauds at €80, so €8,000. With our own rules 20 frauds get through, €1,600, and 200 honest payments are refused, €100. It is true that fraud is rare enough to live without a check for an hour. But the third way is cheaper still, and it is no jump in the dark: the rules have seen every payment for months.",
+    "cost": "About €1,700 an hour instead of €800, and ten rules that somebody has to keep up to date all year.",
+    "whatFlips": "If the rules had last run a year ago, nobody would know whom they refuse today. Then letting everything through for an hour would be safer than it sounds.",
+    "decidedBy": ["have judged every payment too", "find eight frauds in ten"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-avoiding-fallback",
+        "for": "A path that is hardly ever used is untested, and often fails when it is needed; one that runs all the time is known"
+      },
+      {
+        "source": "azure-circuit-breaker",
+        "for": "While a service is down, answer with an error, an older or default value, or another way, depending on the case"
+      }
+    ]
+  }
+}

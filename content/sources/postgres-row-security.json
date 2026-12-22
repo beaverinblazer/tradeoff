@@ -1,0 +1,7 @@
+{
+  "id": "postgres-row-security",
+  "title": "PostgreSQL: Row security policies",
+  "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

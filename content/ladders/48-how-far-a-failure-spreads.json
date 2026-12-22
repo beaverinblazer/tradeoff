@@ -1,0 +1,48 @@
+{
+  "decision": 48,
+  "setting": "The order system, as it grows.",
+  "steps": [
+    {
+      "change": "A look back at year 1: one small city, a few hundred orders a day, and four people who build everything. If it stands still for an hour, the restaurants pick up the phone again.",
+      "best": "A",
+      "why": "One hour costs a few dozen orders. Pools have to be measured and set, and copies have to be built and looked after. Both would take weeks from four people, to prevent an hour that is bearable.",
+      "youPay": "One fault takes all of it down."
+    },
+    {
+      "change": "Several cities, and 400 workers that do every kind of work. Twice now the payment provider has been slow. All 400 waited for it, and even the menus stopped.",
+      "best": "B",
+      "why": "The menus had nothing to do with paying, they only shared the workers. So give calls to the provider 60 workers of their own. If it gets slow, those 60 wait, and the other 340 go on showing menus.",
+      "youPay": "At a quiet hour some of the 60 stand idle, and on a busy one they may be too few."
+    },
+    {
+      "change": "A bad release has stopped every city at the same moment. That may not happen again. Nearly every order stays within one city, and a release can go to one city after the other.",
+      "best": "C",
+      "why": "A pool doesn’t help here: the bad code was in every worker of every pool. If each group of cities has a complete copy, the release reaches one of them first. If it is bad, the others never get it.",
+      "youPay": "A layer that sends each request to its copy, tools to look after them, and a higher bill."
+    },
+    {
+      "change": "Now it is only about one part: a chain with restaurants in all cities wants to see all its orders on one screen, live.",
+      "best": "B",
+      "why": "This part needs every city at once, so there is nothing to split it by. With copies, each look at the screen would ask all of them. Leave it as one system, and give it room of its own, so that a slow screen doesn’t slow down the orders.",
+      "youPay": "A fault in this part again reaches everyone who uses it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-bulkhead",
+      "for": "A pool for each kind of work or customer keeps one of them from using up all the room, and leaves some of it idle"
+    },
+    {
+      "source": "aws-cells",
+      "for": "Complete copies for a part of the customers keep a fault or a bad release from reaching the others"
+    },
+    {
+      "source": "aws-when-cells",
+      "for": "What copies cost: more machines, a layer in front, special tools; worth it only where failures are very dear"
+    },
+    {
+      "source": "azure-sharding",
+      "for": "If data is split, work that needs several parts at once is slower and harder; so split it in a way that keeps most work within one part"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "toomuch-after-the-shift",
+  "card": "fork",
+  "decision": 27,
+  "domain": "assistant",
+  "text": "In a factory with three shifts an assistant answers questions about wages and holidays. When a shift ends, 40 questions a second come in for a minute and a half, and it can answer 25. After that it is quiet for hours. People see how many are before them, and nearly everybody stays for up to a minute. A smaller model would be three times as fast, but it gets one answer in eight wrong, and then the wages office has to put it right.",
+  "reasons": [
+    {
+      "id": "minute-is-enough",
+      "text": "Even the last one gets an answer within the time that people wait"
+    },
+    {
+      "id": "smaller-is-faster",
+      "text": "With the smaller model there is room for all 40 a second, and nobody has to wait"
+    },
+    {
+      "id": "crowd-too-large",
+      "text": "Two in five questions are too many, and it is fairer to tell people so at once"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "minute-is-enough",
+    "why": "40 come in and 25 are answered, so 15 a second are left over. After 90 seconds that is 1,350 people, and at 25 a second they are served in 54 seconds. So the longest wait is just under a minute, and people wait that long. Afterwards it is quiet, so the queue is gone. The smaller model would save the wait, and out of 3,600 answers 450 would be wrong. To turn people away would help nobody.",
+    "cost": "The last ones wait almost a minute. And there is hardly any room left: with a rush of two minutes it no longer works.",
+    "whatFlips": "If the rush lasted three minutes, the last ones would wait almost two, and many would have gone. Then a simpler answer, or a quick no, would be better.",
+    "decidedBy": ["for a minute and a half", "nearly everybody stays for up to a minute"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-load-leveling",
+        "for": "A queue evens out a short rush, and grows without end if more comes in than is done"
+      }
+    ]
+  }
+}

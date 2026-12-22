@@ -1,0 +1,32 @@
+{
+  "id": "promise-four-digits",
+  "card": "note",
+  "note": "hashing-encrypting-signing",
+  "domain": "payments",
+  "text": "A company for shop tills keeps the four-digit codes with which people at the till sign in. They are hashed, each with something random of its own mixed in, and one hash takes a quarter of a second, on purpose. One night the list is stolen.",
+  "choices": [
+    {
+      "id": "under-an-hour",
+      "text": "Any one of the codes is found in less than an hour"
+    },
+    {
+      "id": "no-way-back",
+      "text": "The codes stay secret, because there is no way back from a hash"
+    },
+    {
+      "id": "mixed-in",
+      "text": "The codes can only be found if the thief also knows what was mixed in"
+    }
+  ],
+  "key": {
+    "answer": "under-an-hour",
+    "why": "The thief doesn’t go back, but forward: hash 0000, hash 0001, and compare. After 10,000 tries of a quarter of a second, or 42 minutes, each code is found. What was mixed in is on the list too. It only makes the thief begin again for each code. A slow hash protects a long password. Four digits need something else: a till that locks after a few tries, and a list that isn’t stolen.",
+    "runs": ["under-an-hour", "under-an-hour", "under-an-hour"],
+    "sources": [
+      {
+        "source": "owasp-password-storage",
+        "for": "Passwords are hashed and not encrypted, because hashing has no way back, and with a slow hash, because a stolen list can be guessed at"
+      }
+    ]
+  }
+}

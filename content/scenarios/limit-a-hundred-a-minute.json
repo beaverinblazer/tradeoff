@@ -1,0 +1,63 @@
+{
+  "id": "limit-a-hundred-a-minute",
+  "card": "ask",
+  "decision": 26,
+  "domain": "platform",
+  "text": "“From Monday each customer may make 100 calls a minute,” says the team behind a platform for programmers. “Last week the database was full twice, and that must stop.” That is all you are told.",
+  "questions": [
+    {
+      "id": "all-equal",
+      "text": "What does the most expensive call cost the database, compared with a normal one?",
+      "worth": 3,
+      "why": "If one search costs as much as 1,000 normal calls, 100 a minute still fill the database."
+    },
+    {
+      "id": "who-was-it",
+      "text": "Who filled it last week, and how many calls did they make?",
+      "worth": 3,
+      "why": "Perhaps it was one customer with 40 calls, or one of our own programs. Then the new limit wouldn’t have helped."
+    },
+    {
+      "id": "who-is-above",
+      "text": "Which customers are above 100 today, and what happens to them on Monday?",
+      "worth": 2,
+      "why": "It may stop the best customers in the middle of their work. Good to know before Monday, but it doesn’t say whether the limit helps."
+    },
+    {
+      "id": "what-they-see",
+      "text": "What does a customer see who is above it?",
+      "worth": 1,
+      "why": "If it doesn’t say when to come back, programs ask again at once. That can be put right after Monday."
+    },
+    {
+      "id": "why-hundred",
+      "text": "Why 100, and not 120?",
+      "worth": 0,
+      "why": "As long as nobody knows what a call costs, one number is as good as the other."
+    },
+    {
+      "id": "database-version",
+      "text": "Which version of the database is it?",
+      "worth": 0,
+      "why": "No version tells you who fills it, or whether a call is dear."
+    }
+  ],
+  "key": {
+    "why": "The limit counts calls, and the trouble was a full database. Nobody has said that the one has anything to do with the other. So ask what a call costs and who it was. Only then does it make sense to talk about a number.",
+    "runs": [
+      ["who-was-it", "all-equal"],
+      ["all-equal", "who-was-it"],
+      ["who-was-it", "all-equal"]
+    ],
+    "sources": [
+      {
+        "source": "azure-throttling",
+        "for": "A no has to be cheap; what is counted should be what is really short"
+      },
+      {
+        "source": "aws-fairness",
+        "for": "Expensive calls need lower limits, or are charged by what they really cost"
+      }
+    ]
+  }
+}

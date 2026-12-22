@@ -96,6 +96,12 @@
     "If one wrong act was costly, acting alone gets a tighter limit, or a person before it.",
     "If the limit stands only in the instructions, it is no limit, and the agent goes back to suggesting."
   ],
+  "confusedWith": [
+    {
+      "decision": 44,
+      "why": "There, somebody checks if this may be done at all, by a person or by an agent. Here the agent is allowed to, and the question is if it should ask first."
+    }
+  ],
   "keepInMind": [
     "Decide for each kind of act, not for the whole agent. The same one may correct an address alone and must ask before it closes an account.",
     "People who are asked too often stop reading. In one product, they said yes to 93% of the questions (2026).",

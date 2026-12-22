@@ -1,0 +1,38 @@
+{
+  "id": "check-three-hundred-places",
+  "card": "messy",
+  "decision": 44,
+  "domain": "payments",
+  "text": "A program shows 9,000 shops their payments. In its code there are 310 places that read the table of payments, and each of them has to say “only this shop”. In May one was forgotten, and a baker saw the income of a competitor. Six people work on the program. It signs in at the database as the owner of all tables, and a second account would mean two weeks of work. A company offers a service that decides about each payment in 25 milliseconds. A page with payments shows 200 of them, and it must be there within a second.",
+  "constraints": [
+    "310 places that read the table of payments",
+    "It signs in at the database as the owner of all tables",
+    "decides about each payment in 25 milliseconds",
+    "A page with payments shows 200 of them"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "310 places by hand will be forgotten a second time. The service would take 200 times 25 milliseconds for one page, five seconds, or it would have to learn to answer for many at once. If the table itself gives out only the rows of the shop that is asking, a forgotten filter shows an empty page. But the owner of a table is normally let past such rules. One can make them hold for the owner too, but the owner can also switch them off again. So the two weeks for a second account are not extra work here. They are the work. And since one account asks for all shops, the program has to say with each request which shop it is for, and for this request only. A connection that still remembers the last shop would show its payments to the next.",
+    "cost": "Two weeks before anything is better, and a rule in the database that every new colleague has to know about.",
+    "whatFlips": "If the payments of each shop were read by ten other programs in other databases, one set of rules for all of them would be worth more.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "The program has the payment and the shop, so the check belongs there. If all 310 places had to go through one function that always adds the shop, nobody could forget it by accident, and nothing would have to change in the database.",
+        "cost": "310 places have to be rewritten, and somebody has to stop the next one from going past the function.",
+        "whatFlips": "If a second program read the same table, it would not know the function, and only the table could still say no."
+      }
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "postgres-row-security",
+        "for": "Row rules filter every normal query, but administrators and usually the table’s owner skip them"
+      },
+      {
+        "source": "zanzibar",
+        "for": "A shared permission service is on the way of every request, so it must answer fast and stay up; without its answer, services must refuse"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "again-is-this-card-good",
+  "card": "fork",
+  "decision": 24,
+  "domain": "payments",
+  "text": "When a guest arrives, the hotel’s till asks whether the card is still good. That charges nothing. Most answers come in half a second, but of 50,000 questions a day about 100 get lost on the only line there is. The card service is a quarter busy. If the till gets nothing, the clerk types the card in once more, which takes a minute, and the people behind watch. Three years ago, tills that kept asking brought the old service down for an evening. Only the till asks, nobody in between.",
+  "reasons": [
+    {
+      "id": "brought-down",
+      "text": "Tills that kept asking have brought the service down once already"
+    },
+    {
+      "id": "lost-now-and-then",
+      "text": "Very few questions get lost, and nothing suggests that the next one will be"
+    },
+    {
+      "id": "slow-answer",
+      "text": "An answer that is late may come sooner from somewhere else"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "lost-now-and-then",
+    "why": "Two questions in 1,000 get lost, so two in a row are four in a million: about one guest every five days instead of 100 a day. The guest waits a second or two longer, not a minute. The evening three years ago is a good reason for a limit, not for no second try: 100 more questions among 50,000 are nothing to a service that is a quarter busy.",
+    "cost": "If the service is really down, the clerk hears of it a few seconds later.",
+    "whatFlips": "If the service were full, or the tills kept asking without a limit, that evening would come back. Then stop after the first.",
+    "decidedBy": ["about 100 get lost", "a quarter busy"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "Trying again is good for rare, short faults, and makes an overloaded side worse"
+      }
+    ]
+  }
+}

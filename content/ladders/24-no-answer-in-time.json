@@ -1,0 +1,58 @@
+{
+  "decision": 24,
+  "setting": "The order service calls another service, and no answer comes in time.",
+  "steps": [
+    {
+      "change": "It asks what delivery costs. The network loses a call now and then, and the price service has plenty of room. Asking twice does no harm, and nobody above the order service asks again.",
+      "best": "B",
+      "why": "A lost call is bad luck, and bad luck rarely comes twice in a row. If one call in 1,000 gets lost, two in a row do so once in a million. A short wait with some chance in it, two more tries, and then stop.",
+      "youPay": "In the rare case a longer wait, and a little more load."
+    },
+    {
+      "change": "It is Friday at noon, and the price service gets more calls than it can answer. Half of them get nothing.",
+      "best": "A",
+      "why": "The calls don’t get lost any more, they stand in line. Whoever asks again makes the line longer for everybody. So stop, and tell the person: an error now is better than an error after ten seconds.",
+      "youPay": "Customers who read “try again in a moment”."
+    },
+    {
+      "change": "This call is for the receipt by email. The mail service has been silent for ten minutes. Nobody is waiting for the receipt now, but whoever gets none at all will complain.",
+      "best": "C",
+      "why": "The receipt is as good in an hour as now. So write it down in a queue, let the order go on, and send it when the mail service is back. A few tries at once wouldn’t last ten minutes, and to give up would lose it.",
+      "youPay": "A queue to run, and now and then a receipt that comes late, or twice."
+    },
+    {
+      "change": "This one reads a menu from one of three equal copies. They have little to do, and they all answer in 20 milliseconds. But one call in a hundred takes a whole second, now on one copy, now on another.",
+      "best": "D",
+      "why": "Nothing is lost and nothing is full: this call simply had bad luck. Another copy will hardly have the same bad luck at the same moment. If no answer has come after 50 milliseconds, ask it too and take the faster one.",
+      "youPay": "About one call in a hundred more, and an answer that nobody needs."
+    },
+    {
+      "change": "Prague is having lunch, and all three copies have more to do than they can.",
+      "best": "A",
+      "why": "The second copy was free help as long as it had nothing to do. Now every call to it takes the place of another customer’s. If each slow call is asked twice, and all of them are slow, the load doubles. So switch it off, and give up in time.",
+      "youPay": "Some menus don’t open at lunch."
+    }
+  ],
+  "sources": [
+    {
+      "source": "aws-timeouts-retries",
+      "for": "Retries help with short faults, add load to a side that is overloaded, and need growing waits with some chance in them"
+    },
+    {
+      "source": "sre-cascading-failures",
+      "for": "Under overload, tries that come on top keep the other side down; an early error is better than a late one"
+    },
+    {
+      "source": "sre-handling-overload",
+      "for": "If much of the other side is overloaded, let the error go up instead of trying again"
+    },
+    {
+      "source": "aws-lambda-async-errors",
+      "for": "Work nobody waits for: a queue, tries for up to six hours, and sometimes the same event twice"
+    },
+    {
+      "source": "tail-at-scale",
+      "for": "A second request once the first is slower than usual: a few per cent more load, much shorter worst waits, and only where the slowness isn’t in the request itself"
+    }
+  ]
+}

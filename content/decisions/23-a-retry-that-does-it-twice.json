@@ -127,6 +127,10 @@
       "why": "That one is about many steps that must fit together. Here it is one step that may come twice."
     },
     {
+      "decision": 24,
+      "why": "That one asks if we should try again, and how often. This one makes sure that a second try does no harm."
+    },
+    {
       "decision": 29,
       "why": "One worker at a time doesn’t stop a repeat: the same worker can do it twice."
     },

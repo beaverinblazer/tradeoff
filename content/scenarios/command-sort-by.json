@@ -1,0 +1,32 @@
+{
+  "id": "command-sort-by",
+  "card": "note",
+  "note": "text-that-turns-into-a-command",
+  "domain": "logistics",
+  "text": "In a program for freight, people choose by which column the page is sorted. The browser sends the name of the column, and it goes straight into the command. The database can take values apart from the command, but not names of columns. So the team refuses any name with a space in it.",
+  "choices": [
+    {
+      "id": "own-list",
+      "text": "What goes in should be a word of the program’s own, picked from a list"
+    },
+    {
+      "id": "no-spaces",
+      "text": "The program is safe now, since no command gets along without spaces"
+    },
+    {
+      "id": "as-a-value",
+      "text": "The column should be given to the database as a value, like everything else"
+    }
+  ],
+  "key": {
+    "answer": "own-list",
+    "why": "As a value it doesn’t work, the text says so. And whoever forbids one character bets that nobody finds a way without it. There are eleven columns, or thirty. So the program compares what it got with its own list and puts in its own word. What the browser sent never gets into the command.",
+    "runs": ["own-list", "own-list", "own-list"],
+    "sources": [
+      {
+        "source": "owasp-sql-injection",
+        "for": "Hand over text as a value, apart from the command; names of columns come from a list of your own"
+      }
+    ]
+  }
+}

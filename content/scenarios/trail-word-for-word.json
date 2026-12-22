@@ -1,0 +1,32 @@
+{
+  "id": "trail-word-for-word",
+  "card": "note",
+  "note": "who-did-what",
+  "domain": "public",
+  "text": "To find mistakes faster, a town’s program writes every form that people send into its log, word for word. Nobody can change the log, and it is kept for ten years. Thirty people can read it. People also sign in with a form.",
+  "choices": [
+    {
+      "id": "thirty-readers",
+      "text": "The passwords of the citizens are open to all thirty"
+    },
+    {
+      "id": "cannot-change",
+      "text": "The passwords are safe from the people who read the log, since nobody can change it"
+    },
+    {
+      "id": "hashed-anyway",
+      "text": "The passwords are in the log only as hashes, just as they are in the database"
+    }
+  ],
+  "key": {
+    "answer": "thirty-readers",
+    "why": "What people type is only hashed later, just before it is compared. The form still has the password itself, and the log takes the form word for word. That the log can’t be changed makes it worse, for now nobody can take the passwords out. So decide field by field what goes in.",
+    "runs": ["thirty-readers", "thirty-readers", "thirty-readers"],
+    "sources": [
+      {
+        "source": "owasp-logging",
+        "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+      }
+    ]
+  }
+}

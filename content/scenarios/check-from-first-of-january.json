@@ -1,0 +1,43 @@
+{
+  "id": "check-from-first-of-january",
+  "card": "fork",
+  "decision": 44,
+  "domain": "public",
+  "text": "From 1 January, a law says anew which clerk may see which tax data. The rule is the same in all eleven services of the tax office, which belong to four teams. With the last such law, each team read the text in its own way. In three services, clerks saw more than they may, and the office had to write to 6,000 citizens. The services answer 30,000 requests a second, and none may take longer. “One place for the rules would be nice,” says one of the teams, “but then eleven services wait for a twelfth, and if it stops, so do we.”",
+  "reasons": [
+    {
+      "id": "read-once",
+      "text": "The law has to be read once and not four times, and nobody has to call another machine for that"
+    },
+    {
+      "id": "no-twelfth-service",
+      "text": "With 30,000 requests a second, a common place would be too slow and would stop everybody"
+    },
+    {
+      "id": "tests-for-each",
+      "text": "The mistake was that nobody checked, so each of the four teams needs tests for its own version"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "The team’s worry is about one way of building it. Rules can be written in one place and still be worked out beside each service: every service gets the same file and reads it itself. Then the four teams agree once on what the law means, a request doesn’t wait for anybody, and if the place with the file is down, the last one still holds. Tests in four teams sound careful, but each team would test what it has read into the text.",
+    "cost": "All eleven services now have to work with the same rules, and somebody must see that each has the newest file.",
+    "whatFlips": "If the eleven services had eleven different rules that change at different times, each should keep its own.",
+    "reason": "read-once",
+    "decidedBy": [
+      "The rule is the same in all eleven services",
+      "each team read the text in its own way"
+    ],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "owasp-authorization-patterns",
+        "for": "Shared rules owned in one place need no single running service; with no valid answer the check must refuse"
+      },
+      {
+        "source": "zanzibar",
+        "for": "A shared permission service is on the way of every request, so it must answer fast and stay up; without its answer, services must refuse"
+      }
+    ]
+  }
+}

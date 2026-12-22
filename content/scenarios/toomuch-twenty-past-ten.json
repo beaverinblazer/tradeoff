@@ -1,0 +1,37 @@
+{
+  "id": "toomuch-twenty-past-ten",
+  "card": "price",
+  "decision": 27,
+  "domain": "platform",
+  "text": "A platform runs programmers’ tests for them. In the morning far more tests come in than it can run, so they wait their turn, and by two o’clock it has caught up. At nine Ana changed one line and began on something else. At twenty past ten a red light came on: a comma was missing. By then two colleagues had already copied the line.",
+  "option": "A",
+  "choices": [
+    {
+      "id": "every-test-run",
+      "text": "That in the end every test has been run"
+    },
+    {
+      "id": "as-thorough",
+      "text": "That the tests are as thorough as in the afternoon"
+    },
+    {
+      "id": "fresh-mistake",
+      "text": "That people hear of a mistake while it is still a small one"
+    },
+    {
+      "id": "equal-turns",
+      "text": "That everybody gets their turn"
+    }
+  ],
+  "key": {
+    "answer": "fresh-mistake",
+    "why": "Every test was run, thoroughly and in its turn: a queue keeps all of that. What it takes away is time, and here that isn’t only waiting. A missing comma at one minute past nine is nothing. At twenty past ten it is in three places, and Ana has to find her way back into it. Work that is “not urgent” is often only work of which nobody has counted what the delay costs.",
+    "runs": ["fresh-mistake", "fresh-mistake", "fresh-mistake"],
+    "sources": [
+      {
+        "source": "azure-load-leveling",
+        "for": "A queue evens out a short rush, and grows without end if more comes in than is done"
+      }
+    ]
+  }
+}

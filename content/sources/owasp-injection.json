@@ -1,0 +1,7 @@
+{
+  "id": "owasp-injection",
+  "title": "OWASP: Injection Prevention Cheat Sheet",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

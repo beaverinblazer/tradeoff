@@ -1,0 +1,53 @@
+{
+  "id": "eight-seconds-at-noon",
+  "unit": 7,
+  "place": 7,
+  "title": "Eight seconds at noon",
+  "story": "12:00. Every machine that we have is running, and more can’t be had before one o’clock. The service that picks dishes for each person needs eight seconds for each page. After four, people leave.\n\nIn last month’s trial, 31 people in 100 ordered when they saw dishes picked for them. When they saw the ten best sellers of their city, it was 31 as well. When they saw an empty space, it was 24.\n\n“So we know what people want,” says Marek. “Pizza.”",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we do for the next hour?",
+    "choices": [
+      {
+        "id": "wait-in-line",
+        "text": "Let people wait in line until it is their turn"
+      },
+      {
+        "id": "best-sellers",
+        "text": "Show everybody the best sellers of their city"
+      },
+      {
+        "id": "half-turned-away",
+        "text": "Pick dishes for half of the people and show the others none"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "order-as-much",
+        "text": "They cost almost nothing to make, and people order just as much"
+      },
+      {
+        "id": "their-own",
+        "text": "Each one gets dishes picked for them, only a little later"
+      },
+      {
+        "id": "half-in-time",
+        "text": "With half the work, the other half is done in time"
+      }
+    ],
+    "key": {
+      "answer": "best-sellers",
+      "reason": "order-as-much",
+      "why": "One list for a whole city is worked out once and shown to everybody. The machines have time again, and of 100 people 31 order, as always. If we picked for half and showed the others nothing, it would be between 27 and 28. And a line for people who leave after four seconds is a line of people who have left. The nice service rests until one o’clock. Afterwards somebody may ask why we need it at noon at all.",
+      "runs": ["best-sellers", "best-sellers", "best-sellers"]
+    }
+  },
+  "ladder": {
+    "decision": 27,
+    "steps": [1, 2, 3, 4]
+  }
+}

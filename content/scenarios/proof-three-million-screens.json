@@ -1,0 +1,44 @@
+{
+  "id": "proof-three-million-screens",
+  "card": "fork",
+  "decision": 92,
+  "domain": "video",
+  "text": "On a video site, people sign in on their television about once a year, and typing a password with the remote control takes them four minutes. In the evening three million screens are on, and each sends a request every ten seconds. They go to 25 services. The store that knows who is signed in can answer 20,000 questions a second. When an account is stolen, the owner calls, and support closes it. The film companies’ contract says: ten minutes later, nothing may play on it any more.",
+  "reasons": [
+    {
+      "id": "look-now-and-then",
+      "text": "It is enough to look at the list every few minutes, and nobody has to type for that"
+    },
+    {
+      "id": "only-the-list-knows",
+      "text": "Only the list knows which accounts are closed, so each request has to ask it"
+    },
+    {
+      "id": "nobody-types",
+      "text": "Nobody will type a password again, so the proof has to be good for a very long time"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Do the sums. Three million screens with a request every ten seconds are 300,000 a second, fifteen times what the store can take. If each screen comes only every five minutes, it is 10,000 a second, and that fits. So the screen gets a proof for eight minutes and fetches the next one after five. A closed account gets no new one, and after eight minutes at the latest nothing plays. A proof for a year would spare people the remote control too, but it would break the contract by about a year.",
+    "cost": "10,000 renewals a second, and in the evening that store may not be gone for more than three minutes.",
+    "whatFlips": "If the contract asked for the very next request, the store would have to grow to fifteen times its size.",
+    "reason": "look-now-and-then",
+    "decidedBy": [
+      "each sends a request every ten seconds",
+      "can answer 20,000 questions a second",
+      "ten minutes later, nothing may play"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "rfc-9700",
+        "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "strangers-code-two-at-night",
+  "card": "note",
+  "note": "code-we-did-not-write",
+  "domain": "video",
+  "text": "Strangers took over a library on Tuesday at 23:00. On Wednesday at 7:00 their version was withdrawn. A video company builds its program every night at two, always with the newest version of everything. It is Wednesday, 10:00, and on the library’s page there is only the good version again.",
+  "choices": [
+    {
+      "id": "running-since-two",
+      "text": "The bad version has been running there since the night"
+    },
+    {
+      "id": "withdrawn-in-time",
+      "text": "The bad version was withdrawn before anybody at the company came to work"
+    },
+    {
+      "id": "next-build",
+      "text": "The bad version would come in with the next build, so that one has to be stopped"
+    }
+  ],
+  "key": {
+    "answer": "running-since-two",
+    "why": "The build at two fell right into the eight hours. Withdrawing a version takes it from the page, not from the programs that already have it. The next build would even put it right. But until then a stranger’s code is running, and what it has seen since two o’clock is another question. With fixed versions, that night would have passed them by.",
+    "runs": ["running-since-two", "running-since-two", "running-since-two"],
+    "sources": [
+      {
+        "source": "slsa-threats",
+        "for": "Where a stranger’s code can get into what we build, dependencies among them"
+      },
+      {
+        "source": "owasp-supply-chain",
+        "for": "A list of all that is in there, fixed versions, and watching for known holes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "strangers-code-not-us",
+  "card": "note",
+  "note": "code-we-did-not-write",
+  "domain": "platform",
+  "text": "At nine it is in the news: a small library that works out time zones has been taken over. A team opens the file in which it notes the libraries it uses. There are eighteen, and none is for time zones. “Not us,” it writes to everybody at five past nine.",
+  "choices": [
+    {
+      "id": "brought-along",
+      "text": "Nobody knows that yet, for one of the eighteen may have brought it along"
+    },
+    {
+      "id": "file-is-complete",
+      "text": "That is right, since each library has to be in the file before it can be used"
+    },
+    {
+      "id": "since-when",
+      "text": "That is right, if nobody has added a library since yesterday"
+    }
+  ],
+  "key": {
+    "answer": "brought-along",
+    "why": "In the file there is only what the team chose itself. Each of the eighteen has libraries of its own, and these have some too. What is really in the program is known by the build that put it together. If it writes a list each time, the answer takes five minutes and is true.",
+    "runs": ["brought-along", "brought-along", "brought-along"],
+    "sources": [
+      {
+        "source": "owasp-supply-chain",
+        "for": "A list of all that is in there, fixed versions, and watching for known holes"
+      },
+      {
+        "source": "slsa-threats",
+        "for": "Where a stranger’s code can get into what we build, dependencies among them"
+      }
+    ]
+  }
+}

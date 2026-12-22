@@ -1,0 +1,20 @@
+{
+  "id": "reach-one-copy-first",
+  "card": "shift",
+  "decision": 48,
+  "domain": "payments",
+  "text": "A payment company runs six complete systems, and each serves a sixth of the shops. New versions go to all six in the same night. In autumn a new version was bad, and in the morning all six stood still.",
+  "option": "C",
+  "newFact": "From now on one system gets each new version first, and the other five get it two days later.",
+  "key": {
+    "answer": "much-more",
+    "why": "The six systems protected against broken machines and against a shop that goes mad, but not against a mistake that arrives in all six at once. And most failures come with a change. Now such a mistake reaches a sixth of the shops, and five sixths never see it. So the six systems at last do what they were dear enough for.",
+    "runs": ["much-more", "much-more", "more"],
+    "sources": [
+      {
+        "source": "aws-cells",
+        "for": "Complete copies for a part of the customers keep a fault or a bad release from reaching the others"
+      }
+    ]
+  }
+}

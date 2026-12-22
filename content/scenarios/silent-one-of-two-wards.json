@@ -1,0 +1,36 @@
+{
+  "id": "silent-one-of-two-wards",
+  "card": "note",
+  "note": "why-silence-tells-so-little",
+  "domain": "clinics",
+  "text": "A laboratory’s program sends a result to two wards. The computer of ward 3 answers in a few milliseconds: “I take no connections.” The one of ward 5 takes the connection and the result, and then nothing more comes, for ten seconds.",
+  "choices": [
+    {
+      "id": "only-ward-five",
+      "text": "Only of ward 5 is it unclear whether the result has got there"
+    },
+    {
+      "id": "both-unclear",
+      "text": "Of both wards it is unclear, because neither has confirmed the result"
+    },
+    {
+      "id": "neither-has-it",
+      "text": "Neither ward has the result, so it has to be sent to both again"
+    }
+  ],
+  "key": {
+    "answer": "only-ward-five",
+    "why": "Whoever refuses the connection never got the result, so of ward 3 you know: it isn’t there, and sending it again is safe. Ward 5 may have stored it and been cut off a moment later. No answer is not the same as a no. A clear no is worth a lot.",
+    "runs": ["only-ward-five", "only-ward-five", "only-ward-five"],
+    "sources": [
+      {
+        "source": "aws-distributed-challenges",
+        "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+      },
+      {
+        "source": "stripe-low-level-errors",
+        "for": "After a lost connection, or an error on the other side, it isn’t clear whether the work was done"
+      }
+    ]
+  }
+}
