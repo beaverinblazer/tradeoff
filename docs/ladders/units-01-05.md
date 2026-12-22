@@ -38,7 +38,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A few thousand dishes, and in a test the database answers fast enough | **A** use what we run | Clumsier queries, and plainer ranking | PostgreSQL: full-text search (from 10); Choose Boring Technology |
+| 1 | Some ten thousand dishes, and in a test the database answers fast enough | **A** use what we run | Clumsier queries, and plainer ranking | PostgreSQL: full-text search (from 10); Choose Boring Technology |
 | 2 | A million dishes, and in a test the database is ten times too slow. A named team will look after what comes next | **B** add a new one beside it | A second system to learn, watch and repair for years | “One Size Fits All” |
 | 3 | The engine we added can't do what we need next. A newer one can, and it does everything the old one does. Two people have time for it until summer | **C** replace the old one | A move that must be finished; two systems until it is | [Software Engineering at Google, ch. 15](https://abseil.io/resources/swe-book/html/ch15.html); Choose Boring Technology |
 | 4 | The search in question is for our own staff: a small list, and in a test the main database is fast enough | ↩ **A** use what we run | A plainer search for staff | PostgreSQL: full-text search (from 10) |
@@ -52,7 +52,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Only our own staff use it, and they can wait a day | **A** no promise | Now and then a day without it | Google SRE book, ch. 3 |
 | 2 | Restaurants now use it every day. They notice when it is down, but two hours a quarter would not lose them | **B** a modest target | Someone on call, and slower releases once the error budget is spent | Google SRE book, ch. 3 |
 | 3 | Restaurants now take their orders on it: each minute down costs more than the engineering that would prevent it, and all it needs can match | **C** a very high target | The next step up may cost 100 times as much (2017), and change gets slower | Google SRE book, ch. 3 |
-| 4 | It can no longer work without a partner's system that promises 99.9% | ↩ **B** a modest target | Being honest about it: more spending on our side can't lift it | AWS: availability with dependencies |
+| 4 | It can no longer work without a partner's system that promises 99.9% | ↩ **B** a modest target | A number a little below the partner's: more spending on our side can't lift it | AWS: availability with dependencies |
 
 ## Unit 2: APIs
 

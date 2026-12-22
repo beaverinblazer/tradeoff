@@ -3,27 +3,27 @@
   "card": "messy",
   "decision": 2,
   "domain": "payments",
-  "text": "A payment firm with 60 engineers rents the system that carries messages between its programs. It costs €31,000 a month, much the same every month. A free program could do it on machines for €9,000. Three engineers know that program well, and six people take turns at night anyway. The move would take four of them five months. The same four are to build payments in three parts, which shops have been asking for since summer. In two years the rented system has stood still for eleven minutes.",
+  "text": "A payment firm with 60 engineers rents the system that carries messages between its programs. It costs €31,000 a month, much the same every month. A free program could do it on machines for €9,000. Three engineers know that program well, and six people take turns at night anyway. The move would take four of them five months. The same four would otherwise build payments in three parts, which about one shop in twenty has asked for. In two years the rented system has stood still for eleven minutes.",
   "constraints": [
     "€31,000 a month, much the same every month",
     "The move would take four of them five months",
-    "which shops have been asking for since summer",
+    "which about one shop in twenty has asked for",
     "stood still for eleven minutes"
   ],
   "key": {
-    "answer": "B",
-    "why": "The move would cost twenty months of work, about €130,000, and it saves €22,000 a month at most, so it earns itself back within a year. But the same four can build what shops have asked for since summer, and that brings customers. Messages between programs bring none, and eleven minutes in two years are hard to match.",
-    "cost": "€22,000 a month more than the machines would cost, for as long as it stays so.",
-    "whatFlips": "When nothing more important waits for the four, or the bill doubles.",
+    "answer": "C",
+    "why": "The load is even, the skills are there, and so are the nights. The move costs twenty months of work, about €130,000. The saving is €22,000 a month, less some care, so it is earned back within the year, and then it goes on. Payments in three parts would please one shop in twenty, and they can come after it.",
+    "cost": "Five months of four good people, and some shops that wait longer.",
+    "whatFlips": "If most shops asked for payments in three parts, or the bill were half as high.",
     "accepted": [
       {
-        "answer": "C",
-        "why": "The load is even, the skills are there, and so are the nights. The move is earned back within a year, and then the saving goes on. The four can begin when payments in three parts are done, or take turns.",
-        "cost": "Five months of four good people, and shops that wait longer or a saving that comes later.",
-        "whatFlips": "If the bill were half as high, or only one engineer knew the program."
+        "answer": "B",
+        "why": "Eleven minutes in two years are hard to match. What shops ask for can bring customers, and messages between programs bring none. So the four build what is asked for, and the bill is the price of their time.",
+        "cost": "€22,000 a month more than the machines would cost, for as long as it stays so.",
+        "whatFlips": "When nothing that customers ask for waits for the four, or the bill doubles."
       }
     ],
-    "runs": ["B", "B", "B"],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-kubernetes-edge",

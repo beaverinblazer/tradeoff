@@ -3,27 +3,27 @@
   "card": "messy",
   "decision": 79,
   "domain": "platform",
-  "text": "Two years ago the people who look after a company’s tools brought in a newer system for measuring all programs. 90 of 150 programs have moved to it. The other 60 are still on the old one, with 400 alarms, and for half of these nobody remembers the reason. Whoever began the move has left the company. Each of the two systems takes a day of care a week. To move a program with its alarms takes a day. The next large task begins in eleven weeks, and two people are free until then.",
+  "text": "Two years ago two colleagues brought in a newer system for measuring all programs. 35 of 150 programs have moved to it. Then both of them left. The newer one draws better curves. The old one does all that is asked of it, and its maker keeps it up to date. Each of the two takes a day of care a week. To move a program to the new one, with its alarms, takes a day. To move one back takes two hours, because its old alarms are still there. Two people are free for the next five weeks.",
   "constraints": [
-    "with 400 alarms, and for half of these nobody remembers the reason",
-    "Whoever began the move has left the company",
+    "35 of 150 programs have moved to it",
+    "Then both of them left",
     "takes a day of care a week",
-    "begins in eleven weeks"
+    "free for the next five weeks"
   ],
   "key": {
-    "answer": "C",
-    "why": "Sixty programs are sixty days of work. Two people have about 110 until the large task begins, so there is room for the alarms that nobody understands. After that one system is gone, and with it a day of care each week, for good. Half moved is the dearest state: you pay for both.",
-    "cost": "Most of two people’s free time before the large task, and some alarms that turn out to have had a reason.",
-    "whatFlips": "If only two weeks were free, or the new system couldn’t do what the sixty need.",
+    "answer": "A",
+    "why": "To finish the move takes 115 days, and two people have about 50. To go back takes 70 hours, or nine days. After that one system is gone, and with it a day of care each week, for good. The better curves are true. But nobody has said what they are missing without them.",
+    "cost": "The better curves, and the work on 35 programs, by two people who are no longer there to mind.",
+    "whatFlips": "If the old system’s maker stopped its repairs, or two people were free for three months.",
     "accepted": [
       {
         "answer": "B",
-        "why": "Both work, and a day a week is not much. The two people could begin the large task early, and programs could move when somebody works on them anyway.",
+        "why": "Both work, and a day a week is not much. Programs can move when somebody works on them anyway, so the better curves come by and by, and the two people can do something new.",
         "cost": "A day of care each week for as long as it lasts, and every new colleague learns two systems.",
-        "whatFlips": "If the old system needed a repair that nobody can do any more."
+        "whatFlips": "If nobody is named who will finish it: then “by and by” means never."
       }
     ],
-    "runs": ["C", "C", "C"],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "swe-book-deprecation",

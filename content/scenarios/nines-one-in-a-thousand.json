@@ -3,12 +3,12 @@
   "card": "price",
   "decision": 34,
   "domain": "payments",
-  "text": "A payment firm has gone from 99.9% to 99.99%. Each change is now tried on one payment in a thousand, then rests for a day, then goes to one in a hundred. This year the firm has lost six minutes in all.",
+  "text": "A payment firm has gone from 99.9% to 99.99%. This year it has lost six minutes in all, and no shop has called about it. In June a shop asks for a button that sends a receipt once more. To write it takes two hours.",
   "option": "C",
   "choices": [
     {
-      "id": "new-things-soon",
-      "text": "New functions that reach the shops soon"
+      "id": "same-evening",
+      "text": "A new button that is there the same evening"
     },
     {
       "id": "trust-of-shops",
@@ -24,9 +24,9 @@
     }
   ],
   "key": {
-    "answer": "new-things-soon",
-    "why": "Shops trust the firm more than before, and mistakes show up early, on one payment in a thousand. The price is time. What used to go out on the day it was ready now takes a week, and there are fewer hands for new things, because many look after the old ones.",
-    "runs": ["new-things-soon", "new-things-soon", "new-things-soon"],
+    "answer": "same-evening",
+    "why": "Two hours of work, and yet the shop waits. With such a target each change is first tried on one payment in a thousand, then on one in a hundred, with days between them. So mistakes are found while they are small, and the shops trust the firm more than before. The price is time, for the smallest button too.",
+    "runs": ["same-evening", "same-evening", "same-evening"],
     "sources": [
       {
         "source": "sre-embracing-risk",

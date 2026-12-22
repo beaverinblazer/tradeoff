@@ -3,24 +3,24 @@
   "card": "note",
   "note": "easy-to-run",
   "domain": "clinics",
-  "text": "Two designs for a clinic’s lab results are equally good on paper. One uses three clever tricks, and Vera, who thought of them, can explain them well. The other is plain, and a new colleague had it running again after ten minutes.",
+  "text": "For a year, two designs for a clinic’s lab results ran side by side. The clever one stopped twice, and each time it took five hours until Vera had come and found out why. The plain one stopped once a month, and whoever was on duty had it running again after ten minutes.",
   "choices": [
     {
       "id": "plain-one",
-      "text": "Take the plain one, because Vera won’t be there on every bad night"
+      "text": "Take the plain one: it stops more often, and is gone for less time"
     },
     {
       "id": "clever-one",
-      "text": "Take the clever one, as long as Vera writes down how the tricks work"
+      "text": "Take the clever one: it stops six times less often"
     },
     {
-      "id": "either-one",
-      "text": "Take either of them, since they are equally good"
+      "id": "vera-writes",
+      "text": "Take the clever one, and let Vera write down how it works"
     }
   ],
   "key": {
     "answer": "plain-one",
-    "why": "They are equal on paper, and nobody has to get up at night for paper. A trick has to be understood again by everybody who repairs it. What Vera writes down helps, but not as much as having nothing to explain.",
+    "why": "The clever one was gone for ten hours, the plain one for two. How often something stops is half of the sum. The other half is how long it takes until somebody has it running again, and that somebody is not always Vera. Notes help, but not as much as having nothing to explain.",
     "runs": ["plain-one", "plain-one", "plain-one"],
     "sources": [
       {

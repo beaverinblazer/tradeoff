@@ -128,7 +128,7 @@
   "sources": [
     {
       "source": "one-size-fits-all",
-      "for": "For some jobs a general database is far slower than an engine made for them: nearly ten times on one benchmark for streams, tested by people who sold the faster one"
+      "for": "For some jobs a general database is far slower than an engine made for them: nearly ten times on one benchmark for streams, and far more in a test by people who sold the faster one"
     },
     {
       "source": "azure-data-stores",

@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "look-at-slowest",
-    "why": "If one answer in fifty takes four seconds and no longer one, the average rises by 60 milliseconds, and any small gain elsewhere hides that. For these drivers it is the difference between waiting and giving up.",
+    "why": "If one answer in fifty takes four seconds where it used to take one, the average rises by 60 milliseconds, and any small gain elsewhere hides that. For these drivers it is the difference between waiting and giving up.",
     "runs": ["look-at-slowest", "look-at-slowest", "look-at-slowest"],
     "sources": [
       {

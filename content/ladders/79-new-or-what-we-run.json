@@ -3,7 +3,7 @@
   "setting": "The search over all menus. Today the main database does it, with its own search for words.",
   "steps": [
     {
-      "change": "There are a few thousand dishes, and in a test the database answered fast enough.",
+      "change": "There are some ten thousand dishes, and in a test the database answered fast enough.",
       "best": "A",
       "why": "It does the job, and you know how it behaves on a bad day. A search engine would order the dishes better. It would also have to be learned, watched and updated, by people who have other things to do.",
       "youPay": "Clumsier queries, and an order that is a little plainer."
@@ -34,7 +34,7 @@
     },
     {
       "source": "one-size-fits-all",
-      "for": "For some jobs a general database is far slower than an engine made for them: nearly ten times on one benchmark for streams, tested by people who sold the faster one"
+      "for": "For some jobs a general database is far slower than an engine made for them: nearly ten times on one benchmark for streams, and far more in a test by people who sold the faster one"
     },
     {
       "source": "swe-book-deprecation",

@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 2,
   "domain": "community",
-  "text": "An app teaches folk dances. Members can slow a video down to a third of its speed, and the fiddle still sounds like a fiddle. In a survey, seven in ten said that they pay because of this. Two of the app’s eight engineers do little else. Now a firm offers its video player for €900 a month. It runs on every phone, and the firm looks after it. Slowed down, its fiddles sound like a cow. So do those of the free players.",
+  "text": "An app teaches folk dances. Members can slow a video down to a third of its speed, and the fiddle still sounds like a fiddle. When this was broken for two weeks in March, five times as many members left as in other months. Two of the app’s eight engineers do little else. For a year, members have been asking for a calendar of dances, and nobody has time for it. Now a firm offers its video player for €900 a month. It runs on every phone, and the firm looks after it. Slowed down, its fiddles sound like a cow. So do those of the free players.",
   "reasons": [
     {
       "id": "why-they-pay",
-      "text": "Members pay for exactly this, and no other player can do it"
+      "text": "Members leave without it, and no other player has it"
     },
     {
       "id": "cheaper-player",
@@ -20,12 +20,12 @@
   ],
   "key": {
     "answer": "A",
-    "why": "Two engineers cost perhaps fifteen times as much as the player that is for sale. But that player leaves out the one thing for which seven in ten members pay. The firm may indeed raise its price one day. So may every firm, and that alone would be no reason to do without it.",
-    "cost": "Two of eight engineers for as long as the app lives, and work with every new phone.",
-    "whatFlips": "A player for sale in which the fiddle stays a fiddle. Then the two could make something new.",
+    "why": "Two engineers cost perhaps fifteen times as much as the player that is for sale, and with them there could be a calendar. But March has shown what members do when the fiddle is gone, and that player has no fiddle. The firm may indeed raise its price one day. So may every firm, and that alone would be no reason to do without it.",
+    "cost": "Two of eight engineers for as long as the app lives, and a calendar that has to wait.",
+    "whatFlips": "A player for sale in which the fiddle stays a fiddle. Then the two could make the calendar.",
     "reason": "why-they-pay",
     "decidedBy": [
-      "seven in ten said that they pay because of this",
+      "five times as many members left as in other months",
       "So do those of the free players"
     ],
     "runs": ["A", "A", "A"],

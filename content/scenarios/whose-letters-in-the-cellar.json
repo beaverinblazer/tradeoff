@@ -3,30 +3,30 @@
   "card": "price",
   "decision": 2,
   "domain": "clinics",
-  "text": "A group of clinics used to rent the program that writes to patients before a visit. Since May it has a free one on a server in the cellar. The bill has fallen from €1,900 a month to €300.",
-  "option": "C",
+  "text": "Since May a group of clinics no longer runs the program that writes to its patients. A firm does it, for 2 cents a letter, about €600 a month. The server in the cellar is off, and Ilse, who looked after it, sleeps on Sundays. From autumn the group wants to write to each patient four times and not once.",
+  "option": "B",
   "choices": [
     {
-      "id": "someone-else-up",
-      "text": "Someone else who gets up when it stops"
+      "id": "bill-stays",
+      "text": "A bill that stays the same when there are more letters"
     },
     {
-      "id": "change-the-look",
-      "text": "The freedom to change how the letters look"
+      "id": "someone-gets-up",
+      "text": "Someone who gets up when it stops"
     },
     {
-      "id": "bill-is-even",
-      "text": "A bill that is about the same from month to month"
+      "id": "run-it-again",
+      "text": "The chance to run it themselves again one day"
     },
     {
-      "id": "sell-machine",
-      "text": "The chance to go back to renting one day"
+      "id": "on-a-sunday",
+      "text": "Letters that also go out on a Sunday"
     }
   ],
   "key": {
-    "answer": "someone-else-up",
-    "why": "The clinics can still change the letters, more than before. The bill is still even, and they can go back. But the €1,600 also bought them a firm that repaired it on a Sunday, made the backups and did the updates. Now that is somebody in the clinics, or nobody.",
-    "runs": ["someone-else-up", "someone-else-up", "someone-else-up"],
+    "answer": "bill-stays",
+    "why": "Now somebody else gets up when it stops, letters go out on Sundays as before, and the server can be switched on again. But the server cost the same for one letter as for a thousand. The firm counts them: four letters to each patient are €2,400 a month.",
+    "runs": ["bill-stays", "bill-stays", "bill-stays"],
     "sources": [
       {
         "source": "azure-managed-services",

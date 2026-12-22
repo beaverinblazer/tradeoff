@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 34,
   "domain": "energy",
-  "text": "A company steers 50,000 batteries in people’s cellars and sells their power to the grid. For each minute in which it can’t steer them it pays €4,000. At present that is about 40 minutes a month. If everything were doubled, it would be about four, for €60,000 a month. The weather data and the line to the grid come from two firms each. New functions would then go live every second week and no longer every day. The people who sell the batteries are against it.",
+  "text": "A company steers 50,000 batteries in people’s cellars and sells their power to the grid. For each minute in which it can’t steer them it pays €4,000. At present that is about 40 minutes a month. If everything were doubled, it would be about four, for €60,000 a month. The weather data and the line to the grid come from two firms each. New functions would then go live every second week and no longer every day. The people who sell the batteries say that this would cost them €50,000 a month.",
   "reasons": [
     {
       "id": "minutes-are-dear",
-      "text": "The minutes that are saved cost more than twice as much as the plan"
+      "text": "The minutes saved are worth more than the plan and the lost sales"
     },
     {
       "id": "others-fail-too",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "C",
-    "why": "36 minutes less at €4,000 are €144,000 a month, for €60,000. The firms it depends on do fail, but there are two of each, so one can stand in for the other. That sales would like new functions every day is true, and nobody has said what they earn.",
-    "cost": "€60,000 a month, and new functions that come every second week.",
-    "whatFlips": "If a minute cost €1,000, the plan would cost nearly twice what it saves.",
+    "why": "36 minutes less at €4,000 are €144,000 a month. The plan costs €60,000 and the sales €50,000, so €110,000 in all. That is close enough to be worth adding up. The firms it depends on do fail, but there are two of each, so one can stand in for the other. New functions every day do bring in money, only less than the minutes.",
+    "cost": "€110,000 a month: the plan, and what the slower pace costs in sales.",
+    "whatFlips": "If a minute cost €3,000: then the plan would save €108,000, and no longer pay for itself.",
     "reason": "minutes-are-dear",
-    "decidedBy": ["it pays €4,000", "for €60,000 a month"],
+    "decidedBy": ["it pays €4,000", "for €60,000 a month", "cost them €50,000 a month"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

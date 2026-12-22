@@ -3,25 +3,25 @@
   "card": "note",
   "note": "a-fault-is-not-a-failure",
   "domain": "energy",
-  "text": "On Tuesday one of the two computers that steer the chargers in a city died. The other took over, and no driver noticed. On Friday the team is still proud of that, and the dead one still lies there.",
+  "text": "Three computers steer the 900 chargers of a city, and each can steer 500. On Tuesday one died, and no driver noticed. “We still have one to spare,” says the team on Friday.",
   "choices": [
     {
-      "id": "next-one-hurts",
-      "text": "The next fault will be a failure, so the dead computer comes first now"
+      "id": "four-hundred-stop",
+      "text": "If another one dies, 400 chargers stand still"
     },
     {
-      "id": "proved-enough",
-      "text": "One computer has turned out to be enough, so the second can stay off"
+      "id": "one-more-may-die",
+      "text": "One more may die before any driver notices"
     },
     {
       "id": "report-failure",
-      "text": "It was a failure, even if no driver noticed, and the drivers should be told"
+      "text": "It was a failure, and drivers should be told of it"
     }
   ],
   "key": {
-    "answer": "next-one-hurts",
-    "why": "It was a fault, and the design did its work. But that work can be done only once. Until the second computer is back, there is nothing between the next fault and the drivers.",
-    "runs": ["next-one-hurts", "next-one-hurts", "next-one-hurts"],
+    "answer": "four-hundred-stop",
+    "why": "Two computers can steer 1,000 chargers, so on Tuesday the design did its work: a fault, and no failure. One alone can steer 500. The one to spare is the one that died, and until it is back, the next fault reaches the drivers.",
+    "runs": ["four-hundred-stop", "four-hundred-stop", "four-hundred-stop"],
     "sources": [
       {
         "source": "internet-service-failures",

@@ -70,8 +70,8 @@
     },
     {
       "id": "search-box",
-      "label": "Search box",
-      "kind": "client",
+      "label": "Search",
+      "kind": "service",
       "column": 2,
       "row": 1,
       "from": 6,
