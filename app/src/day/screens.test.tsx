@@ -416,8 +416,11 @@ describe('the first day', () => {
     vi.setSystemTime(on(31));
     await open('#/today', only);
     await act(() => store.record(recordAnswer(log, messy, on(31))));
-    const reviews = [...document.querySelectorAll('.parts li')].map((one) => one.textContent);
-    expect(reviews[0]).toBe('Reviews1 once more, about 1 minute');
+    await waitFor(() => {
+      expect(document.querySelector('.parts li')?.textContent).toBe(
+        'Reviews1 once more, about 1 minute',
+      );
+    });
   });
 });
 
@@ -642,7 +645,9 @@ describe('the session of the month', () => {
         recordSession(emptyHistory(), 1, [], new Date(), { ...scoring, scores: [4, 4, 4, 4] }),
       ),
     );
-    expect(offer()).toBeNull();
+    await waitFor(() => {
+      expect(offer()).toBeNull();
+    });
     expect(document.querySelector('.parts')?.textContent).toContain(
       'AI session: FIXTURE: a boss fightDone',
     );

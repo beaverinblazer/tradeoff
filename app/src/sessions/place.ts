@@ -15,7 +15,7 @@ import {
 import { MONTHLY_PUT_OFF, whenPutOff } from './words.ts';
 
 export interface Place {
-  /** A mock review that Today offers again a week after it is put off. */
+  /** Put off today, it comes up again in a week. */
   comesBack: boolean;
   /** The session of the month, which Today offers. */
   isMonthly: boolean;
@@ -28,20 +28,27 @@ export const placeOf = (
   history: History,
   today: LocalDay,
   putOff: PutOff,
-): Place => ({
-  comesBack:
-    lastMockReview(deck, history)?.number === number &&
-    !isMockReviewOver(deck, history, addDays(today, PUT_OFF_DAYS)),
-  isMonthly: monthlySession(deck, history, today, putOff)?.number === number,
-  isAfterCourse: courseEnd(deck, episodesDone(history)) !== undefined,
-});
+): Place => {
+  const end = courseEnd(deck, episodesDone(history));
+  const isMock = deck.sessions.some((one) => one.number === number && one.isExtra);
+  return {
+    comesBack: isMock
+      ? lastMockReview(deck, history)?.number === number &&
+        !isMockReviewOver(deck, history, addDays(today, PUT_OFF_DAYS))
+      : end === undefined || today <= end,
+    isMonthly: monthlySession(deck, history, today, putOff)?.number === number,
+    isAfterCourse: end !== undefined,
+  };
+};
 
 export function putOffWords(session: Session, place: Place): string {
   if (session.kind === 'mock-review') {
     return `Your day goes on without it. ${whenPutOff(session, place.comesBack)}`;
   }
   if (place.isMonthly) return `Your day goes on without it. ${MONTHLY_PUT_OFF}`;
-  return place.isAfterCourse
-    ? 'Put it off and go on with your day. It stays in the list of AI sessions, and once a month Today offers one of them.'
-    : 'Put it off and go on with the next episode. It stays in the list of AI sessions, and comes up again in a week.';
+  const goOn = place.isAfterCourse ? 'your day' : 'the next episode';
+  const then = place.comesBack
+    ? 'comes up again in a week'
+    : 'once a month Today offers one of them';
+  return `Put it off and go on with ${goOn}. It stays in the list of AI sessions, and ${then}.`;
 }

@@ -52,10 +52,11 @@ const cameAt = ({ needs }: PlannedSession, done: Done): string =>
  * The course may have grown since the learner was at a session's place. Then a decision it is about
  * can still be ahead: it waits for that. Or it is late: episodes were done after its own, which can't
  * be while a session waits and is not put off. Late ones could be many, so each comes only after a
- * week without any session.
+ * week without any session. One put off is in time when it comes up again, as was announced; a week
+ * after that it is late as well, or a course that grows would bring back all of them at once.
  *
- * After the course only the last episode's own session still comes this way, until it is put off: any
- * other is left to the session of the month.
+ * After the course only the last episode's own session still comes this way, and once more what was put
+ * off just before the end: any other, and what is put off from then on, is left to the session of the month.
  */
 export function nextSession(
   deck: Deck,
@@ -65,17 +66,20 @@ export function nextSession(
 ): PlannedSession | undefined {
   const done = episodesDone(history);
   const last = [...done.values()].reduce((latest, { at }) => (at > latest ? at : latest), '');
+  const end = courseEnd(deck, done);
+  // After the course as it was on its last day, for a learner who then stays away for a while.
+  const isAnnounced = (day: LocalDay | undefined) =>
+    day !== undefined && (end ?? today) < addDays(day, 2 * PUT_OFF_DAYS);
   const isLate = (one: PlannedSession) =>
-    putOff[one.number] === undefined && cameAt(one, done) < last;
+    !isAnnounced(putOff[one.number]) && cameAt(one, done) < last;
+  const isForTheMonth = ({ number }: PlannedSession) =>
+    end !== undefined && (putOff[number] ?? '') > end;
   const waiting = waitingSessions(deck, history).filter(
     ({ number, isExtra, needs }) =>
       !isExtra && needs.every((id) => done.has(id)) && !isPutOff(putOff[number], today),
   );
-  const isOver = courseEnd(deck, done) !== undefined;
-  const inTime = waiting.find(
-    (one) => !isLate(one) && !(isOver && putOff[one.number] !== undefined),
-  );
-  if (inTime || isOver) return inTime;
+  const inTime = waiting.find((one) => !isLate(one) && !isForTheMonth(one));
+  if (inTime || end !== undefined) return inTime;
   const isFull =
     history.sessions.some(({ day }) => today < addDays(day, PUT_OFF_DAYS)) ||
     Object.values(putOff).some((day) => isPutOff(day, today));
@@ -134,8 +138,8 @@ const shareOf = (one: SessionDone | undefined): number | undefined =>
 /**
  * Of the sessions done longest ago, a third of them all, and of those done worst, a third of those
  * with scores: the one whose decisions stand in the lowest boxes. One never done counts as done
- * longest ago. The one done last does not come twice running, and a mock review never comes again:
- * its problem is new only once.
+ * longest ago. Equal scores go by age too, or the same few would take turns. The one done last does not
+ * come twice running, and a mock review never comes again: its problem is new only once.
  */
 function sessionToRepeat(deck: Deck, history: History): PlannedSession | undefined {
   const had = sessionsOnce(history.sessions);
@@ -156,9 +160,14 @@ function sessionToRepeat(deck: Deck, history: History): PlannedSession | undefin
   const byAge = (a: One, b: One) => (a.at < b.at ? -1 : a.at > b.at ? 1 : 0);
   const byShare = (a: One, b: One) => (a.share ?? 0) - (b.share ?? 0);
   const aThird = (all: readonly One[], by: (a: One, b: One) => number) =>
-    [...all].sort((a, b) => by(a, b) || byBox(a, b)).slice(0, Math.ceil(all.length / 3));
+    [...all]
+      .sort((a, b) => by(a, b) || byAge(a, b) || byBox(a, b))
+      .slice(0, Math.ceil(all.length / 3));
 
-  const others = sessions.filter(({ session }) => session.number !== had.at(-1)?.session);
+  const doneLast = had.findLast((one) =>
+    sessions.some(({ session }) => session.number === one.session),
+  );
+  const others = sessions.filter(({ session }) => session.number !== doneLast?.session);
   const from = others.length > 0 ? others : sessions;
   const scored = from.filter(({ share }) => share !== undefined);
   return [...aThird(from, byAge), ...aThird(scored, byShare)].sort(

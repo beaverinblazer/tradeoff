@@ -394,6 +394,8 @@ describe('the session of the month, on its screen', () => {
     expect(page()).toContain(
       `13 of 16 points. On ${EARLIER} it was 5 of 12, in another version of this session`,
     );
+    // The new result is of the version on the screen, so what was wrong with its design may be told.
+    for (const flaw of FLAWS) expect(page()).toContain(flaw);
   });
 
   it('done before there were scores, it promises none and shows none', async () => {
@@ -433,6 +435,15 @@ describe('the session of the month, on its screen', () => {
     await session(5, { ...log, sessions: log.sessions.filter((one) => one.session !== 5) });
     expect(page()).toContain('once a month Today offers one of them');
     expect(page()).not.toContain('next episode');
+  });
+
+  it('put off on the day of the last episode, it is said to come up again in a week', async () => {
+    const today = ALL.reduce((all, id) => recordEpisode(all, id, NOW), emptyHistory());
+    await session(5, today);
+    expect(page()).toContain(
+      'go on with your day. It stays in the list of AI sessions, and comes up',
+    );
+    expect(page()).not.toMatch(/next episode|once a month/);
   });
 
   it('the list says that Today offers one a month, and no more that the story brings one', async () => {

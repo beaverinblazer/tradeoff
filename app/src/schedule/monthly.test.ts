@@ -139,6 +139,26 @@ describe('which session it is', () => {
     expect(one.on(day(70)).plan.monthly).toBe(1);
   });
 
+  it('with equal scores goes by age, so that the two on the weakest decisions do not take turns', () => {
+    const strong = Object.fromEntries(range(12).map((n) => [n, n === 5 || n === 9 ? 1 : 3]));
+    const same = Object.fromEntries(range(12).map((n) => [n, 3]));
+    const one = did(finished(courseOf(12), strong), same, range(12));
+    const came = range(12).map((month) => {
+      const { monthly } = one.on(day(70 + month * MONTH_DAYS)).plan;
+      if (monthly !== undefined) one.didSession(monthly, [3]);
+      return monthly;
+    });
+    expect(came).toContain(5);
+    expect(came).toContain(9);
+    for (const from of range(7)) expect(new Set(came.slice(from - 1, from + 5)).size).toBe(6);
+  });
+
+  it('is not the same one twice running when a mock review was done in between', () => {
+    const mock = session(9, 'e1', 'mock-review');
+    const one = did(finished(courseOf(2, 2, [mock]), { 1: 3 }), { 1: 4, 2: 0, 9: 4 }, [1, 2, 9]);
+    expect(one.on(day(70)).plan.monthly).toBe(1);
+  });
+
   it('counts one never done as done longest ago', () => {
     const one = finished(courseOf(4)).putsOff(4);
     did(one, { 1: 4, 2: 4, 4: 4 }, [1, 2, 4]);
@@ -177,6 +197,22 @@ describe('after the course nothing else comes more often', () => {
       });
     }
     expect(one.on(day(MONTH_DAYS)).plan).toMatchObject({ session: undefined, monthly: 1 });
+  });
+
+  it('one put off on the last day comes up again in a week, as was announced, and then only by the month', () => {
+    const one = new Learner(courseOf(3), DAY).does('e1', 'e2').didSession(1).on(day(1));
+    expect(one.plan.session).toBe(2);
+    one.putsOff(2).does('e3').on(day(2)).doesSession();
+    const back = 1 + PUT_OFF_DAYS;
+    expect(one.on(day(back - 1)).plan.session).toBeUndefined();
+    expect(one.on(day(back)).plan.session).toBe(2);
+    // It waits for a learner who stays away, and comes once.
+    expect(one.on(day(back + 60)).plan.session).toBe(2);
+    one.putsOff(2);
+    for (let n = 1; n <= MONTH_DAYS; n++) {
+      expect(one.on(day(back + 60 + n)).plan.session, `day ${n}`).toBeUndefined();
+    }
+    expect(one.plan.monthly).toBeDefined();
   });
 
   it('a mock review is offered for a month, and then leaves its place to the session of the month', () => {

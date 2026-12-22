@@ -191,6 +191,28 @@ describe('an AI session that joined the course late', () => {
     expect(waitingSessions(larger, one.history)).toHaveLength(7);
   });
 
+  it('after a finished course, those put off before come one a week, not all before the first new episode', () => {
+    const sixth = deckWith({ episodes: episodes.slice(0, 6), sessions: late.slice(0, 6) });
+    const one = new Learner(sixth, DAY).does(...names.slice(0, 6)).on(day(1));
+    for (let number = 1; number <= 6; number++) one.putsOff(number);
+    const after = grown(one.on(day(61)), deckWith({ episodes, sessions: late.slice(0, 6) }));
+    const sessionDays: number[] = [];
+    for (let n = 61; n <= 80; n++) {
+      const { session: due, episode: next } = after.on(day(n)).plan;
+      if (due !== undefined) {
+        sessionDays.push(n);
+        after.putsOff(due);
+      }
+      if (next !== undefined) after.does(next);
+      else after.does(...[after.plan.episode].flatMap((id) => id ?? []));
+    }
+    expect(after.history.episodes).toHaveLength(6 + 20);
+    for (const [i, on] of sessionDays.entries()) {
+      expect(on - (sessionDays[i - 1] ?? 0)).toBeGreaterThanOrEqual(PUT_OFF_DAYS);
+    }
+    expect(sessionDays.length).toBeGreaterThan(1);
+  });
+
   it('gives way to one whose turn it is', () => {
     const deck = deckWith({ episodes, sessions: [...late, session(20, 'e13')] });
     const one = grown(behind().putsOff(1).does('e13'), deck).on(day(2));
