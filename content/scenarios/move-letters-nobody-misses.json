@@ -1,0 +1,40 @@
+{
+  "id": "move-letters-nobody-misses",
+  "card": "fork",
+  "decision": 39,
+  "domain": "clinics",
+  "text": "Each night a program goes through 60,000 patients of a group of clinics and decides who gets a letter: a vaccination, a check-up, nothing. It is eleven years old, and no one knows all its rules. Every month doctors look at fifty of its decisions, and they haven’t found a mistake in years. A new program is going to take over. Whoever wrongly gets no letter doesn’t know that one was due. Any town’s patients can be sent to either program. What a program decides goes into a list first, and in the morning somebody sends the list to the post.",
+  "reasons": [
+    {
+      "id": "old-list-is-right",
+      "text": "The old list shows where the new one is wrong, before a letter goes out"
+    },
+    {
+      "id": "one-small-town",
+      "text": "If one small town goes first, a mistake hits only a few people"
+    },
+    {
+      "id": "rules-first",
+      "text": "Before anything moves, all the rules of the old program must be written down"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "To begin with a small town sounds careful. But then somebody would have to notice the mistakes, and a patient who gets no letter doesn’t. The old program knows who should get one. So let both make their list each night, post the old one, and lay the two next to each other. Each name that is only on one of them is a rule that nobody remembered. That does no harm, because a list is not yet a letter.",
+    "cost": "Both run each night, and for some weeks somebody has to explain every name that differs.",
+    "whatFlips": "If the program sent its letters by itself while deciding, everybody would get two, and the second run would have to be kept from the post first.",
+    "reason": "old-list-is-right",
+    "decidedBy": ["they haven’t found a mistake in years", "doesn’t know that one was due"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Two versions get the same data, their results are compared, and a person goes through the differences"
+      },
+      {
+        "source": "github-move-fast",
+        "for": "Old and new run on the same requests, people get the old answer, and each difference is looked at"
+      }
+    ]
+  }
+}

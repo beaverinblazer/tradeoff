@@ -1,0 +1,43 @@
+{
+  "id": "shape-zone-and-tariff",
+  "card": "fork",
+  "decision": 15,
+  "domain": "energy",
+  "text": "Four people look after the program that reads electricity meters. It writes the readings into files, and only their second program reads them, to make the bills. What the fields are called they settle over coffee. The files are kept for seven years, since customers may object to a bill. In autumn a bill from three years ago had to be worked out again. In the old files a field was called “zone”, later “tariff”, and for some months there were both, with different numbers. None of the four had been there at the time.",
+  "reasons": [
+    {
+      "id": "outlives-the-talk",
+      "text": "The files live longer than anything that was settled over coffee"
+    },
+    {
+      "id": "both-ends",
+      "text": "One team has both ends, so it can settle everything among its people"
+    },
+    {
+      "id": "door-for-all",
+      "text": "Whatever comes in must be checked by something outside the team"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "It looks like the simplest case there is: one program writes, one reads, four people. But there is a third one at the table, the reader in three years, and that one can’t ask. If the form stands in the code and each build compares it with the earlier ones, “zone” can’t simply become “tariff”: the build says that old files could no longer be read. A checkpoint for everybody who writes would be too much, because only one program does.",
+    "cost": "Each change takes a little longer, and some have to be made in two steps.",
+    "whatFlips": "If the files were deleted once the bill is paid, coffee would be enough.",
+    "reason": "outlives-the-talk",
+    "decidedBy": [
+      "The files are kept for seven years",
+      "None of the four had been there at the time"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "buf-breaking",
+        "for": "A check in the build finds a change that old readers or stored messages can’t bear"
+      },
+      {
+        "source": "confluent-schema-evolution",
+        "for": "Which changes old and new programs can still read, and what to do about the others"
+      }
+    ]
+  }
+}

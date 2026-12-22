@@ -1,0 +1,37 @@
+{
+  "id": "parts-returned-and-not-paid",
+  "card": "price",
+  "decision": 14,
+  "domain": "events",
+  "text": "Since last year, a ticket seller’s program has been twelve services, each with its own data. At 19:58 a buyer gives two tickets back. The seats are on sale again at once. The money doesn’t come back, because the part for payments is just being restarted with a new version. At ten the buyer is on the phone. The clerk’s screen says “returned”, and the bank’s says nothing.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "all-or-nothing",
+      "text": "That two things happen together, or neither of them does"
+    },
+    {
+      "id": "restart-any-time",
+      "text": "That a team can bring out its part in the middle of the evening"
+    },
+    {
+      "id": "more-for-seats",
+      "text": "That the seats can have more machines on a Saturday than the letters"
+    },
+    {
+      "id": "sell-on",
+      "text": "That tickets are sold even while no money can be paid back"
+    }
+  ],
+  "key": {
+    "answer": "all-or-nothing",
+    "why": "In one program with one database, the seat and the money would have changed in the same step, or the return would have failed and the buyer would have tried again. Now each service has kept its own data right, and together they are wrong. The other three are what the cut was made for. To put it right takes a step that notices the missing payment and makes it later.",
+    "runs": ["all-or-nothing", "all-or-nothing", "all-or-nothing"],
+    "sources": [
+      {
+        "source": "azure-microservices",
+        "for": "Each service keeps its own data, so a change across several of them can’t be counted on to be one step"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "tell-nine-wrong-days",
+  "card": "fork",
+  "decision": 13,
+  "domain": "logistics",
+  "text": "In a large warehouse every pallet that moves is reported, 700 times a second. Three programs work with these reports: the stock, the screens at the gates and the bills. In May the program for the bills counted wrongly for nine days. The reports of those days had long been used up, and four clerks worked out the bills by hand. In July a fourth program came along, for the insurer. It needed the movements of the last ninety days and had to begin with none.",
+  "reasons": [
+    {
+      "id": "wanted-again",
+      "text": "Reports are needed again long after they were first used"
+    },
+    {
+      "id": "four-receivers",
+      "text": "Four programs want each report, and one sender can’t serve four"
+    },
+    {
+      "id": "none-may-fail",
+      "text": "A report that gets lost makes the stock wrong, so it must be saved with the movement"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Twice now somebody wanted old reports, and both times they were gone, because each was thrown away once it had been used. If they are kept for ninety days, the bills go back nine days and count again, and the insurer’s program starts at the beginning. Four receivers alone would be no reason: a queue can hand a copy to each of them. And that reports got lost, nobody has said.",
+    "cost": "Five billion reports to keep, and a system that is harder to run than a simple queue.",
+    "whatFlips": "If the bills could be corrected from the stock’s own records, and new programs were content to begin today, a queue would do.",
+    "reason": "wanted-again",
+    "decidedBy": ["had long been used up", "It needed the movements of the last ninety days"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "kafka-introduction",
+        "for": "Events are kept for a set time and can be read as often as needed"
+      },
+      {
+        "source": "kafka-design",
+        "for": "A reader can go back and read again, for example after a mistake has been repaired"
+      }
+    ]
+  }
+}

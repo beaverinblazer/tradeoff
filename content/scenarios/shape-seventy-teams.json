@@ -1,0 +1,24 @@
+{
+  "id": "shape-seventy-teams",
+  "card": "shift",
+  "decision": 15,
+  "domain": "platform",
+  "text": "In a large company, seventy teams send each other messages, and about half of them build their programs in a way of their own. Each new form of a message must first be allowed by a registry. It refuses what older readers couldn’t read. Three people look after it and take turns at night, for when it is down, no one can bring in a new form.",
+  "option": "C",
+  "newFact": "Since autumn all seventy teams have used the same build, and it can run any check before a release.",
+  "key": {
+    "answer": "less",
+    "why": "The registry was there because no build saw the changes of all the teams. Now one does. It can refuse the same things, earlier, and nobody has to get up at night for it. The registry still does some good: it keeps all the old forms in one place, and whoever writes from outside one day would have to pass it. But the best reason for it has gone.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "buf-breaking",
+        "for": "A check in the build finds a change that old readers or stored messages can’t bear"
+      },
+      {
+        "source": "confluent-when-registry",
+        "for": "A registry is for systems that are not brought out together; what breaks when nobody checks"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "parts-files-from-customers",
+  "card": "fork",
+  "decision": 14,
+  "domain": "assistant",
+  "text": "An assistant answers questions for 900 companies. They upload their own files for it, and one part of the program turns these into plain text. In October this part met a broken file three times. It took more and more memory until the program crashed, on all machines one after another, and for six minutes no company had an assistant. Two teams work on the program. The borders between its parts are strict, a tool checks them, and both teams release together every morning. They have looked after several programs before.",
+  "reasons": [
+    {
+      "id": "fall-alone",
+      "text": "When this part falls, it should fall alone"
+    },
+    {
+      "id": "two-teams",
+      "text": "Two teams should be able to release when each of them likes"
+    },
+    {
+      "id": "border-in-code",
+      "text": "Between the two parts there should be a border that a tool checks"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "A border in the code keeps programmers out, but not a crash. All parts of a program share one memory, and if one of them uses it up, all are gone. So this one part gets a process of its own on machines of its own, and a broken file costs nothing but a late file. The rest stays together: the teams are content with their common release, so there is no reason to cut any further.",
+    "cost": "One more program to run, and files can now be late or get stuck while everything else works.",
+    "whatFlips": "If a broken file could be recognised before it is opened, the part could stay where it is.",
+    "reason": "fall-alone",
+    "decidedBy": ["until the program crashed", "no company had an assistant"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      },
+      {
+        "source": "goodbye-microservices",
+        "for": "In one common service, a crash in one part takes down all the others"
+      }
+    ]
+  }
+}

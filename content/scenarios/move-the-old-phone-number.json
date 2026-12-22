@@ -1,0 +1,37 @@
+{
+  "id": "move-the-old-phone-number",
+  "card": "price",
+  "decision": 39,
+  "domain": "stays",
+  "text": "A site for holiday homes moves to a new system in pieces. Since May the pages of the hosts have been in the new one, while the bookings are still in the old one. In June a host types in a new phone number. In July a guest stands in front of a locked door in the rain and calls the number in the booking. It belongs to somebody in another town.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "one-place",
+      "text": "That each fact stands in one place and is right there"
+    },
+    {
+      "id": "back-for-a-piece",
+      "text": "That a piece which doesn’t work can go back to the old system"
+    },
+    {
+      "id": "no-single-day",
+      "text": "That there is no single day on which everything has to work"
+    },
+    {
+      "id": "something-early",
+      "text": "That hosts have their better pages now, and not in two years"
+    }
+  ],
+  "key": {
+    "answer": "one-place",
+    "why": "For as long as both systems live, some facts are in both: the host’s number, the address, the prices. Somebody must build what carries each change across, and look after it until the last piece has moved. The other three are why one moves in pieces. So make a list of what both sides need before each piece, and move first what few others read.",
+    "runs": ["one-place", "one-place", "one-place"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "While both live, both may need the same data, and it has to be kept in step"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "parts-two-million-walkers",
+  "card": "shift",
+  "decision": 14,
+  "domain": "community",
+  "text": "Seven people build an app in which walking clubs share their routes. It is one program, and what it can do changes every few weeks. They release it about ten times a week, all together. It runs on three equal machines, and each of them can answer any request. The database has room: in a test it carried three million users.",
+  "option": "A",
+  "newFact": "The app was on television. Now there are two million users instead of 40,000, and thirty machines are needed instead of three.",
+  "key": {
+    "answer": "same",
+    "why": "Two million sounds like another kind of company. But any machine can answer any request, so thirty copies of the program do what three did, and the database was tested for more. What speaks for separate services are teams that wait for each other, or a part that needs other machines than the rest. There are still seven people, and still ten releases a week. When twenty more are hired, ask again.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "modern-cloud-applications",
+        "for": "The costs of cutting an application into services: slower calls, borders that are hard to move, changes that no longer go out together"
+      },
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      }
+    ]
+  }
+}

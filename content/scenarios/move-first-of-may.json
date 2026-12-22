@@ -1,0 +1,57 @@
+{
+  "id": "move-first-of-may",
+  "card": "ask",
+  "decision": 39,
+  "domain": "documents",
+  "text": "“On the first of May we all go over to the new search,” writes a team, “and then the old one is switched off.” The search is used by 3,000 companies to find their documents. You have time for two questions.",
+  "questions": [
+    {
+      "id": "noon-first-day",
+      "text": "If it doesn’t work at noon, how do you get back, and how long does that take?",
+      "worth": 3,
+      "why": "With a way back of five minutes, the first of May is an ordinary day. Without one, it is a bet, and switching off the old search on the same day makes it so."
+    },
+    {
+      "id": "some-companies-first",
+      "text": "Can some companies get the new search before the others?",
+      "worth": 3,
+      "why": "If each company can be sent to either search, there is no need for a day on which all of them move, and ten friendly ones could begin next week."
+    },
+    {
+      "id": "what-is-better",
+      "text": "What can the new search do that the old one can’t?",
+      "worth": 1,
+      "why": "It is good to know if the whole thing is worth it. But that has been decided, and it says little about the way there."
+    },
+    {
+      "id": "who-knows",
+      "text": "Have all 3,000 companies been told the date?",
+      "worth": 1,
+      "why": "They should be. It makes a bad day more polite, and no better."
+    },
+    {
+      "id": "which-machines",
+      "text": "Which machines will the new search run on?",
+      "worth": 0,
+      "why": "That belongs to the design of the search and not to the move."
+    }
+  ],
+  "key": {
+    "why": "A date isn’t a plan. The first question looks for the way back, the second for a way without a big day. If both answers are good, the date hardly matters any more. If both are bad, it is the date that has to go.",
+    "runs": [
+      ["some-companies-first", "noon-first-day"],
+      ["some-companies-first", "noon-first-day"],
+      ["noon-first-day", "some-companies-first"]
+    ],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      },
+      {
+        "source": "tsb-2018",
+        "for": "What it costs when a new system fails on its first day"
+      }
+    ]
+  }
+}

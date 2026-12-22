@@ -1,0 +1,36 @@
+{
+  "id": "tell-nine-minutes",
+  "card": "fork",
+  "decision": 13,
+  "domain": "payments",
+  "text": "A till asks a payment company: may this card pay? The company’s main program asks its fraud program, which takes 80 milliseconds, and then the till says yes or no. On a yes, the shop hands over the goods. In March the fraud program was down for nine minutes, and in those nine minutes 4,000 shops couldn’t sell anything by card. “One of them breaks down, and both are gone,” says a colleague. “We must get them apart.”",
+  "reasons": [
+    {
+      "id": "goods-are-gone",
+      "text": "The shop gives its goods away on this answer, so nothing can go on without it"
+    },
+    {
+      "id": "one-takes-both",
+      "text": "A part that breaks down must never take another one with it"
+    },
+    {
+      "id": "too-short",
+      "text": "80 milliseconds are so short that nobody at the till notices them"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The colleague is right that the two hang together. But what would the till say if the question were only left somewhere for later? “We’ll let you know”, and the customer leaves with the coat. The answer is needed now, so somebody has to wait for it. What to do when no answer comes is a question of its own: the company could let small sums through without a check, for instance. That would have saved most of the nine minutes.",
+    "cost": "When the fraud program is down, the main program needs a rule for what to do without it.",
+    "whatFlips": "If the shop sent the goods only the next day, the check could be done in the evening, and nobody would have to wait for it.",
+    "reason": "goods-are-gone",
+    "decidedBy": ["On a yes, the shop hands over the goods"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "The sender waits for an answer it needs; otherwise messages keep one part’s breakdown from spreading"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "move-twenty-two-printers",
+  "card": "fork",
+  "decision": 39,
+  "domain": "logistics",
+  "text": "In a warehouse, 22 printers get their labels from a small program. Each of them knows one address and nothing else. A new program is ready and has worked for two weeks with a printer in the office. From Saturday evening until Monday morning the warehouse is closed. The old program could be back at its address within five minutes. “We have always moved things bit by bit,” says a colleague. “First the labels for small boxes, then those for pallets.” That would need something in front that looks at each label, a week’s work.",
+  "reasons": [
+    {
+      "id": "small-and-five-minutes",
+      "text": "It is small, and the way back is short"
+    },
+    {
+      "id": "less-at-stake",
+      "text": "If the small boxes go first, less can go wrong on the first day"
+    },
+    {
+      "id": "paper-does-no-harm",
+      "text": "A label can be printed twice, so both could print until they agree"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The colleague’s way is right for large systems. Here it would take a week to build something that is thrown away afterwards, to make a small risk a little smaller. On Sunday the new one gets the address, somebody prints ten labels of each kind, and if one is wrong on Monday, the old one is back in five minutes. To print every label twice for weeks would mean two rolls and somebody who looks at them, after a trial of two weeks that went well.",
+    "cost": "If it goes wrong, it goes wrong for all 22 printers at the same time, for some minutes.",
+    "whatFlips": "If the way back took half a day, one hall should go first.",
+    "reason": "small-and-five-minutes",
+    "decidedBy": ["a small program", "back at its address within five minutes"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      }
+    ]
+  }
+}

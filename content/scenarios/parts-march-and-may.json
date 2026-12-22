@@ -1,0 +1,40 @@
+{
+  "id": "parts-march-and-may",
+  "card": "fork",
+  "decision": 14,
+  "domain": "community",
+  "text": "Five people build an app for clubs. In March it had a part for meetings. In April this became two, trips and training, because clubs treat them quite differently. In May the trips went together with the payments. For some weeks a tool refused every change in which one part reached into another. It refused 22 of thirty, because the borders had moved again, and now it is switched off. A new colleague wants to cut the app into services. “Now, while it is small,” says the colleague. “In two years it will be ten times the work.”",
+  "reasons": [
+    {
+      "id": "still-moving",
+      "text": "Where one part ends and the next begins is different every month"
+    },
+    {
+      "id": "cheap-today",
+      "text": "To cut it up is as cheap today as it will ever be"
+    },
+    {
+      "id": "hardly-used",
+      "text": "The app is small and hardly used, so one machine is enough for it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The colleague is right that a cut gets dearer with time. But a cut in the wrong place is dearer still, and here every cut would have been wrong a month later. 22 of 30 changes went across the parts. Inside one program such a change is one piece of work; between services it would be several, in the right order. The tool had the same trouble on a smaller scale: it guarded borders that were gone a month later. Take it out again when the parts have kept their shape for a while.",
+    "cost": "The parts grow into each other, and somebody has to tidy up now and then.",
+    "whatFlips": "If the parts stayed as they are for half a year and a second team came, borders inside the program would be worth their trouble.",
+    "reason": "still-moving",
+    "decidedBy": ["In April this became two", "It refused 22 of thirty"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      },
+      {
+        "source": "modern-cloud-applications",
+        "for": "The costs of cutting an application into services: slower calls, borders that are hard to move, changes that no longer go out together"
+      }
+    ]
+  }
+}

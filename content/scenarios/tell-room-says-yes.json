@@ -1,0 +1,20 @@
+{
+  "id": "tell-room-says-yes",
+  "card": "shift",
+  "decision": 13,
+  "domain": "stays",
+  "text": "A travel site books hotel rooms. Each hotel gives it ten rooms that nobody else sells. For each booking the site’s program calls the hotel’s program and waits two seconds for a yes, while the guest watches a wheel turn. In two years there has never been a no. Every month about thirty guests give up while they wait. A programmer would rather thank the guest at once and pass the booking on afterwards.",
+  "option": "A",
+  "newFact": "From May, the hotels also sell these ten rooms at their own desks. In a test, one booking in twenty got a no.",
+  "key": {
+    "answer": "much-more",
+    "why": "As long as the answer was always yes, the guests waited for nothing, and the programmer was right. Now the answer means something. Whoever is thanked at once would be told an hour later, in one case out of twenty, that there is no room. Two seconds are a small price for that. Before May the call was a habit, and from May on it is what the guest needs to know.",
+    "runs": ["much-more", "much-more", "much-more"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "The sender waits for an answer it needs; otherwise messages keep one part’s breakdown from spreading"
+      }
+    ]
+  }
+}

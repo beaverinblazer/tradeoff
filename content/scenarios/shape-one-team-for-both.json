@@ -1,0 +1,24 @@
+{
+  "id": "shape-one-team-for-both",
+  "card": "shift",
+  "decision": 15,
+  "domain": "community",
+  "text": "In an app for clubs, one program writes “training is cancelled” into a queue. A second one takes it out some seconds later and sends it to the phones. Two teams have one program each, and each team releases when it likes. What stands in the messages they have settled in the kitchen. Twice this year one of them changed a field, and the phones were silent for an evening.",
+  "option": "A",
+  "newFact": "From May on, the three people of the first team look after both programs and release them together.",
+  "key": {
+    "answer": "more",
+    "why": "The two silent evenings had one cause: what one team changed, the other didn’t know. That cause is gone in May. Whoever changes a field then changes both programs, in one release, and after some seconds no old message is left. They can still forget it, but then they are the ones who see it, and they can put it right at once. If the messages were kept for a year, a common release wouldn’t help, for the old ones would still be there.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "azure-message-encoding",
+        "for": "JSON can be read without a schema; a schema and a store for it have their cost"
+      },
+      {
+        "source": "confluent-when-registry",
+        "for": "A registry is for systems that are not brought out together; what breaks when nobody checks"
+      }
+    ]
+  }
+}

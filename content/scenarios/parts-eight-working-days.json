@@ -1,0 +1,24 @@
+{
+  "id": "parts-eight-working-days",
+  "card": "shift",
+  "decision": 14,
+  "domain": "stays",
+  "text": "Six teams share one program for holiday homes. Inside it are strict borders, and a tool sees to it that they hold. The teams release it together every day, about thirty changes at a time, and nobody has to wait. One of its parts takes payments by card.",
+  "option": "B",
+  "newFact": "From January, an inspector must approve every new version of a program through which card numbers pass. That takes eight working days.",
+  "key": {
+    "answer": "much-less",
+    "why": "The rule goes for the whole program, because the card numbers pass through it. So from January all six teams, who release every day, would release every eighth day at best, for a check that concerns one of them. That one part has to go out, with its own release and its own inspector. For the other five nothing has changed, so for them one program with borders is as good as before. And as the borders are there, it is clear where to cut.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "azure-microservices",
+        "for": "What separate services bring and cost; what changes together should be deployed together"
+      },
+      {
+        "source": "spring-modulith-verification",
+        "for": "A tool can refuse calls that go past a part’s front door, inside one program"
+      }
+    ]
+  }
+}
