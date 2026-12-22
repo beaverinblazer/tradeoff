@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "exact-and-ready",
-      "text": "It finds the few that may fit and checks them exactly, and is there already"
+      "text": "It finds the few that may fit and checks them, and comes ready-made"
     },
     {
       "id": "squares-stay",
@@ -32,8 +32,8 @@
     "accepted": [
       {
         "answer": "C",
-        "reason": "squares-stay",
-        "decidedBy": ["None of the five million homes has ever moved", "would need five weeks"],
+        "reason": "paid-every-month",
+        "decidedBy": ["would need five weeks", "costs €900 a month more"],
         "why": "The squares are filled once, and after them only the homes on the line need the exact check. Whoever looks further ahead than two and a half years pays less in the end, and the answer is there a little sooner.",
         "cost": "€28,000 at once, and a way of finding places that is our own to look after.",
         "whatFlips": "If guests began to draw around whole countries, there would be too many squares of one size to look into, and more work to do."

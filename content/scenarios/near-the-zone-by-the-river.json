@@ -15,7 +15,7 @@
     "answer": "C",
     "why": "30,000 trucks every ten seconds are 3,000 positions a second, and the database takes 1,200. The colleague is right by half. For the zones nothing has to be saved: each position can be checked against their borders as it comes in, and the zones don’t move, so an index for places is right for them. But for the loads, every third position isn’t enough. In thirty seconds a truck drives more than 600 metres, and we look within 500. To measure every truck, 6,000 times a second, would keep 36 processor cores busy. So keep the trucks by cell, with every position.",
     "cost": "Two ways side by side: cells for the trucks, and exact shapes for the zones.",
-    "whatFlips": "If the trucks reported once a minute and rough places were enough for the loads, the database could take all of it, 500 positions a second.",
+    "whatFlips": "If there were only 10,000 trucks, the database could take every position, 1,000 a second, and an index for places would do for both.",
     "runs": ["C", "C", "C"],
     "sources": [
       {
