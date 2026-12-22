@@ -1,0 +1,53 @@
+{
+  "id": "upload-it-takes-forever",
+  "card": "ask",
+  "decision": 94,
+  "domain": "video",
+  "text": "“Uploads are too slow,” says the team of a site for school films. “People complain every day. We need something better.” That is all they have written. You may ask two questions.",
+  "questions": [
+    {
+      "id": "size-and-line",
+      "text": "How large are the files, and what connection do people send them from?",
+      "worth": 3,
+      "why": "From these two follows how long one try takes at best. If it’s an hour on a phone, no server will change that."
+    },
+    {
+      "id": "where-it-stops",
+      "text": "Do the uploads take long, or do they break off and begin again?",
+      "worth": 3,
+      "why": "“Slow” can mean both. If they break off, parts help. If our servers are full, another way does."
+    },
+    {
+      "id": "check-first",
+      "text": "Must a film be checked before it is stored?",
+      "worth": 2,
+      "why": "That can rule out the direct way. But first it should be clear what is wrong at all."
+    },
+    {
+      "id": "which-storage",
+      "text": "Which company’s storage do you use?",
+      "worth": 0,
+      "why": "All the large ones can take files directly and in parts."
+    },
+    {
+      "id": "how-many-complain",
+      "text": "How many people complain?",
+      "worth": 1,
+      "why": "It says how urgent it is, but not what the matter is."
+    }
+  ],
+  "key": {
+    "why": "Three different faults look the same to the person who waits: a slow line, a line that breaks, and servers that are full. Each needs something else, and for the first there’s hardly a remedy at all. So find out which of them it is, before anybody builds a better way.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "s3-multipart-upload",
+        "for": "AWS advises sending in parts from about 100 MB; after a break, only the missing parts are sent again"
+      },
+      {
+        "source": "azure-valet-key",
+        "for": "Letting clients use the storage directly takes the transfer off the application; it fits badly where data must be checked first"
+      }
+    ]
+  }
+}

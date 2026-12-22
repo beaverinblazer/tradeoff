@@ -1,0 +1,39 @@
+{
+  "id": "film-nine-hundred-at-the-lecture",
+  "card": "messy",
+  "decision": 56,
+  "domain": "video",
+  "text": "A university shows its lectures while they are held: 300 students sit in the hall, and 900 watch at home, some of them on a weak line. About six of them ask something in ninety minutes. In a trial, the picture came ten seconds late. “Any questions?” asked the professor, waited for three seconds and went on, and then the questions came. The faster way would cost €140 a lecture instead of €45, and there are 400 lectures a year. An assistant sits in the hall, and most students watch a lecture again before the exam.",
+  "constraints": [
+    "some of them on a weak line",
+    "the picture came ten seconds late",
+    "€140 a lecture instead of €45",
+    "An assistant sits in the hall",
+    "most students watch a lecture again"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "900 people watch and six ask. For those six, €38,000 a year would be paid so that the answer comes ten seconds earlier. The assistant can collect written questions and read them out at the next stop. On a weak line the sound goes on with a smaller picture, and the recording for the exam is there without extra work.",
+    "cost": "Nobody at home can join in as if they sat in the hall. Their questions wait for the next stop.",
+    "whatFlips": "In a seminar for twenty, where everybody speaks, ten seconds would spoil every talk.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "If a lecture is meant to be a talk, those at home are left out of it after ten seconds. Six questions may also be so few because asking is no fun that way.",
+        "cost": "€38,000 a year more, a poorer picture on weak lines, and a recording to be made on the side.",
+        "whatFlips": "If hardly more questions came after a term with the faster way, the money would be wasted."
+      }
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-8216",
+        "for": "The video is cut into pieces in several qualities, and the player changes between them with the connection"
+      },
+      {
+        "source": "cloudflare-stream-webrtc",
+        "for": "Cloudflare gives less than half a second from camera to viewer for its live connections (read in December 2026)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "upload-forty-megabytes-of-knee",
+  "card": "fork",
+  "decision": 94,
+  "domain": "clinics",
+  "text": "Four hundred practices send pictures of knees and backs to a group of hospitals, 50,000 in ten hours, with 40 MB each. They have good lines: a picture takes about eight seconds, and one in 500 breaks off. Every picture passes through the hospitals’ servers, which can take 60 MB a second in all. At night a program sorts the pictures. By day doctors wait ten seconds for a patient’s page. The storage would have room for a hundred times as many.",
+  "reasons": [
+    {
+      "id": "full-by-day",
+      "text": "By day the servers are full of pictures that they only pass on"
+    },
+    {
+      "id": "none-may-be-lost",
+      "text": "No picture may be lost, so a break must never mean beginning again"
+    },
+    {
+      "id": "sorted-first",
+      "text": "The program has to sort the pictures, so they must go through the servers"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "50,000 pictures of 40 MB in ten hours are about 55 MB a second, and the servers can take 60. That’s why doctors wait. The pictures are sorted at night, so by day nothing is done with them but passing them on. A hundred of them break off each day, among four hundred practices, and each is sent again in eight seconds. Nothing is lost by it, and parts would only add work.",
+    "cost": "Until the night, there are pictures in the storage that no program has looked at yet.",
+    "whatFlips": "If a practice in the mountains needed an hour for a picture, parts would be worth it there.",
+    "reason": "full-by-day",
+    "decidedBy": ["Every picture passes through the hospitals’ servers", "one in 500 breaks off"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "s3-presigned-upload",
+        "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
+      },
+      {
+        "source": "s3-multipart-upload",
+        "for": "AWS advises sending in parts from about 100 MB; after a break, only the missing parts are sent again"
+      }
+    ]
+  }
+}

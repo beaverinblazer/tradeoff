@@ -1,0 +1,40 @@
+{
+  "id": "watch-the-question-at-eight",
+  "card": "fork",
+  "decision": 55,
+  "domain": "video",
+  "text": "At eight each evening, 250,000 people play a quiz in a video app, for half an hour. A question must be on every phone within a second, because whoever sees it later has less time to answer. There are forty questions, and all players get the same ones. The host asks when the laughter stops, so nobody knows the moment beforehand. A rented server can send 10,000 messages a second and costs €2 for the evening. A network company would hand out copies, at 60 cents for a million.",
+  "reasons": [
+    {
+      "id": "seldom-but-urgent",
+      "text": "There is seldom something new, and then it has to be there within a second"
+    },
+    {
+      "id": "same-for-a-crowd",
+      "text": "For so many people who all see the same, a common copy costs least"
+    },
+    {
+      "id": "all-in-one-second",
+      "text": "If all messages leave in the same second, the servers can’t keep up"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Forty times in an evening, 250,000 messages must leave within a second. That takes 25 servers, and they cost €50. With a common copy, every phone would have to ask every second, since nobody knows when the next question comes. In 1,800 seconds that is 450 million answers, or €270. And a question would still come up to a second late, or more. A large crowd alone doesn’t make a copy the right thing. It takes many changes too, or some patience.",
+    "cost": "25 servers with a quarter of a million connections, which must all be there at eight sharp.",
+    "whatFlips": "If a question might come ten seconds late, a copy fetched every ten seconds would cost €27, and nobody would have to hold connections.",
+    "reason": "seldom-but-urgent",
+    "decidedBy": ["on every phone within a second", "There are forty questions"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-signalr-performance",
+        "for": "What goes out is what comes in, times the number of connections that get it"
+      },
+      {
+        "source": "fastly-request-collapsing",
+        "for": "The edge can turn many requests for the same thing into one, and answer all of them with the copy"
+      }
+    ]
+  }
+}

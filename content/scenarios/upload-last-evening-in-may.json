@@ -1,0 +1,43 @@
+{
+  "id": "upload-last-evening-in-may",
+  "card": "fork",
+  "decision": 94,
+  "domain": "public",
+  "text": "Until midnight on the last day of May, parents can apply for a place in a kindergarten. 9,000 do so that evening, each with a file of papers of about 5 MB. By the town’s rules, no file from outside may be written to any storage, not even for a minute, before the town’s own program has looked through it. That takes a second. Last year the page was slow after ten o’clock, and forty parents phoned. Two more servers for that one evening cost €30.",
+  "reasons": [
+    {
+      "id": "look-first",
+      "text": "Nothing may be stored before it has been looked through, and that happens on the town’s servers"
+    },
+    {
+      "id": "all-in-one-evening",
+      "text": "9,000 files in one evening should not go through servers that were already slow last year"
+    },
+    {
+      "id": "begin-again",
+      "text": "Whoever’s file breaks off shortly before midnight must be able to go on where it stopped"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The rule leaves no choice: a file that goes past the servers is stored before anybody has looked at it. The evening is hard, and it was slow last year. But it’s one evening, and €30 pays for two more servers. A file of 5 MB takes a few seconds, so going on in the middle would help hardly anybody.",
+    "cost": "Once a year there must be more servers, and somebody has to think of it in time.",
+    "whatFlips": "If the rule allowed a separate place for files that haven’t been looked through yet, they could wait there.",
+    "reason": "look-first",
+    "decidedBy": [
+      "no file from outside may be written to any storage",
+      "before the town’s own program has looked through it"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "vercel-client-uploads",
+        "for": "Vercel’s page: if the server has to look at the file first, send it through the server"
+      },
+      {
+        "source": "azure-valet-key",
+        "for": "Letting clients use the storage directly takes the transfer off the application; it fits badly where data must be checked first"
+      }
+    ]
+  }
+}

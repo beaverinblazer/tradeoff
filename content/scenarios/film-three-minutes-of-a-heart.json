@@ -1,0 +1,36 @@
+{
+  "id": "film-three-minutes-of-a-heart",
+  "card": "fork",
+  "decision": 56,
+  "domain": "clinics",
+  "text": "Before a heart operation, surgeons look at recordings of similar ones. Each lasts about three minutes and has 1.2 GB, because threads thinner than a hair must be seen. In a smaller size they can’t be. The recordings may be watched in the hospital only, where the line carries 1,000 megabits a second. At most six people watch at the same time. For guests there is a room next to the operating theatre, with a screen on a cable of its own.",
+  "reasons": [
+    {
+      "id": "only-the-best",
+      "text": "Only the full size is of any use, and the line in the hospital carries it easily"
+    },
+    {
+      "id": "too-large",
+      "text": "1.2 GB is too much for one go, so the recordings should be cut up and made smaller"
+    },
+    {
+      "id": "watch-with-them",
+      "text": "Surgeons learn more if they can watch an operation while it goes on"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "1.2 GB in three minutes is about 53 megabits a second. For six people that makes 320, on a line that carries 1,000. So the file comes faster than it plays, and there’s no moment at which a smaller size would help. It would even do harm: with the thread gone, the recording is worth nothing. Large isn’t the same as too large.",
+    "cost": "It works in the hospital only. At home the picture would stop every few seconds.",
+    "whatFlips": "If surgeons were allowed to watch at home, smaller sizes would be needed for finding a place in the film, at least.",
+    "reason": "only-the-best",
+    "decidedBy": ["In a smaller size they can’t be", "1,000 megabits a second"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "apple-using-hls",
+        "for": "For short clips, a file that plays while it loads is good enough"
+      }
+    ]
+  }
+}

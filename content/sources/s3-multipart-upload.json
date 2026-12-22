@@ -1,0 +1,7 @@
+{
+  "id": "s3-multipart-upload",
+  "title": "AWS S3: Uploading and copying objects using multipart upload",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpuoverview.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

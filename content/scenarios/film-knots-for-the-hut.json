@@ -1,0 +1,24 @@
+{
+  "id": "film-knots-for-the-hut",
+  "card": "shift",
+  "decision": 56,
+  "domain": "community",
+  "text": "A climbing club shows its members how to tie knots. There are 80 clips of about twenty seconds, and each is one file, in one size that looks good on any phone. Members watch them at home or at the foot of the rock, where the network is poor.",
+  "option": "A",
+  "newFact": "Since spring there are also films of whole tours, forty minutes long. Members load them onto the phone at home, the evening before, and watch them in the hut, where there is no network at all.",
+  "key": {
+    "answer": "same",
+    "why": "Forty minutes on a poor network would speak clearly against one file. But nobody watches these films over the network. They lie on the phone, whole, before the walk begins, and then no connection can change on the way. For the knots nothing is different. So both halves of the news cancel each other out.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "apple-using-hls",
+        "for": "For short clips, a file that plays while it loads is good enough"
+      },
+      {
+        "source": "rfc-8216",
+        "for": "The video is cut into pieces in several qualities, and the player changes between them with the connection"
+      }
+    ]
+  }
+}

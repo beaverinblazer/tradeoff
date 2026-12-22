@@ -1,0 +1,44 @@
+{
+  "id": "watch-pointers-and-applause",
+  "card": "compare",
+  "decision": 55,
+  "cases": [
+    {
+      "domain": "documents",
+      "text": "Thirty people work on one large drawing, and each sees where the others’ mouse pointers are. While a hand moves, its pointer has a new place sixty times a second."
+    },
+    {
+      "domain": "events",
+      "text": "At a concert, a bar on the big screen shows how loud the audience is. A microphone measures it fifty times a second, and the singer calls: “Louder!”"
+    }
+  ],
+  "choices": [
+    {
+      "id": "new-replaces-old",
+      "text": "As soon as there is a new value, nobody needs the one before"
+    },
+    {
+      "id": "grows-twice",
+      "text": "With every person who joins, there is one more to send and one more to receive"
+    },
+    {
+      "id": "one-screen",
+      "text": "The number of receivers doesn’t matter, because there is hardly more than one"
+    },
+    {
+      "id": "no-gaps",
+      "text": "If one of the values got lost, the picture would be wrong from then on"
+    }
+  ],
+  "key": {
+    "answer": "new-replaces-old",
+    "why": "Where the pointer was a moment ago interests nobody, and neither does the applause of a moment ago. So both may leave out most of the values, and send the newest one ten times a second. In a chat or a text that would be wrong, because there every single piece belongs to the whole. A lost value repairs itself here: the next one is on its way.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "lightstreamer-concepts",
+        "for": "Where a new value replaces the old one, updates can be merged and only the latest sent; news and chat messages must all arrive"
+      }
+    ]
+  }
+}

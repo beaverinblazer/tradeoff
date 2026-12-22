@@ -1,0 +1,53 @@
+{
+  "id": "film-the-new-bridge",
+  "card": "ask",
+  "decision": 56,
+  "domain": "public",
+  "text": "“On the first of May the new bridge will be opened,” says the town hall. “We want to show it live in the town’s app.” There will be a band, a ribbon and a speech. You can ask two questions before you answer.",
+  "questions": [
+    {
+      "id": "do-they-answer",
+      "text": "Will people at home only watch, or can they take part in some way?",
+      "worth": 3,
+      "why": "If they only watch, some seconds of delay don’t matter. If the mayor talks with a school class on a screen, they do."
+    },
+    {
+      "id": "how-many-where",
+      "text": "How many will watch at the same time, and on what kind of network?",
+      "worth": 3,
+      "why": "A hundred at home or 30,000 on phones along the river: that decides what can carry it, and if one size is enough."
+    },
+    {
+      "id": "how-long",
+      "text": "How long will it take?",
+      "worth": 1,
+      "why": "It says something about the cost. But a live picture can’t be one finished file anyway."
+    },
+    {
+      "id": "which-camera",
+      "text": "Which camera will be used?",
+      "worth": 0,
+      "why": "Any camera will do. It changes nothing about the way to the viewers."
+    },
+    {
+      "id": "again-later",
+      "text": "Should the film stay in the app afterwards?",
+      "worth": 1,
+      "why": "That’s worth knowing. But a recording can be made with either way."
+    }
+  ],
+  "key": {
+    "why": "“Live” can mean that people see it on the same day, or that they can answer. The first question finds that out, and the second how large and how different the audience is. With these two you know the way, and the rest is about money and details.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-8216",
+        "for": "The video is cut into pieces in several qualities, and the player changes between them with the connection"
+      },
+      {
+        "source": "cloudflare-stream-webrtc",
+        "for": "Cloudflare gives less than half a second from camera to viewer for its live connections (read in December 2026)"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "upload-a-wedding-in-the-mountains",
+  "card": "fork",
+  "decision": 94,
+  "domain": "stays",
+  "text": "A mountain hotel has weddings nearly every weekend, and guests get a film of it on Sunday, through the site of the hotel group. A film has 6 GB, and over the hotel’s line it takes forty minutes. The line breaks every twenty minutes or so, by night as well, for a few seconds. A smaller film was tried once, and the couple wanted their money back. The group’s servers have little to do on Sundays, and nobody has to check the films.",
+  "reasons": [
+    {
+      "id": "never-in-one-go",
+      "text": "The line hardly ever holds long enough for a whole film"
+    },
+    {
+      "id": "six-gigabytes",
+      "text": "6 GB would keep the servers of the group too busy"
+    },
+    {
+      "id": "servers-are-free",
+      "text": "The servers have little to do on Sundays, so they can pass the film on"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Forty minutes are needed, and after about twenty the line breaks. If a break means beginning again, most films never arrive, whichever way they take. In parts, only the part is lost that was on its way, and that costs a few seconds. That the servers are free doesn’t help here, because it isn’t the servers that break.",
+    "cost": "The app must remember which parts have arrived, and somebody must clear away the films that were given up halfway.",
+    "whatFlips": "With a line that holds for hours, 6 GB in one go would be simpler.",
+    "reason": "never-in-one-go",
+    "decidedBy": ["it takes forty minutes", "The line breaks every twenty minutes or so"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "s3-multipart-upload",
+        "for": "AWS advises sending in parts from about 100 MB; after a break, only the missing parts are sent again"
+      },
+      {
+        "source": "s3-abort-incomplete-uploads",
+        "for": "Parts of an upload that nobody finished are kept, and paid for, until somebody clears them away"
+      }
+    ]
+  }
+}

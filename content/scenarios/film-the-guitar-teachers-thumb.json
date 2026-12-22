@@ -1,0 +1,36 @@
+{
+  "id": "film-the-guitar-teachers-thumb",
+  "card": "fork",
+  "decision": 56,
+  "domain": "community",
+  "text": "A music club gives guitar lessons for people who live far away, one teacher with one pupil. “Thumb lower. No, lower. There!” the teacher calls while the pupil plays. Up to now, pupils sent a recording and got an answer the next day. Some had held the guitar wrong for a week by then. Many pupils live in the country, where the network gets weak in the evening, and they like to look at a lesson again.",
+  "reasons": [
+    {
+      "id": "word-by-word",
+      "text": "The teacher corrects while the pupil plays, so both must see and hear each other right away"
+    },
+    {
+      "id": "weak-in-the-evening",
+      "text": "The network gets weak in the evening, so the picture must be able to get smaller"
+    },
+    {
+      "id": "see-it-again",
+      "text": "Pupils want to see the lesson again, so it should be kept as a film"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "“There!” means the thumb as it is now. If it comes five seconds later, the hand has moved on. The weak network and the wish to see it again both speak for pieces, but a lesson can also be recorded on the side. A lesson in which nobody can answer is the recording they had before.",
+    "cost": "On a weak network the picture gets blurred, and the recording is an extra piece of work.",
+    "whatFlips": "If the teacher only showed pieces and nobody played along, pupils could get them as films.",
+    "reason": "word-by-word",
+    "decidedBy": ["while the pupil plays", "an answer the next day"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "cloudflare-stream-webrtc",
+        "for": "Cloudflare gives less than half a second from camera to viewer for its live connections (read in December 2026)"
+      }
+    ]
+  }
+}

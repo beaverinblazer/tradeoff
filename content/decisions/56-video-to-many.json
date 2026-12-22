@@ -1,0 +1,153 @@
+{
+  "number": 56,
+  "unit": 10,
+  "area": "apps-and-real-time",
+  "checked": "2026-12-22",
+  "question": "How does video reach the people who watch it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One file that plays while it loads",
+      "winsWhen": "Clips are short or are loaded beforehand, one quality is right for everyone, and nothing is live.",
+      "costs": "One quality for every connection.",
+      "givenAwayBy": [
+        "one file",
+        "single file",
+        "progressive download",
+        "MP4",
+        "plays while it loads",
+        "download as it plays"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Short pieces in several qualities",
+      "winsWhen": "Connections differ or change on the way, or the video is long. Some seconds of delay are fine, live or not.",
+      "costs": "Every quality has to be made and stored, and live pictures come some seconds late.",
+      "givenAwayBy": [
+        "HLS",
+        "DASH",
+        "adaptive bitrate",
+        "adaptive streaming",
+        "segments",
+        "short pieces",
+        "several qualities"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A live connection for sound and picture",
+      "winsWhen": "People talk to each other, bid or steer something, and the picture may be less than a second late.",
+      "costs": "A connection for each viewer that has to be held all the time, and a picture that gets worse when the network does.",
+      "givenAwayBy": [
+        "WebRTC",
+        "video call",
+        "two-way connection",
+        "peer-to-peer",
+        "live connection"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How late a live picture is",
+      "values": {
+        "A": "It can’t be live",
+        "B": "Some seconds; two or three with extra work",
+        "C": "Less than a second"
+      }
+    },
+    {
+      "name": "When the network gets worse",
+      "values": {
+        "A": "It stops and loads",
+        "B": "The next piece comes in a lower quality",
+        "C": "The picture gets worse at once, and parts of it are lost"
+      }
+    },
+    {
+      "name": "Work before anybody watches",
+      "values": {
+        "A": "Hardly any",
+        "B": "Each quality is made and stored",
+        "C": "None, but servers must stand ready"
+      }
+    },
+    {
+      "name": "Very many viewers",
+      "values": {
+        "A": "Any edge can keep the file",
+        "B": "Any edge can keep the pieces",
+        "C": "Each one is a connection of its own"
+      }
+    },
+    {
+      "name": "Watching it again later",
+      "values": {
+        "A": "Yes",
+        "B": "Yes",
+        "C": "Only if it is recorded as well"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Does somebody act on what they have just seen, while the other side waits for it?",
+    "How long is it, and does the connection change on the way?",
+    "Is there one quality that is right for everybody?",
+    "What does it cost to make every quality, and how many people watch then?"
+  ],
+  "whatFlips": [
+    "Viewers who answer, bid or steer move short pieces to a live connection.",
+    "A large audience that only watches, and may be some seconds behind, moves it back.",
+    "If a clip becomes a lecture, one file is no longer enough for people on the move.",
+    "If everybody loads the film at home beforehand, the connection doesn’t matter any more, and one file is enough again."
+  ],
+  "confusedWith": [
+    {
+      "decision": 55,
+      "why": "There it is small changes in data, and an old one can often be left out. Here it is a stream of pictures and sound."
+    },
+    {
+      "decision": 94,
+      "why": "That is the way in, from one person to us. This is the way out, from us to many."
+    }
+  ],
+  "keepInMind": [
+    "“Live” has two meanings: it’s happening now, or people can answer. Only the second one needs a live connection.",
+    "One event may need two ways: the ten who speak are connected, and the ten thousand who listen get pieces.",
+    "Prices for live connections differ and change quickly. In December 2026, Cloudflare asked the same for both ways, while others didn’t. Look before you count."
+  ],
+  "lens": {
+    "questions": [
+      "What does a viewer do within five seconds of seeing something?",
+      "Where do people watch, and what happens to the picture there?",
+      "Who needs the best quality, and who would be happy with less?",
+      "How many watch at once, and how many of them ever say something?"
+    ],
+    "warningSigns": [
+      "“Live” is in the plan, and nobody has said how many seconds that is.",
+      "It was tested on the office network.",
+      "Everybody gets a two-way connection, and three people speak.",
+      "Five qualities of a clip that is over in eight seconds."
+    ],
+    "strongAnswer": "“The film is forty minutes long, and people watch it on trains, so we cut it into pieces in four qualities. The interview is another matter: guest and host talk to each other, so those two get a live connection. The audience gets the pieces, eight seconds later, and won’t notice.”"
+  },
+  "sources": [
+    {
+      "source": "rfc-8216",
+      "for": "The video is cut into pieces in several qualities, and the player changes between them with the connection"
+    },
+    {
+      "source": "apple-low-latency-hls",
+      "for": "With very short pieces, Apple’s way of streaming comes down to about the delay of ordinary television"
+    },
+    {
+      "source": "cloudflare-stream-webrtc",
+      "for": "Cloudflare gives less than half a second from camera to viewer for its live connections (read in December 2026)"
+    },
+    {
+      "source": "apple-using-hls",
+      "for": "For short clips, a file that plays while it loads is good enough"
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "watch-a-fuse-on-tuesday",
+  "card": "price",
+  "decision": 55,
+  "domain": "energy",
+  "text": "In the control room of a power company, a screen shows the voltage of 900 lines. The devices on the lines measure it a hundred times a second. The screen gets the newest value of each line once a second. On Tuesday at 14:02 a fuse blows. “It said 230, 231, 230,” says the technician who had the line on the screen.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "short-peak",
+      "text": "That something very short is seen at all"
+    },
+    {
+      "id": "newest-value",
+      "text": "That the value on the screen is the newest there is"
+    },
+    {
+      "id": "more-rooms",
+      "text": "That more rooms can look at the same lines"
+    },
+    {
+      "id": "calm-screen",
+      "text": "That a person can read the numbers"
+    }
+  ],
+  "key": {
+    "answer": "short-peak",
+    "why": "The peak came and went between two values, and none of the 99 in between ever got to the screen. For someone who looks, the newest value is the right one. For someone who searches for a fault, it isn’t. It is enough to send the highest and the lowest value of each second along. That’s still one message, and Tuesday would have been in it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "lightstreamer-concepts",
+        "for": "When older values are dropped, only the latest is sent on"
+      }
+    ]
+  }
+}

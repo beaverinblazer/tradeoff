@@ -1,0 +1,34 @@
+{
+  "id": "watch-forty-bid-for-a-guitar",
+  "card": "messy",
+  "decision": 55,
+  "domain": "community",
+  "text": "In an app for collectors, an old guitar is auctioned on Saturday. About forty people will bid, and 60,000 want to look on. In the last minute up to three bids a second come in. Whoever has been outbid has four seconds to answer. The app’s fans write that they would like to see every single bid. The servers can send 100,000 messages a second. Two people look after the app, and they want one way for everybody, because they have only until Saturday.",
+  "constraints": [
+    "60,000 want to look on",
+    "Whoever has been outbid has four seconds to answer",
+    "would like to see every single bid",
+    "they want one way for everybody"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Every bid to everybody would be 180,000 messages a second in the last minute, and the servers manage 100,000. One message a second for each is 60,000, and that fits. A bidder loses at most one of the four seconds. And since a message can hold all the bids of its second, the fans see every one of them. A copy that is some seconds old would do for 60,000 people, but not for the forty whom the auction is about.",
+    "cost": "Bidders have three seconds, not four. And with 100,000 lookers-on the servers would be at their limit.",
+    "whatFlips": "With more time, the forty could get each bid at once, and the 60,000 a copy.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "lightstreamer-concepts",
+        "for": "Where a new value replaces the old one, updates can be merged and only the latest sent; news and chat messages must all arrive"
+      },
+      {
+        "source": "azure-signalr-performance",
+        "for": "What goes out is what comes in, times the number of connections that get it"
+      },
+      {
+        "source": "fastly-request-collapsing",
+        "for": "The edge can turn many requests for the same thing into one, and answer all of them with the copy"
+      }
+    ]
+  }
+}

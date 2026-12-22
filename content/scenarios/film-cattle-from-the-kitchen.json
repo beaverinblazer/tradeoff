@@ -1,0 +1,40 @@
+{
+  "id": "film-cattle-from-the-kitchen",
+  "card": "fork",
+  "decision": 56,
+  "domain": "events",
+  "text": "At a cattle auction, 120 animals are sold in a day. 300 farmers want to bid from home. They want to see how an animal walks, so a photo isn’t enough. Each animal takes about five rounds of bids, and before the hammer falls, the auctioneer waits until those at home have seen the last one. With the way television stations use, the picture would get to them three seconds late at best. The other way, half a second late, costs €180 more a day. A day in the hall costs €700 an hour, and it is always full.",
+  "reasons": [
+    {
+      "id": "hall-waits",
+      "text": "A whole hall waits for people at home in every round, and that costs more than the faster picture"
+    },
+    {
+      "id": "how-it-walks",
+      "text": "Farmers must see how an animal walks, so the picture has to be as sharp as possible"
+    },
+    {
+      "id": "three-is-little",
+      "text": "Three seconds are hardly noticed, and the cheaper way is good enough"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Three seconds sound like little. But there are 120 animals with five rounds each, so 600 times the hall waits two and a half seconds longer. That’s 25 minutes, or about €290 a day, against €180. It costs less to pay for the faster picture. How an animal walks can be seen well enough either way.",
+    "cost": "€180 a day, and with a poor line at home the picture gets blurred just when somebody wants to look closely.",
+    "whatFlips": "If there were 40 animals in a day, the waiting would cost about €100, and the way of the television stations would be cheaper.",
+    "reason": "hall-waits",
+    "decidedBy": ["the auctioneer waits", "three seconds late at best"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "cloudflare-stream-webrtc",
+        "for": "Cloudflare gives less than half a second from camera to viewer for its live connections (read in December 2026)"
+      },
+      {
+        "source": "apple-low-latency-hls",
+        "for": "With very short pieces, Apple’s way of streaming comes down to about the delay of ordinary television"
+      }
+    ]
+  }
+}

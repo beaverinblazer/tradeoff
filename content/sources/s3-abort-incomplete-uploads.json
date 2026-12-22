@@ -1,0 +1,7 @@
+{
+  "id": "s3-abort-incomplete-uploads",
+  "title": "AWS S3: Configuring a bucket lifecycle configuration to delete incomplete multipart uploads",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/mpu-abort-incomplete-mpu-lifecycle-config.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

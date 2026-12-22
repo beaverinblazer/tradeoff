@@ -1,0 +1,24 @@
+{
+  "id": "upload-rooms-without-people",
+  "card": "shift",
+  "decision": 94,
+  "domain": "stays",
+  "text": "Hosts of holiday homes send about 2,000 photos of their rooms a day. The photos go through the company’s two servers, which are busy to 10 percent, and then into the storage. Now and then somebody asks if they shouldn’t go there directly.",
+  "option": "A",
+  "newFact": "New phones take larger photos, so there is now three times as much to carry, and the servers are busy to 14 percent. And since May the company has promised that no photo with a person in it is ever stored. A small program on the servers looks at each one.",
+  "key": {
+    "answer": "more",
+    "why": "Three times as much sounds like a reason to spare the servers. But they still have a lot of room. The promise weighs more: a photo that went straight to the storage would be there before the program had seen it. Before May, the way through the servers was simply good enough. Now there is something that only this way can do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "vercel-client-uploads",
+        "for": "Vercel’s page: if the server has to look at the file first, send it through the server"
+      },
+      {
+        "source": "azure-valet-key",
+        "for": "Letting clients use the storage directly takes the transfer off the application; it fits badly where data must be checked first"
+      }
+    ]
+  }
+}

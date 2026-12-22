@@ -1,0 +1,36 @@
+{
+  "id": "film-town-council-on-the-bus",
+  "card": "fork",
+  "decision": 56,
+  "domain": "public",
+  "text": "Twice a month a town council meets for three hours, and the recording is put on the town’s site. Many people watch it on the bus, between villages where the network comes and goes. For some months there were two files to choose from. In the small one nobody could read the building plans, and the large one kept stopping. After each meeting a clerk answers thirty complaints, ten minutes each. The town has €2,000 for it this year. A firm that makes four sizes of everything, for every network, would take €1,500 once and €9 a meeting. Questions to the council are sent in by letter.",
+  "reasons": [
+    {
+      "id": "changes-on-the-way",
+      "text": "The network changes during the ride, so the size has to be able to change too"
+    },
+    {
+      "id": "better-choice",
+      "text": "People know their own network best, so they should choose the size themselves"
+    },
+    {
+      "id": "council-is-public",
+      "text": "A council meeting is public, so people should see it while it goes on"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Two files have been tried: whoever chooses at the bus stop doesn’t know what the network will be like in the next village. With pieces, plans are sharp where the network is good, and between villages the sound goes on. That’s €1,500 and 24 times €9, or about €1,700, and it fits. The complaints take five hours of a clerk’s time after every meeting, or 120 hours a year.",
+    "cost": "€1,700 in the first year, and four sizes of every meeting to store.",
+    "whatFlips": "If everybody watched at home, on a good line, one file would do.",
+    "reason": "changes-on-the-way",
+    "decidedBy": ["the network comes and goes", "the large one kept stopping"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-8216",
+        "for": "The video is cut into pieces in several qualities, and the player changes between them with the connection"
+      }
+    ]
+  }
+}

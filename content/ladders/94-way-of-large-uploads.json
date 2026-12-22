@@ -1,0 +1,48 @@
+{
+  "decision": 94,
+  "setting": "Files that people send us. Each step is another kind of file.",
+  "steps": [
+    {
+      "change": "A restaurant’s logo. It is small, and it must be checked before it is kept.",
+      "best": "A",
+      "why": "A logo is there in a second, and our servers hardly notice it. They can look at it before anything is stored, and say right away what is wrong with it.",
+      "youPay": "Our servers carry every byte."
+    },
+    {
+      "change": "Thousands of restaurants send large photos of every dish. Our servers do little else, and checking afterwards is fine.",
+      "best": "B",
+      "why": "Servers that hand on photos have no time for orders. The storage can take the files itself, if our server only says who may put what where. Since photos may be checked later, nothing speaks against it.",
+      "youPay": "What is stored is unchecked at first, and files are left over from uploads that nobody finished."
+    },
+    {
+      "change": "A two-gigabyte film, sent over a phone connection that drops.",
+      "best": "C",
+      "why": "In one piece, the film would have to begin again after each break, and perhaps never arrive. In parts, only the part that was on its way is lost.",
+      "youPay": "More code in the app, and half-sent files to clear away."
+    },
+    {
+      "change": "A photo of a courier’s licence. It is small, and it must be checked before it is kept.",
+      "best": "A",
+      "why": "It is like the logo again: one small file, and a check that comes before the storing. The way around our servers would save next to nothing, and the check would come too late.",
+      "youPay": "Our servers carry every byte."
+    }
+  ],
+  "sources": [
+    {
+      "source": "vercel-client-uploads",
+      "for": "Vercel’s page: if the server has to look at the file first, send it through the server"
+    },
+    {
+      "source": "azure-valet-key",
+      "for": "Letting clients use the storage directly takes the transfer off the application; it fits badly where data must be checked first"
+    },
+    {
+      "source": "s3-presigned-upload",
+      "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
+    },
+    {
+      "source": "s3-multipart-upload",
+      "for": "AWS advises sending in parts from about 100 MB; after a break, only the missing parts are sent again"
+    }
+  ]
+}
