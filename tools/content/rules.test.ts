@@ -40,6 +40,18 @@ test('a decision has one ladder', () => {
   ]);
 });
 
+test('a page is one source, also with a slash at the end of its address', () => {
+  const { url } = itemWith('sources/fixture-docs.json') as { url: string };
+  const twin = itemWith('sources/fixture-docs.json', { id: 'fixture-twin', url: `${url}/` });
+  assert.deepEqual(contentProblems(filesWith({ 'sources/fixture-twin.json': twin }), TODAY), [
+    {
+      file: 'sources/fixture-twin.json',
+      at: 'url',
+      reason: `the page ${url} is already sources/fixture-docs.json`,
+    },
+  ]);
+});
+
 refused(
   'a session number is used once',
   'sessions/fixture-mock.json',

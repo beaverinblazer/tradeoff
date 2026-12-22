@@ -28,7 +28,7 @@
     "runs": ["B", "B", "B"],
     "sources": [
       {
-        "source": "azure-queue-load-leveling",
+        "source": "azure-load-leveling",
         "for": "A queue lets a rush be worked off at a steady pace"
       }
     ]

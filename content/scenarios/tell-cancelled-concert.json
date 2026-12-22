@@ -29,7 +29,7 @@
     "runs": ["sender-hears", "sender-hears", "sender-hears"],
     "sources": [
       {
-        "source": "azure-queue-load-leveling",
+        "source": "azure-load-leveling",
         "for": "Messages go one way only; messages that can’t be processed must be set aside and watched"
       },
       {

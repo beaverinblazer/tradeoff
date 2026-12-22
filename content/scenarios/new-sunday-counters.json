@@ -39,7 +39,7 @@
         "for": "Unneeded parts and dependencies make a service harder to run"
       },
       {
-        "source": "azure-data-stores",
+        "source": "azure-data-store-models",
         "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
       }
     ]

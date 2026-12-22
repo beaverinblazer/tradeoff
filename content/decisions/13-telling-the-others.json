@@ -178,7 +178,7 @@
       "for": "When to call directly and when to send messages, and what each costs"
     },
     {
-      "source": "azure-queue-load-leveling",
+      "source": "azure-load-leveling",
       "for": "A queue lets work wait during a rush, and doesn’t fit if the caller needs the answer"
     },
     {

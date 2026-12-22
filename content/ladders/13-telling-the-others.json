@@ -39,7 +39,7 @@
       "for": "A direct call when the answer is needed, messages when it isn’t"
     },
     {
-      "source": "azure-queue-load-leveling",
+      "source": "azure-load-leveling",
       "for": "Messages wait in a queue until the receiver has time"
     },
     {

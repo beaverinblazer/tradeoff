@@ -36,7 +36,7 @@
         "for": "For some jobs a general database is far slower than an engine made for them: nearly ten times on one benchmark for streams, and far more in a test by people who sold the faster one"
       },
       {
-        "source": "azure-data-stores",
+        "source": "azure-data-store-models",
         "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
       }
     ]

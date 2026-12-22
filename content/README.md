@@ -159,6 +159,24 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
     searched for the same claim elsewhere.
 21. A contested decision has a card on which good engineers really split, or its page says why the cards don't.
 
+**And from the reviews of units 5 to 9**
+
+22. **A card that makes one stop sets price against price:** both options cost something, and the text has the
+    numbers for both. The runs do a sum without noticing it, so they can't tell how hard a card is. You can.
+23. Look for the cheapest form of each rejected option: a check in front, the same thing done every hour, one
+    more person. If the text doesn't rule it out, a good learner picks it, and is right.
+24. An accepted answer whose own `whatFlips` is already true in the text can't be accepted.
+25. The exercises of episodes, estimates and outages count when you look for twins, as cards do.
+26. Follow each number through every group, step and person in the text, and say if a sum is for each time or for
+    all of them. Check a "per minute" or "all day" of the story against the company's size at that point.
+27. When a number changes, look for it in the ladders and AI sessions too.
+28. In an outage every detail is in the report, also what was *not* the matter. A fact from the report rules
+    out each wrong choice.
+29. If a claim rests on one product's page, name the product. The same word means another thing in the next one.
+30. An easy shift gets harder by a second half of the new fact that cancels the obvious effect.
+31. Test each hidden flaw of an AI session against every fact of its case. One stray fact can undo it.
+32. A page is one source: look for its address in `sources/` before you write a new file.
+
 **The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
 a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.
 

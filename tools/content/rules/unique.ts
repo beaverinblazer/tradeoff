@@ -25,5 +25,7 @@ export const unique: Rule = ({ items }) => [
   ...clashes(items.sessions, 'after', ({ kind, after }) =>
     after === undefined || kind === 'mock-review' ? undefined : `the session after "${after}"`,
   ),
+  // Writers work side by side, and each would name the same page after their own fashion.
+  ...clashes(items.sources, 'url', ({ url }) => `the page ${url.replace(/\/$/, '')}`),
   ...clashes(items.episodes, 'place', ({ unit, place }) => `episode ${place} of unit ${unit}`),
 ];

@@ -41,7 +41,7 @@
       "for": "Two systems for the same job cost more and more over time, and a move needs people who own it and a date"
     },
     {
-      "source": "azure-data-stores",
+      "source": "azure-data-store-models",
       "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
     },
     {
