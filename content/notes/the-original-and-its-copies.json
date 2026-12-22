@@ -1,0 +1,14 @@
+{
+  "id": "the-original-and-its-copies",
+  "area": "scale-and-choosing",
+  "title": "The original, and what is worked out from it",
+  "text": "Some data is the original: the order, as the customer placed it. Other data is worked out from it: the list for the search, the sales of last month, a copy that is quick to read.\nFor each store, ask which of the two it is. If they disagree, the original is right. What was worked out can be thrown away and made again, as long as the original is still there and somebody knows how. So correct mistakes in the original, never in the copy.",
+  "decisions": [79],
+  "sources": [
+    {
+      "source": "azure-materialized-view",
+      "for": "What was worked out from the original can be thrown away and built again; nobody changes it directly"
+    }
+  ],
+  "ddia": [1]
+}

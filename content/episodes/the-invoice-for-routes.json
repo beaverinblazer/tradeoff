@@ -1,0 +1,26 @@
+{
+  "id": "the-invoice-for-routes",
+  "unit": 1,
+  "place": 5,
+  "title": "The invoice for routes",
+  "story": "The route planner is rented, and the customer in Kadriorg has sent another photo: 64 degrees. We have hung it up in the kitchen.\n\nThe firm takes 0.2 cents for each order. This month the invoice says €96, more than last month, and last month was more than the one before. “We could run a free one ourselves, for nothing,” says Marek. Liis looks out of the window for a while. “And who is Nothing,” asks Liis, “when it breaks on a Friday evening?”",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "Looking after a route planner of our own would take one person, about €6,000 a month. From how many orders a day does the invoice cost more than that? Count 30 days to the month.",
+    "unit": "orders a day",
+    "key": {
+      "low": 80000,
+      "high": 120000,
+      "why": "€6,000 divided by 0.2 cents is 3 million orders a month, or 100,000 a day. We have 1,600. So “for nothing” would cost us about sixty times the invoice today. But the sum also has a day on which it turns round, and it is good to know that day beforehand. Machines, and a second person for the holidays, would move it further away."
+    }
+  },
+  "ladder": {
+    "decision": 2,
+    "steps": [3, 4, 5]
+  },
+  "notes": ["easy-to-run", "leaving-a-vendor"]
+}

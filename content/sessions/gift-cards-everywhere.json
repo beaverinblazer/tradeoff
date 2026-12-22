@@ -4,7 +4,7 @@
   "kind": "challenge-drill",
   "title": "Gift cards for all of Europe, and two more",
   "unit": 1,
-  "after": "sixteen-times-the-first-month",
+  "after": "cold-soup-in-kadriorg",
   "decisions": [1],
   "persona": "You are three people, one after the other, each from another company and proud of a new design. All three are full of energy and like short answers. They are honest: what they don’t know, they say.",
   "pitches": [
@@ -39,5 +39,5 @@
       ]
     }
   ],
-  "version": 2
+  "version": 3
 }

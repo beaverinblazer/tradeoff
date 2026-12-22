@@ -1,0 +1,59 @@
+{
+  "id": "the-plan-for-tartu",
+  "number": 4,
+  "kind": "boss-fight",
+  "title": "The plan for Tartu",
+  "unit": 1,
+  "after": "four-nines-on-paper",
+  "decisions": [1, 2, 34],
+  "persona": "You are an experienced engineer in a young food delivery company. You have worked on this plan for three weeks, evenings included, and you love it. You are warm and quick, you like big numbers, and you say “let’s do it properly for once” when somebody doubts.",
+  "case": "In five months the company opens in its second city, Tartu. The plan has three parts. A new system for taking orders, only for Tartu, on twelve machines, ready for 50,000 orders a day. A route planner of our own instead of the rented one. And a contract that promises restaurants in Tartu 99.99% for the page on which they take their orders, with money back if we miss it. All six engineers work on it until the opening.\nFacts, if I ask:\n- Today we have one city, Tallinn, with 1,600 orders a day after a year. It began with 100.\n- The 50,000: “All the students of Tartu, three orders a day.” Nobody has asked a student. 40 restaurants in Tartu have signed.\n- The present system can take about 16,000 orders a day, and it could serve a second city after two weeks of work.\n- The rented route planner costs 0.2 cents an order, €96 last month. It knows the streets of Tartu. Nobody has complained about it.\n- The new planner was written on weekends by one engineer, who goes to Japan for half a year in spring. If I ask who looks after it then: “It hardly ever breaks.”\n- The page needs a partner’s payment system for every order. If I ask how that one did last year: 99.9%, about nine hours down. If I ask what the page does then: it shows an error.\n- If I ask what a missed promise costs: a month’s fee for each restaurant.",
+  "hiddenFlaws": [
+    "It is built for 50,000 orders a day, and nobody has measured anything like it. The first city needed a year to reach 1,600. The present system has room for ten times that, so Tartu can open on it, and real numbers can decide the rest.",
+    "It replaces a route planner for €96 a month with one of our own, and nobody is there to look after it. Customers don’t choose us for our routes, so this is work we could leave to others, and the one who knows it will be away.",
+    "It promises 99.99%, about 53 minutes a year. The page can’t work without the partner’s system, which was down for nine hours last year. So we would pay money back from the first year on, however well we work."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right first"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Will it scale?”",
+        "Asks for one number",
+        "Asks where a number comes from, or what a part depends on",
+        "Asks for both, and uses the answers in the next question"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against the plan as a whole",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Compares two ways for one part, with a number",
+        "Does so for two parts, and says what would change the answer"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ],
+  "version": 1
+}

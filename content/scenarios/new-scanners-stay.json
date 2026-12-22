@@ -1,0 +1,20 @@
+{
+  "id": "new-scanners-stay",
+  "card": "shift",
+  "decision": 79,
+  "domain": "logistics",
+  "text": "A freight company moves its programs from an old message system to a new one, which can do everything that the old one does. Nine of twenty have moved. In summer the old system is to be switched off.",
+  "option": "C",
+  "newFact": "The 3,000 scanners in the trucks speak only to the old system. They will be used for six more years, and nobody can change what is inside them.",
+  "key": {
+    "answer": "much-less",
+    "why": "The plan was worth its trouble because the old system would go. Now it can’t, for six years. If the move goes on, the company will look after both all that time, which is what it wanted to be rid of. Better to think again before the tenth program moves.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "swe-book-deprecation",
+        "for": "Two systems for the same job cost more and more over time, and a move needs people who own it and a date"
+      }
+    ]
+  }
+}

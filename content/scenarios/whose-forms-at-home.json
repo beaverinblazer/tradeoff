@@ -1,0 +1,24 @@
+{
+  "id": "whose-forms-at-home",
+  "card": "shift",
+  "decision": 2,
+  "domain": "public",
+  "text": "An agency runs a free program for its online forms on machines in its cellar. Six people look after it, the load hardly changes over the year, and a firm that offers the same would cost three times as much.",
+  "option": "C",
+  "newFact": "A new law: what citizens write into the forms may not leave the country. The firm’s machines stand in the same city as the agency.",
+  "key": {
+    "answer": "same",
+    "why": "The law sounds like a reason to keep everything in the cellar. But the firm can follow it just as well, so it speaks for neither side. What decided before still decides: six people, an even load, and three times the price.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "azure-kubernetes-edge",
+        "for": "Run it yourself when you need more control than a rented one gives, and your team can own its operation"
+      },
+      {
+        "source": "uk-digital-standard",
+        "for": "Before building or buying, look at the people, the skills and the money there are to run it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "apart-eight-o-clock",
+  "card": "note",
+  "note": "storage-apart-from-computing",
+  "domain": "public",
+  "text": "An agency’s cloud database keeps its data in a storage service, with two computers beside it that answer the questions. On the last day for tax returns it needs six for some hours.",
+  "choices": [
+    {
+      "id": "ready-in-minutes",
+      "text": "Four more can help within minutes, because none needs a copy of the data"
+    },
+    {
+      "id": "copy-for-days",
+      "text": "It is too late, because each of the four must first copy all of the data"
+    },
+    {
+      "id": "storage-first",
+      "text": "The storage must be made three times as large first"
+    }
+  ],
+  "key": {
+    "answer": "ready-in-minutes",
+    "why": "The data stays where it is, and the new computers read from the same place. In an ordinary database, each would have to copy everything first. They help with reading. For writing, there is often still only one.",
+    "runs": ["ready-in-minutes", "ready-in-minutes", "ready-in-minutes"],
+    "sources": [
+      {
+        "source": "aurora-storage",
+        "for": "The storage grows and shrinks by itself, and does not depend on how many computers read from it"
+      },
+      {
+        "source": "neon-architecture",
+        "for": "Computing and storage talk over the network; a computer can be stopped and started without moving data, and keeps what it reads often close by"
+      }
+    ]
+  }
+}

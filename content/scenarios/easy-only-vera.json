@@ -1,0 +1,32 @@
+{
+  "id": "easy-only-vera",
+  "card": "note",
+  "note": "easy-to-run",
+  "domain": "clinics",
+  "text": "For a year, two designs for a clinic’s lab results ran side by side. The clever one stopped twice, and each time it took five hours until Vera had come and found out why. The plain one stopped once a month, and whoever was on duty had it running again after ten minutes.",
+  "choices": [
+    {
+      "id": "plain-one",
+      "text": "Take the plain one: it stops more often, and is gone for less time"
+    },
+    {
+      "id": "clever-one",
+      "text": "Take the clever one: it stops six times less often"
+    },
+    {
+      "id": "vera-writes",
+      "text": "Take the clever one, and let Vera write down how it works"
+    }
+  ],
+  "key": {
+    "answer": "plain-one",
+    "why": "The clever one was gone for ten hours, the plain one for two. How often something stops is half of the sum. The other half is how long it takes until somebody has it running again, and that somebody is not always Vera. Notes help, but not as much as having nothing to explain.",
+    "runs": ["plain-one", "plain-one", "plain-one"],
+    "sources": [
+      {
+        "source": "operations-friendly-services",
+        "for": "Keep it simple, let it restart and repair itself, and turn long instructions into scripts that have been tried"
+      }
+    ]
+  }
+}

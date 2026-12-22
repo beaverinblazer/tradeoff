@@ -1,0 +1,44 @@
+{
+  "id": "whose-banks-and-newsrooms",
+  "card": "compare",
+  "decision": 2,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "A payment firm has a program of its own that picks the bank for each payment. Others sell such programs. But with this one, two more payments in a hundred go through, and that is what shops talk about when they sign."
+    },
+    {
+      "domain": "documents",
+      "text": "A company for shared documents has made its own editor. No editor on the market lets three hundred people type on one page. Newsrooms do just that on election night, and they pay for little else."
+    }
+  ],
+  "choices": [
+    {
+      "id": "chosen-for-it",
+      "text": "It is what they are chosen for"
+    },
+    {
+      "id": "not-for-sale",
+      "text": "Nobody sells anything that does the job"
+    },
+    {
+      "id": "earns-each-time",
+      "text": "Every single use of it earns a little money"
+    },
+    {
+      "id": "nobody-may-copy",
+      "text": "If others knew how it works, they could copy it"
+    }
+  ],
+  "key": {
+    "answer": "chosen-for-it",
+    "why": "One could be bought and the other couldn’t, and one earns with every use and the other doesn’t. But both are the reason why customers sign. There a team of one’s own is well spent.",
+    "runs": ["chosen-for-it", "chosen-for-it", "chosen-for-it"],
+    "sources": [
+      {
+        "source": "uk-digital-standard",
+        "for": "Build only where the need is unique or rare, the offers are few or can’t be made to fit, or there is a clear reason to own it"
+      }
+    ]
+  }
+}

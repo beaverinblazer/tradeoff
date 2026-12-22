@@ -1,0 +1,36 @@
+{
+  "id": "apart-thirty-copies",
+  "card": "note",
+  "note": "storage-apart-from-computing",
+  "domain": "platform",
+  "text": "Thirty programmers each want a database of their own to try things out, and use it for about 40 hours a month. The one they rent keeps storage and computers apart. A computer costs 20 cents an hour, and is off when nobody uses it. Storage costs €2 a month for each database.",
+  "choices": [
+    {
+      "id": "three-hundred",
+      "text": "About €300 a month for all thirty"
+    },
+    {
+      "id": "no-storage",
+      "text": "About €240 a month, since what is off costs nothing"
+    },
+    {
+      "id": "always-on",
+      "text": "About €4,400 a month, since a database must always run"
+    }
+  ],
+  "key": {
+    "answer": "three-hundred",
+    "why": "Forty hours at 20 cents are €8, and thirty times that is €240. The data doesn’t live in the computer, so the computer may go. But the data stays, and so does the bill for it: €60 for all thirty.",
+    "runs": ["three-hundred", "three-hundred", "three-hundred"],
+    "sources": [
+      {
+        "source": "neon-architecture",
+        "for": "Computing and storage talk over the network; a computer can be stopped and started without moving data, and keeps what it reads often close by"
+      },
+      {
+        "source": "aurora-storage",
+        "for": "The storage grows and shrinks by itself, and does not depend on how many computers read from it"
+      }
+    ]
+  }
+}

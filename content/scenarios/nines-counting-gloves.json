@@ -1,0 +1,40 @@
+{
+  "id": "nines-counting-gloves",
+  "card": "fork",
+  "decision": 34,
+  "domain": "clinics",
+  "text": "Forty clinics share a page that shows how many gloves and plasters are left. Nurses open it on Thursdays, before they order more. Last year it was down on two Thursdays. On each, a nurse in every clinic counted the shelf by hand, which takes twenty minutes. If someone were paid to watch the page day and night, that would cost €3,000 a month. “This is about patients,” says the plan. “Here things have to work.”",
+  "reasons": [
+    {
+      "id": "count-by-hand",
+      "text": "A day without it costs each clinic twenty minutes of counting"
+    },
+    {
+      "id": "about-patients",
+      "text": "In a clinic, whatever fails can end up harming a patient"
+    },
+    {
+      "id": "hardly-breaks",
+      "text": "Two days in a year are so few that nobody can have noticed"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Two bad Thursdays in forty clinics made 27 hours of counting in a whole year. For that nobody has to be paid €36,000. The nurses did notice, and they knew what to do. That it is about patients is true of the clinic, and not of this page: a nurse with a pencil can stand in for it.",
+    "cost": "Now and then a Thursday on which forty nurses count plasters.",
+    "whatFlips": "If the page ordered the gloves by itself and nobody looked at the shelf any more, a day could empty it.",
+    "reason": "count-by-hand",
+    "decidedBy": ["which takes twenty minutes", "that would cost €3,000 a month"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Make a service as reliable as it needs to be, and no more: the target depends on what users expect and what a failure costs"
+      },
+      {
+        "source": "sre-embracing-risk",
+        "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+      }
+    ]
+  }
+}

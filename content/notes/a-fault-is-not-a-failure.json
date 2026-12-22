@@ -1,0 +1,18 @@
+{
+  "id": "a-fault-is-not-a-failure",
+  "area": "scale-and-choosing",
+  "title": "A fault is not yet a failure",
+  "text": "A disk dies: that is a fault. Nobody can order dinner: that is a failure. A good design keeps the first from becoming the second, mostly by having two of something.\nBut two help only if they don’t fall over for the same reason. Two disks from one box, one update for both machines, two cables in one trench: that is one thing in two pieces. And look at people too. Many failures begin with an ordinary change on an ordinary day.",
+  "decisions": [34],
+  "sources": [
+    {
+      "source": "internet-service-failures",
+      "for": "A fault in a part need not become a failure of the service; in two of three services, mistakes by the people who ran them were the main cause of failures"
+    },
+    {
+      "source": "google-storage-availability",
+      "for": "Machines often fail together: in one large study 37% of failures came in a group"
+    }
+  ],
+  "ddia": [2]
+}

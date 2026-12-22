@@ -60,7 +60,7 @@ People type “mushroom” into the search box and find what they want, though t
 
 - **Ladder:** 79, steps 1–4
 - **Exercise (fork):** Do we leave the search where it is, put a search engine beside the database, or move all the dishes into one? *Answer:* leave it where it is. *Reason:* the test shows that it is fast enough, and a second system needs care for years.
-- **Diagram:** adds the search box, with its arrow to the database.
+- **Diagram:** adds the search, with its arrow to the database.
 - **Notes:** N9
 - **Beside the table:** a million dishes (step 2) come in year 6, and step 3 later still.
 
@@ -78,7 +78,7 @@ The page with sales figures broke on Friday evening, and nobody in the office no
 Restaurants now take their orders on that page, and the new plan promises 99.99%. On the drawing the page needs the application, the database and a partner's payment system.
 
 - **Ladder:** 34, steps 3–4
-- **Exercise (flaw):** Tap the part that makes the promise impossible, however well we work. *Answer:* the partner's payment system.
+- **Exercise (flaw):** Tap the box that makes the promise impossible, however well we work. *Answer:* the partner's payment system.
 - **Diagram:** adds the partner's payment system, which the page waits for. Every part now shows how much of the time it works: the application 99.995%, the database 99.995%, the partner 99.9%.
 - **Notes:** N5
 
