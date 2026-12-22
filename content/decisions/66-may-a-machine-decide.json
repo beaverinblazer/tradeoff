@@ -101,6 +101,14 @@
       "why": "That one comes first: may this data be used for it at all? A good score made from data that was given for something else is still a wrong one."
     },
     {
+      "decision": 67,
+      "why": "That one asks if a model can do the job well. A model can be very good at it, and the decision may still not be its own."
+    },
+    {
+      "decision": 72,
+      "why": "That one is about whoever reads an answer. This one is about somebody who is decided about, and who may never see it."
+    },
+    {
       "decision": 75,
       "why": "That one asks what a program may do for us without asking. This one asks what it may decide about somebody."
     }

@@ -112,6 +112,10 @@
       "why": "That one is about putting a list in order, which is often the first thing a small model is trained for. Here it is about whether a job needs a model at all."
     },
     {
+      "decision": 66,
+      "why": "That one asks if a machine may decide something about a person at all. Here it is about whether a model does the job well."
+    },
+    {
       "decision": 73,
       "why": "That one asks how freely a model may go about its work. Here it is about whether to use one."
     }

@@ -121,6 +121,10 @@
     {
       "decision": 65,
       "why": "That one is about a new use. A new use doesn’t make the old time longer."
+    },
+    {
+      "decision": 77,
+      "why": "That one asks what an agent should note for its next task, and where. If a note is about a person, this one says how long it may stay."
     }
   ],
   "keepInMind": [
