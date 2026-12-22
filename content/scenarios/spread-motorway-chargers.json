@@ -1,0 +1,43 @@
+{
+  "id": "spread-motorway-chargers",
+  "card": "fork",
+  "decision": 9,
+  "domain": "energy",
+  "text": "Each of 40,000 car chargers keeps one connection open to a company’s eight servers and sends a small message about once a minute. The messages are locked in the charger, and only the servers have the key. The city that owns the chargers insists on that. 400 of them stand at motorways and send ten times as many messages as the others. The programmers would love to see on the way which messages are slow.",
+  "reasons": [
+    {
+      "id": "locked-and-many",
+      "text": "Nothing on the way can read a message, and so many chargers even each other out"
+    },
+    {
+      "id": "motorway-load",
+      "text": "A few chargers send far more than the rest, so each message needs a choice of its own"
+    },
+    {
+      "id": "knows-its-chargers",
+      "text": "A server that always hears the same chargers can remember what they said last"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The balancer sees 40,000 locked connections, so connections are all it can share out. Is that fair enough? The 400 busy chargers send less than a tenth of all messages, and about fifty of them land on each server. A few more here, a few less there: nobody will notice. To choose a server for each message, somebody on the way would need the key.",
+    "cost": "When a server restarts, its 5,000 chargers move to the others, and it has little to do until some of them connect again. And nobody sees on the way which messages are slow.",
+    "whatFlips": "If four large car parks sent half of all messages, each over one connection, luck would no longer even it out. Then the city would have to let the balancer read along.",
+    "reason": "locked-and-many",
+    "decidedBy": [
+      "only the servers have the key",
+      "Each of 40,000 car chargers keeps one connection open"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "microsoft-grpc-performance",
+        "for": "A balancer that shares out connections works for short, separate ones, and sends every call of one long connection to the same server"
+      },
+      {
+        "source": "kubernetes-grpc-balancing",
+        "for": "With one long connection, balancing by connection does nothing more once it is open, so the requests must be balanced"
+      }
+    ]
+  }
+}

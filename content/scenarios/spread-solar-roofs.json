@@ -1,0 +1,20 @@
+{
+  "id": "spread-solar-roofs",
+  "card": "shift",
+  "decision": 9,
+  "domain": "energy",
+  "text": "May the next car in this street charge faster? To answer, a server needs a plan of the street’s cables. It loads it in half a second and keeps it in memory. All questions about a street go to the same server. No street asks much more than another.",
+  "option": "D",
+  "newFact": "The plans now show every solar roof as well. Loading one takes nine seconds.",
+  "key": {
+    "answer": "more",
+    "why": "The only reason to send a street to the same server is what this server has already loaded. That was worth half a second, which many people wouldn’t have noticed. Now it is worth nine. The price has gone up a little too: when a server stops, its streets wait longer. But without this rule every server would load every street.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "consistent-hashing-bounded-loads",
+        "for": "Each key stays with its server, no server goes far above the average, and what doesn’t fit goes to the next one"
+      }
+    ]
+  }
+}

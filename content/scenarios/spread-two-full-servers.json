@@ -1,0 +1,63 @@
+{
+  "id": "spread-two-full-servers",
+  "card": "ask",
+  "decision": 9,
+  "domain": "assistant",
+  "text": "“Two of our nine servers are always full, and the other seven are bored,” says a team that runs an assistant for companies. “The balancer is broken. We’d like to buy a better one.” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-is-shared",
+      "text": "What does the balancer share out, and how long does a connection stay open?",
+      "worth": 3,
+      "why": "If it shares out connections, and a few of them stay open all day, those two servers simply got the busy ones. The balancer does what it was told."
+    },
+    {
+      "id": "how-uneven",
+      "text": "How long does the longest question take, compared with a normal one?",
+      "worth": 3,
+      "why": "If a few take a hundred times as long, an equal number for each server is not equal work."
+    },
+    {
+      "id": "goes-by-customer",
+      "text": "Is there a rule that sends a customer to a certain server?",
+      "worth": 3,
+      "why": "Then the two full servers may just have the largest customers, and any new balancer with this rule would fill them again."
+    },
+    {
+      "id": "since-when",
+      "text": "Since when has it been like this?",
+      "worth": 1,
+      "why": "It may lead to a change that caused it. But it doesn’t say how the work is shared out today."
+    },
+    {
+      "id": "price-of-better",
+      "text": "What would the better one cost?",
+      "worth": 0,
+      "why": "That matters once you know that the old one is the problem. So far it is only a suspect."
+    },
+    {
+      "id": "next-year",
+      "text": "How many servers will there be next year?",
+      "worth": 0,
+      "why": "More servers would change nothing. Seven of nine have nothing to do now."
+    }
+  ],
+  "key": {
+    "why": "The team has seen two full servers and blamed the box in front of them. Most of the time it does exactly what it was told, and the rule doesn’t fit the work. So ask what is shared out, and how unequal the pieces are.",
+    "runs": [
+      ["what-is-shared", "how-uneven"],
+      ["what-is-shared", "how-uneven"],
+      ["what-is-shared", "how-uneven"]
+    ],
+    "sources": [
+      {
+        "source": "kubernetes-grpc-balancing",
+        "for": "With one long connection, balancing by connection does nothing more once it is open, so the requests must be balanced"
+      },
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Taking turns can load servers unevenly when requests differ in cost or machines differ in speed"
+      }
+    ]
+  }
+}

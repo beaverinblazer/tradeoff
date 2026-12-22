@@ -1,0 +1,43 @@
+{
+  "id": "spread-nine-hundred-pages",
+  "card": "fork",
+  "decision": 9,
+  "domain": "documents",
+  "text": "Twenty equal servers turn documents into files for printing. Most documents have three pages and take a fifth of a second. Some have 900 pages and take a minute, and nobody knows which before it is done. The servers get them in turn, and now and then a letter waits behind two novels. A server remembers the pictures of what it has just printed, so a second time takes only half as long. One document in forty is printed a second time.",
+  "reasons": [
+    {
+      "id": "unknown-length",
+      "text": "Some take three hundred times as long as others, and it doesn’t show beforehand"
+    },
+    {
+      "id": "remembers-pictures",
+      "text": "A server that has had a document before is twice as quick with it the second time"
+    },
+    {
+      "id": "equal-machines",
+      "text": "The servers are all equal, so each of them should get the same number of documents"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Equal numbers are not equal work when a novel takes as long as 300 letters. What can be known is which server still has much to do, so the next document goes to one that hasn’t. The remembered pictures are a nice extra: they save half the time on one document in forty, and that is about one per cent of the work.",
+    "cost": "The balancer must keep count for every server. And one that fails at once looks free, so failures have to be noticed quickly.",
+    "whatFlips": "If most documents were printed again and again, the remembered pictures would save more than the balancing does.",
+    "reason": "unknown-length",
+    "decidedBy": [
+      "nobody knows which before it is done",
+      "One document in forty is printed a second time"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Taking turns can load servers unevenly when requests differ in cost or machines differ in speed"
+      },
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Sending requests where the fewest are in progress, and how a broken server that fails fast then attracts them"
+      }
+    ]
+  }
+}

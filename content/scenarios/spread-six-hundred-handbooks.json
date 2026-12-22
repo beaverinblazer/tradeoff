@@ -1,0 +1,40 @@
+{
+  "id": "spread-six-hundred-handbooks",
+  "card": "fork",
+  "decision": 9,
+  "domain": "assistant",
+  "text": "An assistant answers questions for 600 companies, on twenty servers. Before a server can answer for a company, it has to load that company’s handbook, and that takes eight seconds. Then the handbook stays in memory, where there is room for forty of them. Some questions are answered in one second, others take twenty. The largest company asks three questions in every hundred.",
+  "reasons": [
+    {
+      "id": "thirty-fit",
+      "text": "Each server then needs only the handbooks that it has room for"
+    },
+    {
+      "id": "uneven-questions",
+      "text": "Some questions take twenty times as long, so a free server should get the next one"
+    },
+    {
+      "id": "largest-company",
+      "text": "One company alone could fill a server, so its questions have to be spread out"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "600 companies on twenty servers are thirty for each, and there is room for forty. So if each company has its server, its handbook is loaded once and stays. If any server may get any question, each needs all 600 and has room for forty, so most people wait eight seconds before anything happens. The largest company is no danger: three questions in a hundred, and a server carries five.",
+    "cost": "A server that gets several long questions at once falls behind while others are free. And when one stops, its thirty handbooks are loaded again elsewhere.",
+    "whatFlips": "If one company came to ask a quarter of all questions, its server couldn’t carry it. Its questions would have to be shared by several.",
+    "reason": "thirty-fit",
+    "decidedBy": ["it has to load that company’s handbook", "room for forty of them"],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "consistent-hashing-bounded-loads",
+        "for": "Each key stays with its server, no server goes far above the average, and what doesn’t fit goes to the next one"
+      },
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Taking turns can load servers unevenly when requests differ in cost or machines differ in speed"
+      }
+    ]
+  }
+}
