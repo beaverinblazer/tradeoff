@@ -1,0 +1,44 @@
+{
+  "id": "near-ninety-thousand-lights",
+  "card": "fork",
+  "decision": 58,
+  "domain": "events",
+  "text": "At a festival, 90,000 guests wear a wristband with a light. Every five seconds each one reports where it is, and gets back how many others are within about ten metres: the more there are, the brighter it glows. If it is told 14 instead of 15, the light looks the same. The organiser’s database can do maps. In a test it took 4,000 new positions a second. A plain list in memory takes any number of them, but to measure one wristband against all the others takes 18 milliseconds.",
+  "reasons": [
+    {
+      "id": "too-many-moves",
+      "text": "Too many positions change each second, and roughly right is good enough"
+    },
+    {
+      "id": "one-small-field",
+      "text": "The festival is one small field, so everybody on it fits into one list in memory"
+    },
+    {
+      "id": "must-count-right",
+      "text": "The program has to count exactly who is within ten metres"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "too-many-moves",
+    "decidedBy": [
+      "Every five seconds",
+      "it took 4,000 new positions a second",
+      "the light looks the same"
+    ],
+    "why": "90,000 wristbands every five seconds are 18,000 new positions a second, more than four times what the database took. The list in memory has another trouble: 18,000 questions a second, at 18 milliseconds each, would keep more than 300 processor cores busy. With cells of about ten metres, a new position is one write, and a question looks into nine cells instead of at 90,000 people.",
+    "cost": "The count is wrong near the edges, by one or two.",
+    "whatFlips": "If a wristband reported only once a minute, that would be 1,500 positions a second, and the database could do it all.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-geoadd",
+        "for": "A position is kept under a code for its cell; to find what is near, the cell and those around it are looked at"
+      },
+      {
+        "source": "postgis-spatial-indexes",
+        "for": "Without an index for places every record is looked at; the index has its cost on every write"
+      }
+    ]
+  }
+}

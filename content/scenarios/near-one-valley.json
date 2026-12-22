@@ -1,0 +1,24 @@
+{
+  "id": "near-one-valley",
+  "card": "shift",
+  "decision": 58,
+  "domain": "stays",
+  "text": "A site has 2,000 holiday homes in the Alps. Guests choose a cable car and see the homes near it. The program takes those in a rectangle around it and measures the distance to each. That takes five milliseconds.",
+  "option": "A",
+  "newFact": "The site buys another one, and now has 900,000 homes all over Europe. Guests have to choose a valley or an island first. Each home is listed under one of them, and none has more than 3,000 homes.",
+  "key": {
+    "answer": "same",
+    "why": "900,000 instead of 2,000 sounds like the end of measuring one by one. But the program never sees them all. It takes the homes of one valley by its name, with an ordinary index, and there are 3,000 at most. That takes a few milliseconds, as before. What counts isn’t how many places there are, but how many are left to measure for one question.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgis-workshop-indexing",
+        "for": "With a few thousand records a question is quick enough even without an index"
+      },
+      {
+        "source": "postgis-spatial-indexes",
+        "for": "Without an index for places every record is looked at; the index has its cost on every write"
+      }
+    ]
+  }
+}

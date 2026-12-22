@@ -1,0 +1,53 @@
+{
+  "id": "near-the-next-pharmacy",
+  "card": "ask",
+  "decision": 58,
+  "domain": "clinics",
+  "text": "“Patients should see on our website which pharmacies are near them,” says a team at a group of clinics. “We’d like to buy a database that is made for maps. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "how-many-do-they-move",
+      "text": "How many pharmacies are there, and does anything about their places change?",
+      "worth": 3,
+      "why": "Some thousand that stay where they are can be measured one by one, with what is there today. Millions, or things that move, are another matter."
+    },
+    {
+      "id": "near-or-inside",
+      "text": "Is it only about what is near, or also about whose area an address is in?",
+      "worth": 3,
+      "why": "Areas with borders need an index that can hold shapes. For the nearest pharmacy that isn’t needed."
+    },
+    {
+      "id": "how-many-patients",
+      "text": "How many patients will look at the same time?",
+      "worth": 1,
+      "why": "It matters once the places are many. A few thousand can be measured for a lot of people."
+    },
+    {
+      "id": "which-map",
+      "text": "Whose map will be shown on the page?",
+      "worth": 0,
+      "why": "That is the picture. How the places are found is another question."
+    },
+    {
+      "id": "opening-hours",
+      "text": "Where do the opening hours come from?",
+      "worth": 0,
+      "why": "Patients will want to know, but it doesn’t change how a place is found."
+    }
+  ],
+  "key": {
+    "why": "The team has chosen a cure and hasn’t said how large the trouble is. The number of places and whether they move decide between measuring, an index and cells. Whether there are borders decides if points are enough.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgis-spatial-indexes",
+        "for": "Without an index for places every record is looked at; the index has its cost on every write"
+      },
+      {
+        "source": "postgis-workshop-indexing",
+        "for": "With a few thousand records a question is quick enough even without an index"
+      }
+    ]
+  }
+}

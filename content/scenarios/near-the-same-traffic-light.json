@@ -1,0 +1,37 @@
+{
+  "id": "near-the-same-traffic-light",
+  "card": "price",
+  "decision": 58,
+  "domain": "community",
+  "text": "An app for cyclists shows you who else from your club is riding nearby. It cuts the map into squares of 500 metres. Everybody’s phone says every few seconds in which square it is, and the app shows all who are in yours. It is cheap, and it works with 200,000 riders. On Sunday two friends stop at the same traffic light, one on each side of the road, and neither sees the other on the screen.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "neighbours-together",
+      "text": "That two who are close to each other are always in the same square"
+    },
+    {
+      "id": "moving-riders",
+      "text": "That riders are found although they move all the time"
+    },
+    {
+      "id": "many-at-once",
+      "text": "That very many can say at the same moment where they are"
+    },
+    {
+      "id": "empty-roads",
+      "text": "That one is also found where hardly anybody is riding"
+    }
+  ],
+  "key": {
+    "answer": "neighbours-together",
+    "why": "Somewhere every square has an edge, and here it runs along the middle of the road. Somebody 400 metres away counts as near, and a friend at ten metres doesn’t. So look into the eight squares around as well, and then measure the distance to those who are found. That is nine looks instead of one, still very little.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-geoadd",
+        "for": "A position is kept under a code for its cell; to find what is near, the cell and those around it are looked at"
+      }
+    ]
+  }
+}

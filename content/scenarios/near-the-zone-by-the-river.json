@@ -1,0 +1,34 @@
+{
+  "id": "near-the-zone-by-the-river",
+  "card": "messy",
+  "decision": 58,
+  "domain": "logistics",
+  "text": "30,000 trucks report every ten seconds where they are. The database can do maps, and in a test it took 1,200 new positions a second. 6,000 times a second a program asks which trucks are near a load. To measure the distance to every truck takes six milliseconds. There are also 900 zones that trucks may not enter. Their borders follow rivers and streets, and each time it happens costs €250. At 80 kilometres an hour, a driver must be warned at least 300 metres before. “Let’s save only every third position,” says a colleague.",
+  "constraints": [
+    "every ten seconds",
+    "it took 1,200 new positions a second",
+    "Their borders follow rivers and streets",
+    "warned at least 300 metres before"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "30,000 trucks every ten seconds are 3,000 positions a second, and the database takes 1,200. Every third position would fit, but in thirty seconds a truck drives more than 600 metres and is in the zone before we know. To measure every truck, 6,000 times a second, would keep 36 processor cores busy. So keep the trucks by cell. The zones don’t move, so their exact shapes can stay in the database, and only trucks in a cell near a border have to be checked against them.",
+    "cost": "Two ways side by side: rough cells for the trucks, and an exact check near a border.",
+    "whatFlips": "If the trucks reported once a minute and no zone cost a fine, the database could take all of it, 500 positions a second.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-geoadd",
+        "for": "A position is kept under a code for its cell; to find what is near, the cell and those around it are looked at"
+      },
+      {
+        "source": "postgis-spatial-indexes",
+        "for": "Without an index for places every record is looked at; the index has its cost on every write"
+      },
+      {
+        "source": "h3-indexing",
+        "for": "Where exact borders count, cells can come first and an exact check after them"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "near-inside-or-outside",
+  "card": "compare",
+  "decision": 58,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "When the light goes out, two million homes ask the same thing: which of 60 firms repairs our line? The firms divided the country among them in 1950, along streams and old railway lines."
+    },
+    {
+      "domain": "events",
+      "text": "For a street festival, some streets are closed for three days. 14,000 people live inside, and each of them gets a pass. The closed part follows the river and leaves out a hospital."
+    }
+  ],
+  "choices": [
+    {
+      "id": "side-of-the-line",
+      "text": "It counts on which side of a crooked line an address lies"
+    },
+    {
+      "id": "nearest-one",
+      "text": "It counts which of several places is nearest to an address"
+    },
+    {
+      "id": "too-many-to-check",
+      "text": "There are too many addresses to check them one after another"
+    },
+    {
+      "id": "for-three-days",
+      "text": "The line is only there for a few days, so it isn’t worth much work"
+    }
+  ],
+  "key": {
+    "answer": "side-of-the-line",
+    "why": "The firm next door may be the wrong one, and a neighbour across the river gets no pass. So distance says nothing in either case. The two million homes are only in the first, and the three days only in the second. Both ask whether a point is inside a shape, and squares would get it wrong along every stream. An index for places can hold shapes, and checks exactly.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgis-workshop-indexing",
+        "for": "The index finds boxes that may fit, and an exact test follows"
+      },
+      {
+        "source": "h3-indexing",
+        "for": "Cells are rough at a border: where it must be exact, an exact check is needed as well"
+      }
+    ]
+  }
+}

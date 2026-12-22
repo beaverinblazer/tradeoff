@@ -1,0 +1,40 @@
+{
+  "id": "near-cough-map",
+  "card": "fork",
+  "decision": 58,
+  "domain": "clinics",
+  "text": "Clinics report each case of whooping cough with the place where the patient lives: 40 million so far, and two more a second. Doctors look at a map that shows how many cases there are, from a single street up to the whole country, 200 areas on each screen. Each time the database counts what lies inside them. For a street that is quick, with its index for maps. For the whole country it takes a minute, and 500 doctors begin with that every morning. Counting by district at night was tried. In the large districts there was always more of everything, and the doctors learned nothing from it.",
+  "reasons": [
+    {
+      "id": "counted-by-area",
+      "text": "What is asked is how many there are in equal areas, large and small"
+    },
+    {
+      "id": "index-does-streets",
+      "text": "The index is quick for a street, so it only needs a faster machine"
+    },
+    {
+      "id": "night-is-enough",
+      "text": "Cases change slowly, so it is enough to count the districts each night"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "counted-by-area",
+    "decidedBy": ["how many cases there are", "from a single street up to the whole country"],
+    "why": "An index for places helps to find a few among many. For the whole country all 40 million are wanted, and there is nothing to leave out. So keep a number for each cell, in some eight sizes. A new case then adds one to eight numbers, twice a second, and a map of any size reads 200 finished numbers. The cells are about equally large, so more cases in one of them mean something.",
+    "cost": "Large cells hold the small ones only roughly. And whoever wants the cases of one town exactly must count them another way.",
+    "whatFlips": "If the doctors asked for the cases within a certain town, with its real border, the index for places would be right.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "h3-aggregation",
+        "for": "Cells for counting by area, with neighbours at equal distances"
+      },
+      {
+        "source": "h3-indexing",
+        "for": "Small cells are put together into large ones quickly, and only roughly"
+      }
+    ]
+  }
+}

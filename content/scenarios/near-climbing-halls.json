@@ -1,0 +1,40 @@
+{
+  "id": "near-climbing-halls",
+  "card": "fork",
+  "decision": 58,
+  "domain": "community",
+  "text": "An app for climbers knows 3,400 climbing halls and shows those nearest to you. On Sundays, 60 people a second ask for that. For each of them the program measures the distance to all the halls, which takes one millisecond. About once a week a new hall opens. The rented database can’t do maps. One that can costs €120 more a month, and the move would take a weekend. “Then we’d be ready for the whole world,” says a colleague. The whole world has about 12,000 halls.",
+  "reasons": [
+    {
+      "id": "measured-in-time",
+      "text": "All the halls there are can be measured in time, today and later"
+    },
+    {
+      "id": "halls-stay-put",
+      "text": "Halls don’t move, so an index for them is made once and stays right"
+    },
+    {
+      "id": "must-grow",
+      "text": "The app may grow to the whole world, so it needs a way that has no limit"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "measured-in-time",
+    "decidedBy": ["which takes one millisecond", "about 12,000 halls"],
+    "why": "Sixty questions of one millisecond keep one processor core busy for six hundredths of each second. With all the halls in the world it would be about a fifth. So the present way is good enough for any future this app can have, and it is there already. That halls don’t move is true, and it would make an index cheap to keep. But it would still cost a move and €120 a month, to save something nobody notices.",
+    "cost": "Each question measures halls on the other side of the earth. That is silly, and cheap.",
+    "whatFlips": "If the app also showed the two million rocks and routes outdoors, measuring them all would take more than half a second for each question.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgis-spatial-indexes",
+        "for": "Without an index for places every record is looked at; the index has its cost on every write"
+      },
+      {
+        "source": "postgis-workshop-indexing",
+        "for": "With a few thousand records a question is quick enough even without an index"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "near-free-at-last",
+  "card": "fork",
+  "decision": 58,
+  "domain": "energy",
+  "text": "An app shows drivers the nearest car chargers that are free. There are 260,000 of them in Europe, and about every ten minutes a new one is built. Some 900 times a second, one of them becomes free or busy. That is kept in a table of its own. At noon, 300 drivers a second ask. For each, the program checks all the chargers in the rectangle on the screen, which takes 200 milliseconds. A colleague has read how taxi companies do it: they cut the map into squares, because everything changes each second. The database can do maps, but nobody has used that yet.",
+  "reasons": [
+    {
+      "id": "nothing-moves",
+      "text": "What changes is whether they are free, and not where they stand"
+    },
+    {
+      "id": "too-many-changes",
+      "text": "900 changes a second are too many to keep an index in order"
+    },
+    {
+      "id": "only-on-screen",
+      "text": "Only the chargers on the screen are checked, and not all 260,000"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "nothing-moves",
+    "decidedBy": [
+      "about every ten minutes a new one is built",
+      "That is kept in a table of its own"
+    ],
+    "why": "Taxis move, and chargers don’t. The 900 changes a second go into another table and never touch the place, so an index for places has something to do once in ten minutes. The database can do that today. The present way can’t stay: 300 questions a second at 200 milliseconds each keep 60 processor cores busy. Squares would work too, but they’d be a system of our own, built for a trouble that we don’t have.",
+    "cost": "An index for places to keep up, and after it a look into the other table for who is free.",
+    "whatFlips": "If the chargers were on trucks and drove to the cars, their places would change all day, and the colleague would be right.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgis-spatial-indexes",
+        "for": "Without an index for places every record is looked at; the index has its cost on every write"
+      },
+      {
+        "source": "postgres-hot-updates",
+        "for": "In PostgreSQL, a change that touches no indexed column needs no new entry in the index"
+      }
+    ]
+  }
+}
