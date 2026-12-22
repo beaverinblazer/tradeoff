@@ -9,7 +9,7 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 
 | Folder or file | One item is | Its file name |
 | --- | --- | --- |
-| `course.json` | The units, the domains scenarios are set in, the scenarios of the two tests | |
+| `course.json` | The units, the [domains](../docs/domains.md) scenarios are set in, the scenarios of the two tests | |
 | `decisions/` | A decision and its page | `13-any-words.json`, by its number |
 | `ladders/` | A decision's ladder | `13-any-words.json`, by its decision's number |
 | `scenarios/` | One card with its answer key: fork, messy, shift, ask, price, compare or note | its `id` |
