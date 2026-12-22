@@ -199,6 +199,9 @@ importers:
 
   app:
     dependencies:
+      '@tradeoff/content':
+        specifier: workspace:*
+        version: link:../content
       preact:
         specifier: 11.3.0
         version: 11.3.0
@@ -221,6 +224,12 @@ importers:
       vitest:
         specifier: 5.1.2
         version: 5.1.2(@types/node@24.19.5)(jsdom@31.3.0)(vite@8.4.4(@types/node@24.19.5)(esbuild@0.28.2)(jiti@2.7.0))
+
+  content:
+    dependencies:
+      zod:
+        specifier: 4.6.7
+        version: 4.6.7
 
 packages:
 

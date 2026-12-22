@@ -1,0 +1,69 @@
+// What an AI session's prompt is made of. The app adds the format of the result code.
+import { z } from 'zod';
+import { CodeNumber, Slug, Text, UnitNumber } from './common.ts';
+
+/** One line of the scoring guide, with what each score from 0 to 4 looks like. */
+const GuideLine = z.strictObject({
+  dimension: Text,
+  scores: z.tuple([Text, Text, Text, Text, Text]),
+});
+
+/** A prompt longer than this may not fit a chat app's link. */
+export const MAX_PROMPT = 6000;
+
+export const Session = z
+  .strictObject({
+    id: Slug,
+    /** The S07 of the result code. */
+    number: CodeNumber,
+    kind: z.enum([
+      'boss-fight',
+      'your-design',
+      'teach-back',
+      'challenge-drill',
+      'field-mission',
+      'ask-why',
+      'mock-review',
+    ]),
+    title: Text,
+    /** Stored with each score, so scores months apart can be compared; raise it on any change. */
+    version: z.int().min(1),
+    unit: UnitNumber.optional(),
+    /** Mock reviews only: 0 is week 0, then the three checkpoints. */
+    checkpoint: z.int().min(0).max(3).optional(),
+    /** The decisions it can find weak. */
+    decisions: z.array(CodeNumber).default([]),
+    /** Who the AI is: written to the AI, not to the learner. */
+    persona: Text,
+    /** The design, pitch or task. */
+    case: Text,
+    /** Flaws the AI keeps to itself until the learner finds them. */
+    hiddenFlaws: z.array(Text).default([]),
+    guide: z.array(GuideLine).min(4).max(5).optional(),
+  })
+  .superRefine((session, ctx) => {
+    const problem = (path: string, message: string) => {
+      ctx.addIssue({ code: 'custom', path: [path], message });
+    };
+    const { kind } = session;
+    if (kind === 'boss-fight' && session.unit === undefined) {
+      problem('unit', 'a boss fight closes a unit');
+    }
+    if (kind === 'boss-fight' && session.hiddenFlaws.length === 0) {
+      problem('hiddenFlaws', 'a boss fight needs a flaw to find');
+    }
+    if ((kind === 'mock-review') !== (session.checkpoint !== undefined)) {
+      problem('checkpoint', 'a mock review, and nothing else, has a checkpoint');
+    }
+    if (kind !== 'ask-why' && !session.guide) problem('guide', 'a scored session needs a guide');
+    const length = [
+      session.persona,
+      session.case,
+      ...session.hiddenFlaws,
+      ...(session.guide ?? []).flatMap((line) => [line.dimension, ...line.scores]),
+    ].join('\n').length;
+    if (length > MAX_PROMPT) {
+      problem('case', `the prompt's parts hold ${length} characters; at most ${MAX_PROMPT} fit`);
+    }
+  });
+export type Session = z.output<typeof Session>;

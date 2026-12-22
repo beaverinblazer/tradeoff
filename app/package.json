@@ -10,6 +10,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@tradeoff/content": "workspace:*",
     "preact": "11.3.0",
     "zod": "4.6.7"
   },
