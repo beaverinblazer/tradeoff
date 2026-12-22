@@ -434,6 +434,13 @@ describe('the way back', () => {
     expect(page()).not.toContain('Finds');
   });
 
+  it('an old result does not show the flaws of a newer version', async () => {
+    const old: Scoring = { scores: [4, 3], chat: 'claude', prompt: '1.1', source: 'code' };
+    await session(2, recordSession(after(...RUSH), 2, [], NOW, old));
+    for (const flaw of FLAWS) expect(page()).not.toContain(flaw);
+    expect(page()).toContain('This session has changed since you did it.');
+  });
+
   it('a session done before there were scores is still done', async () => {
     await session(2, recordSession(after(...RUSH), 2, [13], NOW));
     expect(page()).toContain('done');
