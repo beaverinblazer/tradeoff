@@ -1,0 +1,32 @@
+{
+  "id": "clock-fourteen-minutes",
+  "card": "note",
+  "note": "work-at-a-set-time",
+  "domain": "energy",
+  "text": "Every ten minutes a job fetches all the meter readings that are new since the last run that was finished. There are more meters now, and it takes fourteen minutes. If two run at the same time, each takes twenty-five. The people who use the readings need them within the hour.",
+  "choices": [
+    {
+      "id": "leave-out",
+      "text": "While one is still running, leave out the next start, so that a run begins every twenty minutes"
+    },
+    {
+      "id": "let-them",
+      "text": "Let the next one start on time, for two do twice the work of one"
+    },
+    {
+      "id": "every-five",
+      "text": "Start it every five minutes, so that each run has less to fetch"
+    }
+  ],
+  "key": {
+    "answer": "leave-out",
+    "why": "Two at once don’t do twice the work: both fetch the same readings. And each needs twenty-five minutes then, so a third one comes, and a fourth, until nothing gets finished any more. If a start is left out, a run begins every twenty minutes. That is well within the hour, and gives time to make the job faster.",
+    "runs": ["leave-out", "leave-out", "leave-out"],
+    "sources": [
+      {
+        "source": "kubernetes-cronjob",
+        "for": "You can say that a run is left out while the last one isn’t finished"
+      }
+    ]
+  }
+}

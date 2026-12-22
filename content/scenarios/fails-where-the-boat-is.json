@@ -1,0 +1,32 @@
+{
+  "id": "fails-where-the-boat-is",
+  "card": "note",
+  "note": "a-message-that-keeps-failing",
+  "domain": "logistics",
+  "text": "Each ferry of a harbour town sends its position every five seconds, and a map shows it. Now and then one of these messages is broken and can’t be read, about ten a day among all the ferries. What should the program do with such a message?",
+  "choices": [
+    {
+      "id": "throw-away",
+      "text": "Throw it away and count how many there are"
+    },
+    {
+      "id": "set-aside",
+      "text": "Set it aside, so that somebody can put it right and send it again"
+    },
+    {
+      "id": "stop",
+      "text": "Stop at it, so that the ferry’s positions stay in order"
+    }
+  ],
+  "key": {
+    "answer": "throw-away",
+    "why": "In five seconds there will be a newer one, and nobody wants to know where the ferry was before that. If somebody repairs the message tomorrow, the map would learn where the ferry was yesterday. Only the number is interesting: ten a day are noise, ten thousand are a fault. If the positions were used to work out what each trip costs, a gap would be missing money, and it would be worth setting it aside.",
+    "runs": ["throw-away", "throw-away", "throw-away"],
+    "sources": [
+      {
+        "source": "aws-sqs-dead-letter",
+        "for": "Set a message aside after a number of tries, not where the exact order matters, and mind how long it is kept there"
+      }
+    ]
+  }
+}

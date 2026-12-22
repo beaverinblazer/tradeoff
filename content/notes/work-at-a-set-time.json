@@ -1,0 +1,17 @@
+{
+  "id": "work-at-a-set-time",
+  "area": "services-and-messages",
+  "title": "Work at a set time",
+  "text": "Some work is started by the clock: the pay at the end of the month, a clean-up every few minutes. One day, the machine that should start it will be down at that very moment. So decide for each job: does it run late, or is it left out? And what if it starts twice?\nWhat does no harm when it is repeated may run late or twice. For the rest it is better to miss a run than to run it twice: you can make up for a missed one, but you can’t take back a letter. And a job that never starts reports no error. So let something notice when its result is missing.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "sre-periodic-scheduling",
+      "for": "Some jobs may be left out and some may not; a missed run is easier to repair than a double one; and don’t start everything at midnight"
+    },
+    {
+      "source": "kubernetes-cronjob",
+      "for": "What happens to runs that were missed or that overlap, and that a job may start twice"
+    }
+  ]
+}

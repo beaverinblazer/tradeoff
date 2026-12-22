@@ -1,0 +1,32 @@
+{
+  "id": "log-six-more-readers",
+  "card": "note",
+  "note": "what-an-event-log-promises",
+  "domain": "logistics",
+  "text": "Trucks send 9,000 messages a second into a log with twelve parts, all about equally full. A group of twelve programs reads them, and each manages 500 a second. As they fall behind, the team starts six more programs in the same group.",
+  "choices": [
+    {
+      "id": "six-idle",
+      "text": "The six new ones have nothing to do, and 3,000 a second are still left lying"
+    },
+    {
+      "id": "keeps-up",
+      "text": "It keeps up from now on, for eighteen times 500 is 9,000"
+    },
+    {
+      "id": "order-lost",
+      "text": "It keeps up, but the order is lost"
+    }
+  ],
+  "key": {
+    "answer": "six-idle",
+    "why": "The sum of eighteen times 500 is right, but twelve parts have work for twelve readers. The other six wait until one of them fails. So 6,000 a second are read and 3,000 are left lying, as before. The group needs more parts, or programs that do more in a second. With eighteen parts or more, the six would have work at once.",
+    "runs": ["six-idle", "six-idle", "six-idle"],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "Each part has one reader in a group at a time, and the group’s place in it is a single number that can be set back"
+      }
+    ]
+  }
+}
