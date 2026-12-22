@@ -6,7 +6,7 @@ The id in each heading is the one scenarios and `course.json` use.
 
 ## Using a domain
 
-- Set a decision's scenarios in the six domains listed for it below, and spread them over all six.
+- Set a decision's scenarios in the domains listed for it below, five or six, and spread them over all of them.
   Another domain of the twelve will do where the trade-off really arises there.
 - **A domain is never the reason.** “It is a clinic, so safety first” teaches nothing. Every domain
   has cases where money decides, where safety decides, and where the simplest thing is enough. The
@@ -80,8 +80,8 @@ The id in each heading is the one scenarios and `course.json` use.
 - **Don't assume the reader knows:** that the paying customer is a company with its own administrators;
   that guests from outside it are often invited.
 - **Gives away or misleads:** “two people edit” points at merging, and “share” at rights that follow
-  links between people and folders. Use those words only where the question is another one, or
-  where the case still has to be made.
+  links between people and folders. Use those words only when the question is something
+  else, or when the other facts leave it open.
 
 ### Developer platform: `platform`
 
@@ -117,7 +117,8 @@ The id in each heading is the one scenarios and `course.json` use.
 
 ### Clinics: `clinics`
 
-- **Business:** software for a group of clinics: bookings, patient records, lab results, prescriptions.
+- **Business:** software that clinics, single or in groups, rent: bookings, patient records,
+  lab results, prescriptions.
 - **What is hard:** a wrong or missing record can harm someone; health data is strictly protected;
   work goes on when the network doesn't; old lab systems; every look at a record may be asked about.
 - **Don't assume the reader knows:** that staff see only the patients they treat, except in an
@@ -150,8 +151,8 @@ The id in each heading is the one scenarios and `course.json` use.
 
 ## Which domains fit each decision
 
-Six for each, by the numbers in the [course map](course-map.md). The last column says how the forces
-pull apart, so that the scenarios don't become one case told six times. It is for the writer: its
+Five or six for each, by the numbers in the [course map](course-map.md). The last column says how the forces
+pull apart, so that the scenarios don't become one case told again and again. It is for the writer: its
 words don't belong in a scenario.
 
 | No. | Domains | How they differ |
@@ -171,7 +172,7 @@ words don't belong in a scenario.
 | **10** | payments, documents, assistant, energy, stays, clinics | linked records; floods of readings; free text |
 | **11** | logistics, events, clinics, public, stays, platform | write-heavy tables; rare searches; only open items |
 | **42** | payments, stays, logistics, community, clinics, documents | a receipt that must not change; a name that must |
-| **41** | energy, platform, assistant, community, video, events | heavy appends; range reads; holds that fit in memory |
+| **41** | energy, platform, logistics, community, video, events | heavy appends; range reads; holds that fit in memory |
 | **12** | payments, documents, clinics, logistics, public, events | audit; undo; nobody will ever ask |
 | **90** | payments, documents, energy, logistics, public, community | one issuer; devices issuing; ids outsiders see |
 | **13** | payments, events, logistics, video, platform, stays | an answer on screen; many listeners; replay |
@@ -190,14 +191,14 @@ words don't belong in a scenario.
 | **48** | payments, documents, energy, assistant, platform, events | one heavy customer; a fault that must not reach all |
 | **50** | platform, video, assistant, public, community, logistics | bursts of short work; steady load; old software |
 | **36** | community, energy, payments, clinics, events, platform | plenty of traffic; devices; no safe moment |
-| **51** | documents, assistant, community, logistics, stays, video | a huge live table; a small one with a quiet night |
-| **45** | documents, clinics, platform, assistant, community, public | a day's loss is fine; an account that can delete all |
+| **51** | documents, payments, community, logistics, stays, video | a huge live table; a small one with a quiet night |
+| **45** | documents, clinics, platform, payments, community, public | a day's loss is fine; an account that can delete all |
 | **52** | platform, payments, video, assistant, energy, documents | all traffic; one customer; many services |
 | **38** | energy, clinics, events, platform, video, logistics | night shifts; office hours; a few requests an hour |
 | **21** | events, stays, payments, logistics, documents, energy | hot rows; long human edits; rules across rows |
 | **22** | stays, events, payments, logistics, public, clinics | outside parties; our own services; steps to follow |
 | **23** | payments, events, energy, public, logistics, clinics | a second charge; a repeated reading; a repeated command |
-| **29** | logistics, energy, platform, video, assistant, public | wasted work; real harm from two at once |
+| **29** | logistics, energy, platform, video, payments, public | wasted work; real harm from two at once |
 | **49** | events, stays, payments, logistics, assistant, energy | repair with an apology; harm that can't be undone |
 | **53** | stays, public, documents, clinics, logistics, community | a visit from a search; all-day work; a sleeping phone |
 | **54** | logistics, clinics, events, documents, energy, public | a cellar or a field visit; money that must wait |
@@ -206,7 +207,7 @@ words don't belong in a scenario.
 | **94** | video, clinics, logistics, community, stays, public | small files to check first; huge ones on a phone |
 | **57** | documents, stays, public, community, video, assistant | exact codes; vague descriptions |
 | **58** | stays, energy, logistics, events, clinics, community | a few fixed places; many moving things; zones |
-| **40** | community, video, documents, stays, events, platform | accounts with millions of followers; a few colleagues |
+| **40** | community, video, documents, events, platform | accounts with millions of followers; a few colleagues |
 | **59** | stays, community, video, events, documents, assistant | a rule people expect; much data on choices |
 | **16** | documents, energy, community, payments, events, logistics | one place decides; a site cut off from the rest |
 | **17** | payments, energy, video, community, documents, events | a confirmed sale; a reading or a like that may go |
@@ -215,7 +216,7 @@ words don't belong in a scenario.
 | **30** | payments, platform, energy, events, logistics, clinics | an hour down is fine; a minute is not |
 | **19** | payments, community, documents, energy, video, logistics | headroom for years; writes outgrowing one machine |
 | **20** | documents, community, energy, payments, video, logistics | one giant customer; readings by time |
-| **60** | documents, assistant, clinics, payments, platform, logistics | many small customers; one that demands its own |
+| **60** | documents, assistant, clinics, payments, events, logistics | many small customers; one that demands its own |
 | **35** | payments, video, clinics, documents, public, energy | restore next day; no pause allowed |
 | **37** | events, public, video, energy, assistant, payments | a known hour; a sudden jump; a slow climb |
 | **63** | video, assistant, platform, documents, energy, community | idle machines; bytes moved; a bill worth paying |
@@ -229,7 +230,7 @@ words don't belong in a scenario.
 | **64** | clinics, documents, assistant, community, public, platform | a lost disk; our own staff; nobody but the users |
 | **67** | payments, logistics, clinics, public, community, stays | exact rules; labelled history; free text |
 | **68** | assistant, video, documents, public, clinics, community | huge volume; a few hard cases |
-| **69** | assistant, clinics, public, payments, documents, platform | data that may not leave; uneven load |
+| **69** | assistant, clinics, public, logistics, documents, platform | data that may not leave; uneven load; no signal |
 | **70** | assistant, documents, public, clinics, platform, stays | too much to send; a wrong tone or format |
 | **71** | assistant, clinics, video, public, documents, stays | code can check it; only an expert can |
 | **72** | assistant, clinics, payments, public, community, documents | a draft someone edits; a promise made to a customer |
