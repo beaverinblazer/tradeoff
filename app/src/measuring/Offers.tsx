@@ -135,14 +135,19 @@ export function FirstTestOffer(props: OfferProps) {
   );
 }
 
+/** With fewer questions asked again, the result can hardly say it: a test of 10 has five of each side. */
+const ENOUGH_AGAIN = 10;
+
 /** `again`: how many of its questions were answered in the first test; `others`: how many were not. */
-function whatItAsks(again: number, others: number): string {
+export function whatItAsks(again: number, others: number): string {
   if (again === 0) return 'It shows how you judge new cases at the end of the course.';
   const what =
     others === 0
       ? 'the same questions as the first test'
       : `the ${counted(again, 'question')} you answered in the first test, and ${counted(others, 'other')}`;
-  return `It asks ${what}, so you can see how far you have come.`;
+  return again >= ENOUGH_AGAIN
+    ? `It asks ${what}, so you can see how far you have come.`
+    : `It asks ${what}.`;
 }
 
 /** `isNext`: nothing else of the day comes before it. */

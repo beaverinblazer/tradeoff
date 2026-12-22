@@ -58,6 +58,7 @@ export function Today({ content, store }: DayProps) {
         <Finished
           content={content}
           history={believable(history, day.day)}
+          sessionsLeft={day.sessionsLeft}
           hasMore={day.next !== undefined && !day.isOnTop}
         />
       )}

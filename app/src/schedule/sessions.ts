@@ -45,6 +45,39 @@ const cameAt = ({ needs }: PlannedSession, done: Done): string =>
     return at > last ? at : last;
   }, '');
 
+/** Of the sessions that wait, those that come in their time, and those that come late; put off or not. */
+function comingSessions(deck: Deck, history: History, today: LocalDay, putOff: PutOff) {
+  const done = episodesDone(history);
+  const last = [...done.values()].reduce((latest, { at }) => (at > latest ? at : latest), '');
+  const end = courseEnd(deck, done);
+  // After the course as it was on its last day, for a learner who then stays away for a while.
+  const isAnnounced = (day: LocalDay | undefined) =>
+    day !== undefined && (end ?? today) < addDays(day, 2 * PUT_OFF_DAYS);
+  const isLate = (one: PlannedSession) =>
+    !isAnnounced(putOff[one.number]) && cameAt(one, done) < last;
+  const isForTheMonth = ({ number }: PlannedSession) =>
+    end !== undefined && (putOff[number] ?? '') > end;
+  const waiting = waitingSessions(deck, history).filter(
+    ({ isExtra, needs }) => !isExtra && needs.every((id) => done.has(id)),
+  );
+  return {
+    waiting,
+    inTime: waiting.filter((one) => !isLate(one) && !isForTheMonth(one)),
+    isOver: end !== undefined,
+  };
+}
+
+/** After the last episode: the sessions of the course that still take a day of their own, put off or not. */
+export function sessionsLeft(
+  deck: Deck,
+  history: History,
+  today: LocalDay,
+  putOff: PutOff,
+): readonly PlannedSession[] {
+  const { inTime, isOver } = comingSessions(deck, history, today, putOff);
+  return isOver ? inTime : [];
+}
+
 /**
  * The session that takes the next episode's place: the first that waits and is not put off. A mock
  * review takes no place.
@@ -64,26 +97,14 @@ export function nextSession(
   today: LocalDay,
   putOff: PutOff,
 ): PlannedSession | undefined {
-  const done = episodesDone(history);
-  const last = [...done.values()].reduce((latest, { at }) => (at > latest ? at : latest), '');
-  const end = courseEnd(deck, done);
-  // After the course as it was on its last day, for a learner who then stays away for a while.
-  const isAnnounced = (day: LocalDay | undefined) =>
-    day !== undefined && (end ?? today) < addDays(day, 2 * PUT_OFF_DAYS);
-  const isLate = (one: PlannedSession) =>
-    !isAnnounced(putOff[one.number]) && cameAt(one, done) < last;
-  const isForTheMonth = ({ number }: PlannedSession) =>
-    end !== undefined && (putOff[number] ?? '') > end;
-  const waiting = waitingSessions(deck, history).filter(
-    ({ number, isExtra, needs }) =>
-      !isExtra && needs.every((id) => done.has(id)) && !isPutOff(putOff[number], today),
-  );
-  const inTime = waiting.find((one) => !isLate(one) && !isForTheMonth(one));
-  if (inTime || end !== undefined) return inTime;
+  const { waiting, inTime, isOver } = comingSessions(deck, history, today, putOff);
+  const isNow = ({ number }: PlannedSession) => !isPutOff(putOff[number], today);
+  const next = inTime.find(isNow);
+  if (next || isOver) return next;
   const isFull =
     history.sessions.some(({ day }) => today < addDays(day, PUT_OFF_DAYS)) ||
     Object.values(putOff).some((day) => isPutOff(day, today));
-  return isFull ? undefined : waiting[0];
+  return isFull ? undefined : waiting.find(isNow);
 }
 
 /**

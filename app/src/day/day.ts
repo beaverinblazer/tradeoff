@@ -18,7 +18,7 @@ import {
 } from '../schedule/history.ts';
 import { type Asked, type Plan, type PlannedCard, planDay, secondsOf } from '../schedule/plan.ts';
 import { FIRST_DAY, PUT_OFF_DAYS } from '../schedule/rules.ts';
-import { type PutOff, courseEnd, isMockReviewOver } from '../schedule/sessions.ts';
+import { type PutOff, courseEnd, isMockReviewOver, sessionsLeft } from '../schedule/sessions.ts';
 
 /** One thing to do. */
 export type Step =
@@ -86,6 +86,8 @@ export interface Day {
    * was at it past midnight, still finds it said.
    */
   isJustFinished: boolean;
+  /** After the last episode: the AI sessions of the course that are still to come. */
+  sessionsLeft: readonly Session[];
   /** Of the course's episodes. */
   episodes: { done: number; all: number };
   /** The day is done, and what is left or done since then was asked for on top. */
@@ -276,6 +278,9 @@ export function dayOf(
     isJustFinished:
       end !== undefined &&
       [...near.answers, ...near.episodes, ...near.sessions].every((one) => one.day <= end),
+    sessionsLeft: sessionsLeft(deck, near, day, putOff).flatMap(
+      ({ number }) => sessionOf(number) ?? [],
+    ),
     episodes: {
       done: deck.episodes.filter(({ id }) => done.has(id)).length,
       all: deck.episodes.length,

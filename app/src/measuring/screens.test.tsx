@@ -11,6 +11,7 @@ import {
   recordAnswer,
   recordEpisode,
 } from '../schedule/history.ts';
+import { whatItAsks } from './Offers.tsx';
 
 const content = fixtureContent();
 const QUESTIONS = content.course.tests.weekZero;
@@ -416,9 +417,17 @@ describe('the final test', () => {
     await store.record(course(BEFORE_LAST, new Date(2026, 11, 1, 10)));
     await goTo('#/today');
     expect(page()).toContain(
-      'It asks the 1 question you answered in the first test, and 6 others, so you can see how far you have come.',
+      'It asks the 1 question you answered in the first test, and 6 others. The last unit opens',
     );
     expect(page()).not.toContain('the same questions');
+  });
+
+  it('promises to show how far they have come only to who meets enough questions again', () => {
+    const promise = 'so you can see how far you have come';
+    expect(whatItAsks(20, 0)).toContain(promise);
+    expect(whatItAsks(10, 10)).toContain(promise);
+    expect(whatItAsks(9, 11)).not.toContain(promise);
+    expect(whatItAsks(0, 20)).not.toContain(promise);
   });
 
   it('without the first test it promises no comparison, and says at the end what is missing', async () => {

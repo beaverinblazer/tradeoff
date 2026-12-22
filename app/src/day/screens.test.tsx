@@ -822,7 +822,7 @@ describe('the end of the course', () => {
     expect(button('See both tests')).toBe('#/test/final');
     expect(said).toContain(`${aboutMinutes(AFTER_COURSE_SECONDS)} at most`);
     expect(said).toContain('once a month an AI session');
-    expect(said).not.toContain('still something for today');
+    expect(said).not.toContain('something for today');
     // Only once: the usual words on a course that is over stand for the days after it.
     expect(page()).toContain('That’s it for today');
     expect(page()).not.toContain('You have done every episode');
@@ -835,8 +835,64 @@ describe('the end of the course', () => {
     expect(page()).not.toContain(FINISHED);
     await act(() => store.record(recordEpisode(emptyHistory(), ALL.at(-1) ?? '', new Date())));
     expect(page()).toContain(FINISHED);
-    expect(page()).toContain('There is still something for today, below.');
+    expect(page()).toContain('There is something for today, below.');
     expect(screen.getByRole('button', { name: /Start|Go on/ })).toBeTruthy();
+  });
+
+  it('does not point to a day below that is done, when the last episode was asked for on top', async () => {
+    await seed(...ALL);
+    changeMemo({ asked: { day: '2026-12-01', episode: ALL.at(-1) ?? '' } });
+    await open();
+    expect(page()).toContain(FINISHED);
+    expect(page()).toContain('You can go on where you left off');
+    expect(page()).not.toContain('something for today');
+  });
+
+  it('counts no day of learning that a clock far ahead had dated', async () => {
+    await seed(...ALL);
+    await open();
+    expect(page()).toContain('on 1 day of learning');
+    const session = recordSession(emptyHistory(), 1, [], new Date(2027, 11, 1, 9));
+    await act(() => store.record(session));
+    expect(page()).toContain(FINISHED);
+    expect(page()).toContain('on 1 day of learning');
+  });
+
+  it('names the AI session that is left, also while it is put off, and only small things after it', async () => {
+    await seed(...ALL);
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open();
+    const left =
+      'One AI session of the course is left: FIXTURE: a boss fight. After that, what stays is small: reviews';
+    expect(document.querySelector('.finished')?.textContent).toContain(left);
+    expect(document.querySelector('.parts')?.textContent).toContain('FIXTURE: a boss fight');
+    changeMemo({ putOff: { 1: '2026-12-01' } });
+    await reload();
+    expect(document.querySelector('.parts')?.textContent).not.toContain('FIXTURE: a boss fight');
+    expect(document.querySelector('.finished')?.textContent).toContain(left);
+    // Put off after the end, it is left to the session of the month.
+    changeMemo({ putOff: { 1: '2026-12-02' } });
+    await reload();
+    expect(document.querySelector('.finished')?.textContent).not.toContain('is left');
+    expect(document.querySelector('.finished')?.textContent).toContain('What stays is small');
+  });
+
+  it('names every AI session that is left', async () => {
+    const [one] = content.sessions;
+    const other = { ...found(one, 'session'), id: 'fixture-other', number: 2, title: 'FIXTURE: b' };
+    await seed(...ALL);
+    await open('#/today', { ...content, sessions: [...content.sessions, other] });
+    expect(document.querySelector('.finished')?.textContent).toContain(
+      '2 AI sessions of the course are left: FIXTURE: a boss fight and FIXTURE: b. After that, what stays',
+    );
+  });
+
+  it('names no AI session once they are done', async () => {
+    await seed(...ALL);
+    await open();
+    await act(() => store.record(recordSession(emptyHistory(), 1, [], new Date())));
+    expect(document.querySelector('.finished')?.textContent).toContain('What stays is small');
+    expect(document.querySelector('.finished')?.textContent).not.toContain('is left');
   });
 
   it('names no first test to who skipped it, and no test to who has none', async () => {
