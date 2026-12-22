@@ -1,0 +1,36 @@
+{
+  "id": "conn-the-new-beside-the-old",
+  "note": "no-connection-left",
+  "domain": "logistics",
+  "text": "A freight company’s program runs on 14 servers. Each opens 20 connections when it starts and keeps them. The database allows 500 in all. For a new version, 14 new servers are started beside the old ones. The old ones stop only once all the new ones are well.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "last-three-stuck",
+      "text": "The last three new servers get no connection, and the change is stuck"
+    },
+    {
+      "id": "room-for-all",
+      "text": "There is room: 14 servers with 20 each are 280, far below 500"
+    },
+    {
+      "id": "half-as-fast",
+      "text": "The database has twice as much to do, and gets slower until it is over"
+    }
+  ],
+  "key": {
+    "answer": "last-three-stuck",
+    "why": "For some minutes there are 28 servers, and they want 560 connections. The old ones have 280, so 220 are left. That is enough for eleven new ones. The other three get an error and never become well, so the old ones never stop. The database has no more work than before, since the same number of trucks is moving. With fewer connections for each, or a pool in between, the number fits.",
+    "runs": ["last-three-stuck", "last-three-stuck", "last-three-stuck"],
+    "sources": [
+      {
+        "source": "postgres-connections",
+        "for": "The number of connections is limited, usually to about 100 in PostgreSQL, and a higher limit takes more memory"
+      },
+      {
+        "source": "aws-rds-proxy",
+        "for": "A pool in front of the database lends out few connections to many programs; if too many ask, they wait or are refused"
+      }
+    ]
+  }
+}

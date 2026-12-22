@@ -1,0 +1,40 @@
+{
+  "id": "find-e-twenty-seven",
+  "card": "fork",
+  "decision": 57,
+  "domain": "assistant",
+  "text": "An assistant answers the customers of a company that makes boilers, from 4,000 pages of manuals. A language model picks the page that is closest to the question. For “my shower goes cold” that works in nine cases of ten. But for “E27” it often opens the page for E21, which reads nearly the same. Eight times a day a technician drives out for nothing, for €90. A larger model would halve that, for €4,000 more a month. The old search compared words. It found every code, but the cold shower only three times in ten. It costs €400 a month and will be switched off on Friday.",
+  "reasons": [
+    {
+      "id": "one-does-codes",
+      "text": "The new way fails at codes, and the old one at everything else"
+    },
+    {
+      "id": "better-model",
+      "text": "The model mixes up what looks alike, so it has to be a better one"
+    },
+    {
+      "id": "codes-cost-most",
+      "text": "It is the codes that cost money, and there the old search is always right"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "one-does-codes",
+    "decidedBy": ["It found every code", "only three times in ten"],
+    "why": "Eight drives a day at €90 are more than €20,000 a month. The larger model saves half of that for €4,000. The old search saves nearly all of it for €400, if it isn’t switched off but asked as well. Alone it would be no good: for most questions it finds the wrong page. So ask both, and join what they find.",
+    "cost": "Two searches to run and to fill with each new manual, although one looked finished.",
+    "whatFlips": "If the pages for the codes didn’t read alike, or if hardly anybody typed a code, the model alone would do.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-hybrid-search",
+        "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+      },
+      {
+        "source": "elastic-rrf",
+        "for": "Two lists with unrelated scores can be joined by their ranks, without tuning"
+      }
+    ]
+  }
+}

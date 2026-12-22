@@ -1,0 +1,7 @@
+{
+  "id": "pgvector",
+  "title": "pgvector: Vector similarity search for Postgres",
+  "url": "https://github.com/pgvector/pgvector",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

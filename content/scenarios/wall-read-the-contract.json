@@ -1,0 +1,44 @@
+{
+  "id": "wall-read-the-contract",
+  "card": "fork",
+  "decision": 60,
+  "domain": "payments",
+  "text": "800 shops use a payment program, and their rows lie side by side. Now a bank wants to join, for €14,000 a month, with a contract of sixty pages. Page 41: no other customer’s data lies in the same store, the bank holds the key to that store, and it can be put back to any minute of the last month. Page 44: for each hour in which a payment takes longer than two seconds, the bank gets €5,000 back. Last year there were three such hours, on the shops’ busiest Saturdays. A second store costs €700 a month. To run the whole program a second time costs €9,000.",
+  "reasons": [
+    {
+      "id": "only-the-store",
+      "text": "Page 41 is about the store alone, and page 44 costs less than a second program"
+    },
+    {
+      "id": "pays-for-it",
+      "text": "The shops’ busy Saturdays must not slow down the bank"
+    },
+    {
+      "id": "one-in-801",
+      "text": "One customer in 801 is no reason to leave the common way"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "only-the-store",
+    "why": "Page 41 asks for a store without strangers, a key, and a way back. A database for the bank has all three, for €700 a month. Page 44 is about the program, and there a second one would help. But it costs almost €100,000 a year more, and three slow hours cost €15,000. It would also need each repair and each new version twice, for years. So give the bank a store, pay for the bad Saturdays, and see that there are fewer of them.",
+    "cost": "€700 a month, about €15,000 a year for slow hours, and every new column has to be added in two places.",
+    "whatFlips": "With twenty slow hours a year, the bank would get €100,000 back, and a second system would be as cheap.",
+    "decidedBy": [
+      "no other customer’s data lies in the same store",
+      "the bank gets €5,000 back",
+      "To run the whole program a second time costs €9,000"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-multitenant-storage",
+        "for": "Own keys and own rules for backups are reasons to give a customer a database apart"
+      },
+      {
+        "source": "azure-tenancy-models",
+        "for": "A full copy for each customer isolates best and costs the most; the parts of a system can be kept apart to different degrees"
+      }
+    ]
+  }
+}

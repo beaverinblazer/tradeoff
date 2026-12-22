@@ -1,0 +1,58 @@
+{
+  "id": "which-drawer",
+  "unit": 13,
+  "place": 3,
+  "title": "Which drawer?",
+  "story": "So the northern orders will be spread over sixteen machines, like letters over sixteen drawers. Now each order needs a rule that says where it goes.\n\nThree pages read the most by far: the kitchen’s screen, the back office and the monthly bill. A customer’s own list of orders comes a long way behind. We have 34,000 restaurants, and none of them has even one order in a thousand.\n\n“By day,” says Marek. “Then the old drawers can stay shut.” Liis is thinking.",
+  "diagram": {
+    "id": "too-much-for-one",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What decides on which machine an order lies?",
+    "choices": [
+      {
+        "id": "its-day",
+        "text": "Its day"
+      },
+      {
+        "id": "its-customer",
+        "text": "The customer who ordered"
+      },
+      {
+        "id": "its-restaurant",
+        "text": "The restaurant that cooks it"
+      },
+      {
+        "id": "its-number",
+        "text": "Its own number, mixed well"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "one-question-one-drawer",
+        "text": "Then the pages that read the most find all they need on one machine"
+      },
+      {
+        "id": "most-even",
+        "text": "Then the orders are spread as evenly as they can be"
+      },
+      {
+        "id": "old-ones-rest",
+        "text": "Then old orders are out of the way of new ones"
+      }
+    ],
+    "key": {
+      "answer": "its-restaurant",
+      "reason": "one-question-one-drawer",
+      "why": "The kitchen’s screen, the back office and the bill all ask about one restaurant. If its orders lie together, each question goes to one machine, and the other fifteen hear nothing of it. By its own number, the orders would be spread a little more evenly, but the kitchen’s screen would have to ask all sixteen, every few seconds. By customer it is the same, except for the customer’s own list. And by day, the old drawers would stay shut indeed, and so would the new ones: every order of today would go into one. The price is paid by the customer’s list, and we will come to that.",
+      "runs": ["its-restaurant", "its-restaurant", "its-restaurant"]
+    }
+  },
+  "ladder": {
+    "decision": 20,
+    "steps": [1]
+  },
+  "notes": ["an-index-over-split-data"]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "wall-pallets-change-owners",
+  "card": "fork",
+  "decision": 60,
+  "domain": "logistics",
+  "text": "90 companies keep their goods in the same halls, and most of them trade with each other. 12,000 times a day a pallet changes its owner and doesn’t move an inch: it leaves the stock of one company and enters that of another, in the same instant. It may never belong to two, or to none. Some of the 90 would like to be brought back alone after a mistake. That has happened once in four years, and it took three days. They would even pay the €40 a month that it costs to keep one company apart.",
+  "reasons": [
+    {
+      "id": "two-at-once",
+      "text": "Much of the work changes the data of two companies in one step"
+    },
+    {
+      "id": "back-alone",
+      "text": "A company that makes a mistake wants to go back without the others"
+    },
+    {
+      "id": "competitors",
+      "text": "Some of the 90 are competitors, and none may see another one’s stock"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "two-at-once",
+    "why": "12,000 times a day, two companies are part of one step. In the same tables, that is one ordinary change: both rows or neither. With a wall between the companies, each sale would become two steps in two places, and something can come in between. For that, one bad day in four years is no reason, even if somebody pays for it. And bringing one back alone would not work well anyway: the pallets it sold since then belong to others now.",
+    "cost": "Three days of work if one company has to be brought back, and a filter that no question may forget.",
+    "whatFlips": "If the companies had nothing to do with each other, €40 a month for going back alone would be a fair offer.",
+    "decidedBy": [
+      "12,000 times a day a pallet changes its owner",
+      "It may never belong to two, or to none"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-data-partitioning",
+        "for": "Changes that cover several databases can’t rely on one transaction; keep together what changes together"
+      },
+      {
+        "source": "azure-multitenant-storage",
+        "for": "Out of a shared database, one customer is restored by restoring all of it beside the live one and picking out the rows"
+      }
+    ]
+  }
+}

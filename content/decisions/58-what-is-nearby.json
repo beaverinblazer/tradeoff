@@ -1,0 +1,160 @@
+{
+  "number": 58,
+  "unit": 11,
+  "area": "search-and-location",
+  "question": "How do we find what is nearby?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Check a box of coordinates, then measure each place in it",
+      "winsWhen": "There are few enough places to measure one by one, some thousands, or the database can’t do maps.",
+      "costs": "Every place that is left is measured, for every question.",
+      "givenAwayBy": [
+        "bounding box",
+        "box of coordinates",
+        "latitude and longitude",
+        "haversine",
+        "brute force",
+        "one by one"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "An index for places in the database (spatial index)",
+      "winsWhen": "There are many places that seldom move, or shapes such as delivery zones.",
+      "costs": "An index to change with every move, and a database that can do maps.",
+      "givenAwayBy": [
+        "spatial index",
+        "index for places",
+        "index for maps",
+        "geospatial index",
+        "PostGIS",
+        "R-tree",
+        "GiST"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Divide the map into cells, and look things up by cell",
+      "winsWhen": "Very many positions change every second, or things are counted by area, or the map is spread over machines.",
+      "costs": "Rough edges, and the cells next door to look into as well.",
+      "givenAwayBy": ["cell", "cells", "grid", "geohash", "H3", "S2", "tiles", "hexagon", "GEOADD"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How many places",
+      "values": {
+        "A": "Some thousands to measure",
+        "B": "Millions",
+        "C": "Millions"
+      }
+    },
+    {
+      "name": "When things move",
+      "values": {
+        "A": "Nothing to bring up to date",
+        "B": "The index changes with each move",
+        "C": "One key changes, and often not even that"
+      }
+    },
+    {
+      "name": "Shapes with odd borders",
+      "values": {
+        "A": "Only as a rough box",
+        "B": "Exact",
+        "C": "Rough: a border runs through many cells"
+      }
+    },
+    {
+      "name": "Counting by area",
+      "values": {
+        "A": "Every place is counted again",
+        "B": "The places inside are counted again",
+        "C": "One number for each cell, kept up as things come in"
+      }
+    },
+    {
+      "name": "What must be there",
+      "values": {
+        "A": "Two columns with numbers",
+        "B": "A database that can do maps",
+        "C": "A way to turn a place into a key"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The business moves to ten more countries",
+        "B": "Everything starts to move",
+        "C": "Two neighbours stand on either side of an edge"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How many places are left to measure for one question, and how many questions come in a second?",
+    "How many of them move, all together, in one second?",
+    "Are they points, or shapes with a border?",
+    "Do people ask what is near, or how many there are in an area?"
+  ],
+  "whatFlips": [
+    "Millions of places instead of thousands move a box to an index for places.",
+    "More moves a second than the database can take move an index for places to cells.",
+    "Zones with crooked borders, where it matters who is inside, move cells back to an index for places.",
+    "If each question already looks at one valley or one hall only, a box is enough again."
+  ],
+  "confusedWith": [
+    {
+      "decision": 11,
+      "why": "An ordinary index puts rows in one order. A place has two directions at once, and that is why this is a decision of its own."
+    },
+    {
+      "decision": 20,
+      "why": "That one asks which machine a row lies on. Cells can answer that too, but here they are for finding what is near, also on a single machine."
+    }
+  ],
+  "keepInMind": [
+    "“Near” on the map isn’t near by road. All three measure through the air, and a river or a bay needs a route service on top.",
+    "Something that changes all the time doesn’t have to move. Whether a table is free isn’t a place.",
+    "An index finds what might fit, and an exact check comes after it. That holds for the index for places and for cells.",
+    "Positions of people are personal data. Keep them no longer than the question needs them."
+  ],
+  "lens": {
+    "questions": [
+      "How many places are there, and how many new positions come in a second?",
+      "What does a question cost today, and how many come at the busiest hour?",
+      "Is there a border on the map that somebody can be on the wrong side of?",
+      "What happens at the edge of a cell?"
+    ],
+    "warningSigns": [
+      "Every question measures the distance to everything there is.",
+      "Cells, “because the taxi companies do it”, for things that never move.",
+      "Members in the same cell are shown, and the cells next door are forgotten.",
+      "A table of positions with three indexes, and new positions every second."
+    ],
+    "strongAnswer": "“We have 40,000 parked trailers, and each reports four times an hour. That is about 45 new positions a second, and in our test the database took 3,000. Customs zones follow the river, and we have to be exact there. So an index for places does both. If the trailers reported every second, we’d keep their positions by cell and leave the zones where they are.”"
+  },
+  "sources": [
+    {
+      "source": "postgis-spatial-indexes",
+      "for": "Without an index for places every record is looked at; the index has its cost on every write"
+    },
+    {
+      "source": "postgis-workshop-indexing",
+      "for": "The index finds boxes that may fit, and an exact test follows"
+    },
+    {
+      "source": "redis-geoadd",
+      "for": "Positions kept under a code for their cell, with the cells around looked at as well"
+    },
+    {
+      "source": "h3-indexing",
+      "for": "Every place gets the key of a cell, and small cells lie only roughly in large ones"
+    },
+    {
+      "source": "h3-aggregation",
+      "for": "Cells for counting by area"
+    }
+  ],
+  "ddia": [4]
+}

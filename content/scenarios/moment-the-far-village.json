@@ -1,0 +1,36 @@
+{
+  "id": "moment-the-far-village",
+  "card": "note",
+  "note": "match-now-or-in-a-moment",
+  "domain": "clinics",
+  "text": "Nurses drive to patients at home. Every 30 seconds a program shares out the free nurses, so that all of them together drive as little as possible. If there are more calls than nurses, the rest go into the next round. A patient in a far village called at two. At four, no nurse has come yet, and since two o’clock 130 others have been visited. The program has made no mistake.",
+  "choices": [
+    {
+      "id": "passed-over",
+      "text": "The far one costs the most in each round, and is passed over again"
+    },
+    {
+      "id": "rounds-too-short",
+      "text": "The rounds are too short, and in ten minutes all would be served"
+    },
+    {
+      "id": "call-was-lost",
+      "text": "The call must have been lost between two of the rounds"
+    },
+    {
+      "id": "nearest-first",
+      "text": "The program sends each nurse to the nearest, one after the other"
+    }
+  ],
+  "key": {
+    "answer": "passed-over",
+    "why": "As long as there are too few nurses, somebody stays over in each round. If only the sum of the driving counts, it is always whoever lives furthest away. The sum is as small as it can be, and one person waits all day. Longer rounds don’t change that. How long somebody has been waiting must count too, more with each round.",
+    "runs": ["passed-over", "passed-over", "passed-over"],
+    "sources": [
+      {
+        "source": "timing-the-match",
+        "for": "Giving each request away at once is quick and often not the best; collecting for some time may give better pairs, and costs waiting"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "find-they-find-nothing",
+  "card": "ask",
+  "decision": 57,
+  "domain": "stays",
+  "text": "“Guests complain that they find nothing on our site for holiday homes,” says the team. “We’d like to put in a search that understands what they mean. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-they-typed",
+      "text": "What did they type in the last hundred searches that found nothing?",
+      "worth": 3,
+      "why": "If it is names and towns with a typing mistake, other spellings are the cure. If it is wishes, the team may be right. If there really is no such home, no search will help."
+    },
+    {
+      "id": "tested-on-real",
+      "text": "How would each way have done on a few hundred real searches?",
+      "worth": 3,
+      "why": "Without real searches and what should have been found, nobody can tell whether the new way is better. On some kinds of text it is worse."
+    },
+    {
+      "id": "how-many-homes",
+      "text": "How many homes are there?",
+      "worth": 1,
+      "why": "It says a little about the cost, and nothing about what is going wrong."
+    },
+    {
+      "id": "which-model",
+      "text": "Which model do you have in mind?",
+      "worth": 0,
+      "why": "That comes later. So far nobody knows if any model would help."
+    },
+    {
+      "id": "how-long-it-takes",
+      "text": "How long does a search take today?",
+      "worth": 0,
+      "why": "Nobody has complained that it is slow."
+    }
+  ],
+  "key": {
+    "why": "“They find nothing” can mean three things: it is spelled another way, it is called something else, or it isn’t there. Only the second needs a search by meaning. A hundred real searches tell these apart, and they can be used again to see if the new way is any better.",
+    "runs": [
+      ["what-they-typed", "tested-on-real"],
+      ["what-they-typed", "tested-on-real"],
+      ["what-they-typed", "tested-on-real"]
+    ],
+    "sources": [
+      {
+        "source": "beir",
+        "for": "On text unlike what it learned from, a model can do worse than plain word search"
+      },
+      {
+        "source": "postgres-trigrams",
+        "for": "Words that are spelled in a similar way can be found by the letters they share"
+      }
+    ]
+  }
+}

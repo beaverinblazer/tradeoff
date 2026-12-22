@@ -115,6 +115,10 @@
     {
       "decision": 39,
       "why": "If the answer here is “something new”, that one asks how to get from the old to the new."
+    },
+    {
+      "decision": 57,
+      "why": "This one asks whether a search needs a system of its own. That one asks what the search compares: words, or what they mean."
     }
   ],
   "keepInMind": [

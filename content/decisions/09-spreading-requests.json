@@ -124,6 +124,10 @@
     {
       "decision": 7,
       "why": "That one asks where a copy lies. With a cache that all servers share, it no longer matters which server a request reaches, and the rule by key has lost its reason."
+    },
+    {
+      "decision": 37,
+      "why": "That one is about how many machines there are. This one is about which of them gets a request."
     }
   ],
   "keepInMind": [

@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "move-help-at-five-to-eight",
+  "note": "moving-the-parts",
+  "domain": "events",
+  "text": "A ticket seller’s eight machines are 95% busy at five to eight, and at eight a big sale begins. An empty ninth machine stands ready. “Then let’s add it now,” says a colleague. “The database moves the parts over by itself.”",
+  "choices": [
+    {
+      "id": "busier-at-first",
+      "text": "The eight get even busier at first, for they have to hand over the parts"
+    },
+    {
+      "id": "relief-at-once",
+      "text": "The eight have a ninth less to do from the moment it is added"
+    },
+    {
+      "id": "no-harm",
+      "text": "It may not help in time, but at least it can do no harm"
+    }
+  ],
+  "key": {
+    "answer": "busier-at-first",
+    "why": "The new machine is empty, so at first there is nothing that it could answer. To fill it, the eight must read their parts and send them over, and they have 5% of their strength left for that. MongoDB, for one, lets you choose the hours in which parts may move. The right time for the ninth machine was last week, or it is tonight.",
+    "runs": ["busier-at-first", "busier-at-first", "busier-at-first"],
+    "sources": [
+      {
+        "source": "mongodb-balancer",
+        "for": "Moving parts costs bandwidth and work, and can slow down the database"
+      }
+    ]
+  }
+}

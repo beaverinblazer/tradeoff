@@ -1,0 +1,24 @@
+{
+  "id": "split-a-board-for-the-harbour",
+  "card": "shift",
+  "decision": 19,
+  "domain": "logistics",
+  "text": "A freight company saves so many scans of pallets that even the largest machine can’t keep up. It is about to divide them over sixteen machines, by pallet. Nearly every question names a pallet.",
+  "option": "C",
+  "newFact": "The harbour wants a board that shows the fifty newest scans of the whole company. 300 people will watch it, and it changes every second. If it is two seconds late, that’s fine.",
+  "key": {
+    "answer": "same",
+    "why": "The fifty newest lie anywhere, so for the board all sixteen machines have to be asked. That sounds bad for 300 people, once a second. But all 300 see the same board. One small program can ask the sixteen once a second and show the answer to everybody. That is sixteen more questions a second for the whole company. The writes are as many as before, and they were the reason.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "mongodb-sharding",
+        "for": "A question that names the key goes to one machine; one without it goes to all of them"
+      },
+      {
+        "source": "mongodb-sharding",
+        "for": "A larger machine has a practical limit; many machines share the load and are harder to run"
+      }
+    ]
+  }
+}

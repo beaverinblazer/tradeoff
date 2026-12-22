@@ -1,0 +1,24 @@
+{
+  "id": "by-the-goat-who-scored",
+  "card": "shift",
+  "decision": 20,
+  "domain": "community",
+  "text": "An app for clubs lies on 16 machines, divided by club, with a list that says which club lives where. Nearly every page is about one club. A machine can take a tenth of the whole load. The largest club makes 2% of it.",
+  "option": "A",
+  "newFact": "A film about the largest club’s goat has been seen all over the world. In two weeks the club has gone from 2% of the load to 8%, and it still gets new members every day. A second film is planned for March.",
+  "key": {
+    "answer": "less",
+    "why": "The club still fits today: it gets a machine of its own, and a little is left there. For the other clubs nothing changes. But the split rests on no club being too large for a machine, and this one is on its way there. One more film, and it has to be divided further. So the split is still right for all the others, and for the goat it may not be for long.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-sharding",
+        "for": "A list can say which customer lives where; large customers may need a place of their own"
+      },
+      {
+        "source": "citus-distribution-column",
+        "for": "If everything is split by customer, a question about one customer is answered by one machine"
+      }
+    ]
+  }
+}

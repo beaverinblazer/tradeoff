@@ -1,0 +1,38 @@
+{
+  "id": "find-a-hat-for-the-cold",
+  "card": "messy",
+  "decision": 57,
+  "domain": "community",
+  "text": "A site for knitters has 60,000 patterns, all written in shorthand such as “k2tog, yo, ssk”. Half the searches are shorthand too. The others are wishes: “a hat for someone who is always cold”. In a test with 400 searches, an index of words found something fitting 250 times, a language model 190 times, and the two together 300 times. Together they would cost €350 a month more than the index. The site lives on €2,000 of donations a month, and one volunteer looks after it, four evenings a month. Whoever finds nothing asks in the forum, and has an answer within the hour.",
+  "constraints": [
+    "The others are wishes",
+    "€2,000 of donations a month",
+    "one volunteer looks after it",
+    "has an answer within the hour"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The model alone is out: it has learned from ordinary text, and “k2tog” isn’t that. The two together find 50 more in 400, one search in eight. For that they take a sixth of the donations, and a second thing to look after for somebody who has four evenings. What does a miss cost? An hour, and a chat with another knitter. That is worth less than the volunteer’s evenings.",
+    "cost": "One search in eight finds nothing that the two together would have found. Most of those are wishes, and people with wishes will go on asking in the forum.",
+    "whatFlips": "If the forum went quiet, or if a miss cost a sale, one search in eight would be worth €350 a month.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "Half of the visitors come with a wish, and an index of words is of little help to them. The two together find most of both kinds, and €350 is money that the site has.",
+        "cost": "A sixth of the donations, and a second index for a volunteer with four evenings a month.",
+        "whatFlips": "If the volunteer left, and nobody else knew the model, the site would be better off with the index alone."
+      }
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "beir",
+        "for": "On text unlike what it learned from, a model can do worse than plain word search"
+      },
+      {
+        "source": "azure-hybrid-search",
+        "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+      }
+    ]
+  }
+}

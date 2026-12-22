@@ -1,0 +1,36 @@
+{
+  "id": "first-what-was-bought-later",
+  "card": "note",
+  "note": "first-find-then-sort",
+  "domain": "events",
+  "text": "A ticket seller finds candidates in a first step, 500 concerts for each visitor, and a model then puts them in order. The team looks back at 10,000 purchases. In 6,200 of them, the concert that was bought had been among the 500 that day, and in 5,600 of these the model had put it among the first ten. The others came in some other way, for example through a friend’s link. Now they are choosing between three months of work on the model and three months on the first step.",
+  "choices": [
+    {
+      "id": "first-step-first",
+      "text": "The first step, for the model never saw what the 3,800 wanted"
+    },
+    {
+      "id": "model-first",
+      "text": "The model, for it had the right concert in most cases"
+    },
+    {
+      "id": "more-than-500",
+      "text": "Neither, for 5,000 instead of 500 would cost nothing more"
+    },
+    {
+      "id": "no-one-knows",
+      "text": "Neither, for one can’t know what somebody would have bought"
+    }
+  ],
+  "key": {
+    "answer": "first-step-first",
+    "why": "A better model could move up what stood too far down: 600 concerts. What it isn’t given, it can’t bring up, and that was so for 3,800. Not all of those can be won, but there is six times as much to win. Both can be counted by looking back like this. With 5,000 candidates the model would have ten times the work for each visitor. That is a way too, but not for nothing.",
+    "runs": ["first-step-first", "first-step-first", "first-step-first"],
+    "sources": [
+      {
+        "source": "google-recommendation-stages",
+        "for": "Three steps: find some hundred candidates among very many, score those, and then adjust the list as a whole"
+      }
+    ]
+  }
+}

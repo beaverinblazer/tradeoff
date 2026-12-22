@@ -1,0 +1,57 @@
+{
+  "id": "by-truck-to-the-loading-bay",
+  "card": "ask",
+  "decision": 20,
+  "domain": "logistics",
+  "text": "“We’ll split our bookings over twelve machines, by truck,” says a team. Trucks use its system to book loading bays in 900 warehouses. “Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-it-knows",
+      "text": "What does nearly every request know when it arrives: a truck, a warehouse, a date?",
+      "worth": 3,
+      "why": "If it is “this warehouse, this week”, a split by truck sends each request to all twelve machines."
+    },
+    {
+      "id": "never-twice",
+      "text": "What may never be booked twice, and does one machine see all bookings for it?",
+      "worth": 3,
+      "why": "Two trucks want bay 4 at nine. By truck, they may lie on two machines, and neither machine knows of the other booking."
+    },
+    {
+      "id": "largest-warehouse",
+      "text": "How large is the largest warehouse?",
+      "worth": 1,
+      "why": "It matters if they split by warehouse instead. First they have to see that the truck won’t do."
+    },
+    {
+      "id": "how-long-kept",
+      "text": "For how many years are old bookings kept?",
+      "worth": 1,
+      "why": "It says how much room they need, and nothing about who looks for what."
+    },
+    {
+      "id": "why-twelve",
+      "text": "Why twelve machines, and not ten?",
+      "worth": 0,
+      "why": "The number can wait. With a split that doesn’t fit, neither will do."
+    }
+  ],
+  "key": {
+    "why": "A split has to fit two things: what the requests ask for, and what has to be checked in one place. The first question tests the one, the second the other. “By truck” sounds natural, since it is the trucks that book. But a driver looks at one booking, and a warehouse looks at all of its bays.",
+    "runs": [
+      ["what-it-knows", "never-twice"],
+      ["never-twice", "what-it-knows"],
+      ["what-it-knows", "never-twice"]
+    ],
+    "sources": [
+      {
+        "source": "citus-distribution-column",
+        "for": "If everything is split by customer, a question about one customer is answered by one machine"
+      },
+      {
+        "source": "citus-faq",
+        "for": "“Only once” can be enforced only if the rule contains the key by which the rows are split"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "feed-choir-at-breakfast",
+  "card": "fork",
+  "decision": 40,
+  "domain": "community",
+  "text": "In an app for clubs, two million people look at the news of their clubs, the newest on top. Everybody belongs to about 25 clubs. A club posts every other day, and the largest has 3,000 members. In the evening, 8,000 people a second open their page. To put one page together, the database reads once for each club. It can do 100,000 reads a second and 20,000 writes. A copy of it, only for reading, would cost €1,900 a month. “Each post to thousands of people? That’s a lot of writing,” says a colleague.",
+  "reasons": [
+    {
+      "id": "read-more-than-written",
+      "text": "Pages are opened far more often than something new comes in"
+    },
+    {
+      "id": "one-place-is-less",
+      "text": "A post that is kept in one place is one write, and not thousands"
+    },
+    {
+      "id": "clubs-differ",
+      "text": "Clubs differ in size, from a dozen members to 3,000"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "read-more-than-written",
+    "decidedBy": ["8,000 people a second open their page", "It can do 100,000 reads a second"],
+    "why": "8,000 pages with 25 reads each are 200,000 reads a second, twice what the database can do. And the writing? Everybody gets about 12 posts a day, so there are 25 million writes, 300 a second on average. Even if most come in the evening, the database can do 20,000. So the colleague’s “a lot of writing” is the smaller part by far. A copy for reading would only just do it, for €1,900 a month. The first database has room for all the writes, and costs nothing more. And a club of 3,000 is written to in a moment.",
+    "cost": "A write for every member, also for the many who don’t open the app that day.",
+    "whatFlips": "If a club with two million members joined, one post would take the database a hundred seconds, and its posts should be added on opening.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

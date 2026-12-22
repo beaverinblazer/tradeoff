@@ -1,0 +1,40 @@
+{
+  "id": "peak-cheap-at-eleven",
+  "card": "fork",
+  "decision": 37,
+  "domain": "energy",
+  "text": "At eleven every night electricity gets cheap, and 80,000 cars begin to charge, all within the same minute. They are of thirty makes, and none can be told to wait. Before that, each one asks a program if it may. Six machines are enough all day. For those twenty minutes it takes sixty, and a new one needs five minutes to start. A car that gets no answer asks again an hour later, and by morning some are not full. Since spring a program has watched how busy the machines are, and has asked for new ones when needed. It has been in time for every slow rise. To have all sixty day and night would be €22,000 a month more.",
+  "reasons": [
+    {
+      "id": "in-time-since-spring",
+      "text": "What has been in time since spring will be in time at night as well"
+    },
+    {
+      "id": "never-too-late",
+      "text": "Machines that never stop are never too late"
+    },
+    {
+      "id": "same-minute",
+      "text": "It is the same minute every night, so nobody has to wait for signs of it"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "same-minute",
+    "why": "Nothing rises slowly here. At one minute past eleven all 80,000 have asked, and a machine that is called at eleven works at five past. But the minute is known for years to come. If 54 machines start at a quarter to eleven and stop at half past, that is less than an hour a night: about €700 a month instead of €22,000. The program that has watched since spring can stay, for all that is not at eleven.",
+    "cost": "If the hour of the cheap price ever moves, somebody has to think of the plan.",
+    "whatFlips": "If the cheap hour were made known only at the very moment it began, all sixty would have to run every evening.",
+    "decidedBy": ["all within the same minute", "a new one needs five minutes to start"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-scheduled-scaling",
+        "for": "For a load that changes at known times, more machines are started at a set time and stopped at another"
+      },
+      {
+        "source": "azure-autoscaling",
+        "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+      }
+    ]
+  }
+}

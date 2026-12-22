@@ -1,0 +1,36 @@
+{
+  "card": "note",
+  "id": "find-forty-times-a-day",
+  "note": "an-index-over-split-data",
+  "domain": "energy",
+  "text": "Meter readings are split by meter over 30 machines, and 9,000 new ones a second are saved. About forty times a day, a technician searches by the number printed on a fuse box, and can wait some seconds. A proposal says: a second index over all readings, split by the number of the fuse box.",
+  "choices": [
+    {
+      "id": "dear-for-forty",
+      "text": "It would add 9,000 writes a second, to save forty searches a day some work"
+    },
+    {
+      "id": "worth-it-thirty",
+      "text": "It would pay, since a search would then ask one machine and not thirty"
+    },
+    {
+      "id": "costs-nothing",
+      "text": "It would cost only some disk, since the readings are written anyway"
+    }
+  ],
+  "key": {
+    "answer": "dear-for-forty",
+    "why": "Without it, forty searches a day ask thirty machines each. That is 1,200 small questions in a whole day. With it, each reading is written twice, 9,000 more writes every second, on another machine than the first. An index like this is for searches that come all the time. For forty a day, let the technician wait two seconds.",
+    "runs": ["dear-for-forty", "dear-for-forty", "dear-for-forty"],
+    "sources": [
+      {
+        "source": "vitess-vindexes",
+        "for": "One more write for each new row, worth it for frequent searches"
+      },
+      {
+        "source": "dynamodb-global-indexes",
+        "for": "Each write to the table costs a write to the index too"
+      }
+    ]
+  }
+}

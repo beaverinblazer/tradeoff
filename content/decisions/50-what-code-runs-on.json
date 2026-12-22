@@ -133,6 +133,10 @@
     {
       "decision": 14,
       "why": "That asks how the code is cut up. Each part has to run on something, whether there is one or sixty."
+    },
+    {
+      "decision": 37,
+      "why": "That one is about how many machines run at the busy hour. This one is about what kind they are."
     }
   ],
   "keepInMind": [

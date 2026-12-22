@@ -1,0 +1,40 @@
+{
+  "id": "find-meier-and-mayer",
+  "card": "fork",
+  "decision": 57,
+  "domain": "public",
+  "text": "In a tax office, clerks look for files by surname or number. Sixty searches a day find nothing. Then the clerk calls the archive, which costs about €6. The office looked at these calls for a month. Out of sixty, fifty were about a name spelled another way, “Mayer” for “Meier”. In ten the file said “dwelling” and the clerk had typed “flat”. A language model found nine of those ten in a test, and would cost €3,000 a month. The office works 21 days a month.",
+  "reasons": [
+    {
+      "id": "spelled-not-called",
+      "text": "What is missed is mostly spelled another way, and seldom called something else"
+    },
+    {
+      "id": "other-words",
+      "text": "The files and the clerks use different words for the same thing"
+    },
+    {
+      "id": "each-costs-a-call",
+      "text": "Every search that finds nothing costs a call, so it pays to look in every way there is"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "spelled-not-called",
+    "decidedBy": ["fifty were about a name spelled another way", "would cost €3,000 a month"],
+    "why": "Nine calls saved a day, at €6 each, for 21 days: that is about €1,100 a month, for €3,000. The other fifty need no model. An index of words can also keep how each name sounds, and “Meier” and “Mayer” sound the same. That costs next to nothing. So look first at what kind of miss it is. “They find nothing” sounds like a case for a model, and here it is a case for “Mayer”.",
+    "cost": "About ten calls a day remain, for flats and dwellings. A short list of synonyms will save some of those too.",
+    "whatFlips": "If most of the sixty were about other words, a model beside the index would save some €6,000 a month, and be worth its price.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-hybrid-search",
+        "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+      },
+      {
+        "source": "postgres-sounds-alike",
+        "for": "PostgreSQL can turn a name into a code for how it sounds, also for names that aren’t English"
+      }
+    ]
+  }
+}

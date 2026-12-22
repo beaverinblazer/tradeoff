@@ -1,0 +1,45 @@
+{
+  "id": "top-three-ready-answers",
+  "card": "fork",
+  "decision": 59,
+  "domain": "assistant",
+  "text": "Clerks in 60 companies answer 800,000 messages a month. For each one a program offers three ready answers. The clerk takes one, or writes a new one, which takes a minute longer. When the three with the most words in common were offered, clerks took one in 41 cases of 100. With a score of six facts it is 49. In a test, a program that had learned from two million choices got to 56. Somebody would have to look after it for good, for €4,000 a month. An hour of a clerk costs €24. “Then nobody can say any more why an answer is on top,” says a colleague.",
+  "reasons": [
+    {
+      "id": "each-one-saves-a-minute",
+      "text": "Every further answer that fits saves a minute, thousands of times a month"
+    },
+    {
+      "id": "six-did-the-most",
+      "text": "The score of six facts has already made the larger of the two steps"
+    },
+    {
+      "id": "must-be-explained",
+      "text": "If an answer on top is a strange one, somebody must be able to say why"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "each-one-saves-a-minute",
+    "decidedBy": [
+      "800,000 messages a month",
+      "which takes a minute longer",
+      "got to 56",
+      "€4,000 a month"
+    ],
+    "why": "From 49 to 56 are seven more in a hundred, or 56,000 messages a month. At a minute each that is 933 hours, worth €22,400, for €4,000. The step from 41 to 49 was larger, but that doesn’t make this one small. And the colleague is right: nobody will be able to say why. Here that costs little, because a clerk reads the three answers and can leave them. Where each question about an order takes an hour to answer, the same sum can end the other way.",
+    "cost": "€4,000 a month for good, and an order that nobody can explain.",
+    "whatFlips": "With 100,000 messages a month, the seven in a hundred would be worth €2,800, less than the care, and the score would stay.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier"
+      },
+      {
+        "source": "hidden-technical-debt",
+        "for": "A model costs care all the time, and it can influence what it will learn from later"
+      }
+    ]
+  }
+}

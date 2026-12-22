@@ -1,0 +1,174 @@
+{
+  "number": 59,
+  "unit": 11,
+  "area": "search-and-location",
+  "question": "What decides the order of results and suggestions?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One simple rule: newest, nearest, best match",
+      "winsWhen": "The rule is what people expect, or nobody knows yet what they choose.",
+      "costs": "Good things stay far down if they are only second best at that one thing.",
+      "givenAwayBy": [
+        "simple rule",
+        "single rule",
+        "newest first",
+        "nearest first",
+        "chronological",
+        "best match first",
+        "sort by date"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A score we make by hand from a few signals",
+      "winsWhen": "A few things are known to matter, and people ask why something is on top.",
+      "costs": "Weights that somebody has to choose, defend and look at again.",
+      "givenAwayBy": [
+        "hand-made score",
+        "made by hand",
+        "weighted score",
+        "weights",
+        "scoring formula",
+        "heuristic"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A model trained on what people chose",
+      "winsWhen": "There are plenty of choices to learn from, many signals, and somebody who looks after the model for good.",
+      "costs": "Constant care, no plain reason for an order, and a list that learns from its own suggestions.",
+      "givenAwayBy": [
+        "trained model",
+        "trained on",
+        "machine learning",
+        "learning to rank",
+        "ranking model",
+        "recommender",
+        "neural network"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it needs to begin",
+      "values": {
+        "A": "Nothing",
+        "B": "An idea of what matters",
+        "C": "Very many choices that were saved"
+      }
+    },
+    {
+      "name": "Why is this on top?",
+      "values": {
+        "A": "Everybody can see it",
+        "B": "A few things, and how much each counts",
+        "C": "Hard to say, also for its makers"
+      }
+    },
+    {
+      "name": "One more signal",
+      "values": {
+        "A": "No room for it",
+        "B": "Easy at five, hard at fifty",
+        "C": "Easy, and it finds out how much it counts"
+      }
+    },
+    {
+      "name": "Something new",
+      "values": {
+        "A": "Is treated like the rest",
+        "B": "Can get a few points to start with",
+        "C": "Stays below, unless it gets a chance on purpose"
+      }
+    },
+    {
+      "name": "Care",
+      "values": {
+        "A": "None",
+        "B": "A look at the weights now and then",
+        "C": "Somebody, all the time"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "People want two things at once",
+        "B": "Nobody dares to change it any more",
+        "C": "It gets worse slowly, and nobody looks"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What do people expect to see first?",
+    "How many choices are saved, and how many come in each week?",
+    "How many things matter, and does anybody know which?",
+    "Must somebody be able to say why one thing is above another?",
+    "Who will look after it in two years?"
+  ],
+  "whatFlips": [
+    "A score with forty signals that nobody dares to touch moves to a model, if there is enough to learn from.",
+    "Too few choices to learn from, as in a new country, move a model back to a score.",
+    "A duty to explain each single place moves a model back to a score.",
+    "If people look for one thing only, such as a date, a score moves back to one rule."
+  ],
+  "confusedWith": [
+    {
+      "decision": 57,
+      "why": "That one decides what is found at all. This one decides what comes first."
+    },
+    {
+      "decision": 40,
+      "why": "That one decides when a list is made. This one decides its order."
+    }
+  ],
+  "keepInMind": [
+    "What is on top gets chosen because it is on top. Whoever learns from choices, or counts them, has to take that into account.",
+    "New things need a chance on purpose: a few places in the list that aren’t given by the order.",
+    "Begin to save what was shown and what was chosen, long before anything learns from it.",
+    "In the EU, a platform on which other businesses sell must say in its terms what mainly decides their order, and why it counts so much. That is the law in December 2026. The Commission has proposed to repeal it, the member states want to keep this part, and Parliament hasn’t decided."
+  ],
+  "lens": {
+    "questions": [
+      "What is wrong with the order today, and for whom?",
+      "What would you tell somebody who asks why they are at the bottom?",
+      "How does something new ever get to the top?",
+      "Who will notice when the order gets worse?"
+    ],
+    "warningSigns": [
+      "A model for a list that has been online since yesterday.",
+      "A score to which every team has added a number, and none has taken one away.",
+      "The new order is praised because people click on what is on top.",
+      "“It learns by itself”, and nobody’s name stands beside it."
+    ],
+    "strongAnswer": "“We sort by distance, by how quick the kitchen is, and by whether it’s open for another hour. We chose the weights ourselves, and a restaurant that asks can be shown all three. We save what is shown and what is tapped. When there are twenty signals and somebody to look after a model, we’ll compare the two.”"
+  },
+  "sources": [
+    {
+      "source": "google-rules-of-ml",
+      "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier"
+    },
+    {
+      "source": "hidden-technical-debt",
+      "for": "A model costs care all the time, and it can influence what it will learn from later"
+    },
+    {
+      "source": "algorithmic-confounding",
+      "for": "In a simulation, learning from choices that its own suggestions had shaped made people more alike, and no better served"
+    },
+    {
+      "source": "eu-platform-ranking",
+      "for": "The duty of platforms to say what mainly decides the order; in force in December 2026, with a repeal proposed in November 2025 and not decided"
+    },
+    {
+      "source": "eu-platform-ranking-council",
+      "for": "The member states’ position of 21 October 2026: the Commission’s repeal is struck out, and Article 5 on ranking stays"
+    },
+    {
+      "source": "eu-platform-ranking-parliament",
+      "for": "In December 2026, Parliament was still waiting for its committee’s decision"
+    }
+  ],
+  "ddia": [14],
+  "checked": "2026-12-22"
+}

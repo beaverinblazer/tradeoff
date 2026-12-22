@@ -1,0 +1,37 @@
+{
+  "id": "find-holidays-and-a-recipe",
+  "card": "price",
+  "decision": 57,
+  "domain": "documents",
+  "text": "A program for shared documents has 40 million texts. Since spring, a language model finds those that are about the same thing as the question, and people like it. Now the maker of the model writes that a better one is out, and that the old one will be switched off in March. A colleague changes one line, so that the questions go to the new one, and asks how many days of holiday there are. The first hit is a recipe for fish soup.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "change-the-model",
+      "text": "That the model can be changed without touching the texts"
+    },
+    {
+      "id": "other-language",
+      "text": "That a text is found by somebody who asks in another language"
+    },
+    {
+      "id": "add-a-text",
+      "text": "That a new text can be found without going through the old ones"
+    },
+    {
+      "id": "own-words",
+      "text": "That people can ask in words that don’t stand in the text"
+    }
+  ],
+  "key": {
+    "answer": "change-the-model",
+    "why": "Each model has its own way of turning a text into numbers. The questions now come from the new model, and the texts are still in the numbers of the old one, so what is “near” means nothing any more. All 40 million texts must go through the new model before the first question may. That takes time and money, and it happens on a day that the maker chooses, not the team.",
+    "runs": ["change-the-model", "change-the-model", "change-the-model"],
+    "sources": [
+      {
+        "source": "azure-embeddings",
+        "for": "The same model has to be used for the texts and for the question"
+      }
+    ]
+  }
+}

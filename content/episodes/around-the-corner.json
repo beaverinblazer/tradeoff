@@ -1,0 +1,25 @@
+{
+  "id": "around-the-corner",
+  "unit": 11,
+  "place": 3,
+  "title": "Around the corner",
+  "story": "Our start page shows the restaurants that are nearest to you. Marek wrote the code for it in our first year, in one afternoon. It measures how far it is to every restaurant that we have, and sorts them. We had 300 then.\n\n“It has never had a single bug,” says Marek. That is true, and it’s why nobody has opened the file since. Now we have 30,000 restaurants, from Portugal to Finland. At lunch, 2,000 people a second open the page.",
+  "diagram": {
+    "id": "what-shall-we-eat",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "One processor core works out 5 million distances a second. How many cores do nothing else at lunch?",
+    "unit": "cores",
+    "key": {
+      "low": 11,
+      "high": 13,
+      "why": "2,000 people a second, and 30,000 distances for each of them: 60 million distances a second. Divided by 5 million, that is 12 cores, and the sorting comes on top. With 300 restaurants it would be an eighth of one core. We could pay for twelve. But the number grows with the restaurants and with the people, so if both double, it is 48. And nearly all of it is for nothing: for lunch in Košice, the program measures how far it is to Lisbon."
+    }
+  },
+  "ladder": {
+    "decision": 58,
+    "steps": [1, 2]
+  }
+}

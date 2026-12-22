@@ -1,0 +1,173 @@
+{
+  "number": 20,
+  "unit": 13,
+  "area": "copies-and-splitting",
+  "question": "What do we split the data by?",
+  "options": [
+    {
+      "id": "A",
+      "name": "By customer: all that belongs to one customer lies on one machine",
+      "winsWhen": "Nearly every request is about one customer, and no customer is too large for one machine.",
+      "costs": "A question about all customers has to ask every machine, and large customers make some machines fuller than others.",
+      "givenAwayBy": [
+        "by customer",
+        "by tenant",
+        "tenant key",
+        "tenant id",
+        "customer id",
+        "customer key"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "By chance: a hash of the record’s own number",
+      "winsWhen": "Records are read and changed one by one, by their number, and the load has to be even.",
+      "costs": "What belongs together lies apart, so every list has to ask all the machines.",
+      "givenAwayBy": ["hash", "hashed", "hashing", "hash key", "at random", "random key"]
+    },
+    {
+      "id": "C",
+      "name": "In order: each machine has a stretch, such as A to F (a range)",
+      "winsWhen": "People read neighbours, one after another, and new records land everywhere in the order.",
+      "costs": "Some stretches get much busier than others and have to be divided again.",
+      "givenAwayBy": ["range", "ranges", "range key", "key range", "ranged"]
+    },
+    {
+      "id": "D",
+      "name": "By a key of two parts: the first spreads, the second sorts or divides further",
+      "winsWhen": "The records of one thing are read in order while many things write at once, or one customer is too large for a machine.",
+      "costs": "A question that doesn’t know the first part asks every machine, and a customer that was divided has to be put together again.",
+      "givenAwayBy": [
+        "two parts",
+        "combined key",
+        "compound key",
+        "composite key",
+        "compound",
+        "composite",
+        "suffix",
+        "salt"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Quick",
+      "values": {
+        "A": "Everything about one customer",
+        "B": "One record by its number",
+        "C": "A stretch of neighbours",
+        "D": "One thing’s records, in order"
+      }
+    },
+    {
+      "name": "Slow",
+      "values": {
+        "A": "Questions across customers",
+        "B": "Any list",
+        "C": "Questions that follow another order",
+        "D": "Questions that don’t know the first part"
+      }
+    },
+    {
+      "name": "How evenly it spreads",
+      "values": {
+        "A": "As evenly as your customers are large",
+        "B": "The most evenly",
+        "C": "Badly, if some stretches are in fashion",
+        "D": "Evenly, if the first part has many values"
+      }
+    },
+    {
+      "name": "Where new records go",
+      "values": {
+        "A": "To their customer",
+        "B": "Everywhere",
+        "C": "All to the last machine, if the key grows with time",
+        "D": "Everywhere"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "One customer outgrows a machine",
+        "B": "Somebody wants a list",
+        "C": "Everybody writes at the end",
+        "D": "One of a divided customer’s machines is down"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What nearly every request knows when it arrives: a customer, a number, a name.",
+    "The load of the largest customer, against what one machine can take.",
+    "Whether people read neighbours, one after another.",
+    "Whether all new records would land in the same place."
+  ],
+  "whatFlips": [
+    "If one customer becomes too large for a machine, divide that one further, and only that one.",
+    "If the order begins with the time, all writing lands on the last machine. Put something in front of it that spreads.",
+    "If a request knows only the record’s number, a split by customer can’t find it without asking everybody.",
+    "If people begin to ask for lists, an even split by number makes every machine work on every list."
+  ],
+  "confusedWith": [
+    {
+      "decision": 19,
+      "why": "That one comes first: whether to split at all."
+    },
+    {
+      "decision": 60,
+      "why": "A key says where a customer’s rows lie. It is not a wall: the next customer’s rows lie right beside them."
+    },
+    {
+      "decision": 90,
+      "why": "That one is about how ids are made. An id that grows with time is fine as an id, and bad as the beginning of an order to split by."
+    },
+    {
+      "decision": 58,
+      "why": "Cells of a map are one thing to split by. That one asks how to find what is near, also when everything lies on one machine."
+    }
+  ],
+  "keepInMind": [
+    "Write down the ten questions that are asked most, and count for each key how many machines they need.",
+    "Give all tables that are read together the same key, so that what belongs together lies on one machine.",
+    "If a list says which customer lives where, a large one can get a machine to itself without being cut up.",
+    "The key is hard to change later. It is worth a second week of thinking."
+  ],
+  "lens": {
+    "questions": [
+      "What does this request know when it arrives?",
+      "How much of all the load does your largest customer make?",
+      "Where do the rows go that are written in the next minute?",
+      "Which question will have to ask all the machines, and how often is it asked?"
+    ],
+    "warningSigns": [
+      "The key is the date.",
+      "The split is wonderfully even, and every page needs all the machines.",
+      "Sixteen machines, and one of them is hot.",
+      "“We can change the key later.”"
+    ],
+    "strongAnswer": "“Nine requests in ten are about one shop, so we split by shop. Our largest shop makes 2% of the load, and a machine can take 8%. The monthly report asks all the machines, once a month, at night. If a shop ever gets to 6%, we give it a machine of its own.”"
+  },
+  "sources": [
+    {
+      "source": "citus-distribution-column",
+      "for": "Splitting by customer keeps what is read together on one machine; an uneven key overloads some machines; the time is a poor key"
+    },
+    {
+      "source": "azure-sharding",
+      "for": "What makes a good key, what a split by range, by hash or by a list of places is good and bad at, and keys of two parts"
+    },
+    {
+      "source": "dynamodb-write-sharding",
+      "for": "A suffix divides a busy key further, and reading must gather the parts"
+    },
+    {
+      "source": "bigtable-schema-design",
+      "for": "Keys in order make stretches quick to read; a key that begins with the time sends all new rows to one machine"
+    },
+    {
+      "source": "mongodb-hashed-sharding",
+      "for": "A hash spreads the load evenly and scatters neighbours"
+    }
+  ],
+  "ddia": [7]
+}

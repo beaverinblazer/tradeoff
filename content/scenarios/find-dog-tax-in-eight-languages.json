@@ -1,0 +1,24 @@
+{
+  "id": "find-dog-tax-in-eight-languages",
+  "card": "shift",
+  "decision": 57,
+  "domain": "public",
+  "text": "A town’s website has 900 forms. People type “dog tax” or the number of a form, and the search compares their words with those of the forms. Every Friday a clerk looks at what found nothing, and adds the missing words to a list. By now 92 searches in 100 find their form.",
+  "option": "A",
+  "newFact": "The website now comes in eight languages, and a quarter of all searches are in one of the new ones. Each is translated before it reaches the search. In a test, 60 of 100 such searches found their form.",
+  "key": {
+    "answer": "less",
+    "why": "Before, 92 searches in 100 found their form. Now it is about 84: three quarters of them still do as well as ever, and the rest find it in 60 cases of 100. So the choice has lost ground, but not all of it. The translation softens the blow, and the clerk’s list can grow. If the 60 don’t get better, it is time to test a model that compares what a text is about, in any language.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "azure-vector-search",
+        "for": "Matching by what a text is about, also across languages"
+      },
+      {
+        "source": "elastic-synonyms",
+        "for": "A list of words that mean the same, for search by words"
+      }
+    ]
+  }
+}

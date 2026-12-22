@@ -146,8 +146,16 @@
       "why": "One slow query may only need the right index."
     },
     {
+      "decision": 19,
+      "why": "A full machine is a question of size, not of kind. The database you have may fit well, and only need more machines."
+    },
+    {
       "decision": 41,
       "why": "Two databases of the same kind can write to disk in opposite ways."
+    },
+    {
+      "decision": 57,
+      "why": "This one asks which kind of store suits the data. That one asks what a search compares, words or what they mean, whichever store it runs in."
     },
     {
       "decision": 79,

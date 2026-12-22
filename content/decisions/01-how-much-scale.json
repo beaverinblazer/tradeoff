@@ -101,6 +101,16 @@
     "A redesign that now takes months instead of weeks moves today’s load to ten times.",
     "A choice that turns out to be easy to undo moves the final scale back to today’s load."
   ],
+  "confusedWith": [
+    {
+      "decision": 19,
+      "why": "That one asks what to do once a database has met its limit. How far away the limit is depends on the growth you expect here."
+    },
+    {
+      "decision": 37,
+      "why": "That one has more machines of the same design ready for the busiest hour. This one asks whether the design itself is for the right size."
+    }
+  ],
   "keepInMind": [
     "Write the limit down as a number, with the point at which work on the next design begins: “It carries 40 orders a minute. At 20, we start.”",
     "More machines are not more speed. Some large systems needed hundreds of processor cores to beat one well-written program on a single one (2015).",

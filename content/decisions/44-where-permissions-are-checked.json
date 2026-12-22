@@ -132,6 +132,10 @@
       "why": "First: may this program call at all? Then: may the person behind it see this record?"
     },
     {
+      "decision": 60,
+      "why": "That one asks how far apart customers live. The less stands between them, the more this check has to carry."
+    },
+    {
       "decision": 75,
       "why": "What an agent is allowed to do is one question. What it should ask about first is another."
     },

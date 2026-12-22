@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "find-the-new-patient",
+  "note": "an-index-over-split-data",
+  "domain": "clinics",
+  "text": "The records of patients are split by patient number. A second index, split by date of birth, lies on other machines. A nurse enters a new patient, and “Saved” appears as soon as the record itself is on disk. The nurse searches at once by date of birth, and finds nobody.",
+  "choices": [
+    {
+      "id": "saved-not-listed",
+      "text": "The record is safe on its own machine, and the index doesn’t have it yet"
+    },
+    {
+      "id": "enter-again",
+      "text": "The record was lost on its way, so the nurse should enter it again"
+    },
+    {
+      "id": "wrong-machine",
+      "text": "The search went to the wrong machine, so it should ask all of them"
+    }
+  ],
+  "key": {
+    "answer": "saved-not-listed",
+    "why": "Record and index lie on two machines, and “Saved” speaks only for the first. A moment later the patient is in the index as well. If the nurse enters the patient again, there are two. So after saving, the page should open the record by its number, and not look for it by its date of birth.",
+    "runs": ["saved-not-listed", "saved-not-listed", "saved-not-listed"],
+    "sources": [
+      {
+        "source": "dynamodb-global-indexes",
+        "for": "An index with a key of its own is brought up to date a little later"
+      }
+    ]
+  }
+}

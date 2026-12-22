@@ -1,0 +1,13 @@
+{
+  "id": "what-breaks-first",
+  "area": "failure-and-overload",
+  "title": "Finding what breaks first",
+  "text": "How much can it take? You know only once something has broken. A test that stops at the load you expect says “this much is fine”, and no more.\nEach part gives way at another point, and the first one to do so is your limit. So push the parts one by one, and look for the one that is lowest for each order, not for each request.\nAsk for what people really ask for: the same page a thousand times comes out of memory and proves little. A good part turns some away and goes on with the rest. A bad one falls over, and stays down when the crowd has long gone. So let the load fall again, and watch that too.",
+  "decisions": [37],
+  "sources": [
+    {
+      "source": "sre-cascading-failures",
+      "for": "Push each part until it breaks, slowly and all at once, and see if it recovers when the load falls again"
+    }
+  ]
+}

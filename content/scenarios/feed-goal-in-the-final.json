@@ -1,0 +1,30 @@
+{
+  "id": "feed-goal-in-the-final",
+  "card": "messy",
+  "decision": 40,
+  "domain": "community",
+  "text": "In an app for sports clubs, members open their page with news twelve times a day, sorted by time. It must be there in 200 milliseconds. To put it together from all their thirty clubs takes 600, even if it asks them all at once. Nearly all clubs have fewer than 2,000 members, but one has four million. When it scores a goal, the post must have reached everybody within ten seconds. At the last one, the program wrote it into everybody’s page, and some had it only after 70 seconds. And if somebody is taken out of a children’s team, that team’s posts must be gone from their page at once.",
+  "constraints": [
+    "there in 200 milliseconds",
+    "one has four million",
+    "within ten seconds",
+    "gone from their page at once"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "To write the goal into four million pages took 70 seconds, and to gather everything on opening takes 600 milliseconds. So neither way does it alone. Prepare the pages for the small clubs, and add the posts of the large one when a page is opened: one read more, and the goal is there as soon as it is posted. The children’s team is another matter. Its old posts lie in the prepared page, so the program must ask at each opening whether the person still belongs to it.",
+    "cost": "Two ways side by side, and a check at each opening that the prepared part alone wouldn’t need.",
+    "whatFlips": "If the largest club had 100,000 members, its goal would be written to all in two seconds, and the second way could go.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "twitter-timelines-2013",
+        "for": "Lists are kept only for people who came in the last thirty days, and posts of the largest accounts are added when a feed is opened"
+      },
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

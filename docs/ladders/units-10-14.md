@@ -91,7 +91,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | People open it every day, restaurants post once a week, the newest is on top, and nobody has more than a few thousand followers | **A** when posted | One post becomes thousands of writes | Feeding Frenzy |
 | 2 | A chain with three million followers joins | **C** mixed | Two ways of doing it, joined at every opening | Feeding Frenzy; Twitter, 2013 |
-| 3 | The order is now ranked, and the ranking changes every week | **B** when opened | Every opening is work, and must still be fast | LinkedIn: FollowFeed (essay only) |
+| 3 | The order is now ranked, by what is open, near and liked at that moment, and the ranking changes every week | **B** when opened | Every opening is work, and must still be fast | LinkedIn: FollowFeed (essay only) |
 | 4 | The newest is on top again | ↩ **C** mixed | Two ways of doing it, joined at every opening | Feeding Frenzy; Twitter, 2013 |
 
 ### 59. What decides the order of results and suggestions?
@@ -185,7 +185,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Orders: nearly every request is about one restaurant, and none is huge | **A** customer | A question across restaurants asks every shard | Citus: choosing the column |
-| 2 | One chain now makes a fifth of all orders, too much for one shard | **D** combined key, the chain split further | Reading that chain means gathering its parts | DynamoDB: write sharding |
+| 2 | One chain now makes a fifth of all orders, too much for one of our shards, which are all alike | **D** combined key, the chain split further | Reading that chain means gathering its parts | DynamoDB: write sharding |
 | 3 | Receipts: each is read alone, by its id | **B** hashed id | No reading of neighbours | [MongoDB: hashed sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/) |
 | 4 | A price list by name of dish: read in stretches, from “pizza a” to “pizza z”, and new names land everywhere | **C** range | Some stretches get busy and must be split again | Bigtable: schema design |
 | 5 | The events of each order, read in the order in which they happened. Sorted by time alone, all new ones would land in one place | ↩ **D** combined key: hash the order, sort by time | No stretch of time across all orders | Bigtable: schema design |
@@ -224,7 +224,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | Load climbs over an hour in the evening, on a different day each week. A server is ready in a minute | **B** follow the load | Always a little late, and limits to tune | Azure: autoscaling |
 | 2 | Lunch comes at 12:00 every working day, faster than new servers can start | **C** follow the clock | A plan to keep right, and idle machines on a quiet day | AWS: predictive scaling; Azure: autoscaling |
-| 3 | During a match, orders triple within seconds of a goal, and nobody knows when one falls | **A** spare capacity | Machines that stand idle most of the time | AWS Builders' Library: static stability, only for losing a zone |
+| 3 | Football: somewhere there is a match whenever people order. Orders triple within seconds of a goal, and nobody knows when one falls | **A** spare capacity | Machines that stand idle most of the time | AWS Builders' Library: static stability, only for losing a zone |
 | 4 | The peak is a different one: rain, which nobody can put in a calendar, and which fills the app over half an hour | ↩ **B** follow the load | Always a little late, and limits to tune | Azure: autoscaling |
 
 ### 63. The bill is too high. What do we change?
@@ -236,5 +236,5 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | It rose by 40% in a year, and orders rose by 60% | **A** nothing | A large number to explain | FinOps Framework: unit economics |
 | 2 | A look inside: a third of the machines do nothing at night | **C** use less | Time to find them, and care not to stop something in use | FinOps Framework: usage optimization |
 | 3 | What is left runs all day, and will still be there in two years | **B** pay less for the same | A promise for one to three years | FinOps Framework: rate optimization; AWS: Savings Plans |
-| 4 | One part, traffic between zones, now makes a third of the bill. The work to avoid it would pay for itself in four months | **D** a cheaper design | Four months of engineers' time, and new faults | FinOps Framework: usage optimization |
+| 4 | One part, traffic between zones, now makes a third of the bill. Two people could avoid it in four months, and one month later that would have paid for their time | **D** a cheaper design | Four months of engineers' time, and new faults | FinOps Framework: usage optimization |
 | 5 | The next idea would take two people half a year and save 300 euros a month | ↩ **A** nothing | A bill that stays as it is | FinOps Framework: usage optimization |

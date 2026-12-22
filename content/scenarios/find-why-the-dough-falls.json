@@ -1,0 +1,40 @@
+{
+  "id": "find-why-the-dough-falls",
+  "card": "fork",
+  "decision": 57,
+  "domain": "video",
+  "text": "On a site with cooking films in Faroese, people look for a moment: “where she says why the dough falls down”. A machine has written down what is said in the films. Two editors keep a list of words that mean the same, for €2,800 a month. In a test with 1,000 real searches, an index of words with this list found the right moment 640 times, a language model 310 times, and the two together 660 times. The model would cost €900 a month. There are 100,000 searches a month, and each moment that is found brings the site about 20 cents.",
+  "reasons": [
+    {
+      "id": "list-bridges",
+      "text": "The model knows little of this language, and the list makes up for other words"
+    },
+    {
+      "id": "hardly-a-shared-word",
+      "text": "People tell what a moment was about, and seldom know the words that were said"
+    },
+    {
+      "id": "most-are-found",
+      "text": "Together they find the most, and each moment that is found brings in money"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "list-bridges",
+    "decidedBy": ["in Faroese", "640 times", "310 times", "660 times"],
+    "why": "People don’t know the words that were said, and that is usually the case for a model. But this one has seen little Faroese, and finds half as many as the words with their list. In money: the words bring €12,800 a month and cost €2,800, so €10,000 are left. The model alone leaves €5,300. The two together find 2,000 more a month, which is €400, for €900.",
+    "cost": "Two editors who have to go on with the list, for as long as the site is there.",
+    "whatFlips": "If a new model found 700 of the 1,000 by itself, the site could do without the list, and would earn some €3,000 a month more.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "beir",
+        "for": "On text unlike what it learned from, a model can do worse than plain word search"
+      },
+      {
+        "source": "elastic-synonyms",
+        "for": "An index of words can be told which words mean the same"
+      }
+    ]
+  }
+}

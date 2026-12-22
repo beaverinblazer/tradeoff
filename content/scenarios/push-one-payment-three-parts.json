@@ -1,0 +1,32 @@
+{
+  "id": "push-one-payment-three-parts",
+  "note": "what-breaks-first",
+  "domain": "payments",
+  "text": "A payment company has pushed each of its parts until it gave way. The front door did so at 900 requests a second, the fraud check at 420, the bookkeeping at 250. For one payment, the front door is asked three times, the fraud check twice and the bookkeeping once.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "bookkeeping-first",
+      "text": "The bookkeeping gives way first, at 250 payments a second"
+    },
+    {
+      "id": "fraud-first",
+      "text": "The fraud check gives way first, at 210 payments a second"
+    },
+    {
+      "id": "front-first",
+      "text": "The front door gives way first, at 300 payments a second"
+    }
+  ],
+  "key": {
+    "answer": "fraud-first",
+    "why": "Count in payments, not in requests. 900 divided by three are 300, 420 by two are 210, and 250 by one stay 250. So the fraud check is the limit, though its number looks better than that of the bookkeeping. If somebody makes it so that one payment asks it only once, the limit moves on to the bookkeeping. There always is one.",
+    "runs": ["fraud-first", "fraud-first", "fraud-first"],
+    "sources": [
+      {
+        "source": "sre-cascading-failures",
+        "for": "Push each part until it breaks, slowly and all at once, and see if it recovers when the load falls again"
+      }
+    ]
+  }
+}

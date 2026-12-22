@@ -1,0 +1,24 @@
+{
+  "id": "top-ines-has-left",
+  "card": "shift",
+  "decision": 59,
+  "domain": "video",
+  "text": "A video site puts its suggestions in order with a model that has learned from what people watched. One person, Inês, compares the lists with real life every week, and adds a few new signals each year.",
+  "option": "C",
+  "newFact": "Inês has left the company, and nobody will take over. The training still runs by itself every night, and the numbers look the same as last month.",
+  "key": {
+    "answer": "less",
+    "why": "There is still plenty to learn from, and the nightly training goes on, so nothing breaks tomorrow. That is just the trouble. If a table that the model reads is no longer filled, it adjusts, and gets a little worse each week without an alarm. What Inês did was to notice. The choice still works, but it has lost one of the things that made it a good one. Either somebody takes over the weekly look, or a score that can be left alone is safer.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "A model often fails silently, and gets worse little by little; know who looks after each signal"
+      },
+      {
+        "source": "hidden-technical-debt",
+        "for": "A model costs care all the time, and it can influence what it will learn from later"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "bill-machines-on-sunday",
+  "card": "fork",
+  "decision": 63,
+  "domain": "platform",
+  "text": "A firm’s 400 programmers try out their work on 90 machines, which cost €27,000 a month. They do so from Monday to Friday, between seven in the morning and seven in the evening. The machines have run without a break since somebody needed them for one night in 2024. They are paid for by the hour, and a new one is ready after ten minutes. For a signature for three years the provider takes off 45 per cent. Six times last year a team worked through a weekend. The whole bill is €67 a month for each programmer, about one hour of their pay.",
+  "reasons": [
+    {
+      "id": "one-hours-pay",
+      "text": "One hour’s pay a month is little for a programmer’s tools"
+    },
+    {
+      "id": "no-work-at-all",
+      "text": "45 per cent for a signature is a saving without any work"
+    },
+    {
+      "id": "sixty-of-168",
+      "text": "On most hours of the week, not one programmer is there"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "sixty-of-168",
+    "why": "Five days of twelve hours are 60 of the week’s 168 hours. So nearly two thirds of the bill are for nights and weekends: about €17,000 a month. The signature would save €12,000, and then the machines would still run for nobody, three years long. It doesn’t help to do both either, because what runs for 60 hours is not worth a price for 168. And €67 for each is little, but €17,000 a month for a few days of work is not.",
+    "cost": "Six times a year a team has to ask for its weekend, and whoever comes at six waits ten minutes.",
+    "whatFlips": "If teams in other countries used the machines at night, most hours would be busy, and the signature would be the better saving.",
+    "decidedBy": [
+      "from Monday to Friday, between seven in the morning and seven in the evening",
+      "paid for by the hour"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "finops-usage-optimization",
+        "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+      },
+      {
+        "source": "finops-rate-optimization",
+        "for": "Discounts for a promise of one to three years suit what runs all the time; what is cut or rebuilt later may still have to be paid"
+      }
+    ]
+  }
+}

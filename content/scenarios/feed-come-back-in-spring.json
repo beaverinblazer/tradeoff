@@ -1,0 +1,40 @@
+{
+  "id": "feed-come-back-in-spring",
+  "card": "fork",
+  "decision": 40,
+  "domain": "video",
+  "text": "On a video site, 80 million people follow channels, about sixty each. No channel has more than 20,000 followers. A new film goes at once into the list of everybody who follows the channel. The lists are kept in memory, for €40,000 a month. Nine million of the 80 have been there in the last four weeks, and they open their list six times a day. The others come back about twice a year. To put a list together from sixty channels takes two seconds, even if all are asked at once. In a test, one person in a hundred left again when the list took that long. Each visit is worth ten cents to the site.",
+  "reasons": [
+    {
+      "id": "most-stay-away",
+      "text": "Most of the lists are kept for people who hardly ever come"
+    },
+    {
+      "id": "regulars-want-speed",
+      "text": "Those who come each day open their list often, and it must be there at once"
+    },
+    {
+      "id": "nobody-is-huge",
+      "text": "No channel is so large that a new film takes long to reach all"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "most-stay-away",
+    "decidedBy": ["Nine million of the 80", "The others come back about twice a year"],
+    "why": "The nine million open 1.6 billion lists a month. If one in a hundred of them left, that would be €1.6 million, so for them the lists are worth it many times over. The other 71 million come 12 million times a month. One in a hundred of those is €12,000, and to keep their lists costs about €35,500. So keep none for them. Whoever comes back in spring waits two seconds once, and from then on has a list again. That no channel is huge is true, but size isn’t the trouble here.",
+    "cost": "Two ways to a list, and somebody who comes back waits two seconds the first time.",
+    "whatFlips": "If nearly all of the 80 million looked each week, there would be nobody to leave out.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "twitter-timelines-2013",
+        "for": "Lists are kept only for people who came in the last thirty days, and posts of the largest accounts are added when a feed is opened"
+      },
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

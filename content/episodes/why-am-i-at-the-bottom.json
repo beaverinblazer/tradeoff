@@ -1,0 +1,54 @@
+{
+  "id": "why-am-i-at-the-bottom",
+  "unit": 11,
+  "place": 6,
+  "title": "Why am I at the bottom?",
+  "story": "A restaurant in Kraków asks why it is on page four. We can answer that: the list is sorted by distance alone, and 74 others are nearer. “Nine of them are closed,” the owner writes back, “and I cook in eleven minutes.” Both are true, and we have known both all along.\n\nIn every city it is the same three things that people care about: how far it is, how quick the kitchen is, and how long it is still open. For a year, we have also saved what people tap. Our two people for the start page have no time left over. And whoever cooks for us should get a clear answer.",
+  "diagram": {
+    "id": "what-shall-we-eat",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What should put the list in order?",
+    "choices": [
+      {
+        "id": "a-score",
+        "text": "A score of a few things, with weights that we choose"
+      },
+      {
+        "id": "distance-alone",
+        "text": "Distance alone, as it is now, but without those that are closed"
+      },
+      {
+        "id": "a-model",
+        "text": "A model that learns the order from what people tap"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "known-and-clear",
+        "text": "We know what matters to people, and can tell the owner how it counts"
+      },
+      {
+        "id": "taps-dont-lie",
+        "text": "What people tap says more than what we think they want"
+      },
+      {
+        "id": "one-number",
+        "text": "If only one number counts, nobody can say that it’s unfair"
+      }
+    ],
+    "key": {
+      "answer": "a-score",
+      "reason": "known-and-clear",
+      "why": "Three things matter, and we know which. So add them up, each with a weight. The owner can then see all three numbers, and work on two of them. Distance alone is just as clear, and without the closed ones it is better than today. But a kitchen that takes fifty minutes would still be above one that takes eleven. A model could learn from a year of taps. It needs somebody to look after it, for good, and nobody has the time. “The model says so” is also not much of an answer. Keep on saving the taps: one day the score will have forty parts.",
+      "runs": ["a-score", "a-score", "a-score"]
+    }
+  },
+  "ladder": {
+    "decision": 59,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["first-find-then-sort"]
+}

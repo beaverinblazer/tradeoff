@@ -1,0 +1,36 @@
+{
+  "id": "nearly-the-same-film",
+  "card": "note",
+  "note": "the-nearest-or-nearly",
+  "domain": "video",
+  "text": "Under each film, a site shows twelve that are like it, out of forty million. The page has 50 milliseconds for them. To compare all forty million takes nine seconds. An index does it in ten milliseconds. Compared with the slow way, one of its twelve is missing in most lists, and another film stands there instead.",
+  "choices": [
+    {
+      "id": "take-the-index",
+      "text": "The index is good enough, for nobody misses the twelfth film"
+    },
+    {
+      "id": "take-the-slow-way",
+      "text": "The slow way is needed, for a list with a mistake can’t be shown"
+    },
+    {
+      "id": "look-much-further",
+      "text": "The index must look further, until not a single film is missing"
+    },
+    {
+      "id": "fewer-films",
+      "text": "The index should only hold a million films, and then nothing is missed"
+    }
+  ],
+  "key": {
+    "answer": "take-the-index",
+    "why": "The film that stands there instead is also like the first one, only a little less. Whoever looks at the page can’t know, and loses nothing. There are 40 milliseconds left, so the index can look a little further. But until nothing is missing, it would have to look nearly everywhere, and that is the slow way again. If each film had to be found, say because of a ban, it would be another matter.",
+    "runs": ["take-the-index", "take-the-index", "take-the-index"],
+    "sources": [
+      {
+        "source": "pgvector",
+        "for": "By default every vector is compared and nothing is missed; an index for the nearest looks at only a part, is quicker, and misses some"
+      }
+    ]
+  }
+}

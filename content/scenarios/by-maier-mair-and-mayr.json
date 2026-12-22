@@ -1,0 +1,43 @@
+{
+  "id": "by-maier-mair-and-mayr",
+  "card": "fork",
+  "decision": 20,
+  "domain": "community",
+  "text": "A club for family history has typed up three billion names from old church books. In those days nobody knew how to spell. So its members page through the surnames one after another: Maier, Mair, Majer, Mayr. That is 2,000 pages a second, with a hundred names on each. The names will be divided over 24 machines, and each can work on 500 pages a second. New ones come in from villages everywhere, A to Z on the same evening. One in ninety is a Müller.",
+  "reasons": [
+    {
+      "id": "side-by-side",
+      "text": "What stands on one page stands side by side in the alphabet"
+    },
+    {
+      "id": "too-many-muellers",
+      "text": "Some names are so common that only chance spreads them fairly"
+    },
+    {
+      "id": "village-by-village",
+      "text": "The names come in village by village, and should stay together like that"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "side-by-side",
+    "why": "A page is a hundred neighbours. If each machine has a stretch of the alphabet, a page needs one machine, or two at a border. If the names were spread by chance, every page would need all 24, and each would have 2,000 pages a second to work on instead of 500. New names land all over the alphabet, so no machine gets all of the writing. And the Müllers are 33 million names, about a quarter of a machine.",
+    "cost": "Some stretches are read more than others, and those have to be divided again from time to time.",
+    "whatFlips": "If members typed in the full name and wanted only that one, neighbours would be of no use, and chance would spread the names more evenly.",
+    "decidedBy": [
+      "page through the surnames one after another",
+      "each can work on 500 pages a second"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "bigtable-schema-design",
+        "for": "Rows in order can be read in stretches; a key that begins with the time sends all new rows to one machine"
+      },
+      {
+        "source": "mongodb-hashed-sharding",
+        "for": "A hash spreads rows evenly and finds a single one on one machine, but scatters neighbours"
+      }
+    ]
+  }
+}

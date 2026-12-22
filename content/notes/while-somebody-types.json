@@ -1,0 +1,21 @@
+{
+  "id": "while-somebody-types",
+  "area": "search-and-location",
+  "title": "Suggestions while somebody types",
+  "text": "Suggestions have to be there before the next key is pressed. So most of the work is done beforehand. When a title is stored, the beginnings of its words go into the index too: “pi”, “piz”, “pizz”. Then half a word is looked up as quickly as a whole one. The index gets larger for it.\nEvery key can be a search of its own. That is why many boxes wait for a very short pause before they ask, or for the second or third letter.",
+  "decisions": [57],
+  "sources": [
+    {
+      "source": "elastic-search-as-you-type",
+      "for": "When a text is stored, the beginnings of its words are put into the index as well"
+    },
+    {
+      "source": "mdn-debounce",
+      "for": "Waiting until somebody pauses, and then asking once"
+    },
+    {
+      "source": "azure-suggestions",
+      "for": "Beginnings of words are stored when the index is made, and two or three letters are usual before the first question"
+    }
+  ]
+}

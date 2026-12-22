@@ -1,0 +1,7 @@
+{
+  "id": "postgres-trigrams",
+  "title": "PostgreSQL documentation: pg_trgm, similarity of text",
+  "url": "https://www.postgresql.org/docs/current/pgtrgm.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

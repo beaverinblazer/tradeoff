@@ -1,0 +1,20 @@
+{
+  "id": "feed-on-the-television",
+  "card": "shift",
+  "decision": 40,
+  "domain": "video",
+  "text": "On a video site, a new film is written into the list of everybody who follows the channel, 8,000 people at most. People open their list about once for each film that has come in since the last time. The team isn’t sure whether all the writing is worth it.",
+  "option": "A",
+  "newFact": "The site now runs on televisions too, and the list appears each time one is switched on. So it is opened six times as often as before. The channels have noticed, and publish twice as many films.",
+  "key": {
+    "answer": "more",
+    "why": "The two halves pull in opposite directions. Twice as many films are twice as many writes. Six times as many openings are six times as many reads. So each write now saves three times as many reads as before. A list was opened about once for each new film, and now it is three times. So what was even now speaks clearly for writing beforehand. No channel is large enough to spoil it.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      }
+    ]
+  }
+}

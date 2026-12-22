@@ -1,0 +1,20 @@
+{
+  "id": "peak-checked-before-work",
+  "card": "shift",
+  "decision": 37,
+  "domain": "public",
+  "text": "Before the last day for tax forms, an agency’s page gets busier hour after hour. The load never climbs by more than a tenth in ten minutes. As soon as the machines are 75 per cent busy, more are asked for, and each is ready a minute later.",
+  "option": "B",
+  "newFact": "From now on every new machine is first searched for weak spots before it may work. So it is ready after eight minutes, and no longer after one.",
+  "key": {
+    "answer": "same",
+    "why": "Eight minutes sound like the end of it. But in eight minutes the load climbs by less than a tenth, so from 75 per cent to 82 at the most. The machines that are there can carry that, and then the new ones come. What counts is never the eight minutes alone, but how much more there is to do by then. If the load could double in ten minutes, it would be another story.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "azure-autoscaling",
+        "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+      }
+    ]
+  }
+}

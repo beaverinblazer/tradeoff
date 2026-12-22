@@ -1,0 +1,40 @@
+{
+  "id": "typing-an-answer-too-late",
+  "card": "note",
+  "note": "while-somebody-types",
+  "domain": "events",
+  "text": "A box for concerts asks the server at each key and shows every answer as soon as it is there. Somebody types “jaz” and then “jazz”. For a moment the list is right: jazz, all of it. Then it changes, and shows a singer called Jazmin on top. The box still says “jazz”. The server isn’t broken, and each of its answers was right.",
+  "choices": [
+    {
+      "id": "late-answer",
+      "text": "The answer to “jaz” came after the one to “jazz”, and took its place"
+    },
+    {
+      "id": "index-behind",
+      "text": "The index was just being changed, and the second look was newer"
+    },
+    {
+      "id": "rare-word",
+      "text": "Jazmin is rarer than jazz, so after a moment she counts for more"
+    },
+    {
+      "id": "too-few",
+      "text": "There were too few concerts with jazz, so the box filled up the list"
+    }
+  ],
+  "key": {
+    "answer": "late-answer",
+    "why": "Several questions are on their way at the same time, and nothing says that their answers come back in order. The one for three letters has more to find, and can easily take longer. So the box has to look, for each answer, if it still belongs to what is in the box, and throw it away if not. Waiting for a pause makes this rarer, and doesn’t end it.",
+    "runs": ["late-answer", "late-answer", "late-answer"],
+    "sources": [
+      {
+        "source": "mdn-debounce",
+        "for": "Waiting until somebody pauses, and then asking once"
+      },
+      {
+        "source": "azure-suggestions",
+        "for": "The box asks the server while somebody types, and goes on without waiting for the answer"
+      }
+    ]
+  }
+}

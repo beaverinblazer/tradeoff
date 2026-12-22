@@ -1,0 +1,48 @@
+{
+  "decision": 58,
+  "setting": "The map behind our apps. Each step is another question to it.",
+  "steps": [
+    {
+      "change": "One city with 300 restaurants. Which of them are near this customer?",
+      "best": "A",
+      "why": "To measure 300 distances takes a computer less than a millisecond. With a box around the customer it is even fewer. Anything more would be one more thing to look after, and nobody would feel the difference.",
+      "youPay": "Every restaurant in the box is measured, for every question."
+    },
+    {
+      "change": "Now it is two million addresses in several countries, and we look for those near a point. They hardly ever change.",
+      "best": "B",
+      "why": "Two million are too many to measure each time, and a box over two ordinary columns still leaves a whole strip of the map to go through. An index for places knows both directions at once and goes straight to the few that count. As hardly anything moves, it costs little to keep.",
+      "youPay": "An index to keep up, and a database that can do maps."
+    },
+    {
+      "change": "Now it is our 80,000 couriers, and each sends a new position every second. We look for those who are roughly near a restaurant.",
+      "best": "C",
+      "why": "The index would have to be put in order 80,000 times a second. A cell is only a key: work out in which one the courier is, and write it down. In the next second it is mostly the same one. To find who is near, look into the restaurant’s cell and those around it.",
+      "youPay": "The cells next door must be looked at too, and the edges are rough."
+    },
+    {
+      "change": "Now we want to know in which delivery zone an address lies. There are 9,000 zones, and their borders follow rivers and streets.",
+      "best": "B",
+      "why": "A river doesn’t follow a grid. With cells, some addresses would end up on the wrong bank. The index for places can hold shapes too: it finds the few zones that might fit, and then the database checks exactly on which side of the border the address lies. And zones don’t move.",
+      "youPay": "An index to keep up, and a database that can do maps."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgis-spatial-indexes",
+      "for": "Without an index for places every record is looked at; the index has its cost on every write"
+    },
+    {
+      "source": "postgis-workshop-indexing",
+      "for": "A few thousand records need no index to be quick enough; shapes are found by their boxes first and checked exactly afterwards"
+    },
+    {
+      "source": "redis-geoadd",
+      "for": "Positions kept under a code for their cell, with the cells around looked at as well"
+    },
+    {
+      "source": "h3-indexing",
+      "for": "Every place gets the key of a cell; for exact borders an exact check is needed as well"
+    }
+  ]
+}

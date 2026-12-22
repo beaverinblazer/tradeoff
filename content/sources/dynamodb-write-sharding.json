@@ -1,0 +1,7 @@
+{
+  "id": "dynamodb-write-sharding",
+  "title": "Amazon DynamoDB: Using write sharding to distribute workloads evenly",
+  "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-partition-key-sharding.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

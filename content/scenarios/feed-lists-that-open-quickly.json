@@ -1,0 +1,57 @@
+{
+  "id": "feed-lists-that-open-quickly",
+  "card": "ask",
+  "decision": 40,
+  "domain": "platform",
+  "text": "“In our tool, people will soon be able to follow projects,” says a team. “We’d like to write each message into the lists of all who follow the project, so that the lists open quickly. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "opened-or-posted",
+      "text": "How often does somebody open their list, and how many messages come in meanwhile?",
+      "worth": 3,
+      "why": "If the lists are read more often than they are written to, the plan is good. If it is the other way round, the work is mostly for nobody."
+    },
+    {
+      "id": "largest-project",
+      "text": "How many follow the largest project, and how often does it report?",
+      "worth": 3,
+      "why": "One project that everybody follows, with a message every minute, would keep the program busy all day. It would need another way."
+    },
+    {
+      "id": "in-what-order",
+      "text": "Will the newest always be on top?",
+      "worth": 2,
+      "why": "If the order is going to change often, the lists would have to be made again each time."
+    },
+    {
+      "id": "which-queue",
+      "text": "What will carry the messages to the lists?",
+      "worth": 0,
+      "why": "That can be chosen once it is clear that there should be lists."
+    },
+    {
+      "id": "how-long-kept",
+      "text": "How long will old messages be kept?",
+      "worth": 1,
+      "why": "It says how much room the lists take. That seldom decides it."
+    }
+  ],
+  "key": {
+    "why": "“So that they open quickly” is true, and it is only one side. The other is the writing, and nobody has said how much that would be. The average decides if the plan pays at all, and the largest project decides if it holds.",
+    "runs": [
+      ["opened-or-posted", "largest-project"],
+      ["largest-project", "opened-or-posted"],
+      ["largest-project", "opened-or-posted"]
+    ],
+    "sources": [
+      {
+        "source": "feeding-frenzy",
+        "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+      },
+      {
+        "source": "twitter-timelines-2013",
+        "for": "Lists are kept only for people who came in the last thirty days, and posts of the largest accounts are added when a feed is opened"
+      }
+    ]
+  }
+}

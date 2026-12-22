@@ -1,0 +1,188 @@
+{
+  "number": 57,
+  "unit": 11,
+  "area": "search-and-location",
+  "question": "Do we search by words, by meaning, or both?",
+  "options": [
+    {
+      "id": "A",
+      "name": "By words (full-text search)",
+      "winsWhen": "People type names, numbers or exact terms, or must see why something matched.",
+      "costs": "Another word for the same thing finds nothing, unless somebody has listed it.",
+      "givenAwayBy": [
+        "full-text",
+        "full text",
+        "full-text search",
+        "keyword search",
+        "by words",
+        "word search",
+        "inverted index",
+        "BM25"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "By meaning (vectors made by a model)",
+      "winsWhen": "People describe what they want in their own words or another language, and tests show that the model handles your kind of text.",
+      "costs": "Vectors to make for every text, all of them again with a new model, and no plain reason why something matched.",
+      "givenAwayBy": [
+        "by meaning",
+        "vector",
+        "vector search",
+        "embedding",
+        "embeddings",
+        "semantic",
+        "semantic search",
+        "pgvector"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Both ways, with the two lists joined (hybrid search)",
+      "winsWhen": "Both kinds of question come in through one box, and a missed result costs more than a second index.",
+      "costs": "Two indexes to keep up, and two places to look when a result is strange.",
+      "givenAwayBy": [
+        "hybrid",
+        "hybrid search",
+        "both ways",
+        "both lists",
+        "two lists",
+        "reciprocal rank fusion",
+        "RRF"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What people may type",
+      "values": {
+        "A": "Names, numbers, exact terms",
+        "B": "Wishes, in their own words",
+        "C": "Either, in the same box"
+      }
+    },
+    {
+      "name": "Another word for the same thing",
+      "values": {
+        "A": "Not found, unless it is on a list",
+        "B": "Usually found",
+        "C": "Usually found"
+      }
+    },
+    {
+      "name": "A number or a code",
+      "values": {
+        "A": "Found exactly",
+        "B": "Mixed up with similar ones",
+        "C": "Found exactly"
+      }
+    },
+    {
+      "name": "Why did this match?",
+      "values": {
+        "A": "You can show the word",
+        "B": "All there is, is how near it was",
+        "C": "You can show it for some of the list"
+      }
+    },
+    {
+      "name": "What must be kept up",
+      "values": {
+        "A": "An index of words, a list of synonyms",
+        "B": "A vector for every text, and a model",
+        "C": "All of that"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "People call it something else than the text does",
+        "B": "Somebody types a number",
+        "C": "One of the two indexes is behind, and nobody notices"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What do people really type: names and numbers, or wishes?",
+    "How well does each way do on some hundred real searches?",
+    "What does a search cost that finds nothing?",
+    "Must somebody be able to say why something was found?"
+  ],
+  "whatFlips": [
+    "Numbers or codes in the same box move “by meaning” to both.",
+    "Searches that find nothing, although the thing is there, move “by words” to both. But first try other spellings and a list of synonyms.",
+    "Text full of codes or shorthand, on which the model does badly in a test, moves “by meaning” back to words.",
+    "If every hit has to be proved, both move back to words."
+  ],
+  "confusedWith": [
+    {
+      "decision": 10,
+      "why": "That one asks if a search engine is needed beside the database. This one asks what the search compares."
+    },
+    {
+      "decision": 59,
+      "why": "This one decides what is found at all. That one decides what comes first."
+    },
+    {
+      "decision": 79,
+      "why": "The database you run may already be able to do both. That one asks if a system of its own is worth its upkeep."
+    }
+  ],
+  "keepInMind": [
+    "Collect some hundred real searches first, and write down what should have been found. Without them, every opinion about search is as good as any other.",
+    "Search by words can do more than people think. Other spellings and a list of synonyms cost little.",
+    "The question and the texts must go through the same model. A new model means all the texts once more.",
+    "Search by meaning always brings back something: the nearest, however far away that is.",
+    "“Without” is lost on most models: with nuts and without nuts are nearly the same to them. What must not be in it belongs in a field of its own, and in a filter."
+  ],
+  "lens": {
+    "questions": [
+      "What did people type in the last hundred searches that found nothing?",
+      "What happens if somebody types a number or a name?",
+      "Which real searches was it tested with, and who decided what was right?",
+      "What has to be done when the model changes?"
+    ],
+    "warningSigns": [
+      "It was tried with five questions, all of them by the people who built it.",
+      "“The model understands everything”, and nobody has typed an order number.",
+      "Nobody has looked for a cheaper cure, such as other spellings.",
+      "Two indexes, and nobody knows whether both hold the same texts."
+    ],
+    "strongAnswer": "“A third of our searches are numbers and names, and the rest are wishes. On 500 real searches, words alone found 280, meaning alone 330, and both together 430. A miss costs us an order now and then, and the second index costs €800 a month. So we ask both ways and join the lists.”"
+  },
+  "sources": [
+    {
+      "source": "azure-hybrid-search",
+      "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+    },
+    {
+      "source": "beir",
+      "for": "On text unlike what it learned from, a model can do worse than plain word search"
+    },
+    {
+      "source": "elastic-rrf",
+      "for": "Two lists with unrelated scores can be joined by their ranks, without tuning"
+    },
+    {
+      "source": "azure-embeddings",
+      "for": "The same model has to be used for the texts and for the question"
+    },
+    {
+      "source": "elastic-synonyms",
+      "for": "A list of words that mean the same, for search by words"
+    },
+    {
+      "source": "postgres-trigrams",
+      "for": "Finding words that are spelled in a similar way"
+    },
+    {
+      "source": "elastic-explain",
+      "for": "A search engine can say why a text matched"
+    },
+    {
+      "source": "nevir",
+      "for": "Most search models rank a text and the same text with a “not” in it no better than chance, or worse"
+    }
+  ],
+  "ddia": [4]
+}

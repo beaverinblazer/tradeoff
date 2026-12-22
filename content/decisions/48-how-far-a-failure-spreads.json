@@ -98,6 +98,14 @@
     {
       "decision": 25,
       "why": "That one is about what people see when a part is down. This one is about how many people see it."
+    },
+    {
+      "decision": 60,
+      "why": "That one keeps customers apart so that each can be seen, moved and brought back alone. Here it only matters that few of them go down together."
+    },
+    {
+      "decision": 35,
+      "why": "There a whole region is gone, whatever you have done. Here a fault travels: a bad release, a slow part, a customer who goes mad."
     }
   ],
   "keepInMind": [

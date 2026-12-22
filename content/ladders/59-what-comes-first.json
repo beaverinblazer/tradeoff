@@ -1,0 +1,44 @@
+{
+  "decision": 59,
+  "setting": "The list of restaurants that a customer sees first.",
+  "steps": [
+    {
+      "change": "A new city, on its first day. Nobody has chosen anything here yet.",
+      "best": "A",
+      "why": "There is nothing to learn from, and nobody knows yet what matters to people here. The nearest first is what everybody expects, and it is right often enough. Save from the first day what is shown and what is chosen.",
+      "youPay": "Good places a little further away stay far down."
+    },
+    {
+      "change": "By now we know what matters: distance, how quick the kitchen is, and how long it is still open. Restaurants ask why they are so low.",
+      "best": "B",
+      "why": "Three things can’t be put into one rule, but they can be added up, each with a weight that we choose. If a restaurant asks, we can show it the three numbers. And it can do something about two of them.",
+      "youPay": "Weights that somebody must choose and defend."
+    },
+    {
+      "change": "Millions of choices a week are saved. The score has grown to forty signals, and nobody dares to touch it any more. Two people have the time to look after something larger, for good.",
+      "best": "C",
+      "why": "With forty signals, nobody understands the score, so its one advantage is gone. How much each signal should count can be learned from the choices, and learned again when things change. But a model needs the two people. It gets worse without a sound if nobody looks.",
+      "youPay": "Constant care, and a list that learns from its own suggestions."
+    },
+    {
+      "change": "We open in the next country. The same three things matter there, but a few hundred orders are all there is.",
+      "best": "B",
+      "why": "A few hundred orders are far too few to teach a model forty signals. The one from home has learned what people at home do. But we aren’t at the beginning either: we know three things that matter. So start with a score of those, and save the choices.",
+      "youPay": "Weights that somebody must choose and defend."
+    }
+  ],
+  "sources": [
+    {
+      "source": "google-rules-of-ml",
+      "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier; how much can be learned depends on how much data there is"
+    },
+    {
+      "source": "hidden-technical-debt",
+      "for": "A model costs care all the time, and it can influence what it will learn from later"
+    },
+    {
+      "source": "algorithmic-confounding",
+      "for": "What happens when a model learns from choices that its own suggestions had shaped"
+    }
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "number": 40,
+  "unit": 11,
+  "area": "search-and-location",
+  "question": "Do we prepare each person’s feed when something is posted, or when they open it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "When posted: write it into every follower’s list (fan-out on write)",
+      "winsWhen": "People open their feed more often than something is posted to it, the order is simple, and nobody has a huge number of followers.",
+      "costs": "One post becomes as many writes as there are followers, also for those who never look.",
+      "givenAwayBy": [
+        "fan-out on write",
+        "fan out on write",
+        "fanout",
+        "push model",
+        "precomputed",
+        "write into every list"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "When opened: gather it from everyone they follow (fan-out on read)",
+      "winsWhen": "Feeds are seldom opened compared with what is posted to them, or the order changes so often that prepared lists would have to be made again.",
+      "costs": "Every opening is work, and somebody is waiting for it.",
+      "givenAwayBy": [
+        "fan-out on read",
+        "fan out on read",
+        "pull model",
+        "on demand",
+        "gathered on opening"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Mixed: prepare most, and gather the rest when opened",
+      "winsWhen": "The numbers of followers differ enormously, or how often people look does.",
+      "costs": "Two ways of doing the same thing, joined each time a feed is opened.",
+      "givenAwayBy": ["hybrid", "mixed", "push and pull", "prepare most", "partly prepared"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Work for one post",
+      "values": {
+        "A": "One write for each follower",
+        "B": "One write",
+        "C": "One write for each follower, but not for the huge ones"
+      }
+    },
+    {
+      "name": "Work for one opening",
+      "values": {
+        "A": "One list to read",
+        "B": "A read for everyone they follow",
+        "C": "One list, and a few reads more"
+      }
+    },
+    {
+      "name": "A new way of sorting",
+      "values": {
+        "A": "All lists have to be made again",
+        "B": "Is there at the next opening",
+        "C": "The prepared part has to be made again"
+      }
+    },
+    {
+      "name": "A post is changed or deleted",
+      "values": {
+        "A": "It is in thousands of lists",
+        "B": "It is in one place",
+        "C": "Both"
+      }
+    },
+    {
+      "name": "What must be stored",
+      "values": {
+        "A": "A list for everybody, also for those who never come",
+        "B": "Each post once",
+        "C": "Lists for some, and each post once"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "Somebody with millions of followers posts",
+        "B": "Everybody opens the app at the same time",
+        "C": "A mistake shows only in one of the two ways"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How often is a feed opened, and how much is posted to it in between?",
+    "How many followers has the largest, and how often does that one post?",
+    "How many people haven’t looked for weeks?",
+    "In what order are the posts shown, and how often does that change?"
+  ],
+  "whatFlips": [
+    "One account with millions of followers moves “when posted” to mixed.",
+    "A ranking that changes every week moves it to “when opened”.",
+    "Many people who hardly ever come back move it to mixed: no list is kept for them.",
+    "If the newest is on top again and people look every hour, prepared lists pay again."
+  ],
+  "confusedWith": [
+    {
+      "decision": 6,
+      "why": "There one answer is kept for everybody. Here each person has their own, so a kept copy serves nobody else."
+    },
+    {
+      "decision": 59,
+      "why": "That one decides what is on top. This one decides when the list is made."
+    }
+  ],
+  "keepInMind": [
+    "Compare two numbers first: writes for all posts of a day, and reads for all openings. Often one of them is a hundred times the other.",
+    "Put only the number of a post into a list, not its text. Then a correction counts for everybody at once.",
+    "A huge number of followers does harm only if it meets many posts or little time.",
+    "Whoever has lost the right to see a post still has it in a prepared list. Check once more when the list is opened."
+  ],
+  "lens": {
+    "questions": [
+      "How many writes a day does this make, and how many reads does it save?",
+      "How long does it take until the last follower of the largest account has a post?",
+      "What happens to the lists of people who never come?",
+      "What has to be done when the order is to be another one?"
+    ],
+    "warningSigns": [
+      "Everything is worked out with the average number of followers.",
+      "The ranking is tried anew each week, and the lists are made beforehand.",
+      "A list is kept in memory for everybody who ever signed up.",
+      "Two ways of making a feed for a few hundred users."
+    ],
+    "strongAnswer": "“Our users open their feed eight times a day, and four posts come in. So we write each post into the lists. The largest account has 9,000 followers, and that takes a fifth of a second. If somebody with a million joins, we’ll gather that one when a feed is opened, and leave the rest as it is.”"
+  },
+  "sources": [
+    {
+      "source": "feeding-frenzy",
+      "for": "The cheapest choice is made for each pair of sender and reader, by how often one posts and how often the other looks"
+    },
+    {
+      "source": "twitter-timelines-2013",
+      "for": "A company that wrote each post into the lists, and then stopped doing so for its largest accounts"
+    },
+    {
+      "source": "linkedin-followfeed",
+      "for": "LinkedIn on its own feed: trying another ranking is much easier if the feed is made when it is opened"
+    },
+    {
+      "source": "stream-feed-architecture",
+      "for": "Stream, a maker of feeds, on its own product: ranked feeds change all the time and can’t be made beforehand"
+    }
+  ],
+  "ddia": [2]
+}

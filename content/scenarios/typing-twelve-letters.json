@@ -1,0 +1,40 @@
+{
+  "id": "typing-twelve-letters",
+  "card": "note",
+  "note": "while-somebody-types",
+  "domain": "stays",
+  "text": "A site for holiday homes has 500 searches a second in the evening, and its search servers can do 2,000. From tomorrow, the box will show suggestions, and it will ask the same servers at every key. People type about eleven letters and then press Enter, which is a search as before. “It’s the same people,” says a colleague, “so it’s the same load.”",
+  "choices": [
+    {
+      "id": "three-times-too-much",
+      "text": "6,000 a second arrive, three times what the servers can do"
+    },
+    {
+      "id": "still-fits",
+      "text": "1,000 a second arrive, for each search now has suggestions too"
+    },
+    {
+      "id": "same-as-before",
+      "text": "500 a second arrive, for the same people search"
+    },
+    {
+      "id": "fewer-than-before",
+      "text": "Fewer arrive, for many choose a suggestion and stop typing"
+    }
+  ],
+  "key": {
+    "answer": "three-times-too-much",
+    "why": "Eleven letters and one Enter are twelve questions instead of one: 6,000 a second. Some people will stop early, but they won’t save two thirds. If the box asks only from the third letter on, and only when somebody pauses, it may be three or four for each search. Then it fits, just about.",
+    "runs": ["three-times-too-much", "three-times-too-much", "three-times-too-much"],
+    "sources": [
+      {
+        "source": "mdn-debounce",
+        "for": "Waiting until somebody pauses, and then asking once"
+      },
+      {
+        "source": "azure-suggestions",
+        "for": "Two or three letters are usual before the first question"
+      }
+    ]
+  }
+}

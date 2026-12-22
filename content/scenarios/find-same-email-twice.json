@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "find-same-email-twice",
+  "note": "an-index-over-split-data",
+  "domain": "stays",
+  "text": "A site for holiday homes has its guests on six machines, split by guest number. No email may be used by two guests. So before a new guest is saved, the machine looks into its own index of emails, and refuses if the address is there.",
+  "choices": [
+    {
+      "id": "another-machine",
+      "text": "The same email can still be used twice, by guests on two machines"
+    },
+    {
+      "id": "only-same-second",
+      "text": "The same email can be used twice only if both sign up in the same second"
+    },
+    {
+      "id": "rule-holds",
+      "text": "The rule holds, but each new guest has to wait for all six machines"
+    }
+  ],
+  "key": {
+    "answer": "another-machine",
+    "why": "The machine is honest: it knows of no such guest. But five others exist, and it hasn’t asked them. That goes wrong at any time, even years later. A second list that is split by email helps: every email has its place on one machine, and there two guests with the same one must meet.",
+    "runs": ["another-machine", "another-machine", "another-machine"],
+    "sources": [
+      {
+        "source": "citus-faq",
+        "for": "“Only once” can be enforced only if the rule contains the key by which the rows are split"
+      }
+    ]
+  }
+}

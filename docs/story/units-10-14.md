@@ -73,16 +73,16 @@ We asked restaurants for large photos of all their dishes, and thousands of them
 
 ### 11.1 Something warm without milk
 
-A customer types “something warm without milk” and gets a warm milk drink. A soup that would have been perfect doesn't have one of these words in its name.
+A customer in Košice types “something warm without milk” and gets warm milk with honey. A soup two streets away would have been perfect. Liis has written down 500 such wishes with the right dish: two in three share no word with it, and a language model got along well with our menus.
 
 - **Ladder:** 57, steps 1–2
-- **Exercise (fork):** What should this box compare: the words, what the words mean, or how often a dish is ordered? *Answer:* what the words mean. *Reason:* people describe a wish, and the menu calls it something else. A test with 500 such wishes showed that a language model understands our menus.
+- **Exercise (fork):** What should this box compare: the words, what the words mean, or how often a dish is ordered? *Answer:* what the words mean. *Reason:* people describe a wish, and the menu calls it something else.
 - **Diagram:** adds the three languages in which people ask.
 - **Notes:** N66, N70
 
 ### 11.2 Dish 214
 
-Regulars type “214”, the number of their favourite noodles. Since the last change they get 208 and 241 first, which the search finds “similar”. Wishes in whole sentences work better than ever.
+Regulars type “214”, the number of their favourite noodles. Since the last change they get 208 and 241 first, which the search finds “similar”. Wishes in whole sentences work better than ever. About a third of all searches are a number or a name.
 
 - **Ladder:** 57, steps 3–4
 - **Exercise (fork):** Do we go back to comparing words, ask in both ways and join the two lists, or train the model on our own menus? *Answer:* ask in both ways and join the lists. *Reason:* the same box gets exact numbers and vague wishes, and each way fails at one of them.
@@ -95,21 +95,21 @@ The app shows the restaurants nearest to you. In year 1 it measured the distance
 
 - **Ladder:** 58, steps 1–2
 - **Exercise (estimate):** One processor core works out 5 million distances a second. How many cores do nothing else? *Answer:* 12 (11 to 13), for 60 million distances a second.
-- **Diagram:** adds the map, with the restaurants on it.
+- **Diagram:** adds the customers' start page and the 30,000 restaurants it measures.
 - **Notes:** none
 
 ### 11.4 Eighty thousand dots
 
-When an order is ready, we look for the couriers nearby. At the peak there are 80,000 of them, and each one's position is new every second. The table of positions is busy putting its own index in order.
+When an order is ready, we look for the couriers nearby. At the peak there are 80,000 of them, and each one's position is new every second. An index for places, tried on them, was busy with nothing but itself at 30,000 changes a second. About 4,000 orders wait at any time, and each asks again every second; roughly near is enough.
 
 - **Ladder:** 58, steps 3–4
 - **Exercise (fork):** How do we keep the positions: in the same kind of index as the addresses, as a plain list that we measure each time, or under the name of their square on the map? *Answer:* under the name of the square. *Reason:* a new position is then only one cheap write, and rough is good enough to begin with.
-- **Diagram:** adds the couriers' positions to the map.
+- **Diagram:** adds the couriers, the waiting orders and the store of positions.
 - **Notes:** N69
 
 ### 11.5 Three million followers
 
-Customers can now follow restaurants. Today a chain with three million followers joins and posts its first dish. We can write 50,000 entries a second into people's lists.
+Customers can now follow restaurants. If one posts, we write it into each follower's list; the largest has 6,000. Today a burger chain joins, with the three million people who have its club card, and wants to post its first dish at noon. We can write 50,000 entries a second into people's lists.
 
 - **Ladder:** 40, steps 1–4
 - **Exercise (estimate):** If the dish were written into the list of every follower, how long would it take until the last one has it? *Answer:* about 60 seconds (55 to 65).
@@ -118,11 +118,11 @@ Customers can now follow restaurants. Today a chain with three million followers
 
 ### 11.6 Why am I at the bottom?
 
-A restaurant in Kraków asks why it is on page four. The list is sorted by distance alone. Yet we know that speed and opening hours matter to people too, and the owner has a right to a clear answer.
+A restaurant in Kraków asks why it is on page four. The list is sorted by distance alone. Yet we know that speed and opening hours matter to people too, and whoever cooks for us should get a clear answer. What people tap has been saved for a year, but the two people for the start page have no time left over.
 
 - **Ladder:** 59, steps 1–4
 - **Exercise (fork):** What should sort the list: distance alone, a score with weights we choose, or a model that learns from what people tap? *Answer:* a score with weights we choose. *Reason:* we know what matters, and we can explain it.
-- **Diagram:** adds the step that puts the results in order.
+- **Diagram:** adds the step that puts the results in order, the saved taps, and the chain's dishes in one place.
 - **Notes:** N67
 
 ### AI sessions of unit 11
@@ -248,7 +248,7 @@ In the north the orders alone cause 14,000 writes a second at lunch. The largest
 
 ### 13.3 Which drawer?
 
-The northern orders will be spread over sixteen machines. The pages that read most are the kitchen's screen, the back office and the monthly report. No restaurant has even one order in a thousand.
+The northern orders will be spread over sixteen machines. The pages that read most are the kitchen's screen, the back office and the monthly bill. No restaurant has even one order in a thousand.
 
 - **Ladder:** 20, step 1
 - **Exercise (fork):** What decides on which machine an order lies: its day, its customer, its restaurant, or its own number? *Answer:* its restaurant. *Reason:* all three pages ask about one restaurant, so nearly every question goes to one machine.
@@ -257,7 +257,7 @@ The northern orders will be spread over sixteen machines. The pages that read mo
 
 ### 13.4 A fifth of everything
 
-The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing. Each of them takes 2,000 writes a second.
+The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing. Each of them takes 2,000 writes a second. They are all alike, so that any spare can take the place of any other.
 
 - **Ladder:** 20, steps 2–5
 - **Exercise (fork):** What do we do with this one customer: split its orders once more, by place; give it a machine of its own, like the others; or spread everybody's orders by chance? *Answer:* split its orders once more. *Reason:* a fifth of 14,000 writes a second is more than one machine takes, and the other customers are fine as they are.
@@ -285,7 +285,7 @@ Eighty restaurant groups have joined. One of them asks before it signs: “If yo
 
 ### AI sessions of unit 13
 
-- After 13.4, **challenge drill**, the first of three pitches: “We split all accounts by the first letter of the customer's email.” Decision 20.
+- After 13.4, **challenge drill**, the first of three pitches: “We split all accounts by the first letter of the customer's email.” Decision 20. The other two: a database cut up although only reading fills it (19), and parcels split by their number though every page asks for one shop's list (20).
 - After 13.6, **boss fight**: *Software for everyone*. Hidden flaws: a split into sixteen parts for data that fills a tenth of a machine (19), orders split by day, so that today's machine does all the work (20), and one table for all customers, though a contract forbids it (60).
 
 ## Unit 14: Surviving, and what it costs
@@ -295,7 +295,7 @@ Eighty restaurant groups have joined. One of them asks before it signs: “If yo
 
 ### 14.1 Dark at 18:40
 
-At 18:40 the whole northern region goes dark, and it stays dark for three hours. Hundreds of thousands of dinners are not ordered. The next morning the question is on the table: what do we want next time? A few minutes without orders would be bearable, and so would losing the last seconds.
+At 18:40 the whole northern region goes dark, and it stays dark for three hours. Hundreds of thousands of dinners are not ordered. The copy of the northern orders in the south (12.9) and its button are of no use, for no machines are there to work with it. The next morning the question is on the table: what do we want next time? A few minutes without orders would be bearable, and so would losing the last seconds.
 
 - **Ladder:** 35, steps 1–2
 - **Exercise (fork):** What do we prepare for ordering: copies from which we build everything anew elsewhere, a second region that is ready and takes over, or two regions that both take orders all the time? *Answer:* a second region that is ready. *Reason:* building anew takes hours, and working in both all the time costs more than a few minutes are worth.
@@ -304,7 +304,7 @@ At 18:40 the whole northern region goes dark, and it stays dark for three hours.
 
 ### 14.2 Both at once
 
-“We have two regions now,” says the plan, “and both will never fail at the same time.”
+“With the second region for the north we have three,” says the plan, “and they will never all fail at the same time.” Each can take orders without the other two.
 
 - **Ladder:** 35, steps 3–4
 - **Exercise (outage):** Datadog, March 2023. Within the hour the same service fails in five regions, at several cloud providers, on different continents. The regions were built to stand alone. What did they have in common? *Answer:* an automatic update of the operating system, which reached all of them between six and seven in the morning and broke the network between their programs. *Postmortem:* [Datadog, 2023](https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/).
@@ -317,7 +317,7 @@ A goal falls, and within seconds the orders triple. New servers are asked for at
 
 - **Ladder:** 37, steps 1–4
 - **Exercise (outage):** Slack, January 2021. It is the first working day of the year. When everyone is back, pages load slowly and then not at all. The system asks for 1,200 more servers, and hardly any of them starts to work. What happened? *Answer:* the network between the systems had not grown with the crowd and lost messages. So requests waited, more servers were called for, and the program that prepares new servers broke down under so many at once. *Postmortem:* [Slack, 2021](https://slack.engineering/slacks-outage-on-january-4th-2021/).
-- **Diagram:** adds the servers that take orders, and the part that asks for more of them.
+- **Diagram:** adds the servers that take orders, their database, and the part that asks for more servers.
 - **Notes:** N87, N88
 
 ### 14.4 Forty percent more
@@ -325,8 +325,8 @@ A goal falls, and within seconds the orders triple. New servers are asked for at
 The monthly bill for running everything has risen from €650,000 to €910,000 in a year, and there is a meeting about it. Orders went from 2.2 to 3.5 million a day.
 
 - **Ladder:** 63, steps 1–3
-- **Exercise (estimate):** By how many percent has the bill for one order changed? *Answer:* it fell by about 12% (10 to 15).
-- **Diagram:** adds the bill, with a part for each box.
+- **Exercise (estimate):** How many percent of last year's cost does one order cost now? *Answer:* about 88% (84 to 90): it has become cheaper.
+- **Diagram:** adds the bill and its parts: servers €330,000, traffic €300,000, databases €190,000, all the rest €90,000.
 - **Notes:** none
 
 ### 14.5 A third of the bill
@@ -335,7 +335,7 @@ A third of the bill is now traffic. Our region stands in three buildings: inside
 
 - **Ladder:** 63, steps 4–5
 - **Exercise (flaw):** Tap the arrow that costs us most. *Answer:* the arrow from the servers in one building to the menu store in another.
-- **Diagram:** adds the three buildings, and on each arrow its traffic in a month: from the servers to the cache in their own building 40,000 terabytes, to the one menu store 14,000, from the orders to their copies 1,000.
+- **Diagram:** adds the three buildings, and on each arrow its traffic in a month: from the servers to the cache in their own building 40,000 terabytes, to the one menu store 14,000, to the orders 2,000, and from the orders to their copies in the two other buildings 1,000.
 - **Notes:** none
 
 ### AI sessions of unit 14

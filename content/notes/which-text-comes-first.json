@@ -1,0 +1,18 @@
+{
+  "id": "which-text-comes-first",
+  "area": "search-and-location",
+  "title": "Which text comes first in a word search",
+  "text": "An index of words knows for each word in which texts it stands. To put these in order, a search adds up a few points for every word that was typed. A rare word counts for much more than one that is nearly everywhere.\nIf a word comes again in the same text, it brings a little more, and each time less, up to a limit. And a long text is held back, for it has room for every word. The usual formula for this is called BM25.",
+  "decisions": [57, 59],
+  "sources": [
+    {
+      "source": "bm25-and-beyond",
+      "for": "Rare words count for more, a word that comes again counts for less each time, and long texts are held back"
+    },
+    {
+      "source": "elastic-rrf",
+      "for": "Results from different lists have scores that don’t belong together"
+    }
+  ],
+  "ddia": [4]
+}

@@ -145,8 +145,16 @@
       "why": "An index is one of the cures. That one asks which index."
     },
     {
+      "decision": 40,
+      "why": "This one keeps one answer that many people ask for. That one makes a list for each person, and asks when the work is done."
+    },
+    {
       "decision": 18,
       "why": "That one asks how old an answer may be. This one asks how to make it fast. A copy that is fast is often a little old."
+    },
+    {
+      "decision": 19,
+      "why": "Too many reads are no reason to split a database. That one is for writes and data that no single machine can take."
     },
     {
       "decision": 42,

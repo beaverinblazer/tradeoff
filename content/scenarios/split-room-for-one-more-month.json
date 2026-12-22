@@ -1,0 +1,40 @@
+{
+  "id": "split-room-for-one-more-month",
+  "card": "fork",
+  "decision": 19,
+  "domain": "energy",
+  "text": "A database takes in the readings of electricity meters, 14,000 a second. Contracts and bills make another 1,000 changes. More meters come in all the time, so there are 5% more readings each month. The largest machine that can be bought is in use, and it takes 20,000. Nothing ever shows a reading beside a contract, so within two weeks each of the two could have a machine like that to itself. Every question about readings is about one meter. To divide them meter by meter would take five months.",
+  "reasons": [
+    {
+      "id": "fills-one-alone",
+      "text": "The readings alone will soon be too much for any machine"
+    },
+    {
+      "id": "never-together",
+      "text": "Nothing ever needs the readings together with the contracts"
+    },
+    {
+      "id": "six-months-left",
+      "text": "There is room for six more months, and by then much can change"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "fills-one-alone",
+    "why": "It looks like the plain case for moving one table out: it makes nearly all the changes, and nothing else needs it. But do the sum. As things are, the machine is full in about six months. With a machine of their own, the readings fill it in about seven. So two weeks of work would buy one month. The readings have to be cut up themselves, and since each question is about one meter, that goes well. It takes five months, so begin now.",
+    "cost": "Five months of work, machines to keep in balance, and sums over all meters that must ask every machine.",
+    "whatFlips": "If the number of meters stopped growing, a machine of their own would do for years, after two weeks.",
+    "decidedBy": ["14,000 a second", "5% more readings each month", "it takes 20,000"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "mongodb-sharding",
+        "for": "A larger machine has a practical limit; many machines share the load and are harder to run"
+      },
+      {
+        "source": "mongodb-sharding",
+        "for": "A question that names the key goes to one machine; one without it goes to all of them"
+      }
+    ]
+  }
+}

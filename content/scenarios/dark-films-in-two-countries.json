@@ -1,0 +1,40 @@
+{
+  "id": "dark-films-in-two-countries",
+  "card": "fork",
+  "decision": 35,
+  "domain": "video",
+  "text": "A site shows films in Canada and in Portugal, and each account belongs to one of the two countries. On the busiest evening, all viewers together need 260 machines. They stand in Toronto. In the contract with the film studios it says that whatever burns down, viewers may be without pictures for two minutes at most. Four times the team has moved everybody to Lisbon as a trial, onto 260 machines that had been started there days before. The quickest move took six minutes: five until every part in Lisbon had changed from waiting to working, and one until the players asked there. If each new version had to go to two places, that would cost one person a day every week.",
+  "reasons": [
+    {
+      "id": "many-machines",
+      "text": "260 machines that only wait would be twice the price"
+    },
+    {
+      "id": "three-times-too-long",
+      "text": "The best move took three times as long as the contract allows"
+    },
+    {
+      "id": "work-every-week",
+      "text": "A day every week is much work for something that hardly ever happens"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "three-times-too-long",
+    "why": "Even with every machine running, the move takes six minutes, and only two are allowed. So nothing may have to wake up first: both places work, and the viewers of one are sent to the other. Of the six minutes, only the last one is left. No account is written to in both, so nothing can clash. That needs no more machines than waiting would: either way, each place must be able to carry all 260 machines’ worth. What is new is the day of work every week.",
+    "cost": "Every version goes to two places, and neither may ever be filled with more work than leaves room for the other.",
+    "whatFlips": "If the contract allowed ten minutes, the tried move would do, and the day every week would be saved.",
+    "decidedBy": ["for two minutes at most", "The quickest move took six minutes"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+      },
+      {
+        "source": "azure-disaster-recovery",
+        "for": "Which way fits which loss: hours are cheap, minutes need a region that is ready, and no pause needs several at work"
+      }
+    ]
+  }
+}

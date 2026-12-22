@@ -1,0 +1,25 @@
+{
+  "id": "forty-percent-more",
+  "unit": 14,
+  "place": 4,
+  "title": "Forty percent more",
+  "story": "There is a meeting about the bill. A year ago it was €650,000 a month for running everything, and now it is €910,000. Somebody has drawn it as a red arrow that leaves the paper at the top. “Forty percent more,” it says beside it, three times underlined.\n\nMarek has brought a list of things that could be switched off. The coffee machine is not on it.\n\nLiis asks how many orders we had a year ago. It takes a while until somebody finds out: 2.2 million a day. Now it is 3.5 million.",
+  "diagram": {
+    "id": "dinner-time",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "A year ago, one order cost us a certain amount. How many percent of that does it cost now?",
+    "unit": "percent",
+    "key": {
+      "low": 84,
+      "high": 90,
+      "why": "A year ago €650,000 were for 66 million orders in a month, so almost exactly one cent for each. Now €910,000 are for 105 million, and that is about 0.87 cents. So one order costs about 88 percent of what it did: it has become cheaper, not dearer. The arrow is right, and it shows the wrong thing: orders have risen by 59 percent, and the bill by 40. With the old price for an order, it would be over a million now. That doesn’t mean that nothing can be saved. But nothing is on fire, and whoever now switches things off in a hurry can break what earns the money."
+    }
+  },
+  "ladder": {
+    "decision": 63,
+    "steps": [1, 2, 3]
+  }
+}

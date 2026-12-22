@@ -1,0 +1,54 @@
+{
+  "id": "dish-214",
+  "unit": 11,
+  "place": 2,
+  "title": "Dish 214",
+  "story": "At a noodle kitchen in Riga, nobody uses the names of the dishes. Regulars type “214” and press Enter. Since our search compares what things mean, they get 208 and 241 first. The model finds these very similar, and it has a point: all three are noodles with a number. To a model, one number is much like another.\n\nOne regular has now eaten 208 twice by mistake. “It was all right,” the regular writes, “but it wasn’t 214.” Wishes in whole sentences work better than ever. About a third of all searches are a number or a name.",
+  "diagram": {
+    "id": "what-shall-we-eat",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we do with the box?",
+    "choices": [
+      {
+        "id": "back-to-words",
+        "text": "Go back to comparing words, for every search"
+      },
+      {
+        "id": "ask-both-ways",
+        "text": "Ask in both ways each time, and join the two lists"
+      },
+      {
+        "id": "train-it",
+        "text": "Train the model on our own menus, with all their numbers"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "each-fails-at-one",
+        "text": "Each way is good at just what the other one can’t do"
+      },
+      {
+        "id": "regulars-first",
+        "text": "Regulars order most, and they know what they want"
+      },
+      {
+        "id": "menus-are-special",
+        "text": "Our menus are unlike the texts that the model has learned from"
+      }
+    ],
+    "key": {
+      "answer": "ask-both-ways",
+      "reason": "each-fails-at-one",
+      "why": "Two kinds of searches come into one box. For “214” the letters are everything, and for “something warm” they are nothing. Going back would put the third right and lose the other two thirds again. Training may teach the model our dishes, but numbers would still be much alike to it, and tomorrow a new menu comes with new ones. So ask both, and join the lists by the place that each dish has in them. The points can’t be compared, but the places can. It costs a second index that has to be kept up.",
+      "runs": ["ask-both-ways", "ask-both-ways", "ask-both-ways"]
+    }
+  },
+  "ladder": {
+    "decision": 57,
+    "steps": [3, 4]
+  },
+  "notes": ["while-somebody-types"]
+}

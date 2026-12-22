@@ -1,0 +1,32 @@
+{
+  "id": "push-until-tuesday-noon",
+  "note": "what-breaks-first",
+  "domain": "events",
+  "text": "On Friday a ticket seller expects 800 orders a second. On Tuesday the team sends 800 a second at its system, for an hour. Everything goes well, and they go to lunch. On Friday there are 1,000.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "slower-by-a-quarter",
+      "text": "It gets slower by about a quarter, as there is a quarter more to do"
+    },
+    {
+      "id": "a-fifth-turned-away",
+      "text": "800 are served, and the other 200 are turned away"
+    },
+    {
+      "id": "nobody-can-say",
+      "text": "From Tuesday’s test nobody can say what will happen"
+    }
+  ],
+  "key": {
+    "answer": "nobody-can-say",
+    "why": "Tuesday showed that 800 are fine. Perhaps the system carries 3,000, and perhaps it falls over at 850 and serves nobody. To get slower little by little, or to turn away just what is too much, would be good behaviour, and nobody has seen it yet. Had they gone on pushing on Tuesday, they would know the number, and what happens there.",
+    "runs": ["nobody-can-say", "nobody-can-say", "nobody-can-say"],
+    "sources": [
+      {
+        "source": "sre-cascading-failures",
+        "for": "Push each part until it breaks, slowly and all at once, and see if it recovers when the load falls again"
+      }
+    ]
+  }
+}

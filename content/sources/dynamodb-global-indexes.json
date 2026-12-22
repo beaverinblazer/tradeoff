@@ -1,0 +1,7 @@
+{
+  "id": "dynamodb-global-indexes",
+  "title": "Amazon DynamoDB: Using global secondary indexes",
+  "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/GSI.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

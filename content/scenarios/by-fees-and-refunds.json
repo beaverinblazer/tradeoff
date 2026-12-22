@@ -1,0 +1,43 @@
+{
+  "id": "by-fees-and-refunds",
+  "card": "fork",
+  "decision": 20,
+  "domain": "payments",
+  "text": "A payment company will divide its data over many machines. Each second, 24,000 payments are saved, and 3,000 times one of its 30,000 shops opens a page with all its payments, refunds and fees. A machine can do 5,000 pieces of work a second: each payment saved is one, and so is each page it has to help with. It costs €1,500 a month. Divided by shop, the busiest machine has half as much again to do as the average, although shops are moved about for €1,000 a month. Divided by the number of the payment, all are equally busy, and nothing is ever moved.",
+  "reasons": [
+    {
+      "id": "fewer-machines",
+      "text": "A page is then work for one machine and not for all, so fewer machines are needed"
+    },
+    {
+      "id": "use-every-machine",
+      "text": "Only if all machines are equally busy can they be used to the full"
+    },
+    {
+      "id": "nothing-to-move",
+      "text": "To move shops about costs money every month, and an even split costs none"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "fewer-machines",
+    "why": "By number, every page needs every machine. So each has 3,000 pages to work on, however many machines there are, and room for only 2,000 payments. That makes twelve. By shop, a page is work for one machine. Together that is 27,000 pieces of work, and even with half as much again on the busiest, nine are enough. Three fewer save €4,500 a month, and moving shops about costs €1,000. Equal is worth little if everybody does everything.",
+    "cost": "€1,000 a month for moving shops about, and a question about all shops has to ask every machine.",
+    "whatFlips": "With only 500 pages a second, six machines would do for the even split, and by shop it would take eight. Then the number of the payment would win.",
+    "decidedBy": [
+      "3,000 times one of its 30,000 shops opens a page",
+      "the busiest machine has half as much again to do as the average"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "citus-distribution-column",
+        "for": "If everything is split by customer, a question about one customer is answered by one machine"
+      },
+      {
+        "source": "mongodb-hashed-sharding",
+        "for": "A hash spreads rows evenly and finds a single one on one machine, but scatters neighbours"
+      }
+    ]
+  }
+}

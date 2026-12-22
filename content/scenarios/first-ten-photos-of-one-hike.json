@@ -1,0 +1,36 @@
+{
+  "id": "first-ten-photos-of-one-hike",
+  "card": "note",
+  "note": "first-find-then-sort",
+  "domain": "community",
+  "text": "An app for hobbies picks some hundred posts for each person, and a model gives points to each by itself. On Sunday evening a member who likes hiking gets ten photos of the same hike, from ten people who walked together. Each of the ten is a good suggestion. The team tries a better model, and now it’s eleven.",
+  "choices": [
+    {
+      "id": "look-at-the-list",
+      "text": "Somebody has to look at the list as a whole, after the points"
+    },
+    {
+      "id": "weaker-model",
+      "text": "The older model was better, and should be put back"
+    },
+    {
+      "id": "fewer-candidates",
+      "text": "The first step should pick fewer, and then fewer are alike"
+    },
+    {
+      "id": "less-hiking",
+      "text": "The member likes hiking too much, so hiking should count less"
+    }
+  ],
+  "key": {
+    "answer": "look-at-the-list",
+    "why": "The points are right: each photo by itself fits this person. That ten of them are one too many can’t be seen in any single one. So it can’t be put right in the model, which looks at one at a time. A last step that goes through the finished list can do it: two of one hike at most, then something else.",
+    "runs": ["look-at-the-list", "look-at-the-list", "look-at-the-list"],
+    "sources": [
+      {
+        "source": "google-recommendation-stages",
+        "for": "Three steps: find some hundred candidates among very many, score those, and then adjust the list as a whole"
+      }
+    ]
+  }
+}

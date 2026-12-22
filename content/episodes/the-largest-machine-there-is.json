@@ -1,0 +1,26 @@
+{
+  "id": "the-largest-machine-there-is",
+  "unit": 13,
+  "place": 2,
+  "title": "The largest machine there is",
+  "story": "The dots have moved out, and the south is quiet. In the north they moved out years ago.\n\nIn the north it is the orders. At lunch they alone cause 14,000 changes a second. We already have a large machine there, and this morning Marek has found the largest that one can sensibly buy. It takes 20,000. “That’s it,” says Marek. “After that there is only a bigger room.”\n\nOur orders grow by 60% a year, and the changes grow with them.",
+  "diagram": {
+    "id": "too-much-for-one",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "We buy that machine today. In how many months will it be full?",
+    "unit": "months",
+    "key": {
+      "low": 7,
+      "high": 11,
+      "why": "It has room for 20,000 in place of 14,000, so for 43% more. At 60% a year, the first half year brings 26% more, and after nine months it is 42%. So it is full in about nine months. That isn’t long: to spread a table like this over many machines takes months, while people go on ordering soup. So the machine is worth buying, for the time it gives us. The work has to begin now, and not when it is full."
+    }
+  },
+  "ladder": {
+    "decision": 19,
+    "steps": [3, 4]
+  },
+  "notes": ["moving-the-parts"]
+}

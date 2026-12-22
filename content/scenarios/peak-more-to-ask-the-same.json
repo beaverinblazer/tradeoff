@@ -1,0 +1,44 @@
+{
+  "id": "peak-more-to-ask-the-same",
+  "card": "compare",
+  "decision": 37,
+  "cases": [
+    {
+      "domain": "assistant",
+      "text": "An assistant runs on twelve machines, and each asks a model of another company 50 questions a minute. That company allows 600. People wait, so the team starts twelve more machines. People wait just as long."
+    },
+    {
+      "domain": "energy",
+      "text": "On a holiday weekend drivers wait for their charger to start. The team doubles the machines from eight to sixteen. Now each is only a quarter busy, and drivers wait even longer. All contracts are in one database. An answer from it used to take 20 milliseconds, and now it takes 900."
+    }
+  ],
+  "choices": [
+    {
+      "id": "too-late",
+      "text": "The new machines came when the rush was already over"
+    },
+    {
+      "id": "nobody-sent",
+      "text": "The new machines were there, but no requests were sent to them"
+    },
+    {
+      "id": "full-behind",
+      "text": "All machines ask one thing behind them, and it can’t take more"
+    },
+    {
+      "id": "hour-was-known",
+      "text": "The rush had a known hour, and the machines could have been there before"
+    }
+  ],
+  "key": {
+    "answer": "full-behind",
+    "why": "The machines were never what was missing. Behind them stands something that all of them ask, and it is full. Twelve machines with 50 questions each are just the 600 that are allowed. And a database that needs 900 milliseconds instead of 20 has a long line in front of it. Twice as many machines only means that twice as many wait for it, and with a database that makes it worse. So before you ask for more, look for the part that is full. Ask for a higher limit, ask less often, or make that part larger.",
+    "runs": ["full-behind", "full-behind", "full-behind"],
+    "sources": [
+      {
+        "source": "azure-autoscaling",
+        "for": "Find the narrow place first: a database or a service behind it may be full, however many machines there are"
+      }
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "number": 19,
+  "unit": 13,
+  "area": "copies-and-splitting",
+  "question": "Do we split the database over several machines?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Not yet: one main database, with a larger machine, tuning or copies for reading",
+      "winsWhen": "One machine has room for the growth we can see, or it is reading that fills it.",
+      "costs": "A larger machine now and then, and one machine that everything depends on.",
+      "givenAwayBy": [
+        "not yet",
+        "scale up",
+        "scaling up",
+        "vertical scaling",
+        "read replica",
+        "replica",
+        "stay on one machine"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Move some tables to a database of their own",
+      "winsWhen": "One or two features cause most of the load, and hardly anything reads them together with the rest.",
+      "costs": "No change covers both databases in one step, and questions that need both get slow.",
+      "givenAwayBy": [
+        "database of their own",
+        "database of its own",
+        "own database",
+        "separate database",
+        "functional partitioning",
+        "vertical partitioning",
+        "split off"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Cut the same tables up over many machines (sharding)",
+      "winsWhen": "Writes or data outgrow the largest sensible machine, and most requests need only one part.",
+      "costs": "A long move, questions that must ask every part, and parts to keep in balance from then on.",
+      "givenAwayBy": [
+        "shard",
+        "sharding",
+        "sharded",
+        "horizontal partitioning",
+        "Citus",
+        "Vitess",
+        "scale out"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it helps",
+      "values": {
+        "A": "Reading, and writing up to the largest machine",
+        "B": "The writing of one or two features",
+        "C": "Writing and size, by adding machines"
+      }
+    },
+    {
+      "name": "The work it takes",
+      "values": {
+        "A": "Little",
+        "B": "Some, mostly where both were read together",
+        "C": "A lot: a key in every table and every question, and a long move"
+      }
+    },
+    {
+      "name": "One step that changes two things",
+      "values": {
+        "A": "Always possible",
+        "B": "Only inside one of the databases",
+        "C": "Simple only inside one part"
+      }
+    },
+    {
+      "name": "A question about everything",
+      "values": {
+        "A": "Ask one database",
+        "B": "Ask both, and put it together",
+        "C": "Ask every part, and put it together"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The one machine is full before anything else is ready",
+        "B": "The moved table fills its own machine as well",
+        "C": "One part is far fuller than the others"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Is it reading or writing that fills the machine, or old rows that could move out?",
+    "In how many months is the largest sensible machine full, and how long does the move take?",
+    "Does one table cause most of it, and would that table alone fit a machine for years?",
+    "Does nearly every request need the data of one customer only?"
+  ],
+  "whatFlips": [
+    "If it is reading that fills the machine, copies or a cache help sooner than cutting up all the tables.",
+    "If a year of room shrinks to a few months, begin with the move.",
+    "If the busiest table alone will soon fill a machine, moving it out buys only weeks.",
+    "If most requests need everybody’s data, many machines are slower than one."
+  ],
+  "confusedWith": [
+    {
+      "decision": 1,
+      "why": "That one asks how much growth to design for. This one asks what to do when a database meets it."
+    },
+    {
+      "decision": 6,
+      "why": "Too many reads call for a kept answer or for copies. A copy takes no writes off the main database."
+    },
+    {
+      "decision": 10,
+      "why": "Some other kinds of database cut themselves up. That one asks what your data is like, not how much of it there is."
+    },
+    {
+      "decision": 16,
+      "why": "That one asks which copies take writes. Each of them still has all the data and does all the writes, so it makes no room for more."
+    },
+    {
+      "decision": 20,
+      "why": "That one comes afterwards: what decides on which machine a row lies."
+    },
+    {
+      "decision": 60,
+      "why": "That one keeps customers apart because they want it, even if all their data would fit in a corner of one machine."
+    }
+  ],
+  "keepInMind": [
+    "Put two dates next to each other: when the machine is full, and when the move would be done. Begin before they meet.",
+    "The move itself needs strength from the old machine, so leave room for it.",
+    "Each copy for reading still has to do all the writes."
+  ],
+  "lens": {
+    "questions": [
+      "How many writes a second is that, and how many can the largest machine take?",
+      "Which table do they come from?",
+      "In which month is it full, if it goes on like this?",
+      "Which question will need all the machines afterwards?"
+    ],
+    "warningSigns": [
+      "The plan has a number of machines and no number of writes.",
+      "The machine is busy with reading, and the cure is to cut up the tables.",
+      "Nobody knows how long the move will take, but everybody knows that it will be fine.",
+      "The largest machine there is was ordered last week, and it is the plan."
+    ],
+    "strongAnswer": "“We make 6,000 writes a second, and the machine takes 20,000. At 4% more a month it is full in two and a half years. The move would take eight months. So we stay where we are, and we look at these two numbers again every spring.”"
+  },
+  "contested": {
+    "why": "Experts split where there is about a year of room. Notion, which moved its documents to 32 databases in 2021, writes that it waited too long: the old database was so strained that even the move had to be done with great care. The same text warns against starting too early, because it means upkeep, limits for the code, and a cut that may not fit what the product becomes. So one side begins while there is time. The other waits, because the price is paid every day from then on. Our cards give the growth and the length of the move as numbers, so there it can be worked out. The club app with a promised calendar comes closest to the line. In real life both numbers are guesses, and there the split begins."
+  },
+  "sources": [
+    {
+      "source": "mongodb-sharding",
+      "for": "A larger machine has a practical limit; many machines share the load and are harder to run; a question without the key asks every one of them"
+    },
+    {
+      "source": "azure-data-partitioning",
+      "for": "Data can be divided by the part of the business that uses it, and further into parts if that is not enough; avoid work that needs several of them"
+    },
+    {
+      "source": "aws-read-replicas",
+      "for": "Copies for read-heavy load, updated a little later than the main database"
+    },
+    {
+      "source": "citus-what-it-is",
+      "for": "PostgreSQL that cuts tables up over machines by itself, and when one machine is enough"
+    },
+    {
+      "source": "notion-sharding-2021",
+      "for": "A company’s own account: why it had to, what it wishes it had done sooner, and the dangers of too soon"
+    }
+  ],
+  "ddia": [1, 2, 7, 8]
+}

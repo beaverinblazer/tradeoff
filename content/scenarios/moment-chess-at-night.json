@@ -1,0 +1,36 @@
+{
+  "id": "moment-chess-at-night",
+  "card": "note",
+  "note": "match-now-or-in-a-moment",
+  "domain": "community",
+  "text": "An app for chess finds two players who are about equally good. In the evening, 200 people a minute look for a game. The app collects them for six seconds and then makes the pairs. The games are close, and people like that. At four in the morning, two people a minute look for one. The app does the same as in the evening.",
+  "choices": [
+    {
+      "id": "nobody-to-choose",
+      "text": "The six seconds bring nobody, and the next player should do"
+    },
+    {
+      "id": "same-as-evening",
+      "text": "The pairs are as good as in the evening, only fewer of them"
+    },
+    {
+      "id": "shorter-at-night",
+      "text": "Six seconds are too long at night, and two would be enough"
+    },
+    {
+      "id": "better-at-night",
+      "text": "The pairs are better, for there is more time for each of them"
+    }
+  ],
+  "key": {
+    "answer": "nobody-to-choose",
+    "why": "In the evening, six seconds bring twenty people, and among twenty there is somebody who fits. At night, they bring one person in five rounds. So nobody is there to choose from, and collecting makes no sense, neither for six seconds nor for two. Then either the next one who comes will do, or people must wait for minutes. The time has to follow how many come.",
+    "runs": ["nobody-to-choose", "nobody-to-choose", "nobody-to-choose"],
+    "sources": [
+      {
+        "source": "timing-the-match",
+        "for": "Giving each request away at once is quick and often not the best; collecting for some time may give better pairs, and costs waiting"
+      }
+    ]
+  }
+}

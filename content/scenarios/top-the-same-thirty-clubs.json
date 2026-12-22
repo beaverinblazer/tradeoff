@@ -1,0 +1,45 @@
+{
+  "id": "top-the-same-thirty-clubs",
+  "card": "price",
+  "decision": 59,
+  "domain": "community",
+  "text": "An app shows each member “Clubs you may like”. A model puts them in order. It learns every night from what people tapped the day before. The list is good, and people tap on it more than they ever did. A choir was founded in March, with a lovely picture. By June, eleven people have seen it in the list. The same thirty clubs have been at the top since winter.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "chance-for-new",
+      "text": "That something new gets seen, so that people can choose it"
+    },
+    {
+      "id": "fits-the-person",
+      "text": "That the list is made for the person who is looking at it"
+    },
+    {
+      "id": "many-things-count",
+      "text": "That many different things can be taken into account"
+    },
+    {
+      "id": "keeps-up",
+      "text": "That the order changes when people begin to tap on other things"
+    }
+  ],
+  "key": {
+    "answer": "chance-for-new",
+    "why": "A club that isn’t shown can’t be tapped, and what isn’t tapped is not shown. The model learns from a list that it made itself, so it finds that it was right all along. The other three it does well. The cure is to give a few places in each list to clubs that haven’t had a chance yet, and to learn from those too.",
+    "runs": ["chance-for-new", "chance-for-new", "chance-for-new"],
+    "sources": [
+      {
+        "source": "hidden-technical-debt",
+        "for": "A model costs care all the time, and it can influence what it will learn from later"
+      },
+      {
+        "source": "algorithmic-confounding",
+        "for": "In a simulation, learning from choices that its own suggestions had shaped made people more alike, and no better served"
+      },
+      {
+        "source": "google-rules-of-ml",
+        "for": "What stands on top is chosen more often because it stands there"
+      }
+    ]
+  }
+}

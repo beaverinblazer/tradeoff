@@ -1,0 +1,48 @@
+{
+  "id": "find-heron-and-rope",
+  "card": "compare",
+  "decision": 57,
+  "cases": [
+    {
+      "domain": "documents",
+      "text": "A court wants to see every document in which a project called “Blue Heron” is named. There are three million documents. For each one that is missing there is a fine, and for each that is handed over, a lawyer has to mark the place."
+    },
+    {
+      "domain": "community",
+      "text": "A company calls back a climbing rope, the “Kordo 9.2”. An association of climbers wants to write to every member who has ever offered one in its 400,000 posts. Whoever gets such a letter will ask: “Where did I say that?”"
+    }
+  ],
+  "choices": [
+    {
+      "id": "all-with-that-name",
+      "text": "All that have the name are wanted, and for each one the place must be shown"
+    },
+    {
+      "id": "many-names",
+      "text": "The same thing may be meant by several names, and none of them may be missed"
+    },
+    {
+      "id": "missing-costs-money",
+      "text": "It costs money if one of them is missing"
+    },
+    {
+      "id": "life-depends",
+      "text": "Somebody may be hurt if one of them is missing"
+    }
+  ],
+  "key": {
+    "answer": "all-with-that-name",
+    "why": "A fine is only for the documents, and danger only for the rope. In both, somebody wants all of them, and a proof for each. An index of words can do that: either the name is there or it isn’t, and it can be marked. A search by meaning sorts everything by how near it is. It has no line where the list ends, and “near” is no proof.",
+    "runs": ["all-with-that-name", "all-with-that-name", "all-with-that-name"],
+    "sources": [
+      {
+        "source": "azure-hybrid-search",
+        "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+      },
+      {
+        "source": "elastic-explain",
+        "for": "A search by words can say why something matched"
+      }
+    ]
+  }
+}

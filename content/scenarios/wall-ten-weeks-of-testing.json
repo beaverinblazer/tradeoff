@@ -1,0 +1,39 @@
+{
+  "id": "wall-ten-weeks-of-testing",
+  "card": "fork",
+  "decision": 60,
+  "domain": "assistant",
+  "text": "700 companies use an assistant, and each Tuesday they all get a new version. Now a ministry wants it too, for €11,000 a month. Its testers examine a version for ten weeks, line by line. After that, only this version may answer its citizens, until they have examined the next one. New things that are switched off count as new. To run everything a second time costs €4,000 a month, and one day of work each week, €500. If all 700 got a new version only every ten weeks, nothing would have to run twice. But then companies would leave that pay €9,000 a month together.",
+  "reasons": [
+    {
+      "id": "version-of-its-own",
+      "text": "It has to stay on one version while all the others move on"
+    },
+    {
+      "id": "letters-of-citizens",
+      "text": "It is the citizens’ letters that need protection, so it is enough to keep these apart"
+    },
+    {
+      "id": "one-for-all",
+      "text": "With one version for everybody, nothing has to be run twice"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "version-of-its-own",
+    "why": "What the ministry wants is not a place for its data but a program that stands still for months. The others want one that moves every week. A second system for the ministry costs about €6,200 a month with the work, and leaves €4,800 of its €11,000. If everybody stood still, €9,000 would leave with the companies, and €2,000 would be left. Switches don’t help, since the testers count them too. So the ministry gets everything for itself, on its own calendar.",
+    "cost": "€4,000 and four days of work a month. And every repair has to be made in a version that is months old as well.",
+    "whatFlips": "If the ministry only wanted its letters kept apart, a database of its own would do, and it could move along every week.",
+    "decidedBy": [
+      "only this version may answer its citizens",
+      "companies would leave that pay €9,000 a month together"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-tenancy-models",
+        "for": "A full copy for each customer isolates best and costs the most; the parts of a system can be kept apart to different degrees"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "peak-hail-on-car-roofs",
+  "card": "fork",
+  "decision": 37,
+  "domain": "assistant",
+  "text": "An assistant answers the customers of a car insurer. On most days 20 questions a second come in. After hail there are 200, all day long, and it takes about forty minutes to get there. That happens on twelve days a year. A machine answers ten questions a second and costs 80 cents an hour. Five are always on, and another one is at work four minutes after somebody or something has asked for it. The weather service warns of hail the evening before. It does so sixty times a year, and three of the twelve times it says nothing. Fifteen more machines, day and night, would be about €9,000 a month.",
+  "reasons": [
+    {
+      "id": "the-evening-before",
+      "text": "Whoever is told the evening before can have everything ready"
+    },
+    {
+      "id": "forty-against-four",
+      "text": "Forty minutes are long, compared with four"
+    },
+    {
+      "id": "angry-already",
+      "text": "After hail people are angry already, and nobody may wait"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "forty-against-four",
+    "why": "The load climbs by four or five questions a second each minute. In the four minutes until a machine is there, that makes 18, and at the beginning there is room for 30. So if new machines are asked for in time, nobody waits. Fifteen of them for some ten hours on twelve days cost about €1,400 a year. The warnings would bring them sixty times, for about €7,000, and miss three hailstorms. And day and night they would cost €105,000.",
+    "cost": "On each of the twelve days the machines run a few minutes behind, and somebody has to set when to ask for the next ones.",
+    "whatFlips": "If a machine needed half an hour to be ready, the warning would be worth its false alarms.",
+    "decidedBy": ["it takes about forty minutes to get there", "at work four minutes after"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-autoscaling",
+        "for": "Follow a plan when the rise can be foreseen, and the load when it can’t; keep some room for the time that new machines need"
+      },
+      {
+        "source": "aws-predictive-scaling",
+        "for": "Machines that are there before a peak that comes back help most when they are slow to start"
+      }
+    ]
+  }
+}

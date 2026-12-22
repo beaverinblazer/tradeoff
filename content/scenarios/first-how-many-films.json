@@ -1,0 +1,36 @@
+{
+  "id": "first-how-many-films",
+  "card": "note",
+  "note": "first-find-then-sort",
+  "domain": "video",
+  "text": "A page with suggestions has 250 milliseconds until it must be there. Reading, drawing and sending take 130 of them. The first step picks films out of nine million, in 20 milliseconds. The clever score takes a quarter of a millisecond for each film, and the server does one after the other. The team lets the first step pick 2,000.",
+  "choices": [
+    {
+      "id": "too-many-picked",
+      "text": "The page comes too late, and about 400 films would fit"
+    },
+    {
+      "id": "fits-well",
+      "text": "The page is there in time, and about 1,000 films would fit"
+    },
+    {
+      "id": "pick-more",
+      "text": "The page has time left, and the first step should pick more"
+    },
+    {
+      "id": "score-all",
+      "text": "The first step can go, since the score is so quick"
+    }
+  ],
+  "key": {
+    "answer": "too-many-picked",
+    "why": "250 less 130 less 20 leaves 100 milliseconds. At a quarter of a millisecond each, that is 400 films. 2,000 of them take half a second. To score all nine million would take more than half an hour, so the first step has to stay. With five servers side by side, 2,000 would fit, and somebody would have to pay for them.",
+    "runs": ["too-many-picked", "too-many-picked", "too-many-picked"],
+    "sources": [
+      {
+        "source": "google-recommendation-stages",
+        "for": "Three steps: find some hundred candidates among very many, score those, and then adjust the list as a whole"
+      }
+    ]
+  }
+}

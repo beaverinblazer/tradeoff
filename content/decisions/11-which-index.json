@@ -104,6 +104,10 @@
     {
       "decision": 41,
       "why": "That is about how every write reaches the disk, not about what is indexed."
+    },
+    {
+      "decision": 58,
+      "why": "This one is about one column, or a few together. For what is near on a map, two directions count at once, and that needs an index of its own kind."
     }
   ],
   "keepInMind": [

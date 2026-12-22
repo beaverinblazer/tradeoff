@@ -1,0 +1,57 @@
+{
+  "id": "top-clubs-you-may-like",
+  "card": "ask",
+  "decision": 59,
+  "domain": "community",
+  "text": "“Our page with clubs that people may like isn’t good,” says the team. “We’d like to train a model that puts them in a better order. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "what-was-chosen",
+      "text": "Is it saved what people were shown and what they chose, and how much of that is there?",
+      "worth": 3,
+      "why": "Without it there is nothing to learn from, and then the question has answered itself."
+    },
+    {
+      "id": "what-is-wrong",
+      "text": "What is on top today that shouldn’t be? Can you show me three examples?",
+      "worth": 3,
+      "why": "Perhaps clubs are on top that no longer exist, or that are 300 kilometres away. Then one more signal, or a filter, does it."
+    },
+    {
+      "id": "who-looks-after",
+      "text": "Who will look after the model in two years?",
+      "worth": 2,
+      "why": "If there is nobody, a model is a bad idea, however good it is at first."
+    },
+    {
+      "id": "which-kind",
+      "text": "What kind of model will it be?",
+      "worth": 0,
+      "why": "That can wait until it is clear that there is something to learn from."
+    },
+    {
+      "id": "how-many-see-it",
+      "text": "How many people see the page in a month?",
+      "worth": 1,
+      "why": "It gives an idea of how much could be saved. But the first question asks what has been."
+    }
+  ],
+  "key": {
+    "why": "“Isn’t good” doesn’t say what is wrong, and a model is a large answer to that. Three examples may show a small mistake. And what was saved decides whether a model is possible at all.",
+    "runs": [
+      ["what-is-wrong", "what-was-chosen"],
+      ["what-was-chosen", "what-is-wrong"],
+      ["what-is-wrong", "what-was-chosen"]
+    ],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin without a model while there is little data; a large hand-made score can’t be kept up, and then a model is easier"
+      },
+      {
+        "source": "hidden-technical-debt",
+        "for": "A model costs care all the time, and it can influence what it will learn from later"
+      }
+    ]
+  }
+}

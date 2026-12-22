@@ -1,0 +1,40 @@
+{
+  "id": "rare-judo-in-the-judo-club",
+  "card": "note",
+  "note": "which-text-comes-first",
+  "domain": "community",
+  "text": "An app has an index of words for each club. A member of five clubs types “judo”. The app asks the five indexes, puts all the posts into one list by their points, and shows the best. On top are posts from the choir and the chess club. In the choir’s index, two posts of 9,000 have the word “judo”. In the judo club’s index, it is nearly every post.",
+  "choices": [
+    {
+      "id": "points-dont-compare",
+      "text": "Points from different indexes can’t be compared with each other"
+    },
+    {
+      "id": "choir-is-longer",
+      "text": "The posts of the choir are longer, so the word is in them more often"
+    },
+    {
+      "id": "judo-too-large",
+      "text": "The judo club has too many posts, so its index is behind"
+    },
+    {
+      "id": "name-counts",
+      "text": "The name of the club should count, for it has the word in it"
+    }
+  ],
+  "key": {
+    "answer": "points-dont-compare",
+    "why": "How much a word counts depends on how rare it is among the texts of its own index. In the choir “judo” is rare and brings many points. In the judo club it is in every post and brings nearly none. Each index is right about its own posts, and together they make nonsense. One index for all would help, or joining the lists by the places and not by the points.",
+    "runs": ["points-dont-compare", "points-dont-compare", "points-dont-compare"],
+    "sources": [
+      {
+        "source": "bm25-and-beyond",
+        "for": "Rare words count for more, a word that comes again counts for less each time, and long texts are held back"
+      },
+      {
+        "source": "elastic-rrf",
+        "for": "Lists with unrelated scores can be joined by their ranks"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "postgres-sounds-alike",
+  "title": "PostgreSQL: fuzzystrmatch, comparing how words sound",
+  "url": "https://www.postgresql.org/docs/current/fuzzystrmatch.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}
