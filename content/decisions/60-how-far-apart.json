@@ -120,6 +120,10 @@
     {
       "decision": 48,
       "why": "That one cuts everything into a few copies so that a failure stays small. Which customer lands in which copy doesn’t matter there."
+    },
+    {
+      "decision": 64,
+      "why": "That one asks who can read the data. A place apart keeps other customers out, and not those who look after it."
     }
   ],
   "keepInMind": [
@@ -168,5 +172,7 @@
       "for": "The case for shared tables once there are thousands of customers, by a company that sells them"
     }
   ],
-  "ddia": [7]
+  "ddia": [
+    7
+  ]
 }

@@ -107,8 +107,8 @@
       "why": "That one comes first: may this data be used for it at all? A good score made from data that was given for something else is still a wrong one."
     },
     {
-      "decision": 59,
-      "why": "The order in a list touches a person too, when the list is of people or of their shops. But there, everybody is still in it."
+      "decision": 75,
+      "why": "That one asks what a program may do for us without asking. This one asks what it may decide about somebody."
     }
   ],
   "keepInMind": [

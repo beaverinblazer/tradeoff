@@ -23,14 +23,27 @@
       "name": "By chance: a hash of the record’s own number",
       "winsWhen": "Records are read and changed one by one, by their number, and the load has to be even.",
       "costs": "What belongs together lies apart, so every list has to ask all the machines.",
-      "givenAwayBy": ["hash", "hashed", "hashing", "hash key", "at random", "random key"]
+      "givenAwayBy": [
+        "hash",
+        "hashed",
+        "hashing",
+        "hash key",
+        "at random",
+        "random key"
+      ]
     },
     {
       "id": "C",
       "name": "In order: each machine has a stretch, such as A to F (a range)",
       "winsWhen": "People read neighbours, one after another, and new records land everywhere in the order.",
       "costs": "Some stretches get much busier than others and have to be divided again.",
-      "givenAwayBy": ["range", "ranges", "range key", "key range", "ranged"]
+      "givenAwayBy": [
+        "range",
+        "ranges",
+        "range key",
+        "key range",
+        "ranged"
+      ]
     },
     {
       "id": "D",
@@ -124,6 +137,10 @@
     {
       "decision": 58,
       "why": "Cells of a map are one thing to split by. That one asks how to find what is near, also when everything lies on one machine."
+    },
+    {
+      "decision": 33,
+      "why": "If data is split by date, a whole month is quickly deleted. That is a pleasant side of a key, and no reason to choose one."
     }
   ],
   "keepInMind": [
@@ -169,5 +186,7 @@
       "for": "A hash spreads the load evenly and scatters neighbours"
     }
   ],
-  "ddia": [7]
+  "ddia": [
+    7
+  ]
 }
