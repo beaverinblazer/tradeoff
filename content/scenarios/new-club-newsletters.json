@@ -1,0 +1,44 @@
+{
+  "id": "new-club-newsletters",
+  "card": "fork",
+  "decision": 79,
+  "domain": "community",
+  "text": "An app sends the newsletters of 5,000 clubs at night: 60,000 letters, and they must be out by six. The letters still to be sent stand in a table of the main database. In a test it handed out 200 a second. The app’s two programmers look after everything. One of them has come back from a talk about message brokers, systems that do nothing but pass such work on. “Made for exactly this,” the speaker said, and that is true.",
+  "reasons": [
+    {
+      "id": "done-in-minutes",
+      "text": "In the test the table was quick enough for the whole night’s letters in minutes"
+    },
+    {
+      "id": "made-for-it",
+      "text": "A system made for one job does it better than one made for everything"
+    },
+    {
+      "id": "brokers-forget",
+      "text": "Message brokers lose letters that a table in a database would keep"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "60,000 letters at 200 a second take five minutes. The broker might do it in one, and nobody is awake to see it. It is made for this, and it would still be one more thing for two people to update, watch and repair.",
+    "cost": "Some lines of code that a broker would have brought along.",
+    "whatFlips": "If the letters had to be out within seconds, or came in such numbers that the table took all night.",
+    "reason": "done-in-minutes",
+    "decidedBy": ["60,000 letters, and they must be out by six", "it handed out 200 a second"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-data-stores",
+        "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
+      },
+      {
+        "source": "operations-friendly-services",
+        "for": "Unneeded parts and dependencies make a service harder to run"
+      },
+      {
+        "source": "choose-boring-technology",
+        "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+      }
+    ]
+  }
+}

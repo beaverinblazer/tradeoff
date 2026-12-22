@@ -1,0 +1,41 @@
+{
+  "id": "new-who-is-reading",
+  "card": "price",
+  "decision": 79,
+  "domain": "documents",
+  "text": "A program for shared documents shows who else is reading a page. A store made for such fleeting things does most of this by itself. The team has taken the main database, with a table, a clock and a clean-up every minute.",
+  "option": "A",
+  "choices": [
+    {
+      "id": "short-code",
+      "text": "Short, simple code for this feature"
+    },
+    {
+      "id": "calm-nights",
+      "text": "Nights with one system less that can break"
+    },
+    {
+      "id": "one-backup",
+      "text": "One backup that has everything in it"
+    },
+    {
+      "id": "second-chance",
+      "text": "The chance to take the other store later"
+    }
+  ],
+  "key": {
+    "answer": "short-code",
+    "why": "The nights are calm, the backup is whole, and the other store will still be there next year. What the team has given up is the easy way: it has written by hand what the store brings along, and somebody will have to understand it.",
+    "runs": ["short-code", "short-code", "short-code"],
+    "sources": [
+      {
+        "source": "azure-data-stores",
+        "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
+      },
+      {
+        "source": "choose-boring-technology",
+        "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+      }
+    ]
+  }
+}

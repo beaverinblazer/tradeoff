@@ -1,0 +1,44 @@
+{
+  "id": "whose-six-sizes",
+  "card": "fork",
+  "decision": 2,
+  "domain": "video",
+  "text": "A video site makes six sizes of every upload. For three years this has been the same amount of work each hour, day and night. It pays a firm €46,000 a month for it. A free program made the same six sizes in a test, on machines for €11,000. Nine people sit in shifts beside the site’s other machines. The firm adds new video formats without being asked. Last year there were two, and with the free program each would have taken two people three weeks.",
+  "reasons": [
+    {
+      "id": "steady-and-dear",
+      "text": "The work is even, and the firm takes far more than it costs to do"
+    },
+    {
+      "id": "formats-sooner",
+      "text": "With a program of its own, the site gets new formats sooner"
+    },
+    {
+      "id": "chosen-for-sizes",
+      "text": "Viewers come for these six sizes, so nobody else should be making them"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The machines would never be idle, and there are people awake at every hour. The new formats are the firm’s best argument: twelve weeks of one person’s work a year, perhaps €20,000. The saving is €35,000, each month.",
+    "cost": "New formats, updates and broken machines are the site’s own trouble from now on.",
+    "whatFlips": "If uploads came in short bursts, or if the nine left, the firm would be worth its money again.",
+    "reason": "steady-and-dear",
+    "decidedBy": [
+      "this has been the same amount of work each hour",
+      "€46,000 a month",
+      "Nine people sit in shifts"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-kubernetes-edge",
+        "for": "Run it yourself when you need more control than a rented one gives, and your team can own its operation"
+      },
+      {
+        "source": "left-the-cloud",
+        "for": "One company’s account: with steady load, its own machines cost much less, with a team of the same size; renting still fits young companies and very uneven load"
+      }
+    ]
+  }
+}

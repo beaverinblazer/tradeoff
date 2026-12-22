@@ -1,0 +1,32 @@
+{
+  "id": "leaving-on-paper",
+  "card": "note",
+  "note": "leaving-a-vendor",
+  "domain": "clinics",
+  "text": "“We can go to another vendor within a month,” a group of clinics has written in its plans. Nobody has ever tried. What would tell them the most this week?",
+  "choices": [
+    {
+      "id": "take-a-copy-out",
+      "text": "Take the data out once, open it elsewhere, and see how long that takes"
+    },
+    {
+      "id": "read-contract",
+      "text": "Read the contract again, and look for the day on which they may leave without paying"
+    },
+    {
+      "id": "compare-prices",
+      "text": "Ask three other vendors what they would charge for the same"
+    }
+  ],
+  "key": {
+    "answer": "take-a-copy-out",
+    "why": "The contract and the prices say if they may leave, and if it would pay. They don’t say if they can. The data is what they can’t do without, so begin with that. Perhaps the month is true, and perhaps it is the month that the copying takes.",
+    "runs": ["take-a-copy-out", "take-a-copy-out", "take-a-copy-out"],
+    "sources": [
+      {
+        "source": "uk-cloud-market",
+        "for": "Fewer than one customer in a hundred changes the cloud provider in a year; fees for taking data out and services that differ stand in the way"
+      }
+    ]
+  }
+}

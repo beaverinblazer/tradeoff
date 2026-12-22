@@ -1,0 +1,32 @@
+{
+  "id": "fault-one-trench",
+  "card": "note",
+  "note": "a-fault-is-not-a-failure",
+  "domain": "logistics",
+  "text": "A warehouse has two lines to the internet, from two firms. “If one fails, we have the other,” says the plan. Both cables run in the same trench under the street.",
+  "choices": [
+    {
+      "id": "one-digger",
+      "text": "One digger is enough to cut the warehouse off"
+    },
+    {
+      "id": "two-firms-suffice",
+      "text": "Two firms are enough, because they hardly ever have trouble on the same day"
+    },
+    {
+      "id": "faster-line",
+      "text": "Together the two make one line of twice the speed, so little can go wrong"
+    }
+  ],
+  "key": {
+    "answer": "one-digger",
+    "why": "Two firms rarely fail on the same day. Two cables in one trench do, as soon as somebody digs. Don’t count how many there are. Ask what they have in common.",
+    "runs": ["one-digger", "one-digger", "one-digger"],
+    "sources": [
+      {
+        "source": "internet-service-failures",
+        "for": "A fault in a part need not become a failure of the service; in two of three services, mistakes by the people who ran them were the main cause of failures"
+      }
+    ]
+  }
+}

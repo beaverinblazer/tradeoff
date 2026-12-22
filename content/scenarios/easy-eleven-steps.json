@@ -1,0 +1,32 @@
+{
+  "id": "easy-eleven-steps",
+  "card": "note",
+  "note": "easy-to-run",
+  "domain": "video",
+  "text": "If the program that shows live videos hangs, it is brought back by hand, in eleven steps on a sheet of paper. For two years that went well. Last week, at four in the morning, somebody left out the seventh.",
+  "choices": [
+    {
+      "id": "make-it-a-script",
+      "text": "The eleven steps should become one command, tried out by day"
+    },
+    {
+      "id": "more-careful",
+      "text": "The sheet should say in red that no step may be left out"
+    },
+    {
+      "id": "two-at-night",
+      "text": "Two people should be awake each night, so that one can check the other"
+    }
+  ],
+  "key": {
+    "answer": "make-it-a-script",
+    "why": "At four in the morning people skip a step, whatever its colour. A command does all eleven, in the same order, also at night. But it has to be tried now and then, or it will be the twelfth step that fails.",
+    "runs": ["make-it-a-script", "make-it-a-script", "make-it-a-script"],
+    "sources": [
+      {
+        "source": "operations-friendly-services",
+        "for": "Keep it simple, let it restart and repair itself, and turn long instructions into scripts that have been tried"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "fault-tuesday",
+  "card": "note",
+  "note": "a-fault-is-not-a-failure",
+  "domain": "energy",
+  "text": "Three computers steer the 900 chargers of a city, and each can steer 500. On Tuesday one died, and no driver noticed. “We still have one to spare,” says the team on Friday.",
+  "choices": [
+    {
+      "id": "four-hundred-stop",
+      "text": "If another one dies, 400 chargers stand still"
+    },
+    {
+      "id": "one-more-may-die",
+      "text": "One more may die before any driver notices"
+    },
+    {
+      "id": "report-failure",
+      "text": "It was a failure, and drivers should be told of it"
+    }
+  ],
+  "key": {
+    "answer": "four-hundred-stop",
+    "why": "Two computers can steer 1,000 chargers, so on Tuesday the design did its work: a fault, and no failure. One alone can steer 500. The one to spare is the one that died, and until it is back, the next fault reaches the drivers.",
+    "runs": ["four-hundred-stop", "four-hundred-stop", "four-hundred-stop"],
+    "sources": [
+      {
+        "source": "internet-service-failures",
+        "for": "A fault in a part need not become a failure of the service; in two of three services, mistakes by the people who ran them were the main cause of failures"
+      }
+    ]
+  }
+}

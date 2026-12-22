@@ -1,0 +1,41 @@
+{
+  "id": "whose-letters-in-the-cellar",
+  "card": "price",
+  "decision": 2,
+  "domain": "clinics",
+  "text": "Since May a group of clinics no longer runs the program that writes to its patients. A firm does it, for 2 cents a letter, about €600 a month. The server in the cellar is off, and Ilse, who looked after it, sleeps on Sundays. From autumn the group wants to write to each patient four times and not once.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "bill-stays",
+      "text": "A bill that stays the same when there are more letters"
+    },
+    {
+      "id": "someone-gets-up",
+      "text": "Someone who gets up when it stops"
+    },
+    {
+      "id": "run-it-again",
+      "text": "The chance to run it themselves again one day"
+    },
+    {
+      "id": "on-a-sunday",
+      "text": "Letters that also go out on a Sunday"
+    }
+  ],
+  "key": {
+    "answer": "bill-stays",
+    "why": "Now somebody else gets up when it stops, letters go out on Sundays as before, and the server can be switched on again. But the server cost the same for one letter as for a thousand. The firm counts them: four letters to each patient are €2,400 a month.",
+    "runs": ["bill-stays", "bill-stays", "bill-stays"],
+    "sources": [
+      {
+        "source": "azure-managed-services",
+        "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+      },
+      {
+        "source": "azure-kubernetes-edge",
+        "for": "Run it yourself when you need more control than a rented one gives, and your team can own its operation"
+      }
+    ]
+  }
+}

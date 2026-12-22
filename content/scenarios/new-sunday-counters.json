@@ -1,0 +1,47 @@
+{
+  "id": "new-sunday-counters",
+  "card": "fork",
+  "decision": 79,
+  "domain": "stays",
+  "text": "A site for holiday homes counts how often each home is looked at. On Sundays this brings the database to its limit. The number of guests has been the same for three years. A database twice as large costs €450 more a month. A small store made for counting costs €30. Four people look after six systems at the site. Once they wrote down their hours: each system took two to three days a month. A day of their work costs €350.",
+  "reasons": [
+    {
+      "id": "care-costs-more",
+      "text": "The care for one more system costs more than the larger database"
+    },
+    {
+      "id": "far-cheaper",
+      "text": "€30 a month is a small part of €450, for the same work"
+    },
+    {
+      "id": "guests-stay-away",
+      "text": "With no more guests in three years, the counting could stop"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The small store costs €30 and two or three days of care: €700 to €1,000 a month. The larger database costs €450 and hardly any care, since it is there already. And as the number of guests stands still, twice as large will last. It is not the elegant way. It is the cheaper one.",
+    "cost": "€450 a month for a job that a small store could do in its sleep.",
+    "whatFlips": "If the views doubled every year, the database would soon be too small again, and the sum would turn round.",
+    "reason": "care-costs-more",
+    "decidedBy": [
+      "A database twice as large costs €450 more a month",
+      "each system took two to three days a month"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "choose-boring-technology",
+        "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+      },
+      {
+        "source": "operations-friendly-services",
+        "for": "Unneeded parts and dependencies make a service harder to run"
+      },
+      {
+        "source": "azure-data-stores",
+        "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
+      }
+    ]
+  }
+}

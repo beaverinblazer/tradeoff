@@ -40,7 +40,67 @@
       "kind": "service",
       "column": 1,
       "row": 1,
-      "from": 3
+      "from": 3,
+      "until": 4
+    },
+    {
+      "id": "couriers",
+      "label": "Couriers, each choosing a way",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "couriers-with-routes",
+      "label": "Couriers",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 5
+    },
+    {
+      "id": "route-planner",
+      "label": "Rented route planner",
+      "kind": "external",
+      "column": 1,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "search-box",
+      "label": "Search",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "sales-page",
+      "label": "Page with sales figures",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 7
+    },
+    {
+      "id": "office",
+      "label": "Our office",
+      "kind": "client",
+      "column": 2,
+      "row": 2,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "partner-payments",
+      "label": "Partner’s payment system",
+      "kind": "external",
+      "column": 1,
+      "row": 2,
+      "from": 8
     }
   ],
   "arrows": [
@@ -66,7 +126,8 @@
       "end": "application",
       "label": "asks for new orders",
       "kind": "waits",
-      "from": 2
+      "from": 2,
+      "until": 7
     },
     {
       "id": "second-saves",
@@ -74,7 +135,92 @@
       "end": "database",
       "label": "saves",
       "kind": "waits",
-      "from": 3
+      "from": 3,
+      "until": 4
+    },
+    {
+      "id": "fetches",
+      "start": "couriers",
+      "end": "second-copy",
+      "label": "asks what to fetch",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "asks-route",
+      "start": "application",
+      "end": "route-planner",
+      "label": "asks for a route, 0.2 cents an order",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "fetches-by-route",
+      "start": "couriers-with-routes",
+      "end": "application",
+      "label": "asks what to fetch, and which way",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "looks-through",
+      "start": "search-box",
+      "end": "database",
+      "label": "looks through 24,000 dishes in 20 ms",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "reads-sales",
+      "start": "sales-page",
+      "end": "database",
+      "label": "adds up the sales",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "looks-at-sales",
+      "start": "office",
+      "end": "sales-page",
+      "label": "looks at it on Mondays",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "needs-database",
+      "start": "sales-page",
+      "end": "database",
+      "label": "database: works 99.995% of the time",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "needs-application",
+      "start": "sales-page",
+      "end": "application",
+      "label": "application: works 99.995% of the time",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "needs-partner",
+      "start": "sales-page",
+      "end": "partner-payments",
+      "label": "partner: works 99.9% of the time",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "kitchen-uses-page",
+      "start": "kitchen-tablet",
+      "end": "sales-page",
+      "label": "takes orders",
+      "kind": "waits",
+      "from": 8
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "id": "average-fifty-prices",
+  "card": "note",
+  "note": "what-an-average-hides",
+  "domain": "stays",
+  "text": "A page with holiday homes asks fifty other programs for prices, all at the same time, and opens when the last one has answered. Each of them answers quickly in 99 cases of 100.",
+  "choices": [
+    {
+      "id": "four-in-ten",
+      "text": "About four pages in ten open slowly"
+    },
+    {
+      "id": "every-second",
+      "text": "About every second page opens slowly"
+    },
+    {
+      "id": "every-hundredth",
+      "text": "About one page in a hundred opens slowly"
+    }
+  ],
+  "key": {
+    "answer": "four-in-ten",
+    "why": "The page is quick only if all fifty are. That happens in 0.99 times 0.99, fifty times over, or 61 cases of 100. Fifty times one in a hundred would be every second page. But on some pages two programs are slow at once, and that page is slow only once.",
+    "runs": ["four-in-ten", "four-in-ten", "four-in-ten"],
+    "sources": [
+      {
+        "source": "tail-at-scale",
+        "for": "A page that waits for many answers is as slow as the slowest of them, so rare slow answers become common"
+      }
+    ]
+  }
+}

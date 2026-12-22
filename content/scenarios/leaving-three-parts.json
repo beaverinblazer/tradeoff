@@ -1,0 +1,32 @@
+{
+  "id": "leaving-three-parts",
+  "card": "note",
+  "note": "leaving-a-vendor",
+  "domain": "documents",
+  "text": "A company rents everything from one cloud vendor: machines for its programs, an ordinary database, and a tool that says which program runs when. The tool has a language of its own, and 300 rules are written in it.",
+  "choices": [
+    {
+      "id": "three-hundred-rules",
+      "text": "If the company moves, the 300 rules are the part to write again"
+    },
+    {
+      "id": "database-is-hard",
+      "text": "If the company moves, the database must be written again"
+    },
+    {
+      "id": "nothing-to-rewrite",
+      "text": "If the company moves, it can take all three parts along just as they are"
+    }
+  ],
+  "key": {
+    "answer": "three-hundred-rules",
+    "why": "Machines and ordinary databases are for rent everywhere, and moving the data is work, but known work. The rules are understood by this vendor alone. That can still be worth it. It should only be a choice, and not a surprise.",
+    "runs": ["three-hundred-rules", "three-hundred-rules", "three-hundred-rules"],
+    "sources": [
+      {
+        "source": "uk-cloud-market",
+        "for": "Fewer than one customer in a hundred changes the cloud provider in a year; fees for taking data out and services that differ stand in the way"
+      }
+    ]
+  }
+}

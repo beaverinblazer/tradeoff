@@ -1,0 +1,44 @@
+{
+  "id": "nines-bills-and-birds",
+  "card": "compare",
+  "decision": 34,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "A program prints electricity bills in the night to Tuesday. If it stops, it goes on by itself where it was. The bills must be in the post by Friday."
+    },
+    {
+      "domain": "community",
+      "text": "An app for bird watchers sends its members a list of the week’s birds on Sundays. A volunteer looks after it. When the volunteer is away, the list comes on Monday, and people read it with their coffee all the same."
+    }
+  ],
+  "choices": [
+    {
+      "id": "later-is-as-good",
+      "text": "If it is done a day later, it is worth just as much"
+    },
+    {
+      "id": "goes-on-alone",
+      "text": "It goes on where it stopped, without any help"
+    },
+    {
+      "id": "nobody-paid",
+      "text": "Nobody is paid for looking after it"
+    },
+    {
+      "id": "few-people",
+      "text": "Only a handful of people would notice"
+    }
+  ],
+  "key": {
+    "answer": "later-is-as-good",
+    "why": "One program repairs itself, and the other has a volunteer. Bills go to everybody, and the list to some friends of birds. But both can wait for a day without any harm, and so neither needs anybody who gets up at night.",
+    "runs": ["later-is-as-good", "later-is-as-good", "later-is-as-good"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Make a service as reliable as it needs to be, and no more: the target depends on what users expect and what a failure costs"
+      }
+    ]
+  }
+}

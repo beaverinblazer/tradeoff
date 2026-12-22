@@ -1,0 +1,44 @@
+{
+  "id": "new-fourteen-programs",
+  "card": "fork",
+  "decision": 79,
+  "domain": "logistics",
+  "text": "In a warehouse 14 programs talk to each other through a system from 2011. In six months its maker stops repairing it. In a test a newer system did all that the old one does, and more. Only three of the programs need the “more”. To move a program takes one person two weeks. Two people have nothing else to do until then. When something new came in four years ago, the old one stayed “for now”. Both of those still run today.",
+  "reasons": [
+    {
+      "id": "all-in-time",
+      "text": "All fourteen can move in time, and the old one has no future"
+    },
+    {
+      "id": "only-three",
+      "text": "Only three programs need the new one, so the other eleven can stay"
+    },
+    {
+      "id": "it-stays-anyway",
+      "text": "The last move was never finished, so this one won’t be either"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Fourteen moves of two weeks are 28 weeks of work, 14 for two people, and there are about 26. So it can be done, with room for trouble. Eleven programs don’t need the new one, but they will need a system that is repaired. And the story from four years ago is a reason for a date on which the old one is switched off, not for doing nothing.",
+    "cost": "Fourteen weeks of two people’s work, much of it on programs that gain nothing they can see.",
+    "whatFlips": "If the maker went on with repairs for years, three programs on the new one might be enough.",
+    "reason": "all-in-time",
+    "decidedBy": [
+      "its maker stops repairing it",
+      "a newer system did all that the old one does",
+      "Two people have nothing else to do until then"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "swe-book-deprecation",
+        "for": "Two systems for the same job cost more and more over time, and a move needs people who own it and a date"
+      },
+      {
+        "source": "choose-boring-technology",
+        "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+      }
+    ]
+  }
+}

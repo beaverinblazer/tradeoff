@@ -1,0 +1,14 @@
+{
+  "id": "leaving-a-vendor",
+  "area": "scale-and-choosing",
+  "title": "Leaving a vendor, or using several",
+  "text": "Whoever rents should know what leaving would take. Mostly it is two things: getting the data out, which can cost money for every gigabyte, and writing again whatever uses what only this vendor has.\nFew ever go. In the UK, fewer than one customer in a hundred changes its cloud in a year (2025). Using two vendors all the time has a price as well: people must know both, and often you can use only what both offer. So the usual middle way is one vendor, and a door that you have tried.",
+  "decisions": [2],
+  "sources": [
+    {
+      "source": "uk-cloud-market",
+      "for": "Fewer than one customer in a hundred changes the cloud provider in a year; fees for taking data out and services that differ stand in the way"
+    }
+  ],
+  "ddia": [1]
+}
