@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "names-or-not",
-    "why": "Six are enough for the rule, and this week the team is one person who gets up late. Whoever knows about the holidays reads the name from the calendar. The limit counted who belongs to the team, and it should have counted who was there. A name is only one way to find somebody: an unusual hour or a rare tool will do as well. If one wants to know which tools are used, one doesn’t need the hour, and a month in one number is enough. Then it is about tools again.",
+    "why": "Six are enough for the rule, and this week the team is one person. Whoever knows about the holidays reads the name from the calendar. The limit counted who belongs to the team, and it should have counted who was there. A name is only one way to find somebody: an unusual hour or a rare tool will do as well. If one wants to know which tools are used, one doesn’t need the hour, and a month in one number is enough. Then it is about tools again.",
     "runs": ["names-or-not", "names-or-not", "names-or-not"],
     "sources": [
       {

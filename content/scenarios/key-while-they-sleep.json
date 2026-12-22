@@ -6,7 +6,7 @@
   "text": "An assistant reads the mail of 30,000 people each night and puts on their phones what is urgent. For that it has a pass to each mailbox. A phone would need an hour for this, and one in three is off at night. The passes lie in the database of another firm, on locked disks. By contract its people may not open a table, and an inspector comes twice a year. In March somebody who left that firm took another customer’s tables along. To turn the passes into noise first would take three weeks. If the key then got lost, 30,000 people would have to connect their mailbox anew.",
   "reasons": [
     {
-      "id": "needed-at-night",
+      "id": "still-could-read",
       "text": "The firm’s people may not read the passes, and still could"
     },
     {
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "B",
-    "reason": "needed-at-night",
+    "reason": "still-could-read",
     "why": "A contract says what people may do, and an inspector says in June what they did in March. The disks are locked for whoever carries one away, and not for somebody who opens a table at work. So all three were there in March, and the tables went all the same. One such table would be 30,000 mailboxes. Against that, three weeks are little. Only the phones would be safer still, but one in three is off when the mail has to be read. So the assistant’s own program turns the passes into noise, and keeps the key where that firm can’t get at it.",
     "cost": "Three weeks, and a key that must never get lost: it needs a copy in another safe place.",
     "whatFlips": "If the passes were good for one night only, a table taken along would be worth nothing the next day, and locked disks would do.",

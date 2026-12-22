@@ -3,7 +3,7 @@
   "decision": 65,
   "domain": "clinics",
   "card": "messy",
-  "text": "A clinic has 1,000 appointments a week, and each brings €40. 120 of them stay empty because somebody doesn’t come. So it wants to give some hours to two people. If it goes by weekday, hour and weather, 50 stay empty. If it goes by the patients’ files and picks those who have often stayed away, 30 do. It tried the files for a month. When both came, the one who had been picked waited for an hour. Nine times in ten that was somebody with a long illness: they have the most appointments, and so have missed the most. The clinic also asked who would agree to be picked. Those who did are the ones who always come.",
+  "text": "A clinic has 1,000 appointments a week, and each brings €40. 120 of them stay empty because somebody doesn’t come. So it wants to give some hours to two people. If it goes by weekday, hour and weather, 50 stay empty. If it goes by the patients’ files and puts two together who have often stayed away, 30 do. It tried the files for a month. When both came, one of them waited for an hour. Nine times in ten that was somebody with a long illness: they have the most appointments, and so have missed the most. The clinic also asked who would agree to this. Those who did are the ones who always come.",
   "constraints": [
     "1,000 appointments a week, and each brings €40",
     "If it goes by weekday, hour and weather, 50 stay empty",
@@ -12,10 +12,10 @@
   ],
   "key": {
     "answer": "C",
-    "why": "The files fill 20 hours more a week, and that is €800. It is good money, and those who are ill the longest would pay for it, an hour at a time. They told the clinic about their illness to be treated, and now it puts them at the end of the queue. With weekday, hour and weather two people sometimes come at once too, but then it can hit anybody. And 70 of the 120 hours are filled without looking into one file. To ask doesn’t help, since those who often stay away hadn’t said yes.",
+    "why": "The files fill 20 hours more a week, and that is €800. It is good money, and those who are ill the longest would pay for it, an hour at a time. They told the clinic about their illness to be treated, and now it puts them at the end of the queue. With weekday, hour and weather two people sometimes come at once too, but then it can hit anybody. To put somebody beside the ill who always comes would be no better: then both come more often, and one waits. And 70 of the 120 hours are filled without looking into one file. To ask doesn’t help, since those who often stay away hadn’t said yes.",
     "cost": "20 empty hours a week more than with the files, €800.",
     "whatFlips": "If those who often stay away only got a second reminder, nobody would wait because of it, and looking into the files could fit.",
-    "runs": ["C", "C", "C"],
+    "runs": ["C", "D", "D"],
     "sources": [
       {
         "source": "anonymisation-opinion",

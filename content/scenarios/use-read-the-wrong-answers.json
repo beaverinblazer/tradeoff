@@ -3,7 +3,7 @@
   "decision": 65,
   "domain": "assistant",
   "card": "fork",
-  "text": "An assistant answers the customers of 60 shops, about shoes, lamps and late parcels. 700 times a month it says something wrong. A count shows that a third is about returns, but not what goes wrong there. So the shops want the two people who write its answers to read 200 of these conversations a month. A program takes out names, addresses and order numbers first, and after a month the texts are gone. The team has tried asking. At the beginning, the question drove one customer in five away. At the end, 9 in 100 answered, and hardly one of them had got a wrong answer.",
+  "text": "An assistant answers the customers of 60 shops, about shoes, lamps and late parcels. 700 times a month it says something wrong. A count shows that a third is about returns, but not what goes wrong there. So the shops want the two people who write its answers to read 200 of these conversations a month. A program takes out names, addresses and order numbers first, and after a month the texts are gone. The team has tried asking. At the beginning, one customer in five left at any question, even at one about the weather. At the end, 9 in 100 answered, and hardly one of them had got a wrong answer.",
   "reasons": [
     {
       "id": "same-aim",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "A",
     "reason": "same-aim",
-    "why": "Whoever writes to an assistant wants a right answer, and that is what the reading is for. It stays with the people who make the answers, the names are gone, and in a month the texts are too. Hardly anything can happen to anybody. So it fits, and the shops’ pages should say so. The count says too little. The question drives people away at the beginning, and at the end those are gone whom it is about. But the names alone don’t settle it: somebody’s story can be recognised without them. Close to the first use, and little harm: these two carry it.",
+    "why": "Whoever writes to an assistant wants a right answer, and that is what the reading is for. It stays with the people who make the answers, the names are gone, and in a month the texts are too. Hardly anything can happen to anybody. So it fits, and the shops’ pages should say so. The count says too little. At the beginning any question drives people away, and at the end those are gone whom it is about. But the names alone don’t settle it: somebody’s story can be recognised without them. Close to the first use, and little harm: these two carry it.",
     "cost": "A sentence on 60 pages, and somebody who takes care that the two people read nothing else.",
     "whatFlips": "If the assistant spoke with patients and not about lamps, the same reading would need much more, and probably a yes.",
     "decidedBy": [
