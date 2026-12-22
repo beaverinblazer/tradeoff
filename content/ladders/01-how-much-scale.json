@@ -18,9 +18,9 @@
       }
     },
     {
-      "change": "The code has grown. Replacing it would now take half a year.",
+      "change": "The code has grown. Replacing it would now take three months.",
       "best": "B",
-      "why": "In half a year the load is four times as large, so a design for today would be full before the next one is ready. Room for about ten times buys the time to build the one after it. Much more than that is wasted: at a hundred times the load, another design is usually right.",
+      "why": "In three months the load is twice as large, so a design for today would be full before the next one is ready. Room for about ten times lasts for ten months, and that is enough to build the one after it in peace. Much more than that is wasted: at a hundred times the load, another design is usually right.",
       "youPay": "Work now for load that is not here yet."
     },
     {

@@ -10,8 +10,8 @@
       "text": "One meter in six has no answer until that machine is back"
     },
     {
-      "id": "all-slower",
-      "text": "All meters still have an answer, but a slower one"
+      "id": "others-take-over",
+      "text": "The other five take over its meters as soon as they notice"
     },
     {
       "id": "all-gone",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "one-sixth-gone",
-    "why": "Sharing nothing also means sharing no trouble: five machines don’t notice. But nobody else holds the sixth part. That is why such systems usually keep a copy of each part on another machine, which this one doesn’t.",
+    "why": "Sharing nothing also means sharing no trouble: five machines go on as before. But they can’t take over what they don’t have, and nobody else holds the sixth part. That is why such systems usually keep a copy of each part on another machine, which this one doesn’t.",
     "runs": ["one-sixth-gone", "one-sixth-gone", "one-sixth-gone"],
     "sources": [
       {

@@ -18,21 +18,21 @@
       "text": "Whoever destroys the data can destroy the backups with the same hand"
     },
     {
+      "id": "known-elsewhere",
+      "text": "The password is used in other places too, so a stranger may already have it"
+    },
+    {
+      "id": "too-many-writers",
+      "text": "So many machines write to the backups that one will spoil them by accident"
+    },
+    {
       "id": "too-seldom",
-      "text": "The backups are made too seldom"
-    },
-    {
-      "id": "never-tried",
-      "text": "Nobody knows if the backups work"
-    },
-    {
-      "id": "too-slow",
-      "text": "It would take too long to bring the data back"
+      "text": "The backups are made too seldom, so too much would be lost"
     }
   ],
   "key": {
     "answer": "same-hand",
-    "why": "One volunteer and forty servers have the same weak point: the way to the data is also the way to the backups. Whether they are made each hour or each week doesn’t matter then. One copy must lie where neither that password nor those servers can delete it.",
+    "why": "One volunteer and forty servers have the same weak point: the way to the data is also the way to the backups. The web shop is only the volunteer’s trouble, and the forty servers only the company’s. One copy must lie where neither that password nor those servers can delete it.",
     "runs": ["same-hand", "same-hand", "same-hand"],
     "sources": [
       {

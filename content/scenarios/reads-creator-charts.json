@@ -20,9 +20,9 @@
   ],
   "key": {
     "answer": "D",
-    "why": "Adding up 80 million rows takes time, however well the query is written. But everybody knows today which five sums will be asked for tomorrow. So they can be done at night, and the page reads a few finished numbers. A copy kept from the last visit would be a week old, or gone, just when it is needed.",
-    "cost": "The charts end last night. And the sums are done for everybody, also for those who never look.",
-    "whatFlips": "If people could put together charts of their own, nobody would know which sums to do.",
+    "why": "Adding up 80 million rows takes time, however well the query is written. But it is known today which five sums will be asked for tomorrow. So they can be done at night, and the page reads a few finished numbers. A copy kept from the last visit would be a week old, or gone, just when it is needed.",
+    "cost": "The charts end last night. And the sums are done for each of them, also for those who never look.",
+    "whatFlips": "If people could put together charts of their own, the site couldn’t know which sums to do.",
     "reason": "heavy-known-sum",
     "decidedBy": [
       "adds up as many as 80 million rows",

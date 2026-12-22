@@ -11,7 +11,7 @@
     },
     {
       "id": "three-months-rule",
-      "text": "The rule of three months is clear, so the accounts program can check it"
+      "text": "The rule of three months is clear, so the accounts program can check it by itself"
     },
     {
       "id": "too-dangerous",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "The rule is clear, but it was clear for the hospital too. Behind a missing payment there can be things that no rule knows, and one mistake is in the newspapers for days. With four a week, somebody can spend a quarter of an hour on each. The assistant can still do the rest: find the firms, collect the facts, prepare the letter.",
+    "why": "The rule is clear, but it was clear for the hospital too. Behind a missing payment there can be things that no rule knows, and one mistake is in the newspapers for days. With four a week, a clerk can spend a quarter of an hour on each. The assistant can still do the rest: find the firms, collect the facts, prepare the letter.",
     "cost": "An hour of work a week, and firms that don’t pay keep their documents a few days longer.",
     "whatFlips": "If a firm’s people could go on reading for a month after the end, a mistake would be small, and the assistant could do it alone.",
     "reason": "loud-and-few",

@@ -1,6 +1,6 @@
 {
   "id": "hands-of-its-own",
-  "title": "Hands of its own",
+  "title": "What happens to a complaint",
   "boxes": [
     {
       "id": "support-team",
@@ -125,10 +125,19 @@
       "from": 2
     },
     {
+      "id": "looks-up-payments",
+      "start": "helper",
+      "end": "payment-system",
+      "label": "looks up",
+      "kind": "waits",
+      "from": 2,
+      "until": 3
+    },
+    {
       "id": "helper-pays",
       "start": "helper",
       "end": "payment-system",
-      "label": "refund",
+      "label": "looks up, refunds",
       "kind": "waits",
       "from": 4
     }

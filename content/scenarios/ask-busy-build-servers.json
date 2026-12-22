@@ -14,13 +14,13 @@
       "text": "At 70% there is room left, so the servers are not the problem"
     },
     {
-      "id": "buy-more",
-      "text": "More servers come first, and the questions afterwards"
+      "id": "queues-at-seventy",
+      "text": "At 70% there are surely queues at busy hours, so the servers are the cause"
     }
   ],
   "key": {
     "answer": "measure-the-wait",
-    "why": "How busy a server is, is easy to measure, and no programmer has ever felt it. They feel the minutes until their build is done. That is the number a better design must bring down.",
+    "why": "How busy a server is, is easy to measure, and no programmer has ever felt it. They feel the minutes until their build is done. Perhaps these go by in a queue, and perhaps in the build itself: the 70% can’t say which. That is the number a better design must bring down.",
     "runs": ["measure-the-wait", "measure-the-wait", "measure-the-wait"],
     "sources": [
       {

@@ -18,12 +18,12 @@
       "text": "The hard part is the adding up, and everybody knows today what will be asked"
     },
     {
-      "id": "too-many-people",
-      "text": "The hard part is the crowd, for too many people come at the same moment"
+      "id": "same-hour",
+      "text": "The hard part is the crowd, for everybody opens the page at about the same time of day"
     },
     {
-      "id": "always-new",
-      "text": "The hard part is that everybody asks something different"
+      "id": "never-stops",
+      "text": "The hard part is that new rows come in every minute, so no result stays right for long"
     },
     {
       "id": "to-the-second",
@@ -32,7 +32,7 @@
   ],
   "key": {
     "answer": "heavy-sum",
-    "why": "Four hundred mayors and 200 companies are no crowd. What takes time is the adding up of millions of small things into one number. The sums are known, and nobody minds if the last hour is missing. So they can be done before anybody asks.",
+    "why": "Four hundred mayors are no crowd, even if all of them come at eight. New measurements every minute do no harm, since the last hour may be missing. What takes time is the adding up of millions of small things into one number. The sums are known, so they can be done before anybody asks.",
     "runs": ["heavy-sum", "heavy-sum", "heavy-sum"],
     "sources": [
       {

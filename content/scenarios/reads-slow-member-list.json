@@ -15,7 +15,7 @@
       "id": "how-often-how-old",
       "text": "How often is the same list opened, and how old may it be?",
       "worth": 3,
-      "why": "A copy helps only if the same list is read again before it changes. And somebody has to say how late is too late."
+      "why": "A copy helps only if the same list is read again before it changes. And the club has to say how late is too late."
     },
     {
       "id": "how-many-clubs",
@@ -30,18 +30,18 @@
       "why": "That comes later. First we need to know if any cache would help."
     },
     {
-      "id": "page-colours",
-      "text": "Will the page look different afterwards?",
+      "id": "how-large-entry",
+      "text": "How large would one list be in the cache?",
       "worth": 0,
-      "why": "It won’t, and nobody has asked for that. It has nothing to do with the slowness."
+      "why": "That matters once you know that a cache would help. So far nobody does."
     }
   ],
   "key": {
-    "why": "The team has brought an answer, and nobody has said what the question is. A slow page has two very different causes: one heavy query, or too many light ones. The first good question tells them apart. The second one says if a copy could be used at all.",
+    "why": "The team has brought an answer, and not the question. A slow page has two very different causes: one heavy query, or too many light ones. The first good question tells them apart. The second one says if a copy could be used at all.",
     "runs": [
       ["alone-at-night", "how-often-how-old"],
-      ["alone-at-night", "how-often-how-old"],
-      ["how-often-how-old", "alone-at-night"]
+      ["how-often-how-old", "alone-at-night"],
+      ["alone-at-night", "how-often-how-old"]
     ],
     "sources": [
       {

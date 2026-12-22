@@ -3,30 +3,30 @@
   "card": "fork",
   "decision": 6,
   "domain": "stays",
-  "text": "On a site for holiday homes, every host has a page with all past guests. It is opened some hundred times a day. It takes eleven seconds, also at night when nobody else is there. The database goes through all twelve million bookings each time, to pick out the forty that belong to this host. Otherwise it has little to do. About four new bookings a minute are added.",
+  "text": "On a site for holiday homes, every host has a page with all past guests. It is opened some hundred times a day, and it takes eleven seconds. The database goes through all twelve million bookings each time, to pick out the forty that belong to this host. About four new bookings a minute are added. The team wants to prepare every host’s list each night.",
   "reasons": [
     {
       "id": "one-search",
-      "text": "One search does far too much work, however few people are there"
+      "text": "One search reads millions of rows, and needs only a few of them"
     },
     {
-      "id": "rarely-opened",
-      "text": "The page is opened so rarely that eleven seconds hurt nobody"
+      "id": "known-beforehand",
+      "text": "It is known today which lists can be asked for tomorrow, so they can be ready"
     },
     {
       "id": "same-list",
-      "text": "A host opens the same list again and again"
+      "text": "A host opens the same list again and again, so it can be kept"
     }
   ],
   "key": {
     "answer": "E",
-    "why": "One host alone, in the middle of the night, waits eleven seconds. So it isn’t the crowd, it is the search: twelve million rows read to find forty. An index by host leads straight to the forty. A kept copy would hardly ever be used, because each host has a list of their own and opens it now and then.",
-    "cost": "A little more work for each new booking. At four a minute, nobody will feel it.",
-    "whatFlips": "If the page stayed quick for one host but slowed down at busy hours, the number of reads would be the problem, and not the search.",
+    "why": "Twelve million rows are read to find forty. An index by host leads straight to the forty, and then the page is quick and up to date. Preparing the lists at night would make it quick too. But it would be done for every host, although only some hundred look, and each list would end last night. Prepared results are for answers that really need all the rows, like a sum.",
+    "cost": "A little more work for each new booking. At four a minute, no guest will feel it.",
+    "whatFlips": "If the page showed a sum over millions of bookings, an index would save little, and the team’s idea would be the right one.",
     "reason": "one-search",
     "decidedBy": [
-      "also at night when nobody else is there",
-      "goes through all twelve million bookings each time"
+      "goes through all twelve million bookings each time",
+      "to pick out the forty that belong to this host"
     ],
     "runs": ["E", "E", "E"],
     "sources": [

@@ -3,27 +3,27 @@
   "card": "fork",
   "decision": 1,
   "domain": "logistics",
-  "text": "A company stores goods for sixty shops. Trucks book their loading bay in its system, about 900 a day. For two years that number has risen by a quarter every three months. The system is nearly full on Monday mornings. The last time the team replaced it, that took eight months. The owner also likes to talk about warehouses in four more countries.",
+  "text": "A company stores goods for sixty shops. Trucks book their loading bay in its system, about 900 a day. For two years that number has risen by a quarter every three months. The system can take about 1,300. The last time the team replaced it, that took eight months. The two largest shops bring a third of the trucks. Their contracts end in spring, and nobody knows if they will stay.",
   "reasons": [
     {
-      "id": "measured-and-slow",
-      "text": "The growth has been measured for two years, and every new design takes most of a year"
+      "id": "growth-outweighs",
+      "text": "The growth soon makes up for the two shops, and a new design is slow to build"
     },
     {
-      "id": "countries-coming",
-      "text": "Four more countries are coming, and nobody wants to do this twice"
+      "id": "two-may-leave",
+      "text": "A third of the trucks may be gone in spring, so nobody can say yet what to build for"
     },
     {
-      "id": "enough-for-now",
-      "text": "It is full only on Mondays, so the next design can wait until it hurts more"
+      "id": "sixty-are-known",
+      "text": "All sixty shops are known, so the largest size they can ever need can be worked out"
     }
   ],
   "key": {
     "answer": "B",
-    "why": "The curve is clear: a quarter more every three months is about two and a half times as much in a year. A design for 900 trucks would be full before the next one is ready. Ten times today lasts for about two and a half years, long enough to build the one after it. The four countries have no dates, so they are a wish and not a load.",
-    "cost": "Some of the new room stands empty for a year or more, and one day the system must be replaced all the same.",
-    "whatFlips": "Signed leases for the four countries, or a system that could be replaced in two weeks.",
-    "reason": "measured-and-slow",
+    "why": "If the two shops stay, the system is full in five months. If they leave, a third of the trucks is gone, but at a quarter more every three months it is back after half a year, and the system is full in about ten. So their answer changes when it is full, not whether. A new design takes eight months, which is too long to wait and see. Ten times today lasts for two and a half years or more.",
+    "cost": "If the two shops leave, much of the new room stands empty for a year longer. And one day the system must be replaced all the same.",
+    "whatFlips": "If the two shops brought nearly all of the trucks, or a new design took two weeks, their answer in spring would be worth waiting for.",
+    "reason": "growth-outweighs",
     "decidedBy": [
       "For two years that number has risen by a quarter every three months",
       "that took eight months"

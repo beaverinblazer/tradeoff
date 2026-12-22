@@ -30,10 +30,10 @@
       "why": "Any of them can run a small or a large site. This can wait."
     },
     {
-      "id": "phones-too",
-      "text": "Must it also look good on phones?",
+      "id": "several-machines",
+      "text": "Can it run on several machines from the start?",
       "worth": 0,
-      "why": "It surely must, but that changes the pages and not the size of the system."
+      "why": "That is already an answer. How much it has to answer for, nobody has said yet."
     }
   ],
   "key": {

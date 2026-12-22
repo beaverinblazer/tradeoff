@@ -10,17 +10,17 @@
       "text": "Three small releases would have shown at once which change it was"
     },
     {
-      "id": "too-small",
-      "text": "A larger release would have been tested better"
+      "id": "take-it-back",
+      "text": "Taking the whole release back would show which change it was"
     },
     {
       "id": "must-be-storage",
-      "text": "It must be the storage, so the other two need no look"
+      "text": "It must be the storage, so the other two changes need no closer look"
     }
   ],
   "key": {
     "answer": "one-at-a-time",
-    "why": "You can suspect the storage, and you may be right. But with three changes in one release you have to prove it first. Small releases are easier to understand, because only one thing is new.",
+    "why": "You can suspect the storage, and you may be right. But with three changes in one release you have to prove it first. Taking all of it back would end the trouble, and you would still not know. Small releases are easier to understand, because only one thing is new.",
     "runs": ["one-at-a-time", "one-at-a-time", "one-at-a-time"],
     "sources": [
       {

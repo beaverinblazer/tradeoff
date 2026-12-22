@@ -3,31 +3,28 @@
   "card": "fork",
   "decision": 73,
   "domain": "stays",
-  "text": "Under each holiday home, a site wants two lines that say what guests liked and what they didn’t. All reviews of one home fit on three pages. There are 40,000 homes, and each gets new lines once a month. If a line isn’t quite right, the host reports it, and somebody corrects it. One draft has a program that writes the lines, judges them, looks for more facts on the web and begins again until it is content.",
+  "text": "Under each holiday home, a site wants two lines that say what guests liked and what they didn’t. A home has about sixty short reviews. There are 40,000 homes, and each gets new lines once a month. In a test, a version that writes the lines in one go got 2 homes in 100 wrong. A clerk corrects one in a minute. A version that also judges its lines and writes them again got 1 in 100 wrong, for four times the money: €3,200 a month and not €800.",
   "reasons": [
     {
-      "id": "all-on-the-pages",
-      "text": "All that is needed is on three pages, and a line that isn’t quite right does little harm"
+      "id": "small-gain",
+      "text": "The dearer version saves less than a day of corrections a month"
     },
     {
-      "id": "better-each-round",
-      "text": "A text gets better each time it is judged and written again"
+      "id": "half-the-mistakes",
+      "text": "It makes half as many mistakes, and guests must be able to believe the lines"
     },
     {
-      "id": "forty-thousand",
-      "text": "With 40,000 homes, every stage must be checked by code"
+      "id": "too-many-homes",
+      "text": "With 40,000 homes, no clerk can correct all the mistakes, so there must be none"
     }
   ],
   "key": {
     "answer": "A",
-    "why": "Three pages go in, two lines come out. There is nothing to look up, and what comes out is easy to judge. More rounds would make each of the 40,000 homes dearer and slower, for lines that somebody corrects if they are wrong. Try the simple way first. If too many hosts complain, you have a reason to add something.",
-    "cost": "Now and then a line misses the point, and nobody notices until the host does.",
-    "whatFlips": "If the lines had to be checked against the host’s contract before they were shown, a second stage would be worth it.",
-    "reason": "all-on-the-pages",
-    "decidedBy": [
-      "All reviews of one home fit on three pages",
-      "the host reports it, and somebody corrects it"
-    ],
+    "why": "Of 40,000 homes, 800 get wrong lines each month. At a minute each, that is about thirteen hours of work. The other version leaves 400, so it saves less than seven hours and costs €2,400 more. All that is needed is in the sixty reviews, so there is nothing to look up. To judge and write again is worth it where a mistake is dear. Here it is a small embarrassment.",
+    "cost": "Some 800 homes a month carry a wrong line until it is corrected.",
+    "whatFlips": "If one wrong line could lead to a lawsuit, €2,400 for 400 fewer of them would be cheap.",
+    "reason": "small-gain",
+    "decidedBy": ["A clerk corrects one in a minute", "€3,200 a month and not €800"],
     "runs": ["A", "A", "A"],
     "sources": [
       {

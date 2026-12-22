@@ -17,21 +17,21 @@
         "text": "The daily backups had been failing for some time, and nobody had the job of testing them"
       },
       {
+        "id": "good-but-slow",
+        "text": "The backups were good, but bringing them back took 18 hours"
+      },
+      {
         "id": "copied-everywhere",
-        "text": "The deletion was passed on to the daily backups at once"
+        "text": "The second database repeated the deletion, and the backups were made from it"
       },
       {
-        "id": "taken-by-attackers",
-        "text": "Attackers had deleted the backups a few days earlier"
-      },
-      {
-        "id": "too-old",
-        "text": "Backups were made only once a month, and the last one was four weeks old"
+        "id": "same-server",
+        "text": "The daily backups lay on the same server, and were deleted with the files"
       }
     ],
     "key": {
       "answer": "nobody-tested",
-      "why": "The daily backup used a version of a program that didn’t match the database, so it had been stopping with an error. The emails that should have said so were rejected. The second database had just been emptied, because it had fallen behind. What saved the company was a snapshot that somebody had made by hand about six hours earlier, for another purpose. The people’s code was safe; comments, issues and new accounts from those hours were not. Each kind of backup looked fine on its own. What was missing was a person whose job it was to try them out."
+      "why": "The daily backup used a version of a program that didn’t match the database, so it had been stopping with an error. The emails that should have said so were rejected. So there was no good daily backup to bring back, neither quickly nor slowly. The second database had just been emptied, because it had fallen behind. What saved the company was a snapshot that somebody had made by hand about six hours earlier, for another purpose. The users’ code was safe; comments, issues and new accounts from those hours were not. Each kind of backup looked fine on its own. What was missing was a person whose job it was to try them out."
     },
     "postmortem": "gitlab-2017"
   },

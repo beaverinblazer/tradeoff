@@ -104,10 +104,34 @@ page, the ladder, the cards, and last the episodes with their diagram. Then go t
 before speaking, and Marek, who says what others think. Neither has a pronoun or a title anywhere. The
 learner is "you", and leads the reviews.
 
+**Ten rules, from the review of the sample**
+
+1. Every fork has one fact that speaks for a wrong option and is still true at the end. If all facts point
+   the same way, it is not a scenario.
+2. Tell what happens, not what it means: "whoever buys is told at that moment", not "half a minute late
+   does no harm". The learner draws the conclusion.
+3. In at least two cards of a decision a number does the ruling out, so that it has to be worked out.
+4. For each decision: three quick cards, five that need a look, two that make you stop. Note which is which.
+   Three blind runs that agree show a clear key, not a good card.
+5. The right choice is the longest one about as often as chance would have it: a third, and never more than
+   two in five. Count it over reasons, notes, prices and compare cards. Never the longest is a sign as well.
+6. A wrong choice is something a colleague has really said. No jokes among choices or questions. In a compare
+   card, wrong choices are true of one of the two cases.
+7. At most one shift in three is `much-less`.
+8. No twins. Put a decision's cards, its episode and its week-0 test side by side, and write down the one
+   fact that decides each. If two are the same, change one, and never the test.
+9. Work time limits through from end to end: the time to make it, plus the time it is kept, plus the time
+   until the next look. The same for growth: is the next design ready before this one is full?
+10. In a card about what an agent may do, name the act itself. Otherwise "suggest" and "ask first" become the
+    same thing.
+
+And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is better.
+
 **The blind runs.** Give each run the text of the card as the learner sees it, with choices and reasons
 shuffled and numbered, since their ids can name the answer. Mix about twenty items of different decisions
-on a sheet, and never two cards of one note. Ask also for the second-best answer and why: that shows
-weak cards even where all three agree. An item is contested only if the runs differ.
+on a sheet, and never two cards of one note. Ask also for the second-best answer and why, and
+how much weighing it took (1 to 3) and between which two: that shows weak and easy cards even where all
+three agree. An item is contested only if the runs differ.
 
 ## Checking a diagram
 

@@ -10,8 +10,8 @@
       "text": "Three lines were missing: what was decided, what was turned down, and why"
     },
     {
-      "id": "longer-review",
-      "text": "The review was too short to settle such a question"
+      "id": "fresh-eyes",
+      "text": "It is time to decide again, now that a new colleague looks at it with fresh eyes"
     },
     {
       "id": "bad-decision",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "write-three-lines",
-    "why": "Good decisions are forgotten as quickly as bad ones. Three lines would have saved the second hour, and they would also say when to think again: if the reason is gone, so is the decision.",
+    "why": "Good decisions are forgotten as quickly as bad ones. Fresh eyes are welcome, but they should start from the old reason and not from nothing. Three lines would have saved the second hour, and they would also say when to think again: if the reason is gone, so is the decision.",
     "runs": ["write-three-lines", "write-three-lines", "write-three-lines"],
     "sources": [
       {

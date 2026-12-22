@@ -21,7 +21,7 @@
   "key": {
     "answer": "B",
     "why": "One proposal in a hundred is wrong, so seven buyers a day get a seat they didn’t want, and can swap back. The dear mistakes can’t happen at all, because the booking system turns them down. That it was good for two months is nice to know. But the trust rests on the booking system, not on the good record.",
-    "cost": "About seven annoyed buyers a day, whom nobody noticed beforehand.",
+    "cost": "About seven annoyed buyers a day, whom the staff didn’t see beforehand.",
     "whatFlips": "If the booking system accepted any seat at any price, the program would have to go on proposing.",
     "reason": "small-and-refused",
     "decidedBy": ["it can be swapped back", "It turns down seats that are dearer"],

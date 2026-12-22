@@ -57,14 +57,6 @@
       "column": 2,
       "row": 0,
       "from": 3
-    },
-    {
-      "id": "deliveries",
-      "label": "Table of deliveries",
-      "kind": "store",
-      "column": 1,
-      "row": 4,
-      "from": 4
     }
   ],
   "arrows": [
@@ -72,7 +64,6 @@
       "id": "orders",
       "start": "phones",
       "end": "balancer",
-      "label": "orders",
       "kind": "waits",
       "from": 1
     },
@@ -124,13 +115,14 @@
       "end": "balancer",
       "label": "list",
       "kind": "waits",
-      "from": 3
+      "from": 3,
+      "until": 3
     },
     {
-      "id": "average-time",
-      "start": "database",
-      "end": "deliveries",
-      "label": "adds up the times",
+      "id": "list-and-times",
+      "start": "city-page",
+      "end": "balancer",
+      "label": "list, times",
       "kind": "waits",
       "from": 4
     }

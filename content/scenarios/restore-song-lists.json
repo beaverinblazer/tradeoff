@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 45,
   "domain": "community",
-  "text": "Nine hundred choirs keep their song lists in a small app: what they rehearse, and for which concert. Most of them change something once a week. Last spring a faulty version of the app emptied the table on a Tuesday afternoon, and there was no backup at all. “Type in this week’s changes again? That’s ten minutes,” wrote one choir. “But all of it, from the papers in our cupboard? That took us every Sunday for a month.” Two people look after the app in their evenings.",
+  "text": "Nine hundred choirs keep their song lists in a small app: what they rehearse, and for which concert. Most of them change something once a week. Last spring a faulty version of the app emptied the table on a Tuesday afternoon, and there was no backup at all. “All of it again, from the papers in our cupboard?” wrote one choir. “That took us every Sunday for a month.” Two people look after the app in their evenings, on a small rented server.",
   "reasons": [
     {
       "id": "typed-again",
@@ -20,12 +20,28 @@
   ],
   "key": {
     "answer": "A",
-    "why": "Nobody should have to type every Sunday for a month again, but a lost day is no drama. The choir said so itself: ten minutes. For that, one copy a night is enough, and two people can look after it in their evenings. Even if everything went at once, copy and all, the papers are still in the cupboard. To cover every minute would mean more to run and to watch, and it would save almost nobody anything.",
+    "why": "Nobody should have to type every Sunday for a month again. But most choirs change something once a week, so on any one day only one in seven would lose anything, and not much. One copy a night is enough for that, and two people can look after it in their evenings. Covering every minute would mean more to run and to watch, and it would save the choirs some typing. If everything went at once, copy and all, the papers are still in the cupboard.",
     "cost": "After an accident, some choirs type in what they changed that day.",
     "whatFlips": "If the app also took payments for concert tickets, a lost day couldn’t be typed in again.",
     "reason": "typed-again",
-    "decidedBy": ["That’s ten minutes", "Most of them change something once a week"],
-    "runs": ["A", "A", "A"],
+    "decidedBy": [
+      "Most of them change something once a week",
+      "Two people look after the app in their evenings"
+    ],
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "A lost day hurts no choir, but losing everything once more would. The server is small and rented, and two people work on it when they are tired. If the nightly copy lies on the same server, one wrong evening takes both. A second copy somewhere else costs a few euros a month.",
+        "cost": "One more thing to set up and to test, for two people who have only their evenings.",
+        "whatFlips": "If the nightly copy already lay with another company, one more would add little.",
+        "reason": "two-in-the-evening",
+        "decidedBy": ["on a small rented server", "took us every Sunday for a month"]
+      }
+    ],
+    "runs": ["A", "C", "A"],
+    "contested": {
+      "why": "All agree that one copy a night is often enough. They split over the rare case in which the copy goes too. Some say the papers in the cupboard are the last way back. Others say that a month of Sundays for 900 choirs is worth one more cheap copy."
+    },
     "sources": [
       {
         "source": "postgres-continuous-archiving",

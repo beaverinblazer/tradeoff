@@ -27,7 +27,7 @@ The company opens next month with 30 restaurants and hopes for 100 orders a day.
 
 ### 1.3 Sixteen times the first month
 
-A year later there are 1,600 orders a day, sixteen times as many as at the start, and the growth has been steady. The last redesign took one weekend. The next one, says the team, would take half a year.
+A year later there are 1,600 orders a day, sixteen times as many as at the start, and the growth has been steady. The last redesign took one weekend. The next one, says the team, would take three months.
 
 - **Ladder:** 1, steps 3–5
 - **Exercise (fork):** How much room should the new design for taking orders have: for today, for about ten times today, or for every country we may ever open in? *Answer:* about ten times. *Reason:* the growth is measured, and doing it again is slow.

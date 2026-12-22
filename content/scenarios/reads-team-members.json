@@ -20,9 +20,9 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The questions repeat, so a kept answer helps. But one that is a minute old would show children’s photos to somebody who has just been taken out. Since all joining and leaving goes through one program, it can write each change into the copy as well. Then the next question is answered correctly, and in time.",
-    "cost": "Each change is written twice, also for teams that nobody looks at. And if the second write fails, somebody must notice at once.",
-    "whatFlips": "If clubs could change their teams in other programs too, the copy would miss changes, and nobody would know.",
+    "why": "The questions repeat, so a kept answer helps. But one that is a minute old would show children’s photos to a grown-up who has just been taken out. Since all joining and leaving goes through one program, it can write each change into the copy as well. Then the next question is answered correctly, and in time.",
+    "cost": "Each change is written twice, also for teams that nobody looks at. And if the second write fails, an alarm must go off at once.",
+    "whatFlips": "If clubs could change their teams in other programs too, the copy would miss changes without a sign.",
     "reason": "next-one-is-right",
     "decidedBy": [
       "the next question must already get a no",

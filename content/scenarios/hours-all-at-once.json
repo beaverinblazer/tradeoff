@@ -7,20 +7,20 @@
   "choices": [
     {
       "id": "small-parts",
-      "text": "With a list after every hundred, a hundred letters would be lost and not 26,000"
+      "text": "With a list after every hundred letters, only the last hundred would be lost"
     },
     {
       "id": "faster-machine",
       "text": "With a faster machine it would have finished before it stopped"
     },
     {
-      "id": "try-tonight",
-      "text": "It should try again tonight, when less is going on"
+      "id": "write-it-now",
+      "text": "Only the list is missing, so the agent can write it now from what it remembers"
     }
   ],
   "key": {
     "answer": "small-parts",
-    "why": "Five hours of work are gone, because nothing had been written down. In small parts, the same stop would have cost a minute. The question is not if a long run will be interrupted, but how much is lost when it is.",
+    "why": "Five hours of work are gone, because nothing had been written down. What the agent remembers after a stop is nothing, or not to be trusted. In small parts, the same stop would have cost a minute. The question is not if a long run will be interrupted, but how much is lost when it is.",
     "runs": ["small-parts", "small-parts", "small-parts"],
     "sources": [
       {

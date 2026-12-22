@@ -10,17 +10,17 @@
       "text": "It succeeds about every second time, and one try couldn’t show that"
     },
     {
-      "id": "bad-day",
-      "text": "It had a bad day, and the first result counts"
+      "id": "first-one-counts",
+      "text": "The first try shows what it can do, and the second day was simply a bad one"
     },
     {
-      "id": "it-forgets",
-      "text": "It has forgotten in the night what it knew the day before"
+      "id": "half-of-all",
+      "text": "It is right in half of all cases, these and others"
     }
   ],
   "key": {
     "answer": "half-the-time",
-    "why": "The same task can end differently each time. One success shows that it is possible, not that it is reliable. How often is often enough depends on who looks at the result afterwards.",
+    "why": "The same task can end differently each time. One success shows that it is possible, not that it is reliable. And ten tries at one case say nothing about the others. How often is often enough depends on who looks at the result afterwards.",
     "runs": ["half-the-time", "half-the-time", "half-the-time"],
     "sources": [
       {

@@ -13,20 +13,20 @@
   ],
   "key": {
     "answer": "B",
-    "why": "A stop can be taken back, and a missing one can’t. A minute for each case, with 97% agreement, is hardly a check. So let the program stop payouts itself, but for one day at most and only up to a sum that the payout system knows. The two people get their time back, and spend it on the large shops and on those that complain.",
-    "cost": "Some honest shops wait a day for their money, and nobody saw it coming.",
+    "why": "A stop can be taken back, and a missing one can’t. A minute for each case, with 97% agreement, is hardly a check. So let the program stop payouts at once, up to a sum that the payout system knows. The two people look afterwards, at the large shops and at those that complain first, and let go what was wrong.",
+    "cost": "Some honest shops wait for their money until one of the two has looked, and nobody saw it coming.",
     "whatFlips": "If a stopped payout couldn’t be let go before the end of the month, each stop would need a person.",
     "accepted": [
       {
         "answer": "C",
-        "why": "Stopping a shop’s money can ruin it, and thirty shops have left. 97% agreement still means that people caught 24 mistakes a day. If each case gets a little more time, they will catch more. For something that hits people so hard, somebody should have looked.",
+        "why": "Stopping a shop’s money can ruin it, and thirty shops have left. 97% agreement still means that people caught 24 mistakes a day. If each case gets a little more time, they will catch more. For something that hits people so hard, a person should have looked.",
         "cost": "More people, and some cheats who are quicker than the hour.",
         "whatFlips": "If the records showed that the two people agree without opening the case, their yes would be worth nothing."
       }
     ],
     "runs": ["B", "C", "B"],
     "contested": {
-      "why": "Is one minute a check or a habit? 24 corrections a day say that somebody is reading. 800 cases say that nobody can read them well. Experts also weigh a ruined honest shop against a lost €20,000 differently."
+      "why": "Is one minute a check or a habit? 24 corrections a day say that the two do read. 800 cases say that they can’t read them well. Experts also weigh a ruined honest shop against a lost €20,000 differently."
     },
     "sources": [
       {

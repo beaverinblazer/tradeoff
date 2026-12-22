@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 1,
   "domain": "public",
-  "text": "An agency tests an online form for help with heating bills. So far 9,000 households use it, and the site has never been even a tenth full. The number grows slowly. A new law says that from 1 March every household that wants the help must use the form: about 1.4 million of them. In other years, half of the paper forms came in the last three days.",
+  "text": "An agency tests an online form for help with heating bills. So far 9,000 households use it, and the site has never been even a tenth full. The number grows slowly. A new law says that from 1 March every household that wants the help must use the form: about 1.4 million of them. Two parties want to put the law off by a year. They have no majority. In other years, half of the paper forms came in the last three days.",
   "reasons": [
     {
       "id": "number-and-day",
@@ -14,13 +14,13 @@
       "text": "The test grows slowly, so there is time to watch and react"
     },
     {
-      "id": "long-redesign",
-      "text": "Agencies change their systems slowly, so some spare room is wise"
+      "id": "may-be-put-off",
+      "text": "The law may still be put off, so building for 1.4 million now would be a bet"
     }
   ],
   "key": {
     "answer": "C",
-    "why": "The law gives the load a size and a date: 1.4 million households from 1 March, about 150 times as many as in the test. The slow growth of the test says nothing about that day. Room for ten times would be used up in the first hours.",
+    "why": "The law gives the load a size and a date: 1.4 million households from 1 March, about 150 times as many as in the test. The slow growth of the test says nothing about that day. And two parties without a majority are a hope, not a new date. Room for ten times would be used up in the first hours.",
     "cost": "Months of work and machines before the first of the new forms comes in, and little room for other wishes until March.",
     "whatFlips": "If the paper form stayed allowed for some years, people would move over slowly, and room for about ten times would do.",
     "reason": "number-and-day",

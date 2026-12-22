@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 75,
   "domain": "clinics",
-  "text": "A program reads blood tests and works out how much of a blood thinner each patient should take. In a trial it was right as often as the doctors. Too much of the medicine can do harm within hours. The right amount also depends on things that stand in no table: a fall last week, a new herbal tea. Every evening 400 results come in, and two doctors are on duty. The patients come in the next days anyway, and see a doctor then.",
+  "text": "A program reads blood tests and works out how much of a blood thinner each patient should take from now on. It could write the new amount straight into the patients’ app the same evening. In a trial it was right as often as the doctors. Too much of the medicine can make somebody bleed, and the right amount also depends on things that stand in no table: a fall last week, a new herbal tea. Every evening 400 results come in, and two doctors are on duty. Dangerous results already reach them by phone. All other patients see their own doctor within two days.",
   "reasons": [
     {
       "id": "nothing-holds-it",
@@ -11,7 +11,7 @@
     },
     {
       "id": "two-can-look",
-      "text": "Two doctors are there each evening and can look at every one"
+      "text": "Two doctors are there each evening and can look at every amount before it goes out"
     },
     {
       "id": "small-changes",
@@ -20,14 +20,14 @@
   ],
   "key": {
     "answer": "A",
-    "why": "Harm from a wrong dose can’t be undone. A maximum doesn’t know about the fall last week. And two doctors with 400 cases have a minute and a half for each, so they would soon say yes without looking. So let the program put its suggestion next to the result. The doctor sees it with the patient in the room, and decides there.",
-    "cost": "Patients wait a day or more for the new dose, and the doctors have as much to do as before.",
+    "why": "Harm from a wrong dose can’t be undone. A maximum doesn’t know about the fall last week. And two doctors with 400 cases an evening would soon say yes without looking. So let the program put its suggestion next to the result. The patient’s own doctor sees it with the patient in the room, and decides there.",
+    "cost": "Patients wait up to two days for the new dose, and the doctors have as much to do as before.",
     "whatFlips": "If only five results an evening needed a new dose, a doctor could look at each one with care.",
     "reason": "nothing-holds-it",
     "decidedBy": [
-      "do harm within hours",
-      "depends on things that stand in no table",
-      "400 results come in, and two doctors are on duty"
+      "things that stand in no table",
+      "400 results come in, and two doctors are on duty",
+      "see their own doctor within two days"
     ],
     "runs": ["A", "A", "A"],
     "sources": [

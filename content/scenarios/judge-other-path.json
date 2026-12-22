@@ -11,7 +11,7 @@
     },
     {
       "id": "model-is-worse",
-      "text": "The new model is worse, because it leaves steps out"
+      "text": "The new model is less reliable, because it leaves out steps that were agreed on"
     },
     {
       "id": "add-the-steps",

@@ -22,7 +22,7 @@
     "answer": "B",
     "why": "The letters differ, but what happens with them doesn’t: pick out, compare, pass on. A model is good at the first part, reading three pages of free text. The rest is ordinary code. And for each of the twenty letters, the clinics can show the inspector what was compared, and when.",
     "cost": "If a letter brings something nobody thought of, it ends up with a person or needs new code.",
-    "whatFlips": "If each letter meant a search through other systems, with a different way each time, nobody could write the steps down.",
+    "whatFlips": "If each letter meant a search through other systems, with a different way each time, there would be no steps to write down.",
     "reason": "inspector-sees",
     "decidedBy": [
       "picks out the new medicines, compares them with the patient’s record",

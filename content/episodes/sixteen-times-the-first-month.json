@@ -3,7 +3,7 @@
   "unit": 1,
   "place": 3,
   "title": "Sixteen times the first month",
-  "story": "A year has passed. There are 300 restaurants now and 1,600 orders a day, sixteen times as many as in the first month. The line on the chart climbs week after week, with no jumps.\n\nThe part that takes orders was last redesigned in spring, in one weekend, with a lot of pizza. Since then it has learned discounts, opening hours and tips. “Next time it won’t be a weekend,” says Marek. “Next time it will be half a year.” And at lunch the machine is getting warm.",
+  "story": "A year has passed. There are 300 restaurants now and 1,600 orders a day, sixteen times as many as in the first month. The line on the chart climbs week after week, with no jumps.\n\nThe part that takes orders was last redesigned in spring, in one weekend, with a lot of pizza. Since then it has learned discounts, opening hours and tips. “Next time it won’t be a weekend,” says Marek. “Next time it will be three months.” And at lunch the machine is getting warm.",
   "diagram": {
     "id": "the-first-server",
     "step": 3
@@ -42,7 +42,7 @@
     "key": {
       "answer": "ten-times",
       "reason": "measured-and-slow",
-      "why": "The growth is no hope any more. It has been on the chart for a year. A design for today would be full before the next one is ready. Even at this year’s speed, ten times lasts for about ten months, longer than the half year that the next design takes. And every country we may ever open in? Nobody knows which, or when. What is right for a hundred times as many orders is seldom right for today’s.",
+      "why": "The growth is no hope any more. It has been on the chart for a year. A design for today would be full before the next one is ready. Even at this year’s speed, ten times today lasts for about ten months. Three of them go into building it, and the other seven are enough to build the one after. And every country we may ever open in? Nobody knows which, or when. What is right for a hundred times as many orders is seldom right for today’s.",
       "runs": ["ten-times", "ten-times", "ten-times"]
     }
   },

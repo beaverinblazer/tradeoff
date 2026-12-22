@@ -13,11 +13,11 @@
     "question": "Tap the part that should have said no, whatever the helper believed.",
     "key": {
       "answer": "payment-system",
-      "why": "The helper was told to be careful, and it was polite and careful and wrong. Something that reads letters from strangers can always be talked into something. So the no must come from a part that can’t be talked to. The payment system took any sum from the helper. If it refuses everything above €20, the worst cold soup costs €20, whatever the letter says. Better instructions would help a little, on most nights.",
+      "why": "The helper was told to be careful, and it was polite and careful and wrong. Something that reads letters from strangers can always be talked into something. So the no must come from a part that can’t be talked to. The payment system took any sum from the helper. If it refuses everything above €20, the worst cold soup costs €20, whatever the letter says. And if it also refuses the hundred-and-first refund of a night, the worst night has a price too. Better instructions would help a little, on most nights.",
       "accepted": [
         {
           "answer": "helper-pays",
-          "why": "This is the new arrow, and without it nothing would have happened. To take it away is one way out: then people pay again. But if the helper is to give refunds at all, the limit belongs at the other end of the arrow, in the system that pays."
+          "why": "The refund is new on this arrow, and without it nothing would have happened. To take it off again is one way out: then people pay. But if the helper is to give refunds at all, the limit belongs at the other end of the arrow, in the system that pays."
         }
       ],
       "runs": ["payment-system", "payment-system", "payment-system"]

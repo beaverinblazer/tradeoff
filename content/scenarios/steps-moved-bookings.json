@@ -20,8 +20,8 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The freedom to choose was needed as long as nobody knew the way. The 4,000 records now show it: five things, one after the other. Code can do them in that order, and use a model to read the message and to write back. That is quicker and cheaper, and no booking is looked for three times.",
-    "cost": "If guests begin to ask for something else, somebody has to write code for it.",
+    "why": "The freedom to choose was needed as long as the way was unknown. The 4,000 records now show it: five things, one after the other. Code can do them in that order, and use a model to read the message and to write back. That is quicker and cheaper, and no booking is looked for three times.",
+    "cost": "If guests begin to ask for something else, a programmer has to write code for it.",
     "whatFlips": "If the records showed forty different ways, there would be nothing to write down.",
     "reason": "same-every-time",
     "decidedBy": [

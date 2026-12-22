@@ -14,13 +14,13 @@
       "text": "A part that is not used does no harm, so they can stay"
     },
     {
-      "id": "small-is-simple",
-      "text": "Nine parts are the simpler design, since each of them is smaller"
+      "id": "cheaper-now",
+      "text": "They cost less to build now than later, so they can stay"
     }
   ],
   "key": {
     "answer": "leave-them-out",
-    "why": "Each part has to be updated, watched and explained, also when it does nothing. If the day comes, the part can be added then, and by that time you will know what it must do.",
+    "why": "Each part has to be updated, watched and explained, also when it does nothing. That costs more over the years than building it later. If the day comes, the part can be added then, and by that time you will know what it must do.",
     "runs": ["leave-them-out", "leave-them-out", "leave-them-out"],
     "sources": [
       {

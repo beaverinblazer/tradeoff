@@ -5,11 +5,11 @@
   "domain": "events",
   "text": "A small ticket seller handles school concerts and amateur theatre: about 300 tickets on a good evening. The system is one server and one database. On the wall hangs a note: “Carries 20 orders a minute.”",
   "option": "A",
-  "newFact": "The city’s football club has signed for three years. Its first match goes on sale on 3 May, and its 18,000 seats usually go within an hour.",
+  "newFact": "The city’s football club has signed for three years. The big matches stay with its old seller. This one gets the youth team: about 900 orders, all on the morning when the sale opens.",
   "key": {
-    "answer": "much-less",
-    "why": "Eighteen thousand seats in an hour are up to 300 orders a minute, and the note on the wall says 20. The load is signed and has a date, so it is no guess any more. This is what turns the choice around completely: not that the seller hopes to grow, but that it knows by how much and when.",
-    "runs": ["much-less", "much-less", "much-less"],
+    "answer": "less",
+    "why": "The name of the club sounds like a full stadium. But 900 orders at 20 a minute are 45 minutes at the limit, on one morning a year that is known long before. That is a worse fit than on a quiet evening of school theatre, and parents will have to wait. It is still no reason to build for a crowd that goes to another seller.",
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "sre-launches",

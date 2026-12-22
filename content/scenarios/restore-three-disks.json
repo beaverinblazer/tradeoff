@@ -3,7 +3,7 @@
   "card": "shift",
   "decision": 45,
   "domain": "platform",
-  "text": "A team keeps all the code of its company. Every change can be brought back, and once a day a copy goes to an account that needs two people to open. It was made after an administrator’s password had been stolen.",
+  "text": "A team looks after the code of a bank. Every change can be brought back, and once a day a copy goes to an account that needs two people to open. It was made after an administrator’s password had been stolen.",
   "option": "C",
   "newFact": "The provider writes that from now on it keeps every disk on three machines, at no extra cost.",
   "key": {

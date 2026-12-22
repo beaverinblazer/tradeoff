@@ -42,7 +42,7 @@
     "key": {
       "answer": "what-for",
       "reason": "others-depend",
-      "why": "One server may be plenty for a hundred orders a day, and far too little for a hundred thousand. Until you know what may never go wrong and for how many orders, you can’t say if one server is a mistake. Here the answer was: no paid order may ever get lost, and a hundred orders a day would make everybody happy. Suddenly three boxes look quite good. The other two questions are good ones too, but they come second.",
+      "why": "One server may be plenty for a hundred orders a day, and far too little for a hundred thousand. Until you know what may never go wrong and for how many orders, you can’t say if one server is a mistake. Here the answer was: no paid order may ever get lost, and a hundred orders a day would make everybody happy. Once you have also asked about a backup, three boxes suddenly look quite good. The other two questions are good ones too, but they come second.",
       "runs": ["what-for", "what-for", "what-for"]
     }
   },

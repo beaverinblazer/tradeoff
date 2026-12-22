@@ -18,21 +18,21 @@
       "text": "How much comes, and on which day, is known long before"
     },
     {
-      "id": "money-lost",
-      "text": "A failure would be costly, so nothing else counts"
+      "id": "all-in-a-morning",
+      "text": "Everybody wants to be first, so all of it comes within a few hours"
+    },
+    {
+      "id": "work-is-lost",
+      "text": "Whoever doesn’t get through loses their income until it is put right"
     },
     {
       "id": "slow-climb",
-      "text": "The load climbs slowly enough to follow it"
-    },
-    {
-      "id": "cheap-to-redo",
-      "text": "A mistake can be put right cheaply the week after"
+      "text": "The load climbs slowly enough to add room step by step"
     }
   ],
   "key": {
     "answer": "known-before",
-    "why": "Seats and taxis have little in common, but both loads can be read from a calendar. That is the case where you build for the whole size from the start. The cost of a failure matters too, but by itself it doesn’t tell you how much to build.",
+    "why": "Seats and taxis have little in common, but both loads can be read from a calendar. That is the case where you build for the whole size from the start. The rush in one morning belongs only to the seats, and the lost income only to the taxis.",
     "runs": ["known-before", "known-before", "known-before"],
     "sources": [
       {

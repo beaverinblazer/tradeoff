@@ -3,7 +3,7 @@
   "unit": 18,
   "place": 2,
   "title": "Nine messages and two payments",
-  "story": "Most complaints now take a minute. Then there are the others. On Marek’s screen is one about three orders, two payments and nine messages, half of them in Portuguese and half in Estonian. The customer paid twice, or perhaps not at all.\n\nLast week the answer to such a case was in a courier’s report. The week before, in a payment from March. “Each time I think I know where to look,” says Marek, “and each time it’s somewhere else.” But once it is found, everybody can see that it is right.",
+  "story": "Most complaints now take a minute. Then there are the others. On Marek’s screen is one about three orders, two payments and nine messages, half of them in Portuguese and half in Estonian. The customer paid twice, or perhaps not at all.\n\nLast week the answer to such a case was in a courier’s report. The week before, in a payment from March. “I’m making a list of places to look,” says Marek. “I’ve just begun the third page.” When the answer is found, one look at the right message or payment is enough, and the customer writes back: “Ah. Yes.”",
   "diagram": {
     "id": "hands-of-its-own",
     "step": 2
@@ -42,7 +42,7 @@
     "key": {
       "answer": "own-steps",
       "reason": "different-and-checkable",
-      "why": "Marek has tried to say where to look, and each time it was somewhere else. So nobody can write these steps down, and that is exactly what a model that chooses for itself is for. The second half is as important: once the answer is found, a person can see in a minute that it is right. If nobody could check it, being hard would be a reason for more care, not for more freedom.",
+      "why": "Marek’s list of places is on its third page, and the next case will be about a place that isn’t on it yet. So nobody can write these steps down, and that is exactly what a model that chooses for itself is for. The second half is as important: once the answer is found, a person can see in a minute that it is right. If nobody could check it, being hard would be a reason for more care, not for more freedom.",
       "runs": ["own-steps", "own-steps", "own-steps"]
     }
   },

@@ -24,10 +24,10 @@
       "why": "It says if the work is worth it, but not how much freedom is safe."
     },
     {
-      "id": "how-many-a-day",
-      "text": "Are there really 120 a day?",
+      "id": "best-in-trial",
+      "text": "Which model read the bills best in the trial?",
       "worth": 0,
-      "why": "You have been told so already, and at 100 or 140 the answer would be the same."
+      "why": "The best one will also be wrong one day. The question is what happens then."
     },
     {
       "id": "read-scans",
@@ -41,7 +41,7 @@
     "runs": [
       ["take-it-back", "who-says-no"],
       ["who-says-no", "take-it-back"],
-      ["who-says-no", "take-it-back"]
+      ["take-it-back", "who-says-no"]
     ],
     "sources": [
       {

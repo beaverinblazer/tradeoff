@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "way-and-bill",
-    "why": "Odd programs are its strength, the tests show if the result is right, and it can work at night. What nobody can say any more is what program 412 will need: three minutes or four hours, and with which changes on the way. So give each run a limit, for time and for money, and stop it there.",
+    "why": "Odd programs are its strength, the tests show if the result is right, and it can work at night. What can’t be said any more is what program 412 will need: three minutes or four hours, and with which changes on the way. So give each run a limit, for time and for money, and stop it there.",
     "runs": ["way-and-bill", "way-and-bill", "way-and-bill"],
     "sources": [
       {

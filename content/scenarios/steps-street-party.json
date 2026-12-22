@@ -3,30 +3,30 @@
   "card": "fork",
   "decision": 73,
   "domain": "public",
-  "text": "Whoever wants to close a street for a party writes to the city, in their own words. The letters are about birthdays, brass bands and the neighbour’s dog. For each one the office finds the street, looks for roadworks on that day, goes through six rules and answers. There are 2,000 letters each spring. If the answer is no, people may object. Then the city must show what was looked at, in which order, and which rule decided.",
+  "text": "Whoever wants to close a street for a party writes to the city, in their own words. The letters are about birthdays, brass bands and the neighbour’s dog. For each one the office finds the street, looks for roadworks on that day, goes through six rules and answers. There are 2,000 letters each spring. In a test, a model got the letter, the six rules and the list of roadworks all at once. It was right 97 times in 100.",
   "reasons": [
     {
-      "id": "must-be-shown",
-      "text": "The way is always the same, and each part of it must be shown later"
+      "id": "looked-up",
+      "text": "The way is known, and code looks up streets and days without mistakes"
+    },
+    {
+      "id": "good-enough",
+      "text": "It is right 97 times in 100, and more work for the last three isn’t worth it"
     },
     {
       "id": "own-words",
       "text": "People write in their own words, so only something that decides freely can cope"
-    },
-    {
-      "id": "polite-answer",
-      "text": "What people want is a friendly answer, and a model writes those well"
     }
   ],
   "key": {
     "answer": "B",
-    "why": "Street, roadworks, six rules, answer: the office does the same for every letter. And when somebody objects, it must be able to show each part. So the code goes the way, and a model helps in two places: it reads the letter, and it writes the answer. The brass bands make the letters colourful, but they don’t change the way.",
-    "cost": "If the city adds a seventh rule or a new kind of party, somebody has to change the code.",
-    "whatFlips": "If each letter needed other offices and other questions, nobody could write the way down beforehand.",
-    "reason": "must-be-shown",
+    "why": "3 in 100 sounds like little, and it is sixty wrong answers each spring: a party in the middle of the roadworks, or no party without a reason. They needn’t happen. Which street, which day, which roadworks and which rule can be looked up one after the other, and code makes no mistakes there. A model still reads the letter and writes the answer. Three steps are not much to build for that.",
+    "cost": "If the city adds a seventh rule or a new kind of party, the code must be changed.",
+    "whatFlips": "If a wrong answer could be put right in a minute, and harmed nobody until then, one question to a model would do.",
+    "reason": "looked-up",
     "decidedBy": [
       "finds the street, looks for roadworks on that day, goes through six rules and answers",
-      "the city must show what was looked at"
+      "It was right 97 times in 100"
     ],
     "runs": ["B", "B", "B"],
     "sources": [

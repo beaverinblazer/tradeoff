@@ -3,32 +3,28 @@
   "card": "fork",
   "decision": 45,
   "domain": "payments",
-  "text": "A company takes card payments for 9,000 shops, about 400 a minute, and its database is the only place that knows what each shop is owed. In March a script put wrong account numbers into it. The script ran at 14:10, and somebody noticed at 14:25. It took nine days to clean up by hand, and there will be other scripts. The backups are looked after by another department, with accounts that the payments team doesn’t have.",
+  "text": "A company takes card payments for 9,000 shops, about 400 a minute, and its database is the only place that knows what each shop is owed. Every nightly copy is kept for a month. On 4 March at 14:10, a script with a mistake added wrong sums to what some hundred shops are owed. It was noticed only six days later, when a baker called. By then more than three million good payments had come in.",
   "reasons": [
     {
-      "id": "not-even-an-hour",
-      "text": "Hours of payments can’t be made again, and a mistake can happen at any minute"
+      "id": "difference-shows",
+      "text": "Only the minutes before and after the script show what it changed"
     },
     {
-      "id": "all-in-one-place",
-      "text": "This is the only place that knows the numbers, so another one is needed far away"
+      "id": "month-of-copies",
+      "text": "A month of nightly copies reaches back far enough, to the night before the script"
     },
     {
-      "id": "found-quickly",
-      "text": "The mistake was found within fifteen minutes, so there is little to bring back"
+      "id": "only-place",
+      "text": "This is the only place that knows the sums, so another one is needed far away"
     }
   ],
   "key": {
     "answer": "B",
-    "why": "If the company could only go back to last night, it would lose more than ten hours of payments, and nobody could type those in again. It must get back to 14:09. That needs the changes since the last copy, each with its time. And the danger that one person destroys the backups too is small here, since another department holds them.",
-    "cost": "The log of changes must be kept without gaps. The good payments between 14:09 and 14:25 must be put back in separately.",
-    "whatFlips": "If the payments team could delete the backups with its own accounts, one copy would have to lie beyond its reach as well.",
-    "reason": "not-even-an-hour",
-    "decidedBy": [
-      "about 400 a minute",
-      "the only place that knows what each shop is owed",
-      "with accounts that the payments team doesn’t have"
-    ],
+    "why": "Three million good payments can’t be thrown away, so the live database stays. What the repair needs is something to compare with: what was each shop owed at 14:09, and what at 14:11? The difference is the mistake, and it can be taken off again. The copy from the night before is no use for that. Between midnight and 14:10 more than 300,000 payments came in, and they look just like the mistake.",
+    "cost": "The log of changes must be kept without gaps, and for weeks, since some mistakes are found late.",
+    "whatFlips": "If payments came in only once a day, just before the copy is made, last night’s copy would show the same.",
+    "reason": "difference-shows",
+    "decidedBy": ["about 400 a minute", "at 14:10", "noticed only six days later"],
     "runs": ["B", "B", "B"],
     "sources": [
       {

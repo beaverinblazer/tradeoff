@@ -22,17 +22,17 @@
       "text": "People are asked so often that they stop reading"
     },
     {
-      "id": "nobody-gains",
-      "text": "The work is too small to be worth an assistant"
+      "id": "clever-question",
+      "text": "Somebody from outside can talk it into a mistake with a clever question"
     },
     {
-      "id": "costly-act",
-      "text": "Each single act costs a lot of money"
+      "id": "made-again",
+      "text": "A mistake destroys something that somebody would have to make again"
     }
   ],
   "key": {
     "answer": "only-a-sentence",
-    "why": "Sales figures and test results: in both cases the assistant could do what it has been told not to do. Most of the time it won’t. But one wrong turn or one clever question is enough. An account that opens only one organiser’s figures, and a disk that refuses the last thirty days, would hold whatever the assistant believes.",
+    "why": "Sales figures and test results: in both cases the assistant could do what it has been told not to do. Most of the time it won’t. But an organiser may talk the first one into it, and the second needs only one wrong turn. An account that opens only one organiser’s figures, and a disk that refuses the last thirty days, would hold whatever the assistant believes.",
     "runs": ["only-a-sentence", "only-a-sentence", "only-a-sentence"],
     "sources": [
       {

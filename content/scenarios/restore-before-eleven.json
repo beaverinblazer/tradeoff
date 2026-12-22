@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "good-ones-since",
-    "why": "The database is brought back as a whole, not one table of it. So the 46 minutes of payments after 11:04 are gone too, although nothing was wrong with them. Before you go back, save what has come in since. Then somebody can put it back in.",
+    "why": "The database is brought back as a whole, not one table of it. So the 46 minutes of payments after 11:04 are gone too, although nothing was wrong with them. Before you go back, save what has come in since. Then it can be put back in. Or bring the old state back next to the live database, and take only the fees from it.",
     "runs": ["good-ones-since", "good-ones-since", "good-ones-since"],
     "sources": [
       {

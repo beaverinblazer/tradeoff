@@ -14,13 +14,13 @@
       "text": "It is right in 98 of 100 cases, and that is good enough to begin"
     },
     {
-      "id": "friendlier-end",
-      "text": "The four other cases need a better last sentence"
+      "id": "second-reader",
+      "text": "A second model should read the 200 sentences and count again"
     }
   ],
   "key": {
     "answer": "look-at-rooms",
-    "why": "What was counted is how often the agent says that all is well. Whether it is, stands in the list of rooms. Perhaps all 196 are right. Look there and count again.",
+    "why": "What was counted is how often the agent says that all is well. Whether it is, stands in the list of rooms. A second reader of the same sentences would only count the same claim again. Perhaps all 196 are right. Look into the list and count there.",
     "runs": ["look-at-rooms", "look-at-rooms", "look-at-rooms"],
     "sources": [
       {

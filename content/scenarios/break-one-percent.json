@@ -14,13 +14,13 @@
       "text": "On the busiest evening of the year, with all buyers, since that is the real case"
     },
     {
-      "id": "ask-the-team",
-      "text": "By asking each engineer what would happen"
+      "id": "quiet-night",
+      "text": "On a quiet night, with all buyers, because there are few of them"
     }
   ],
   "key": {
     "answer": "few-and-a-switch",
-    "why": "Real buyers show what no plan can. But if the guess is wrong, a hundredth of them have a bad minute and not all of them. Once it has worked with a few, more can follow.",
+    "why": "Real buyers show what no plan can. But if the guess is wrong, a hundredth of them have a bad minute and not all of them. A quiet night hurts few people as well, but it has no switch, and it shows little about a busy evening. Once it has worked with a few, more can follow.",
     "runs": ["few-and-a-switch", "few-and-a-switch", "few-and-a-switch"],
     "sources": [
       {

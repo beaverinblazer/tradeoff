@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "A",
-    "why": "Four seconds, hundreds of times, sixty times a day: with the bank’s practice system nobody would wait for the tests. The bank won’t work on tests together with one of thousands of customers. But its rules are written down and seldom change, so something small of your own can play the bank. A few tests each day against the practice system show if the two still agree.",
+    "why": "Four seconds, hundreds of times, sixty times a day: with the bank’s practice system no programmer would wait for the tests. The bank won’t work on tests together with one of thousands of customers. But its rules are written down and seldom change, so something small of your own can play the bank. A few tests each day against the practice system show if the two still agree.",
     "cost": "If what plays the bank is wrong, all 900 tests are green and the first real payment fails.",
     "whatFlips": "If the other side were a team in the same house that changes things each week, both could test one agreement.",
     "reason": "slow-and-rarely-new",

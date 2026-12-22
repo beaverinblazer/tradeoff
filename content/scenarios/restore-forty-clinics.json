@@ -22,7 +22,7 @@
     "answer": "C",
     "why": "Against mistakes, these clinics are well prepared, and they have even tried it out. But all of it hangs on one password. Criminals look for the backups first, for without them people pay. So the one improvement is a copy which that password can’t touch.",
     "cost": "One more copy to pay for and to test. Bringing back forty clinics from it takes longer than two hours.",
-    "whatFlips": "If the backups already lay with somebody else, under other passwords, a quicker way back would be worth more.",
+    "whatFlips": "If the backups already lay with another company, under other passwords, a quicker way back would be worth more.",
     "reason": "one-password",
     "decidedBy": [
       "all looked after with the same administrator’s password",

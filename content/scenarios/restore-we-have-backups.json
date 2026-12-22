@@ -9,7 +9,7 @@
       "id": "last-restore",
       "text": "When did somebody last bring the data back, and how long did it take?",
       "worth": 3,
-      "why": "Until somebody has done it, nobody knows if it works at all, and how many hours it takes."
+      "why": "Before the first real try, it is only a hope that it works, and the hours are a guess."
     },
     {
       "id": "how-much-lost",
@@ -20,8 +20,8 @@
     {
       "id": "who-can-delete",
       "text": "Whose account can delete the backups?",
-      "worth": 2,
-      "why": "It shows if a stolen password could take the backups away with the data."
+      "worth": 3,
+      "why": "If the same one can delete the data, a stolen password takes both. Then one copy must lie out of its reach."
     },
     {
       "id": "how-large",
@@ -37,7 +37,7 @@
     }
   ],
   "key": {
-    "why": "The word “backups” sounds like an answer, and it hides three others: how much is lost, how long it takes, and whether it works. The best questions make somebody name a number or a date.",
+    "why": "The word “backups” sounds like an answer, and it hides three others: does it work, how much is lost, and who can destroy it together with the data. The best questions make the maker name a date, a number or an account.",
     "runs": [
       ["last-restore", "how-much-lost"],
       ["last-restore", "how-much-lost"],
