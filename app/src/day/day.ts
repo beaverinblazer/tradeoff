@@ -18,7 +18,7 @@ import {
 } from '../schedule/history.ts';
 import { type Asked, type Plan, type PlannedCard, planDay, secondsOf } from '../schedule/plan.ts';
 import { FIRST_DAY, PUT_OFF_DAYS } from '../schedule/rules.ts';
-import { type PutOff, isMockReviewOver } from '../schedule/sessions.ts';
+import { type PutOff, courseEnd, isMockReviewOver } from '../schedule/sessions.ts';
 
 /** One thing to do. */
 export type Step =
@@ -76,6 +76,13 @@ export interface Day {
   isCourseBegun: boolean;
   /** Every episode is done. */
   isCourseDone: boolean;
+  /**
+   * The course ended today, or on the last day with anything done: so who closed the page then, or
+   * was at it past midnight, still finds it said.
+   */
+  isJustFinished: boolean;
+  /** Of the course's episodes. */
+  episodes: { done: number; all: number };
   /** The day is done, and what is left or done since then was asked for on top. */
   isOnTop: boolean;
   /** Once nothing is left: what the learner may go on with, and how long it takes. */
@@ -122,7 +129,9 @@ export function dayOf(
 ): Day {
   const day = localDay(now);
   const plan = planDay(deck, history, day, putOff, asked);
-  const done = episodesDone(history);
+  const near = believable(history, day);
+  const done = episodesDone(near);
+  const end = courseEnd(deck, done);
   const episodeOf = (id: string) =>
     found(
       content.episodes.find((episode) => episode.id === id),
@@ -236,19 +245,31 @@ export function dayOf(
     monthly: monthly && {
       session: monthly,
       seconds: secondsOfSession(monthly),
-      last: sessionsOnce(believable(history, day).sessions).findLast(
-        (one) => one.session === monthly.number,
-      ),
+      last: sessionsOnce(near.sessions).findLast((one) => one.session === monthly.number),
     },
     defends: plan.defends,
     isForReviews: plan.isForReviews,
     waitsForTest: plan.finalTest.length > 0,
     isCourseBegun: done.size > 0,
-    isCourseDone: deck.episodes.every(({ id }) => done.has(id)),
+    isCourseDone: end !== undefined,
+    isJustFinished:
+      end !== undefined &&
+      [...near.answers, ...near.episodes, ...near.sessions].every((one) => one.day <= end),
+    episodes: {
+      done: deck.episodes.filter(({ id }) => done.has(id)).length,
+      all: deck.episodes.length,
+    },
     isOnTop: asked?.day === day,
     more: plan.more && moreOf(plan.more),
   };
 }
+
+/**
+ * How many episodes have come since the learner finished the course, until they do one of them.
+ * `finished`: how many there were then. The log can't tell: it looks the same for who never got further.
+ */
+export const newSince = ({ episodes: { done, all } }: Pick<Day, 'episodes'>, finished?: number) =>
+  done === finished ? all - done : 0;
 
 const sum = (parts: readonly DayPart[], of: (part: DayPart) => number) =>
   parts.reduce((total, part) => total + of(part), 0);

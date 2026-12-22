@@ -1,14 +1,16 @@
 // Today: what the day holds, how far the learner is, and the one button that runs it.
-import { useMemo } from 'preact/hooks';
+import { useLayoutEffect, useMemo } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
 import { FinalTestOffer, FirstTestOffer } from '../measuring/Offers.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
 import { localDay } from '../schedule/days.ts';
-import { changeMemo } from '../sessions/memo.ts';
+import { believable } from '../schedule/history.ts';
+import { changeMemo, readMemo } from '../sessions/memo.ts';
 import { MockOffer, MonthlyOffer } from '../sessions/Offers.tsx';
-import { type Day, type DayPart, aboutMinutes, titleOf, totals } from './day.ts';
+import { type Day, type DayPart, aboutMinutes, newSince, titleOf, totals } from './day.ts';
+import { Finished } from './Finished.tsx';
 import { useDayNow, useToday } from './useDay.ts';
 import { Welcome } from './Welcome.tsx';
 import './day.css';
@@ -37,7 +39,12 @@ export function Today({ content, store }: DayProps) {
   const dayNow = useDayNow(content, store);
   // Worked out again when the log or the date changes.
   const day = useMemo(() => (ready ? dayNow() : undefined), [ready, history, today, dayNow]);
+  const finished = day?.isCourseDone ? day.episodes.all : undefined;
+  useLayoutEffect(() => {
+    if (finished !== undefined) changeMemo({ finished });
+  }, [finished]);
   if (!day) return <NotReady store={store} />;
+  const added = newSince(day, readMemo().finished);
   /** Past midnight another day would begin: that is shown first, for the learner to start. */
   const onTop = (go: () => void) => {
     if (localDay(new Date()) === day.day) go();
@@ -47,6 +54,19 @@ export function Today({ content, store }: DayProps) {
     <div class="day">
       <h1>Today</h1>
       {!day.isCourseBegun && <Welcome episodes={content.episodes.length} />}
+      {day.isJustFinished && (
+        <Finished
+          content={content}
+          history={believable(history, day.day)}
+          hasMore={day.next !== undefined && !day.isOnTop}
+        />
+      )}
+      {added > 0 && (
+        <p>
+          Since you finished the course, {counted(added, 'new episode')}{' '}
+          {added === 1 ? 'has' : 'have'} come.
+        </p>
+      )}
       <FirstTestOffer content={content} store={store} today={today} />
       <FinalTestOffer content={content} store={store} today={today} isNext={!day.next} />
       {day.next && !day.isOnTop ? (
@@ -148,11 +168,13 @@ function Over({ day, onTop }: OverProps) {
           </ul>
         </>
       )}
-      <p>
-        {day.isCourseDone
-          ? 'You have done every episode. Reviews come back when it is their time, and once a month there is an AI session if you like.'
-          : 'What comes next is here when you are.'}
-      </p>
+      {!day.isJustFinished && (
+        <p>
+          {day.isCourseDone
+            ? 'You have done every episode. Reviews come back when it is their time, and once a month there is an AI session if you like.'
+            : 'What comes next is here when you are.'}
+        </p>
+      )}
       <OnTop day={day} onTop={onTop} />
     </section>
   );

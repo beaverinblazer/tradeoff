@@ -12,6 +12,10 @@
   margin: 0 0 var(--space-4);
 }
 
+.finished p {
+  margin: 0 0 var(--space-3);
+}
+
 /* As high as a finger needs. */
 .welcome a {
   display: inline-flex;
@@ -75,6 +79,7 @@
 
 .day .button.main + p,
 .day > section + p,
+.day > section + section,
 .day > .button.main + section {
   margin-top: var(--space-3);
 }

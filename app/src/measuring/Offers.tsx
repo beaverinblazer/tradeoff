@@ -135,12 +135,26 @@ export function FirstTestOffer(props: OfferProps) {
   );
 }
 
+/** `again`: how many of its questions were answered in the first test; `others`: how many were not. */
+function whatItAsks(again: number, others: number): string {
+  if (again === 0) return 'It shows how you judge new cases at the end of the course.';
+  const what =
+    others === 0
+      ? 'the same questions as the first test'
+      : `the ${counted(again, 'question')} you answered in the first test, and ${counted(others, 'other')}`;
+  return `It asks ${what}, so you can see how far you have come.`;
+}
+
 /** `isNext`: nothing else of the day comes before it. */
 export function FinalTestOffer({ isNext, ...props }: OfferProps & { isNext: boolean }) {
   const { answered, left } = useTest('final', props);
   const { history } = useProgress(props.store);
   if (left.length === 0) return null;
-  const hadFirst = history.answers.some(({ part }) => part === 'week-zero-test');
+  const first = new Set(
+    history.answers.flatMap((one) => (one.part === 'week-zero-test' ? [one.scenario] : [])),
+  );
+  const asked = props.content.course.tests.final;
+  const again = asked.filter((id) => first.has(id)).length;
   return (
     <section class="offer">
       <h2>
@@ -148,12 +162,7 @@ export function FinalTestOffer({ isNext, ...props }: OfferProps & { isNext: bool
           ? `The final test: ${answered} of ${answered + left.length} done`
           : 'The final test'}
       </h2>
-      <p>
-        {hadFirst
-          ? 'It asks the same questions as the first test, so you can see how far you have come.'
-          : 'It shows how you judge new cases at the end of the course.'}{' '}
-        The last unit opens after it.
-      </p>
+      <p>{whatItAsks(again, asked.length - again)} The last unit opens after it.</p>
       <p>
         {counted(left.length, 'question')}, {aboutMinutes(secondsFor(left.length))}. You see how it
         went after the last one. You can stop at any point and go on later.

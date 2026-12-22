@@ -10,7 +10,7 @@ import type { Content } from '../content/content.ts';
 import { fixtureContent } from '../content/fixture.ts';
 import { readSaved } from '../progress/database.ts';
 import { ProgressStore } from '../progress/store.ts';
-import { deckOf } from '../schedule/deck.ts';
+import { deckOf, topicOf } from '../schedule/deck.ts';
 import {
   type Scoring,
   emptyHistory,
@@ -18,6 +18,7 @@ import {
   recordEpisode,
   recordSession,
 } from '../schedule/history.ts';
+import { AFTER_COURSE_SECONDS } from '../schedule/rules.ts';
 import { checkDigit } from '../sessions/code.ts';
 import { changeMemo, readMemo } from '../sessions/memo.ts';
 import { aboutMinutes, dayOf } from './day.ts';
@@ -65,7 +66,13 @@ afterEach(async () => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
-  changeMemo({ chat: undefined, putOff: {}, asked: undefined, defend: undefined });
+  changeMemo({
+    chat: undefined,
+    putOff: {},
+    asked: undefined,
+    finished: undefined,
+    defend: undefined,
+  });
   localStorage.clear();
   location.hash = '';
 });
@@ -732,6 +739,115 @@ describe('the session of the month', () => {
     expect(document.querySelector('.parts')?.textContent).toContain(
       'AI session: FIXTURE: a boss fightDone',
     );
+  });
+});
+
+describe('the end of the course', () => {
+  const ALL = content.episodes.map(({ id }) => id);
+  const TESTS = content.course.tests.final;
+  const FINISHED = 'You have finished the course';
+  /** Answers questions of a test, as one who had the first before the course. */
+  async function tested(part: 'week-zero-test' | 'final-test', at: Date, ids = TESTS) {
+    const log = new ProgressStore();
+    await log.load();
+    await log.record(
+      ids.reduce((all, scenario) => {
+        const about = found(
+          content.scenarios.find(({ id }) => id === scenario),
+          scenario,
+        );
+        const card = { topic: topicOf(about), scenario, card: about.card, part } as const;
+        return recordAnswer(all, { ...card, result: 'right', confidence: 'high' }, at);
+      }, emptyHistory()),
+    );
+    log.close();
+  }
+  const seenBoth = async () => {
+    await tested('week-zero-test', new Date(2026, 10, 30, 9));
+    await tested('final-test', new Date(2026, 11, 1, 8));
+  };
+  const button = (name: string) => screen.queryByRole('link', { name })?.getAttribute('href');
+
+  it('is said over the rest of the day, with what was done, both tests and what stays', async () => {
+    await seenBoth();
+    await seed(...ALL);
+    await open('#/day');
+    await doTheRest();
+    const said = screen.getByRole('heading', { name: FINISHED }).parentElement?.textContent;
+    expect(said).toContain(
+      `${ALL.length} episodes and ${content.decisions.length} decisions, on 2 days`,
+    );
+    expect(said).toContain('Your two tests stand side by side');
+    expect(button('See both tests')).toBe('#/test/final');
+    expect(said).toContain(`${aboutMinutes(AFTER_COURSE_SECONDS)} at most`);
+    expect(said).toContain('once a month an AI session');
+    expect(said).not.toContain('still something for today');
+    // Only once: the usual words on a course that is over stand for the days after it.
+    expect(page()).toContain('That’s it for today');
+    expect(page()).not.toContain('You have done every episode');
+  });
+
+  it('is said while the day still has cards too, and that they are there', async () => {
+    await seenBoth();
+    await seed(...ALL.slice(0, -1));
+    await open();
+    expect(page()).not.toContain(FINISHED);
+    await act(() => store.record(recordEpisode(emptyHistory(), ALL.at(-1) ?? '', new Date())));
+    expect(page()).toContain(FINISHED);
+    expect(page()).toContain('There is still something for today, below.');
+    expect(screen.getByRole('button', { name: /Start|Go on/ })).toBeTruthy();
+  });
+
+  it('names no first test to who skipped it, and no test to who has none', async () => {
+    await seed(...ALL);
+    await open();
+    expect(page()).toContain(FINISHED);
+    expect(document.querySelector('.finished')?.textContent).not.toMatch(/test/i);
+    await tested('final-test', new Date(2026, 11, 1, 8));
+    await reload();
+    expect(button('See the final test')).toBe('#/test/final');
+    expect(document.querySelector('.finished')?.textContent).not.toMatch(/first test|both|side by/);
+  });
+
+  it('leads to the tests, which no longer say that the last unit is open now', async () => {
+    await seenBoth();
+    await seed(...ALL);
+    await open('#/test/final');
+    expect(page()).toContain('The first test and the final test');
+    expect(page()).toContain('You find this again on the progress screen.');
+    expect(page()).not.toContain('The last unit is open now');
+  });
+
+  it('is still said to who comes back days later, and is quiet once they have learned again', async () => {
+    await seed(...ALL);
+    vi.setSystemTime(new Date(2026, 11, 9, 9));
+    await open();
+    expect(page()).toContain(FINISHED);
+    await act(() => store.record(recordSession(emptyHistory(), 1, [], new Date())));
+    expect(page()).not.toContain(FINISHED);
+  });
+
+  it('says in a line that new episodes have come, until one of them is done', async () => {
+    const before = { ...content, episodes: content.episodes.slice(0, -2) };
+    const [first = '', second = ''] = ALL.slice(-2);
+    await seed(...ALL.slice(0, -2));
+    await open('#/today', before);
+    expect(page()).toContain(FINISHED);
+    expect(page()).not.toContain('Since you finished');
+    vi.setSystemTime(new Date(2026, 11, 5, 9));
+    await reload();
+    expect(page()).toContain('Since you finished the course, 2 new episodes have come.');
+    expect(page()).not.toContain(FINISHED);
+    await act(() => store.record(recordEpisode(emptyHistory(), first, new Date())));
+    expect(page()).not.toContain('Since you finished');
+    await act(() => store.record(recordEpisode(emptyHistory(), second, new Date())));
+    expect(page()).toContain(FINISHED);
+  });
+
+  it('says nothing of new episodes to who never finished', async () => {
+    await seed(...ALL.slice(0, -2));
+    await open();
+    expect(page()).not.toContain('Since you finished');
   });
 });
 

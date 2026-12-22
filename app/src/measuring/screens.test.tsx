@@ -409,6 +409,18 @@ describe('the final test', () => {
     });
   });
 
+  it('promises the same questions only where they are, and else says how many are', async () => {
+    localStorage.setItem('tradeoff-sessions', JSON.stringify({ putOff: { 1: '2026-12-01' } }));
+    await open('#/test/first');
+    answers(1);
+    await store.record(course(BEFORE_LAST, new Date(2026, 11, 1, 10)));
+    await goTo('#/today');
+    expect(page()).toContain(
+      'It asks the 1 question you answered in the first test, and 6 others, so you can see how far you have come.',
+    );
+    expect(page()).not.toContain('the same questions');
+  });
+
   it('without the first test it promises no comparison, and says at the end what is missing', async () => {
     localStorage.setItem('tradeoff-sessions', JSON.stringify({ putOff: { 1: '2026-12-01' } }));
     await seed(course());

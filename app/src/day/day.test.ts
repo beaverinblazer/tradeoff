@@ -13,7 +13,7 @@ import {
   recordEpisode,
   recordSession,
 } from '../schedule/history.ts';
-import { type Day, aboutMinutes, dayOf, totals } from './day.ts';
+import { type Day, aboutMinutes, dayOf, newSince, totals } from './day.ts';
 
 const content = fixtureContent();
 const deck = deckOf(content, times);
@@ -322,6 +322,32 @@ describe('the end of the course', () => {
   it('is there when every episode is done', () => {
     expect(day(all(1), at(20)).isCourseDone).toBe(false);
     expect(day(all(0), at(20)).isCourseDone).toBe(true);
+  });
+
+  it('is not there by an episode that a clock far ahead had dated', () => {
+    const { id } = found(deck.episodes.at(-1), 'episode');
+    const early = recordEpisode(all(1), id, new Date(2030, 0, 1, 9));
+    expect(day(early, at(20)).isCourseDone).toBe(false);
+  });
+
+  it('is new until something is done on a later day, also for who comes back only then', () => {
+    const last = deck.episodes.length;
+    expect(day(all(1), at(last)).isJustFinished).toBe(false);
+    expect(day(all(0), at(last)).isJustFinished).toBe(true);
+    expect(day(all(0), at(last + 9)).isJustFinished).toBe(true);
+    const later = recordSession(all(0), session.number, [], at(last + 1));
+    expect(day(later, at(last + 1)).isJustFinished).toBe(false);
+    expect(day(later, at(last + 1)).isCourseDone).toBe(true);
+  });
+
+  it('new episodes since then are counted, until one of them is done', () => {
+    const count = (finished?: number, done = 8) =>
+      newSince({ episodes: { done, all: 10 } }, finished);
+    expect(count(8)).toBe(2);
+    expect(count(8, 9)).toBe(0);
+    expect(count(10, 10)).toBe(0);
+    // Somebody who never got further looks the same in the log.
+    expect(count()).toBe(0);
   });
 });
 

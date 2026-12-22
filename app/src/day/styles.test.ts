@@ -12,6 +12,10 @@ describe('the day’s styles', () => {
     expect(rule('.bar')).toContain('flex-wrap: wrap');
   });
 
+  it('an offer keeps its distance from the buttons of the part above it', () => {
+    expect(rule('.day > section + section')).toContain('margin-top: var(--space-3)');
+  });
+
   it('have no colour but the design tokens, and nothing moves', () => {
     const colours = [...css.matchAll(/(?:color|background):\s*([^;]+);/g)];
     expect(colours.length).toBeGreaterThan(3);

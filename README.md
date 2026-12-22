@@ -83,14 +83,15 @@ day, a month later and a fresh start.
 
 Today also has what is offered beside the day: the two tests, in `day.mockReview` a mock review, and after
 the course the session of the month in `day.monthly` (`monthlySession` in `app/src/schedule/sessions.ts`; how it
-is chosen is in `docs/product.md`). On the preview page, “Do the whole course” and then “A month later” shows it.
+is chosen is in `docs/product.md`). On the preview page, “Do the whole course” shows the end of
+the course (`Finished.tsx`), and then “A month later” the session.
 
 `app/src/sessions/` has the AI sessions: the prompt (`prompt.ts`), the result code (`code.ts`), Defend and
 Ask why, and their screens: `#/session/7`, `#/sessions` and `#/defend`. `planDay` says which session is
 due, in `plan.session`, and the running day leads to its address; the session leads back to `#/day`. The
 day gives `Card` its `AfterCard`, with Defend and Ask why, as `more`. What this browser remembers apart
-from the log (the chat app, what was put off, a Defend that waits for its result) is in `memo.ts`. To try
-them with a made-up course:
+from the log (the chat app, what was put off, how many episodes a finished course had, a Defend that
+waits for its result) is in `memo.ts`. To try them with a made-up course:
 <http://localhost:5173/preview/sessions.html>.
 
 `app/src/decisions/` is the list of decisions and the page of each, `app/src/growth/` the progress

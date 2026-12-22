@@ -13,7 +13,7 @@ import { useProgress } from '../progress/useProgress.ts';
 import { localDay } from '../schedule/days.ts';
 import { deckOf, topicOf } from '../schedule/deck.ts';
 import { testResults } from '../schedule/figures.ts';
-import { isFinalTestOver } from '../schedule/final-test.ts';
+import { isFinalTestOver, mayReadAnswers } from '../schedule/final-test.ts';
 import { emptyHistory, recordAnswer } from '../schedule/history.ts';
 import { readMemo } from '../sessions/memo.ts';
 import { type Which, secondsFor, testNow } from './tests.ts';
@@ -76,7 +76,10 @@ function Test({ which, content, store }: TestProps) {
                 today={today}
               />
             </TestsPart>
-            <p>The last unit is open now. You find this again on the progress screen.</p>
+            <p>
+              {!mayReadAnswers(deck, store.state.history, today) && 'The last unit is open now. '}
+              You find this again on the progress screen.
+            </p>
           </div>
         )}
       </End>

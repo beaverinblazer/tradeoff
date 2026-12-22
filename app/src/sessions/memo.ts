@@ -1,5 +1,6 @@
 // What this browser remembers, apart from the learner's log and never exported: the chat app, the
-// sessions put off, the episode asked for on top of the day, and the Defend whose result is still to come.
+// sessions put off, the episode asked for on top of the day, how many episodes the course had when it
+// was finished, and the Defend whose result is still to come.
 import { CodeNumber, Day, OptionId, Slug } from '@tradeoff/content/schema';
 import { useState } from 'preact/hooks';
 import { z } from 'zod';
@@ -29,6 +30,8 @@ const Memo = z.object({
   putOff: z.record(z.string(), Day).default({}).catch({}),
   /** One more episode, and the day it was asked for on. */
   asked: z.object({ day: Day, episode: Slug }).optional().catch(undefined),
+  /** How many episodes the course had when the learner had done them all. */
+  finished: z.int().positive().optional().catch(undefined),
   defend: WaitingDefend.optional().catch(undefined),
 });
 export type Memo = z.output<typeof Memo>;
