@@ -1,0 +1,542 @@
+{
+  "id": "one-order-many-hands",
+  "title": "One order, many hands",
+  "boxes": [
+    {
+      "id": "customer-one",
+      "label": "Customer 1",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "customer-two",
+      "label": "Customer 2",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "crowd",
+      "label": "Dozens of orders",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "order-service",
+      "label": "Order service",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1,
+      "until": 3
+    },
+    {
+      "id": "portions",
+      "label": "Today’s portions",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "customer",
+      "label": "Customer",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 3,
+      "until": 4
+    },
+    {
+      "id": "portions-left",
+      "label": "Today’s portions",
+      "kind": "store",
+      "column": 0,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "kitchen-first",
+      "label": "Kitchen service",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "card-company-first",
+      "label": "Card company",
+      "kind": "external",
+      "column": 2,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "step-order",
+      "label": "1 Order",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "step-payment",
+      "label": "2 Payment",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "step-kitchen",
+      "label": "3 Kitchen",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "step-courier",
+      "label": "4 Courier",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "step-receipt",
+      "label": "5 Receipt",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "step-account",
+      "label": "6 Account",
+      "kind": "service",
+      "column": 0,
+      "row": 3,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "phone",
+      "label": "Phone app",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "order-plan",
+      "label": "Order plan",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "payment",
+      "label": "Payment",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "courier",
+      "label": "Courier",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "card-company",
+      "label": "Card company",
+      "kind": "external",
+      "column": 0,
+      "row": 3,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "all-orders",
+      "label": "List of all orders",
+      "kind": "queue",
+      "column": 1,
+      "row": 2,
+      "from": 6,
+      "until": 7
+    },
+    {
+      "id": "platform",
+      "label": "Streaming platform",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "totals",
+      "label": "Totals",
+      "kind": "store",
+      "column": 0,
+      "row": 4,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "bank",
+      "label": "Bank",
+      "kind": "external",
+      "column": 2,
+      "row": 4,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "worker-one",
+      "label": "Worker 1",
+      "kind": "service",
+      "column": 0,
+      "row": 3,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "worker-two",
+      "label": "Worker 2",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "tuesday-file",
+      "label": "Tuesday’s file",
+      "kind": "store",
+      "column": 1,
+      "row": 4,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "fourteen",
+      "label": "14 customers",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 8
+    },
+    {
+      "id": "slot",
+      "label": "18:00, 10 places",
+      "kind": "store",
+      "column": 0,
+      "row": 2,
+      "from": 8
+    },
+    {
+      "id": "payment-again",
+      "label": "Payment",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 8
+    }
+  ],
+  "arrows": [
+    {
+      "id": "one-orders",
+      "start": "customer-one",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "two-orders",
+      "start": "customer-two",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "look-and-take",
+      "start": "order-service",
+      "end": "portions",
+      "label": "looks, then takes",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "crowd-orders",
+      "start": "crowd",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "hold-the-row",
+      "start": "order-service",
+      "end": "portions",
+      "label": "one row",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "customer-orders",
+      "start": "customer",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "takes-one",
+      "start": "order-service",
+      "end": "portions-left",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "tells-kitchen",
+      "start": "order-service",
+      "end": "kitchen-first",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "takes-money",
+      "start": "order-service",
+      "end": "card-company-first",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "customer-to-one",
+      "start": "customer",
+      "end": "step-order",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "order-to-payment",
+      "start": "step-order",
+      "end": "step-payment",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "payment-to-kitchen",
+      "start": "step-payment",
+      "end": "step-kitchen",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "kitchen-to-courier",
+      "start": "step-kitchen",
+      "end": "step-courier",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "courier-to-receipt",
+      "start": "step-courier",
+      "end": "step-receipt",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "receipt-to-account",
+      "start": "step-receipt",
+      "end": "step-account",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "first-try",
+      "start": "phone",
+      "end": "order-plan",
+      "label": "first try",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "second-try",
+      "start": "phone",
+      "end": "order-plan",
+      "label": "second try",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "plan-payment",
+      "start": "order-plan",
+      "end": "payment",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "plan-kitchen",
+      "start": "order-plan",
+      "end": "kitchen",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "plan-courier",
+      "start": "order-plan",
+      "end": "courier",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "payment-card",
+      "start": "payment",
+      "end": "card-company",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "writes-orders",
+      "start": "order-plan",
+      "end": "all-orders",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 7
+    },
+    {
+      "id": "reads-orders",
+      "start": "all-orders",
+      "end": "platform",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "saves-totals",
+      "start": "platform",
+      "end": "totals",
+      "label": "saves",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "pays-out",
+      "start": "platform",
+      "end": "bank",
+      "label": "pays",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "one-reads",
+      "start": "all-orders",
+      "end": "worker-one",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "two-reads",
+      "start": "all-orders",
+      "end": "worker-two",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "one-writes",
+      "start": "worker-one",
+      "end": "tuesday-file",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "two-writes",
+      "start": "worker-two",
+      "end": "tuesday-file",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "fourteen-choose",
+      "start": "fourteen",
+      "end": "order-plan",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "looks-at-slot",
+      "start": "order-plan",
+      "end": "slot",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "then-pays",
+      "start": "order-plan",
+      "end": "payment-again",
+      "kind": "waits",
+      "from": 8
+    }
+  ]
+}

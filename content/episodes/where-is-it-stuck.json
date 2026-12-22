@@ -1,0 +1,54 @@
+{
+  "id": "where-is-it-stuck",
+  "unit": 9,
+  "place": 4,
+  "title": "Where is it stuck?",
+  "story": "An order now goes through six steps: it is saved, it is paid, the kitchen hears of it, a courier is booked, the customer gets a receipt, and the restaurant’s account is brought up to date. When a step is done, it starts the next. Six teams have built that, and each is proud of its step.\n\nA customer calls: “I have paid, and nothing has happened for an hour.” Support asks four teams. All four look into their logs, find the order and a line that says “done”, with the time to the millisecond. “So everything is done,” says Marek. “Except the dinner.”",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we add?",
+    "choices": [
+      {
+        "id": "more-in-the-logs",
+        "text": "More details in the logs of all six steps"
+      },
+      {
+        "id": "a-minute-at-most",
+        "text": "A rule that no step may take longer than a minute"
+      },
+      {
+        "id": "one-with-the-plan",
+        "text": "One part that knows all six steps and calls each of them"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "nobody-sees-all",
+        "text": "Each team knows its own step, and nobody knows where the order is"
+      },
+      {
+        "id": "logs-say-little",
+        "text": "“Done” and a time are too little to find a mistake with"
+      },
+      {
+        "id": "waited-too-long",
+        "text": "An hour has passed before anybody noticed anything"
+      }
+    ],
+    "key": {
+      "answer": "one-with-the-plan",
+      "reason": "nobody-sees-all",
+      "why": "The order was lost between two steps. One was done, and the next never heard of it. So all four logs are right, and more words in them would be right too. No step took longer than a minute either: the one that is missing never began. What we lack is somebody who knows that after the fourth comes the fifth. One part that has the plan calls each step, writes down what is done, sees at once that nothing is happening, and knows what must be undone. With three steps that would have been too much. With six it is a relief, for support most of all.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 22,
+    "steps": [3, 4, 5]
+  },
+  "notes": ["everybody-says-yes-first"]
+}

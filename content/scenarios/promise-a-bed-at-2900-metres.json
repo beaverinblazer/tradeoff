@@ -21,7 +21,10 @@
   "key": {
     "answer": "A",
     "reason": "no-other-bed",
-    "decidedBy": ["one in five gives up", "The next house is five hours further down"],
+    "decidedBy": [
+      "one in five gives up",
+      "The next house is five hours further down"
+    ],
     "why": "By the numbers alone, saying yes at once wins: €1,800 a month against one booking in 200. But what would the hut do for the one? Money doesn’t help at six in the evening, five hours from the next bed. A promise that can’t be made good must be checked before it is given, also if that is slow and costs guests. To keep a bed for the guest while typing doesn’t help either, as the site doesn’t know which beds the book has given away.",
     "cost": "€1,800 a month, and guests who have to wait.",
     "whatFlips": "If there were a second hut half an hour away that always had room, a yes at once would be fine.",

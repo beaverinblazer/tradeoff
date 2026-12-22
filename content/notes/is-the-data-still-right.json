@@ -3,12 +3,17 @@
   "area": "correctness-and-agreement",
   "title": "Checking that the data is still right",
   "text": "Even if every change is made correctly, data goes wrong in time: through a mistake in a new version, a repair by hand, a disk. It doesn’t say so. So let a separate program look regularly if things that belong together still agree, such as orders and payments. The team of Google’s Gmail does it every day, and finds such mistakes within 24 hours.\nCheck only what would really hurt. Checks that are too strict cry out at every little thing, and then nobody listens. And look often enough that you can still put it right.",
-  "decisions": [21, 45],
+  "decisions": [
+    21,
+    45
+  ],
   "sources": [
     {
       "source": "sre-data-integrity",
       "for": "Separate programs that check data regularly, daily for what matters most, and what happens if they are too strict"
     }
   ],
-  "ddia": [13]
+  "ddia": [
+    13
+  ]
 }

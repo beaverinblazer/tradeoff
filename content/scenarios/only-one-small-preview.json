@@ -21,7 +21,10 @@
   "key": {
     "answer": "B",
     "reason": "only-the-work",
-    "decidedBy": ["The files are equal", "One preview costs 4 cents of machine time"],
+    "decidedBy": [
+      "The files are equal",
+      "One preview costs 4 cents of machine time"
+    ],
     "why": "300 times 4 cents is €12 a day, or €360 a month. So it is worth keeping the machines apart, but not at any price. A lock for each film stops nearly all of it. When a machine dies, its lock runs out, and another one takes the film. If two still meet now and then, it’s 4 cents and an equal file. To make it certain would cost €700 a month and save a few cents more. And refusing the second file would come too late: the work is done by then.",
     "cost": "Now and then two machines still make the same preview.",
     "whatFlips": "If a film could be replaced by its owner, a late machine could bring back the old preview, and the store would have to know which is newer.",

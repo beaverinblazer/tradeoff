@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "others-at-the-shelf",
-      "text": "Others take from the same shelf meanwhile, so nobody alone knows the new number"
+      "text": "Others take from that shelf too, so no scanner knows its number"
     },
     {
       "id": "set-number-is-safe",

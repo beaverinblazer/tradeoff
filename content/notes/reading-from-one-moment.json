@@ -3,7 +3,9 @@
   "area": "correctness-and-agreement",
   "title": "Reading from a picture of one moment",
   "text": "A backup runs for an hour, and meanwhile people go on writing. Still it holds the data as it was at one moment, the one when it began. How? The database doesn’t write over a changed row. It adds a new version and keeps the old one for whoever may still need it. So those who read and those who write don’t wait for each other.\nThe price is all those old versions. None can be cleared away while somebody may still look at it, and one question that never ends makes the disk fill up.",
-  "decisions": [21],
+  "decisions": [
+    21
+  ],
   "sources": [
     {
       "source": "postgres-mvcc",
@@ -18,5 +20,7 @@
       "for": "An export that is consistent while others go on writing"
     }
   ],
-  "ddia": [8]
+  "ddia": [
+    8
+  ]
 }

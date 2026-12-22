@@ -15,7 +15,7 @@
   "choices": [
     {
       "id": "no-way-back",
-      "text": "After one of the steps there is no way back, so all that can fail goes before it"
+      "text": "One of the steps can’t be undone, so all that can fail comes before it"
     },
     {
       "id": "another-company",

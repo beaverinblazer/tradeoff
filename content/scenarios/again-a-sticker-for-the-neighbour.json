@@ -21,7 +21,10 @@
   "key": {
     "answer": "B",
     "reason": "looks-the-same",
-    "decidedBy": ["it sends the purchase again", "because the neighbour has asked for one too"],
+    "decidedBy": [
+      "it sends the purchase again",
+      "because the neighbour has asked for one too"
+    ],
     "why": "Same person, same sticker, same minute: that can be a repeat, or the neighbour. Only the app knows, for it knows whether somebody has pressed again. So it makes a key at each press and sends the same one with each try. The programmer’s rule would put 90 people right and leave 140 without a sticker they need. And a longer wait makes repeats rarer, but the answer can still get lost.",
     "cost": "The town has to keep the keys, and save each together with its purchase.",
     "whatFlips": "If each person could have only one sticker a week, “this person has one for this week” could be written twice without harm.",

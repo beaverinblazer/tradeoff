@@ -3,7 +3,9 @@
   "area": "correctness-and-agreement",
   "title": "A guarantee must reach from end to end",
   "text": "The network promises that nothing gets lost and nothing comes twice. But if somebody hears nothing and presses again, that’s two messages for the network. It delivers both, quite correctly. Only the two ends can know that they mean the same thing.\nSo that’s where the check belongs. The end where the wish is made gives it a name. The end that carries it out looks if it knows that name already. Checks on the way are still useful, for they save time. But they can’t give the promise.",
-  "decisions": [23],
+  "decisions": [
+    23
+  ],
   "sources": [
     {
       "source": "end-to-end-arguments",
@@ -14,5 +16,7 @@
       "for": "A name for each request, made by the caller"
     }
   ],
-  "ddia": [13]
+  "ddia": [
+    13
+  ]
 }

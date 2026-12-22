@@ -21,7 +21,10 @@
   "key": {
     "answer": "D",
     "reason": "only-the-sale",
-    "decidedBy": ["The other three can’t say no", "If points come an hour late, nobody minds"],
+    "decidedBy": [
+      "The other three can’t say no",
+      "If points come an hour late, nobody minds"
+    ],
     "why": "Once the seat is sold, nothing has to be undone any more, because nothing after it can say no. It can only be late. So the sale is finished by itself, and the other three hear of it and keep trying until they are done. If all four had to be saved together, no seat could be sold in the minutes when the points are down. And one part that leads would be there for a way back that nobody ever goes.",
     "cost": "For a while there are seats without points. And somebody must notice if a service has stopped trying.",
     "whatFlips": "If points could be refused, say because a card is blocked and the price depends on it, they would have to come before the sale.",

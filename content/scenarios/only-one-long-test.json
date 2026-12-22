@@ -21,7 +21,10 @@
   "key": {
     "answer": "B",
     "reason": "work-not-row",
-    "decidedBy": ["three hours on forty machines, for €95", "the test ends halfway"],
+    "decidedBy": [
+      "three hours on forty machines, for €95",
+      "the test ends halfway"
+    ],
     "why": "The database refuses the second result, but only after three hours. Four times a week that’s €380 for nothing. So the others have to be kept away at the beginning. A row “somebody is testing this” would do that too, and would stay there for ever if that somebody breaks. A lock that runs out unless it is renewed solves both. If two do meet once in a while, the database still takes only one result.",
     "cost": "The program at work must renew its lock for three hours. If it is too slow to do so, a second test starts after all.",
     "whatFlips": "If the test took ten seconds, the database alone would be enough.",

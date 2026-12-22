@@ -21,7 +21,10 @@
   "key": {
     "answer": "C",
     "reason": "rare-and-long",
-    "decidedBy": ["About twice a month", "often half an hour later"],
+    "decidedBy": [
+      "About twice a month",
+      "often half an hour later"
+    ],
     "why": "If opening a page closed it for the others, calls would wait for a lunch, every day, to prevent something that happens twice a month. It is enough to notice it: when the second clerk saves, the program sees that the page is no longer the one that was opened, and says so. Saving in one step is what happens now. The step works, but it doesn’t know that the page has changed since lunch.",
     "cost": "Twice a month a clerk must read the page again and put the two changes together.",
     "whatFlips": "If a program made the change in a few milliseconds, and many wanted the same page, a short queue would be better.",

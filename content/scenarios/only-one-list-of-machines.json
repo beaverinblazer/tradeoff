@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "old-comes-last",
-      "text": "The same row is changed again and again, and the older change can come last"
+      "text": "The same row is changed every minute, and the older change can win"
     },
     {
       "id": "one-row-already",

@@ -3,7 +3,9 @@
   "area": "correctness-and-agreement",
   "title": "One at a time, for real",
   "text": "There is a very simple way to keep changes apart: do one after the other, on a single thread. Then nobody has to hold anything, and nothing has to start again. Redis runs its scripts like this: while one is running, everything else waits.\nThat only works if each change is short, finds its data in memory, and never waits for a person or another program. One that takes a second stops everybody for a second. And one thread must be able to do it all: if each takes 0.1 milliseconds, that’s 10,000 a second at the very most.",
-  "decisions": [21],
+  "decisions": [
+    21
+  ],
   "sources": [
     {
       "source": "redis-scripts",
@@ -14,5 +16,7 @@
       "for": "One slow command makes all others wait"
     }
   ],
-  "ddia": [8]
+  "ddia": [
+    8
+  ]
 }

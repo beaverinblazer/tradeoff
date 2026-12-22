@@ -21,7 +21,10 @@
   "key": {
     "answer": "B",
     "reason": "either-may-refuse",
-    "decidedBy": ["no entry may ever be taken back", "each does so about once a day"],
+    "decidedBy": [
+      "no entry may ever be taken back",
+      "each does so about once a day"
+    ],
     "why": "Try it in any order. If the ward’s book goes first and the safe is empty, it has an entry for a dose that nobody had, and it may not be taken back. The other way round it’s the same. So neither may finish before both have promised. That works here, for both databases are the hospital’s own, of the same make, and in the same cellar. One database would be simpler still, but the law forbids it.",
     "cost": "If the program that asks both dies in between, that part of the safe and that patient’s page stay held until it is back.",
     "whatFlips": "If only one of the two could say no, it would go first, and the other entry would be tried again until it is there.",

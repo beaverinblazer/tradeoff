@@ -1,0 +1,54 @@
+{
+  "id": "minus-one-soup",
+  "unit": 9,
+  "place": 1,
+  "title": "Minus one soup",
+  "story": "Bucharest has opened, and Bucharest is hungry. In one kitchen there was one portion of sour soup left, and two people ordered it in the same second. On the kitchen’s screen it now says: “Soup: −1”. The cook has sent us a photo and asks how to serve that.\n\nYou look at the order service. It asks the database how many portions are left. If there is at least one, it goes back and has one taken off. “So it does check,” says Marek. It does. It checked twice, and both times there was one.",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we change?",
+    "choices": [
+      {
+        "id": "look-again",
+        "text": "Look again when saving, and start over if the number has changed"
+      },
+      {
+        "id": "database-takes-one",
+        "text": "Let the database take one off, only if one is left"
+      },
+      {
+        "id": "keep-others-away",
+        "text": "Keep others away from the row while the service works"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "one-number",
+        "text": "The rule is about one number, and nothing else has to be worked out"
+      },
+      {
+        "id": "seldom-meet",
+        "text": "Two people seldom order the same soup in the same second"
+      },
+      {
+        "id": "first-come",
+        "text": "Whoever comes second must see what the first has left"
+      }
+    ],
+    "key": {
+      "answer": "database-takes-one",
+      "reason": "one-number",
+      "why": "Between looking and taking there was a gap, and the second order fitted into it. All three proposals close it. But nothing happens in the gap: the service looks at one number and takes one off. So there needn’t be one. “Take one off, if at least one is left” is a single sentence, and the database can do that by itself. The second order hears that nothing is left. It doesn’t have to wait for our service, and it doesn’t have to start over. That two people seldom meet is true, and it would make starting over cheap. Not having to is cheaper.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 21,
+    "steps": [1, 2]
+  },
+  "notes": ["what-weaker-isolation-lets-through", "really-one-at-a-time"]
+}

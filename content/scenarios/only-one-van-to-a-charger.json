@@ -21,7 +21,10 @@
   "key": {
     "answer": "A",
     "reason": "one-field-one-van",
-    "decidedBy": ["Each fault is one row in a table", "with an empty field for the van"],
+    "decidedBy": [
+      "Each fault is one row in a table",
+      "with an empty field for the van"
+    ],
     "why": "“Send” writes the van into the row, but only if the field is still empty. The second clerk reads that a van is on its way, and that driver stays at home. No trip is made twice, and nobody has to look after a lock. The ten minutes would also save some phone calls. But they would let a fault lie there whenever somebody opens it and then goes for coffee.",
     "cost": "Now and then a clerk has rung a driver for nothing.",
     "whatFlips": "If the work before “Send” were long and dear, it would be worth keeping the others away from the beginning.",

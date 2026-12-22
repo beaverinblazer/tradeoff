@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "lost-and-twice",
-      "text": "Some reports are lost and some come twice, and the bill must be right in both cases"
+      "text": "Some reports are lost and some come twice, and both spoil the bill"
     },
     {
       "id": "paid-twice",
@@ -21,7 +21,10 @@
   "key": {
     "answer": "A",
     "reason": "lost-and-twice",
-    "decidedBy": ["Two reports in a hundred get lost", "a counter that only goes up"],
+    "decidedBy": [
+      "Two reports in a hundred get lost",
+      "a counter that only goes up"
+    ],
     "why": "Let the meter say what its counter shows. If that comes twice, it is the same number twice. If it gets lost, the next one makes up for it, because everything used in between is in it. The bill is then the last number minus the first. The system that is offered takes out the one in a hundred that comes twice, and the two that get lost are still missing on every bill. To shrug at both would leave the bills 1% too low on average, and nobody could say whose.",
     "cost": "One report alone no longer says how much was used, and a new meter begins with a new counter.",
     "whatFlips": "If the meter had no memory of its own, only the use since the last report, each report would need a number and an answer.",

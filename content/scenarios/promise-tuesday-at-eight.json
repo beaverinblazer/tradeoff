@@ -21,7 +21,10 @@
   "key": {
     "answer": "A",
     "reason": "two-seconds",
-    "decidedBy": ["which took two seconds", "no more hung up than usual"],
+    "decidedBy": [
+      "which took two seconds",
+      "no more hung up than usual"
+    ],
     "why": "Everything needed for a yes at once is there: it’s rare, somebody notices, and €40 make it good. But that is only worth it if waiting costs more, and here it costs nothing. 900 appointments, one in 60: that’s 15 calls each evening and €600 a day, to save two seconds. So look first, and write it down in the same moment.",
     "cost": "Two seconds in each call. And if the calendar is down, the assistant can’t settle anything.",
     "whatFlips": "If the calendar took a minute to answer and every tenth caller hung up, the €40 would be the smaller price.",

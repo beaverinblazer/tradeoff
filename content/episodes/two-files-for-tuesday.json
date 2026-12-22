@@ -1,0 +1,43 @@
+{
+  "id": "two-files-for-tuesday",
+  "unit": 9,
+  "place": 7,
+  "title": "Two files for Tuesday",
+  "story": "Every night a program works out what each restaurant has earned, and writes it into a file for the bank. It runs on two machines, so that one may fail. They have an arrangement: whoever begins puts up a sign, “I’m doing it”, and after five minutes the sign falls down by itself, in case somebody has died.\n\nOn Tuesday morning the file is an early one. The corrections of the night are missing, and they had been in it at three o’clock, for Liis had looked. (Liis looks at such things at three o’clock.) Nobody has touched the file since. Both machines say that they have done their work, and both are pleased with it.",
+  "diagram": {
+    "id": "one-order-many-hands",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Amazon, October 2025. In one region, the address of the database DynamoDB suddenly leads nowhere. Nobody can reach it, and a great many other services need it. The addresses are looked after by a system of its own: one part keeps writing new plans, and several workers carry them out, each by itself, so that one may fail. Old plans are cleared away. Now that system can’t repair the address either, and people have to do it by hand.",
+    "choices": [
+      {
+        "id": "empty-plan",
+        "text": "The part that writes the plans had written an empty one, and all the workers carried it out one after another"
+      },
+      {
+        "id": "both-waited",
+        "text": "Two workers wanted to change the address in the same moment, and each was waiting for the other to be done"
+      },
+      {
+        "id": "late-worker",
+        "text": "A worker that was very late wrote an old plan over the new one, and another then cleared that old plan away"
+      },
+      {
+        "id": "too-many-asked",
+        "text": "So many programs asked for the address after a short failure that the workers couldn’t keep up any more"
+      }
+    ],
+    "key": {
+      "answer": "late-worker",
+      "why": "One worker had met unusual delays. Before it began, it had checked that its plan was newer than the one in use. But when it got to this address, that was long out of date, and another worker had put a much newer plan in place. The late one wrote over it. Then the other tidied up and deleted all very old plans, and one of them was now in use. The address was empty. Every worker had done exactly what it was built for. What was missing was somebody at the address itself to say: “I have already seen a newer one.”"
+    },
+    "postmortem": "aws-dynamodb-2025"
+  },
+  "ladder": {
+    "decision": 29,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["reading-from-one-moment"]
+}

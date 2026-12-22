@@ -1,0 +1,54 @@
+{
+  "id": "the-fourth-step-fails",
+  "number": 20,
+  "kind": "teach-back",
+  "title": "The fourth step fails",
+  "version": 1,
+  "unit": 9,
+  "after": "where-is-it-stuck",
+  "decisions": [22],
+  "persona": "You are a new colleague, friendly and exact, in your second week. You know databases and you know what a transaction is. That is why you wonder where it has gone. On Thursday you will look after orders alone for the first time. If I use a word you couldn’t know, that is a good thing to ask about.\nWhat a full explanation has in it, for you to compare with, never to say: there is no transaction over all six steps, since the card company only takes money and gives it back, and each team has its own database. So the first three steps are finished and stay finished. Undoing means doing something new: money back, the kitchen told to stop. One part knows the plan, writes down what is done, and goes back in the right order. Undoing can fail too, so it is tried again until it works, and must do no harm if it happens twice. For a while the customer can see something that is taken back later. The price is one more part to build and run. With two or three steps, each could simply start the next.",
+  "case": "A new colleague will look after our orders on Thursday. An order has six steps: it is saved, it is paid, the kitchen hears of it, a courier is booked, the customer gets a receipt, and the restaurant’s account is brought up to date. Explain in about two minutes what happens when the fourth step fails, because no courier is free. Say what has already happened by then, who notices, what is undone and how, what the customer sees meanwhile, and why we don’t do it in one transaction. Then the colleague asks up to three questions.\nTalk as you would at the coffee machine. You may look at the page of the decision before you begin, but not while you talk.",
+  "guide": [
+    {
+      "dimension": "What is undone, and how",
+      "scores": [
+        "Says that it is “rolled back”, as in one database",
+        "Says that something must be undone, but not what",
+        "Names one step and how it is undone, such as the money that goes back",
+        "Goes through all that is done by then, and what is done about each",
+        "Does that, and says that undoing is a new step, which can fail and is tried again"
+      ]
+    },
+    {
+      "dimension": "Who knows about it",
+      "scores": [
+        "Doesn’t say who notices",
+        "Says that “the system” notices",
+        "Says that some part must know how far the order has got",
+        "Says that one part has the plan, writes down each step and leads the way back",
+        "Does that, and says when it would be enough that each step starts the next"
+      ]
+    },
+    {
+      "dimension": "Why not one transaction",
+      "scores": [
+        "Isn’t mentioned, or says it would be possible",
+        "Says that it doesn’t work, without a reason",
+        "Gives one reason, such as several databases",
+        "Says that the card company can’t take part, or that the teams want to stay apart",
+        "Does that, and says what we pay for it: for a while things can be seen that are taken back"
+      ]
+    },
+    {
+      "dimension": "Clear to somebody new",
+      "scores": [
+        "Could not be followed",
+        "Many words that stay unexplained",
+        "The main line is clear, the details are not",
+        "Clear, in plain words or with one order as an example",
+        "Clear, with an example, and the questions are answered simply and correctly"
+      ]
+    }
+  ]
+}
