@@ -21,19 +21,19 @@ export function useDayNow(content: Content, store: ProgressStore): DayNow {
   );
 }
 
-/** Today's date, also in a tab that was left open overnight. */
-export function useToday(): LocalDay {
+/** Today's date, also in a tab that was left open overnight, and a way to look at the clock again. */
+export function useToday(): [LocalDay, () => void] {
   const [today, setToday] = useState(() => localDay(new Date()));
+  const look = useCallback(() => {
+    setToday(localDay(new Date()));
+  }, []);
   useEffect(() => {
-    const look = () => {
-      setToday(localDay(new Date()));
-    };
     document.addEventListener('visibilitychange', look);
     addEventListener('focus', look);
     return () => {
       document.removeEventListener('visibilitychange', look);
       removeEventListener('focus', look);
     };
-  }, []);
-  return today;
+  }, [look]);
+  return [today, look];
 }

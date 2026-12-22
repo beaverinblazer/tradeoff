@@ -10,7 +10,7 @@ import { ProgressStore } from '../progress/store.ts';
 import { deckOf } from '../schedule/deck.ts';
 import { emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
 import { checkDigit } from '../sessions/code.ts';
-import { changeMemo } from '../sessions/memo.ts';
+import { changeMemo, readMemo } from '../sessions/memo.ts';
 import { dayOf } from './day.ts';
 
 const content = fixtureContent();
@@ -363,7 +363,8 @@ describe('one more episode', () => {
     });
     await reload();
     expect(page()).toContain('That’s it for today');
-    expect(page()).toContain('What you went on with is still open');
+    expect(page()).toContain('You can go on with Episode 1.2');
+    expect(screen.getByRole('button', { name: 'Go on' }).classList.contains('main')).toBe(false);
     expect(document.querySelector('section ul')?.textContent).not.toContain('Episode 1.2');
     await start('Go on');
     expect(title()).toBe('Episode 1.2');
@@ -381,6 +382,42 @@ describe('one more episode', () => {
     await doTheRest();
     expect(store.state.history.episodes).toHaveLength(2);
     expect(more()).toBeTruthy();
+  });
+
+  it('says after the episode, too, that its cards may be gone on with', async () => {
+    await askForMore();
+    await store.record(recordEpisode(emptyHistory(), 'fixture-weak-point', new Date()));
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(page()).toContain('You can go on where you left off, about');
+    });
+  });
+
+  it('that is taken after midnight, or gone on with, shows the new day and starts nothing', async () => {
+    await open();
+    await start();
+    await doTheRest();
+    vi.setSystemTime(new Date(2026, 11, 2, 0, 3));
+    fireEvent.click(more());
+    await waitFor(() => {
+      expect(page()).toContain('Today takes');
+    });
+    expect(location.hash).toBe('#/today');
+    expect(readMemo().asked).toBeUndefined();
+
+    // The same for an episode that was left halfway.
+    await start();
+    await doTheRest();
+    fireEvent.click(more());
+    await screen.findByRole('progressbar');
+    location.hash = '#/today';
+    const goOn = await screen.findByRole('button', { name: 'Go on' });
+    vi.setSystemTime(new Date(2026, 11, 3, 0, 3));
+    fireEvent.click(goOn);
+    await waitFor(() => {
+      expect(page()).toContain('Today takes');
+    });
+    expect(location.hash).toBe('#/today');
   });
 
   it('comes after an AI session that waits, which is offered first', async () => {
