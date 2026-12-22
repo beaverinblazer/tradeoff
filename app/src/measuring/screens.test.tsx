@@ -27,11 +27,11 @@ const answersIn = (part: Part) =>
   store.state.history.answers.filter((answer) => answer.part === part);
 
 /** The app at a screen, with the log read, as after a reload. */
-async function open(hash = '#/today') {
+async function open(hash = '#/today', its = content) {
   location.hash = hash;
   store = new ProgressStore();
   await store.load();
-  render(<App store={store} content={Promise.resolve(content)} />);
+  render(<App store={store} content={Promise.resolve(its)} />);
   await waitFor(() => {
     expect(page()).not.toMatch(/Loading|One moment/);
   });
@@ -310,6 +310,18 @@ describe('the final test', () => {
     await goTo('#/today');
     expect(page()).toContain('Episode 3.1');
     expect(page()).not.toMatch(/final test/i);
+  });
+
+  it('on a day with nothing else, it is what there is to do', async () => {
+    const kept = content.scenarios.filter(({ id }) => QUESTIONS.includes(id));
+    await seed(course());
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/today', { ...content, scenarios: kept, sessions: [] });
+    expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
+    expect(page()).not.toMatch(/Nothing is due|What comes next/);
+    expect([...document.querySelectorAll('.button.main')].map((one) => one.textContent)).toEqual([
+      'Start the final test',
+    ]);
   });
 
   it('left halfway, it keeps the answers, and the last unit stays closed', async () => {
