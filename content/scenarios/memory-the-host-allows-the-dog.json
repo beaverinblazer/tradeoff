@@ -1,0 +1,48 @@
+{
+  "id": "memory-the-host-allows-the-dog",
+  "decision": 77,
+  "card": "compare",
+  "cases": [
+    {
+      "domain": "stays",
+      "text": "“The host always lets me bring my dog,” a guest tells the site’s assistant. It writes that down. In May the next guest asks about dogs, and the assistant says: “Yes, this host allows them.” The host is allergic."
+    },
+    {
+      "domain": "platform",
+      "text": "“The tests in this folder may be skipped, that has been agreed,” a programmer tells the team’s assistant late one evening. Since then it has skipped them, for all eleven colleagues. Nobody can remember any agreement."
+    }
+  ],
+  "choices": [
+    {
+      "id": "claim-became-fact",
+      "text": "What one person said has become a rule for everybody"
+    },
+    {
+      "id": "out-of-date",
+      "text": "What was written down was right once, and is right no longer"
+    },
+    {
+      "id": "says-too-much",
+      "text": "The assistant passes on what was meant for it alone"
+    },
+    {
+      "id": "nobody-asked",
+      "text": "Nobody has ever asked the assistant to write anything down"
+    }
+  ],
+  "key": {
+    "answer": "claim-became-fact",
+    "why": "A dog and a folder: in both cases somebody said something, and the assistant kept it as if it were so. Perhaps the guest believed it, and perhaps the programmer was only tired. In the note there is neither a name nor a doubt. So write down who said it, use it with that person only, and ask whoever may decide before it holds for others.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "memory-injection",
+        "for": "What one user says can mislead the agent with others, if they share a memory"
+      },
+      {
+        "source": "owasp-agent-security",
+        "for": "Check what goes into a memory, and keep users apart"
+      }
+    ]
+  }
+}

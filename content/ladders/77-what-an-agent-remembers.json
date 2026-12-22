@@ -1,0 +1,48 @@
+{
+  "decision": 77,
+  "setting": "The helper for restaurants. Each step is another task.",
+  "steps": [
+    {
+      "change": "“Translate this menu into Portuguese, please.” It is done in one go.",
+      "best": "A",
+      "why": "Everything it needs is in the menu, and when the translation is there, the work is over. A note would only be one more thing that can be wrong next time. If the conversation gets long, it can be shortened.",
+      "youPay": "The next time, it begins with nothing."
+    },
+    {
+      "change": "An owner explains the same three wishes every morning.",
+      "best": "B",
+      "why": "These wishes should last, and no system of ours has a field for them. So the helper keeps one page for this owner, and both can read and change it. The next morning it begins with the page.",
+      "youPay": "A page to show, to correct and to delete. And what stands in it can be out of date."
+    },
+    {
+      "change": "“Where is order 4471 now?” Yesterday’s note says “with the courier”. The order system says “eaten”.",
+      "best": "C",
+      "why": "An order moves on, and a note doesn’t. The system knows it exactly, and a look takes a moment. What another system keeps up to date doesn’t belong in the notes at all.",
+      "youPay": "A look-up each time, and rights that must be set."
+    },
+    {
+      "change": "A new menu, on which the owner and the helper work for three weeks. What was tried and thrown away stands in no system.",
+      "best": "B",
+      "why": "The work lasts longer than any conversation. The finished menu can be saved, but not why the third soup had to go. If that isn’t written down, the helper will propose it again on Thursday. So after each day: what is settled, what was dropped and why, what comes next.",
+      "youPay": "A page to show, to correct and to delete."
+    }
+  ],
+  "sources": [
+    {
+      "source": "anthropic-context-engineering",
+      "for": "When a conversation is enough, when notes are needed, and when to fetch data afresh"
+    },
+    {
+      "source": "anthropic-long-running-agents",
+      "for": "Work of many days: write down after each part what is done and what comes next"
+    },
+    {
+      "source": "memory-injection",
+      "for": "Why a note is a claim and not an order"
+    },
+    {
+      "source": "gdpr-17",
+      "for": "Notes about people must be found and erased when they ask"
+    }
+  ]
+}

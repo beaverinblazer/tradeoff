@@ -1,0 +1,59 @@
+{
+  "decision": 74,
+  "setting": "Larger jobs that we give to agents. Each step is another job.",
+  "steps": [
+    {
+      "change": "Write one restaurant’s menu afresh. The names of the dishes, their order and the tone must fit together.",
+      "best": "A",
+      "why": "What the soup is called on page one decides how it is called on page three. If two agents wrote half a menu each, somebody would have to make one menu out of two. The whole menu fits easily into one memory, so nothing speaks for a second agent.",
+      "youPay": "One dish after another."
+    },
+    {
+      "change": "Compare the food rules of twenty cities. Each city stands alone, there are thousands of pages, nothing is changed, and the answer is worth a lot.",
+      "best": "B",
+      "why": "No city has to wait for another, and all together they are far too much for one memory. So one agent hands out the cities, and each helper reads one and sends back a short report. It costs several times as much, and here that is a small sum beside what the answer is worth.",
+      "youPay": "Several times the tokens, and a leader that has seen only the reports.",
+      "contested": {
+        "why": "The other side stays with one agent. It takes city after city, writes a page after each one, and begins the next with an empty memory. Then no city gets mixed up with another, all twenty are read in the same way, and it costs much less. It takes a day and not an hour. Which is better depends on whether anybody is waiting."
+      }
+    },
+    {
+      "change": "Change the rules for the couriers’ pay in our code. Each change builds on the ones before, and a mistake that nobody sees costs a lot of money.",
+      "best": "C",
+      "why": "The change itself belongs in one pair of hands. But whoever has written something reads what was meant, and not what is there. A second agent that knows only the task and the result has nothing to believe in. It is one more run, against a wrong pay-day for thousands. How much it finds is not settled: a small study from 2026 saw no clear gain over one look by the first agent itself. So count what it finds, and stop if it isn’t much.",
+      "youPay": "A second run, and remarks that aren’t all right."
+    },
+    {
+      "change": "Plan the start in a new city. Helpers have tried it: one planned for 200 couriers, one ordered 80 bags, and the third advertised a day on which nothing is open yet.",
+      "best": "A",
+      "why": "Each of the three plans was sensible. But how many bags we need hangs on the couriers, and the day hangs on both. Such choices need one that knows them all. The helpers may still look things up for it: what permits cost, who sells bags.",
+      "youPay": "One thing after another, within one memory."
+    }
+  ],
+  "sources": [
+    {
+      "source": "anthropic-multi-agent-research",
+      "for": "Broad reading suits helpers; work where the parts need each other doesn’t"
+    },
+    {
+      "source": "scaling-agent-systems",
+      "for": "The same split in numbers: gains for tasks that fall into parts, losses for plans that build up step by step"
+    },
+    {
+      "source": "one-agent-equal-budget",
+      "for": "The case for one agent: with the same budget it does as well"
+    },
+    {
+      "source": "why-multi-agent-fails",
+      "for": "How agents that don’t fit together fail"
+    },
+    {
+      "source": "claude-code-best-practices",
+      "for": "The case for a check by an agent that hasn’t seen the work"
+    },
+    {
+      "source": "cross-context-review",
+      "for": "A small test of such checks, without a clear gain over one look in the same session (2026)"
+    }
+  ]
+}

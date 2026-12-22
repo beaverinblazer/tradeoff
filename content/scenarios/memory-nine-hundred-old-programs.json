@@ -1,0 +1,43 @@
+{
+  "id": "memory-nine-hundred-old-programs",
+  "card": "fork",
+  "decision": 77,
+  "domain": "platform",
+  "text": "A bank has 900 old programs, and hardly anybody knows them. An agent answers the programmers’ questions: “What does this one do, and who needs it?” Everything is in the code, but to find it out takes twelve minutes and €2. There are 150 questions a day, and most are about the same forty programs. Each program has a version number that goes up with every change. On a normal day two of the forty change. Last year a team wrote a handbook by hand. After half a year a third of it was wrong, and nobody could say which third.",
+  "reasons": [
+    {
+      "id": "twelve-minutes-again",
+      "text": "To find it out again is dear, and an old answer can be told by its version"
+    },
+    {
+      "id": "code-is-right",
+      "text": "The code is always right, and everything beside it grows old"
+    },
+    {
+      "id": "each-by-itself",
+      "text": "Each question stands by itself and is done in one go"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "To read the code afresh for each question costs €300 a day and thirty hours of waiting. If the agent keeps a page for each program, it reads each of the forty once. After that it is two a day, for €4, and the others are answered at once. The code is right, and pages do grow old: the handbook has shown it. But it had no version numbers. If a page says which version it is about, one comparison shows if it is still true.",
+    "cost": "The first one to ask after a change waits twelve minutes. And if the agent has misunderstood a program, it says so to everybody, until somebody corrects the page.",
+    "whatFlips": "If all forty programs changed every day, no page would live long enough to be read twice.",
+    "reason": "twelve-minutes-again",
+    "decidedBy": [
+      "takes twelve minutes and €2",
+      "Each program has a version number that goes up with every change"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-context-engineering",
+        "for": "Notes kept outside the conversation, and data fetched when needed: often the two together"
+      },
+      {
+        "source": "owasp-agent-security",
+        "for": "Check what goes into a memory, and let it run out"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "agents-ten-towns-on-a-river",
+  "card": "shift",
+  "decision": 74,
+  "domain": "video",
+  "text": "For a film about a river, an agent lets ten helpers read the archives of ten towns, one town each. They send back what they have found, and it puts the finds in order.",
+  "option": "B",
+  "newFact": "The director now also wants the script from them: ten scenes, each of which takes up where the last one ended.",
+  "key": {
+    "answer": "less",
+    "why": "For the reading nothing has changed: ten archives, and none of them needs the others. But the scenes hang on each other. If ten helpers wrote one each, the river would have ten beginnings. So the finds can still come from the helpers, and the script should come from one. The choice fits only half of the work now.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-multi-agent-research",
+        "for": "Good for reading side by side, poor where the parts need each other"
+      },
+      {
+        "source": "cognition-multi-agents",
+        "for": "Several may think, and one should write"
+      }
+    ]
+  }
+}

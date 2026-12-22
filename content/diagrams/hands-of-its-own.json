@@ -64,7 +64,95 @@
       "kind": "store",
       "column": 2,
       "row": 3,
-      "from": 2
+      "from": 2,
+      "until": 6
+    },
+    {
+      "id": "new-table",
+      "label": "One table",
+      "kind": "store",
+      "column": 0,
+      "row": 4,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "city-reader",
+      "label": "Who reads?",
+      "kind": "model",
+      "column": 1,
+      "row": 4,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "city-rules",
+      "label": "Rules of 20 cities",
+      "kind": "store",
+      "column": 2,
+      "row": 4,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "reviews",
+      "label": "Reviews",
+      "kind": "external",
+      "column": 0,
+      "row": 4,
+      "from": 5,
+      "until": 6
+    },
+    {
+      "id": "thanks-agent",
+      "label": "Thank-you agent",
+      "kind": "model",
+      "column": 1,
+      "row": 4,
+      "from": 5,
+      "until": 6
+    },
+    {
+      "id": "customer-data",
+      "label": "All about our customers",
+      "kind": "store",
+      "column": 2,
+      "row": 4,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "thank-you-mail",
+      "label": "Email",
+      "kind": "external",
+      "column": 1,
+      "row": 5,
+      "from": 5,
+      "until": 6
+    },
+    {
+      "id": "form-reader",
+      "label": "Reader with a form",
+      "kind": "model",
+      "column": 1,
+      "row": 2,
+      "from": 7
+    },
+    {
+      "id": "owner",
+      "label": "Owner in Porto",
+      "kind": "client",
+      "column": 0,
+      "row": 3,
+      "from": 7
+    },
+    {
+      "id": "restaurant-helper",
+      "label": "Menu helper",
+      "kind": "model",
+      "column": 1,
+      "row": 3,
+      "from": 7
     }
   ],
   "arrows": [
@@ -74,7 +162,8 @@
       "end": "helper",
       "label": "asks",
       "kind": "waits",
-      "from": 1
+      "from": 1,
+      "until": 5
     },
     {
       "id": "pays-back",
@@ -98,7 +187,8 @@
       "end": "letter",
       "label": "writes",
       "kind": "does-not-wait",
-      "from": 1
+      "from": 1,
+      "until": 5
     },
     {
       "id": "checks-rule",
@@ -114,7 +204,8 @@
       "end": "messages",
       "label": "reads",
       "kind": "waits",
-      "from": 2
+      "from": 2,
+      "until": 6
     },
     {
       "id": "reads-reports",
@@ -122,7 +213,8 @@
       "end": "courier-reports",
       "label": "reads",
       "kind": "waits",
-      "from": 2
+      "from": 2,
+      "until": 6
     },
     {
       "id": "looks-up-payments",
@@ -139,7 +231,126 @@
       "end": "payment-system",
       "label": "looks up, refunds",
       "kind": "waits",
-      "from": 4
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "reads-cities",
+      "start": "city-reader",
+      "end": "city-rules",
+      "label": "reads",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "fills-table",
+      "start": "city-reader",
+      "end": "new-table",
+      "label": "writes",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "helper-pays-little",
+      "start": "helper",
+      "end": "payment-system",
+      "label": "up to €20",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "reads-reviews",
+      "start": "thanks-agent",
+      "end": "reviews",
+      "label": "reads",
+      "kind": "waits",
+      "from": 5,
+      "until": 6
+    },
+    {
+      "id": "sees-customers",
+      "start": "thanks-agent",
+      "end": "customer-data",
+      "label": "sees all",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "sends-thanks",
+      "start": "thanks-agent",
+      "end": "thank-you-mail",
+      "label": "sends",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 6
+    },
+    {
+      "id": "to-read",
+      "start": "helper",
+      "end": "support-team",
+      "label": "900 a day",
+      "kind": "does-not-wait",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "sends-on",
+      "start": "support-team",
+      "end": "letter",
+      "label": "has read it",
+      "kind": "does-not-wait",
+      "from": 6
+    },
+    {
+      "id": "reader-reads",
+      "start": "form-reader",
+      "end": "messages",
+      "label": "reads",
+      "kind": "waits",
+      "from": 7
+    },
+    {
+      "id": "form-to-helper",
+      "start": "form-reader",
+      "end": "helper",
+      "label": "form",
+      "kind": "does-not-wait",
+      "from": 7
+    },
+    {
+      "id": "writes-again",
+      "start": "helper",
+      "end": "letter",
+      "label": "writes",
+      "kind": "does-not-wait",
+      "from": 7
+    },
+    {
+      "id": "the-rest",
+      "start": "helper",
+      "end": "support-team",
+      "label": "the rest",
+      "kind": "does-not-wait",
+      "from": 7
+    },
+    {
+      "id": "owner-writes",
+      "start": "owner",
+      "end": "restaurant-helper",
+      "label": "writes a menu",
+      "kind": "waits",
+      "from": 7
+    },
+    {
+      "id": "sees-orders",
+      "start": "restaurant-helper",
+      "end": "order-records",
+      "label": "can look up",
+      "kind": "waits",
+      "from": 7
     }
   ]
 }

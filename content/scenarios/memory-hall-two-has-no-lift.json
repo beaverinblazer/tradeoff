@@ -1,0 +1,41 @@
+{
+  "id": "memory-hall-two-has-no-lift",
+  "card": "price",
+  "decision": 77,
+  "domain": "events",
+  "text": "A theatre has an agent that answers visitors, and it writes down what it learns. In autumn it learnt that there is no lift to hall 2. Since then nobody has had to look that up, and whoever comes in a wheelchair is told at once to choose a play in hall 1. In March a lift was built, and it stands in the list of rooms, with a photo. In June a visitor in a wheelchair asks at the desk: “Why do I never get to see anything in hall 2?”",
+  "option": "B",
+  "choices": [
+    {
+      "id": "true-today",
+      "text": "That what it says is true on the day on which it says it"
+    },
+    {
+      "id": "answer-at-once",
+      "text": "That it can answer without asking anybody first"
+    },
+    {
+      "id": "knows-the-halls",
+      "text": "That it knows more about the house than a new colleague"
+    },
+    {
+      "id": "own-words",
+      "text": "That visitors can ask in their own words and at any hour"
+    }
+  ],
+  "key": {
+    "answer": "true-today",
+    "why": "It answered at once, in good words, and it knew the house well: the house of last autumn. A note doesn’t notice that the world has changed. The list of rooms knew about the lift in March. So what stands in a list belongs there. And whatever remains in the notes needs a date, so that somebody can ask in spring if it still holds.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-context-engineering",
+        "for": "Stored knowledge can go stale, and fetching avoids that"
+      },
+      {
+        "source": "owasp-agent-security",
+        "for": "Let memories run out"
+      }
+    ]
+  }
+}

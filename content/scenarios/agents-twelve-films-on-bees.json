@@ -1,0 +1,43 @@
+{
+  "id": "agents-twelve-films-on-bees",
+  "card": "fork",
+  "decision": 74,
+  "domain": "video",
+  "text": "A site makes a course of twelve films on keeping bees, and an agent writes the scripts. In a trial, twelve agents wrote one script each. After 20 minutes all of them were there, for €9. The hive had three different names, and film 6 took for granted what only film 9 explains. An editor needed two days. An agent that writes film after film takes five hours, and then the editor had half a day to do. When another agent read those scripts first, it was still half a day. Filming begins in three weeks.",
+  "reasons": [
+    {
+      "id": "hang-together",
+      "text": "Every film uses the words and the examples of the films before it"
+    },
+    {
+      "id": "twenty-minutes",
+      "text": "What takes five hours in a row is there in twenty minutes"
+    },
+    {
+      "id": "three-names",
+      "text": "Another agent would have found the three names of the hive"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Each of the twelve scripts was good. But what the hive is called is chosen in film 1, and the other eleven agents never heard of it. The twenty minutes were paid for with a day and a half of an editor’s time. And nobody is in a hurry: with three weeks to go, five hours are as good as twenty minutes. Reading it all once more is a good idea in general, but here it was tried, and it saved the editor nothing.",
+    "cost": "Five hours in a row, and a slip in film 1 goes on into all the others.",
+    "whatFlips": "If the films were about twelve animals and each stood by itself, they could be written side by side.",
+    "reason": "hang-together",
+    "decidedBy": [
+      "film 6 took for granted what only film 9 explains",
+      "Filming begins in three weeks"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-multi-agent-research",
+        "for": "Work whose parts need each other suits several agents badly"
+      },
+      {
+        "source": "scaling-agent-systems",
+        "for": "Losses where each step builds on the last"
+      }
+    ]
+  }
+}

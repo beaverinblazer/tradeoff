@@ -1,0 +1,54 @@
+{
+  "decision": 76,
+  "setting": "Agents that read what customers write.",
+  "steps": [
+    {
+      "change": "It sums up public reviews for our staff. It sees nothing else and can’t send anything.",
+      "best": "D",
+      "why": "Suppose somebody writes a review that talks the agent into something. Then our staff read a silly summary. There is no secret in it and no way out. So a filter for the worst, and a look at it now and then, are quite enough.",
+      "youPay": "A silly summary now and then."
+    },
+    {
+      "change": "It should now thank people by email for their reviews. For that, it was given everything that we know about them, their orders too.",
+      "best": "A",
+      "why": "Now all three things are together: strangers’ words, private data and a way out. But a thank-you doesn’t need the orders. Without them, the cleverest review can talk it into a strange thank-you, and into nothing worse.",
+      "youPay": "A thank-you that knows nothing about the order."
+    },
+    {
+      "change": "It should answer questions about orders by email, thousands a day. Nearly all want one of a few things. A poorer answer now and then is all right.",
+      "best": "B",
+      "why": "This time all three are needed. So one part reads the email and fills in a small form: which order, which question. It sees no orders. The other part sees the order and the form, and never the email. A stranger’s sentence ends at the form, because there is no field for it. The answer goes to the address that belongs to the order, and not to one from the email.",
+      "youPay": "Some questions that it can no longer answer."
+    },
+    {
+      "change": "Now it is disputes, fifteen a day. No two are alike, and no form fits.",
+      "best": "C",
+      "why": "In a dispute, what counts is just what no form foresees. So something has to read the whole letter and see the orders, and then a stranger’s sentence can reach that far. But fifteen a day can be read. Somebody looks at each answer before it goes, and at where it goes.",
+      "youPay": "A person reads each one before it goes out."
+    },
+    {
+      "change": "There are 900 a day. Most of them do fit a form, as it turns out, and the rest may get a poorer answer.",
+      "best": "B",
+      "why": "With 900 a day, somebody still clicks, and nobody reads. A check that isn’t one is worse than none, because everybody relies on it. So build the form for the most, and send the rest to a person or give them a simple answer. Then the few that a person sees are few enough again.",
+      "youPay": "Some disputes that it can no longer answer."
+    }
+  ],
+  "sources": [
+    {
+      "source": "agents-rule-of-two",
+      "for": "Which two of the three an agent may have, and when a person is needed"
+    },
+    {
+      "source": "injection-design-patterns",
+      "for": "Ways to keep the reading part from steering the rest, and what each of them costs"
+    },
+    {
+      "source": "injection-by-design",
+      "for": "The same idea tested: a little less gets done, and strangers’ text can’t change the plan"
+    },
+    {
+      "source": "anthropic-auto-mode",
+      "for": "What happens to people who are asked too often"
+    }
+  ]
+}

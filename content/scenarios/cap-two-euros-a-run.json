@@ -1,0 +1,36 @@
+{
+  "id": "cap-two-euros-a-run",
+  "note": "what-a-run-may-cost",
+  "domain": "assistant",
+  "text": "An assistant for shops starts a run for each email that comes in, about 400 a day, for 20 cents each. No run may cost more than €2. On Saturday it writes to an address that answers every email by itself: “I’m on holiday.” The assistant thanks it politely. By Monday morning there have been 9,000 runs.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "each-was-allowed",
+      "text": "Every run kept to its limit, and the bill was about €1,800"
+    },
+    {
+      "id": "stopped-at-two",
+      "text": "The limit has stopped it, so at most €2 were lost"
+    },
+    {
+      "id": "lower-limit",
+      "text": "With a limit of €1 for a run, it would have cost half as much"
+    }
+  ],
+  "key": {
+    "answer": "each-was-allowed",
+    "why": "9,000 runs of 20 cents are €1,800, and not one of them came near €2. The limit is there for a run that goes round in circles. Here the runs went round in circles, one after the other. A lower limit for each would have changed nothing. A limit for the day would have: at €120, one and a half times a normal day, it would have been over on Saturday afternoon.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-unbounded-consumption",
+        "for": "Quotas for each source and limits over time, not only for one request"
+      },
+      {
+        "source": "owasp-agent-security",
+        "for": "Watch and limit the costs for each user too"
+      }
+    ]
+  }
+}

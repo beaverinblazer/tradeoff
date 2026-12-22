@@ -1,0 +1,40 @@
+{
+  "id": "agents-ten-years-of-letters",
+  "card": "fork",
+  "decision": 74,
+  "domain": "documents",
+  "text": "A program reads what a firm has agreed with a supplier in ten years, and writes a report. Clerks order one in the evening and read it in the morning. An agent got 72 of 100 test questions right, for 40 cents a report. Then the team let it hand out the reading to six others: 81 right, after four minutes, for €2.40. “Nine more!” A programmer gave the first version €2.40 as well. It read all of it a second time, took half an hour, and got 81 right. When a report is wrong, somebody has to read the record of the run. For the version with six others these are seven records.",
+  "reasons": [
+    {
+      "id": "more-reading",
+      "text": "What made the reports better was more reading, and not more readers"
+    },
+    {
+      "id": "nine-more",
+      "text": "Nine more right answers in a hundred are well worth two euros"
+    },
+    {
+      "id": "four-minutes",
+      "text": "Four minutes are better than half an hour"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The two versions that got 81 cost the same, so the seven agents add nothing but speed. Reports are read in the morning, so nobody notices the speed. What people do notice is a wrong report, and then one record is quicker to read than seven. Nine more right answers may well be worth two euros. But that is a question about money, and not about how many agents share it.",
+    "cost": "Half an hour for each report, and if somebody wants one at once, there is no quick way.",
+    "whatFlips": "If the papers of ten years no longer fitted into one memory, the second reading would not help, and sharing them out would.",
+    "reason": "more-reading",
+    "decidedBy": ["read it in the morning", "gave the first version €2.40 as well"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "one-agent-equal-budget",
+        "for": "With the same budget for thinking, one agent does as well as several"
+      },
+      {
+        "source": "anthropic-multi-agent-research",
+        "for": "How much was spent explains most of the difference in one test of research"
+      }
+    ]
+  }
+}

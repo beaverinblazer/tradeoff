@@ -1,0 +1,43 @@
+{
+  "id": "memory-what-is-a-kilowatt-hour",
+  "card": "fork",
+  "decision": 77,
+  "domain": "energy",
+  "text": "On a page about saving electricity, people send a photo of their bill, from any company in the country, and ask what the numbers mean. An assistant explains it to them. After eight minutes or so they understand, and leave. The page has 50,000 visitors a month, and of a hundred, three come back within a year, nearly always with a new bill. “If it knew that these three heat with wood, they wouldn’t have to say so again,” says a programmer. That takes each of them a minute. Whoever stores something about visitors must be able to show it to them and delete it.",
+  "reasons": [
+    {
+      "id": "eight-minutes",
+      "text": "After eight minutes the matter is settled, and 97 don’t come back"
+    },
+    {
+      "id": "three-return",
+      "text": "Three in a hundred come back, and in a year these are many people"
+    },
+    {
+      "id": "numbers-exist",
+      "text": "The numbers on a bill stand in some system already"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Three in a hundred of 50,000 are 1,500 people, and each of them would save a minute: 25 hours, spread over all of them. For that, there would be 50,000 new pages a month about people, which somebody has to protect, show and delete. The numbers of the bill do stand in a system, but in that of a power company, and there are many of those. So the bill comes as a photo, and the conversation ends when it ends.",
+    "cost": "1,500 people a month say once more that they heat with wood.",
+    "whatFlips": "If most people came back each month to compare, a page about their house would be worth the trouble.",
+    "reason": "eight-minutes",
+    "decidedBy": [
+      "of a hundred, three come back within a year",
+      "After eight minutes or so they understand, and leave"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-context-engineering",
+        "for": "Keep what the task needs, and nothing more"
+      },
+      {
+        "source": "gdpr-17",
+        "for": "What is stored about people can be demanded back or erased"
+      }
+    ]
+  }
+}

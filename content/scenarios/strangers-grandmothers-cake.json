@@ -1,0 +1,44 @@
+{
+  "id": "strangers-grandmothers-cake",
+  "card": "fork",
+  "decision": 76,
+  "domain": "documents",
+  "text": "A company keeps documents for other firms, and some of them are public. Eleven times a day a stranger writes: “That is mine, take it down.” Once it was a grandmother’s cake, once a tattoo in a photo. An agent reads the letter, opens the document and the owner’s private notes on it, takes the document down if the letter is right, and writes to both sides. If it is wrong, a firm’s customers stand before an empty page. A form with ten fields was tried. Of the last hundred letters, 35 would have fitted. One clerk has three hours a day for this. To go through a case takes a quarter of an hour.",
+  "reasons": [
+    {
+      "id": "eleven-can-be-read",
+      "text": "No two are alike, and all of them can be read before anything happens"
+    },
+    {
+      "id": "form-for-some",
+      "text": "What fits the ten fields can go through them, and that is a beginning"
+    },
+    {
+      "id": "owners-notes",
+      "text": "The private notes are what makes it dangerous, and it can do without"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Eleven quarters of an hour are two hours and three quarters, so the clerk’s three hours are just enough. The agent does the searching and proposes an answer, and nothing is taken down or sent before the clerk has read it. The ten fields would take a third of the cases and leave the difficult ones, for a lot of work. And without the owner’s notes, the letter from the outside would be the only voice in the case.",
+    "cost": "Nearly three hours of a clerk each day, and an empty hour in it is not to be had.",
+    "whatFlips": "If twenty-five letters came in each day, the clerk would need more than six hours, or would begin to nod them through.",
+    "reason": "eleven-can-be-read",
+    "decidedBy": [
+      "Eleven times a day",
+      "Of the last hundred letters, 35 would have fitted",
+      "One clerk has three hours a day for this"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "agents-rule-of-two",
+        "for": "With all three things together, a person’s approval or another reliable check"
+      },
+      {
+        "source": "injection-design-patterns",
+        "for": "A person’s yes is worth something only while it isn’t asked for too often"
+      }
+    ]
+  }
+}

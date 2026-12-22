@@ -1,0 +1,32 @@
+{
+  "id": "cap-the-last-answer",
+  "note": "what-a-run-may-cost",
+  "domain": "public",
+  "text": "An office has an agent that searches old maps. For one run it has set a limit of €5. The program around the agent adds up the costs whenever an answer from the model has come in. One answer costs up to 80 cents. The agent has five helpers, which all work at the same time, and their costs are added too.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "a-few-more",
+      "text": "A run can cost several euros more than €5"
+    },
+    {
+      "id": "five-is-five",
+      "text": "A run costs €5 at most, because that is the limit"
+    },
+    {
+      "id": "six-times-five",
+      "text": "A run can cost €30, because each of the six has the limit"
+    }
+  ],
+  "key": {
+    "answer": "a-few-more",
+    "why": "The program sees a cost only when it is there. If €4.90 have been spent, all six may be in the middle of an answer, and each of these can still cost 80 cents: that makes nearly €10. There is only one limit for all of them, so €30 it isn’t. If the office can’t spend more than €5, it has to set the limit well below that.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "claude-agent-loop",
+        "for": "Costs are compared after each answer, so a run can go over by what is under way, helpers included"
+      }
+    ]
+  }
+}

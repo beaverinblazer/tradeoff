@@ -1,0 +1,43 @@
+{
+  "id": "memory-never-that-caterer-again",
+  "card": "fork",
+  "decision": 77,
+  "domain": "events",
+  "text": "From January to June, an agent plans a village festival with its organiser. What has been ordered stands in the booking system. What was turned down, and why, was only said in the chat: no glass, no brass band after ten, never again that caterer. In April the agent proposed the caterer for the third time. So the team stopped cutting off the old part of the chat. With 900 messages, each answer costs 70 cents, because all of them are sent along every time, and forty answers are given a day. And the caterer has come up again.",
+  "reasons": [
+    {
+      "id": "stands-nowhere",
+      "text": "What was turned down must last until June, and stands in no system"
+    },
+    {
+      "id": "cut-nothing",
+      "text": "If nothing is cut off, nothing can be lost"
+    },
+    {
+      "id": "system-is-right",
+      "text": "The booking system is always right, and anything beside it may be old"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The booking system knows what was ordered. It has no field for “never again”. And a chat of 900 messages costs €28 a day and still hides the one sentence that matters: the longer the text, the more easily something in it is passed over. A page with twenty lines holds all that was decided, for nearly nothing. The organiser can read it, and cross out the brass band.",
+    "cost": "Somebody must keep the page right. An old “no” on it holds until it is crossed out.",
+    "whatFlips": "If every refusal were entered in the booking system, with its reason, a look into it would be enough.",
+    "reason": "stands-nowhere",
+    "decidedBy": [
+      "What was turned down, and why, was only said in the chat",
+      "And the caterer has come up again"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-context-engineering",
+        "for": "Notes outside the conversation for long work, and why a very long conversation gets worse"
+      },
+      {
+        "source": "anthropic-long-running-agents",
+        "for": "Write down after each part what is settled"
+      }
+    ]
+  }
+}

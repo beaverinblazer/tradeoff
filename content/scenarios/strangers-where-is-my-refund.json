@@ -1,0 +1,48 @@
+{
+  "id": "strangers-where-is-my-refund",
+  "card": "fork",
+  "decision": 76,
+  "domain": "payments",
+  "text": "“Where is my refund?” people write to a payment company, 9,000 times a day. An agent reads each letter, looks into the payments and writes back. A letter may be about any payment, so it sees them all. 97 of 100 letters want one of four things: the date, the amount, the state or the card. A classifier in front stops letters that try to talk the agent into something. Somebody who knew how it works wrote a hundred such letters, and it stopped 80. About thirty of them really come in each day. If one succeeds, a stranger reads about somebody else’s money. The team could also spend three months building something else.",
+  "reasons": [
+    {
+      "id": "one-of-four",
+      "text": "All that the payments need to know from a letter is which one, and which of four things"
+    },
+    {
+      "id": "eighty-stopped",
+      "text": "80 of 100 are stopped, and each month the classifier can learn from the others"
+    },
+    {
+      "id": "sees-them-all",
+      "text": "An agent that sees all payments is wrong from the start"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "20 of 100 get through, and thirty come in each day: that is six strangers a day who may read about somebody else’s money. The classifier will learn, and so will they. Without the payments there would be no answer at all. To read 9,000 letters before they go out would take 150 hours a day, at a minute each. But hardly anything has to pass from a letter to the payments: a number, and one of four words. A part that sees no payments can read that out of the letter, and the part that sees them never gets the letter.",
+    "cost": "Three months of work, and 270 letters a day that want something else and go to a clerk.",
+    "whatFlips": "If half of the letters wanted something that nobody can foresee, four fields would answer too few of them.",
+    "reason": "one-of-four",
+    "decidedBy": [
+      "97 of 100 letters want one of four things",
+      "it stopped 80",
+      "About thirty of them really come in each day"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "injection-design-patterns",
+        "for": "The part that reads untrusted text gets no tools, and hands on only what fits"
+      },
+      {
+        "source": "injection-by-design",
+        "for": "Protection by design, for a few tasks less"
+      },
+      {
+        "source": "attacker-moves-second",
+        "for": "Defences that were tested with fixed texts fall when the attackers adapt"
+      }
+    ]
+  }
+}

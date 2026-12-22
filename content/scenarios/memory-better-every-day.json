@@ -1,0 +1,53 @@
+{
+  "id": "memory-better-every-day",
+  "card": "ask",
+  "decision": 77,
+  "domain": "assistant",
+  "text": "“Our assistant gets better every day,” says a team that sells it to shops. “After each talk with a customer it writes down what it has learnt.” That is all you are told. You have time for two questions.",
+  "questions": [
+    {
+      "id": "read-for-whom",
+      "text": "With whom does it use these notes later?",
+      "worth": 3,
+      "why": "If they come up only with the same customer, a false one harms whoever said it. If they come up with everybody, one customer can teach it something for all the others."
+    },
+    {
+      "id": "out-again",
+      "text": "How does a wrong note get out again, and who would notice it?",
+      "worth": 3,
+      "why": "What nobody can see, nobody can correct. Then it gets worse every day, and just as quietly."
+    },
+    {
+      "id": "how-many",
+      "text": "How many notes does it have by now?",
+      "worth": 0,
+      "why": "A thousand good ones are fine, and one bad one is not."
+    },
+    {
+      "id": "how-much-better",
+      "text": "By how much has it become better?",
+      "worth": 1,
+      "why": "A fair question, and the number would say something about last month, not about the next false note."
+    },
+    {
+      "id": "which-store",
+      "text": "In what kind of database are they?",
+      "worth": 0,
+      "why": "That can be changed in a week. It has nothing to do with what may be in there."
+    }
+  ],
+  "key": {
+    "why": "“It learns” means that something which a customer said will be believed later. So ask who will hear it, and who can take it back. The rest can be asked next week.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "memory-injection",
+        "for": "A record planted by one user misleads the agent when others ask, if they share a memory"
+      },
+      {
+        "source": "owasp-agent-security",
+        "for": "Keep the memories of different users apart"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "box-key-in-the-folder",
+  "note": "where-the-agents-code-runs",
+  "domain": "platform",
+  "text": "An agent repairs programs in a closed box. It can write in one folder and nowhere else on the disk. “So it can’t do any harm outside,” says the team. In the folder there is also the file with the key to the customer database. The box may call any address on the internet, since the agent often looks for instructions there.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "key-can-leave",
+      "text": "The key can leave the box, though no file outside is ever touched"
+    },
+    {
+      "id": "nothing-outside",
+      "text": "Nothing outside can be harmed, since the agent can’t write there"
+    },
+    {
+      "id": "hide-the-key",
+      "text": "If the agent is told not to open that file, the key is safe"
+    }
+  ],
+  "key": {
+    "answer": "key-can-leave",
+    "why": "The wall around the disk is good, and it is only one of two. Whatever lies in the folder can go to any address, and with the key somebody can open the database from anywhere. The agent need not mean any harm: one page with bad instructions is enough. So the key doesn’t belong in the box, and the box needs a list of the addresses that it may call.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-sandboxing",
+        "for": "Without a wall around the network, files can leave; keys are kept outside"
+      }
+    ]
+  }
+}

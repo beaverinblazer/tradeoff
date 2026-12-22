@@ -1,0 +1,37 @@
+{
+  "id": "agents-half-a-page-on-lamps",
+  "card": "price",
+  "decision": 74,
+  "domain": "assistant",
+  "text": "An assistant is to find out why customers of a shop send things back. One agent hands out twelve kinds of goods, from lamps to shoes, to twelve others. Each of them reads a thousand letters and sends back half a page with the main reasons. The report is good, and it is there within the hour. In May it turns out that the roof of the warehouse has been leaking since winter. In each of the twelve piles there were four letters about a wet box. Not one of the twelve half pages mentions them.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "small-in-each",
+      "text": "Noticing what is rare in each part and common in the whole"
+    },
+    {
+      "id": "all-letters",
+      "text": "Reading every single letter, and not only some of them"
+    },
+    {
+      "id": "not-in-line",
+      "text": "Getting on with the lamps while the shoes are still being read"
+    },
+    {
+      "id": "same-form",
+      "text": "Reports that can be laid next to each other and compared"
+    }
+  ],
+  "key": {
+    "answer": "small-in-each",
+    "why": "All letters were read, and quickly. But each helper knew only its own thousand, and four in a thousand are nothing worth mentioning. Forty-eight wet boxes would have been something. The leader could have seen that, but it got only half pages. So ask the helpers for the rare things too, or let the leader send out one more question: who else has a wet box?",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-multi-agent-research",
+        "for": "Helpers read a lot and send back only a short summary"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "as-i-said-yesterday",
+  "unit": 18,
+  "place": 7,
+  "title": "As I said yesterday",
+  "story": "Every morning at seven an owner in Porto opens our helper for restaurants, and together they write the menu of the day. And every morning begins the same way. No exclamation marks, please. Prices without cents. And the soup isn’t called “soup”, it is called “caldo”.\n\n“As I said yesterday,” writes the owner. “And the day before.” The helper is terribly sorry. It says so every morning, in very warm words, and with an exclamation mark.",
+  "diagram": {
+    "id": "hands-of-its-own",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we change?",
+    "choices": [
+      {
+        "id": "endless-talk",
+        "text": "One conversation that is never ended"
+      },
+      {
+        "id": "page-of-wishes",
+        "text": "A page of notes that both can correct"
+      },
+      {
+        "id": "order-system",
+        "text": "A look into our order system each morning"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "should-last",
+        "text": "These wishes should last, and none of our systems holds them"
+      },
+      {
+        "id": "nothing-cut",
+        "text": "Where nothing is cut off, nothing can be forgotten"
+      },
+      {
+        "id": "system-knows",
+        "text": "What stands in our own system is right, and notes grow old"
+      }
+    ],
+    "key": {
+      "answer": "page-of-wishes",
+      "reason": "should-last",
+      "why": "Three wishes, and they are the same every morning. The order system knows how much caldo was sold, but nobody has ever entered there that it mustn’t be called soup. A conversation that never ends holds the three sentences as well, somewhere under a year of menus. It gets dearer every day, and one morning it passes over them. A page with three lines is read in a moment. The owner can see it and change it, and that is as important as the page itself. For today’s prices the helper still looks into the system.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 77,
+    "steps": [1, 2, 3, 4]
+  }
+}
