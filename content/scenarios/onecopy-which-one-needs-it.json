@@ -1,0 +1,40 @@
+{
+  "id": "onecopy-which-one-needs-it",
+  "card": "note",
+  "note": "as-if-there-were-one-copy",
+  "domain": "community",
+  "text": "An app for clubs keeps four things in several copies: the number of members, the name of a new club, which only one may have, the photos of the last party, and the time each member was last there. To behave as if there were one copy costs time at each read.",
+  "choices": [
+    {
+      "id": "members",
+      "text": "The number of members needs it, because otherwise it would be wrong"
+    },
+    {
+      "id": "all-four",
+      "text": "All four need it, or people will see different things"
+    },
+    {
+      "id": "the-name",
+      "text": "Only what a club is called needs it"
+    },
+    {
+      "id": "last-there",
+      "text": "The time a member was last there needs it, for it changes most often"
+    }
+  ],
+  "key": {
+    "answer": "the-name",
+    "why": "If two clubs in two places each see that “Blue Kayak” is free, both take it, and that can’t be put right without a quarrel. A number of members that is some seconds old hurts nobody. That something changes often says nothing: the question is what somebody does with an old value.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-guarantees",
+        "for": "What it means that a read always gives the newest confirmed value, and that this costs a round of asking"
+      },
+      {
+        "source": "dynamodb-read-consistency",
+        "for": "A read from a copy may miss the last write and costs half as much; the latest is there if you ask for it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "careful-forty-million-members",
+  "card": "note",
+  "note": "a-small-careful-store",
+  "domain": "community",
+  "text": "A chain of gyms likes its etcd. It has never lost anything. Now the team wants to keep the members there too: 40 million of them, 300 bytes each. The makers suggest 8 gigabytes at most. “That’s only a few hundred bytes,” says someone.",
+  "choices": [
+    {
+      "id": "fits-easily",
+      "text": "It fits, for 300 bytes are far below the limit for one entry"
+    },
+    {
+      "id": "too-much",
+      "text": "It is too much"
+    },
+    {
+      "id": "fits-if-small",
+      "text": "It fits if only half of the members are active"
+    },
+    {
+      "id": "fits-with-more",
+      "text": "It fits as soon as more machines are added"
+    }
+  ],
+  "key": {
+    "answer": "too-much",
+    "why": "40 million times 300 bytes are 12 gigabytes. More machines don’t help, for each one keeps everything. They would only make the vote slower. Members belong in an ordinary database. What fits into the careful store is the line that says which machine of that database leads.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-limits",
+        "for": "How large one entry and the whole store may be"
+      },
+      {
+        "source": "etcd-why",
+        "for": "Made for a few gigabytes that many machines must agree on, not for a program’s data"
+      }
+    ]
+  }
+}

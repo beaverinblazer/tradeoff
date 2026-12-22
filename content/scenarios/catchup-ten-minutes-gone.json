@@ -1,0 +1,32 @@
+{
+  "id": "catchup-ten-minutes-gone",
+  "card": "note",
+  "note": "how-a-copy-catches-up",
+  "domain": "clinics",
+  "text": "A clinic’s database is 2 TB large, and a copy stands in the next house. A cleaner pulls the wrong plug, and for ten minutes the copy hears nothing. In that time, 4,000 entries are written on the main machine. It keeps the log of the last two days. “Now we need a new backup,” says somebody, “so nine hours.”",
+  "choices": [
+    {
+      "id": "new-backup",
+      "text": "The nine hours are needed, for the copy has a gap now"
+    },
+    {
+      "id": "only-the-gap",
+      "text": "The copy asks for the 4,000 entries, and after that it is up to date"
+    },
+    {
+      "id": "compare-all",
+      "text": "The copy must compare its 2 TB with the main machine first"
+    }
+  ],
+  "key": {
+    "answer": "only-the-gap",
+    "why": "The copy knows the last place in the log that it has read. The main machine still has everything from there on, for ten minutes are much less than two days. A gap in time isn’t a gap in the data as long as the log is there. After three days without a line, the nine hours would be right.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

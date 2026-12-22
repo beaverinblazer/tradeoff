@@ -1,0 +1,36 @@
+{
+  "id": "later-made-from-seven",
+  "card": "note",
+  "note": "later-or-at-the-same-time",
+  "domain": "documents",
+  "text": "An app for house rules counts the versions of each text on its server. The laptop of a caretaker loads version 7. While the caretaker writes, the office saves version 8. In the evening the laptop sends its text and adds: “made from version 7”.",
+  "choices": [
+    {
+      "id": "becomes-nine",
+      "text": "It is simply version 9, for it came last"
+    },
+    {
+      "id": "side-by-side",
+      "text": "It and version 8 stand side by side, and neither contains the other"
+    },
+    {
+      "id": "is-old",
+      "text": "It is older than version 8 and may be thrown away"
+    }
+  ],
+  "key": {
+    "answer": "side-by-side",
+    "why": "Version 8 was made from 7, and so was the caretaker’s text. Neither has seen the other. As version 9 it would quietly undo what the office had written. Thrown away, the caretaker’s evening would be gone. The small remark “made from 7” is what lets the server notice.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "couchdb-conflicts",
+        "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+      },
+      {
+        "source": "dynamo-paper",
+        "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+      }
+    ]
+  }
+}

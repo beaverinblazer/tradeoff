@@ -1,0 +1,36 @@
+{
+  "id": "order-ninety-and-twenty",
+  "card": "note",
+  "note": "order-without-a-clock",
+  "domain": "video",
+  "text": "Two studios cut films. Each numbers its steps, and messages take the numbers along. Studio A works day and night and has reached 90. Studio B has done little and has reached 20. The two haven’t written to each other since the start. Now someone asks which was first: step 90 in A or step 20 in B.",
+  "choices": [
+    {
+      "id": "b-first",
+      "text": "Step 20 was first, for twenty comes before ninety"
+    },
+    {
+      "id": "cannot-tell",
+      "text": "The numbers can’t tell, because no message has passed between the two"
+    },
+    {
+      "id": "same-time",
+      "text": "Both were at the same time, since there was no message"
+    },
+    {
+      "id": "a-first",
+      "text": "Step 90 was first, because A works faster"
+    }
+  ],
+  "key": {
+    "answer": "cannot-tell",
+    "why": "A’s high number only shows that A was busy. Step 20 in B may have been last night, and step 90 in A a week ago. The numbers are made for one thing: what builds on something else comes after it. Where nothing builds on anything, they still put all into one order, but it means nothing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "lamport-time-clocks",
+        "for": "Numbers that go up with each step and each message put causes before effects, but a higher number alone proves nothing"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "agree-four-two-one",
+  "card": "note",
+  "note": "agreeing-by-vote",
+  "domain": "platform",
+  "text": "Seven machines vote on who may change the settings of a service. Four stand in the main building, two in the one next to it and one across the river. “With seven, three may be gone,” says the team. So they are calm when they hear that the main building will have no power on Sunday.",
+  "choices": [
+    {
+      "id": "may-be-calm",
+      "text": "They may be calm, for three machines in two buildings go on"
+    },
+    {
+      "id": "no-decision",
+      "text": "Nothing can be decided on Sunday, for three of seven are left"
+    },
+    {
+      "id": "needs-river",
+      "text": "It depends on whether the one across the river is the leader"
+    },
+    {
+      "id": "smaller-group",
+      "text": "The three that are left count as the whole group on Sunday"
+    }
+  ],
+  "key": {
+    "answer": "no-decision",
+    "why": "Three may be gone, but the main building takes four with it. More than half of seven is four, and only three are left. The three can’t say “now we are the whole group” either, for the other four might be thinking the same. With three, two and two machines, any building could go dark.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-faq",
+        "for": "How many machines a majority needs, and how many may fail"
+      },
+      {
+        "source": "etcd-failures",
+        "for": "A new leader is chosen without a person; without a majority nothing is written"
+      }
+    ]
+  }
+}

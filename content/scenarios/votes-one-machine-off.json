@@ -1,0 +1,36 @@
+{
+  "id": "votes-one-machine-off",
+  "card": "note",
+  "note": "counting-votes",
+  "domain": "stays",
+  "text": "A site for holiday homes keeps three copies of its descriptions. They are read a thousand times for each change. So a write waits for all three, and a read asks just one. Tonight one of the three machines gets a new disk and is off for an hour.",
+  "choices": [
+    {
+      "id": "reads-old",
+      "text": "Reading may show something old, because only one copy is asked"
+    },
+    {
+      "id": "both-work",
+      "text": "Both reading and writing go on, for two of three are still there"
+    },
+    {
+      "id": "no-writing",
+      "text": "Everybody can read, but nobody can change a description"
+    },
+    {
+      "id": "no-reading",
+      "text": "A third of all readers get no answer for an hour"
+    }
+  ],
+  "key": {
+    "answer": "no-writing",
+    "why": "A write needs three yeses, and only two machines can say it. Reading needs one answer, and any of the two can give it, with the newest value. If both waited for two of three, both would go on tonight. For that, each of the many reads would ask two machines all year.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "cassandra-dynamo",
+        "for": "How many copies must answer a read or a write is chosen each time, and which change is the later one depends on clocks"
+      }
+    ]
+  }
+}

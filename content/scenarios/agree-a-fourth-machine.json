@@ -1,0 +1,36 @@
+{
+  "id": "agree-a-fourth-machine",
+  "card": "note",
+  "note": "agreeing-by-vote",
+  "domain": "energy",
+  "text": "Three machines in three buildings vote on which power line is switched when. The team wants to be safer and has money for one more machine, in a fourth building. “Then two of them may be gone,” says somebody.",
+  "choices": [
+    {
+      "id": "two-may-go",
+      "text": "That is right, for two are still left, and they can agree"
+    },
+    {
+      "id": "still-one",
+      "text": "That is wrong: still only one may be gone"
+    },
+    {
+      "id": "none-may-go",
+      "text": "That is wrong: now none may be gone, for four can split into halves"
+    },
+    {
+      "id": "two-with-luck",
+      "text": "That is right as long as the leader is among those two"
+    }
+  ],
+  "key": {
+    "answer": "still-one",
+    "why": "More than half of four is three. So with four machines, only one may be gone, as with three. The fourth has to be paid and can break as well. Two may be gone only when there are five. That is why such groups nearly always have an odd number.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-faq",
+        "for": "How many machines a majority needs, and how many may fail"
+      }
+    ]
+  }
+}

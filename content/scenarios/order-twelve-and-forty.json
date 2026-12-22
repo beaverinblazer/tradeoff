@@ -1,0 +1,36 @@
+{
+  "id": "order-twelve-and-forty",
+  "card": "note",
+  "note": "order-without-a-clock",
+  "domain": "logistics",
+  "text": "Two depots number their events like this, so that an answer always has a higher number than its question. The depot in Faro has got as far as 12. Then a message comes in from Braga, with the number 40. Faro writes an answer.",
+  "choices": [
+    {
+      "id": "above-forty",
+      "text": "The answer gets a number above 40, though 12 was the last one there"
+    },
+    {
+      "id": "own-count",
+      "text": "The answer gets 13, for each depot has a count of its own"
+    },
+    {
+      "id": "fifty-two",
+      "text": "The answer gets 52, because both counts are added up"
+    },
+    {
+      "id": "forty",
+      "text": "The answer gets 40 too, so that both belong together"
+    }
+  ],
+  "key": {
+    "answer": "above-forty",
+    "why": "If Faro had written 13, its answer would stand before the question in every list. So Faro jumps ahead first and then goes on counting. The numbers in between are simply missing in Faro, and that doesn’t matter. They are for sorting, not for counting how much was done.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "lamport-time-clocks",
+        "for": "Numbers that go up with each step and each message put causes before effects, but a higher number alone proves nothing"
+      }
+    ]
+  }
+}

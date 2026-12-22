@@ -1,0 +1,36 @@
+{
+  "id": "assume-a-brand-new-disk",
+  "card": "note",
+  "note": "what-we-assume",
+  "domain": "documents",
+  "text": "Three machines confirm each entry in a land register as soon as two of them have it. Machine 3 breaks. A technician puts in a new, empty disk and starts it under its old name. It takes part in votes again at once. One entry had been confirmed by machines 1 and 3 only. Shortly afterwards, machine 1 fails.",
+  "choices": [
+    {
+      "id": "still-safe",
+      "text": "The entry is safe, for two had confirmed it"
+    },
+    {
+      "id": "may-be-lost",
+      "text": "The entry may be lost, though never more than one machine was down"
+    },
+    {
+      "id": "copies-back",
+      "text": "The entry comes back as soon as machine 3 asks machine 2 for it"
+    },
+    {
+      "id": "blocks",
+      "text": "Machines 2 and 3 can’t decide anything without machine 1"
+    }
+  ],
+  "key": {
+    "answer": "may-be-lost",
+    "why": "Machine 3 has forgotten what it had said yes to, and still votes as if it knew. Machines 2 and 3 are a majority, and neither of them knows the entry. The design assumed that a machine comes back with its disk. With an empty one it is a new machine. It has to be added as a new one, and first gets everything from the others.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      }
+    ]
+  }
+}

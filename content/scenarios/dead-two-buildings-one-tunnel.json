@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 30,
   "domain": "clinics",
-  "text": "A hospital has an old building and a new one, with a tunnel between them. The list of medicines is in a database in the old building. The new one has a copy, which gets each entry before it counts. All lines to the outside begin in the old building. Last winter, water in the tunnel cut the cable for an hour, and both buildings were well. The wards can work with paper for 45 minutes. To set up everything from the backup takes four hours. The company that sold the database recommends a third machine in a data centre outside, so that two of three can agree. The night porter is in the tunnel in five minutes.",
+  "text": "A hospital has an old building and a new one, with a tunnel between them. The list of medicines is in a database in the old building. The new one has a copy, which gets each entry before it counts. All lines to the outside begin in the old building. Last winter, water in the tunnel cut the cable for an hour, and both buildings were well. The wards can work with paper for 45 minutes. To set up everything from the backup takes four hours. The company that sold the database also sells a third machine, in a data centre outside: “Then two of three always agree.” The night porter is in the tunnel in five minutes.",
   "constraints": [
     "a tunnel between them",
     "All lines to the outside begin in the old building",

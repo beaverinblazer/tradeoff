@@ -1,0 +1,40 @@
+{
+  "id": "dress-berth-four",
+  "card": "note",
+  "note": "one-problem-in-many-dresses",
+  "domain": "logistics",
+  "text": "In a port, all machines read the same list of entries, in the same order, and nobody can change an entry afterwards. Two cranes want to unload at berth 4, and only one may. Each adds an entry: “I take berth 4.”",
+  "choices": [
+    {
+      "id": "need-lock-too",
+      "text": "A lock is needed as well, for both entries are in the list now"
+    },
+    {
+      "id": "first-entry",
+      "text": "Whoever’s entry stands higher has the berth, and all the machines know it"
+    },
+    {
+      "id": "ask-everybody",
+      "text": "Each crane must ask the others if they agree with its entry"
+    },
+    {
+      "id": "clock-decides",
+      "text": "The time in the two entries has to decide"
+    }
+  ],
+  "key": {
+    "answer": "first-entry",
+    "why": "The hard part was done when all agreed on one order. Now each machine can look for itself: the first entry for berth 4 counts, and the second is void. Nobody has to ask or vote again. That is why a common list is such a useful thing. A lock is only one way to read it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      },
+      {
+        "source": "failure-detectors",
+        "for": "Over a line without a time limit, a machine that has crashed can’t be told from one that is only very slow"
+      }
+    ]
+  }
+}

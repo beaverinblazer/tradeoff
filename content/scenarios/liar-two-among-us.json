@@ -1,0 +1,36 @@
+{
+  "id": "liar-two-among-us",
+  "card": "note",
+  "note": "machines-that-lie",
+  "domain": "payments",
+  "text": "Some banks want to keep one common list of who owes whom how much. Each bank runs one machine. They think it possible that up to two of these machines are tampered with and say different things to different banks. The honest ones should still agree.",
+  "choices": [
+    {
+      "id": "five",
+      "text": "It takes at least five banks, for then three honest ones outvote two"
+    },
+    {
+      "id": "seven",
+      "text": "It takes at least seven banks"
+    },
+    {
+      "id": "four",
+      "text": "It takes at least four banks, for honest ones must be as many as liars"
+    },
+    {
+      "id": "any",
+      "text": "No number is enough, because liars can always confuse the rest"
+    }
+  ],
+  "key": {
+    "answer": "seven",
+    "why": "More than two thirds must be honest. With six, four honest ones are exactly two thirds, and that isn’t enough. With seven, five are honest. Five banks would do if the two could only fall silent. But a liar does more harm than a dead one: it can tell each of the others something else.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "byzantine-generals",
+        "for": "With machines that may say anything, more than two thirds must be honest"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "clocks-two-long-numbers",
+  "card": "note",
+  "note": "two-kinds-of-clock",
+  "domain": "payments",
+  "text": "Two servers of a bank write down what they do. Because the time of day can jump, each line carries how many seconds the server has been running. At server 1 the line “payment received” has the number 5,120. At server 2 the line “payment refused” has 86,400. A colleague wants to know what came first.",
+  "choices": [
+    {
+      "id": "received-first",
+      "text": "“Received” came first, because its number is lower"
+    },
+    {
+      "id": "longer-running",
+      "text": "Server 2 has been running for longer, and more can’t be said"
+    },
+    {
+      "id": "a-day-between",
+      "text": "Nearly a day lies between the two lines"
+    }
+  ],
+  "key": {
+    "answer": "longer-running",
+    "why": "Each of these clocks began at zero when its server was started, and nobody has started both in the same second. So only two numbers from the same server can be compared. For lines from two servers you need the time of day, with its small mistakes, or something that travels along with the payment.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "linux-clock-gettime",
+        "for": "One clock tells the time and can be set; the other only goes forward, and doesn’t count while the machine sleeps"
+      }
+    ]
+  }
+}

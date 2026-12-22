@@ -1,0 +1,36 @@
+{
+  "id": "onecopy-all-of-them-late",
+  "card": "note",
+  "note": "as-if-there-were-one-copy",
+  "domain": "logistics",
+  "text": "A freight company has three copies of its list of gates. A new trick makes all three show a change in exactly the same moment, ten seconds after it was confirmed. “So nobody ever sees something that another one doesn’t see yet,” says the maker. “It’s as if there were one copy.” An office changes a gate, reads “confirmed” and rings the driver, who looks it up.",
+  "choices": [
+    {
+      "id": "as-one",
+      "text": "The maker is right, for all readers see the same at any moment"
+    },
+    {
+      "id": "still-old",
+      "text": "The driver may read the old gate, so it isn’t as if there were one copy"
+    },
+    {
+      "id": "only-if-mixed",
+      "text": "The driver may read the old gate only if the three copies differ"
+    },
+    {
+      "id": "office-reads",
+      "text": "The office was allowed to see it earlier, and only that is wrong"
+    }
+  ],
+  "key": {
+    "answer": "still-old",
+    "why": "That all agree is only half of it. The other half is that a confirmed change is there for everyone from that moment on. For ten seconds, all three agree on the wrong gate. With the readers alone nobody would notice. But the driver heard of it by telephone, and the telephone was quicker.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-guarantees",
+        "for": "What it means that a read always gives the newest confirmed value, and that this costs a round of asking"
+      }
+    ]
+  }
+}

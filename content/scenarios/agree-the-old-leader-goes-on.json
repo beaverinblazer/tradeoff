@@ -1,0 +1,32 @@
+{
+  "id": "agree-the-old-leader-goes-on",
+  "card": "note",
+  "note": "agreeing-by-vote",
+  "domain": "logistics",
+  "text": "Five machines keep the list of which ship gets which berth. A cable breaks. The leader can now reach only one of the others. The remaining three hear nothing from it and choose a new leader. The old one doesn’t know that and is asked for a berth.",
+  "choices": [
+    {
+      "id": "gives-berth",
+      "text": "It gives out the berth, and later two ships may have the same one"
+    },
+    {
+      "id": "hands-over",
+      "text": "It sends the ship on to the new leader, for it has been voted out"
+    },
+    {
+      "id": "writes-only",
+      "text": "It writes the wish down, but it can’t confirm it"
+    }
+  ],
+  "key": {
+    "answer": "writes-only",
+    "why": "The old leader has itself and one more, two of five. For a yes it needs three. So the ship waits, and after some time it must ask elsewhere. Two machines may believe that they lead, and that does no harm as long as only one of them can get a majority. When the cable is back, the old one hears of the vote and gives up what it couldn’t confirm.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      }
+    ]
+  }
+}

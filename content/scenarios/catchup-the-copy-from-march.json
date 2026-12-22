@@ -1,0 +1,36 @@
+{
+  "id": "catchup-the-copy-from-march",
+  "card": "note",
+  "note": "how-a-copy-catches-up",
+  "domain": "platform",
+  "text": "In March, a team made a second copy of its database, for a test. The main machine was told to keep the log until this copy has read it. In April the copy was thrown away, and nobody told the main machine. It writes 20 GB of log a day and had 500 GB free then.",
+  "choices": [
+    {
+      "id": "nothing-happens",
+      "text": "Nothing happens, for a copy that is gone doesn’t ask for anything"
+    },
+    {
+      "id": "main-stops",
+      "text": "In less than a month its disk is full, and then nobody can write any more"
+    },
+    {
+      "id": "others-behind",
+      "text": "The first copy falls behind, since the log is getting longer and longer"
+    },
+    {
+      "id": "deletes-oldest",
+      "text": "The oldest part of the log is deleted, and only the test copy would miss it"
+    }
+  ],
+  "key": {
+    "answer": "main-stops",
+    "why": "20 GB a day fill 500 GB in 25 days. The main machine keeps its word to a copy that isn’t there any more. The first copy reads its log as before and notices nothing until the main one stops. So a promise like this needs a limit, or somebody who looks at how far back the slowest reader is.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "catchup-when-is-it-ready",
+  "card": "note",
+  "note": "how-a-copy-catches-up",
+  "domain": "video",
+  "text": "A video site adds a copy of its database. At eight in the morning a backup is begun, and at two in the afternoon it has arrived on the new machine. All that time, 30 GB of changes an hour are written, and that goes on. The copy can read 45 GB of changes an hour.",
+  "choices": [
+    {
+      "id": "at-two",
+      "text": "At two in the afternoon it has everything, because the whole backup is there"
+    },
+    {
+      "id": "at-six",
+      "text": "At six in the evening it has everything, for it reads 180 GB in four hours"
+    },
+    {
+      "id": "at-night",
+      "text": "At two at night it has everything"
+    },
+    {
+      "id": "never",
+      "text": "It never has everything, because new changes keep coming"
+    }
+  ],
+  "key": {
+    "answer": "at-night",
+    "why": "When the backup is there, 6 × 30 = 180 GB of changes are missing. The copy reads them at 45 GB an hour. But in each of these hours 30 more are written, so it only gets 15 nearer. 180 divided by 15 is 12 hours. If the site wrote 45 GB an hour, it would really never get there.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A backup of a running database becomes whole by reading all the log written since it was begun"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "votes-neighbours-stand-in",
+  "card": "note",
+  "note": "counting-votes",
+  "domain": "energy",
+  "text": "A store keeps each value in three copies. A write needs two yeses, and a read asks two. It works like Dynamo: if a copy can’t be reached, another machine takes the write for it and hands it on later. During a disturbance, two of the three copies of a meter’s value can’t be reached, and two neighbours take the new value. Then the two are back, and a reader asks just these two.",
+  "choices": [
+    {
+      "id": "sees-old",
+      "text": "The reader may get the old value, although two and two are more than three"
+    },
+    {
+      "id": "sees-new",
+      "text": "The reader gets the new value, because two and two are more than three"
+    },
+    {
+      "id": "gets-error",
+      "text": "The reader gets an error until the neighbours have handed it on"
+    },
+    {
+      "id": "writes-lost",
+      "text": "The new value is lost, because it never reached its own copies"
+    }
+  ],
+  "key": {
+    "answer": "sees-old",
+    "why": "The sum counts on reading and writing asking the same three machines. Here the write went to one of the three and to two neighbours. The two that the reader asks haven’t heard of it yet. Some moments later the neighbours hand it on. So nothing is lost, and nothing failed. It was only old.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+      }
+    ]
+  }
+}

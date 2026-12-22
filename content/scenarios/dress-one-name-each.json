@@ -1,0 +1,40 @@
+{
+  "id": "dress-one-name-each",
+  "card": "note",
+  "note": "one-problem-in-many-dresses",
+  "domain": "documents",
+  "text": "A program for lawyers runs in two cities. A file number may exist only once. Each city keeps a list of all numbers and looks into it before it gives one out. The lists follow each other after about a second. Some team members call it “a small thing about lists, nothing like choosing a leader”.",
+  "choices": [
+    {
+      "id": "small-thing",
+      "text": "They are right: a list with a check is enough"
+    },
+    {
+      "id": "faster-lists",
+      "text": "They are right, if the lists follow each other faster"
+    },
+    {
+      "id": "same-thing",
+      "text": "It is the same thing: both cities must settle on who had it first"
+    },
+    {
+      "id": "worse-thing",
+      "text": "It is harder than a leader, for there are so many numbers"
+    }
+  ],
+  "key": {
+    "answer": "same-thing",
+    "why": "“Who may have number 700?” is the question “Who leads?” in another dress. In that one second, both cities can say yes. To make the second shorter makes it rarer. Either one place answers for each number, or both agree before the yes. Or you take the question away, and each city gives out numbers of its own.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "failure-detectors",
+        "for": "Over a line without a time limit, a machine that has crashed can’t be told from one that is only very slow"
+      },
+      {
+        "source": "coordination-avoidance",
+        "for": "Which rules need the copies to talk to each other first, and which don’t"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "liar-the-same-mistake",
+  "card": "note",
+  "note": "machines-that-lie",
+  "domain": "energy",
+  "text": "A power company has four machines that work out the tariff of the next hour and vote on it, in a way that bears one liar. All four run the same program. It has a mistake: on the 29th of February, it comes to half of what is right.",
+  "choices": [
+    {
+      "id": "three-outvote",
+      "text": "The vote finds the mistake, for at most one of them is wrong"
+    },
+    {
+      "id": "no-result",
+      "text": "The vote brings no result, because all four machines are now liars"
+    },
+    {
+      "id": "all-agree",
+      "text": "All four agree on the wrong price"
+    },
+    {
+      "id": "one-day-late",
+      "text": "The vote puts it right as soon as one machine is restarted"
+    }
+  ],
+  "key": {
+    "answer": "all-agree",
+    "why": "A vote helps against one that is different from the rest. Here none is. All four have the same mistake, so they confirm each other. Four programs by four teams would be a remedy, and a very dear one. A check is cheaper: a price that is half of yesterday’s has to be looked at by somebody.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "byzantine-generals",
+        "for": "With machines that may say anything, more than two thirds must be honest"
+      }
+    ]
+  }
+}

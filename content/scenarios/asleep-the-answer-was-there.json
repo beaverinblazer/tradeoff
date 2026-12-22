@@ -1,0 +1,40 @@
+{
+  "id": "asleep-the-answer-was-there",
+  "card": "note",
+  "note": "a-program-that-stops",
+  "domain": "platform",
+  "text": "A service asks another one for a list of customers and waits three seconds at most. The answer is there after half a second. But just after asking, the service itself stood still for five seconds. When it goes on, it first looks at how long it has been waiting.",
+  "choices": [
+    {
+      "id": "other-too-slow",
+      "text": "It says that the other one is too slow, although the answer has long been there"
+    },
+    {
+      "id": "takes-answer",
+      "text": "It takes the answer, because that came in time"
+    },
+    {
+      "id": "notices-pause",
+      "text": "It notices that it stood still and waits for the rest of the three seconds"
+    },
+    {
+      "id": "asks-nobody",
+      "text": "It never sent the question, because it stood still"
+    }
+  ],
+  "key": {
+    "answer": "other-too-slow",
+    "why": "Five seconds are more than three, so it gives up and writes: “too slow”. On the chart of the other service, everything looks well, and both teams are right. If many such messages come from a single machine, look at that machine first. The one who complains may be the one who slept.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "gce-live-migration",
+        "for": "A machine that is moved stands still for a moment, and then its clock jumps forward"
+      },
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "A program that stood still goes on in the belief that its lock is still good"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "clocks-seven-then-four",
+  "card": "note",
+  "note": "two-kinds-of-clock",
+  "domain": "public",
+  "text": "A town hall’s machine writes one line after another into a file, whenever somebody takes a number in the waiting room. One line says 14:00:07, and the next one below it says 14:00:04. A program for statistics sorts the lines by time.",
+  "choices": [
+    {
+      "id": "file-was-right",
+      "text": "It puts them in the wrong order, for the clock was set back in between"
+    },
+    {
+      "id": "now-right",
+      "text": "It puts them in the right order, for they had got mixed up in the file"
+    },
+    {
+      "id": "no-matter",
+      "text": "It makes no difference, because three seconds are too little to matter"
+    },
+    {
+      "id": "two-machines",
+      "text": "It shows that a second machine has written into the file"
+    }
+  ],
+  "key": {
+    "answer": "file-was-right",
+    "why": "Each line was written below the one before it. So the order in the file is what really happened. The clock was three seconds fast, and between the two lines somebody or something set it right. Whoever sorts by time trusts the clock more than the file, and here it is the other way round.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "cloudflare-2017",
+        "for": "A program took for granted that time never goes back, and one night it did"
+      },
+      {
+        "source": "linux-clock-gettime",
+        "for": "One clock tells the time and can be set; the other only goes forward, and doesn’t count while the machine sleeps"
+      }
+    ]
+  }
+}

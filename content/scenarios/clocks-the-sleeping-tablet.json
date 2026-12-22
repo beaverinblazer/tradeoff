@@ -1,0 +1,36 @@
+{
+  "id": "clocks-the-sleeping-tablet",
+  "card": "note",
+  "note": "two-kinds-of-clock",
+  "domain": "logistics",
+  "text": "An app on a tablet is to remind a driver after 40 minutes to check the temperature of the cargo. Its programmer has heard that the time of day can jump. So the app asks Linux for the clock that only counts how long the machine has been running. The driver puts the tablet away, and it sleeps for 25 minutes.",
+  "choices": [
+    {
+      "id": "in-time",
+      "text": "The reminder comes after 40 minutes, because this clock never jumps"
+    },
+    {
+      "id": "after-65",
+      "text": "The reminder comes after 65 minutes"
+    },
+    {
+      "id": "at-waking",
+      "text": "The reminder comes as soon as the tablet wakes up"
+    },
+    {
+      "id": "after-15",
+      "text": "The reminder comes after 15 minutes, because the sleep is taken off"
+    }
+  ],
+  "key": {
+    "answer": "after-65",
+    "why": "This clock in Linux doesn’t count while the machine is asleep. When the tablet wakes up, 25 minutes are missing, and they come on top. So a clock that never jumps can still be wrong for you. Linux has another one that counts the sleep as well, and here it would have been the right one.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "linux-clock-gettime",
+        "for": "One clock tells the time and can be set; the other only goes forward, and doesn’t count while the machine sleeps"
+      }
+    ]
+  }
+}

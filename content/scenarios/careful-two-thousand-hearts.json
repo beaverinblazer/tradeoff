@@ -1,0 +1,40 @@
+{
+  "id": "careful-two-thousand-hearts",
+  "card": "note",
+  "note": "a-small-careful-store",
+  "domain": "energy",
+  "text": "2,000 charging stations report each second that they are alive. The team writes this into a small store of five machines, where each change must be on the disks of three before it counts. “There it’s safest,” they say. Since then it takes seconds until the store has written down who leads.",
+  "choices": [
+    {
+      "id": "more-machines",
+      "text": "With nine machines instead of five, the work would be spread"
+    },
+    {
+      "id": "faster-line",
+      "text": "The stations are too far away, and a better line would help"
+    },
+    {
+      "id": "wrong-guest",
+      "text": "The store spends its care on news that is worthless a second later"
+    },
+    {
+      "id": "needs-larger",
+      "text": "The store’s disks are full, and it needs larger ones"
+    }
+  ],
+  "key": {
+    "answer": "wrong-guest",
+    "why": "2,000 times a second, three disks confirm something that nobody will want to know a moment later. Nine machines would have even more to do, for then five disks must confirm each time. The heartbeats can go into the memory of an ordinary service. Only when a station has been silent for long, that is worth an entry.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "etcd-why",
+        "for": "Made for a few gigabytes that many machines must agree on, not for a program’s data"
+      },
+      {
+        "source": "chubby-paper",
+        "for": "A small store of five machines, used for choosing a leader and for names"
+      }
+    ]
+  }
+}

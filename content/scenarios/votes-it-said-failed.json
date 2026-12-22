@@ -1,0 +1,36 @@
+{
+  "id": "votes-it-said-failed",
+  "card": "note",
+  "note": "counting-votes",
+  "domain": "events",
+  "text": "A clerk at a theatre changes the price of a seat from €40 to €30. The store has three copies, and a write needs two of them to say yes. Two of them are too busy to answer just then, so the clerk reads: “Failed.” An hour later a visitor sees €30.",
+  "choices": [
+    {
+      "id": "second-clerk",
+      "text": "Somebody else must have changed the price in the meantime"
+    },
+    {
+      "id": "one-had-it",
+      "text": "One copy had taken the new price, and “failed” didn’t take it back"
+    },
+    {
+      "id": "stale-page",
+      "text": "The visitor sees an old page that has nothing to do with the change"
+    }
+  ],
+  "key": {
+    "answer": "one-had-it",
+    "why": "The write went to all three copies. One said yes, and that wasn’t enough for the store to say “done”. But the one keeps what it has, and later it passes it on. So “failed” means here: not confirmed. The clerk should set the price once more, whichever is right, and look again.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "cassandra-dynamo",
+        "for": "How many copies must answer a read or a write is chosen each time, and which change is the later one depends on clocks"
+      },
+      {
+        "source": "dynamo-paper",
+        "for": "Each version carries counters of what it has seen; reads and writes each wait for some of the copies, and neighbours stand in"
+      }
+    ]
+  }
+}

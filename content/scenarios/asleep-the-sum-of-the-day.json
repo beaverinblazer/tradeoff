@@ -1,0 +1,40 @@
+{
+  "id": "asleep-the-sum-of-the-day",
+  "card": "note",
+  "note": "a-program-that-stops",
+  "domain": "energy",
+  "text": "Each night a program adds up how much power 60,000 homes have used that day and writes the sum into a file. The program stood still for a minute, and a second one was given its job. In the end both have added up the same numbers, and one after the other they have written the file “12 March”.",
+  "choices": [
+    {
+      "id": "file-broken",
+      "text": "The sum in the file is twice as high as it should be"
+    },
+    {
+      "id": "must-prevent",
+      "text": "The file can’t be trusted, and that must never happen again"
+    },
+    {
+      "id": "no-harm",
+      "text": "The file is right, and only some work was done twice"
+    },
+    {
+      "id": "first-counts",
+      "text": "The file has only what the first one had added up until it stopped"
+    }
+  ],
+  "key": {
+    "answer": "no-harm",
+    "why": "Both have the same numbers from the same day, so both write the same sum. The second file replaces the first, and nobody can see a difference. A program that comes back too late is only bad if its work does something else the second time: if it books money, sends a letter, or brings old numbers.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "A program that stood still goes on in the belief that its lock is still good"
+      },
+      {
+        "source": "gce-live-migration",
+        "for": "A machine that is moved stands still for a moment, and then its clock jumps forward"
+      }
+    ]
+  }
+}

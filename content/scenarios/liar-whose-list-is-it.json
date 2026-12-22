@@ -1,0 +1,36 @@
+{
+  "id": "liar-whose-list-is-it",
+  "card": "note",
+  "note": "machines-that-lie",
+  "domain": "logistics",
+  "text": "Twelve shipping companies want one common list of who has which container. No company wants another one to keep the list, and they can’t agree on a firm from outside. Each could gain from a wrong entry. Somebody suggests three machines that vote, “as we have in our own data centre”.",
+  "choices": [
+    {
+      "id": "three-will-do",
+      "text": "Three machines are enough, for they have worked well at home"
+    },
+    {
+      "id": "may-be-lied-to",
+      "text": "That bears a dead machine, but not one whose owner cheats"
+    },
+    {
+      "id": "no-vote-at-all",
+      "text": "No vote can help here, for they don’t trust each other"
+    },
+    {
+      "id": "same-as-phone",
+      "text": "The list needs no vote, only a check of each entry by a server"
+    }
+  ],
+  "key": {
+    "answer": "may-be-lied-to",
+    "why": "At home all machines belong to one owner, and none of them has a reason to lie. Here, each owner could make its machine say something else. So this is one of the few cases for an agreement that bears liars. “A server that checks” would be simpler, but whose would it be? That is just what they can’t agree on.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "byzantine-generals",
+        "for": "With machines that may say anything, more than two thirds must be honest"
+      }
+    ]
+  }
+}

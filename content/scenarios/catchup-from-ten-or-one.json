@@ -1,0 +1,32 @@
+{
+  "id": "catchup-from-ten-or-one",
+  "card": "note",
+  "note": "how-a-copy-catches-up",
+  "domain": "documents",
+  "text": "A backup of a contract archive is begun at ten in the evening and is done at one at night. People go on working the whole time. A new copy is to be made from it. A colleague sets it up so that it reads the log of changes from one o’clock on, “because that’s when the backup was finished”.",
+  "choices": [
+    {
+      "id": "all-there",
+      "text": "It has everything, since the backup holds what was there at one"
+    },
+    {
+      "id": "three-hours",
+      "text": "It lacks changes from between ten and one, in the tables that were read first"
+    },
+    {
+      "id": "reads-twice",
+      "text": "It gets some changes twice and has them double in its tables"
+    }
+  ],
+  "key": {
+    "answer": "three-hours",
+    "why": "The backup didn’t look at everything at one o’clock. It read one table after another, for three hours. What was read at ten knows nothing of eleven. So the log is needed from the moment the backup was begun. Some of it is then in the backup already, and that does no harm: the copy knows how to deal with it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A backup of a running database becomes whole by reading all the log written since it was begun"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "agreeing-by-vote",
+  "area": "correctness-and-agreement",
+  "title": "How machines agree by vote",
+  "text": "Several machines decide something as soon as more than half of them have written it down. Any two majorities share at least one machine. So two different things can’t both be decided, and whoever asks a majority later hears of what was decided before.\nAll machines are counted, also the dead ones. Of three, one may be gone, and of five, two. If more are gone, nothing is decided. That is meant like this: better no answer than two. One of them leads, so that not all speak at once. If it goes silent, the others vote for a new one.",
+  "decisions": [17, 30],
+  "sources": [
+    {
+      "source": "raft-paper",
+      "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+    },
+    {
+      "source": "etcd-failures",
+      "for": "A new leader is chosen without a person; without a majority nothing is written"
+    },
+    {
+      "source": "etcd-faq",
+      "for": "How many machines a majority needs, and how many may fail"
+    }
+  ],
+  "ddia": [10]
+}

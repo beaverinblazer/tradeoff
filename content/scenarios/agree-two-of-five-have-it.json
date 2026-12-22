@@ -1,0 +1,36 @@
+{
+  "id": "agree-two-of-five-have-it",
+  "card": "note",
+  "note": "agreeing-by-vote",
+  "domain": "video",
+  "text": "Five machines agree on which film goes online next. The leader writes down film 88 and sends it to the others. One of them has it, and then the leader dies, before it has said to anybody that this is decided. The remaining four choose a new leader.",
+  "choices": [
+    {
+      "id": "surely-gone",
+      "text": "Film 88 is surely gone, for the leader was the only one who wanted it"
+    },
+    {
+      "id": "surely-there",
+      "text": "Film 88 surely stays, for two machines have written it down"
+    },
+    {
+      "id": "either-way",
+      "text": "Film 88 may stay or be gone, and both are all right"
+    },
+    {
+      "id": "vote-again",
+      "text": "The four have to vote on film 88 before they can go on"
+    }
+  ],
+  "key": {
+    "answer": "either-way",
+    "why": "If the machine that has film 88 becomes the leader, it passes it on. If another one does, the entry is overwritten. Two of five was never a majority, and nobody was told that it was decided. So no promise is broken. Whoever sent the film has no answer and has to ask again.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+      }
+    ]
+  }
+}
