@@ -1,0 +1,25 @@
+{
+  "id": "every-dish-has-a-face",
+  "unit": 10,
+  "place": 6,
+  "title": "Every dish has a face",
+  "story": "“Dishes with a photo sell better,” we wrote to our restaurants, “the larger the photo, the better.” They have taken it to heart. This Monday thousands of them began, and a photo from a new phone has twelve megabytes. One restaurant in Bucharest has sent its soup from eleven sides.\n\nSince ten o’clock, placing an order takes six seconds. The database has nothing to do, and the network has room. The photos come in, go on to the file storage and lie there. On Wednesday somebody will look through them and throw out the thumbs. “So who is so busy?” asks Marek.",
+  "diagram": {
+    "id": "in-the-hand",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the box that does work it could leave to others.",
+    "key": {
+      "answer": "servers",
+      "why": "Every photo comes to our servers and goes out of them again, and in between nothing happens to it. That keeps them busy for as long as each restaurant’s phone takes to send, and orders wait behind the soup. The file storage could take the photos itself, if our servers only told each restaurant where it may put them. That works because nobody looks at them before Wednesday anyway. If each photo had to be checked before it is kept, they would have to come through here, and then we’d need more servers.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 94,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["one-picture-many-sizes"]
+}

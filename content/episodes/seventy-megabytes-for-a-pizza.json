@@ -1,0 +1,54 @@
+{
+  "id": "seventy-megabytes-for-a-pizza",
+  "unit": 10,
+  "place": 1,
+  "title": "Seventy megabytes for a pizza",
+  "story": "We are in Berlin, and Berlin is hungry too. In a kitchen in Neukölln, somebody types “pizza near me” into a search and taps on our result. What opens is a window: “Get the app! Only 70 megabytes.” Behind it, in grey, one can just make out a menu.\n\nTwo out of three go back to the search at this point. “But those who have the app order twice as often,” says the colleague who built the window. That’s true. “They are also the ones who already like us,” says Liis. It is quiet for a moment, and you can hear somebody’s phone loading something.",
+  "diagram": {
+    "id": "in-the-hand",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What should that tap open?",
+    "choices": [
+      {
+        "id": "the-app",
+        "text": "The installed app, or the place where one gets it"
+      },
+      {
+        "id": "finished-page",
+        "text": "A page with the menu, finished on our server"
+      },
+      {
+        "id": "app-in-browser",
+        "text": "An app that runs in the browser and then fetches the menu"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "one-menu",
+        "text": "They came for one menu, and don’t know yet if they will ever come again"
+      },
+      {
+        "id": "order-more",
+        "text": "People with the app order twice as often as the others"
+      },
+      {
+        "id": "many-taps",
+        "text": "Whoever orders taps many times, and each tap should be quick"
+      }
+    ],
+    "key": {
+      "answer": "finished-page",
+      "reason": "one-menu",
+      "why": "The person in Neukölln wants to know what there is and what it costs. A finished page shows that as soon as it arrives. An app in the browser would show it too, but first it has to be loaded and started, and only then does it ask for the menu. For somebody who stays all day that’s soon forgotten, and for one menu it isn’t. That people with the app order more is true, but it’s the wrong way round: they have the app because they order a lot. We can still offer it to them, after the pizza.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 53,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["what-a-device-may-decide", "one-app-or-two"]
+}

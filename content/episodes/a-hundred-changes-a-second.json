@@ -1,0 +1,26 @@
+{
+  "id": "a-hundred-changes-a-second",
+  "unit": 10,
+  "place": 3,
+  "title": "A hundred changes a second",
+  "story": "It is match night, and for every goal we give away free pizzas. On the office wall a counter shows how many are left. Thirty of us stand in front of it or have it open on a screen, and each time somebody takes a pizza, the new number goes to all thirty.\n\nIn the afternoon it changed a few times a minute, and people clapped. Now the match has begun, and it changes 100 times a second. The last three digits are a grey blur. “It’s beautiful,” says somebody from marketing. “Tomorrow we put it into the app, for a million people.” Liis takes a pencil and writes down two numbers.",
+  "diagram": {
+    "id": "in-the-hand",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "If each change goes to each person who is watching, how many messages would we send tomorrow?",
+    "unit": "messages a second",
+    "key": {
+      "low": 80000000,
+      "high": 120000000,
+      "why": "100 changes times a million people are 100 million messages, every second. Today it is 100 times 30, or 3,000, and that’s why nobody has noticed anything. Neither of the two numbers looks bad by itself. What counts is one times the other. In the busiest second of our lunch, 75,000 requests come in from everywhere, so tomorrow would be more than a thousand lunches at once. And all of that for three digits that nobody can read."
+    }
+  },
+  "ladder": {
+    "decision": 55,
+    "steps": [1, 2]
+  },
+  "notes": ["a-million-open-connections"]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "in-the-hand",
+  "title": "In the hand",
+  "boxes": [
+    {
+      "id": "customer",
+      "label": "Customer’s phone",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "courier",
+      "label": "Courier’s phone",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "servers",
+      "label": "Our servers",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "search-result",
+      "label": "Search result",
+      "kind": "external",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "kept",
+      "label": "Kept on the phone",
+      "kind": "store",
+      "column": 0,
+      "row": 2,
+      "from": 2
+    },
+    {
+      "id": "counter",
+      "label": "Pizza counter",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 3
+    },
+    {
+      "id": "screens",
+      "label": "Thirty screens",
+      "kind": "client",
+      "column": 2,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "fans",
+      "label": "A million phones",
+      "kind": "client",
+      "column": 2,
+      "row": 2,
+      "from": 4
+    },
+    {
+      "id": "files",
+      "label": "File storage",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 5
+    },
+    {
+      "id": "tram",
+      "label": "Viewer on the tram",
+      "kind": "client",
+      "column": 1,
+      "row": 3,
+      "from": 5
+    },
+    {
+      "id": "restaurants",
+      "label": "Dish photos",
+      "kind": "external",
+      "column": 2,
+      "row": 0,
+      "from": 6
+    }
+  ],
+  "arrows": [
+    {
+      "id": "customer-asks",
+      "start": "customer",
+      "end": "servers",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "courier-asks",
+      "start": "courier",
+      "end": "servers",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "opens-our-page",
+      "start": "search-result",
+      "end": "servers",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "keeps",
+      "start": "courier",
+      "end": "kept",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "counts",
+      "start": "servers",
+      "end": "counter",
+      "kind": "does-not-wait",
+      "from": 3
+    },
+    {
+      "id": "shows",
+      "start": "counter",
+      "end": "screens",
+      "kind": "does-not-wait",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "fetch-the-number",
+      "start": "fans",
+      "end": "counter",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "film-plays",
+      "start": "tram",
+      "end": "files",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "photos-come-in",
+      "start": "restaurants",
+      "end": "servers",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "photos-are-kept",
+      "start": "servers",
+      "end": "files",
+      "kind": "waits",
+      "from": 6
+    }
+  ]
+}

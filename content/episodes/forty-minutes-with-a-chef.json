@@ -1,0 +1,54 @@
+{
+  "id": "forty-minutes-with-a-chef",
+  "unit": 10,
+  "place": 5,
+  "title": "Forty minutes with a chef",
+  "story": "A well-known chef has cooked for our app. The film lasts forty minutes, and onions are cut in it in a way that makes you want to be an onion. We offer it as one file, in the quality in which it was filmed.\n\nMost people watch it on the way home. The tram leaves, the onions fall, the tram goes into the tunnel, and the knife stays in the air. That’s how it is at every tunnel. So for a week we offered a smaller file. In the tram it stopped less often, and at home, on the large screen, people wrote: “Is that an onion or a potato?”",
+  "diagram": {
+    "id": "in-the-hand",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How do we offer the film?",
+    "choices": [
+      {
+        "id": "one-best",
+        "text": "As one file, in the best quality"
+      },
+      {
+        "id": "one-middling",
+        "text": "As one file, in a quality between the two"
+      },
+      {
+        "id": "pieces",
+        "text": "In short pieces, each in several qualities"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "changes-on-the-way",
+        "text": "The connection changes on the way, so the quality must be able to change too"
+      },
+      {
+        "id": "fine-knife-work",
+        "text": "People watch for the knife work, so they need to see every detail"
+      },
+      {
+        "id": "one-for-all",
+        "text": "One quality that is good enough for all is the simplest to look after"
+      }
+    ],
+    "key": {
+      "answer": "pieces",
+      "reason": "changes-on-the-way",
+      "why": "We have tried a large file and a small one, and each was wrong for half of the people. One in between would be a little wrong for all. The tram and the living room need different sizes, and the tram needs two within one minute. If the film is cut into short pieces, the phone can take the next one smaller, before the tunnel, and larger again behind it. The price is that we make and store the film several times. For one film of forty minutes that so many people watch, it’s soon worth it.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 56,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": []
+}

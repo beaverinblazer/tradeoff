@@ -1,0 +1,59 @@
+{
+  "id": "cook-with-us-live",
+  "number": 23,
+  "kind": "boss-fight",
+  "title": "Cook with us, live",
+  "version": 1,
+  "unit": 10,
+  "after": "every-dish-has-a-face",
+  "decisions": [56, 55, 94],
+  "persona": "You are an engineer in a food delivery company, full of energy, and you have built its first live show in six weeks. You love how quick everything is. When something sounds bad, you say “but you should have seen it in the trial, it was instant”.",
+  "case": "On Friday at 19:00 a chef cooks live in our app for 45 minutes, and people cook along at home. We expect 20,000 viewers. The trial was in the office, with 40 colleagues.\nFacts, if I ask:\n- The picture: every viewer gets a live two-way connection, as in a video call, and sees the chef less than half a second later. If I ask who speaks: the chef and one guest, both in the studio. If I ask what viewers do: they watch and cook, and their own camera and microphone are off. If I ask what it costs: our provider takes 30 cents for each viewer and hour, and 5 cents for the way television uses, which is about ten seconds late. If I ask about poor networks: the picture gets blurred.\n- Hearts: viewers tap a heart when they like something, and a number on the screen goes up. Each tap goes to our server, and from there to every viewer at once. If I ask how many taps: in the trial about 2 a second, and on Friday perhaps 500 a second when the pan burns. If I ask what our servers can send: we have never measured it.\n- Questions: viewers write them, a colleague picks five, and the chef answers them in the last ten minutes. That part is sound.\n- The recipe is an ordinary page that is kept at the edge. That part is sound too.\n- The film for next week: a helper films at the market and sends it from the phone, over the mobile network, straight to our file storage. It has two gigabytes and goes in one piece. If I ask how long that takes: about half an hour. If I ask what happens if the connection breaks: it begins again. If I ask whether it was tried: yes, in the office.",
+  "hiddenFlaws": [
+    "All 20,000 viewers have a two-way connection, though they only watch. It costs about €4,500 for the evening instead of €750, and on a poor network the picture gets blurred. Nobody answers the chef by voice, so ten seconds of delay do no harm. Short pieces in several qualities, kept at the edge, are made for this.",
+    "Each heart goes to every viewer. 500 taps a second times 20,000 people are ten million messages a second, for a number that nobody can read so fast. With 40 colleagues it was 80. It is enough to send the newest number once a second, or to let the phones fetch it.",
+    "The film of two gigabytes goes in one piece from a phone at the market. That takes half an hour, and each break means beginning again, so it may never arrive. In parts, only the part that was on its way is sent again."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right before Friday"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Will it hold?”",
+        "Asks for one number, or what viewers do",
+        "Asks for the numbers that belong together, such as taps and viewers",
+        "Does that, and works out what they make on Friday"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against live as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one place what would fit there, and what one gives up for it",
+        "Does that for two places, and says what would change it, such as viewers who speak"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}
