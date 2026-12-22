@@ -42,7 +42,7 @@
     "key": {
       "answer": "split-once-more",
       "reason": "too-much-for-one",
-      "why": "A fifth of 14,000 is 2,800, and a machine takes 2,000. So another one like the sixteen would glow just the same, only alone. The large machine that Marek found would hold the chain. But then we would need a second large one as a spare, both for a single customer, and the chain is still buying. If its orders are split once more, by place, each kitchen still finds its own on one machine. Only the head office has to gather them, once a month. To spread everybody by chance would help too. But then more than 30,000 kitchens would have to ask all the machines, because of one customer.",
+      "why": "A fifth of 14,000 is 2,800, and a machine takes 2,000. So another one like the sixteen would glow just the same, only alone. The others would be left in peace, that is true, but the pizza would still be late. The large machine that Marek found would hold the chain. But then we would need a second large one as a spare, both for a single customer, and the chain is still buying. If its orders are split once more, by place, each kitchen still finds its own on one machine. Only the head office has to gather them, once a month. To spread everybody by chance would help too. But then more than 30,000 kitchens would have to ask all the machines, because of one customer.",
       "runs": ["split-once-more", "split-once-more", "split-once-more"]
     }
   },
