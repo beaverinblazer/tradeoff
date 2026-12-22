@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "fifteen-twenty",
-      "text": "The bill is €15.20, and the number from the app isn’t needed for it"
+      "text": "The bill is €15.20, whatever the app has sent"
     },
     {
       "id": "four-forty",
