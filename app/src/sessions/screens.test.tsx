@@ -262,6 +262,11 @@ describe('the session’s screen', () => {
     });
   });
 
+  it('of a drill says that three designs are pitched', async () => {
+    await session(6, after(...course.episodes.map(({ id }) => id)));
+    expect(page()).toContain('The chat pitches three designs, one after the other');
+  });
+
   it('a field mission says to keep work private, no other kind does', async () => {
     const all = course.episodes.map(({ id }) => id);
     for (const { number, kind } of course.sessions) {
@@ -481,6 +486,15 @@ describe('the list of sessions', () => {
     expect(waiting?.textContent).toContain('the order chain');
     expect(done?.textContent).toContain('cars by the minute');
     expect(page()).not.toContain('who waits for whom');
+  });
+
+  it('says of each that waits how long it takes: a drill is no mock review', async () => {
+    const log = after(...course.episodes.map(({ id }) => id));
+    await show((store) => <Sessions course={course} store={store} />, log);
+    const rows = screen.getAllByRole('listitem').map(({ textContent }) => textContent);
+    const rowOf = (title: string) => rows.find((row) => row.includes(title));
+    expect(rowOf('gift cards')).toContain('Challenge drill, about 10 minutes');
+    expect(rowOf('cars by the minute')).toContain('Mock review, about 30 minutes');
   });
 });
 
