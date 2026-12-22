@@ -1,15 +1,15 @@
 {
-  "id": "where-copies-for-clubs",
+  "id": "where-copies-from-monday",
   "card": "ask",
   "decision": 7,
-  "domain": "community",
-  "text": "“Our pages ask the database the same things again and again,” says a team that makes an app for clubs. “We want to keep copies in each server’s memory. That’s all right, isn’t it?” That is all you are told.",
+  "domain": "events",
+  "text": "“Our database gives the same answers all day long,” says a team that sells tickets. “From Monday, each server keeps them in its own memory. Then the poor thing can rest.” That is all you are told.",
   "questions": [
     {
       "id": "two-different",
       "text": "What happens if two servers show two different values for a minute?",
       "worth": 3,
-      "why": "In each server’s memory they will. For the colour of a club’s badge that is nothing. For the list of who may see a photo it can be a lot."
+      "why": "In each server’s memory they will. For the way to the car park that is nothing. For “tonight’s concert is off” it can be a lot."
     },
     {
       "id": "how-large",
@@ -19,9 +19,9 @@
     },
     {
       "id": "same-for-all",
-      "text": "Is it the same for everybody, or different for each member?",
+      "text": "Is it the same for everybody, or different for each buyer?",
       "worth": 3,
-      "why": "What is the same for all could lie even closer to people. What belongs to one member is seldom asked for twice on the same server."
+      "why": "What is the same for all could lie even closer to people. What belongs to one buyer is seldom asked for twice on the same server."
     },
     {
       "id": "how-long",
@@ -43,11 +43,11 @@
     }
   ],
   "key": {
-    "why": "The team has already chosen the place and asks for a nod. A server’s memory is a fine place for things that are small, common to all, and allowed to differ for a while. Each of the three good questions tests one of these.",
+    "why": "The team has already chosen the place, and a day for it. A server’s memory is a fine place for things that are small, common to all, and allowed to differ for a while. Each of the three good questions tests one of these.",
     "runs": [
-      ["how-large", "two-different"],
       ["two-different", "how-large"],
-      ["two-different", "how-large"]
+      ["two-different", "how-large"],
+      ["how-large", "two-different"]
     ],
     "sources": [
       {
