@@ -1,0 +1,24 @@
+{
+  "id": "news-only-by-appointment",
+  "card": "shift",
+  "decision": 5,
+  "domain": "public",
+  "text": "At the entrance of an agency, a large screen shows whose turn it is. Something changes every few seconds. A hundred people look up at it, and nobody wants to miss their number. The screen opens one connection in the morning, and each change comes down that line.",
+  "option": "C",
+  "newFact": "From May, people come by appointment only. The screen shows the list for the day, which is ready at seven in the morning.",
+  "key": {
+    "answer": "much-less",
+    "why": "The line was there because people watch while things change. Now one list is made at seven and stays right until the evening. The screen can fetch it when it is switched on, and perhaps again every hour. To hold a line open all day would be care for nothing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-6455",
+        "for": "One connection that both sides can use at any time, opened from the web page, instead of asking again and again"
+      },
+      {
+        "source": "github-webhooks",
+        "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+      }
+    ]
+  }
+}

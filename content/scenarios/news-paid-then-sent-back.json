@@ -1,0 +1,37 @@
+{
+  "id": "news-paid-then-sent-back",
+  "card": "price",
+  "decision": 5,
+  "domain": "payments",
+  "text": "A payment company tells the server of each shop about whatever happens to a payment: paid, sent back, disputed. One shop’s program writes each of these into its books, one line below the other. In October it sends a letter to a buyer: “You still owe us €40.” The buyer had paid, and had got the money back since.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "once-in-order",
+      "text": "That each thing is heard of exactly once, and in the order in which it happened"
+    },
+    {
+      "id": "within-seconds",
+      "text": "That the shop hears of a payment within some seconds"
+    },
+    {
+      "id": "quiet-nights",
+      "text": "That the shop’s server has little to do on days without sales"
+    },
+    {
+      "id": "what-to-hear",
+      "text": "That a shop hears only of the kinds of events it has asked for"
+    }
+  ],
+  "key": {
+    "answer": "once-in-order",
+    "why": "First “sent back” came, and then, after a second try, “paid”. The program took the last line for the truth. Calls can overtake each other, and one that seemed to have failed is sent again. So a receiver needs the number of each event, to leave out what it has seen, and should ask for the present state before it writes a letter.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "stripe-webhooks",
+        "for": "Events can arrive twice and out of order, and failed ones are tried again for up to three days"
+      }
+    ]
+  }
+}

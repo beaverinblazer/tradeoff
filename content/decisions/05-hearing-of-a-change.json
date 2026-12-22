@@ -1,0 +1,141 @@
+{
+  "number": 5,
+  "unit": 2,
+  "area": "apis",
+  "question": "How does an outside system or a screen learn that something changed?",
+  "options": [
+    {
+      "id": "A",
+      "name": "It asks us every so often (polling)",
+      "winsWhen": "A delay is fine, or the other side can’t be called, or only few ask and seldom.",
+      "costs": "Many questions that find nothing, and news as old as the gap between two of them.",
+      "givenAwayBy": ["polling", "poll", "polls", "keeps asking", "at fixed intervals"]
+    },
+    {
+      "id": "B",
+      "name": "We call it (webhook)",
+      "winsWhen": "The other side is a server with an address, news should get there soon, and most questions would find nothing new.",
+      "costs": "Calls that come twice, late or in the wrong order, and a way to catch up on what was missed.",
+      "givenAwayBy": ["webhook", "callback", "call back", "we notify", "notify"]
+    },
+    {
+      "id": "C",
+      "name": "A connection stays open (WebSocket or streaming)",
+      "winsWhen": "News must be there within seconds, and the receiver can’t be called: a screen that a person is watching, or a device behind a router.",
+      "costs": "Connections to hold, to watch over and to open again after every drop.",
+      "givenAwayBy": [
+        "WebSocket",
+        "open connection",
+        "stays open",
+        "server-sent events",
+        "SSE",
+        "stream",
+        "streaming",
+        "permanent connection"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "How old the news is",
+      "values": {
+        "A": "Up to the gap between two questions",
+        "B": "Seconds, as long as the receiver is up",
+        "C": "Less than a second or a few"
+      }
+    },
+    {
+      "name": "What the receiver needs",
+      "values": {
+        "A": "Nothing but a way out to us",
+        "B": "A server that can be reached from outside",
+        "C": "A way out to us, and a program that keeps running"
+      }
+    },
+    {
+      "name": "Work while nothing happens",
+      "values": {
+        "A": "All the questions, as on a busy day",
+        "B": "None",
+        "C": "A sign of life now and then, on each connection"
+      }
+    },
+    {
+      "name": "If something is lost",
+      "values": {
+        "A": "The next question finds it",
+        "B": "We try again for a while; then it must be fetched",
+        "C": "After opening again, ask what was missed"
+      }
+    },
+    {
+      "name": "Who has the harder task",
+      "values": {
+        "A": "We, if very many ask very often",
+        "B": "Both: we repeat, they sort out what came twice",
+        "C": "We, with all the open connections"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How soon the news must be there, and what it costs if it comes later.",
+    "Whether the receiver can be called from outside.",
+    "How many questions there would be, for how much news. Work out both numbers.",
+    "What happens to news that got lost."
+  ],
+  "whatFlips": [
+    "A receiver that can’t be called moves a webhook to asking, or to an open connection if it is urgent.",
+    "A server with an address moves asking to a webhook, once most questions find nothing.",
+    "A person who watches the screen while it changes moves asking to an open connection.",
+    "“Tomorrow is early enough” moves any of them back to asking."
+  ],
+  "confusedWith": [
+    {
+      "decision": 3,
+      "why": "That is how to ask. This is who speaks first when there is news."
+    }
+  ],
+  "keepInMind": [
+    "Whatever wins, some news gets lost. So there must be a way to ask: “What have I missed since yesterday evening?”",
+    "Give each piece of news a number of its own. Then the receiver sees when one comes for the second time.",
+    "The news can be as short as “something has changed”. The receiver then fetches the latest state, and a wrong order does no harm."
+  ],
+  "lens": {
+    "questions": [
+      "How late may it be, and who notices first?",
+      "How many questions a day, and how many of them find something?",
+      "Can we reach the receiver from outside, and who opens that door?",
+      "The receiver was down for two hours. How does it learn what it missed?"
+    ],
+    "warningSigns": [
+      "“In real time”, and no one can say what a minute later would cost.",
+      "A webhook, and no plan for a receiver that is down.",
+      "A thousand open connections for something that changes twice a day.",
+      "Asking gets slower with each new customer, and each new customer is told to ask less."
+    ],
+    "strongAnswer": "“Their server can be reached, and there are about forty orders a day. So we call it for each order and try again for a day if nobody answers. Every night it asks once for the whole list. If one call gets lost, it is missing until the morning at most.”"
+  },
+  "sources": [
+    {
+      "source": "github-webhooks",
+      "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+    },
+    {
+      "source": "github-webhook-practices",
+      "for": "Answer a delivery within ten seconds, and have missed ones sent again after a breakdown"
+    },
+    {
+      "source": "stripe-webhooks",
+      "for": "Events can arrive twice and out of order, and failed ones are tried again for up to three days"
+    },
+    {
+      "source": "rfc-6455",
+      "for": "One connection that both sides can use at any time, opened from the web page, instead of asking again and again"
+    },
+    {
+      "source": "azure-async-request-reply",
+      "for": "Asking again fits a caller that can’t be called because of its firewall, or when an open connection would add too much"
+    }
+  ],
+  "ddia": [5, 12]
+}

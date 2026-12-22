@@ -1,0 +1,44 @@
+{
+  "id": "news-disputes-and-broken-chargers",
+  "card": "compare",
+  "decision": 5,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "Once or twice a month, a buyer tells the bank: “I never ordered this.” The shop’s server must hear of it, and the shop then has seven days to send its proof."
+    },
+    {
+      "domain": "energy",
+      "text": "A town rents 300 chargers. Every few weeks one of them breaks, and the town’s server must hear of it, because an electrician should be there within the hour."
+    }
+  ],
+  "choices": [
+    {
+      "id": "rare-and-sudden",
+      "text": "It happens so seldom that nearly every question would be for nothing"
+    },
+    {
+      "id": "hours-count",
+      "text": "Each hour costs something, so the news must not lie around"
+    },
+    {
+      "id": "days-to-answer",
+      "text": "There are days to answer, so the news has time as well"
+    },
+    {
+      "id": "many-at-once",
+      "text": "So much happens at the same time that no server could be asked for all of it"
+    }
+  ],
+  "key": {
+    "answer": "rare-and-sudden",
+    "why": "One has seven days, the other one hour. What they share is how seldom it happens: a program that asks every ten minutes would ask thousands of times for a single piece of news. Both receivers have a server that can be called. So let it be called when there is something to say, and let it ask once a night in case a call got lost.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "github-webhooks",
+        "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+      }
+    ]
+  }
+}

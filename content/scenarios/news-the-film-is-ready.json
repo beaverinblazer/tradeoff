@@ -1,0 +1,42 @@
+{
+  "id": "news-the-film-is-ready",
+  "card": "messy",
+  "decision": 5,
+  "domain": "video",
+  "text": "A firm turns films into the right form for 300 television studios. One film takes between two and forty minutes, and about 2,000 come in each day. The studios’ programs want to know when a film is ready. A third of the studios sit in networks that let no call in. They plan with a quarter of an hour to spare. A film that is ready and that no one knows about costs a studio its evening programme. Two people look after all of it, and at night no one does.",
+  "constraints": [
+    "let no call in",
+    "a quarter of an hour to spare",
+    "costs a studio its evening programme",
+    "Two people look after all of it"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Work out the numbers first: 300 studios that ask once a minute are five questions a second. Any server can take that. Every studio can do it, also the hundred that nobody can call, and the news is a minute old at most. A question that gets lost is followed by the next one. With calls to the studios, two people would have to run two ways and look after failed calls at night, to win a minute that no one needs.",
+    "cost": "Nearly all of the 430,000 questions a day find nothing.",
+    "whatFlips": "With 30,000 studios, or if they needed the film within seconds, asking would be too much or too slow.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "Two hundred studios can be called, and they would know at once. The others go on asking, and that same way serves everybody whose call got lost. Whoever expects many more studios can begin now.",
+        "cost": "Two ways to build and to watch, for two people. A call that failed at night must be tried again by itself.",
+        "whatFlips": "If more than half of the studios couldn’t be called, the second way would hardly be used."
+      }
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "github-webhooks",
+        "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+      },
+      {
+        "source": "azure-async-request-reply",
+        "for": "Asking again fits a caller that can’t be called because of its firewall, or when an open connection would add too much"
+      },
+      {
+        "source": "stripe-webhooks",
+        "for": "Events can arrive twice and out of order, and failed ones are tried again for up to three days"
+      }
+    ]
+  }
+}

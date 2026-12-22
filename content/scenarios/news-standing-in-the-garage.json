@@ -1,0 +1,40 @@
+{
+  "id": "news-standing-in-the-garage",
+  "card": "fork",
+  "decision": 5,
+  "domain": "energy",
+  "text": "50,000 car chargers hang in garages, each behind the router of a home. They can open web pages, but nobody can reach them from outside. When the owner taps “Start” in the app, the charger should begin within two seconds. That happens about twice a day for each. Today every charger asks twice a minute if there is anything to do, and owners write that they stand in the garage and tap five times. The servers can take 4,000 questions a second. How much was charged is reported in the evening.",
+  "reasons": [
+    {
+      "id": "soon-and-unreachable",
+      "text": "It must hear within two seconds, and only the charger itself can begin the talk"
+    },
+    {
+      "id": "twice-a-day",
+      "text": "It happens only twice a day, so it is enough to ask now and then"
+    },
+    {
+      "id": "told-when-tapped",
+      "text": "It happens only twice a day, so the charger should be told exactly when it does"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "To hear of a tap within two seconds, 50,000 chargers would have to ask at least every two seconds: 25,000 questions a second, for about one tap. The servers can take 4,000. To call the charger would be ideal, but the router lets nobody in. So the charger opens the line, from the inside, and leaves it there. For nearly the whole day nothing goes over it, and that is cheap.",
+    "cost": "50,000 quiet lines to hold. A charger must notice by itself when its line is dead, and open a new one.",
+    "whatFlips": "If the charging only had to begin some time in the night, a question every quarter of an hour would be enough.",
+    "reason": "soon-and-unreachable",
+    "decidedBy": ["nobody can reach them from outside", "should begin within two seconds"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-6455",
+        "for": "One connection that both sides can use at any time, opened from the web page, instead of asking again and again"
+      },
+      {
+        "source": "azure-async-request-reply",
+        "for": "Asking again fits a caller that can’t be called because of its firewall, or when an open connection would add too much"
+      }
+    ]
+  }
+}
