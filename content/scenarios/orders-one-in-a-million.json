@@ -21,7 +21,7 @@
   "key": {
     "answer": "every-day",
     "why": "Three million a day, one in a million: three each day, about a thousand a year. What is strange on paper is daily life at this size. A test would hardly have met it, and later nobody could have said how it came about. Before anything is built, it costs a change on paper.",
-    "runs": [],
+    "runs": ["every-day", "every-day", "every-day"],
     "sources": [
       {
         "source": "amazon-formal-methods",

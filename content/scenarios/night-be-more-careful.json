@@ -21,7 +21,7 @@
   "key": {
     "answer": "again",
     "why": "The two grey buttons are still there tomorrow, and so are tired people. The next question is why a wrong button could send 40 lorries at all. Then other changes come up: buttons that differ, or a line that says “40 lorries, all days” before anything leaves.",
-    "runs": [],
+    "runs": ["again", "again", "again"],
     "sources": [
       {
         "source": "sre-postmortem-culture",

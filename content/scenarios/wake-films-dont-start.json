@@ -7,11 +7,11 @@
   "reasons": [
     {
       "id": "now",
-      "text": "Thousands of people meet it in every hour, and somebody can do something about it"
+      "text": "Thousands meet it every hour, and somebody can do something about it"
     },
     {
       "id": "tenth",
-      "text": "At this hour there is only a tenth of the evening’s viewers"
+      "text": "At this hour there are only a tenth of the viewers that there are in the evening"
     },
     {
       "id": "healthy",
@@ -25,7 +25,7 @@
     "whatFlips": "Six failed films an hour. Then the morning would be soon enough.",
     "reason": "now",
     "decidedBy": ["three films in a hundred haven’t started", "200,000 films are started"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "sre-monitoring",

@@ -43,7 +43,7 @@
       "answer": "two-systems",
       "reason": "no-compare",
       "why": "Five customers in a hundred would be about five orders a day. A fault that hits one order in fifty would show there about once in ten days, and nobody could tell it from bad luck. So the small share protects many and warns nobody. One server after another shows no more, and the way back takes as long as the way there. If the old system stays ready beside the new one, a switch brings Lisbon back within a minute, and both can read what was ordered meanwhile. That it costs only €300 makes it easier, but it isn’t why.",
-      "runs": []
+      "runs": ["two-systems", "two-systems", "two-systems"]
     }
   },
   "ladder": {

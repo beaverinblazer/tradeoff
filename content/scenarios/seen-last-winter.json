@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "year",
-      "text": "The answer needs a whole winter, for all charges, and one more to compare with"
+      "text": "What is kept must last for more than a year"
     },
     {
       "id": "town",
@@ -15,7 +15,7 @@
     },
     {
       "id": "detail",
-      "text": "The lines say more about each charge than anything else"
+      "text": "The lines say more about each charge than anything else could"
     }
   ],
   "key": {
@@ -25,7 +25,7 @@
     "whatFlips": "The question which chargers are slow, and what they have in common. That can be found in 14 days of lines.",
     "reason": "year",
     "decidedBy": ["as it did last winter", "thrown away after 14 days"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "sre-monitoring",

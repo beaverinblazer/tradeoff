@@ -21,7 +21,7 @@
   "key": {
     "answer": "luck",
     "why": "Without the umbrella nobody would have known, perhaps until Monday. No alarm rang, and the program to restart is known to one person. An outage that ends well by chance has the same causes as one that doesn’t. It costs less to learn from it.",
-    "runs": [],
+    "runs": ["luck", "luck", "luck"],
     "sources": [
       {
         "source": "sre-postmortem-culture",

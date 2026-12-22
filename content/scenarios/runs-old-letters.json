@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "With 30 letters in a day of eight hours, one comes about every quarter of an hour, so most visitors would meet a cold start and wait 75 seconds for five seconds of work. The function could be kept ready for a price. But then it is always on, and that was what the function was meant to avoid.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "aws-lambda-ready",

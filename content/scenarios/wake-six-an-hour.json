@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "During the day, one in a hundred is several failures in ten minutes, and that means something. At night a single failure is already a hundred in a hundred, and the phone rings for something that has solved itself. What users feel stays the right thing to look at. But at night it must be counted in another way: over some hours, or with test prescriptions that are sent every minute.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "sre-alerting-on-slos",

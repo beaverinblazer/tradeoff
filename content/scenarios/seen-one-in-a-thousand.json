@@ -15,7 +15,7 @@
     "why": "Five files a day and one kept in a thousand: about one path of this customer in 200 days, and most likely not one of the slow ones. All paths are too dear. A line in each service, with the customer and the common number, is there for every opening. If the customer calls, six lines show which service took 40 seconds.",
     "cost": "Six lines are less than a path: time between two services has to be worked out. And there are 54 million lines a day.",
     "whatFlips": "A tool that keeps every slow path and throws away the quick ones. Then the path would be the better answer, for less money.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "dapper",

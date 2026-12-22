@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "Twelve look worse than one, and many people would call somebody now. But the twelve are there to work, and what people wait for is as quick as ever. If the work were too much, films would take longer, and an alarm on those minutes would say so. The ticket is still right. In the morning somebody should ask if twelve are enough.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "sre-monitoring",

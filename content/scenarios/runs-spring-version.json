@@ -20,13 +20,13 @@
     },
     {
       "id": "hour",
-      "text": "More money for each hour of computing than elsewhere"
+      "text": "More money for each hour of computing than on a platform that others run"
     }
   ],
   "key": {
     "answer": "people",
     "why": "Nobody had built anything new or made a mistake. The cluster had a new version, as it does several times a year, and somebody had to see to it. That is what a cluster costs, and it shows in things that come later, not on a bill. Control is what they get for it.",
-    "runs": [],
+    "runs": ["people", "people", "people"],
     "sources": [
       {
         "source": "azure-choose-compute",

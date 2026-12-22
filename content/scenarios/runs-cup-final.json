@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "too-long",
-      "text": "The longest films take longer than a function there may run"
+      "text": "The longest films would be cut off halfway"
     },
     {
       "id": "weekend",
@@ -15,7 +15,7 @@
     },
     {
       "id": "restart",
-      "text": "A film that stops halfway has to be started again"
+      "text": "A film that is stopped has to be made again from the start"
     }
   ],
   "key": {
@@ -25,7 +25,7 @@
     "whatFlips": "A way to cut a film in pieces of a few minutes each and join them at the end. Then functions would fit, and the week would be free.",
     "reason": "too-long",
     "decidedBy": ["it can be 50 minutes", "may run for 15 minutes"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "aws-lambda-limits",

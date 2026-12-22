@@ -7,9 +7,9 @@
   "option": "B",
   "newFact": "The site now shows football live. There are 400 million lines a day, and the complaints are still about five a week.",
   "key": {
-    "answer": "less",
+    "answer": "much-less",
     "why": "Two hundred times as many lines cost about €30,000 a month. For how often the picture stops, a few numbers do the same for next to nothing, and one line in a hundred is still plenty to look for causes. The single complaint speaks for a line for everything, but five a week are hardly worth €30,000. A part of the lines will stay, and not all of them.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "prometheus-instrumentation",

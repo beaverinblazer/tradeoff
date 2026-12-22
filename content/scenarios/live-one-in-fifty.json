@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "A small share helps only if a fault would show in it, and in time. That needs enough messages, and something to see. The rest can be arranged later.",
-    "runs": [],
+    "runs": [
+      ["how-seen", "how-many"],
+      ["how-seen", "how-many"],
+      ["how-seen", "how-many"]
+    ],
     "sources": [
       {
         "source": "sre-canarying",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "says-nothing",
     "why": "What was checked is the design from spring, and that hasn’t changed. If the two lines do something in another order now, the design no longer describes the code. Change the design first, let the program try it, and then change the code.",
-    "runs": [],
+    "runs": ["says-nothing", "says-nothing", "says-nothing"],
     "sources": [
       {
         "source": "amazon-formal-methods",

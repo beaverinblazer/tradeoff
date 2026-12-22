@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "The number of rows plays no part: the database doesn’t touch any of them. What could take long is the wait for running queries, and the limit is there for that. With a change that writes every row again, the new fact would have turned everything round.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "postgres-alter-table",

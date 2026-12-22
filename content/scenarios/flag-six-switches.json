@@ -21,7 +21,7 @@
   "key": {
     "answer": "sixty-four",
     "why": "Two ways for each switch, six times over: 2 × 2 × 2 × 2 × 2 × 2 = 64. They have seen all off, and each one on by itself: seven. What two switches do together nobody knows. Nobody can try all 64 before each release, and that is the reason to take out a switch that has done its work.",
-    "runs": [],
+    "runs": ["sixty-four", "sixty-four", "sixty-four"],
     "sources": [
       {
         "source": "google-cloud-2025",

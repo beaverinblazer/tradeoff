@@ -21,7 +21,7 @@
   "key": {
     "answer": "old",
     "why": "The file knows only what somebody has written into it. The thirty repairs were on the machines, and the machines are gone. Nobody will remember all thirty. If the program had run every week, each repair by hand would have been missed after a few days.",
-    "runs": [],
+    "runs": ["old", "old", "old"],
     "sources": [
       {
         "source": "microsoft-infrastructure-as-code",

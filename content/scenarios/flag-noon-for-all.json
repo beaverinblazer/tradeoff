@@ -7,11 +7,11 @@
   "choices": [
     {
       "id": "all-at-noon",
-      "text": "If the seat map has a fault, all buyers meet it at noon, and the slow day has helped nobody"
+      "text": "If the seat map has a fault, all the buyers will meet it at noon"
     },
     {
       "id": "found",
-      "text": "If the seat map had a fault, the slow day would have shown it before anybody was hurt"
+      "text": "If the seat map had a fault, the slow day would have shown it already"
     },
     {
       "id": "few",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "all-at-noon",
     "why": "The careful day was for code that did nothing. The moment that counts is the switch, and it has no careful way of its own here. A switch can go the same way as a version: first one buyer in a hundred, then a look, then more.",
-    "runs": [],
+    "runs": ["all-at-noon", "all-at-noon", "all-at-noon"],
     "sources": [
       {
         "source": "google-cloud-2025",

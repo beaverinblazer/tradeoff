@@ -28,7 +28,7 @@
       "each goes live on a day of its own",
       "Four of the firm’s own programs read the column"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "gitlab-migrations",

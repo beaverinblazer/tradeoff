@@ -26,7 +26,7 @@
   "key": {
     "answer": "speed",
     "why": "The way is slow on purpose, so that a fault has time to show. It is as slow for a correction that everybody is waiting for. Many teams keep a second, shorter way for such cases, with rules for who may use it. Patients with different versions are also part of it, but that didn’t send anybody to the wrong street on Tuesday.",
-    "runs": [],
+    "runs": ["speed", "speed", "speed"],
     "sources": [
       {
         "source": "aws-safe-deployments",

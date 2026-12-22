@@ -28,7 +28,7 @@
       "over a month, no more than one build in 1,000 fails",
       "it has been two in 1,000, neither more nor less"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "sre-alerting-on-slos",

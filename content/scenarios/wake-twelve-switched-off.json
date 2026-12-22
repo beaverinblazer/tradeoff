@@ -12,7 +12,7 @@
     },
     {
       "id": "tired",
-      "text": "People on duty get tired of too many calls"
+      "text": "People on duty get so many calls that they no longer listen"
     },
     {
       "id": "unknown",
@@ -26,7 +26,7 @@
   "key": {
     "answer": "already",
     "why": "The alarm did what it should: one call in five weeks, and it was a real one. But it watches what customers feel, so there have to be customers who feel it. The 340 couldn’t be spared that. For a cause that is certain and leaves hours of time, a second alarm would be worth it. Twelve were too many.",
-    "runs": [],
+    "runs": ["already", "already", "already"],
     "sources": [
       {
         "source": "sre-monitoring",

@@ -15,7 +15,7 @@
     "why": "If all 20,000 get it at once and a quarter stay dark, that is 5,000 vans and €700,000. With 50 from each maker first, it is 50 vans. The ten days leave time for that: two or three nights to watch, then more of them each day. They must come from all four makers, and from places where it freezes, or the first group says nothing about the rest.",
     "cost": "The hole stays open some days longer on most chargers.",
     "whatFlips": "A hole that is being used today. Then there would be hours in place of nights, and the risk of the vans would have to be taken.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "aws-safe-deployments",

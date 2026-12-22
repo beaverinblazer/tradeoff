@@ -7,9 +7,9 @@
   "option": "C",
   "newFact": "This version closes a hole. Since this morning strangers have been using it to read order lists, about 40 shops an hour.",
   "key": {
-    "answer": "less",
-    "why": "A day of waiting now has a price of its own: about a thousand more shops read by strangers. So the wait must shrink to minutes. A small share first is still worth it, because a faulty repair in every shop would be a second disaster. The way stays, and most of its patience goes.",
-    "runs": [],
+    "answer": "much-less",
+    "why": "A day of waiting now has a price of its own: about a thousand more shops read by strangers. The patience was what made this way good, and it is just what the shops can’t afford today. What is left of it is a look of some minutes at the first shops, because a faulty repair in every shop would be a second disaster.",
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "aws-safe-deployments",

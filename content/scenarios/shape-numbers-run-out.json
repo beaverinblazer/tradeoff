@@ -29,7 +29,7 @@
       "needed four months",
       "on a copy that took six hours"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "postgres-alter-table",

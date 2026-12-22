@@ -21,7 +21,7 @@
   "key": {
     "answer": "silence",
     "why": "Nothing in the clinics has changed but the price of a report. A drop on the very day that somebody was shamed says that people keep quiet, not that they make no mistakes. The next large fault will come without the small ones that would have warned of it.",
-    "runs": [],
+    "runs": ["silence", "silence", "silence"],
     "sources": [
       {
         "source": "sre-postmortem-culture",

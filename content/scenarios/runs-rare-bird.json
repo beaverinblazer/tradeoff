@@ -15,7 +15,7 @@
     "why": "90 recordings a minute, 90 seconds each, need about 135 copies side by side. With four more a minute, the platform has about 40 after ten minutes, and the last members would wait for a quarter of an hour. Keeping 135 ready costs about €4,000 a month, ten times what the app earns. Functions start all of them when they are needed, and on the other days 20 checks cost next to nothing.",
     "cost": "The check must fit into the limits of a function, in time and in size. And there is a second way of running things to know about.",
     "whatFlips": "Rare birds that are announced the day before. Then copies could be started in time and stopped again in the evening.",
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "aws-lambda-limits",

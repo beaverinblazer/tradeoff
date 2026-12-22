@@ -1,0 +1,54 @@
+{
+  "id": "lisbon-moves-in",
+  "number": 18,
+  "kind": "your-design",
+  "title": "Lisbon moves in",
+  "version": 1,
+  "unit": 8,
+  "after": "a-hundred-orders-a-day",
+  "decisions": [36, 50],
+  "persona": "You are an experienced engineer who reviews a colleague’s sketch. You have moved many systems, and you remember best the ones that went wrong on the second day. You are calm and curious, and you like to ask “and where is that order now?”. You never design it for me.",
+  "case": "Sketch how Lisbon’s customers move from their old system to ours without losing a single order.\nWhat we know:\n- 100 orders a day, most of them between 19:00 and 22:00, and about one an hour in the afternoon. An order is open for about 40 minutes.\n- Our system will run beside the old one for some weeks, with a switch between them.\n- The old system is one program on a platform that runs its container. Three people look after it, and one of them is away in the first week.\n- It has 9,000 customers with their addresses, and 700 vouchers that are not used up yet.\n- Lisbon’s app asks one address for everything. About a fifth of the phones have an app that is a year old.\n- Lisbon wants to be able to go back within a minute, also on the third day.\nDraw both systems, the switch, and what is written where, before, during and after the move. Follow one order that is open at the moment of the switch. Write down one number that you worked out, and one way that you decided against.",
+  "guide": [
+    {
+      "dimension": "The order in the middle",
+      "scores": [
+        "Doesn’t see that some orders are open",
+        "Says that no order may be lost, not how",
+        "Picks an hour with few open orders, and leaves it at that",
+        "Says for an open order which system finishes it, and how the courier and the customer see it",
+        "Does that, and says how one would find an order that got lost all the same"
+      ]
+    },
+    {
+      "dimension": "The way back",
+      "scores": [
+        "There is none, or it is “we switch back”",
+        "Goes back, and loses what came in since",
+        "Sees that new orders, addresses or used vouchers are missing in the old system",
+        "Says how the old system gets them, so that going back works on the third day",
+        "Does that, and says from which day on there is no way back, and who decides it"
+      ]
+    },
+    {
+      "dimension": "How we know that it works",
+      "scores": [
+        "“We test it before”",
+        "Watches the servers only",
+        "Counts something that customers feel, without a value that counts as bad",
+        "Sees that 100 orders a day are too few to compare, and checks orders one by one",
+        "Does that, and says what makes us switch back, and who does it at 21:00"
+      ]
+    },
+    {
+      "dimension": "Answering the review",
+      "scores": [
+        "Gives in, or repeats the sketch",
+        "Answers another question",
+        "Answers with an opinion",
+        "Answers with a fact or a number from the case",
+        "Does that, and says what would change the choice"
+      ]
+    }
+  ]
+}

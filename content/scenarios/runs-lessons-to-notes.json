@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "With two people and no machines, it is between a platform and functions. How long one piece of work takes and how the work comes in decide between these two.",
-    "runs": [],
+    "runs": [
+      ["when", "longest"],
+      ["when", "longest"],
+      ["longest", "when"]
+    ],
     "sources": [
       {
         "source": "aws-fargate-or-lambda",

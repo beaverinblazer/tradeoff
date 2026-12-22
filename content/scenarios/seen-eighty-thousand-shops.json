@@ -7,15 +7,15 @@
   "reasons": [
     {
       "id": "split",
-      "text": "Split like that, there are about 38 million charts, and a tool for charts can’t hold them"
+      "text": "Split like that, there would be 38 million charts"
     },
     {
       "id": "disk",
-      "text": "Disk space costs little here"
+      "text": "Disk space for a few weeks of anything costs little here"
     },
     {
       "id": "first",
-      "text": "The firm wants to call first, so it must be quick"
+      "text": "The firm wants to call before the shop does, so it must be quick"
     }
   ],
   "key": {
@@ -28,7 +28,7 @@
       "by 12 kinds of failure and by the 40 machines",
       "the tool for the charts runs out of memory"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "prometheus-instrumentation",

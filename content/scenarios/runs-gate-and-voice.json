@@ -33,7 +33,7 @@
   "key": {
     "answer": "below",
     "why": "Both need a certain driver in a certain operating system. Containers bring their own files, but they use the system of the machine they run on, and on a platform or in functions that system is the provider’s. So both need machines of their own, with everything that goes with them. When people come, and how expensive the card is, would matter only after that.",
-    "runs": [],
+    "runs": ["below", "below", "below"],
     "sources": [
       {
         "source": "azure-choose-compute",

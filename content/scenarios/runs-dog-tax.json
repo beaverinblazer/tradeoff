@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "idle",
-      "text": "Each program works for less than two minutes a day, and keeping 140 ready is what costs"
+      "text": "Nearly all of the money goes into waiting for the next call"
     },
     {
       "id": "keep-nothing",
@@ -15,7 +15,7 @@
     },
     {
       "id": "printers",
-      "text": "Two people who also mend printers can’t learn anything new"
+      "text": "Two people who also mend printers have no time to learn a new way of running things"
     }
   ],
   "key": {
@@ -25,7 +25,7 @@
     "whatFlips": "Programs that are opened all day long, by thousands of people. Then little of the time would be idle.",
     "reason": "idle",
     "decidedBy": ["works for two seconds and keeps nothing", "for €18 a month apiece"],
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "aws-fargate-or-lambda",

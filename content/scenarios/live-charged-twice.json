@@ -25,7 +25,7 @@
     "whatFlips": "Faults that show as errors within a minute. Then one machine after another would stop in time.",
     "reason": "late",
     "decidedBy": ["No machine reported an error", "The first shop called after an hour"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "sre-canarying",

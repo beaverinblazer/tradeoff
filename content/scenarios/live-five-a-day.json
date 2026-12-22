@@ -7,11 +7,11 @@
   "reasons": [
     {
       "id": "first-minute",
-      "text": "Faults show within a minute on the first machine that has them"
+      "text": "Faults show on the first machine, within a minute"
     },
     {
       "id": "many",
-      "text": "Four million messages a day are enough to compare two groups"
+      "text": "Four million messages a day are enough to compare two groups of members"
     },
     {
       "id": "earns",
@@ -25,7 +25,7 @@
     "whatFlips": "A fault that shows only in the evening. Then a small share and some hours of patience would be worth it.",
     "reason": "first-minute",
     "decidedBy": ["showed in the first minute", "New versions come five times a day"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "kubernetes-deployments",

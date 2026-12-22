@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "Two things can go wrong: the table is locked while the database looks at every row, or code that still runs can’t live with the new rule. The two questions ask for just that.",
-    "runs": [],
+    "runs": [
+      ["empty", "how-long"],
+      ["empty", "how-long"],
+      ["empty", "how-long"]
+    ],
     "sources": [
       {
         "source": "postgres-alter-table",

@@ -7,11 +7,11 @@
   "reasons": [
     {
       "id": "night",
-      "text": "Nobody needs the table for seven hours a night, and the change takes 35 minutes"
+      "text": "Nobody needs the table in the time that the change takes"
     },
     {
       "id": "both",
-      "text": "Both programs can read both kinds of number"
+      "text": "The old program and the new one can read both kinds of number"
     },
     {
       "id": "rows",
@@ -28,7 +28,7 @@
       "Lorries come from five in the morning until ten at night",
       "this took 35 minutes"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "postgres-alter-table",

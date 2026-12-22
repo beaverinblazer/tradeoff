@@ -21,7 +21,7 @@
   "key": {
     "answer": "unknown",
     "why": "In June and July more people book anyway, on every such site. How much of the 18 per cent comes from the photos can’t be told, and it could even be less than nothing. Half the guests with small photos and half with large ones, in the same four weeks, would have shown it.",
-    "runs": [],
+    "runs": ["unknown", "unknown", "unknown"],
     "sources": [
       {
         "source": "controlled-experiments",

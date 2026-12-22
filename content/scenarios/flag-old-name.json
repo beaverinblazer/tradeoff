@@ -21,7 +21,7 @@
   "key": {
     "answer": "old-too",
     "why": "The switch only says on or off. Whatever still asks for it will run, and that is also the code from two years ago, which was written for a program that has changed since. An old switch should be taken out together with its code, and a new part gets a name of its own.",
-    "runs": [],
+    "runs": ["old-too", "old-too", "old-too"],
     "sources": [
       {
         "source": "google-cloud-2025",

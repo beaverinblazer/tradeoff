@@ -21,7 +21,7 @@
   "key": {
     "answer": "nothing",
     "why": "No bill has been worked out in the new way yet, not even one. So tonight is its first day, and with two million customers at once. A few hundred first, and a look at their bills, would be the first real test.",
-    "runs": [],
+    "runs": ["nothing", "nothing", "nothing"],
     "sources": [
       {
         "source": "google-cloud-2025",

@@ -7,11 +7,11 @@
   "reasons": [
     {
       "id": "same-machine",
-      "text": "The program is tied to one machine, and the cluster’s machines don’t stay"
+      "text": "The program needs a machine that stays the same one"
     },
     {
       "id": "trial",
-      "text": "A trial of two days is too short to trust the cluster"
+      "text": "A trial of two days is too short to know if the cluster can be trusted"
     },
     {
       "id": "cranes",
@@ -28,7 +28,7 @@
       "The licence names one machine by its number",
       "thrown away and replaced by a new one with each system update"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-choose-compute",

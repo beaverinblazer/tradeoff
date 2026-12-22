@@ -33,7 +33,7 @@
   "key": {
     "answer": "who",
     "why": "Twelve rows stopped a business, and two billion stopped nobody. What counts is who needs the table while it is locked, and also while the change waits for its turn. The queue behind a report explains only the payments, and writing every row again only the photos.",
-    "runs": [],
+    "runs": ["who", "who", "who"],
     "sources": [
       {
         "source": "gocardless-lock",

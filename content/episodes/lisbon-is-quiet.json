@@ -50,7 +50,7 @@
           "why": "With a hundred orders a day, a detailed line for each costs nothing. How many fail and since when can be counted from the lines, and when the next question comes, the answer is there already. It takes more care at the start: what goes into a line, and how an alarm is made from it."
         }
       ],
-      "runs": []
+      "runs": ["numbers", "numbers", "numbers"]
     }
   },
   "ladder": {

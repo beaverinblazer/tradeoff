@@ -21,7 +21,7 @@
   "key": {
     "answer": "keen",
     "why": "Whoever looks into the settings and tries something new is likely to be there often anyway. The members chose their group themselves, so the groups were different before the look was. Only if chance decides who gets the new look are the two alike in everything else.",
-    "runs": [],
+    "runs": ["keen", "keen", "keen"],
     "sources": [
       {
         "source": "controlled-experiments",

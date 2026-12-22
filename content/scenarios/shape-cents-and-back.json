@@ -15,7 +15,7 @@
     "why": "Twenty seconds at four in the morning would hurt nobody, but after them the old code can read nothing. If a mistake shows on the fifth day, the way back must still be there, with the new prices in it. That works only if both columns are written for some time: euros for the old code, cents for the new. A rebuilt copy would have the same problem as the direct change.",
     "cost": "Some weeks in which each price is written twice, and a last step that is easily forgotten.",
     "whatFlips": "Code that was tried on all old prices and gave the same result for every one. Then the 20 seconds would do.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "stripe-online-migrations",

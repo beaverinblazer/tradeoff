@@ -21,7 +21,7 @@
   "key": {
     "answer": "thirty-two",
     "why": "A quarter of the difference needs sixteen times as many people: four times for the first half, and four times for the second. Two weeks become 32. By then the shop has changed ten other things. For small ideas it is often better to decide without a test, or to try something bolder.",
-    "runs": [],
+    "runs": ["thirty-two", "thirty-two", "thirty-two"],
     "sources": [
       {
         "source": "controlled-experiments",

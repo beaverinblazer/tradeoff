@@ -7,11 +7,11 @@
   "reasons": [
     {
       "id": "mixed",
-      "text": "For a while the same question would get two different kinds of answer"
+      "text": "For a while the same question would get two different answers"
     },
     {
       "id": "table",
-      "text": "The wards have a printed table for the time without the program"
+      "text": "The wards have a printed table for the minutes in which the program is away"
     },
     {
       "id": "few",
@@ -28,7 +28,7 @@
       "two nurses at one bed often ask one after the other",
       "the old one in drops a minute"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "kubernetes-deployments",

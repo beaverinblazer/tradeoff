@@ -23,7 +23,7 @@
     },
     {
       "id": "money",
-      "text": "Keeping more would have cost too much"
+      "text": "Keeping more about each case would have cost more than the firm wanted to pay"
     },
     {
       "id": "when",
@@ -33,7 +33,7 @@
   "key": {
     "answer": "beforehand",
     "why": "Both charts are good: they show how bad it is and since when. But a number that was added up can’t be split afterwards. The maker and the language could have been counted too, if somebody had thought of them. A line for each failure would have had them. Money played a part only at the hosting firm, and nobody asks about one single customer.",
-    "runs": [],
+    "runs": ["beforehand", "beforehand", "beforehand"],
     "sources": [
       {
         "source": "prometheus-instrumentation",

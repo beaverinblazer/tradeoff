@@ -21,7 +21,7 @@
   "key": {
     "answer": "all-three",
     "why": "The program does what the file says, quickly and everywhere. That is its strength and its danger. So a change of the file deserves what a new version gets: somebody else reads it, then the tests get it, then the trial site, and the live site last.",
-    "runs": [],
+    "runs": ["all-three", "all-three", "all-three"],
     "sources": [
       {
         "source": "microsoft-infrastructure-as-code",

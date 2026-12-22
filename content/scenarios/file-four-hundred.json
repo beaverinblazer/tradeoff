@@ -21,7 +21,7 @@
   "key": {
     "answer": "back",
     "why": "The file still says 100. The program makes what is there equal to the file, and it can’t know that 400 was a rescue and no mistake. A repair by hand may be right at night. In the morning it belongs in the file.",
-    "runs": [],
+    "runs": ["back", "back", "back"],
     "sources": [
       {
         "source": "microsoft-infrastructure-as-code",

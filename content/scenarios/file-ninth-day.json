@@ -21,7 +21,7 @@
   "key": {
     "answer": "third-year",
     "why": "Nine days against two for each country: after four it is nine against eight, after the fifth nine against ten. At two a year, that is in the third year. And the sum leaves out what is hard to count: countries that are really alike, and one that can be built again after a bad day.",
-    "runs": [],
+    "runs": ["third-year", "third-year", "third-year"],
     "sources": [
       {
         "source": "microsoft-infrastructure-as-code",

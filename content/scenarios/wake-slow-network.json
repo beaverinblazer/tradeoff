@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "An alarm for the night needs two things: somebody is hurt or soon will be, and the one who is woken can do something. If one of them is missing, it is a ticket or a chart.",
-    "runs": [],
+    "runs": [
+      ["do-what", "driver"],
+      ["driver", "do-what"],
+      ["driver", "do-what"]
+    ],
     "sources": [
       {
         "source": "sre-monitoring",

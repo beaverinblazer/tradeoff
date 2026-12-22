@@ -7,11 +7,11 @@
   "reasons": [
     {
       "id": "side-by-side",
-      "text": "They must decide what runs next to what and in which order, and the platform doesn’t let them"
+      "text": "They must be able to say what runs next to what, and in which order"
     },
     {
       "id": "many",
-      "text": "With 30,000 runs a day, a platform is too small"
+      "text": "With 30,000 runs a day, a platform that somebody else looks after is too small"
     },
     {
       "id": "engineers",
@@ -25,7 +25,7 @@
     "whatFlips": "A platform that lets them start a group of programs together and in order. Then they could give the cluster back.",
     "reason": "side-by-side",
     "decidedBy": ["all five must be on the same machine", "in no order"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-choose-compute",

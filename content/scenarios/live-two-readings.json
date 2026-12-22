@@ -7,9 +7,9 @@
   "option": "B",
   "newFact": "Each such change now comes as two versions, a week apart. The first can read both forms, and only the second writes the new one.",
   "key": {
-    "answer": "more",
+    "answer": "much-more",
     "why": "The one thing that spoke against it was the hour in which two versions meet the same data. Now any two versions that follow each other can live with it. One limit stays: nobody can go back past both of them at once.",
-    "runs": [],
+    "runs": ["much-more", "much-more", "much-more"],
     "sources": [
       {
         "source": "aws-rollback-safety",

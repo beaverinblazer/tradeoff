@@ -15,7 +15,7 @@
   "choices": [
     {
       "id": "done",
-      "text": "Changing back stops the program, but not what it has already sent out"
+      "text": "What it has sent out stays sent, whichever version runs afterwards"
     },
     {
       "id": "once",
@@ -23,7 +23,7 @@
     },
     {
       "id": "many",
-      "text": "So many people are concerned that every call would cost a fortune"
+      "text": "So many people are concerned that the calls about a mistake would cost a fortune"
     },
     {
       "id": "late",
@@ -33,7 +33,7 @@
   "key": {
     "answer": "done",
     "why": "A quick way back helps where the next request is served by the old version. These programs do their whole work in one go, and then it is in letter boxes and bank accounts. What helps here comes before: work out the bills with both versions and compare, or send a few first. That January comes once a year, and that a wrong bill shows late, is true only of the bills.",
-    "runs": [],
+    "runs": ["done", "done", "done"],
     "sources": [
       {
         "source": "sre-canarying",

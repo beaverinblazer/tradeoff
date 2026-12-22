@@ -21,7 +21,7 @@
   "key": {
     "answer": "sixty",
     "why": "Eight come and three go, so the list grows by five a month: 60 in a year. A name helps only if that person also has the time. Better the two or three changes that would have made the most difference, and to say openly that the rest won’t be done.",
-    "runs": [],
+    "runs": ["sixty", "sixty", "sixty"],
     "sources": [
       {
         "source": "sre-postmortem-culture",

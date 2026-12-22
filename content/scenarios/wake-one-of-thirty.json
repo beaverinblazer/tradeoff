@@ -11,7 +11,7 @@
     },
     {
       "id": "next-door",
-      "text": "The person on duty lives next door"
+      "text": "The person on duty lives next door, and it is no trouble"
     },
     {
       "id": "broken",
@@ -25,7 +25,7 @@
     "whatFlips": "Only one spare machine. Then the next failure would hurt, and an hour at night would be well spent.",
     "reason": "seven",
     "decidedBy": ["Up to eight machines may be missing", "never two in one night"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "sre-monitoring",

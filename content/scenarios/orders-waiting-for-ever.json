@@ -21,7 +21,7 @@
   "key": {
     "answer": "not-asked",
     "why": "A design that never gives anybody a bed keeps this rule perfectly. The program answers what it is asked, in every order, and nothing else. “Whoever waits gets a bed in the end” is a second rule, and it has to be written down too. The code may be wrong as well, but the check doesn’t say so.",
-    "runs": [],
+    "runs": ["not-asked", "not-asked", "not-asked"],
     "sources": [
       {
         "source": "amazon-formal-methods",

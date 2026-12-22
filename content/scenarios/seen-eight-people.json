@@ -3,42 +3,45 @@
   "card": "fork",
   "decision": 52,
   "domain": "assistant",
-  "text": "Eight people have built an assistant that answers questions about tax. It gets 3,000 questions a day. So far they hear of trouble only by mail, and nobody has an idea what will go wrong next: last week it was questions with a table in them, the week before only those from one old phone. All of it runs in one program. Now they have one week to begin with something. An alarm must be able to hang on it. A year of anything about 3,000 questions a day costs a few euros.",
+  "text": "Eight people have built an assistant that answers questions about tax, 200,000 a day. So far they hear of trouble only by mail, days later. Of the last six troubles, four made one question in ten fail. The other two hit only questions with a table in them, and only one old phone. A line with everything about each question would cost €900 a month; the assistant costs €3,000. A few counts would cost €20. All of it runs in one program. There is time to build one thing before the tax season.",
   "reasons": [
     {
-      "id": "unknown",
-      "text": "With so few questions, all of each can be kept, and what matters is not known beforehand"
+      "id": "most",
+      "text": "Most of their troubles would show at once in how many questions fail"
     },
     {
-      "id": "alarm",
-      "text": "An alarm must be able to hang on it"
+      "id": "unknown",
+      "text": "Nobody can say beforehand which question they will have to ask next"
     },
     {
       "id": "one-program",
-      "text": "Everything runs in one program"
+      "text": "All of it runs in one program, so there is no way between services to follow"
     }
   ],
   "key": {
-    "answer": "B",
-    "why": "The table and the old phone are the point: nobody would have counted them beforehand. A detailed line for each question, with length, phone, time and result, answers such questions afterwards. At 3,000 a day that costs nearly nothing, and how many fail per hour can be counted from the lines, also for an alarm.",
-    "cost": "Somebody must see to it that no tax affairs end up in the lines. And counting from lines gets dear when there are a hundred times as many.",
-    "whatFlips": "Three million questions a day. Then a line for each would cost real money, and a few numbers would come first.",
-    "reason": "unknown",
-    "decidedBy": ["It gets 3,000 questions a day", "nobody has an idea what will go wrong next"],
+    "answer": "A",
+    "why": "They learn of trouble days later, and that is what hurts first. If one question in ten fails, a count per minute shows it within minutes, and an alarm can hang on it. That is done in a day or two, for €20. That leaves time to try it out before the season. The table and the old phone would have to wait for the next step.",
+    "cost": "The next trouble like the one with the old phone will come by mail again.",
+    "whatFlips": "Troubles that are mostly small and always new. Then counts would look fine, and only the details would help.",
+    "reason": "most",
+    "decidedBy": [
+      "they hear of trouble only by mail, days later",
+      "four made one question in ten fail"
+    ],
     "accepted": [
       {
-        "answer": "A",
-        "why": "The first question is simply: is something wrong, and since when? Three numbers answer that, they are done in a day, and every tool can hang an alarm on them. The rest of the week goes into the details. A system for alarms should be as simple as it can be.",
-        "cost": "The next table or old phone won’t show in them. That has to be found by hand.",
-        "whatFlips": "If every trouble so far had been of a new kind, and small, the three numbers would have looked fine each time.",
-        "reason": "alarm",
-        "decidedBy": ["they hear of trouble only by mail", "An alarm must be able to hang on it"]
+        "answer": "B",
+        "why": "There is time for one thing, so it should be the one that answers most. How many questions fail can be counted from the lines, also for an alarm, so the four large troubles would show there too. And the table and the old phone would have been found on the first day. No list of counts made beforehand would have had them.",
+        "cost": "€900 a month, nearly a third more than today, and somebody who keeps people’s tax affairs out of the lines.",
+        "whatFlips": "Ten times as many questions. Then a line for each would cost three times as much as the assistant.",
+        "reason": "unknown",
+        "decidedBy": [
+          "There is time to build one thing",
+          "The other two hit only questions with a table in them, and only one old phone"
+        ]
       }
     ],
-    "contested": {
-      "why": "What comes first, a few numbers or everything about each question? With 3,000 a day both are cheap. One side wants a simple alarm that works on Monday. The other doesn’t want to choose beforehand what is worth counting."
-    },
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "sre-monitoring",

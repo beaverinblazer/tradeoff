@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "What to record depends on where the slowness hides: in all openings, in those of a few customers, or between services. The two questions find that out in one afternoon.",
-    "runs": [],
+    "runs": [
+      ["how-many-services", "everybody"],
+      ["how-many-services", "everybody"],
+      ["everybody", "how-many-services"]
+    ],
     "sources": [
       {
         "source": "sre-monitoring",

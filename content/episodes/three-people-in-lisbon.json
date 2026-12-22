@@ -47,7 +47,7 @@
       "answer": "platform",
       "reason": "steady",
       "why": "Three people with one program don’t want to know about updates of a system, and a platform takes that off their hands. Two machines would be cheap to rent, but each needs somebody who looks after it, and a cluster needs that even more. Functions would run it as well, and a hundred orders are few. But an order brings hundreds of requests, all day long, so there is hardly a quiet hour to save money in. And the program would have to be cut up for that. Until spring, the best thing is the one that changes least.",
-      "runs": []
+      "runs": ["platform", "platform", "platform"]
     }
   },
   "ladder": {

@@ -21,7 +21,7 @@
   "key": {
     "answer": "chance",
     "why": "Twenty numbers, and one in twenty looks good by chance: one is just what you would expect if the page did nothing. Whoever looks at enough numbers always finds one. That is the reason to say beforehand which one counts. A find like this can be the idea for a new test, and no more.",
-    "runs": [],
+    "runs": ["chance", "chance", "chance"],
     "sources": [
       {
         "source": "controlled-experiments",

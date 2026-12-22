@@ -21,7 +21,7 @@
   "key": {
     "answer": "fourteen",
     "why": "Choose which three of the six places belong to the first guest: there are 20 ways to do that. With three guests it would be 1,680. That is why people stop after a few, and why a program is better at this. It doesn’t get tired, and it doesn’t choose the orders that look likely.",
-    "runs": [],
+    "runs": ["fourteen", "fourteen", "fourteen"],
     "sources": [
       {
         "source": "amazon-formal-methods",

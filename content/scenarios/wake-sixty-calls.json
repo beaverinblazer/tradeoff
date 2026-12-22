@@ -15,7 +15,7 @@
     "why": "The count of failed scans found all four, and it would have rung four times in place of 60. The fifteen others bought at most nine minutes, for 56 calls about nothing. They become charts, which help whoever has been woken. Nine minutes and 900 people are a real price. But soon there will be nobody who gets up at all.",
     "cost": "Up to nine minutes more, in which as many as 900 people come to stand at a gate.",
     "whatFlips": "One of the fifteen that rang four times and was right four times. That one could keep its call.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "sre-monitoring",

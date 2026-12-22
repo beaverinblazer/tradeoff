@@ -8,11 +8,11 @@
   "choices": [
     {
       "id": "cleaning",
-      "text": "A time with two shapes, which ends only if somebody ends it"
+      "text": "A time with two shapes, until somebody ends it"
     },
     {
       "id": "waiting",
-      "text": "A moment in which everybody waited for the table"
+      "text": "A moment in which everybody had to wait for the table"
     },
     {
       "id": "disk",
@@ -26,7 +26,7 @@
   "key": {
     "answer": "cleaning",
     "why": "Keeping both shapes was the point: that is why nothing stood still. But the last step has no user who asks for it, and so it is left lying. Then somebody writes only one of the two, and they drift apart. A date and a name for the last step belong in the plan. The way back was open all the time.",
-    "runs": [],
+    "runs": ["cleaning", "cleaning", "cleaning"],
     "sources": [
       {
         "source": "stripe-online-migrations",
