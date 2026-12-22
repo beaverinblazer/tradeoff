@@ -1,0 +1,37 @@
+{
+  "id": "style-gate-four",
+  "card": "price",
+  "decision": 3,
+  "domain": "logistics",
+  "text": "The gates, cranes and shelves of a warehouse are run by nine programs, all written by the same team. Since March they talk to each other with gRPC, through clients that are made from one description. Messages have become ten times smaller. At two in the morning gate 4 stays shut, although the crane says it has sent the order to open it, and a technician must find out why.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "read-as-it-is",
+      "text": "That a message can be read as it goes by, with the tools at hand"
+    },
+    {
+      "id": "as-it-happens",
+      "text": "That a program hears of something while it is still going on"
+    },
+    {
+      "id": "another-language",
+      "text": "That a tenth program could be written in another language"
+    },
+    {
+      "id": "wrong-field",
+      "text": "That a wrong field is noticed before the program is even running"
+    }
+  ],
+  "key": {
+    "answer": "read-as-it-is",
+    "why": "The messages are numbers without names now. To see what the crane really sent, the technician needs a special tool and the right version of the description. There are such tools, but they have to be there at two in the morning, and somebody must have practised with them. The other three things are no loss: gRPC is good at them.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+      }
+    ]
+  }
+}

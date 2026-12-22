@@ -1,0 +1,48 @@
+{
+  "id": "style-fraud-and-fans",
+  "card": "compare",
+  "decision": 3,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "A program that takes card payments asks a second one about each of them: does this look like fraud? That happens 3,000 times a second, and the buyer stands at the till. The same six people look after both programs."
+    },
+    {
+      "domain": "platform",
+      "text": "On each of 4,000 machines a small program reports every second how warm the machine is and how fast its fans turn. The program that draws the curves takes it all in. One team wrote both, and installs them itself."
+    }
+  ],
+  "choices": [
+    {
+      "id": "one-hand-no-pause",
+      "text": "The same people have both ends, and the talk between them never stops"
+    },
+    {
+      "id": "somebody-waits",
+      "text": "A person is waiting, so each answer has to be there within a moment"
+    },
+    {
+      "id": "only-one-way",
+      "text": "Nothing is ever asked, because the messages flow in one direction only"
+    },
+    {
+      "id": "many-strangers",
+      "text": "The callers are many, and nobody knows what tools they work with"
+    }
+  ],
+  "key": {
+    "answer": "one-hand-no-pause",
+    "why": "In the first case a buyer waits, in the second nobody does. In the first there are questions, in the second only reports. What they share is that nobody outside takes part and that the messages never stop. So both ends can agree on a small, strict form, made from one description, and it pays off every second.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+      }
+    ]
+  }
+}

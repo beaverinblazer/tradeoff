@@ -1,0 +1,43 @@
+{
+  "id": "style-watch-and-tablet",
+  "card": "fork",
+  "decision": 3,
+  "domain": "community",
+  "text": "The app of a company for sports clubs runs on phones, on watches, on the trainers’ tablets, on the website and on a screen in the clubhouse. A watch shows two lines, a tablet forty. Every month there are new screens, and each needs some mix of players, matches, photos and songs that was never asked for before. Its makers then write to the six people behind the interface and wait, nine days on average. The clubs’ public pages must also be found by search engines.",
+  "reasons": [
+    {
+      "id": "new-mix-each-time",
+      "text": "Every new screen wants another mix, and today each mix means waiting for another team"
+    },
+    {
+      "id": "found-by-search",
+      "text": "Search engines open web addresses, so the whole interface needs them too"
+    },
+    {
+      "id": "many-kinds",
+      "text": "Five kinds of devices call it all day, so their clients should be made by a tool"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The nine days are the problem, and they come from the mixes. If a screen can say for itself which fields it wants, its makers no longer have to ask. There is one team that can look after the whole, and it now spends its time on limits and on slow queries, not on the hundredth special answer. The search engines read the finished web pages. They never see the interface.",
+    "cost": "Ordinary web caches no longer help. The six people must limit what one query may cost.",
+    "whatFlips": "If all the screens showed nearly the same, a few fixed answers would do, and nobody would wait for a new one.",
+    "reason": "new-mix-each-time",
+    "decidedBy": [
+      "some mix of players, matches, photos and songs that was never asked for before",
+      "nine days on average"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-service-api-design",
+        "for": "Letting the caller choose the fields fits callers with very different needs; simple, fixed questions don’t need it"
+      },
+      {
+        "source": "graphql-security",
+        "for": "One query can ask for very much, so it needs limits; a list of allowed queries doesn’t work for callers you don’t know"
+      }
+    ]
+  }
+}

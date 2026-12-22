@@ -1,0 +1,24 @@
+{
+  "id": "style-rival-saves-four-milliseconds",
+  "card": "shift",
+  "decision": 3,
+  "domain": "payments",
+  "text": "6,000 shops take payments through a company’s interface: JSON over HTTP, called with whatever the shops’ programmers know. There are three calls for each sale. A sale takes eight seconds, and most of that is the buyer’s bank.",
+  "option": "A",
+  "newFact": "A competitor brings out an interface with packed messages. They are ten times smaller, and each call takes four milliseconds less.",
+  "key": {
+    "answer": "same",
+    "why": "Three calls times four milliseconds is 12 milliseconds, in a sale that takes 8,000. No buyer will notice. The 6,000 shops, however, would all have to change their programs, and some would need new tools for it. The news is about speed, and speed was never the reason for this choice.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+      }
+    ]
+  }
+}
