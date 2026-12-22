@@ -1,0 +1,54 @@
+{
+  "id": "something-with-mushrooms",
+  "unit": 1,
+  "place": 6,
+  "title": "Something with mushrooms",
+  "story": "People type “mushroom” into the search box and find what they want. Mostly. The first dish on the list is a pizza called “No Mushrooms, I Promise”.\n\nThe search is a query in our database. It looks through all 24,000 dishes, and in a test at noon that took 20 milliseconds. Now a proposal lies on the table: we need a search engine, a system made for searching and for nothing else. Under “Why?” it says: “Everyone has one.” Under “Who will look after it?” there is a coffee stain.",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Where should the search live?",
+    "choices": [
+      {
+        "id": "stay-in-database",
+        "text": "Where it is, in the database"
+      },
+      {
+        "id": "engine-beside",
+        "text": "In a search engine beside the database"
+      },
+      {
+        "id": "all-in-engine",
+        "text": "In a search engine, and all the dishes move there"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "quick-and-cared-for",
+        "text": "The test shows no trouble that is worth looking after one more system"
+      },
+      {
+        "id": "best-on-top",
+        "text": "A search engine is better at putting the best dish on top"
+      },
+      {
+        "id": "everyone-has-one",
+        "text": "So many companies can’t all be wrong about what a search needs"
+      }
+    ],
+    "key": {
+      "answer": "stay-in-database",
+      "reason": "quick-and-cared-for",
+      "why": "20 milliseconds is quicker than anybody can blink. A search engine would indeed know better what belongs on top. But it would have to be learned, watched and updated for years, and each new dish would have to reach both places. For one odd pizza that is a lot. A small rule can put dishes with the word in their list of ingredients first. If a test one day shows two seconds, the proposal comes back, with a name where the stain is.",
+      "runs": ["stay-in-database", "stay-in-database", "stay-in-database"]
+    }
+  },
+  "ladder": {
+    "decision": 79,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["the-original-and-its-copies"]
+}

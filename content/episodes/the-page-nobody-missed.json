@@ -1,0 +1,26 @@
+{
+  "id": "the-page-nobody-missed",
+  "unit": 1,
+  "place": 7,
+  "title": "The page nobody missed",
+  "story": "On Friday evening the page with our sales figures broke. On Monday at half past ten Marek wanted to know how much pizza Tallinn had eaten, and that is how we found out. Three days, and nobody had missed it.\n\nBut some restaurants have heard of the page. They would like to see their own figures there, every morning, with the first coffee. “Then it has to be serious,” somebody says, and writes “99.9%” into the plan. It looks very serious. “How long is that?” asks Liis. Everybody nods, and nobody answers.",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "A page that promises 99.9% may be down for a tenth of a per cent of the time. How many minutes is that in three months?",
+    "unit": "minutes",
+    "key": {
+      "low": 120,
+      "high": 140,
+      "why": "Three months have about 90 days, and a day has 1,440 minutes: 130,000 in all. A thousandth of that is 130 minutes, a little more than two hours. So that is what the plan says: twice in a quarter the page may be gone for an hour. For figures with the first coffee that is fine. The weekend that nobody noticed was more than 3,000 minutes. That was fine too, as long as only we looked at it."
+    }
+  },
+  "ladder": {
+    "decision": 34,
+    "steps": [1, 2]
+  },
+  "notes": ["what-an-average-hides"]
+}

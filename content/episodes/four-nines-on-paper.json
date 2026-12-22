@@ -1,0 +1,31 @@
+{
+  "id": "four-nines-on-paper",
+  "unit": 1,
+  "place": 8,
+  "title": "Four nines on paper",
+  "story": "The page has grown up. Restaurants no longer just look at their figures there. They take their orders on it, and while it is down, the kitchen stands still and the phone rings.\n\nSo the new plan promises 99.99%. That is 13 minutes in three months. Marek has already ordered a cake with four nines on it. On the drawing, the page can’t work without three other parts: our application, the database, and a partner’s payment system, which says whether an order is paid. Liis has looked up how each of them did in the last year, and has written it on the arrows.",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the part that makes the promise impossible, however well we work.",
+    "key": {
+      "answer": "partner-payments",
+      "why": "The partner’s system is down for a thousandth of the time. That is 130 minutes in three months, and the page is down with it. The plan allows 13. Our own two parts together lose about 13, so even they leave no room at all, but we could work on them. The partner’s minutes are not ours to save. We can promise less. Or we can change the page, so that a kitchen sees an order and starts cooking while the partner is away.",
+      "accepted": [
+        {
+          "answer": "needs-partner",
+          "why": "Very close. As long as the page can’t work without this arrow, the partner’s bad minutes are ours too. It is the partner’s system that brings the 130 minutes. But the arrow is what we can change: if the page could go on without an answer for a while, those minutes would no longer count."
+        }
+      ],
+      "runs": ["partner-payments", "partner-payments", "partner-payments"]
+    }
+  },
+  "ladder": {
+    "decision": 34,
+    "steps": [3, 4]
+  },
+  "notes": ["a-fault-is-not-a-failure"]
+}
