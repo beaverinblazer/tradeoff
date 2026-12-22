@@ -36,7 +36,7 @@
       },
       {
         "source": "azure-sharding",
-        "for": "A list can say which customer lives where; important customers may need a place of their own"
+        "for": "A list can say which customer lives where; important customers, and those whose load jumps, may need a place of their own"
       }
     ]
   }

@@ -13,7 +13,7 @@
     "sources": [
       {
         "source": "prometheus-instrumentation",
-        "for": "What a number costs grows with the groups it is split into"
+        "for": "Each group a number is split into costs a little, and with few groups that is usually next to nothing"
       },
       {
         "source": "dapper",

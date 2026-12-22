@@ -36,10 +36,6 @@
     "runs": ["beforehand", "beforehand", "beforehand"],
     "sources": [
       {
-        "source": "prometheus-instrumentation",
-        "for": "Begin without groups, and add them when they are needed"
-      },
-      {
         "source": "observability-one-source",
         "for": "Adding up when writing throws away what one would like to ask later"
       }

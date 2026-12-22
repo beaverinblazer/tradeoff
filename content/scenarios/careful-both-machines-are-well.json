@@ -33,7 +33,7 @@
       },
       {
         "source": "chubby-paper",
-        "for": "A small store of five machines, used for choosing a leader and for names"
+        "for": "A small store of five machines, used for choosing a leader. A client counts the time of its permit itself, and once that runs out without a renewal, it can’t be sure that it still holds"
       }
     ]
   }

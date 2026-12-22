@@ -12,7 +12,7 @@
     },
     {
       "source": "shopify-react-native",
-      "for": "Shopify’s account: features need no longer be built twice, but people who know each kind of phone are still needed"
+      "for": "Shopify’s account: most features are built just once, but people who know each kind of phone are still needed"
     }
   ]
 }

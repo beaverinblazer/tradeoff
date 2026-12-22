@@ -41,8 +41,8 @@
       "for": "Somebody else can plant notes in an agent’s memory, and they mislead it later"
     },
     {
-      "source": "gdpr-17",
-      "for": "People can have notes about them erased, with some exceptions"
+      "source": "gdpr",
+      "for": "Articles 15 to 17: people can see what is stored about them, have it corrected and, with some exceptions, erased"
     }
   ]
 }
