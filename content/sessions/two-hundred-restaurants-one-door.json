@@ -46,7 +46,7 @@
         "No answer to a question, or gives in at once",
         "Repeats the design",
         "Answers with an opinion",
-        "Answers with a number or a person from the task",
+        "Meets the question itself, with a number or a person from the task",
         "Does that, and changes the sketch where a question really hit"
       ]
     }
