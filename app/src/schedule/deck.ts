@@ -47,6 +47,8 @@ export interface PlannedSession {
   after: string | undefined;
   /** That episode, and those that teach the decisions it can find weak. */
   needs: readonly string[];
+  /** The decisions it is about. */
+  decisions: readonly number[];
   /** A mock review: offered beside the day, and never in it. */
   isExtra: boolean;
   seconds: number;
@@ -160,6 +162,7 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
           ...(session.after === undefined ? [] : [session.after]),
           ...session.decisions.flatMap((number) => taughtBy.get(number) ?? []),
         ],
+        decisions: session.decisions,
         isExtra: isMock(session),
         seconds: SESSION_SECONDS[session.kind],
       })),

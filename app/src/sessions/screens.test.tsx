@@ -340,6 +340,120 @@ describe('the session’s screen', () => {
   });
 });
 
+describe('the session of the month, on its screen', () => {
+  const EARLIER = '3 October 2026';
+  const ALL = course.episodes.map(({ id }) => id);
+  const old = (more: Partial<Scoring> = {}): Scoring => ({
+    scores: [1, 2, 2, 1],
+    chat: 'claude',
+    prompt: '2.3',
+    source: 'code',
+    ...more,
+  });
+  /** Everything was done in autumn, session 2 first and worst; `scoring` is what it got then. */
+  function finished(scoring: Scoring | undefined = old()) {
+    const autumn = (day: number) => new Date(2026, 9, day, 12);
+    const log = ALL.reduce((all, id) => recordEpisode(all, id, autumn(1)), emptyHistory());
+    return [3, 4, 5, 6].reduce(
+      (all, number, i) =>
+        recordSession(all, number, [], autumn(4 + i), old({ scores: [4, 4, 4, 4] })),
+      recordSession(log, 2, [13], autumn(3), scoring),
+    );
+  }
+  beforeEach(() => {
+    changeMemo({ chat: 'claude' });
+  });
+
+  it('starts afresh, and shows how it went before only beside the new scores', async () => {
+    const { store } = await session(2, finished());
+    expect(planDay(deckOf(course), store.state.history, TODAY).monthly).toBe(2);
+    expect(link('Start session')).toBeTruthy();
+    expect(page()).toContain(`You did it on ${EARLIER}. Your scores from then are shown beside`);
+    expect(page()).not.toMatch(/\d of 4|points|Weak decisions/);
+    for (const flaw of FLAWS) expect(page()).not.toContain(flaw);
+
+    paste(CODE);
+    const lines = [...document.querySelectorAll('.given-scores > div')];
+    expect(lines.map((line) => line.querySelector('strong')?.textContent)).toEqual([
+      '4 of 4',
+      '3 of 4',
+      '2 of 4',
+      '4 of 4',
+    ]);
+    expect(lines.map((line) => line.querySelector('.earlier')?.textContent)).toEqual(
+      [1, 2, 2, 1].map((score) => `${score} of 4 on ${EARLIER}`),
+    );
+    expect(page()).toContain(`13 of 16 points. On ${EARLIER} it was 6 of 16.`);
+    expect(store.state.history.sessions).toHaveLength(6);
+  });
+
+  it('of a session that has changed since, only the sums stand beside each other', async () => {
+    await session(2, finished(old({ prompt: '1.3', scores: [1, 2, 2] })));
+    paste(CODE);
+    expect(document.querySelectorAll('.earlier')).toHaveLength(0);
+    expect(page()).toContain(
+      `13 of 16 points. On ${EARLIER} it was 5 of 12, in another version of this session`,
+    );
+    // The new result is of the version on the screen, so what was wrong with its design may be told.
+    for (const flaw of FLAWS) expect(page()).toContain(flaw);
+  });
+
+  it('done before there were scores, it promises none and shows none', async () => {
+    const log = finished();
+    const [first, ...others] = log.sessions;
+    if (!first) throw new Error('no session');
+    const { at, day, session: number, weak } = first;
+    await session(2, { ...log, sessions: [{ at, day, session: number, weak }, ...others] });
+    expect(page()).toContain(`You did it on ${EARLIER}.`);
+    expect(page()).not.toContain('Your scores from then');
+    paste(CODE);
+    expect(page()).toContain('4 of 4');
+    expect(page()).not.toMatch(/On 3 October|points/);
+  });
+
+  it('put off, it leads back to Today, says when one comes again, and adds nothing to the log', async () => {
+    location.hash = '#/session/2';
+    const { store } = await session(2, finished());
+    const before = store.state.history;
+    expect(page()).toContain('Your day goes on without it.');
+    expect(page()).toContain('Today offers one again in a week.');
+    expect(page()).not.toContain('next episode');
+    fireEvent.click(button('Not now'));
+    expect(location.hash).toBe('#/today');
+    expect(store.state.history).toEqual(before);
+    expect(planDay(deckOf(course), before, TODAY, readMemo().putOff).monthly).toBeUndefined();
+  });
+
+  it('another one done before still opens with its last result', async () => {
+    await session(3, finished());
+    expect(page()).toContain('4 of 4');
+    expect(button('Do it again')).toBeTruthy();
+  });
+
+  it('one that waits promises no next episode, for there is none', async () => {
+    const log = finished();
+    await session(5, { ...log, sessions: log.sessions.filter((one) => one.session !== 5) });
+    expect(page()).toContain('once a month Today offers one of them');
+    expect(page()).not.toContain('next episode');
+  });
+
+  it('put off on the day of the last episode, it is said to come up again in a week', async () => {
+    const today = ALL.reduce((all, id) => recordEpisode(all, id, NOW), emptyHistory());
+    await session(5, today);
+    expect(page()).toContain(
+      'go on with your day. It stays in the list of AI sessions, and comes up',
+    );
+    expect(page()).not.toMatch(/next episode|once a month/);
+  });
+
+  it('the list says that Today offers one a month, and no more that the story brings one', async () => {
+    const mock = recordSession(finished(), 1, [], new Date(2026, 9, 2, 12));
+    await show((store) => <Sessions course={course} store={store} />, mock);
+    expect(page()).toContain('Once a month, Today offers one to do again.');
+    expect(page()).not.toContain('comes with the story');
+  });
+});
+
 describe('the way back', () => {
   beforeEach(() => {
     changeMemo({ chat: 'claude' });

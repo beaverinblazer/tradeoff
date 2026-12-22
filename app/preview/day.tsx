@@ -6,6 +6,7 @@ import { fixtureContent } from '../src/content/fixture.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
 import { emptyHistory, recordEpisode, recordSession } from '../src/schedule/history.ts';
+import { promptVersion } from '../src/sessions/prompt.ts';
 import '../src/tokens.css';
 import '../src/app.css';
 
@@ -46,6 +47,23 @@ const actions: Record<string, () => void> = {
     const before = episodes.filter(({ unit }) => unit !== course.units.at(-1)?.number);
     const done = before.reduce((log, { id }) => recordEpisode(log, id, now), emptyHistory());
     void store.record(sessions.reduce((log, one) => recordSession(log, one.number, [], now), done));
+  },
+  'Do the whole course': () => {
+    const now = new Date();
+    const { episodes, sessions } = fixtureContent();
+    const done = episodes.reduce((log, { id }) => recordEpisode(log, id, now), emptyHistory());
+    void store.record(
+      sessions.reduce(
+        (log, one) =>
+          recordSession(log, one.number, one.decisions, now, {
+            scores: one.guide.map((_, i) => i % 4),
+            chat: 'claude',
+            prompt: promptVersion(one.version),
+            source: 'code',
+          }),
+        done,
+      ),
+    );
   },
   'Delete everything': () => {
     localStorage.clear();

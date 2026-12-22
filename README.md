@@ -76,7 +76,9 @@ the screen, in local storage, for a reload. With `./tradeoff dev` running,
 <http://localhost:5173/preview/day.html> is the app on the made-up course, with buttons for the next
 day, a month later and a fresh start.
 
-Today also has what is offered beside the day: the two tests, and in `day.mockReview` a mock review.
+Today also has what is offered beside the day: the two tests, in `day.mockReview` a mock review, and after
+the course the session of the month in `day.monthly` (`monthlySession` in `app/src/schedule/sessions.ts`; how it
+is chosen is in `docs/product.md`). On the preview page, “Do the whole course” and then “A month later” shows it.
 
 `app/src/sessions/` has the AI sessions: the prompt (`prompt.ts`), the result code (`code.ts`), Defend and
 Ask why, and their screens: `#/session/7`, `#/sessions` and `#/defend`. `planDay` says which session is
@@ -105,12 +107,13 @@ text in it.
 **The course grows under its learners.** New units come online while people are in the middle, also before the
 place they are at. Where they are is worked out from their log each time, so nothing is moved over:
 
-- Today leads to the first episode in course order that is not done.
+- Today leads to the first episode in course order that is not done. That goes for a learner who had finished
+  too: “after the course” means that every episode online is done (`courseEnd`).
 - A decision in practice stays where it stood, also when it gains an episode; a new card of it comes before
   those already seen. One not yet practised waits for the episodes added to it.
 - An AI session waits until the decisions it is about are done. One that joined behind the learner takes an
-  episode's place only after a week without any session, so several don't pile up. Of the mock reviews only
-  the one they came to last is offered.
+  episode's place only after a week without any session, so several don't pile up; after the course it is
+  left to the session of the month. Of the mock reviews only the one they came to last is offered.
 - What is online keeps its id and what it stands for: `tools/content/live-ids.json` has them all, and the
   content check compares.
 

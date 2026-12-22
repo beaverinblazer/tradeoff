@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/preact';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/preact';
 import { IDBFactory } from 'fake-indexeddb';
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -9,7 +9,13 @@ import { fixtureContent } from '../content/fixture.ts';
 import { readSaved } from '../progress/database.ts';
 import { ProgressStore } from '../progress/store.ts';
 import { deckOf } from '../schedule/deck.ts';
-import { emptyHistory, recordAnswer, recordEpisode, recordSession } from '../schedule/history.ts';
+import {
+  type Scoring,
+  emptyHistory,
+  recordAnswer,
+  recordEpisode,
+  recordSession,
+} from '../schedule/history.ts';
 import { checkDigit } from '../sessions/code.ts';
 import { changeMemo, readMemo } from '../sessions/memo.ts';
 import { dayOf } from './day.ts';
@@ -66,6 +72,11 @@ const page = () => document.body.textContent;
 const title = () => screen.getByRole('heading', { level: 1 }).textContent;
 const press = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, { key });
 const heading = () => document.querySelector('.card h2')?.textContent;
+/** In an offer: the reminder to back up has one too. */
+const notNow = () => {
+  const offer = document.querySelector<HTMLElement>('.offer');
+  return within(found(offer ?? undefined, 'offer')).getByRole('button', { name: 'Not now' });
+};
 const hasFeedback = () => document.querySelector('.feedback') !== null;
 const start = async (name: 'Start' | 'Go on' = 'Start') => {
   fireEvent.click(await screen.findByRole('button', { name }));
@@ -405,8 +416,11 @@ describe('the first day', () => {
     vi.setSystemTime(on(31));
     await open('#/today', only);
     await act(() => store.record(recordAnswer(log, messy, on(31))));
-    const reviews = [...document.querySelectorAll('.parts li')].map((one) => one.textContent);
-    expect(reviews[0]).toBe('Reviews1 once more, about 1 minute');
+    await waitFor(() => {
+      expect(document.querySelector('.parts li')?.textContent).toBe(
+        'Reviews1 once more, about 1 minute',
+      );
+    });
   });
 });
 
@@ -514,6 +528,23 @@ describe('a mock review', () => {
     expect(offer()).toBeTruthy();
   });
 
+  it('is not said to come back when the month after the course is over by then', async () => {
+    await seed(...content.episodes.map(({ id }) => id));
+    vi.setSystemTime(new Date(2026, 11, 23, 9));
+    await open('#/session/41', withMocks);
+    expect(page()).toContain('Today offers it again in a week.');
+    cleanup();
+    store.close();
+    vi.setSystemTime(new Date(2026, 11, 24, 9));
+    await open('#/session/41', withMocks);
+    expect(page()).not.toContain('offers it again');
+    cleanup();
+    store.close();
+    await open('#/today', withMocks);
+    fireEvent.click(notNow());
+    expect(document.activeElement?.textContent).toMatch(/list of AI sessions\.$/);
+  });
+
   it('that is not the last one is not said to come back, for Today never offers it again', async () => {
     const both = { ...content, sessions: mocks('fixture-lunch', 'fixture-outage') };
     await seed(...UNIT);
@@ -548,6 +579,78 @@ describe('a mock review', () => {
     expect(offer()).toBeNull();
     expect(document.querySelector('.parts')?.textContent).not.toContain('AI session');
     expect(document.querySelector('.parts')?.textContent).toContain('Episode 1.2');
+  });
+});
+
+describe('the session of the month', () => {
+  const offer = () => screen.queryByRole('heading', { name: 'Once a month: an AI session' });
+  const scoring: Scoring = { scores: [1, 1, 1, 1], chat: 'claude', prompt: '1.1', source: 'code' };
+  /** The whole course done on 1 December, and its one AI session with it. */
+  async function finish() {
+    await seed(...content.episodes.map(({ id }) => id));
+    const log = new ProgressStore();
+    await log.load();
+    await log.record(recordSession(emptyHistory(), 1, [], new Date(), scoring));
+    log.close();
+  }
+
+  /** The open tab is looked at again on that day. */
+  const offeredOn = (day: number) => {
+    vi.setSystemTime(new Date(2026, 11, day, 9));
+    return waitFor(() => {
+      fireEvent(window, new Event('focus'));
+      expect(offer()).toBeTruthy();
+    });
+  };
+
+  it('is offered beside the day a month later, without its earlier scores', async () => {
+    await finish();
+    vi.setSystemTime(new Date(2026, 11, 30, 9));
+    await open();
+    expect(offer()).toBeNull();
+    expect(page()).not.toContain('Once a month: ');
+    await offeredOn(31);
+    const card = offer()?.parentElement?.textContent;
+    expect(card).toContain('FIXTURE: a boss fight, about 15 minutes in your own chat app');
+    expect(card).toContain('You did it on 1 December 2026.');
+    expect(card).toContain('Your day counts as done without it.');
+    expect(card).not.toMatch(/of 4|points/);
+    expect(document.querySelector('.parts')?.textContent).not.toContain('AI session');
+    expect(screen.getByRole('link', { name: 'To the AI session' }).getAttribute('href')).toBe(
+      '#/session/1',
+    );
+  });
+
+  it('put off, it is gone, the keyboard is at what that means, and it is back in a week', async () => {
+    await finish();
+    vi.setSystemTime(new Date(2026, 11, 31, 9));
+    await open();
+    fireEvent.click(notNow());
+    expect(offer()).toBeNull();
+    expect(document.activeElement?.textContent).toMatch(
+      /^The AI session is put off.*Today offers one again in a week/,
+    );
+    await reload();
+    expect(page()).not.toMatch(/put off|Once a month: /);
+    await expect(offeredOn(37)).rejects.toThrow();
+    await offeredOn(38);
+  });
+
+  it('done, it is told among what was done, and the offer is gone', async () => {
+    await finish();
+    vi.setSystemTime(new Date(2026, 11, 31, 9));
+    await open();
+    await act(() =>
+      store.record(
+        recordSession(emptyHistory(), 1, [], new Date(), { ...scoring, scores: [4, 4, 4, 4] }),
+      ),
+    );
+    await waitFor(() => {
+      expect(offer()).toBeNull();
+    });
+    expect(document.querySelector('.parts')?.textContent).toContain(
+      'AI session: FIXTURE: a boss fightDone',
+    );
   });
 });
 

@@ -313,6 +313,11 @@ describe('the end of the course', () => {
     expect(day(all(2), at(20)).waitsForTest).toBe(false);
   });
 
+  it('the session of the month is not said to be done on a day far ahead, from a clock that was wrong', () => {
+    const wrong = recordSession(all(0), session.number, [], new Date(2030, 0, 1, 9));
+    expect(day(wrong, at(70)).monthly?.last?.day).toBe('2026-12-01');
+  });
+
   it('is there when every episode is done', () => {
     expect(day(all(1), at(20)).isCourseDone).toBe(false);
     expect(day(all(0), at(20)).isCourseDone).toBe(true);

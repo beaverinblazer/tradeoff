@@ -181,6 +181,18 @@ export class Learner {
     return this;
   }
 
+  /** Does any AI session, with these scores, or as version 1 saved it, without them. */
+  didSession(number: number, scores?: number[]) {
+    const scoring: Scoring | undefined = scores && {
+      scores,
+      chat: 'claude',
+      prompt: '1.1',
+      source: 'self',
+    };
+    this.history = recordSession(this.history, number, [], this.now(), scoring);
+    return this;
+  }
+
   /** The same result code each time, with these weak decisions. */
   pastesCode(...weak: number[]) {
     const scoring: Scoring = { scores: [1, 2], chat: 'claude', prompt: '1.1', source: 'code' };
