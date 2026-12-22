@@ -124,6 +124,10 @@
     {
       "decision": 49,
       "why": "Two changes can be joined well, and the sum can still break a promise. Whether that may happen is asked there."
+    },
+    {
+      "decision": 54,
+      "why": "That one is about what a single person can do without a connection. Here, two places have already changed the same thing."
     }
   ],
   "keepInMind": [

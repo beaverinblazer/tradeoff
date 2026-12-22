@@ -105,6 +105,10 @@
     {
       "decision": 23,
       "why": "Whatever is sent later may arrive twice. That one makes sure that it counts once."
+    },
+    {
+      "decision": 28,
+      "why": "Two devices without a connection may change the same thing. That one decides what happens when they meet again."
     }
   ],
   "keepInMind": [
