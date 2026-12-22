@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 40,
   "domain": "platform",
-  "text": "In a company, 400 programmers follow the programs they work with, about thirty each. All 300 programs together report 90,000 messages a day, and each program has forty followers. Most programmers look at their list once in the morning, at the newest fifty, and it takes 300 milliseconds until it is there. The team would like to have it ready in 20, which would take one more server, at €250 a month. “It just feels better,” they say, and all who have tried it agree.",
+  "text": "In a company, 400 programmers follow the programs they work with, about thirty each. All 300 programs together report 90,000 messages a day, and each program has forty followers. Most programmers look at their list four times a day, at the newest fifty, and it takes 300 milliseconds until it is there. The team would like to have it ready in 20, which would take one more server, at €250 a month. An hour of a programmer costs the company €60. “It just feels better,” they say, and all who have tried it agree.",
   "reasons": [
     {
       "id": "filled-not-read",
@@ -21,10 +21,10 @@
   "key": {
     "answer": "B",
     "reason": "filled-not-read",
-    "decidedBy": ["90,000 messages a day", "look at their list once in the morning"],
-    "why": "90,000 messages for forty followers each are 3.6 million writes a day. They’d make about 400 openings quicker, by a quarter of a second each: less than two minutes a day, for the whole company. That is under an hour a month, for €250. It does feel better, and it isn’t worth that. It is true that a single message would be written quickly. There are just so many of them, and hardly anybody looks.",
-    "cost": "Each morning, everybody waits 300 milliseconds for their list.",
-    "whatFlips": "If the list were open all day and asked for news every few seconds, it would be read more often than it is written to.",
+    "decidedBy": ["90,000 messages a day", "four times a day", "at €250 a month"],
+    "why": "90,000 messages for forty followers each are 3.6 million writes a day, for 1,600 looks: more than 2,000 writes for each. Would it pay all the same? 1,600 looks, a good quarter of a second shorter, on 21 working days: that is 2.6 hours a month, or €157, for €250. It does feel better, and it isn’t worth that. It is true that a single message would be written quickly. There are just so many of them, and hardly anybody looks.",
+    "cost": "Four times a day, everybody waits 300 milliseconds for their list.",
+    "whatFlips": "If everybody looked ten times a day, the waiting would cost about €390 a month, and the server would pay.",
     "runs": ["B", "B", "B"],
     "sources": [
       {

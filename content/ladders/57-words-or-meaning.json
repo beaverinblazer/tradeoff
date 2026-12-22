@@ -12,7 +12,7 @@
       "change": "Now it is the customers. They type wishes such as “something warm without milk”, in three languages. In a test with 500 of them, a model handled our menus well.",
       "best": "B",
       "why": "The wish and the menu hardly share a word, and often not even a language. What they share is what they are about, and that is what the model compares. A list of synonyms would never be finished, in three languages.",
-      "youPay": "Vectors to make for every dish, and to make again when it changes. And no plain reason why something matched."
+      "youPay": "Vectors to make for every dish, and to make again when it changes. And no plain reason why something matched. A “without” is lost on most models, so what must not be in a dish needs a filter."
     },
     {
       "change": "The same box now also gets names and dish numbers. Every search that misses its dish may cost an order.",
@@ -47,6 +47,10 @@
     {
       "source": "elastic-explain",
       "for": "A search by words can say why something matched"
+    },
+    {
+      "source": "nevir",
+      "for": "Most search models rank a text and the same text with a “not” in it no better than chance, or worse"
     }
   ]
 }

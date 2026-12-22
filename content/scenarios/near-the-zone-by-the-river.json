@@ -3,18 +3,19 @@
   "card": "messy",
   "decision": 58,
   "domain": "logistics",
-  "text": "30,000 trucks report every ten seconds where they are. The database can do maps, and in a test it took 1,200 new positions a second. 6,000 times a second a program asks which trucks are near a load. To measure the distance to every truck takes six milliseconds. There are also 900 zones that trucks may not enter. Their borders follow rivers and streets, and each time it happens costs €250. At 80 kilometres an hour, a driver must be warned at least 300 metres before. “Let’s save only every third position,” says a colleague.",
+  "text": "30,000 trucks report every ten seconds where they are. The database can do maps, and in a test it took 1,200 new positions a second. 6,000 times a second a program asks which trucks are within 500 metres of a load. To measure the distance to every truck takes six milliseconds. There are also 900 zones that trucks may not enter. Their borders follow rivers and streets, and each time it happens costs €250. At 80 kilometres an hour, a driver must be warned at least 300 metres before. “Let’s save only every third position,” says a colleague.",
   "constraints": [
     "every ten seconds",
     "it took 1,200 new positions a second",
+    "within 500 metres of a load",
     "Their borders follow rivers and streets",
     "warned at least 300 metres before"
   ],
   "key": {
     "answer": "C",
-    "why": "30,000 trucks every ten seconds are 3,000 positions a second, and the database takes 1,200. Every third position would fit, but in thirty seconds a truck drives more than 600 metres and is in the zone before we know. To measure every truck, 6,000 times a second, would keep 36 processor cores busy. So keep the trucks by cell. The zones don’t move, so their exact shapes can stay in the database, and only trucks in a cell near a border have to be checked against them.",
-    "cost": "Two ways side by side: rough cells for the trucks, and an exact check near a border.",
-    "whatFlips": "If the trucks reported once a minute and no zone cost a fine, the database could take all of it, 500 positions a second.",
+    "why": "30,000 trucks every ten seconds are 3,000 positions a second, and the database takes 1,200. The colleague is right by half. For the zones nothing has to be saved: each position can be checked against their borders as it comes in, and the zones don’t move, so an index for places is right for them. But for the loads, every third position isn’t enough. In thirty seconds a truck drives more than 600 metres, and we look within 500. To measure every truck, 6,000 times a second, would keep 36 processor cores busy. So keep the trucks by cell, with every position.",
+    "cost": "Two ways side by side: cells for the trucks, and exact shapes for the zones.",
+    "whatFlips": "If the trucks reported once a minute and rough places were enough for the loads, the database could take all of it, 500 positions a second.",
     "runs": ["C", "C", "C"],
     "sources": [
       {

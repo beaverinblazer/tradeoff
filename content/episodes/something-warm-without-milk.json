@@ -42,7 +42,7 @@
     "key": {
       "answer": "the-meaning",
       "reason": "no-word-shared",
-      "why": "Two in three wishes share no word with the right dish, so an index of words can’t find it, however well it is kept. A list of other words helps with “hot” for “warm”. But it would have to know everything that is warm and has no milk in it, in three languages. A model compares what the two are about, and Liis’s 500 wishes show that it can do that with our menus. How often a dish is ordered is good for putting a list in order. It doesn’t know what this customer has just asked for.",
+      "why": "Two in three wishes share no word with the right dish, so an index of words can’t find it, however well it is kept. A list of other words helps with “hot” for “warm”. But it would have to know everything that is warm and has no milk in it, in three languages. A model compares what the two are about, and Liis’s 500 wishes show that it can do that with our menus. One word it can’t be trusted with is “without”: to most such models, with milk and without milk are nearly the same. What must not be in a dish belongs in a field of the menu, and in a filter. How often a dish is ordered is good for putting a list in order. It doesn’t know what this customer has just asked for.",
       "runs": ["the-meaning", "the-meaning", "the-meaning"]
     }
   },

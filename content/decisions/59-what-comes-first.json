@@ -109,7 +109,7 @@
   "whatFlips": [
     "A score with forty signals that nobody dares to touch moves to a model, if there is enough to learn from.",
     "Too few choices to learn from, as in a new country, move a model back to a score.",
-    "A duty to explain the order moves a model back to a score.",
+    "A duty to explain each single place moves a model back to a score.",
     "If people look for one thing only, such as a date, a score moves back to one rule."
   ],
   "confusedWith": [
@@ -126,7 +126,7 @@
     "What is on top gets chosen because it is on top. Whoever learns from choices, or counts them, has to take that into account.",
     "New things need a chance on purpose: a few places in the list that aren’t given by the order.",
     "Begin to save what was shown and what was chosen, long before anything learns from it.",
-    "In the EU, a platform on which other businesses sell must say in its terms what mainly decides their order, and why it counts so much (2026)."
+    "In the EU, a platform on which other businesses sell must say in its terms what mainly decides their order, and why it counts so much. That is the law in December 2026. The Commission has proposed to repeal it, the member states want to keep this part, and Parliament hasn’t decided."
   ],
   "lens": {
     "questions": [
@@ -158,8 +158,17 @@
     },
     {
       "source": "eu-platform-ranking",
-      "for": "The duty of platforms to say what mainly decides the order; in force in December 2026, while a proposal to repeal it was being discussed"
+      "for": "The duty of platforms to say what mainly decides the order; in force in December 2026, with a repeal proposed in November 2025 and not decided"
+    },
+    {
+      "source": "eu-platform-ranking-council",
+      "for": "The member states’ position of 21 October 2026: the Commission’s repeal is struck out, and Article 5 on ranking stays"
+    },
+    {
+      "source": "eu-platform-ranking-parliament",
+      "for": "In December 2026, Parliament was still waiting for its committee’s decision"
     }
   ],
-  "ddia": [14]
+  "ddia": [14],
+  "checked": "2026-12-22"
 }

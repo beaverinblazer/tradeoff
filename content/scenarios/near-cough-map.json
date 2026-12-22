@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 58,
   "domain": "clinics",
-  "text": "Clinics report each case of whooping cough with the place where the patient lives: 40 million so far, and two more a second. Doctors look at a map that shows how many cases there are, from a single street up to the whole country, 200 areas on each screen. Each time the database counts what lies inside them. For a street that is quick, with its index for maps. For the whole country it takes a minute, and 500 doctors begin with that every morning. Counting by district at night was tried. In the large districts there was always more of everything, and the doctors learned nothing from it.",
+  "text": "Clinics report each case of whooping cough with the place where the patient lives: 40 million so far, and two more a second. Doctors look at a map that shows how many cases there are, 200 areas on each screen, from a single street up to the whole country. The database has an index for maps and counts what lies inside each area. For a street that is quick, for a region it takes ten seconds, and for the whole country a minute. Every morning 500 doctors zoom in, each somewhere else. Ten times as many processors would cost €7,000 a month. Counting by district at night was tried, but the large districts always had more of everything.",
   "reasons": [
     {
       "id": "counted-by-area",
@@ -11,7 +11,7 @@
     },
     {
       "id": "index-does-streets",
-      "text": "The index is quick for a street, so it only needs a faster machine"
+      "text": "The index is quick for a street, so it only needs more processors"
     },
     {
       "id": "night-is-enough",
@@ -21,8 +21,12 @@
   "key": {
     "answer": "C",
     "reason": "counted-by-area",
-    "decidedBy": ["how many cases there are", "from a single street up to the whole country"],
-    "why": "An index for places helps to find a few among many. For the whole country all 40 million are wanted, and there is nothing to leave out. So keep a number for each cell, in some eight sizes. A new case then adds one to eight numbers, twice a second, and a map of any size reads 200 finished numbers. The cells are about equally large, so more cases in one of them mean something.",
+    "decidedBy": [
+      "how many cases there are",
+      "from a single street up to the whole country",
+      "each somewhere else"
+    ],
+    "why": "An index for places helps to find a few among many. For a region, millions are wanted, and there is little to leave out. The map of the whole country could be kept ready for all. But then each doctor zooms in somewhere else, and waits ten seconds at each step. €7,000 a month would only make that one second. So keep a number for each cell, in some eight sizes. A new case then adds one to eight numbers, twice a second, and a map of any size reads 200 finished numbers. The cells are about equally large, so more cases in one of them mean something.",
     "cost": "Large cells hold the small ones only roughly. And whoever wants the cases of one town exactly must count them another way.",
     "whatFlips": "If the doctors asked for the cases within a certain town, with its real border, the index for places would be right.",
     "runs": ["C", "C", "C"],

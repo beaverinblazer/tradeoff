@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "timing-the-match",
-        "for": "Giving each request away at once is quick and often not the best; collecting for some time gives better pairs, and waiting longer than needed only costs time"
+        "for": "Giving each request away at once is quick and often not the best; collecting for some time may give better pairs, and costs waiting"
       }
     ]
   }

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 58,
   "domain": "energy",
-  "text": "An app shows drivers the nearest car chargers that are free. There are 260,000 of them in Europe, and about every ten minutes a new one is built. Some 900 times a second, one of them becomes free or busy. That is kept in a table of its own. At noon, 300 drivers a second ask. For each, the program measures all the chargers between the top and the bottom of the screen, about 30,000 from west to east, which takes 200 milliseconds. A colleague has read how taxi companies do it: they cut the map into squares, because everything changes each second. The database can do maps, but nobody has used that yet.",
+  "text": "An app shows drivers the nearest car chargers that are free. There are 260,000 of them in Europe, and about every ten minutes a new one is built. Some 900 times a second, one of them becomes free or busy. That is kept in a table of its own. At noon, 300 drivers a second ask. For each, the program goes through the 30,000 chargers that lie about as far north, which takes 200 milliseconds. A colleague has read that taxi companies cut the map into squares, because everything changes each second. The database can do maps, but nobody has used that yet.",
   "reasons": [
     {
       "id": "nothing-moves",
@@ -15,7 +15,7 @@
     },
     {
       "id": "only-on-screen",
-      "text": "Only some 30,000 chargers are measured each time, and not all 260,000"
+      "text": "Only some 30,000 chargers are gone through each time, and not all 260,000"
     }
   ],
   "key": {

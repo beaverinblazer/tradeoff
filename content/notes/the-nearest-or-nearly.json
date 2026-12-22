@@ -2,7 +2,7 @@
   "id": "the-nearest-or-nearly",
   "area": "search-and-location",
   "title": "The nearest, or nearly the nearest",
-  "text": "A search by meaning looks for the vectors nearest to that of the question. To be sure, it has to compare the question with every one of them. With some thousands that is quick. With many millions it isn’t.\nAn index for this follows only the promising paths and leaves out most of the rest. It is far quicker, and now and then it misses one that belongs into the list. You can let it look at more: then it misses less and takes longer. How much it misses can be measured, by comparing it with the slow way.",
+  "text": "A search by meaning looks for the vectors nearest to that of the question. To be sure, it has to compare the question with every one of them. With some thousands that is quick. With many millions it isn’t.\nAn index for this follows only the promising paths and leaves out most of the rest. It is far quicker, and now and then it misses one that belongs in the list. You can let it look at more: then it misses less and takes longer. How much it misses can be measured, by comparing it with the slow way.",
   "decisions": [57],
   "sources": [
     {

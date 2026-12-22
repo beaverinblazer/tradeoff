@@ -91,7 +91,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | People open it every day, restaurants post once a week, the newest is on top, and nobody has more than a few thousand followers | **A** when posted | One post becomes thousands of writes | Feeding Frenzy |
 | 2 | A chain with three million followers joins | **C** mixed | Two ways of doing it, joined at every opening | Feeding Frenzy; Twitter, 2013 |
-| 3 | The order is now ranked, and the ranking changes every week | **B** when opened | Every opening is work, and must still be fast | LinkedIn: FollowFeed (essay only) |
+| 3 | The order is now ranked, by what is open, near and liked at that moment, and the ranking changes every week | **B** when opened | Every opening is work, and must still be fast | LinkedIn: FollowFeed (essay only) |
 | 4 | The newest is on top again | ↩ **C** mixed | Two ways of doing it, joined at every opening | Feeding Frenzy; Twitter, 2013 |
 
 ### 59. What decides the order of results and suggestions?

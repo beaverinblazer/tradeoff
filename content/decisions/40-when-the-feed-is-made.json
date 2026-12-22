@@ -143,11 +143,11 @@
     },
     {
       "source": "linkedin-followfeed",
-      "for": "A company that gathers when a feed is opened, for less stored data and easier changes of the ranking"
+      "for": "LinkedIn on its own feed: trying another ranking is much easier if the feed is made when it is opened"
     },
     {
       "source": "stream-feed-architecture",
-      "for": "A maker of feeds: both ways side by side, and why ranked feeds can’t be made beforehand"
+      "for": "Stream, a maker of feeds, on its own product: ranked feeds change all the time and can’t be made beforehand"
     }
   ],
   "ddia": [2]

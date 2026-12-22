@@ -15,15 +15,15 @@
       "youPay": "Two ways of doing it, joined at every opening."
     },
     {
-      "change": "The newest is no longer on top. A score decides what comes first, and the team changes it every week.",
+      "change": "The newest is no longer on top. A score decides what comes first: what is open now, what is near, what this person likes. The team changes it every week.",
       "best": "B",
-      "why": "A prepared list holds yesterday’s order. After each change, millions of lists would have to be made again, and most of them wouldn’t be opened before the next change. If the page is put together when it’s opened, the new score counts at once, for everybody.",
+      "why": "A prepared list holds the order of the moment in which it was made. By evening other kitchens are open, and the customer is somewhere else. And after each change of the score, millions of lists would have to be made again before anybody sees it. If the page is put together when it’s opened, all of that counts at once.",
       "youPay": "Every opening is work, and must still be fast."
     },
     {
-      "change": "The experiment is over: people want to see the newest on top again. The chain is still there.",
+      "change": "People don’t like it, and get the newest on top again. The chain is still there.",
       "best": "C",
-      "why": "The order is simple and stays the same, so a prepared list is right for longer than a week. That pays again for all the small restaurants. The chain is as large as before, so its posts are still added when the page is opened.",
+      "why": "The order depends only on when something was posted, so a prepared list stays right. That pays again for all the small restaurants. The chain is as large as before, so its posts are still added when the page is opened.",
       "youPay": "Two ways of doing it, joined at every opening."
     }
   ],
@@ -38,11 +38,11 @@
     },
     {
       "source": "stream-feed-architecture",
-      "for": "Ranked feeds change all the time and can’t be made beforehand"
+      "for": "Stream, a maker of feeds, on its own product: ranked feeds change all the time and can’t be made beforehand"
     },
     {
       "source": "linkedin-followfeed",
-      "for": "Trying another ranking is much easier if the feed is made when it is opened"
+      "for": "LinkedIn on its own feed: trying another ranking is much easier if the feed is made when it is opened"
     }
   ]
 }

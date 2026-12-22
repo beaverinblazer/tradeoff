@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "each-word-begins",
-      "text": "The beginnings of every word belong into the index, and it grows"
+      "text": "The beginnings of every word belong in the index, and it grows"
     },
     {
       "id": "faster-server",
@@ -15,7 +15,7 @@
     },
     {
       "id": "whole-words",
-      "text": "Whole words belong into the index, and not their beginnings"
+      "text": "Whole words belong in the index, and not their beginnings"
     },
     {
       "id": "people-must-learn",

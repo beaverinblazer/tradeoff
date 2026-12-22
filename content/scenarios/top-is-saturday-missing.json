@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 59,
   "domain": "events",
-  "text": "A ticket seller lists what is on in a town, day by day. For four weeks, all visitors saw another order: the more tickets a concert had sold in the last days, the further up it stood. They bought 2% more, which was worth €8,000. In the same four weeks, 2,600 people more than usual wrote or called. Most of them asked something like “Is there nothing on Saturday?”, and there was. To answer one takes ten minutes, and an hour of that work costs €30.",
+  "text": "A ticket seller lists what is on in a town, day by day. For four weeks, all visitors saw another order, in which the day and the tickets sold lately counted half each. They bought 2% more, which was worth €8,000. In the same four weeks, 2,600 people more than usual wrote or called. Most of them asked something like “Is there nothing on Saturday?”, and there was. To answer one takes ten minutes, and an hour of that work costs €30.",
   "reasons": [
     {
       "id": "look-by-day",
@@ -22,7 +22,7 @@
     "answer": "A",
     "reason": "look-by-day",
     "decidedBy": ["worth €8,000", "Is there nothing on Saturday?", "2,600 people more than usual"],
-    "why": "2,600 answers of ten minutes, at €30 an hour, are €13,000, for €8,000 that came in. And those are only the people who asked. Whoever has a free Saturday looks for Saturday, and in the old list knows where it is. Any cleverer order takes that away, whether it’s made by hand or learned. It would be better to show what sells well in a row of its own.",
+    "why": "2,600 answers of ten minutes, at €30 an hour, are €13,000, for €8,000 that came in. And those are only the people who asked. Whoever has a free Saturday looks for Saturday, and in the old list knows where it is. An order that mixes the day with something else takes that away, whether it’s made by hand or learned. Within one day, what sells best may well stand on top. The day still rules.",
     "cost": "Concerts that many would like stand far down, only because they are in three weeks.",
     "whatFlips": "If people mostly came without a day in mind, just to see what there is, an order by what sells would help them.",
     "runs": ["A", "A", "A"],

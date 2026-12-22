@@ -1,0 +1,40 @@
+{
+  "id": "near-sixty-first-aiders",
+  "card": "fork",
+  "decision": 58,
+  "domain": "events",
+  "text": "At a festival, 90,000 guests and 60 first-aiders wear a wristband. Every five seconds each one reports where it is. A guest who feels ill presses a button, and the program calls the three first-aiders who are nearest. On a hot afternoon that happens up to ten times a minute. The organiser’s database can do maps, and took 4,000 new positions a second in a test. “18,000 a second come in,” says a colleague. “So we should cut the field into squares, and keep everybody under the name of theirs.”",
+  "reasons": [
+    {
+      "id": "few-can-be-the-answer",
+      "text": "Only the first-aiders are looked for, and there are no more than sixty"
+    },
+    {
+      "id": "too-many-moves",
+      "text": "So many positions change each second that no index for places keeps up"
+    },
+    {
+      "id": "must-be-at-once",
+      "text": "A guest is ill, so the nearest have to be found without any delay"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "few-can-be-the-answer",
+    "decidedBy": ["60 first-aiders", "the three first-aiders who are nearest"],
+    "why": "18,000 positions a second come in, but nobody looks for guests. The answer is always one of sixty, and to measure sixty distances takes far less than a millisecond, however often a button is pressed. So keep a list of the first-aiders, and take the guest’s place from the wristband that called. The sixty alone would fit into the database too, with twelve new positions a second. That would gain nothing. Don’t count what moves. Count what could be the answer.",
+    "cost": "Each call measures all sixty. With thousands of helpers it would have to be done another way.",
+    "whatFlips": "If each wristband were to show how many guests are near, all 90,000 would be looked for, 18,000 times a second. Then squares are right.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "redis-geoadd",
+        "for": "A position is kept under a code for its cell; to find what is near, the cell and those around it are looked at"
+      },
+      {
+        "source": "postgis-spatial-indexes",
+        "for": "Without an index for places every record is looked at; the index has its cost on every write"
+      }
+    ]
+  }
+}

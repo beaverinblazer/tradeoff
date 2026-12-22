@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 59,
   "domain": "events",
-  "text": "Every Thursday a ticket seller sends three million people a mail with thirty concerts. A score of six signals puts them in order. Its last change was made in an afternoon, and it helped. Five million taps a month are saved, with seventy signals each. In a test, a program that had learned from them sold €5,000 a month more. One person knows how such a program works, and has half a day a week for it. Nobody else can be hired this year. The last program that learned by itself recommended a hall for eleven weeks after it had burnt down. Organisers who aren’t in the mail often ask why.",
+  "text": "Every Thursday a ticket seller sends three million people a mail with thirty concerts. A score of six signals puts them in order. Its last change took an afternoon, and helped. Five million taps a month are saved, with seventy signals each. In a test, a program that had learned from them sold €5,000 a month more. One person knows how such a program works, and has half a day a week for it. The last one had half a day a week too, and recommended a hall for eleven weeks after it had burnt down. Organisers who aren’t in the mail often ask why.",
   "constraints": [
     "Five million taps a month",
     "€5,000 a month more",
@@ -12,7 +12,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "There is enough to learn from, and the learned order sold more. But who will look after it? Half a day a week was about what the last one had, and the burnt hall was in the mail for eleven weeks. The score, on the other hand, isn’t at its end: six signals can be understood, and one afternoon still makes it better. It can also be explained to an organiser. So leave the €5,000, and look again when there is somebody.",
+    "why": "There is enough to learn from, and the learned order sold more. But who will look after it? The last program had half a day a week too, and the burnt hall was in the mail for eleven weeks. The score, on the other hand, isn’t at its end: six signals can be understood, and one afternoon still makes it better. It can also be explained to an organiser. So leave the €5,000, and look again when there is somebody.",
     "cost": "€5,000 a month, and all that the other sixty-four signals might tell.",
     "whatFlips": "If a second person came who had two days a week for it, the five million taps would be worth using.",
     "runs": ["B", "B", "B"],

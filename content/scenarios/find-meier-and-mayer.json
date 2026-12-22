@@ -22,7 +22,7 @@
     "answer": "A",
     "reason": "spelled-not-called",
     "decidedBy": ["fifty were about a name spelled another way", "would cost €3,000 a month"],
-    "why": "Nine calls saved a day, at €6 each, for 21 days: that is about €1,100 a month, for €3,000. The other fifty need no model. An index of words can also accept names that are spelled in a similar way, and that costs next to nothing. So look first at what kind of miss it is. “They find nothing” sounds like a case for a model, and here it is a case for “Mayer”.",
+    "why": "Nine calls saved a day, at €6 each, for 21 days: that is about €1,100 a month, for €3,000. The other fifty need no model. An index of words can also keep how each name sounds, and “Meier” and “Mayer” sound the same. That costs next to nothing. So look first at what kind of miss it is. “They find nothing” sounds like a case for a model, and here it is a case for “Mayer”.",
     "cost": "About ten calls a day remain, for flats and dwellings. A short list of synonyms will save some of those too.",
     "whatFlips": "If most of the sixty were about other words, a model beside the index would save some €6,000 a month, and be worth its price.",
     "runs": ["A", "A", "A"],
@@ -32,8 +32,8 @@
         "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
       },
       {
-        "source": "postgres-trigrams",
-        "for": "Words that are spelled in a similar way can be found by the letters they share"
+        "source": "postgres-sounds-alike",
+        "for": "PostgreSQL can turn a name into a code for how it sounds, also for names that aren’t English"
       }
     ]
   }

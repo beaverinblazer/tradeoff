@@ -3,32 +3,33 @@
   "card": "fork",
   "decision": 59,
   "domain": "assistant",
-  "text": "Clerks in 60 companies answer messages from customers. For each message a program finds some forty ready answers and offers three of them. The clerk takes one or writes a new one. 2.4 million of these choices are saved each month, with eighty facts about each message, and the companies have agreed to their use. Today the three with the most words in common are offered, and clerks take one in 41 cases of 100. A score from six of the facts got to 49. Since then, twenty other mixtures have been tried, and none got past 50. Four people look after the program.",
+  "text": "Clerks in 60 companies answer 800,000 messages a month. For each one a program offers three ready answers. The clerk takes one, or writes a new one, which takes a minute longer. When the three with the most words in common were offered, clerks took one in 41 cases of 100. With a score of six facts it is 49. In a test, a program that had learned from two million choices got to 56. Somebody would have to look after it for good, for €4,000 a month. An hour of a clerk costs €24. “Then nobody can say any more why an answer is on top,” says a colleague.",
   "reasons": [
     {
-      "id": "more-than-six",
-      "text": "Far more facts are there than anybody can weigh, with many choices to learn from"
+      "id": "each-one-saves-a-minute",
+      "text": "Every further answer that fits saves a minute, thousands of times a month"
     },
     {
-      "id": "six-are-known",
-      "text": "Six facts are known to help, and everybody can see how they are added up"
+      "id": "six-did-the-most",
+      "text": "The score of six facts has already made the larger of the two steps"
     },
     {
-      "id": "clerk-has-the-say",
-      "text": "The clerk chooses in the end, so a plain order of the three is good enough"
+      "id": "must-be-explained",
+      "text": "If an answer on top is a strange one, somebody must be able to say why"
     }
   ],
   "key": {
     "answer": "C",
-    "reason": "more-than-six",
+    "reason": "each-one-saves-a-minute",
     "decidedBy": [
-      "2.4 million of these choices are saved",
-      "with eighty facts about each message",
-      "none got past 50"
+      "800,000 messages a month",
+      "which takes a minute longer",
+      "got to 56",
+      "€4,000 a month"
     ],
-    "why": "By hand it went from 41 to 49, and then it stood still. Nobody can guess how eighty facts work together, but 2.4 million choices a month show it. And here nobody has to explain an order: the clerk sees three answers and takes one, or none. There are four people to look after it, which is the part that is often forgotten.",
-    "cost": "Part of the four people’s time, for good. And an answer that is never offered is never chosen, so the program can’t learn that it was good.",
-    "whatFlips": "If only one small company used it, with some hundred choices a month, the six facts would be as far as one could get.",
+    "why": "From 49 to 56 are seven more in a hundred, or 56,000 messages a month. At a minute each that is 933 hours, worth €22,400, for €4,000. The step from 41 to 49 was larger, but that doesn’t make this one small. And the colleague is right: nobody will be able to say why. Here that costs little, because a clerk reads the three answers and can leave them. Where each question about an order takes an hour to answer, the same sum can end the other way.",
+    "cost": "€4,000 a month for good, and an order that nobody can explain.",
+    "whatFlips": "With 100,000 messages a month, the seven in a hundred would be worth €2,800, less than the care, and the score would stay.",
     "runs": ["C", "C", "C"],
     "sources": [
       {

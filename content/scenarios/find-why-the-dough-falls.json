@@ -3,41 +3,37 @@
   "card": "fork",
   "decision": 57,
   "domain": "video",
-  "text": "On a site with cooking films, people look for a moment: “where she says why the dough falls down”. A machine has written down what is said in the films, 30 million lines in nine languages. Titles have a box of their own, and that works well. Two editors keep a list of words that mean the same, for €2,800 a month. After two years of work on it, the search finds the right moment in 47 cases of 100. A language model found 78 in a test. It has to go through all the lines first, for €3,000, and again for each new model, about once a year.",
+  "text": "On a site with cooking films in Faroese, people look for a moment: “where she says why the dough falls down”. A machine has written down what is said in the films. Two editors keep a list of words that mean the same, for €2,800 a month. In a test with 1,000 real searches, an index of words with this list found the right moment 640 times, a language model 310 times, and the two together 660 times. The model would cost €900 a month. There are 100,000 searches a month, and each moment that is found brings the site about 20 cents.",
   "reasons": [
+    {
+      "id": "list-bridges",
+      "text": "The model knows little of this language, and the list makes up for other words"
+    },
     {
       "id": "hardly-a-shared-word",
       "text": "People tell what a moment was about, and seldom know the words that were said"
     },
     {
-      "id": "list-is-growing",
-      "text": "The list grows every month, and one can see in it why something was found"
-    },
-    {
-      "id": "titles-as-well",
-      "text": "People type titles as well as moments, and neither may be missed"
+      "id": "most-are-found",
+      "text": "Together they find the most, and each moment that is found brings in money"
     }
   ],
   "key": {
-    "answer": "B",
-    "reason": "hardly-a-shared-word",
-    "decidedBy": ["in 47 cases of 100", "found 78 in a test", "for each new model"],
-    "why": "The list costs €33,600 a year, and has got as far as 47. The model costs €3,000 a year and finds 78. Going through 30 million lines again sounds like the heavy part, and it is the small one. Titles would be a reason to keep an index of words here too, but they have their own box.",
-    "cost": "All 30 million lines must be worked through again for each new model. And when a strange moment is on top, nobody can say why.",
-    "whatFlips": "If people typed titles and names into the same box, the index of words would have to stay beside the model.",
-    "runs": ["B", "B", "B"],
+    "answer": "A",
+    "reason": "list-bridges",
+    "decidedBy": ["in Faroese", "640 times", "310 times", "660 times"],
+    "why": "People don’t know the words that were said, and that is usually the case for a model. But this one has seen little Faroese, and finds half as many as the words with their list. In money: the words bring €12,800 a month and cost €2,800, so €10,000 are left. The model alone leaves €5,300. The two together find 2,000 more a month, which is €400, for €900.",
+    "cost": "Two editors who have to go on with the list, for as long as the site is there.",
+    "whatFlips": "If a new model found 700 of the 1,000 by itself, the site could do without the list, and would earn some €3,000 a month more.",
+    "runs": ["A", "A", "A"],
     "sources": [
       {
-        "source": "azure-hybrid-search",
-        "for": "Codes, jargon, dates and names are found better by words, and similar ideas without a shared word by meaning"
+        "source": "beir",
+        "for": "On text unlike what it learned from, a model can do worse than plain word search"
       },
       {
-        "source": "azure-embeddings",
-        "for": "The same model has to be used for the texts and for the question"
-      },
-      {
-        "source": "azure-vector-search",
-        "for": "Matching by what a text is about, also across languages"
+        "source": "elastic-synonyms",
+        "for": "An index of words can be told which words mean the same"
       }
     ]
   }

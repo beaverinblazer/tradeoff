@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 40,
   "domain": "community",
-  "text": "In an app for sports clubs, members open their page with news twelve times a day, sorted by time. It must be there in 200 milliseconds. To put it together from all their thirty clubs takes 600. Nearly all clubs have fewer than 2,000 members, but one has four million. When it scores a goal, the post must have reached everybody within ten seconds. At the last one, the program wrote it into everybody’s page, and some had it only after 70 seconds. And if somebody is taken out of a children’s team, that team’s posts must be gone from their page at once.",
+  "text": "In an app for sports clubs, members open their page with news twelve times a day, sorted by time. It must be there in 200 milliseconds. To put it together from all their thirty clubs takes 600, even if it asks them all at once. Nearly all clubs have fewer than 2,000 members, but one has four million. When it scores a goal, the post must have reached everybody within ten seconds. At the last one, the program wrote it into everybody’s page, and some had it only after 70 seconds. And if somebody is taken out of a children’s team, that team’s posts must be gone from their page at once.",
   "constraints": [
     "there in 200 milliseconds",
     "one has four million",

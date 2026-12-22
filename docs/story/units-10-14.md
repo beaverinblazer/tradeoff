@@ -118,11 +118,11 @@ Customers can now follow restaurants. If one posts, we write it into each follow
 
 ### 11.6 Why am I at the bottom?
 
-A restaurant in Kraków asks why it is on page four. The list is sorted by distance alone. Yet we know that speed and opening hours matter to people too, and the owner has a right to a clear answer. What people tap has been saved for a year, but the two people for the start page have no time left over.
+A restaurant in Kraków asks why it is on page four. The list is sorted by distance alone. Yet we know that speed and opening hours matter to people too, and whoever cooks for us should get a clear answer. What people tap has been saved for a year, but the two people for the start page have no time left over.
 
 - **Ladder:** 59, steps 1–4
 - **Exercise (fork):** What should sort the list: distance alone, a score with weights we choose, or a model that learns from what people tap? *Answer:* a score with weights we choose. *Reason:* we know what matters, and we can explain it.
-- **Diagram:** adds the step that puts the results in order, and the saved taps.
+- **Diagram:** adds the step that puts the results in order, the saved taps, and the chain's dishes in one place.
 - **Notes:** N67
 
 ### AI sessions of unit 11

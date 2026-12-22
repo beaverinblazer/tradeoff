@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 59,
   "domain": "stays",
-  "text": "A site has 35,000 holiday homes and sorts them by five things, among them the price and how soon a host answers. By law it must tell hosts what mainly decides their place. 1,500 hosts a month ask about theirs, and support can answer that in five minutes. Two million bookings a year are saved. In a test, a program that had learned from them brought in €30,000 a month more. But for each host who asked, a programmer then needed an hour to find out why the home stood where it did. An hour costs €40, for support as for programmers.",
+  "text": "A site has 35,000 holiday homes and sorts them by five things, among them the price and how soon a host answers. By law, its terms must say what mainly decides the order. 1,500 hosts a month ask about theirs, and support can answer that in five minutes. Two million bookings a year are saved. In a test, a program that had learned from them brought in €30,000 a month more. But for each host who asked, a programmer then needed an hour to find out why the home stood where it did. An hour costs €40, for support as for programmers.",
   "reasons": [
     {
       "id": "answers-cost",
@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "eu-platform-ranking",
-        "for": "The duty of platforms to say what mainly decides the order; in force in December 2026, while a proposal to repeal it was being discussed"
+        "for": "The duty of platforms to say what mainly decides the order; in force in December 2026, with a repeal proposed in November 2025 and not decided"
       },
       {
         "source": "google-rules-of-ml",

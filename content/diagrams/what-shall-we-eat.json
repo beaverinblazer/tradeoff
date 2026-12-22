@@ -190,6 +190,14 @@
       "column": 0,
       "row": 1,
       "from": 6
+    },
+    {
+      "id": "chain-dishes",
+      "label": "The chain’s dishes",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 6
     }
   ],
   "arrows": [
@@ -321,7 +329,8 @@
       "start": "burger-chain",
       "end": "posts",
       "kind": "does-not-wait",
-      "from": 5
+      "from": 5,
+      "until": 5
     },
     {
       "id": "others-post",
@@ -350,6 +359,13 @@
       "id": "saves-taps",
       "start": "customers",
       "end": "taps",
+      "kind": "does-not-wait",
+      "from": 6
+    },
+    {
+      "id": "chain-keeps",
+      "start": "burger-chain",
+      "end": "chain-dishes",
       "kind": "does-not-wait",
       "from": 6
     }

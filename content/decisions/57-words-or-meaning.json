@@ -132,7 +132,8 @@
     "Collect some hundred real searches first, and write down what should have been found. Without them, every opinion about search is as good as any other.",
     "Search by words can do more than people think. Other spellings and a list of synonyms cost little.",
     "The question and the texts must go through the same model. A new model means all the texts once more.",
-    "Search by meaning always brings back something: the nearest, however far away that is."
+    "Search by meaning always brings back something: the nearest, however far away that is.",
+    "“Without” is lost on most models: with nuts and without nuts are nearly the same to them. What must not be in it belongs in a field of its own, and in a filter."
   ],
   "lens": {
     "questions": [
@@ -177,6 +178,10 @@
     {
       "source": "elastic-explain",
       "for": "A search engine can say why a text matched"
+    },
+    {
+      "source": "nevir",
+      "for": "Most search models rank a text and the same text with a “not” in it no better than chance, or worse"
     }
   ],
   "ddia": [4]

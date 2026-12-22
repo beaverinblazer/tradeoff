@@ -3,28 +3,42 @@
   "card": "fork",
   "decision": 58,
   "domain": "stays",
-  "text": "On a site for holiday homes, guests draw a line on the map with one finger, around the place they like, and see the homes inside. Some draw around a beach, others around half of Spain. There are five million homes, and none has ever moved. At present the program takes all homes between the top and the bottom of the line, and checks each one. For a beach near Valencia these are 300,000, from Portugal to Turkey, and it takes four seconds. In a test, each home was stored under its square kilometre. That was quick for the beach, but one home in nine was on the wrong side of the line. For half of Spain, the program had to look into 250,000 squares.",
+  "text": "On a site for holiday homes, guests draw around a beach or a valley with one finger, and see the homes inside. None of the five million homes has ever moved. Today the database looks for homes in the box around the line. Near Valencia it goes through 300,000 for that, from Portugal to Turkey, and it takes four seconds. With each home stored under its square kilometre it took 20 milliseconds, but one home in nine was on the wrong side of the line. Two programmers would need five weeks to put that right, at €70 an hour. A database that can do maps took 60 milliseconds, and costs €900 a month more.",
   "reasons": [
     {
-      "id": "any-shape-many-homes",
-      "text": "The line can have any shape and size, and the homes stay where they are"
+      "id": "exact-and-ready",
+      "text": "It finds the few that may fit and checks them exactly, and is there already"
     },
     {
-      "id": "already-narrowed",
-      "text": "Between top and bottom, only a small part of the five million is left"
+      "id": "squares-stay",
+      "text": "No home ever moves, so its square has to be worked out only once"
     },
     {
-      "id": "same-squares",
-      "text": "The squares can be worked out beforehand, since no home ever moves"
+      "id": "paid-every-month",
+      "text": "A cost that comes every month ends up higher than work that is done once"
     }
   ],
   "key": {
     "answer": "B",
-    "reason": "any-shape-many-homes",
-    "decidedBy": ["draw a line on the map with one finger", "none has ever moved"],
-    "why": "What the guest draws is a shape, and an index for places can work with shapes. It knows both directions at once, so for the beach it goes straight to the homes that might be inside, and the database checks those exactly. An ordinary index helps with one direction only, and leaves a strip across all of Europe. Squares of one size give a beach jagged edges. Those could be checked again, but for half of Spain there would still be 250,000 squares to look into.",
-    "cost": "An index that a database must be able to keep, and work for it whenever a home is added.",
-    "whatFlips": "If the homes moved all day, as cars do, the index would have to be put in order all the time, and squares would be the better deal.",
+    "reason": "exact-and-ready",
+    "decidedBy": [
+      "one home in nine was on the wrong side of the line",
+      "would need five weeks",
+      "costs €900 a month more"
+    ],
+    "why": "Two programmers for five weeks are 400 hours, or €28,000. €900 a month makes that up only after two and a half years, and until then the squares have to be looked after too. They are quicker, but nobody feels 40 milliseconds. Squares with an exact check behind them are a right design as well. It is what the index for places does already: first the boxes that may fit, then the check. So here one would build it a second time.",
+    "cost": "€900 a month, for as long as the site is there.",
+    "whatFlips": "If the homes moved all day, as cars do, the index would have to be put in order all the time, and the five weeks would be well spent.",
+    "accepted": [
+      {
+        "answer": "C",
+        "reason": "squares-stay",
+        "decidedBy": ["None of the five million homes has ever moved", "would need five weeks"],
+        "why": "The squares are filled once, and after them only the homes on the line need the exact check. Whoever looks further ahead than two and a half years pays less in the end, and the answer is there a little sooner.",
+        "cost": "€28,000 at once, and a way of finding places that is our own to look after.",
+        "whatFlips": "If guests began to draw around whole countries, there would be too many squares of one size to look into, and more work to do."
+      }
+    ],
     "runs": ["B", "B", "B"],
     "sources": [
       {
@@ -34,6 +48,10 @@
       {
         "source": "postgis-workshop-indexing",
         "for": "The index finds boxes that may fit, and an exact test follows"
+      },
+      {
+        "source": "h3-indexing",
+        "for": "Where exact borders count, cells can come first and an exact check after them"
       }
     ]
   }
