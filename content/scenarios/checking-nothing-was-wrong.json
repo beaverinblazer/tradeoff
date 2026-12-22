@@ -33,7 +33,7 @@
       },
       {
         "source": "postgres-transaction-isolation",
-        "for": "Many small marks may be joined into one for a whole page, and then more is thrown out"
+        "for": "Many small marks may be joined into one for a page or a whole table, and then more is thrown out"
       }
     ]
   }

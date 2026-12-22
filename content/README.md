@@ -90,6 +90,10 @@ page, the ladder, the cards, and last the episodes with their diagram. Then go t
 - Do the sums of each `why` again on paper: a day has about 100,000 seconds, and growth adds up quickly.
 - What is said of a source stays inside what it says. "About six hours" and "about 50 cases" are better
   than a number the page doesn't have.
+- Hold a `for` sentence against the visible claim it carries, also after making it narrower: what the page
+  no longer covers needs another source, or goes.
+- A document with tracked changes (a position of the EU's Council or Parliament, a draft law) is read as an
+  image, page by page. In its extracted text, what was struck out stands there as if it were still valid.
 
 **Cards**
 
@@ -224,6 +228,17 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
 58. Count the moral of the sums. If the careful choice always pays, the learner learns the wrong thing.
 59. `accepted` and `contested` are two things: three equal runs may leave an accepted answer, never `contested`.
 60. When a session that is online changes, open its result page as somebody who did the old version.
+
+**And from the reviews of units 19, 20 and the tests**
+
+61. Compare a test question with the episodes too, and with every card of the course. The same wrong reason in two
+    items is the surest sign of a twin.
+62. A control is as hard as the questions on taught decisions. One that everybody gets right at the start can't show
+    anything, and neither can one that everybody gets right at the end.
+63. An id shows in reports and addresses, so it names the topic, never the answer.
+64. When a session's scoring guide gets more generous, play a weak learner against it, not only a good one.
+65. The cheapest forms people forget to rule out: a later end date, one view that hides what is marked, a program that
+    offers each update to everybody.
 
 **The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
 a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.

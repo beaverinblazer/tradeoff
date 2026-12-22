@@ -36,7 +36,7 @@
       },
       {
         "source": "azure-managed-services",
-        "for": "Rent a platform when you don’t need control of what is under it: backups, updates and scaling are then somebody else’s work"
+        "for": "Rent a platform when you don’t need control of what is under it: backups and updates are then somebody else’s work, and scaling is a setting"
       }
     ]
   }

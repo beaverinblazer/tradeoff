@@ -7,6 +7,7 @@ import { feedbackOf } from './feedback.ts';
 import { type Given, grade } from './grade.ts';
 import { type Library, domainName } from './library.ts';
 import { questionOf } from './question.ts';
+import { reportedCard } from './reported.ts';
 
 export interface CardProps {
   scenario: Scenario;
@@ -45,6 +46,7 @@ export const Card = ({
         : questionOf(scenario, library)
     }
     feedbackOf={(given) => (hidesAnswer ? undefined : feedbackOf(scenario, given, library))}
+    reported={reportedCard(scenario, library, hidesAnswer)}
     asksConfidence
     before={before}
     onAnswer={(given, confidence) => {

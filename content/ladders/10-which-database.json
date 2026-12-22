@@ -42,7 +42,7 @@
   "sources": [
     {
       "source": "azure-data-store-models",
-      "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key for very many writes, graphs for links, search engines for text"
+      "for": "Which model suits which work: tables for changes across records, documents for things of varied form, stores by key or by column family for quick lookups and very many writes, graphs for links, search engines for text"
     },
     {
       "source": "bigtable",

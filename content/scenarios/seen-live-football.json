@@ -13,7 +13,7 @@
     "sources": [
       {
         "source": "prometheus-instrumentation",
-        "for": "Numbers cost the same however often something happens"
+        "for": "Each group a number is split into costs a little, and with few groups that is usually next to nothing"
       },
       {
         "source": "dapper",

@@ -32,7 +32,7 @@
     "sources": [
       {
         "source": "us-oversold-flights",
-        "for": "More seats may be sold than there are, and those left behind must be paid"
+        "for": "Flights do get oversold, and those left behind must mostly be paid"
       },
       {
         "source": "building-on-quicksand",

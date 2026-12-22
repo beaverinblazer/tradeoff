@@ -36,7 +36,7 @@
       },
       {
         "source": "postgres-hot-updates",
-        "for": "In PostgreSQL, a change that touches no indexed column needs no new entry in the index"
+        "for": "In PostgreSQL, a change that touches no indexed column needs no new entry in the index, if there is room on the row’s page"
       }
     ]
   }

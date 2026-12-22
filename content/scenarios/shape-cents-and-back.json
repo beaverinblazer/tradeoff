@@ -19,7 +19,7 @@
     "sources": [
       {
         "source": "stripe-online-migrations",
-        "for": "Write both, so that you can compare and still go back"
+        "for": "Write both and compare, and move over step by step"
       },
       {
         "source": "aws-rollback-safety",

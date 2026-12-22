@@ -15,6 +15,9 @@ const workers = () => (navigator as { serviceWorker?: ServiceWorkerContainer }).
 const versionIn = (page: Document) =>
   page.querySelector<HTMLMetaElement>('meta[name="version"]')?.content;
 
+/** The version of the app that is running; "dev" in the dev server. */
+export const appVersion = () => versionIn(document) ?? 'unknown';
+
 /** The version that opens when this page is loaded again. */
 async function nextVersion(): Promise<string | undefined> {
   const response = await fetch('/', { cache: 'no-cache' });

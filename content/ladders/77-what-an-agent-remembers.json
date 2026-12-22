@@ -30,19 +30,19 @@
   "sources": [
     {
       "source": "anthropic-context-engineering",
-      "for": "When a conversation is enough, when notes are needed, and when to fetch data afresh"
+      "for": "What shortening a conversation, keeping notes and fetching data when it is needed are each good for"
     },
     {
       "source": "anthropic-long-running-agents",
-      "for": "Work of many days: write down after each part what is done and what comes next"
+      "for": "Work of many days: after each part write down what is done, and keep a list of what is still open"
     },
     {
       "source": "memory-injection",
-      "for": "Why a note is a claim and not an order"
+      "for": "Somebody else can plant notes in an agent’s memory, and they mislead it later"
     },
     {
-      "source": "gdpr-17",
-      "for": "Notes about people must be found and erased when they ask"
+      "source": "gdpr",
+      "for": "Articles 15 to 17: people can see what is stored about them, have it corrected and, with some exceptions, erased"
     }
   ]
 }

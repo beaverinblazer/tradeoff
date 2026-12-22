@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "one-agent-equal-budget",
-        "for": "With the same budget for thinking, one agent does as well as several"
+        "for": "With the same budget for thinking, one agent does as well or better at questions of several steps"
       },
       {
         "source": "anthropic-multi-agent-research",

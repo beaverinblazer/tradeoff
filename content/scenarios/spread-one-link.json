@@ -30,7 +30,7 @@
     "sources": [
       {
         "source": "consistent-hashing-bounded-loads",
-        "for": "Each key stays with its server, no server goes far above the average, and what doesn’t fit goes to the next one"
+        "for": "Most keys stay with their server, no server goes far above the average, and what doesn’t fit goes to the next one"
       }
     ]
   }

@@ -50,7 +50,7 @@
       },
       {
         "source": "why-multi-agent-fails",
-        "for": "Most failures come from the design and not from the model"
+        "for": "Failures often come from how the agents are put together, and not only from the model"
       }
     ]
   }

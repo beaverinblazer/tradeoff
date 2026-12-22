@@ -3,6 +3,7 @@ import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { Card, type CardProps } from '../src/cards/Card.tsx';
 import { cards, library } from '../src/cards/fixture.ts';
+import { ReportTo } from '../src/report/ReportProblem.tsx';
 import '../src/tokens.css';
 import '../src/app.css';
 
@@ -38,4 +39,9 @@ function Preview() {
 
 const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
-render(<Preview />, root);
+render(
+  <ReportTo.Provider value="reports@example.com">
+    <Preview />
+  </ReportTo.Provider>,
+  root,
+);

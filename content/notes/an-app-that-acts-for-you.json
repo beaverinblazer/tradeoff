@@ -7,7 +7,7 @@
   "sources": [
     {
       "source": "rfc-6749",
-      "for": "The user signs in at the service itself, and the other app gets a token for a part of it, never the password"
+      "for": "The usual way: the user signs in at the service itself, and the other app gets a token for a part of it instead of the password"
     },
     {
       "source": "rfc-9700",
