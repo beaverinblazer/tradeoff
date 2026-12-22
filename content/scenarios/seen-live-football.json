@@ -13,7 +13,7 @@
     "sources": [
       {
         "source": "prometheus-instrumentation",
-        "for": "Numbers cost the same however often something happens"
+        "for": "What a number costs grows with the groups it is split into"
       },
       {
         "source": "dapper",

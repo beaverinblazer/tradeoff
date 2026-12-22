@@ -7,7 +7,7 @@
   "sources": [
     {
       "source": "postgres-continuous-archiving",
-      "for": "A backup of a running database becomes whole by reading all the log written since it was begun"
+      "for": "A backup of a running database becomes whole by reading the log that was written while it was made"
     },
     {
       "source": "postgres-warm-standby",

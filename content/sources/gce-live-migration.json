@@ -1,7 +1,7 @@
 {
   "id": "gce-live-migration",
   "title": "Google Compute Engine: Live migration process",
-  "url": "https://cloud.google.com/compute/docs/instances/live-migration-process",
+  "url": "https://docs.cloud.google.com/compute/docs/instances/live-migration-process",
   "kind": "docs",
   "opened": "2026-12-22"
 }

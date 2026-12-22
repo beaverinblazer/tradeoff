@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "flink-kafka-connector",
-        "for": "Flink can write to Kafka in transactions that only count at its next saved point. Then nothing is seen twice after a restart, and everything is seen later"
+        "for": "Flink can write to Kafka in transactions that only count at its next saved point. Then whoever reads only what counts sees nothing twice after a restart, and sees everything later"
       },
       {
         "source": "flink-fault-tolerance",

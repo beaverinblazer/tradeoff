@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "etcd-failures",
-        "for": "Without a majority nothing is written, and so nothing is renewed"
+        "for": "Without a majority nothing is written"
       },
       {
         "source": "chubby-paper",

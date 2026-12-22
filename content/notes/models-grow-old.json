@@ -8,7 +8,7 @@
   "sources": [
     {
       "source": "google-ml-monitoring",
-      "for": "A model gets worse slowly, as the world moves away from what it learned, or suddenly, when what it is fed changes; count its age, and compare what it sees now with what it learned from"
+      "for": "A model can get worse slowly or suddenly: count its age, and compare what it sees now with what it learned from"
     }
   ]
 }

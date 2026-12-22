@@ -56,7 +56,7 @@
       },
       {
         "source": "stripe-low-level-errors",
-        "for": "After a lost connection nobody knows whether the charge was made: send it again only with the same key"
+        "for": "After a lost connection you may not know whether the charge was made: send it again only with the same key"
       }
     ]
   }

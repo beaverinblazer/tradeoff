@@ -37,7 +37,7 @@
     "sources": [
       {
         "source": "agents-rule-of-two",
-        "for": "Text from outside counts, whoever makes the request"
+        "for": "What strangers have written counts as untrusted"
       },
       {
         "source": "injection-design-patterns",

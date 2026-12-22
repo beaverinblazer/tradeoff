@@ -7,7 +7,7 @@
   "sources": [
     {
       "source": "azure-backends-for-frontends",
-      "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and isn’t worth it if all apps ask for the same"
+      "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and may not suit if all apps ask for the same"
     },
     {
       "source": "azure-service-api-design",

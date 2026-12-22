@@ -52,7 +52,7 @@
     "sources": [
       {
         "source": "sre-monitoring",
-        "for": "Numbers over time show how bad it is and since when"
+        "for": "Numbers over time, for comparing, for trends and for alarms"
       },
       {
         "source": "dapper",

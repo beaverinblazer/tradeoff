@@ -141,7 +141,7 @@
   "sources": [
     {
       "source": "anthropic-context-engineering",
-      "for": "Shorten long conversations, keep notes outside them for long work, or fetch data when it is needed, above all where it changes"
+      "for": "Shorten long conversations, keep notes outside them for long work, or fetch data when it is needed"
     },
     {
       "source": "memory-injection",

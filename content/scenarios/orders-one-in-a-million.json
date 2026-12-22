@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "amazon-formal-methods",
-        "for": "A fault that needed 35 steps to show, and at large size even very rare events happen often"
+        "for": "A fault that needed 35 steps to show; and at large size, rare things come together more often than people think"
       }
     ]
   }

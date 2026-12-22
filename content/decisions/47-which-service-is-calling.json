@@ -141,7 +141,7 @@
     },
     {
       "source": "owasp-microservices-security",
-      "for": "Services prove themselves with certificates or short tokens, and handing these out and renewing them is the hard part; the user’s identity is passed on separately"
+      "for": "Services prove themselves with certificates or tokens, and with certificates, handing them out and renewing them is the hard part; the user’s identity is passed on separately"
     },
     {
       "source": "rfc-8693",

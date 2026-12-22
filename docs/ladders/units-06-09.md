@@ -80,7 +80,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | “People also ordered” is down | **B** the page without it | Some extra sales, and a page that must be built to live without its parts | [AWS: graceful degradation](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html) |
+| 1 | “People also ordered” is down | **B** the page without it | Some extra sales, and a page that must be built to live without its parts | [AWS: graceful degradation](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp01.html) |
 | 2 | The menu service is down. Menus change once or twice a day | **C** an older answer | Now and then a dish that is gone; say how old the menu is | Azure: circuit breaker |
 | 3 | The payment provider is down | **A** a clear error | Lost orders | Azure: circuit breaker; [Stripe: low-level errors](https://docs.stripe.com/error-low-level.md) |
 | 4 | We add a second provider. It takes a tenth of the payments every day and can carry them all | ↩ **C** another path | Two contracts, two systems, and the work of keeping both in use | AWS Builders' Library: avoiding fallback |
@@ -105,7 +105,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | The suggestions go into tomorrow's email, and the rush lasts ten minutes | **A** queue it | Everything in the queue is done later | [Azure: queue-based load leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling); [AWS: fail fast and limit queues](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_fail_fast.html) |
+| 1 | The suggestions go into tomorrow's email, and the rush lasts ten minutes | **A** queue it | Everything in the queue is done later | [Azure: queue-based load leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling); [AWS: fail fast and limit queues](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp04.html) |
 | 2 | They are now for the screen, where people leave after a few seconds | **B** refuse some early | Some are turned away, so decide whom first | AWS Builders' Library: load shedding |
 | 3 | In a trial, people ordered just as much when they saw the best sellers | **C** do less for each | A worse page, and a second way of making it to keep in order | Google SRE book, ch. 21 |
 | 4 | Even so, twice as many ask as we can serve | ↩ **B** refuse some early | Some are turned away | AWS Builders' Library: load shedding; Google SRE book, ch. 21 |
@@ -169,7 +169,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Menus, which restaurants can send us again; losing a day is acceptable | **A** nightly copies | Up to a day's changes | PostgreSQL: point-in-time recovery |
 | 2 | Orders: an hour lost is too much, and a wrong command may come at any minute | **B** back to any moment | The change log to keep, and good changes after that moment go too | PostgreSQL: point-in-time recovery |
 | 3 | One account can destroy the database and its backups together | **C** a copy out of reach, on top of **B** | One more copy, slower to bring back, that must be tested too | CISA: #StopRansomware guide |
-| 4 | A database that only holds numbers worked out from the orders; losing a day is fine | ↩ **A** nightly copies | Up to a day's work to do again | [AWS: what to back up](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_backing_up_data_identified_backups_data.html) |
+| 4 | A database that only holds numbers worked out from the orders; losing a day is fine | ↩ **A** nightly copies | Up to a day's work to do again | [AWS: what to back up](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel09-bp01.html) |
 
 ### 52. What do we record so that we can find the cause of a problem?
 

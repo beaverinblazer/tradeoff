@@ -30,7 +30,7 @@
     "sources": [
       {
         "source": "debezium-outbox",
-        "for": "An event saved in the same step as the data can’t disagree with it, and other services get an event instead of rows"
+        "for": "An event kept in a table beside the data doesn’t disagree with it, and other services get an event instead of rows"
       },
       {
         "source": "debezium-features",

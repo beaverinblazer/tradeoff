@@ -32,7 +32,7 @@
     "sources": [
       {
         "source": "agents-rule-of-two",
-        "for": "With only one or two of the three things, the worst result stays small"
+        "for": "With only one or two of the three things, planted text can’t do its worst"
       },
       {
         "source": "injection-design-patterns",

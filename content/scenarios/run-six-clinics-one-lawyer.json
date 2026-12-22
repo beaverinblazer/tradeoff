@@ -33,7 +33,7 @@
     "sources": [
       {
         "source": "openai-your-data",
-        "for": "What is sent to the API isn’t used for training by default, and is kept for up to 30 days to look for abuse"
+        "for": "What is sent to the API isn’t used for training by default, and is kept for up to 30 days to look for abuse, or longer if the law or their safety needs it"
       },
       {
         "source": "on-premise-llm-cost",

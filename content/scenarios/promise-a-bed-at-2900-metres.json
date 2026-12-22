@@ -33,7 +33,7 @@
       },
       {
         "source": "coordination-avoidance",
-        "for": "Some rules can’t be kept without asking in one place before each change"
+        "for": "Some rules can’t be kept if the copies don’t ask each other"
       }
     ]
   }

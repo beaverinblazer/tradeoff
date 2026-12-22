@@ -13,7 +13,7 @@
     "sources": [
       {
         "source": "postgres-row-security",
-        "for": "The database itself can add a rule to each table that says which rows an account may see; owners and some accounts get round it unless told otherwise"
+        "for": "The database itself can add a rule to each table that says which rows an account may see; its owner gets round it unless told otherwise, and accounts with a special right always do"
       },
       {
         "source": "azure-saas-tenancy",

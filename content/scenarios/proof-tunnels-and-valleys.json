@@ -30,7 +30,7 @@
     "sources": [
       {
         "source": "rfc-9700",
-        "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+        "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use or tied to its device, and a replaced one that turns up again ends the sign-in"
       }
     ]
   }

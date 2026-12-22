@@ -7,7 +7,7 @@
   "sources": [
     {
       "source": "voldemort-read-only",
-      "for": "LinkedIn built its nightly results aside, brought them over and switched at once, because loading them into the live store slowed it down. The old version stays for a quick way back"
+      "for": "LinkedIn built its daily results aside, brought them over and switched at once, because loading them into the live store slowed it down. The old version stays for a quick way back"
     }
   ],
   "ddia": [11]

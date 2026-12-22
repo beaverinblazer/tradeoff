@@ -37,7 +37,7 @@
     "sources": [
       {
         "source": "prometheus-instrumentation",
-        "for": "What a number is split into has to be chosen when it is counted"
+        "for": "Begin without groups, and add them when they are needed"
       },
       {
         "source": "observability-one-source",
