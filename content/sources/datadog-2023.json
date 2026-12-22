@@ -1,0 +1,7 @@
+{
+  "id": "datadog-2023",
+  "title": "Datadog: Infrastructure connectivity issue affecting multiple regions, 8 March 2023",
+  "url": "https://www.datadoghq.com/blog/2023-03-08-multiregion-infrastructure-connectivity-issue/",
+  "kind": "postmortem",
+  "opened": "2026-12-22"
+}

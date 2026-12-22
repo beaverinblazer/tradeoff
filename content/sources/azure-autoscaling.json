@@ -1,0 +1,7 @@
+{
+  "id": "azure-autoscaling",
+  "title": "Azure Architecture Center: Autoscaling guidance",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/auto-scaling",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

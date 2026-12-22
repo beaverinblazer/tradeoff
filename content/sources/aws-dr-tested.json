@@ -1,0 +1,7 @@
+{
+  "id": "aws-dr-tested",
+  "title": "AWS Well-Architected: Test disaster recovery implementation to validate the implementation",
+  "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_dr_tested.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}
