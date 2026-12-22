@@ -1,0 +1,7 @@
+{
+  "id": "aws-presigned-urls",
+  "title": "Amazon S3: Download and upload objects with presigned URLs",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

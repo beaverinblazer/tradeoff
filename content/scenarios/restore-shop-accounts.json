@@ -1,0 +1,36 @@
+{
+  "id": "restore-shop-accounts",
+  "card": "fork",
+  "decision": 45,
+  "domain": "payments",
+  "text": "A company takes card payments for 9,000 shops, about 400 a minute, and its database is the only place that knows what each shop is owed. Every nightly copy is kept for a month. On 4 March at 14:10, a script with a mistake added wrong sums to what some hundred shops are owed. It was noticed only six days later, when a baker called. By then more than three million good payments had come in.",
+  "reasons": [
+    {
+      "id": "difference-shows",
+      "text": "Only the minutes before and after the script show what it changed"
+    },
+    {
+      "id": "month-of-copies",
+      "text": "A month of nightly copies reaches back far enough, to the night before the script"
+    },
+    {
+      "id": "only-place",
+      "text": "This is the only place that knows the sums, so another one is needed far away"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Three million good payments can’t be thrown away, so the live database stays. What the repair needs is something to compare with: what was each shop owed at 14:09, and what at 14:11? The difference is the mistake, and it can be taken off again. The copy from the night before is no use for that. Between midnight and 14:10 more than 300,000 payments came in, and they look just like the mistake.",
+    "cost": "The log of changes must be kept without gaps, and for weeks, since some mistakes are found late.",
+    "whatFlips": "If payments came in only once a day, just before the copy is made, last night’s copy would show the same.",
+    "reason": "difference-shows",
+    "decidedBy": ["about 400 a minute", "at 14:10", "noticed only six days later"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      }
+    ]
+  }
+}

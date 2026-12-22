@@ -1,0 +1,7 @@
+{
+  "id": "owasp-excessive-agency",
+  "title": "OWASP: LLM06:2025 Excessive Agency",
+  "url": "https://genai.owasp.org/llmrisk/llm062025-excessive-agency/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

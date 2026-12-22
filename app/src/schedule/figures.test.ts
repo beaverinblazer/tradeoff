@@ -1,7 +1,7 @@
 // @vitest-environment node
-import { expect, it } from 'vitest';
-import { calibration, reviewAccuracy, seenAgainstUnseen, testAccuracy } from './figures.ts';
-import { Learner, decision, deckWith, manyDecisions } from './fixture.ts';
+import { describe, expect, it } from 'vitest';
+import { calibration, reviewAccuracy, seenAgainstUnseen, testResults } from './figures.ts';
+import { Learner, decision, deckWith, episode, manyDecisions } from './fixture.ts';
 import type { PlannedCard } from './plan.ts';
 
 const START = '2026-12-22';
@@ -119,19 +119,73 @@ it('calibration leaves a Defend out: its confidence was tapped for the card befo
   expect(calibration(one.history).high).toEqual({ answers: 1, accuracy: 1 });
 });
 
-it('the two tests are counted apart, the controls apart from what was taught', () => {
-  const deck = deckWith({ decisions: [decision(1), decision(90, 3)] });
-  const one = new Learner(deck, START)
-    .answers(card('a', { topic: 90, part: 'week-zero-test' }), 'wrong')
-    .answers(card('b', { part: 'week-zero-test' }), 'partial')
-    .answers(card('c', { topic: 90, part: 'final-test' }), 'partial')
-    .answers(card('d', { part: 'final-test' }))
-    .answers(card('e', { part: 'review' }), 'wrong');
-  expect(testAccuracy(deck, one.history)).toEqual({
-    weekZero: {
-      controls: { answers: 1, accuracy: 0 },
-      taught: { answers: 1, accuracy: 0.5 },
-    },
-    final: { controls: { answers: 1, accuracy: 0.5 }, taught: { answers: 1, accuracy: 1 } },
+describe('the two tests', () => {
+  const deck = deckWith({
+    decisions: [decision(1), decision(2), decision(90, 3)],
+    episodes: [episode('teach-1', 1, 1), episode('teach-2', 2, 2), episode('closing', 1, 90, 3)],
+  });
+  const inTest = (part: 'week-zero-test' | 'final-test') => (scenario: string, topic: number) =>
+    card(scenario, { topic, part });
+  const first = inTest('week-zero-test');
+  const final = inTest('final-test');
+  const none = { answers: 0, accuracy: undefined };
+
+  it('are counted apart, the controls apart from what was taught, and practice not at all', () => {
+    const one = new Learner(deck, START)
+      .answers(first('a', 90), 'wrong')
+      .answers(first('b', 1), 'partial')
+      .answers(final('a', 90), 'partial')
+      .answers(final('b', 1))
+      .answers(card('b'), 'wrong');
+    const last = {
+      taught: { answers: 1, accuracy: 1 },
+      controls: { answers: 1, accuracy: 0.5 },
+    };
+    expect(testResults(deck, one.history)).toEqual({
+      final: last,
+      both: {
+        first: {
+          taught: { answers: 1, accuracy: 0.5 },
+          controls: { answers: 1, accuracy: 0 },
+        },
+        final: last,
+      },
+    });
+  });
+
+  it('are compared only on the questions answered in both', () => {
+    const one = new Learner(deck, START)
+      .answers(first('a', 1), 'wrong')
+      .answers(first('gone', 1))
+      .answers(final('a', 1))
+      .answers(final('b', 2), 'wrong');
+    const { both, final: whole } = testResults(deck, one.history);
+    expect(both.first.taught).toEqual({ answers: 1, accuracy: 0 });
+    expect(both.final.taught).toEqual({ answers: 1, accuracy: 1 });
+    expect(whole.taught).toEqual({ answers: 2, accuracy: 0.5 });
+  });
+
+  it('leave out a first answer that came after an episode had taught its decision', () => {
+    const one = new Learner(deck, START)
+      .answers(first('a', 1))
+      .does('teach-1')
+      .answers(first('b', 1))
+      .answers(first('c', 2))
+      .answers(final('a', 1))
+      .answers(final('b', 1))
+      .answers(final('c', 2));
+    expect(testResults(deck, one.history).both.first.taught.answers).toBe(2);
+  });
+
+  it('count a question answered on two devices once, with its first answer', () => {
+    const one = new Learner(deck, START)
+      .answers(first('a', 1), 'wrong')
+      .answers(first('a', 1))
+      .answers(final('a', 1), 'partial')
+      .answers(final('a', 1), 'wrong');
+    const { answers } = one.history;
+    const { both } = testResults(deck, { ...one.history, answers: [...answers].reverse() });
+    expect(both.first).toEqual({ taught: { answers: 1, accuracy: 0 }, controls: none });
+    expect(both.final).toEqual({ taught: { answers: 1, accuracy: 0.5 }, controls: none });
   });
 });

@@ -1,0 +1,17 @@
+{
+  "id": "ask-before-drawing",
+  "area": "scale-and-choosing",
+  "title": "What to ask before drawing anything",
+  "text": "Before anybody draws a box, get three answers. What must people be able to do with it? What may never go wrong, even on a bad day? And how much of everything: people, requests, data, and how fast does it grow?\nAsk for what people will notice, not for what is easy to measure. And ask for numbers. “Fast” is not one. “The page opens within a second” is.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "sre-service-levels",
+      "for": "Start from what users care about, not from what is easy to measure"
+    },
+    {
+      "source": "azure-reliability-principles",
+      "for": "Agree on the important flows, the targets and the expected load, and let the design follow from them"
+    }
+  ]
+}

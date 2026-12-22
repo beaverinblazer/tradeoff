@@ -1,0 +1,26 @@
+{
+  "id": "how-fast-is-this-kitchen",
+  "unit": 3,
+  "place": 4,
+  "title": "How fast is this kitchen?",
+  "story": "The page can do something new. Next to each restaurant it now says how long an order took on average this month. Customers love it. Some of the kitchens read it like a school report.\n\nTo get the numbers for one city, the page adds up all its deliveries of the month, 300,000 of them. That took a moment when Marek tried it. Since this morning it is live, and people open the page a hundred times a second.",
+  "diagram": {
+    "id": "one-lunch",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "How many rows does the database read each second, for these numbers alone?",
+    "unit": "million rows a second",
+    "key": {
+      "low": 25,
+      "high": 35,
+      "why": "300,000 deliveries, a hundred times a second: that is 30 million rows a second. And this time it isn’t a badly served query. To work out an average you really do need every one of the 300,000. When Marek tried it, he was the only one who asked. It is always worth multiplying by the number of people who will."
+    }
+  },
+  "ladder": {
+    "decision": 6,
+    "steps": [4, 5, 6]
+  },
+  "notes": ["what-a-full-cache-throws-away"]
+}

@@ -1,0 +1,41 @@
+{
+  "id": "scale-chain-may-sign",
+  "card": "messy",
+  "decision": 1,
+  "domain": "assistant",
+  "text": "An assistant answers the customers of 200 small shops, 3,000 conversations a day. The present design can take 10,000. The shops bring about 8% more every month. Now a large chain says it will sign if the assistant can take 90,000 conversations a day by 20 November, ten weeks from now. Its buyer has said yes, and its lawyers are still reading. A design for that size would keep all five people busy for those ten weeks, and the small shops are waiting for a promised repair of wrong answers.",
+  "constraints": [
+    "by 20 November, ten weeks from now",
+    "its lawyers are still reading",
+    "keep all five people busy for those ten weeks",
+    "the small shops are waiting for a promised repair"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Without the chain, the present design is large enough for more than a year. With the chain, the load would be known, but the lawyers have not finished. Ten weeks of the whole team is a high price for a maybe, and the customers who do pay would wait. Room for ten times today would help neither side: 30,000 is far too much for the shops and far too little for the chain. So stay with today’s design, and tell the chain plainly: ten weeks from the day it signs.",
+    "cost": "The chain may go to somebody else, and with it thirty times today’s business.",
+    "whatFlips": "A signature, or a payment from the chain for the ten weeks of work.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "The number and the day are both known, the buyer has said yes, and only the signature is missing. If the team waits for it, the date can’t be kept any more, and the chain is lost for sure. A company that wants to grow may take this bet with open eyes.",
+        "cost": "Ten weeks of all five people, and angry small shops, perhaps for nothing.",
+        "whatFlips": "If the lawyers wanted changes that need another round of talks, or if the chain were also talking to others."
+      }
+    ],
+    "runs": ["A", "C", "A"],
+    "contested": {
+      "why": "Is a buyer’s yes worth ten weeks of the whole team? Who waits for the lawyers can’t keep the date any more. Who doesn’t wait bets the trust of 200 shops on a paper that nobody has signed. Experts weigh a lost chance and a broken promise differently."
+    },
+    "sources": [
+      {
+        "source": "sre-launches",
+        "for": "A launch can bring many times the normal load, and machines for it must be asked for well ahead"
+      },
+      {
+        "source": "azure-cost-principles",
+        "for": "Designing beyond planned growth may not pay off"
+      }
+    ]
+  }
+}

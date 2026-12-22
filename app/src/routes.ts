@@ -7,6 +7,7 @@ const Route = z.enum([
   'session',
   'sessions',
   'defend',
+  'test',
   'decisions',
   'progress',
   'backup',

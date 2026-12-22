@@ -1,0 +1,120 @@
+{
+  "id": "road-to-live",
+  "title": "The road to live",
+  "boxes": [
+    {
+      "id": "team",
+      "label": "Our team",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "new-version",
+      "label": "New version",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "servers",
+      "label": "Servers",
+      "kind": "service",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "account",
+      "label": "Account for all",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "test-data",
+      "label": "Test data",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "live-data",
+      "label": "Live data",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "backups",
+      "label": "Backups",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 6
+    }
+  ],
+  "arrows": [
+    {
+      "id": "builds",
+      "start": "team",
+      "end": "new-version",
+      "label": "builds",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "goes-live",
+      "start": "new-version",
+      "end": "servers",
+      "label": "goes to",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "uses-account",
+      "start": "team",
+      "end": "account",
+      "label": "uses",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "reads-live",
+      "start": "servers",
+      "end": "live-data",
+      "label": "reads",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "changes-test",
+      "start": "account",
+      "end": "test-data",
+      "label": "can delete",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "changes-live",
+      "start": "account",
+      "end": "live-data",
+      "label": "can delete",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "changes-backups",
+      "start": "account",
+      "end": "backups",
+      "label": "can delete",
+      "kind": "waits",
+      "from": 6
+    }
+  ]
+}

@@ -23,7 +23,7 @@ in one go, so everything ships finished: content, tests, docs.
   `app/src/schedule/` decides what comes back when, as pure functions; `app/src/cards/` has the card
   screens and their grading; `app/src/day/` is Today and the running day, `app/src/episode/` the
   episode screen; `app/src/decisions/` the list of decisions and their pages, `app/src/growth/` the
-  progress screen; `app/src/sessions/` has the AI sessions: prompts, result codes and screens;
+  progress screen; `app/src/measuring/` the first and the final test; `app/src/sessions/` has the AI sessions: prompts, result codes and screens;
   `app/src/progress/` saves, exports and imports the learner's log, and only ever
   adds to it. `app/worker/` is the service worker that keeps the app on the device, and
   `app/src/offline/` the page's side of it; read the README's "Offline and new versions" before

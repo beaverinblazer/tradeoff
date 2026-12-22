@@ -1,0 +1,36 @@
+{
+  "id": "test-reads-charger-prices",
+  "card": "fork",
+  "decision": 6,
+  "domain": "energy",
+  "text": "Every ten seconds, 60,000 car chargers ask what electricity costs now. There are eleven prices, one for each region, and they change once an hour. The database finds a price in one millisecond. But the same database also writes the bills, and with 6,000 questions a second it is at its limit. A charger that learns a new price half a minute late does no harm: the bill is made later, from the right price.",
+  "reasons": [
+    {
+      "id": "same-eleven",
+      "text": "All of them ask for the same eleven prices, and half a minute late is fine"
+    },
+    {
+      "id": "split-off",
+      "text": "The bills need the database for themselves, so the questions must go to a second one"
+    },
+    {
+      "id": "known-hour",
+      "text": "The prices change at a known time, so each change can be written to every place that needs it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Eleven prices are read 6,000 times a second. Each read is quick, but nearly all of them are repeats. If each price is kept for half a minute, the database is asked about once every three seconds, and the bills have it nearly for themselves.",
+    "cost": "For up to half a minute after each change, some chargers show the old price.",
+    "whatFlips": "If a charger were billed by the price it shows, the new price would have to be there at once.",
+    "reason": "same-eleven",
+    "decidedBy": ["There are eleven prices", "half a minute late does no harm"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "What a cache that expires saves, and what it costs"
+      }
+    ]
+  }
+}

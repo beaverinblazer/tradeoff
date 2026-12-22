@@ -1,0 +1,24 @@
+{
+  "id": "restore-own-computers",
+  "card": "shift",
+  "decision": 45,
+  "domain": "documents",
+  "text": "Companies write their reports and letters in a shared program. All texts are copied once, at two in the morning. The customers know that an accident may cost them a day of work, and now and then one of them grumbles about it.",
+  "option": "A",
+  "newFact": "The program now also keeps on each writer’s own computer whatever that person has written in the last week. After an accident it can send it in again.",
+  "key": {
+    "answer": "more",
+    "why": "The weak point of one copy a night is the day that may be missing. Most of that day can now be put together again from the writers’ own computers. So the same cheap copy loses less than before, and there is less reason to keep every change as well. It is no second backup, though: a laptop left on a train takes its part along.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "aws-what-to-back-up",
+        "for": "Choose the protection by what the data is worth, and by whether it can be made again"
+      },
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      }
+    ]
+  }
+}

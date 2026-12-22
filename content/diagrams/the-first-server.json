@@ -1,0 +1,80 @@
+{
+  "id": "the-first-server",
+  "title": "The first server",
+  "boxes": [
+    {
+      "id": "phone",
+      "label": "Customer’s phone",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "application",
+      "label": "Our application",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "database",
+      "label": "Database",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "kitchen-tablet",
+      "label": "Tablet in the kitchen",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 2
+    },
+    {
+      "id": "second-copy",
+      "label": "Second copy, same machine",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 3
+    }
+  ],
+  "arrows": [
+    {
+      "id": "orders",
+      "start": "phone",
+      "end": "application",
+      "label": "orders",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "saves",
+      "start": "application",
+      "end": "database",
+      "label": "saves",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "reads-orders",
+      "start": "kitchen-tablet",
+      "end": "application",
+      "label": "asks for new orders",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "second-saves",
+      "start": "second-copy",
+      "end": "database",
+      "label": "saves",
+      "kind": "waits",
+      "from": 3
+    }
+  ]
+}

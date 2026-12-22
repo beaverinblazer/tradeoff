@@ -1,0 +1,43 @@
+{
+  "id": "reads-past-guests",
+  "card": "fork",
+  "decision": 6,
+  "domain": "stays",
+  "text": "On a site for holiday homes, every host has a page with all past guests. It is opened some hundred times a day, and it takes eleven seconds. The database goes through all twelve million bookings each time, to pick out the forty that belong to this host. About four new bookings a minute are added. The team wants to prepare every host’s list each night.",
+  "reasons": [
+    {
+      "id": "one-search",
+      "text": "One search reads millions of rows, and needs only a few of them"
+    },
+    {
+      "id": "known-beforehand",
+      "text": "It is known today which lists can be asked for tomorrow, so they can be ready"
+    },
+    {
+      "id": "same-list",
+      "text": "A host opens the same list again and again, so it can be kept"
+    }
+  ],
+  "key": {
+    "answer": "E",
+    "why": "Twelve million rows are read to find forty. An index by host leads straight to the forty, and then the page is quick and up to date. Preparing the lists at night would make it quick too. But it would be done for every host, although only some hundred look, and each list would end last night. Prepared results are for answers that really need all the rows, like a sum.",
+    "cost": "A little more work for each new booking. At four a minute, no guest will feel it.",
+    "whatFlips": "If the page showed a sum over millions of bookings, an index would save little, and the team’s idea would be the right one.",
+    "reason": "one-search",
+    "decidedBy": [
+      "goes through all twelve million bookings each time",
+      "to pick out the forty that belong to this host"
+    ],
+    "runs": ["E", "E", "E"],
+    "sources": [
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      },
+      {
+        "source": "postgres-explain",
+        "for": "The query plan shows how much of a table is read"
+      }
+    ]
+  }
+}

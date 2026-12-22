@@ -1,0 +1,32 @@
+{
+  "id": "cache-too-small",
+  "card": "note",
+  "note": "what-a-full-cache-throws-away",
+  "domain": "video",
+  "text": "On a video site about 50,000 films are watched every hour, all of them about equally often. The cache has room for 10,000. Only one read in five finds its film there. The team argues about which rule for throwing out is best.",
+  "choices": [
+    {
+      "id": "more-room",
+      "text": "Another rule won’t help much, because what is missing is room"
+    },
+    {
+      "id": "count-reads",
+      "text": "A rule that keeps the most popular films will bring most reads into the cache"
+    },
+    {
+      "id": "random-rule",
+      "text": "The rule should be random, because all films are equal"
+    }
+  ],
+  "key": {
+    "answer": "more-room",
+    "why": "If all 50,000 are equally popular, there are no favourites that a clever rule could keep. Whatever stays in, four out of five are out. The argument about rules is only worth having once some things are read far more often than others.",
+    "runs": ["more-room", "more-room", "more-room"],
+    "sources": [
+      {
+        "source": "redis-eviction",
+        "for": "A cache has a limit, and a rule for what goes when it is reached: by last use, by how often it is used, at random, or nothing at all"
+      }
+    ]
+  }
+}

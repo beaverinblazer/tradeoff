@@ -1,0 +1,53 @@
+{
+  "id": "slow-at-three-in-the-morning",
+  "unit": 3,
+  "place": 3,
+  "title": "Slow at three in the morning",
+  "story": "The page with all of Tallinn’s restaurants takes three seconds to open. “That’s the lunch crowd,” everybody says, and somebody has already asked what a bigger database would cost.\n\nThen a baker writes to us. “I get up at three in the morning, and that is when I order my dinner. Your page takes three seconds then as well. Who are all these people?” You look it up. At three in the morning there are no people. There is the baker.",
+  "diagram": {
+    "id": "one-lunch",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What helps first?",
+    "choices": [
+      {
+        "id": "add-index",
+        "text": "An index in the database"
+      },
+      {
+        "id": "keep-page",
+        "text": "Keeping the finished page for a while"
+      },
+      {
+        "id": "second-database",
+        "text": "A second copy of the database"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "alone-and-slow",
+        "text": "One visitor alone already waits, so the crowd is not the cause"
+      },
+      {
+        "id": "read-often",
+        "text": "The same page is opened again and again"
+      },
+      {
+        "id": "too-much-load",
+        "text": "The database has too much to do, so the work must be shared out"
+      }
+    ],
+    "key": {
+      "answer": "add-index",
+      "reason": "alone-and-slow",
+      "why": "At three in the morning the database has nothing else to do, and it still needs three seconds. So a single question is slow: it goes through the restaurants and dishes of every city we have, to find those of Tallinn. With an index it can go straight there. If you kept the finished page, most people would be happy, but whoever comes first would still wait, and at three that is the baker every time. And a second database would be just as slow, for twice the money.",
+      "runs": ["add-index", "add-index", "add-index"]
+    }
+  },
+  "ladder": {
+    "decision": 6,
+    "steps": [1, 2, 3]
+  }
+}

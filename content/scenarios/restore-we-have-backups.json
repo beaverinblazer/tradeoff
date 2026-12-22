@@ -1,0 +1,57 @@
+{
+  "id": "restore-we-have-backups",
+  "card": "ask",
+  "decision": 45,
+  "domain": "clinics",
+  "text": "You ask what happens if somebody deletes the wrong thing. “No worry,” says the maker of a program for clinics. “We have backups.”",
+  "questions": [
+    {
+      "id": "last-restore",
+      "text": "When did somebody last bring the data back, and how long did it take?",
+      "worth": 3,
+      "why": "Before the first real try, it is only a hope that it works, and the hours are a guess."
+    },
+    {
+      "id": "how-much-lost",
+      "text": "How much work would be missing afterwards: a day, or five minutes?",
+      "worth": 3,
+      "why": "“Backups” can mean last night or every minute. The answer decides which of them you need."
+    },
+    {
+      "id": "who-can-delete",
+      "text": "Whose account can delete the backups?",
+      "worth": 3,
+      "why": "If the same one can delete the data, a stolen password takes both. Then one copy must lie out of its reach."
+    },
+    {
+      "id": "how-large",
+      "text": "How many gigabytes are the backups?",
+      "worth": 1,
+      "why": "It hints at how long bringing them back may take. But a real try would tell you exactly."
+    },
+    {
+      "id": "which-program",
+      "text": "Which program makes the backups?",
+      "worth": 0,
+      "why": "Good ones and simple ones can both fail without a sound. The name doesn’t tell you if this one works."
+    }
+  ],
+  "key": {
+    "why": "The word “backups” sounds like an answer, and it hides three others: does it work, how much is lost, and who can destroy it together with the data. The best questions make the maker name a date, a number or an account.",
+    "runs": [
+      ["last-restore", "how-much-lost"],
+      ["last-restore", "how-much-lost"],
+      ["last-restore", "how-much-lost"]
+    ],
+    "sources": [
+      {
+        "source": "aws-test-restores",
+        "for": "Only bringing data back shows whether it works and how long it takes"
+      },
+      {
+        "source": "gitlab-2017",
+        "for": "Several kinds of backup, and nobody had the job of checking that they worked"
+      }
+    ]
+  }
+}

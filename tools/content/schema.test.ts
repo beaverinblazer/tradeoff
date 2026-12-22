@@ -514,10 +514,23 @@ refused(
 refused(
   'a test has a scenario once',
   'course.json',
-  { 'tests.final': ['fixture-fork', 'fixture-fork'] },
+  { 'tests.final[6]': 'fixture-test-13' },
   'tests.final',
-  '"fixture-fork" is listed twice',
+  '"fixture-test-13" is listed twice',
 );
+for (const [what, changes] of [
+  ['another', { 'tests.final[0]': 'fixture-fork' }],
+  ['one more', { 'tests.final[6]': 'fixture-fork' }],
+  ['one less', { 'tests.weekZero[6]': 'fixture-fork' }],
+] as const) {
+  refused(
+    `the final test asks what the first asked, not ${what}`,
+    'course.json',
+    changes,
+    'tests.final',
+    'the final test must ask the scenarios of the week-0 test, or none yet',
+  );
+}
 
 // Every accepted answer makes its own case
 

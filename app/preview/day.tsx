@@ -5,6 +5,7 @@ import { App } from '../src/App.tsx';
 import { fixtureContent } from '../src/content/fixture.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
+import { emptyHistory, recordEpisode, recordSession } from '../src/schedule/history.ts';
 import '../src/tokens.css';
 import '../src/app.css';
 
@@ -38,6 +39,13 @@ const actions: Record<string, () => void> = {
   'A month later': () => {
     localStorage.setItem(KEY, String(ahead + 30));
     location.reload();
+  },
+  'Do all but the last unit': () => {
+    const now = new Date();
+    const { course, episodes, sessions } = fixtureContent();
+    const before = episodes.filter(({ unit }) => unit !== course.units.at(-1)?.number);
+    const done = before.reduce((log, { id }) => recordEpisode(log, id, now), emptyHistory());
+    void store.record(sessions.reduce((log, one) => recordSession(log, one.number, [], now), done));
   },
   'Delete everything': () => {
     localStorage.clear();

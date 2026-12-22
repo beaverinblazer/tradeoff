@@ -1,0 +1,36 @@
+{
+  "id": "hours-refund-seventeen",
+  "card": "note",
+  "note": "a-run-that-lasts-for-hours",
+  "domain": "payments",
+  "text": "An agent pays back 40 customers, one after another. During number 17 the machine restarts. The agent had sent the payment, but not yet written down that it did. It begins again with number 17.",
+  "choices": [
+    {
+      "id": "same-name-again",
+      "text": "It should send number 17 with the same name as before, so the bank can see it is the same one"
+    },
+    {
+      "id": "skip-it",
+      "text": "It should leave out number 17, because the payment was surely made"
+    },
+    {
+      "id": "start-over",
+      "text": "It should begin again with number 1, to be on the safe side"
+    }
+  ],
+  "key": {
+    "answer": "same-name-again",
+    "why": "Nobody on this side can know if number 17 went through. The bank can. If each payment has a name of its own, sending it again is safe: either it is done now, or it was done before. To skip it or to start over are both guesses with other people’s money.",
+    "runs": ["same-name-again", "same-name-again", "same-name-again"],
+    "sources": [
+      {
+        "source": "stripe-idempotent-requests",
+        "for": "A request sent again with the same key is not carried out a second time"
+      },
+      {
+        "source": "anthropic-long-running-agents",
+        "for": "Work in small parts, write down after each what is done, and check at the start what still works"
+      }
+    ]
+  }
+}

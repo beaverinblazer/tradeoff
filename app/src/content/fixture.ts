@@ -219,6 +219,16 @@ const practice = cards.flatMap((card): Scenario[] =>
 );
 const PRICE = cards.find((card) => card.card === 'price');
 const NOTE_CARD = cards.find((card) => card.card === 'note');
+const FORK = cards.find((card) => card.card === 'fork');
+const SHIFT = cards.find((card) => card.card === 'shift');
+
+/** What both tests ask: a question on each control, and some on the decisions the course teaches. */
+const tested = [
+  ...CONTROLS.map((decision) => ({ ...PRICE, id: `fixture-test-${decision}`, decision })),
+  { ...FORK, id: 'fixture-test-fork', decision: 13 },
+  { ...SHIFT, id: 'fixture-test-shift', decision: 14 },
+];
+const TESTED = tested.map(({ id }) => id);
 
 const guide = ['Questions', 'Trade-offs', 'Failure', 'Role'].map((dimension) => ({
   dimension,
@@ -250,6 +260,7 @@ const items = {
   scenarios: [
     ...practice,
     { ...NOTE_CARD, id: 'fixture-note-peak', note: 'fixture-peak' },
+    ...tested,
     { ...PRICE, id: 'fixture-control', decision: 90 },
   ],
   episodes,
@@ -290,7 +301,7 @@ export const fixtureFiles: Files = Object.fromEntries(
           id,
           name: `${id.charAt(0).toUpperCase()}${id.slice(1)}`,
         })),
-        tests: { weekZero: ['fixture-control'], final: ['fixture-control'] },
+        tests: { weekZero: TESTED, final: TESTED },
       },
     ] as const,
     ...[base, fast, ...CONTROLS.map(control)].map(

@@ -1,0 +1,32 @@
+{
+  "id": "share-one-warehouse",
+  "card": "note",
+  "note": "how-machines-share",
+  "domain": "logistics",
+  "text": "The stock lists of ten warehouses are divided over ten machines, one for each warehouse. Since spring, half of all goods go through the warehouse in the harbour.",
+  "choices": [
+    {
+      "id": "uneven",
+      "text": "One machine sweats while nine are bored, so a new way to divide is needed"
+    },
+    {
+      "id": "evens-out",
+      "text": "The machines share the load among themselves, so nothing has to be done"
+    },
+    {
+      "id": "add-eleventh",
+      "text": "An eleventh machine will take over a part of the load by itself"
+    }
+  ],
+  "key": {
+    "answer": "uneven",
+    "why": "Machines that share nothing can’t help each other. Who does how much is decided by how the data was divided, and “one for each warehouse” was fair only as long as the warehouses were alike.",
+    "runs": ["uneven", "uneven", "uneven"],
+    "sources": [
+      {
+        "source": "shared-nothing",
+        "for": "Three ways to build a system from many processors, and what each is good and bad at"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "hours-lost-words",
+  "card": "note",
+  "note": "a-run-that-lasts-for-hours",
+  "domain": "documents",
+  "text": "An agent translates a handbook of 600 pages, a chapter at a time. In chapter 1 it decided how to translate forty special words. In chapter 9 its memory is full, and it goes on with an empty one. The finished chapters are saved. The forty words were only in the conversation.",
+  "choices": [
+    {
+      "id": "words-differ",
+      "text": "From chapter 9 on, the same thing has a second name"
+    },
+    {
+      "id": "nothing-lost",
+      "text": "Nothing is lost, for all finished chapters are saved"
+    },
+    {
+      "id": "begin-again",
+      "text": "It has to begin again with chapter 1"
+    }
+  ],
+  "key": {
+    "answer": "words-differ",
+    "why": "The results were saved, but not the decisions behind them. Whoever goes on needs both: what is done, and what was agreed on the way. A short list next to the chapters would have been enough.",
+    "runs": ["words-differ", "words-differ", "words-differ"],
+    "sources": [
+      {
+        "source": "anthropic-long-running-agents",
+        "for": "Work in small parts, write down after each what is done, and check at the start what still works"
+      }
+    ]
+  }
+}

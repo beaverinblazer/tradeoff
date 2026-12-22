@@ -160,6 +160,45 @@ describe('an AI session that is due', () => {
   });
 });
 
+describe('one more episode', () => {
+  const ask = (episode: string, on = 5) => ({ day: `2026-12-0${on}`, episode });
+  /** An episode is done at that hour of the 5th, and so are all the cards after it. */
+  const upTo = (start: History, episode: string, hour: number) => {
+    let history = recordEpisode(start, episode, at(5, hour));
+    for (;;) {
+      const { next } = day(history, at(5, hour));
+      if (!next || !('card' in next)) return history;
+      const given = { ...next.card, result: 'right', confidence: 'high' } as const;
+      history = recordAnswer(history, given, at(5, hour));
+    }
+  };
+  const over = () => upTo(emptyHistory(), 'fixture-lunch', 10);
+
+  it('is on offer once the day is done, with the time of what it opens', () => {
+    expect(day(emptyHistory(), at(5))).toMatchObject({ more: undefined, isOnTop: false });
+    const { next, more, isOnTop } = day(over(), at(5, 11));
+    expect({ next, isOnTop }).toEqual({ next: undefined, isOnTop: false });
+    expect(more).toMatchObject({ part: 'episode', episode: { id: 'fixture-weak-point' } });
+    const asked = dayOf(content, deck, over(), at(5, 11), {}, ask('fixture-weak-point'));
+    expect(asked).toMatchObject({ next: { part: 'episode' }, more: undefined, isOnTop: true });
+    expect(more?.seconds).toBe(totals(asked).secondsLeft);
+  });
+
+  it('is part of its own day only', () => {
+    const next = dayOf(content, deck, over(), at(6), {}, ask('fixture-weak-point'));
+    expect(next.isOnTop).toBe(false);
+    expect(next).toEqual(day(over(), at(6)));
+  });
+
+  it('gives way to an AI session that waits, with its time', () => {
+    const history = deck.episodes
+      .slice(1, 5)
+      .reduce((all, { id }, i) => upTo(all, id, 11 + i), over());
+    const { more } = day(history, at(5, 20));
+    expect(more).toMatchObject({ part: 'session', session: { number: 1 }, seconds: 15 * 60 });
+  });
+});
+
 describe('the end of the course', () => {
   /** Every episode but the last ones, and the one AI session. */
   const all = (but: number) =>

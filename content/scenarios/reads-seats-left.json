@@ -1,0 +1,39 @@
+{
+  "id": "reads-seats-left",
+  "card": "fork",
+  "decision": 6,
+  "domain": "events",
+  "text": "The front page of a ticket seller shows thirty concerts, and for each one how many seats are left. On Friday evenings it is opened 8,000 times a second, and the numbers change 200 times a second. Finding all thirty takes the database two milliseconds, and still it can’t keep up. Whoever buys a ticket is told at that moment if the seat is free.",
+  "reasons": [
+    {
+      "id": "same-thirty",
+      "text": "Everybody reads the same thirty numbers, and they may be a little old"
+    },
+    {
+      "id": "crowd-too-large",
+      "text": "So many readers are too many for one database, so more of them are needed"
+    },
+    {
+      "id": "changes-with-sales",
+      "text": "The numbers change with every sale, so every sale must bring them up to date"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Each read is quick. There are only far too many of them, and all of them ask for the same thirty numbers. How old may these be? The buyer learns the truth at the moment of buying, so a front page that is some seconds late does no harm. Fetch the numbers every few seconds, show them to everybody, and thousands of reads become one. To bring them up to date 200 times a second would buy an exactness that no buyer needs. More databases would give the same answer thousands of times each.",
+    "cost": "Now and then the page says “4 left” when the last seat has just gone.",
+    "whatFlips": "If each visitor saw other concerts, chosen for them alone, there would be hardly anything to share.",
+    "reason": "same-thirty",
+    "decidedBy": [
+      "opened 8,000 times a second",
+      "Whoever buys a ticket is told at that moment if the seat is free"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "What a cache that expires saves, and what it costs"
+      }
+    ]
+  }
+}

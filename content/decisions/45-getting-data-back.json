@@ -1,0 +1,145 @@
+{
+  "number": 45,
+  "unit": 8,
+  "area": "running-it",
+  "question": "How do we get data back after someone destroys it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "A full copy every night",
+      "winsWhen": "Losing up to a day of changes is acceptable.",
+      "costs": "Everything that changed since the last copy, up to a day’s work.",
+      "givenAwayBy": [
+        "full copy",
+        "nightly copy",
+        "nightly backup",
+        "daily backup",
+        "every night",
+        "each night"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A full copy plus the log of changes, to go back to any moment",
+      "winsWhen": "Losing hours of work is too much, or you must get back to just before a bad command or release.",
+      "costs": "The log of changes must be kept and looked after. And going back also undoes the good changes made since.",
+      "givenAwayBy": [
+        "log of changes",
+        "change log",
+        "any moment",
+        "point in time",
+        "point-in-time recovery",
+        "PITR",
+        "write-ahead log",
+        "just before"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Either of them, plus a copy out of reach",
+      "winsWhen": "An attacker, or a mistake with a powerful account, could destroy the data and its backups together.",
+      "costs": "One more copy to pay for. It is slower to bring back, and it must be tested too.",
+      "givenAwayBy": [
+        "out of reach",
+        "offline",
+        "off-site",
+        "immutable",
+        "air-gapped",
+        "can’t be deleted",
+        "cannot be deleted"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What you can lose",
+      "values": {
+        "A": "Up to a day",
+        "B": "Usually minutes",
+        "C": "As with the one it is added to, or a little more"
+      }
+    },
+    {
+      "name": "A wrong command at 14:10",
+      "values": {
+        "A": "Back to last night",
+        "B": "Back to 14:09",
+        "C": "As with the one it is added to"
+      }
+    },
+    {
+      "name": "Somebody who can delete everything",
+      "values": {
+        "A": "Copies are gone too",
+        "B": "Copies and log are gone too",
+        "C": "One copy is left"
+      }
+    },
+    {
+      "name": "Time to bring it back",
+      "values": {
+        "A": "Copy the data back",
+        "B": "Copy it back, then replay the changes",
+        "C": "The longest, from the copy out of reach"
+      }
+    },
+    {
+      "name": "What it takes to run",
+      "values": {
+        "A": "A job and some space",
+        "B": "A log without a single gap",
+        "C": "A second place, with accounts of its own"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How much work may be lost: a day, an hour, a few minutes.",
+    "How long it may take until everything runs again.",
+    "Who can delete the backups, and with which account.",
+    "Who tries them out, and when that last worked."
+  ],
+  "whatFlips": [
+    "If a day of lost orders is too much, a nightly copy is no longer enough: keep the log of changes too.",
+    "If mistakes are often noticed only days later, the log has to be kept for that long.",
+    "If one account can delete everything, or criminals may get in, either of them needs a copy out of reach."
+  ],
+  "keepInMind": [
+    "A second live copy is not a backup. It repeats a wrong command within seconds.",
+    "Going back in time takes back everything since then, the good changes too.",
+    "A backup that nobody has ever brought back is only a hope. Give the test a date and a name."
+  ],
+  "lens": {
+    "questions": [
+      "When did somebody last bring the data back, and how long did it take?",
+      "How much work is lost if it happens one minute before the next copy?",
+      "Which single account can delete the data and the backups?",
+      "Who would notice if last night’s backup had failed?"
+    ],
+    "warningSigns": [
+      "“We have three copies”, and all three follow the live database.",
+      "The backup reports only success, or nothing at all.",
+      "The backups lie next to the data, under the same account.",
+      "The time to bring it back is a guess."
+    ],
+    "strongAnswer": "“We may lose five minutes, and we must be back within two hours. So we keep a nightly copy and every change since, for 14 days. Once a week a copy goes to an account that none of us can use alone. On 3 March we brought it all back in 95 minutes.”"
+  },
+  "sources": [
+    {
+      "source": "gitlab-2017",
+      "for": "The regular backups had been failing unnoticed, because nobody had the job of testing them"
+    },
+    {
+      "source": "postgres-continuous-archiving",
+      "for": "A full copy and the log of changes bring a database back to any moment, but only as a whole"
+    },
+    {
+      "source": "cisa-ransomware",
+      "for": "Keep backups offline and test them, because attackers look for backups to destroy"
+    },
+    {
+      "source": "aws-test-restores",
+      "for": "Bring data back regularly, to see if it works and if it is quick enough"
+    }
+  ],
+  "ddia": [2]
+}

@@ -1,0 +1,18 @@
+{
+  "id": "a-run-that-lasts-for-hours",
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "title": "A run that lasts for hours",
+  "text": "Long work gets interrupted: a machine restarts, a limit is reached, the model’s memory is full. Whoever goes on afterwards knows only what was written down. So work in small parts, and write down after each one what is finished and what comes next, in a place outside the conversation.\nSome steps must not happen twice, like a payment. Give each of them a name of its own and send the name along. Then the other side can see that it has done this one already. And before going on, check that what is marked as finished really is.",
+  "decisions": [73],
+  "sources": [
+    {
+      "source": "anthropic-long-running-agents",
+      "for": "Work in small parts, write down after each what is done, and check at the start what still works"
+    },
+    {
+      "source": "stripe-idempotent-requests",
+      "for": "A request sent again with the same key is not carried out a second time"
+    }
+  ]
+}

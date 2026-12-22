@@ -1,0 +1,36 @@
+{
+  "id": "ask-fast-and-safe",
+  "card": "note",
+  "note": "ask-before-drawing",
+  "domain": "clinics",
+  "text": "“Build us a booking system,” says a group of four clinics. “It must be fast and safe.” Ten minutes of the meeting are left.",
+  "choices": [
+    {
+      "id": "ask-numbers",
+      "text": "The wishes need numbers: how many seconds may it take, and what may never get lost?"
+    },
+    {
+      "id": "start-drawing",
+      "text": "The drawing can begin now, for the clinics have said what matters most to them: speed and safety"
+    },
+    {
+      "id": "choose-database",
+      "text": "The next thing to settle is which database can be both"
+    }
+  ],
+  "key": {
+    "answer": "ask-numbers",
+    "why": "Everybody wants fast and safe, so the two words rule nothing out. “A booking within two seconds, and no booking ever lost” does: now you can say of a drawing if it is good enough.",
+    "runs": ["ask-numbers", "ask-numbers", "ask-numbers"],
+    "sources": [
+      {
+        "source": "sre-service-levels",
+        "for": "Start from what users care about, not from what is easy to measure"
+      },
+      {
+        "source": "azure-reliability-principles",
+        "for": "Agree on the important flows, the targets and the expected load, and let the design follow from them"
+      }
+    ]
+  }
+}
