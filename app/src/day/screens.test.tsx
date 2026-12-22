@@ -8,7 +8,9 @@ import { found } from '../cards/library.ts';
 import { fixtureContent } from '../content/fixture.ts';
 import { readSaved } from '../progress/database.ts';
 import { ProgressStore } from '../progress/store.ts';
-import { emptyHistory, recordEpisode, recordSession } from '../schedule/history.ts';
+import { deckOf } from '../schedule/deck.ts';
+import { emptyHistory, recordAnswer, recordEpisode, recordSession } from '../schedule/history.ts';
+import { dayOf } from './day.ts';
 import { DayRun } from './DayRun.tsx';
 import type { Sessions } from './sessions.ts';
 import { Today } from './Today.tsx';
@@ -48,8 +50,10 @@ beforeEach(() => {
   Element.prototype.scrollIntoView = () => undefined;
   vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 11, 1, 9) });
 });
-afterEach(() => {
+afterEach(async () => {
   cleanup();
+  // All saved, or it would land in the next test's database.
+  await store.record(emptyHistory());
   store.close();
   vi.useRealTimers();
   vi.restoreAllMocks();
@@ -61,11 +65,36 @@ afterEach(() => {
 const page = () => document.body.textContent;
 const title = () => screen.getByRole('heading', { level: 1 }).textContent;
 const press = (key: string) => fireEvent.keyDown(document.activeElement ?? document.body, { key });
+const heading = () => document.querySelector('.card h2')?.textContent;
 const hasFeedback = () => document.querySelector('.feedback') !== null;
 const start = async (name: 'Start' | 'Go on' = 'Start') => {
   fireEvent.click(await screen.findByRole('button', { name }));
   await screen.findByRole('progressbar');
 };
+
+/** The tab that was left open is looked at again. */
+async function nextMorning(day: number) {
+  vi.setSystemTime(new Date(2026, 11, day, 9));
+  await waitFor(() => {
+    fireEvent(window, new Event('focus'));
+    expect(screen.getByRole('button', { name: 'Start' })).toBeTruthy();
+  });
+}
+/** A log in which only these episodes are done, today. */
+async function seed(...episodes: string[]) {
+  const log = new ProgressStore();
+  await log.load();
+  await log.record(
+    episodes.reduce((all, id) => recordEpisode(all, id, new Date()), emptyHistory()),
+  );
+  log.close();
+}
+/** The card on the screen, answered right. */
+function plannedNow() {
+  const { next } = dayOf(content, deckOf(content), store.state.history, new Date());
+  if (!next || !('card' in next)) throw new Error('no card is next');
+  return { ...next.card, result: 'right', confidence: 'high' } as const;
+}
 
 /** Gives any whole answer to what is asked, by the keyboard, and does not go on yet. */
 function answerIt() {
@@ -122,12 +151,7 @@ describe('a day', () => {
   it('is done from start to finish by keys, and again on the next days', async () => {
     await open();
     for (const day of [1, 2, 3, 4]) {
-      vi.setSystemTime(new Date(2026, 11, day, 9));
-      // The tab that was left open is looked at again.
-      await waitFor(() => {
-        fireEvent(window, new Event('focus'));
-        expect(screen.getByRole('button', { name: 'Start' })).toBeTruthy();
-      });
+      await nextMorning(day);
       await start();
       await doTheRest();
       expect(page()).toContain('That’s it for today');
@@ -138,16 +162,106 @@ describe('a day', () => {
   });
 
   it('keeps every answer at once, before Next', async () => {
-    store = new ProgressStore();
-    await store.load();
-    await store.record(recordEpisode(emptyHistory(), 'fixture-lunch', new Date()));
-    store.close();
+    await seed('fixture-lunch');
     await open('#/day');
     answerIt();
     await waitFor(async () => {
       expect((await readSaved()).lists.answers).toHaveLength(1);
     });
     expect(hasFeedback()).toBe(true);
+  });
+
+  it('shows the answer to a card again after a reload, until Next', async () => {
+    await seed('fixture-lunch');
+    await open('#/day');
+    const bar = () => document.querySelector('.bar')?.textContent;
+    const [asked, before] = [heading(), bar()];
+    answerIt();
+    const answer = document.querySelector('.feedback')?.textContent;
+    await reload();
+    expect(document.querySelector('.feedback')?.textContent).toBe(answer);
+    expect([heading(), bar()]).toEqual([asked, before]);
+    expect(store.state.history.answers).toHaveLength(1);
+    press('Enter');
+    expect(hasFeedback()).toBe(false);
+    await reload();
+    expect(hasFeedback()).toBe(false);
+    expect(store.state.history.answers).toHaveLength(1);
+  });
+
+  it('shows a kept answer on its own day only, and only while the log has it', async () => {
+    // With no episode left, the same card would be the first one on the next day too.
+    await seed(...content.episodes.map(({ id }) => id));
+    await open('#/day');
+    answerIt();
+    const kept = localStorage.getItem('tradeoff-card') ?? '';
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await reload();
+    expect(hasFeedback()).toBe(false);
+    vi.setSystemTime(new Date(2026, 11, 1, 10));
+    localStorage.setItem('tradeoff-card', kept.replace(/"at":"[^"]+"/, '"at":"another"'));
+    await reload();
+    expect(hasFeedback()).toBe(false);
+  });
+
+  it('records a card or an episode that another tab has ended meanwhile only once', async () => {
+    await seed('fixture-lunch');
+    await open('#/day');
+    const scenario = plannedNow();
+    await store.record(recordAnswer(emptyHistory(), scenario, new Date()));
+    answerIt();
+    expect(hasFeedback()).toBe(true);
+    expect(store.state.history.answers).toHaveLength(1);
+
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    cleanup();
+    store.close();
+    await open('#/day');
+    while (!document.querySelector('.bar')?.textContent.startsWith('Episode')) {
+      answerIt();
+      press('Enter');
+    }
+    await store.record(recordEpisode(emptyHistory(), 'fixture-weak-point', new Date()));
+    for (let i = 0; i < 3; i += 1) {
+      answerIt();
+      press('Enter');
+    }
+    expect(store.state.history.episodes).toHaveLength(2);
+  });
+
+  it('that is over leads from its address to Today, where Start works the next morning', async () => {
+    await open();
+    await start();
+    await doTheRest();
+    // All saved, before the page is closed.
+    await store.record(emptyHistory());
+    cleanup();
+    store.close();
+    await open('#/day');
+    await waitFor(() => {
+      expect(location.hash).toBe('#/today');
+      expect(page()).toContain('That’s it for today');
+    });
+    await nextMorning(2);
+    await start();
+    expect(screen.getByRole('progressbar')).toBeTruthy();
+  });
+
+  it('that is over is not where Back leads', async () => {
+    await open();
+    await start();
+    const screens = history.length;
+    await doTheRest();
+    expect(location.hash).toBe('#/today');
+    expect(history.length).toBe(screens);
+  });
+
+  it('says at its end what was done, and no time that is not the learner’s', async () => {
+    await open();
+    await start();
+    await doTheRest();
+    expect(page()).toContain('You did:');
+    expect(page()).not.toMatch(/minute/);
   });
 
   it('goes on after a reload where the learner was', async () => {
@@ -170,10 +284,11 @@ describe('a day', () => {
     await open();
     await start();
     const bar = () => screen.getByRole<HTMLProgressElement>('progressbar');
-    expect([bar().value, bar().max]).toEqual([0, 3]);
+    // In seconds, as the time next to it: the episode is 360 of them, the two new cards 30.
+    expect([bar().value, bar().max]).toEqual([0, 390]);
     answerIt();
     press('Enter');
-    expect(bar().value).toBeCloseTo(0.25);
+    expect([bar().value, bar().max]).toEqual([90, 390]);
     expect(page()).toContain('about 5 minutes left');
   });
 

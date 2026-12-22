@@ -1,4 +1,4 @@
-// A number as people type it: "1 200", "1,200", "1.2k", "3 million", "2e6".
+// A number as people type it: "1 200", "1,200", "1.2k", "3 million", "2e6", "€5k".
 const MANY: Readonly<Record<string, number>> = {
   k: 1e3,
   thousand: 1e3,
@@ -28,20 +28,44 @@ function plain(digits: string): string | undefined {
   return /^\d+,\d+$/.test(text) ? text.replace(',', '.') : undefined;
 }
 
-/** Undefined for what is no number of 0 or more. The unit may stand after it. */
+/** The signs that stand for a unit. */
+const SIGNS: Readonly<Record<string, RegExp>> = {
+  '€': /€|\beuros?\b/i,
+  $: /\$|\bdollars?\b/i,
+  '£': /£|\bpounds?\b/i,
+  '%': /%|\bper ?cent\b/i,
+};
+const isSignOf = (sign: string, unit: string) => sign === '' || SIGNS[sign]?.test(unit) === true;
+
+const ABOUT = '(?:about |around |ca\\.? |~ ?|≈ ?)?';
+const DIGITS = "(\\d[\\d\\s.,'’]*?|\\.\\d+)";
+const NUMBER = new RegExp(`^${ABOUT}([€$£]?)\\s*${DIGITS}(e\\d{1,2})?\\s*([a-z]*)\\s*([€$£%]?)$`);
+const WITH_ENDING = new RegExp(`^${ABOUT}([€$£]?)\\s*${DIGITS}\\s*([^\\d\\s.,'’]\\D*)?$`);
+
+/** Undefined for what is no number of 0 or more. Its own unit may stand at it, in words or as a sign. */
 export function numberFrom(typed: string, unit = ''): number | undefined {
   const text = typed.trim().toLowerCase();
   const end = unit.toLowerCase();
   const bare = end !== '' && text.endsWith(end) ? text.slice(0, -end.length).trim() : text;
-  const [, digits = '', power = '', word = ''] =
-    /^(?:about |around |ca\.? |~ ?|≈ ?)?(\d[\d\s.,'’]*?|\.\d+)(e\d{1,2})?\s*([a-z]*)$/.exec(bare) ??
-    [];
+  const [, before = '', digits = '', power = '', word = '', after = ''] = NUMBER.exec(bare) ?? [];
+  if (!isSignOf(before, unit) || !isSignOf(after, unit)) return undefined;
   const number = plain(digits);
   const times = word === '' ? 1 : Object.hasOwn(MANY, word) ? MANY[word] : undefined;
   if (number === undefined || times === undefined) return undefined;
   // By its text, so that 1.1 million is 1,100,000 to the last digit.
   const zeros = Math.log10(times) + Number(power.slice(1) || 0);
   return Number(`${number}e${zeros}`);
+}
+
+/** A number with something at it that is not its unit: "1800 ms", where seconds are asked for. */
+export function hasOtherUnit(typed: string, unit: string): boolean {
+  if (numberFrom(typed, unit) !== undefined) return false;
+  const [match, sign = '', digits = '', ending = ''] =
+    WITH_ENDING.exec(typed.trim().toLowerCase()) ?? [];
+  if (match === undefined || plain(digits) === undefined) return false;
+  if (!isSignOf(sign, unit)) return true;
+  // Somebody may be in the middle of typing "million".
+  return ending !== '' && !Object.keys(MANY).some((word) => word.startsWith(ending));
 }
 
 const FORMAT = new Intl.NumberFormat('en-GB', { maximumSignificantDigits: 15 });

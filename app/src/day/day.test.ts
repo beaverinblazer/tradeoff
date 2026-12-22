@@ -69,6 +69,20 @@ describe('what the day holds', () => {
     expect(after.next?.part).toBe('new');
   });
 
+  it('names a review that comes back after a wrong answer, and no other', () => {
+    const next = (result: 'right' | 'wrong') => {
+      let history = begun();
+      for (const scenario of ['fixture-fork', 'fixture-shift']) {
+        history = recordAnswer(history, answer({ scenario }), at(2));
+      }
+      expect(day(history, at(5)).next).toMatchObject({ part: 'reviews', isAgain: false });
+      history = recordAnswer(history, answer({ scenario: 'fixture-price', result }), at(5));
+      return day(history, at(5)).next;
+    };
+    expect(next('wrong')).toMatchObject({ part: 'reviews', isAgain: true });
+    expect(next('right')).not.toMatchObject({ isAgain: true });
+  });
+
   it('counts what is done today in its own part: a messy case as one, a Defend and a test in none', () => {
     let history = begun();
     for (const one of [

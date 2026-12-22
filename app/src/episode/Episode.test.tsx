@@ -98,6 +98,53 @@ describe('the exercise', () => {
     expect(document.activeElement?.closest('.feedback')).not.toBeNull();
   });
 
+  it('a flaw is asked before the diagram it is answered on, a fork after the diagram', () => {
+    const isAsked = (heading: string) => {
+      const question = screen.getByRole('heading', { name: heading });
+      const drawing = found(document.querySelector('.diagram') ?? undefined, 'diagram');
+      return question.compareDocumentPosition(drawing) & Node.DOCUMENT_POSITION_FOLLOWING
+        ? 'before'
+        : 'after';
+    };
+    show(episode('weak-point'));
+    expect(isAsked('FIXTURE: which part makes the promise impossible?')).toBe('before');
+    cleanup();
+    show(episode('lunch'));
+    expect(isAsked('FIXTURE: what would you change first?')).toBe('after');
+  });
+
+  it('Enter on the part that is chosen gives the answer, on another part it does not', () => {
+    show(episode('weak-point'));
+    part('App').focus();
+    press('Enter');
+    expect(document.querySelector('.feedback')).toBeNull();
+    click(part('App'));
+    part('Payment provider').focus();
+    press('Enter');
+    expect(document.querySelector('.feedback')).toBeNull();
+    part('App').focus();
+    press('Enter');
+    expect(document.querySelector('.feedback')).not.toBeNull();
+  });
+
+  it('the diagram can’t be answered on after the answer', () => {
+    show(episode('weak-point'));
+    expect(document.querySelectorAll('.diagram button').length).toBeGreaterThan(3);
+    click(part('App'));
+    click(button(/Answer/));
+    expect(document.querySelector('.diagram')).not.toBeNull();
+    expect(document.querySelector('.diagram button')).toBeNull();
+  });
+
+  it('a number with another unit is not read, and the learner is told why', () => {
+    show(episode('short'));
+    fireEvent.input(screen.getByRole('textbox'), { target: { value: '1800 ms' } });
+    press('Enter');
+    expect(document.querySelector('.feedback')).toBeNull();
+    expect(page()).toContain('First give only the number, in seconds.');
+    expect(page()).toContain('Leave out what is not the number.');
+  });
+
   it('an outage shows its real report only after the answer', () => {
     const { container } = show(episode('outage'));
     expect(container.innerHTML).not.toMatch(/example\.com\/outage|report of an outage/);

@@ -1,4 +1,5 @@
 import { cleanup, render, screen, waitFor } from '@testing-library/preact';
+import { render as draw } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
 import { ProgressStore } from './progress/store';
@@ -18,6 +19,17 @@ describe('app shell', () => {
     render(<App store={store} content={none} />);
     expect(screen.getByRole('link', { name: 'Tradeoff' })).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Today');
+  });
+
+  it('follows a screen that leads on before the shell listens', async () => {
+    history.replaceState(null, '', '#/backup');
+    // Drawn without waiting for the shell's effects; then the address changes, with no event left.
+    draw(<App store={store} content={none} />, document.body);
+    history.replaceState(null, '', '#/today');
+    await waitFor(() => {
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Today');
+    });
+    draw(null, document.body);
   });
 
   it('follows the hash to another screen, from its top, and the focus goes with it', async () => {

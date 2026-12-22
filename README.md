@@ -70,7 +70,8 @@ functions; `place.ts` keeps where the learner is in it, in local storage, apart 
 
 `app/src/day/` is Today (`#/today`) and the running day (`#/day`). `day.ts` says, as a pure function,
 what the day holds, how far it is and what comes next; it is worked out again from the log after each
-answer, so nothing about the day itself is saved. `sessions.ts` is where the AI sessions plug in:
+answer, so nothing about the day itself is saved. `answered.ts` keeps the card whose answer is still on
+the screen, in local storage, for a reload. `sessions.ts` is where the AI sessions plug in:
 which one is due, and its screen. With `./tradeoff dev` running,
 <http://localhost:5173/preview/day.html> is the app on the made-up course, with buttons for the next
 day, a month later and a fresh start.

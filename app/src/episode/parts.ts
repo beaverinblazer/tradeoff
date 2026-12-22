@@ -130,10 +130,11 @@ export function marksOf(exercise: Exercise, { picks }: Given, isAnswered: boolea
   const { key } = exercise;
   const [mine, best] = [partOf(pick), partOf(key.answer)];
   const isWrong = pick !== key.answer && !key.accepted.some(({ answer }) => answer === pick);
-  // Another answer about the best one's part: that part is neither right nor wrong by itself.
+  // Another answer about the best one's part: that part is neither right nor wrong by itself, and
+  // the learner's mark takes the place of the best one's.
   const isShared = pick !== key.answer && mine === best;
   return {
-    ...(isAnswered && best !== undefined && !isShared ? { [best]: 'right' } : {}),
+    ...(isAnswered && best !== undefined ? { [best]: 'right' } : {}),
     ...(mine !== undefined && !(isAnswered && pick === key.answer)
       ? { [mine]: isAnswered && isWrong && !isShared ? 'wrong' : 'selected' }
       : {}),

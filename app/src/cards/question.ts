@@ -3,7 +3,7 @@ import type { CardKind, Direction, Scenario } from '@tradeoff/content/schema';
 import type { Confidence } from '../schedule/history.ts';
 import type { Given } from './grade.ts';
 import { type Library, decisionOf, domainName, optionOf } from './library.ts';
-import { numberFrom } from './number.ts';
+import { hasOtherUnit, numberFrom } from './number.ts';
 import { shuffled } from './shuffle.ts';
 
 export interface Item {
@@ -132,10 +132,13 @@ export function questionOf(scenario: Scenario, library: Library): Question {
 
 /** What still has to be given before the confidence tap, in words. */
 export function missingFrom(question: Question, given: Given): string | undefined {
-  const left = question.asksNumber ? 0 : question.picks - given.picks.length;
+  const { asksNumber } = question;
+  if (asksNumber && hasOtherUnit(given.number ?? '', asksNumber.unit)) {
+    return `First give only the number, in ${asksNumber.unit}.`;
+  }
+  const left = asksNumber ? 0 : question.picks - given.picks.length;
   const missing = [
-    ...(question.asksNumber &&
-    numberFrom(given.number ?? '', question.asksNumber.unit) === undefined
+    ...(asksNumber && numberFrom(given.number ?? '', asksNumber.unit) === undefined
       ? ['a number, such as 1,200 or 3 million']
       : []),
     ...(left > 0

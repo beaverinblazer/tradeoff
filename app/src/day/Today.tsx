@@ -96,13 +96,13 @@ const doneIn = ({ id, title, done }: DayPart): string => {
 
 /** Nothing is left: calm, and no word about other days. */
 function Over({ day }: { day: Day }) {
-  const { done, secondsDone } = totals(day);
+  const { done } = totals(day);
   return (
     <section>
       <h2>{done === 0 ? 'Nothing is due today' : 'That’s it for today'}</h2>
       {done > 0 && (
         <>
-          <p>You did, in {aboutMinutes(secondsDone)}:</p>
+          <p>You did:</p>
           <ul>
             {day.parts.map((part) => (
               <li key={part.title}>{doneIn(part)}</li>

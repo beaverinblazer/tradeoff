@@ -1,18 +1,21 @@
 // The day itself, one thing after the other. What is on the screen changes only with Next: an
 // answer is in the log at once, but the learner still reads what it was worth.
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { Card } from '../cards/Card.tsx';
+import type { Given } from '../cards/grade.ts';
 import { found } from '../cards/library.ts';
+import { questionOf } from '../cards/question.ts';
 import type { Content } from '../content/content.ts';
 import { Episode } from '../episode/Episode.tsx';
-import { episodeName } from '../episode/parts.ts';
+import { episodeName, stillFits } from '../episode/parts.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
+import { answered } from './answered.ts';
 import { type Day, type Step, aboutMinutes, totals } from './day.ts';
 import { type Sessions, noSessions } from './sessions.ts';
-import { type DayProps, NotReady, Today } from './Today.tsx';
-import { useDayNow } from './useDay.ts';
+import { type DayProps, NotReady } from './Today.tsx';
+import { type DayNow, useDayNow } from './useDay.ts';
 import './day.css';
 
 /** Planned only once the log is here: before that, everything would look new. */
@@ -26,13 +29,52 @@ const toToday = () => {
   location.replace('#/today');
 };
 
+interface At {
+  day: Day;
+  /** Of the things done here, so that each gets a screen of its own. */
+  count: number;
+  /** What the learner gave to the card they are at, if they have. */
+  before?: Given;
+}
+
+/** What comes next; or the card answered last, if they left while its answer was on the screen. */
+function start(content: Content, store: ProgressStore, dayNow: DayNow): At {
+  const { history } = store.state;
+  const last = answered.read();
+  const isLast = (one: { at: string; scenario: string }) =>
+    one.at === last?.at && one.scenario === last.scenario;
+  const entry = history.answers.find(isLast);
+  if (last && entry) {
+    // The day as it was when that card was asked.
+    const day = dayNow({ ...history, answers: history.answers.filter((one) => !isLast(one)) });
+    const scenario = content.scenarios.find(({ id }) => id === last.scenario);
+    if (
+      scenario &&
+      entry.day === day.day &&
+      day.next &&
+      'card' in day.next &&
+      day.next.card.scenario === scenario.id &&
+      stillFits(questionOf(scenario, content), last.given, [])
+    ) {
+      return { day, count: 0, before: last.given };
+    }
+  }
+  return { day: dayNow(), count: 0 };
+}
+
 function Run({ content, store, sessions }: Required<DayProps>) {
   const dayNow = useDayNow(content, store, sessions);
-  const [{ day, count }, setAt] = useState(() => ({ day: dayNow(), count: 0 }));
+  const [{ day, count, before }, setAt] = useState(() => start(content, store, dayNow));
   /** How much of an episode is done: it is one thing to do, but a long one. */
   const [share, setShare] = useState(0);
 
+  const isOver = !day.next;
+  useLayoutEffect(() => {
+    if (isOver) toToday();
+  }, [isOver]);
+
   const onNext = () => {
+    answered.forget();
     const next = dayNow();
     // Past midnight another day would begin: that is for the learner to start.
     if (!next.next || next.day !== day.day) toToday();
@@ -42,13 +84,15 @@ function Run({ content, store, sessions }: Required<DayProps>) {
     }
   };
 
-  if (!day.next) return <Today content={content} store={store} sessions={sessions} />;
+  if (!day.next) return null;
   return (
     <div class="day">
       <Bar day={day} step={day.next} share={share} />
       <StepScreen
         key={count}
         step={day.next}
+        day={day.day}
+        before={before}
         content={content}
         store={store}
         Session={sessions.Screen}
@@ -61,7 +105,7 @@ function Run({ content, store, sessions }: Required<DayProps>) {
 
 /** Where the learner is in the day. */
 function Bar({ day, step, share }: { day: Day; step: Step; share: number }) {
-  const { done, left, secondsLeft } = totals(day);
+  const { secondsDone, secondsLeft } = totals(day);
   const part = day.parts.find((one) => one.id === step.part && one.left > 0);
   const name = { reviews: 'Reviews', messy: 'Messy case', new: 'New decisions' };
   const title =
@@ -71,20 +115,30 @@ function Bar({ day, step, share }: { day: Day; step: Step; share: number }) {
         ? 'AI session'
         : name[step.part];
   const count = part ? part.done + part.left : 0;
+  // In time, as the text says it: an episode is one thing, and most of the day.
+  const secondsShared = share * (part?.secondsLeft ?? 0);
   return (
     <header class="bar">
       <h1>
         {title}
         {part && count > 1 && ` ${part.done + 1} of ${count}`}
+        {'card' in step && step.isAgain && ', once more'}
       </h1>
-      <p>{aboutMinutes(secondsLeft - share * (part?.secondsLeft ?? 0))} left</p>
-      <progress aria-label="Today so far" value={done + share} max={done + left} />
+      <p>{aboutMinutes(secondsLeft - secondsShared)} left</p>
+      <progress
+        aria-label="Today so far"
+        value={secondsDone + secondsShared}
+        max={secondsDone + secondsLeft}
+      />
     </header>
   );
 }
 
 interface StepProps {
   step: Step;
+  /** The day it was planned for. */
+  day: Day['day'];
+  before: Given | undefined;
   content: Content;
   store: ProgressStore;
   Session: Sessions['Screen'];
@@ -92,7 +146,8 @@ interface StepProps {
   onShare: (share: number) => void;
 }
 
-function StepScreen({ step, content, store, Session, onNext, onShare }: StepProps) {
+function StepScreen(props: StepProps) {
+  const { step, day, before, content, store, Session, onNext, onShare } = props;
   switch (step.part) {
     case 'session':
       return <Session session={step.session} content={content} store={store} onNext={onNext} />;
@@ -122,8 +177,18 @@ function StepScreen({ step, content, store, Session, onNext, onShare }: StepProp
         <Card
           scenario={scenario}
           library={content}
-          onAnswer={(answer) => {
-            void store.record(recordAnswer(emptyHistory(), { ...card, ...answer }, new Date()));
+          before={before}
+          onAnswer={(answer, given) => {
+            // Another tab may have answered it meanwhile; no scenario comes twice in a day.
+            const isDone = store.state.history.answers.some(
+              (one) => one.scenario === card.scenario && one.day >= day,
+            );
+            if (isDone) return;
+            const entry = recordAnswer(emptyHistory(), { ...card, ...answer }, new Date());
+            void store.record(entry);
+            for (const { at } of entry.answers) {
+              answered.write({ scenario: card.scenario, at, given });
+            }
           }}
           onNext={onNext}
         />

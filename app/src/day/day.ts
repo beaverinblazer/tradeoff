@@ -13,7 +13,12 @@ import { EPISODE_SECONDS, SECONDS } from '../schedule/rules.ts';
 
 /** One thing to do. */
 export type Step =
-  | { part: 'reviews' | 'messy' | 'new'; card: PlannedCard }
+  | {
+      part: 'reviews' | 'messy' | 'new';
+      card: PlannedCard;
+      /** A review that comes back, because its last answer today was wrong. */
+      isAgain: boolean;
+    }
   | { part: 'session'; session: Session }
   | { part: 'episode'; episode: Episode };
 
@@ -118,7 +123,13 @@ export function dayOf(
   ].filter((part) => part.done + part.left > 0);
 
   const step = (part: 'reviews' | 'messy' | 'new', card: PlannedCard | undefined) =>
-    card && { part, card };
+    card && {
+      part,
+      card,
+      isAgain:
+        part === 'reviews' &&
+        answers.findLast(({ topic }) => topic === card.topic)?.result === 'wrong',
+    };
   return {
     day,
     parts,

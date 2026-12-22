@@ -175,17 +175,20 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 **How a day runs** (`app/src/day/`):
 
 - **Today** lists the parts of the day with their times, and one button starts it or goes on. The cards an episode will open are counted before it is done, so the time doesn't jump.
-- **After each answer** the day is worked out again from the log, so leaving, reloading or answering in another tab changes nothing. An answer is saved before Next.
+- **After each answer** the day is worked out again from the log, so leaving, reloading or answering in another tab changes nothing. An answer is saved before Next, and a card answered in two tabs counts once, with its first answer.
+- **After a reload** the card answered last is there again with what its answer was worth, until Next. That is kept in this browser only.
+- **How far it is** is told in time, in the bar as in the words next to it: an episode is one thing to do, but most of the day. A review that comes back after a wrong answer says “once more”.
 - **An AI session that is due** stands in the episode's place, and once it is done the day has no episode. A mock review is extra: the episode still comes. When an episode was already done that day, the session waits for the next one.
-- **A day that crosses midnight** ends on Today after the card or episode at hand; the new day starts with the button.
-- **At the end** Today says what was done and in about how long, and nothing about days that were missed.
+- **A day that crosses midnight** ends on Today after the card or episode at hand; the new day starts with the button. An episode finished after midnight is the new day's episode.
+- **At the end** Today says what was done, and nothing about how long it took or about days that were missed.
 
 **How an episode runs** (`app/src/episode/`):
 
 - **One part at a time:** the story with its diagram and exercise, each ladder step, the notes. Each step says “The review asks: and what if…?” and shows the steps before it with their best options.
 - **No confidence tap,** and the answers don't go into the log: an exercise and a ladder step teach, and only cards move the schedule. The log gets the finished episode, once.
 - **Partial credit** is as on a card. Where experts split on a ladder step, any other option is partly right. An estimate is right within its range, or wrong, with “too high” or “too low”.
-- **On the diagram** a tap chooses the answer about that part. Where two answers are about the same part, the tap chooses neither and leads to them in the list.
+- **A number** can have its own unit at it, in words or as €, $, £ or %. With any other unit it is not read, and the learner is told to give only the number: 1,800 ms must not become 1,800 seconds.
+- **On the diagram** a tap chooses the answer about that part, and Enter on the chosen part gives it. A flaw's question stands over the diagram, for that is where it is answered. Where two answers are about the same part, the tap chooses neither and leads to them in the list.
 - **Coming back** goes on at the same part with the answers so far, in the same browser; an export doesn't have them. If the episode has changed since, it starts anew.
 
 What is saved is a log of what the learner did, with the learner's own calendar day; when each topic is due is worked out from it. An entry dated more than a day ahead comes from a wrong clock, and is left out until that day.

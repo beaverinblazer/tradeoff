@@ -3,7 +3,7 @@ import type { ComponentChildren } from 'preact';
 import { useId } from 'preact/hooks';
 import type { Confidence } from '../schedule/history.ts';
 import type { Given } from './grade.ts';
-import { inUnit, numberFrom } from './number.ts';
+import { hasOtherUnit, inUnit, numberFrom } from './number.ts';
 import { CONFIDENCE, type Item, LETTERS, type Question } from './question.ts';
 
 interface ChoicesProps {
@@ -142,9 +142,11 @@ function NumberField({ label, unit, typed, onType }: NumberFieldProps) {
         }}
       />
       <p class="hint" id={`${id}-read`}>
-        {number === undefined
-          ? 'As you like to write it: 1,200 or 80k or 3 million.'
-          : `Read as ${inUnit(number, unit)}.`}
+        {number !== undefined
+          ? `Read as ${inUnit(number, unit)}.`
+          : hasOtherUnit(typed, unit)
+            ? `Leave out what is not the number. It is read in ${unit}.`
+            : 'As you like to write it: 1,200 or 80k or 3 million.'}
       </p>
     </div>
   );

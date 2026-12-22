@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { inUnit, numberFrom } from './number.ts';
+import { hasOtherUnit, inUnit, numberFrom } from './number.ts';
 
 describe('a number as people type it', () => {
   it.each([
@@ -49,6 +49,37 @@ describe('a number as people type it', () => {
     expect(numberFrom('80k requests a second', 'requests a second')).toBe(80_000);
     expect(numberFrom('1.8 minutes', 'seconds')).toBeUndefined();
   });
+
+  it.each([
+    ['€230,000', 'euros', 230_000],
+    ['about €230k', 'euros a year', 230_000],
+    ['5k €', 'euros', 5000],
+    ['$5k', 'dollars', 5000],
+    ['12%', 'percent', 12],
+    ['12 %', 'per cent', 12],
+  ])('%j may have its sign, in %s', (typed, unit, number) => {
+    expect(numberFrom(typed, unit)).toBe(number);
+    expect(hasOtherUnit(typed, unit)).toBe(false);
+  });
+
+  it.each([
+    ['1800 ms', 'seconds'],
+    ['1.8 s', 'seconds'],
+    ['80k/s', 'requests a second'],
+    ['$5k', 'euros'],
+    ['12%', 'orders'],
+    ['5 apples', 'orders'],
+  ])('%j is not read in %s, and it is known why', (typed, unit) => {
+    expect(numberFrom(typed, unit)).toBeUndefined();
+    expect(hasOtherUnit(typed, unit)).toBe(true);
+  });
+
+  it.each(['', 'many', '10 to 20', '-5', '1,20,000', '3 mil', '3 million', '80k', '1.8 seconds'])(
+    '%j has no other unit at it',
+    (typed) => {
+      expect(hasOtherUnit(typed, 'seconds')).toBe(false);
+    },
+  );
 
   it('is shown with its unit, so that the learner sees how it was read', () => {
     expect(inUnit(1_800_000, 'orders')).toBe('1,800,000 orders');

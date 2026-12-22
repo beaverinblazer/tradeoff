@@ -39,6 +39,8 @@ function useRoute(onChange: () => void): Route {
       onChange();
     };
     addEventListener('hashchange', follow);
+    // A screen may have led on before anybody listened.
+    setRoute(routeFromHash(location.hash));
     return () => {
       removeEventListener('hashchange', follow);
     };

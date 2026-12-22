@@ -29,7 +29,9 @@ interface CommonProps {
   /** An answer given before, shown again with what came after it. */
   before?: Given | undefined;
   /** What stands over the question. Its first h2, with a tabIndex, then takes the focus at the start. */
-  intro?: (answering: Answering) => ComponentChildren;
+  intro?: ComponentChildren;
+  /** Stands over the question too, or under it where it is the only place to answer. */
+  drawing?: (answering: Answering) => ComponentChildren;
 }
 
 /** The answer is given with the confidence tap, or, where that would be kept nowhere, a button. */
@@ -41,7 +43,7 @@ export type AskedProps = CommonProps & AnswerProps;
 
 /** Give it a key of its own for each question: nothing of the last one may stay. */
 export function Asked(props: AskedProps) {
-  const { question, feedbackOf, onNext, before, intro } = props;
+  const { question, feedbackOf, onNext, before, intro, drawing } = props;
   const [given, setGiven] = useState<Given>(before ?? { picks: [] });
   const [isAnswered, setAnswered] = useState(before !== undefined);
   const feedback = isAnswered ? feedbackOf(given) : undefined;
@@ -77,8 +79,10 @@ export function Asked(props: AskedProps) {
     const { key, target } = event;
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (!(target instanceof Element)) return;
-    // On a link or a button, Enter is that one's own.
-    const isEnter = key === 'Enter' && !target.closest('a, button, summary');
+    // On a link or a button, Enter is that one's own; on the part that is already chosen, it answers.
+    const own = target.closest('a, button, summary');
+    const isChosen = own?.getAttribute('aria-pressed') === 'true' && missing === undefined;
+    const isEnter = key === 'Enter' && (!own || isChosen);
     if (isAnswered) {
       if (isEnter) onNext();
       return;
@@ -101,6 +105,8 @@ export function Asked(props: AskedProps) {
   const goTo = (choice: string) => {
     card.current?.querySelector<HTMLInputElement>(`input[value="${choice}"]`)?.focus();
   };
+  const isOnDrawing = question.items.length === 0 && !question.asksNumber;
+  const drawn = drawing?.({ given, isAnswered, onPick: pick, goTo });
   // Under an intro with a heading of its own, the question is one level down.
   const Heading = intro ? 'h3' : 'h2';
 
@@ -109,11 +115,13 @@ export function Asked(props: AskedProps) {
       <p class="about" ref={start}>
         {question.about}
       </p>
-      {intro?.({ given, isAnswered, onPick: pick, goTo })}
+      {intro}
+      {!isOnDrawing && drawn}
       <Heading id={id} class="asked" tabIndex={-1}>
         {question.heading}
       </Heading>
       <Scene sceneRef={scene} question={question} marks={feedback?.marks} />
+      {isOnDrawing && drawn}
       {!isAnswered && (
         <QuestionForm
           question={question}

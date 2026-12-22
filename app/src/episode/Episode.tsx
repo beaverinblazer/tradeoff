@@ -94,7 +94,13 @@ function OneEpisode({ episode, content, onDone, onShare }: EpisodeProps) {
           before={before}
           onAnswer={onAnswer}
           onNext={onNext}
-          intro={(answering) => <Story episode={episode} content={content} {...answering} />}
+          intro={
+            <>
+              <h2 tabIndex={-1}>{episode.title}</h2>
+              <p class="text">{episode.story}</p>
+            </>
+          }
+          drawing={(answering) => <Drawing episode={episode} content={content} {...answering} />}
         />
       );
     case 'step':
@@ -113,14 +119,16 @@ function OneEpisode({ episode, content, onDone, onShare }: EpisodeProps) {
   }
 }
 
-type StoryProps = Pick<EpisodeProps, 'episode' | 'content'> & Answering;
+type DrawingProps = Pick<EpisodeProps, 'episode' | 'content'> & Answering;
 
-function Story({ episode, content, given, isAnswered, onPick, goTo }: StoryProps) {
+/** The diagram at the episode's step, to answer on where the exercise is about its parts. */
+function Drawing({ episode, content, given, isAnswered, onPick, goTo }: DrawingProps) {
   const { exercise } = episode;
   const drawn = diagramOf(episode, content);
   /** A tapped part that more than one answer is about. */
   const [shared, setShared] = useState<string>();
-  const parts = drawn && !isAnswered ? tappable(episode, drawn.diagram) : [];
+  if (!drawn) return null;
+  const parts = isAnswered ? [] : tappable(episode, drawn.diagram);
 
   const choose = (part: string) => {
     const answers = answersAt(exercise, part);
@@ -135,7 +143,6 @@ function Story({ episode, content, given, isAnswered, onPick, goTo }: StoryProps
   };
 
   const hint = () => {
-    if (!drawn || parts.length === 0) return undefined;
     if (shared !== undefined) {
       const count = answersAt(exercise, shared).length;
       return `${count} answers are about “${partName(drawn.diagram, shared)}”. Choose one in the list.`;
@@ -149,16 +156,12 @@ function Story({ episode, content, given, isAnswered, onPick, goTo }: StoryProps
 
   return (
     <>
-      <h2 tabIndex={-1}>{episode.title}</h2>
-      <p class="text">{episode.story}</p>
-      {drawn && (
-        <Diagram
-          diagram={drawn.diagram}
-          step={drawn.step}
-          marks={marksOf(exercise, given, isAnswered)}
-          {...(isAnswered ? {} : { choices: parts, onChoose: choose })}
-        />
-      )}
+      <Diagram
+        diagram={drawn.diagram}
+        step={drawn.step}
+        marks={marksOf(exercise, given, isAnswered)}
+        {...(isAnswered ? {} : { choices: parts, onChoose: choose })}
+      />
       {parts.length > 0 && (
         <p class="hint" role="status">
           {hint()}
