@@ -3,6 +3,7 @@ import { type ContentFile, type Problem, type Rule, readContent } from './conten
 import { audience } from './rules/audience.ts';
 import { controls } from './rules/controls.ts';
 import { freshness } from './rules/freshness.ts';
+import { giveAway } from './rules/give-away.ts';
 import { practice } from './rules/practice.ts';
 import { references } from './rules/references.ts';
 import { sources } from './rules/sources.ts';
@@ -17,6 +18,7 @@ const RULES: readonly Rule[] = [
   freshness,
   audience,
   practice,
+  giveAway,
 ];
 
 /**
