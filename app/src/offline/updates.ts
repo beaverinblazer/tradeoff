@@ -32,6 +32,8 @@ const IS_BUSY: Record<Route, boolean> = {
   decisions: false,
   progress: false,
   backup: true,
+  privacy: false,
+  unknown: false,
 };
 
 /** Whether nothing is cut short by a new version between these two screens. */

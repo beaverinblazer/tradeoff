@@ -1,5 +1,5 @@
 import type { JSX } from 'preact';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { CourseGate } from './content/CourseGate';
 import type { Content } from './content/content';
 import { DayRun } from './day/DayRun';
@@ -9,9 +9,10 @@ import { Growth } from './growth/Growth';
 import { TestScreen } from './measuring/TestScreen';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
+import { Privacy } from './progress/Privacy';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
-import { detailFromHash, routeFromHash } from './routes';
+import { detailFromHash, routeFromHash, titleFromHash } from './routes';
 import { DefendScreen } from './sessions/DefendScreen';
 import { SessionScreen } from './sessions/SessionScreen';
 import { Sessions } from './sessions/Sessions';
@@ -66,6 +67,18 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
     </CourseGate>
   ),
   backup: Backup,
+  privacy: Privacy,
+  unknown: () => (
+    <>
+      <h1>No such page</h1>
+      <p>There is nothing at this address.</p>
+      <p>
+        <a class="button main" href="#/today">
+          Go to Today
+        </a>
+      </p>
+    </>
+  ),
 };
 
 /** The links beside the name. */
@@ -103,6 +116,11 @@ export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
     scrollTo(0, 0);
   });
   const hash = useHash(startAtTop);
+  const title = titleFromHash(hash);
+  // Before the focus moves to the new screen.
+  useLayoutEffect(() => {
+    document.title = title;
+  }, [title]);
   const route = routeFromHash(hash);
   const Screen = screens[route];
   return (
@@ -127,6 +145,11 @@ export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
         <Notices store={store} onBackup={route === 'backup'} />
         <Screen store={store} content={content} detail={detailFromHash(hash)} />
       </main>
+      <footer class="foot">
+        <a href="#/privacy" {...(route === 'privacy' ? { 'aria-current': 'page' } : {})}>
+          Privacy
+        </a>
+      </footer>
     </div>
   );
 }

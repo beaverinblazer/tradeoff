@@ -60,8 +60,6 @@ a:focus-visible {
   max-width: var(--measure);
   margin: 0 auto;
   padding: var(--space-4) var(--space-3);
-  /* An installed app reaches under the phone's home bar. */
-  padding-bottom: calc(var(--space-4) + env(safe-area-inset-bottom));
 }
 
 /* It takes the focus when the screen changes, which needs no ring. */
@@ -72,6 +70,22 @@ a:focus-visible {
 .screen h1 {
   margin: 0 0 var(--space-3);
   font-size: var(--text-title);
+}
+
+/* An installed app reaches under the phone's home bar. */
+.foot {
+  width: 100%;
+  max-width: var(--measure);
+  margin: 0 auto;
+  padding: 0 var(--space-3) env(safe-area-inset-bottom);
+  font-size: var(--text-small);
+}
+
+.foot a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--muted);
 }
 
 .empty {

@@ -36,6 +36,17 @@ it('the built app takes the place of the loading line, and keeps itself on the d
   expect(options?.hasUnsaved()).toBe(true);
 });
 
+it('an address beside the page becomes one that says there is nothing', async () => {
+  history.replaceState(null, '', '/foo');
+  await import('./main');
+  expect(location.pathname + location.hash).toBe('/#/unknown');
+  vi.resetModules();
+  history.replaceState(null, '', '/index.html#/progress');
+  await import('./main');
+  expect(location.pathname + location.hash).toBe('/index.html#/progress');
+  history.replaceState(null, '', '/');
+});
+
 it('the dev server has no worker, which would keep old code', async () => {
   vi.stubEnv('PROD', false);
   await import('./main');
