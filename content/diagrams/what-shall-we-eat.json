@@ -1,0 +1,357 @@
+{
+  "id": "what-shall-we-eat",
+  "title": "What shall we eat?",
+  "boxes": [
+    {
+      "id": "in-slovak",
+      "label": "In Slovak",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "in-hungarian",
+      "label": "In Hungarian",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "in-ukrainian",
+      "label": "In Ukrainian",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "search-box",
+      "label": "Search box",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1,
+      "until": 5
+    },
+    {
+      "id": "words",
+      "label": "Index of words",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "number",
+      "label": "“214”",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "wish",
+      "label": "“Something warm”",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "meanings",
+      "label": "Index of meanings",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 2,
+      "until": 5
+    },
+    {
+      "id": "customers",
+      "label": "Customers",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 3
+    },
+    {
+      "id": "start-page",
+      "label": "Start page",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 3
+    },
+    {
+      "id": "restaurants",
+      "label": "30,000 restaurants",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 3
+    },
+    {
+      "id": "words-too",
+      "label": "Index of words",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "waiting-orders",
+      "label": "Waiting orders",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "couriers",
+      "label": "80,000 couriers",
+      "kind": "client",
+      "column": 0,
+      "row": 3,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "map-service",
+      "label": "Map service",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "positions",
+      "label": "Positions",
+      "kind": "store",
+      "column": 2,
+      "row": 3,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "burger-chain",
+      "label": "Burger chain",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 5
+    },
+    {
+      "id": "others",
+      "label": "Other kitchens",
+      "kind": "client",
+      "column": 0,
+      "row": 3,
+      "from": 5
+    },
+    {
+      "id": "posts",
+      "label": "New dishes",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 5
+    },
+    {
+      "id": "lists",
+      "label": "Followers’ lists",
+      "kind": "store",
+      "column": 2,
+      "row": 3,
+      "from": 5
+    },
+    {
+      "id": "sorting",
+      "label": "Puts in order",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "taps",
+      "label": "Saved taps",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 6
+    }
+  ],
+  "arrows": [
+    {
+      "id": "in-slovak-asks",
+      "start": "in-slovak",
+      "end": "search-box",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "in-hungarian-asks",
+      "start": "in-hungarian",
+      "end": "search-box",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "in-ukrainian-asks",
+      "start": "in-ukrainian",
+      "end": "search-box",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "asks-words",
+      "start": "search-box",
+      "end": "words",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "number-asks",
+      "start": "number",
+      "end": "search-box",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "wish-asks",
+      "start": "wish",
+      "end": "search-box",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "asks-meanings",
+      "start": "search-box",
+      "end": "meanings",
+      "kind": "waits",
+      "from": 2,
+      "until": 5
+    },
+    {
+      "id": "customers-open",
+      "start": "customers",
+      "end": "start-page",
+      "label": "2,000/s",
+      "kind": "waits",
+      "from": 3
+    },
+    {
+      "id": "measures",
+      "start": "start-page",
+      "end": "restaurants",
+      "label": "all",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "nearby",
+      "start": "start-page",
+      "end": "restaurants",
+      "label": "nearby",
+      "kind": "waits",
+      "from": 4
+    },
+    {
+      "id": "customers-search",
+      "start": "customers",
+      "end": "search-box",
+      "kind": "waits",
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "asks-words-too",
+      "start": "search-box",
+      "end": "words-too",
+      "kind": "waits",
+      "from": 3,
+      "until": 5
+    },
+    {
+      "id": "orders-ask",
+      "start": "waiting-orders",
+      "end": "map-service",
+      "label": "near?",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "couriers-send",
+      "start": "couriers",
+      "end": "map-service",
+      "label": "1/s",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "saves-position",
+      "start": "map-service",
+      "end": "positions",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "chain-posts",
+      "start": "burger-chain",
+      "end": "posts",
+      "kind": "does-not-wait",
+      "from": 5
+    },
+    {
+      "id": "others-post",
+      "start": "others",
+      "end": "posts",
+      "kind": "does-not-wait",
+      "from": 5
+    },
+    {
+      "id": "writes-lists",
+      "start": "posts",
+      "end": "lists",
+      "label": "to each",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "by-distance",
+      "start": "start-page",
+      "end": "sorting",
+      "label": "distance",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "saves-taps",
+      "start": "start-page",
+      "end": "taps",
+      "kind": "does-not-wait",
+      "from": 6
+    }
+  ]
+}

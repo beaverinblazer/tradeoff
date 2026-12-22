@@ -1,0 +1,25 @@
+{
+  "id": "three-million-followers",
+  "unit": 11,
+  "place": 5,
+  "title": "Three million followers",
+  "story": "Customers can now follow a restaurant. If it posts a new dish, we write it into the list of each follower, so that the list is ready when they open it. That has gone well. The most popular kitchen so far has 6,000 followers, and nobody had to wait for its dumplings.\n\nThis morning a chain with burgers has joined us. It has brought three million people along, who all have its club card and follow it from today. We can write 50,000 entries a second into the lists. At noon the chain wants to post its first dish. It’s a burger.",
+  "diagram": {
+    "id": "what-shall-we-eat",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "If we write it into every follower’s list, how many seconds does it take until the last one has it?",
+    "unit": "seconds",
+    "key": {
+      "low": 55,
+      "high": 65,
+      "why": "Three million entries, 50,000 a second: 60 seconds. For the dumplings it was an eighth of a second. The last follower can bear to hear of a burger one minute later. But in this minute nothing else gets through, and everybody else’s dishes wait behind it. The chain wants to post several times a day, and the next chain has already called. And many of the three million won’t open their list today at all."
+    }
+  },
+  "ladder": {
+    "decision": 40,
+    "steps": [1, 2, 3, 4]
+  }
+}

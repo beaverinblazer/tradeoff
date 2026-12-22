@@ -1,0 +1,59 @@
+{
+  "id": "discover",
+  "number": 25,
+  "kind": "boss-fight",
+  "title": "Discover",
+  "version": 1,
+  "unit": 11,
+  "after": "why-am-i-at-the-bottom",
+  "decisions": [57, 40, 59],
+  "persona": "You are a lively senior engineer in a food delivery company, and you have designed its new page, “Discover”. You have shown it to everybody, and everybody liked it. You are proud that it is one modern design for all countries, without exceptions. When something sounds bad, you say “but in the demo it was wonderful”.",
+  "case": "“Discover” is a new page in our app: a search box on top, below it new dishes from the restaurants that you follow, and below that suggestions of restaurants nearby. It goes live in two weeks, in all cities at once. There are 2 million orders a day and 30,000 restaurants.\nFacts, if I ask:\n- The search box: a language model turns each dish and each search into a vector, and the nearest dishes are shown. There is nothing else beside it. In the demo we typed forty wishes in whole sentences, and all of them went well. If I ask what people type today: about a third are dish numbers and names of restaurants. If I ask what happens with a number: “It finds something similar.”\n- New dishes: when a restaurant posts one, it is written into the list of each follower. We can write 50,000 entries a second, for all restaurants together. Most have a few hundred followers. If I ask about the largest: a burger chain with three million, which posts about five times a day, mostly at noon. If I ask how the demo was: with forty restaurants.\n- Suggestions: a model puts the restaurants in order. For each city it learns only from what people there have ordered, from nothing else. In the large cities that was clearly better than our old score, and two people look after it for good. If I ask about new cities: one opens on the day we go live, and the model is switched on there from the first hour. If I ask what it does without orders: “It learns quickly.” If I ask about the old score: it will be switched off everywhere.\n- The list of restaurants nearby comes from an index for places. That part is sound.\n- Photos of the dishes come from a network of servers near the customers. That part is sound too.",
+  "hiddenFlaws": [
+    "The box searches by meaning alone, and a third of the searches are dish numbers and names. To a model, 214 and 208 are nearly the same, so regulars get the wrong dish. The box should also ask an index of words, and join the two lists.",
+    "Each post is written into the list of every follower. For the burger chain that is three million entries, a full minute at 50,000 a second, five times a day, and all other posts wait behind it. The posts of the few very large ones should be kept in one place, and added when somebody opens the page.",
+    "In the city that opens on that day, nobody has ordered anything, so the model has nothing to learn from there, and its order is as good as chance. Such a city should begin with something simple, such as distance or the old score, and save what people choose until there is enough."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right before the page goes live"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Does it scale?”",
+        "Asks what happens in one certain case",
+        "Asks for the number or the case that the demo didn’t have: the largest, the newest, or what people really type",
+        "Asks for two of these, and works out from one answer what customers would see"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against models as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one part what would fit there, and why the present way does not",
+        "Does that for two parts, with what each costs and what would change it"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

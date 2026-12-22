@@ -1,0 +1,54 @@
+{
+  "id": "what-we-didnt-think-of",
+  "number": 24,
+  "kind": "field-mission",
+  "title": "What we didn’t think of",
+  "version": 1,
+  "unit": 11,
+  "after": "around-the-corner",
+  "decisions": [57],
+  "persona": "You are an experienced engineer who has built several searches and still enjoys watching people use one. You are warm and curious, and you never blame the people who built it. What interests you is what the learner asked, typed and heard, and what can be concluded from it. You know that “people must know what it’s called” is also an answer.",
+  "case": "This week, put one question to a search box at work: “What does it do for someone who types something we didn’t think of?”\nHow to go about it:\n- Choose one box that people really use: for customers, for documents, for spare parts, for colleagues.\n- Try it yourself first, with three things that are certainly in there. Type one by its exact name or number, one with a typing mistake, and one as a person would describe it who doesn’t know the name. Note what comes back.\n- Then ask somebody who knows the box well, at a desk or in a meeting. Say that you are learning to ask such questions. That is true, and it helps. What does it compare? What do people type most, and how do you know? What happens to a search that finds nothing?\n- Write down three or four sentences: what you typed, what you heard, and what surprised you.\nIf there is no such box at work, take one that you use yourself, in a shop or a library, and work out the answers from what you can see.\nThen come back and tell the chat about it. Leave out names of companies, people and customers: “the shop”, “the box for spare parts” is enough.",
+  "guide": [
+    {
+      "dimension": "The question",
+      "scores": [
+        "Asked nobody and tried nothing",
+        "Asked in general whether the search is good",
+        "Asked or tried what it does with one unusual search",
+        "Tried an exact name and a description, and asked somebody what the box compares",
+        "Did that, and followed up: how often it happens, and who notices when nothing is found"
+      ]
+    },
+    {
+      "dimension": "What the answer means",
+      "scores": [
+        "Says nothing about it",
+        "Repeats what was said or shown",
+        "Says what the box compares: words, meaning, or both",
+        "Says for one search why it found the thing, or why it didn’t",
+        "Says that, and what the person who typed it would do next"
+      ]
+    },
+    {
+      "dimension": "Whether it fits",
+      "scores": [
+        "No opinion",
+        "A search by meaning is better, or words are enough, as a rule",
+        "Says whether it fits what people type there, without a reason",
+        "Says why, from what people type into this box",
+        "Says that, and what the other way would cost there or make worse"
+      ]
+    },
+    {
+      "dimension": "What to ask next",
+      "scores": [
+        "Nothing",
+        "“I would look into it more”",
+        "Names a topic",
+        "Names one question and who could answer it",
+        "Names that, and which answer would change the design"
+      ]
+    }
+  ]
+}
