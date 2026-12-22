@@ -1,0 +1,14 @@
+{
+  "id": "agent-tools-and-rights",
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "title": "Giving an agent tools, and whose rights it uses",
+  "text": "An agent can do what its tools can do, and see what its account can see. Whatever you give it beyond the task will be used one day, by mistake or because somebody talked it into it.\nSo give it few tools, each for one thing: “read this order”, and not “run any command”. And let it work with the rights of the person who asks. If a customer asks, it sees what this customer may see. Then the other systems do the checking, as they do for people.",
+  "decisions": [75],
+  "sources": [
+    {
+      "source": "owasp-excessive-agency",
+      "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+    }
+  ]
+}

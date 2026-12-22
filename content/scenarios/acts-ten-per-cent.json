@@ -1,0 +1,20 @@
+{
+  "id": "acts-ten-per-cent",
+  "card": "shift",
+  "decision": 75,
+  "domain": "assistant",
+  "text": "In an online shop, an assistant may give customers a discount, so that they come back after a mistake. It may give up to 10%. The till refuses anything higher.",
+  "option": "B",
+  "newFact": "The shop has a new till, which accepts any number. The 10% now stand in the assistant’s instructions, in capital letters.",
+  "key": {
+    "answer": "much-less",
+    "why": "Before, the assistant could believe what it liked, and the till would still say no at 11%. Now nothing says no. Instructions are a request to a model, and a clever customer may talk it out of them, or it makes a mistake by itself. Put the limit back into the till, or let somebody look at each discount.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "owasp-excessive-agency",
+        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "decision": 75,
+  "setting": "An agent that helps the support team. Each step is another kind of act.",
+  "steps": [
+    {
+      "change": "It is new. Nobody knows yet how it behaves on a bad day.",
+      "best": "A",
+      "why": "You have nothing to go by yet. If it suggests and people act, you see for each case what it would have done. A few weeks of that tell you where it is reliable and where it isn’t.",
+      "youPay": "People still do every act themselves."
+    },
+    {
+      "change": "It has done well for a month. The next act is a refund, and the payment system refuses anything above €20.",
+      "best": "B",
+      "why": "A wrong refund costs €20 at most, and the payment system sees to that, whatever the agent believes. A person who checks each of them would cost more than the mistakes do.",
+      "youPay": "Some wrong refunds, each of them small."
+    },
+    {
+      "change": "The next act is closing a restaurant’s account. That is costly and everybody hears of it. It happens a few times a week.",
+      "best": "C",
+      "why": "A wrong one costs a restaurant its evening and us our good name, and no simple limit tells a right one from a wrong one. But a few times a week, somebody can take ten minutes and really look.",
+      "youPay": "A person’s time, and a wait."
+    },
+    {
+      "change": "The next act is correcting a customer’s address. It asks 300 times a day, and somebody clicks yes 300 times without reading.",
+      "best": "B",
+      "why": "The person is still there, but the check isn’t. A yes that nobody thinks about protects nothing, and it teaches people to click. An address can be corrected again, so let the agent do it, and let the system accept only addresses that exist.",
+      "youPay": "A few wrong corrections, which can be undone."
+    }
+  ],
+  "sources": [
+    {
+      "source": "owasp-excessive-agency",
+      "for": "Fewest rights, checks in the other system, a person for high-impact acts"
+    },
+    {
+      "source": "openai-agents-guide",
+      "for": "Rating acts by risk, and asking at the risky ones"
+    },
+    {
+      "source": "anthropic-auto-mode",
+      "for": "What happens to people who are asked too often"
+    }
+  ]
+}

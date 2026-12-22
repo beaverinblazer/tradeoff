@@ -1,0 +1,44 @@
+{
+  "id": "acts-only-told",
+  "card": "compare",
+  "decision": 75,
+  "cases": [
+    {
+      "domain": "events",
+      "text": "An assistant answers questions from people who organise concerts. “Never tell one of them how another’s tickets are selling,” it has been told. Its account can open the sales figures of all of them."
+    },
+    {
+      "domain": "platform",
+      "text": "An assistant tidies up old test results. It was told to leave alone everything from the last thirty days. The disk lets it remove whatever it likes."
+    }
+  ],
+  "choices": [
+    {
+      "id": "only-a-sentence",
+      "text": "The limit is only a sentence, and nothing would hold it back"
+    },
+    {
+      "id": "too-many-questions",
+      "text": "People are asked so often that they stop reading"
+    },
+    {
+      "id": "nobody-gains",
+      "text": "The work is too small to be worth an assistant"
+    },
+    {
+      "id": "costly-act",
+      "text": "Each single act costs a lot of money"
+    }
+  ],
+  "key": {
+    "answer": "only-a-sentence",
+    "why": "Sales figures and test results: in both cases the assistant could do what it has been told not to do. Most of the time it won’t. But one wrong turn or one clever question is enough. An account that opens only one organiser’s figures, and a disk that refuses the last thirty days, would hold whatever the assistant believes.",
+    "runs": ["only-a-sentence", "only-a-sentence", "only-a-sentence"],
+    "sources": [
+      {
+        "source": "owasp-excessive-agency",
+        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "rights-any-command",
+  "card": "note",
+  "note": "agent-tools-and-rights",
+  "domain": "platform",
+  "text": "An agent should tell programmers how full the disks are. It has been given a tool that can run any command on the servers. “So we don’t have to build a new one each time,” says the team.",
+  "choices": [
+    {
+      "id": "too-wide",
+      "text": "For one question about disks, it can now also stop every server"
+    },
+    {
+      "id": "more-useful",
+      "text": "The tool is a good one, since it will fit the next task too"
+    },
+    {
+      "id": "servers-protected",
+      "text": "There is no danger, because it was only asked about disks"
+    }
+  ],
+  "key": {
+    "answer": "too-wide",
+    "why": "The task is to read one number. What it was asked and what it can do are two different things, and the second decides how bad a mistake can be. A tool that returns only how full a disk is would be built in an hour.",
+    "runs": ["too-wide", "too-wide", "too-wide"],
+    "sources": [
+      {
+        "source": "owasp-excessive-agency",
+        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+      }
+    ]
+  }
+}
