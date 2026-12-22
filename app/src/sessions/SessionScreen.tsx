@@ -14,7 +14,7 @@ import {
   recordSession,
   sessionsOnce,
 } from '../schedule/history.ts';
-import { waitingSessions } from '../schedule/sessions.ts';
+import { lastMockReview, waitingSessions } from '../schedule/sessions.ts';
 import type { CodeResult, Expected } from './code.ts';
 import { type SessionCourse, decisionsOf } from './course.ts';
 import { HandOff } from './HandOff.tsx';
@@ -69,7 +69,8 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
     const after = course.episodes.find(({ id }) => id === session.after);
     return <Elsewhere says={`This session comes after the episode “${after?.title ?? ''}”.`} />;
   }
-  return <OneSession key={number} session={session} course={course} store={store} done={done} />;
+  const isLastMock = lastMockReview(deck, history)?.number === number;
+  return <OneSession key={number} {...{ session, course, store, done, isLastMock }} />;
 }
 
 interface OneSessionProps {
@@ -78,9 +79,11 @@ interface OneSessionProps {
   store: ProgressStore;
   /** Each time it was done, in order. */
   done: readonly SessionDone[];
+  /** The last mock review the learner has come to, which Today offers. */
+  isLastMock: boolean;
 }
 
-function OneSession({ session, course, store, done }: OneSessionProps) {
+function OneSession({ session, course, store, done, isLastMock }: OneSessionProps) {
   const last = done.at(-1);
   const [isAgain, setAgain] = useState(false);
   const [chat, setChat] = useChat();
@@ -203,7 +206,7 @@ function OneSession({ session, course, store, done }: OneSessionProps) {
           <h2>No time now?</h2>
           <p>
             {session.kind === 'mock-review'
-              ? `Your day goes on without it. ${whenPutOff(session)}`
+              ? `Your day goes on without it. ${whenPutOff(session, isLastMock)}`
               : 'Put it off and go on with the next episode. It stays in the list of AI sessions, and comes up again in a week.'}
           </p>
           <p class="actions">

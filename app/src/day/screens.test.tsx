@@ -363,9 +363,9 @@ describe('the first day', () => {
     await waitFor(() => {
       expect(page()).toContain('Nearly done, about 1 minute left.');
     });
-    expect(document.querySelector('.parts li:last-child')?.textContent).toContain(
-      '2 of 2 done, 1 once more, about 1 minute',
-    );
+    const part = document.querySelector('.parts li:last-child');
+    expect(part?.textContent).toContain('2 of 2 done, 1 once more, about 1 minute');
+    expect(part?.classList.contains('done')).toBe(false);
   });
 });
 
@@ -425,7 +425,7 @@ describe('a mock review', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
     expect(offer()).toBeNull();
     expect(document.activeElement?.textContent).toMatch(
-      /^The mock review is put off.*only in your first week/,
+      /^The mock review is put off.*only if you do it in your first week/,
     );
     expect(readMemo().putOff).toEqual({ 40: '2026-12-02' });
     await reload(withMocks);
@@ -468,6 +468,45 @@ describe('a mock review', () => {
     expect(document.activeElement?.textContent).toMatch(
       /^The mock review is put off.*Today offers it again in a week/,
     );
+    // Also in a tab left open and not looked at until then.
+    await nextMorning(9);
+    expect(offer()).toBeTruthy();
+  });
+
+  it('that is not the last one is not said to come back, for Today never offers it again', async () => {
+    const both = { ...content, sessions: mocks('fixture-lunch', 'fixture-outage') };
+    await seed(...UNIT);
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/session/40', both);
+    expect(page()).toContain('You find it in the list of AI sessions.');
+    expect(page()).not.toContain('offers it again');
+    location.hash = '#/session/41';
+    await waitFor(() => {
+      expect(title()).toBe('FIXTURE: mock 1');
+    });
+    expect(page()).toContain('Today offers it again in a week.');
+  });
+
+  it('put off after the AI session of its day, both stay away', async () => {
+    const [boss] = content.sessions;
+    const drill = { ...found(boss, 'session'), after: 'fixture-lunch' };
+    await seed('fixture-lunch');
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/session/1', { ...content, sessions: [...mocks(undefined), drill] });
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    await screen.findByRole('progressbar');
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(offer()).toBeTruthy();
+    });
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    location.hash = '#/sessions';
+    await screen.findByText('Waiting for you');
+    location.hash = '#/today';
+    await screen.findByRole('button', { name: 'Start' });
+    expect(offer()).toBeNull();
+    expect(document.querySelector('.parts')?.textContent).not.toContain('AI session');
+    expect(document.querySelector('.parts')?.textContent).toContain('Episode 1.2');
   });
 });
 

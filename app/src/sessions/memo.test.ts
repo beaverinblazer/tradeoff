@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { emptyHistory } from '../schedule/history.ts';
 import { fileText } from '../progress/file.ts';
-import { type WaitingDefend, changeMemo, readMemo } from './memo.ts';
+import { type WaitingDefend, changeMemo, putOffToday, readMemo } from './memo.ts';
 
 const KEY = 'tradeoff-sessions';
 const asked = { day: '2026-12-22', episode: 'fixture-lunch' };
@@ -31,6 +31,12 @@ describe('what this browser remembers', () => {
     expect(readMemo()).toEqual({ chat: 'claude', putOff: { 7: '2026-12-22' } });
     changeMemo({ asked });
     expect(readMemo()).toEqual({ chat: 'claude', putOff: { 7: '2026-12-22' }, asked });
+  });
+
+  it('a session put off leaves the others put off', () => {
+    putOffToday(7, '2026-12-22');
+    putOffToday(1, '2026-12-23');
+    expect(readMemo().putOff).toEqual({ 7: '2026-12-22', 1: '2026-12-23' });
   });
 
   it('a part that can’t be read costs only itself', () => {

@@ -36,6 +36,14 @@ export const nextSession = (
     ({ number, isExtra }) => !isExtra && !isPutOff(putOff[number], today),
   );
 
+/** The last mock review the learner has come to, done or not: the only one that is ever offered. */
+export function lastMockReview(deck: Deck, history: History): PlannedSession | undefined {
+  const done = episodesDone(history);
+  return deck.sessions.findLast(
+    ({ isExtra, after }) => isExtra && (after === undefined || done.has(after)),
+  );
+}
+
 /**
  * The mock review to offer beside the day: the last one the learner has come to, from the day after
  * its episode. That of week 0 comes the day after the first episode, and only while it can still be
@@ -49,9 +57,7 @@ export function mockReviewOf(
 ): PlannedSession | undefined {
   const done = episodesDone(history);
   const start = courseStart(done);
-  const mock = deck.sessions.findLast(
-    ({ isExtra, after }) => isExtra && (after === undefined || done.has(after)),
-  );
+  const mock = lastMockReview(deck, history);
   if (!mock || start === undefined) return undefined;
   const { number, after } = mock;
   const opened = after === undefined ? start : (done.get(after)?.day ?? today);

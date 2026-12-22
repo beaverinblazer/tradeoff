@@ -24,7 +24,7 @@ export function MockOffer({ session, seconds }: MockOfferProps) {
     return (
       <section class="offer">
         <p ref={status} tabIndex={-1}>
-          The mock review is put off. {whenPutOff(session)}
+          The mock review is put off. {whenPutOff(session, true)}
         </p>
       </section>
     );

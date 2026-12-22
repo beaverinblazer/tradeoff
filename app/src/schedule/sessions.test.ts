@@ -168,6 +168,12 @@ describe('a mock review', () => {
     expect(waitingSessions(course, one.history).map(({ number }) => number)).toContain(START);
   });
 
+  it('done on a clock that was far ahead is still on offer', () => {
+    const one = starts().does('one').putsOff(10).on(day(1));
+    one.history = recordSession(one.history, START, [], new Date('2030-01-01T10:00'));
+    expect(one.plan.mockReview).toBe(START);
+  });
+
   it('leaves its day to an AI session, due or done, and comes after it', () => {
     const one = bothWait();
     expect(one.plan).toMatchObject({ session: 20, mockReview: undefined });

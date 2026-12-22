@@ -27,11 +27,17 @@ export function refusalText(refused: Refusal, { kind, lines }: Expected): string
   }
 }
 
-/** Where a mock review is after “Not now”. That of week 0 has no second week to come back in. */
-export const whenPutOff = ({ after }: Pick<Session, 'after'>): string =>
-  after === undefined
-    ? 'It stays in the list of AI sessions, but it shows where you started only in your first week.'
-    : 'It stays in the list of AI sessions, and Today offers it again in a week.';
+/**
+ * Where a mock review is after “Not now”. Only the last one the learner has come to is offered again,
+ * and that of week 0 has no second week to come back in.
+ */
+export function whenPutOff({ after }: Pick<Session, 'after'>, isLast: boolean): string {
+  const place = 'You find it in the list of AI sessions';
+  if (after === undefined) {
+    return `${place}. It shows where you started only if you do it in your first week.`;
+  }
+  return isLast ? `${place}, and Today offers it again in a week.` : `${place}.`;
+}
 
 /** Said wherever scores are shown. */
 export const COACHING =
