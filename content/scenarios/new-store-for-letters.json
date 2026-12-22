@@ -39,7 +39,7 @@
   "key": {
     "why": "Modern, fast and used by others: all three are about the new store. The two best questions are about you: what your database can’t do, and who will be there in two years.",
     "runs": [
-      ["own-test", "who-in-two-years"],
+      ["who-in-two-years", "own-test"],
       ["own-test", "who-in-two-years"],
       ["own-test", "who-in-two-years"]
     ],

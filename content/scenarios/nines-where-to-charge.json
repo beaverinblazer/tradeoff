@@ -41,7 +41,7 @@
     "runs": [
       ["cost-of-an-hour", "cannot-without"],
       ["cost-of-an-hour", "cannot-without"],
-      ["cost-of-an-hour", "cannot-without"]
+      ["cannot-without", "cost-of-an-hour"]
     ],
     "sources": [
       {

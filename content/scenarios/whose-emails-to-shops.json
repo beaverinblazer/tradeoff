@@ -39,7 +39,7 @@
   "key": {
     "why": "Renting against running it yourself is a sum with two sides, and a question of who gets up. The note on the bill has one side of the sum and no name.",
     "runs": [
-      ["whole-cost", "who-on-sunday"],
+      ["who-on-sunday", "whole-cost"],
       ["whole-cost", "who-on-sunday"],
       ["whole-cost", "who-on-sunday"]
     ],

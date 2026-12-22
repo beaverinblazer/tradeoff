@@ -91,7 +91,8 @@
       "kind": "client",
       "column": 2,
       "row": 2,
-      "from": 7
+      "from": 7,
+      "until": 7
     },
     {
       "id": "partner-payments",
@@ -125,7 +126,8 @@
       "end": "application",
       "label": "asks for new orders",
       "kind": "waits",
-      "from": 2
+      "from": 2,
+      "until": 7
     },
     {
       "id": "second-saves",
@@ -192,7 +194,7 @@
       "id": "needs-database",
       "start": "sales-page",
       "end": "database",
-      "label": "works 99.995% of the time",
+      "label": "database: works 99.995% of the time",
       "kind": "waits",
       "from": 8
     },
@@ -200,7 +202,7 @@
       "id": "needs-application",
       "start": "sales-page",
       "end": "application",
-      "label": "works 99.995% of the time",
+      "label": "application: works 99.995% of the time",
       "kind": "waits",
       "from": 8
     },
@@ -208,7 +210,7 @@
       "id": "needs-partner",
       "start": "sales-page",
       "end": "partner-payments",
-      "label": "works 99.9% of the time",
+      "label": "partner: works 99.9% of the time",
       "kind": "waits",
       "from": 8
     },

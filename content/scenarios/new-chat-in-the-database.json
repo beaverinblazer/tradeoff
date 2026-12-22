@@ -7,9 +7,9 @@
   "option": "A",
   "newFact": "The next version of the database is out. In the team’s own test it opens the same page in 60 milliseconds. To move to it takes one evening.",
   "key": {
-    "answer": "more",
-    "why": "The best argument for a store of its own was speed, and most of it is gone. One evening of work, and the app is nearly as fast as with a second system that seven people would have to look after.",
-    "runs": ["more", "more", "more"],
+    "answer": "much-more",
+    "why": "The one argument for a store of its own was speed, and nearly all of it is gone. For one evening of work the app is almost as fast as with a second system, and seven people don’t have to look after that system for years.",
+    "runs": ["much-more", "much-more", "much-more"],
     "sources": [
       {
         "source": "choose-boring-technology",

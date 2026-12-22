@@ -11,22 +11,19 @@
     "stood still for eleven minutes"
   ],
   "key": {
-    "answer": "C",
-    "why": "The load is even, the skills are there, and so are the nights. The move costs twenty months of work, about €130,000. The saving is €22,000 a month, less some care, so it is earned back within the year, and then it goes on. The four can begin when payments in three parts are done, or take turns.",
-    "cost": "Five months of four good people, and shops that wait longer or a saving that comes later.",
-    "whatFlips": "If the bill were half as high, or only one engineer knew the program.",
+    "answer": "B",
+    "why": "The move would cost twenty months of work, about €130,000, and it saves €22,000 a month at most, so it earns itself back within a year. But the same four can build what shops have asked for since summer, and that brings customers. Messages between programs bring none, and eleven minutes in two years are hard to match.",
+    "cost": "€22,000 a month more than the machines would cost, for as long as it stays so.",
+    "whatFlips": "When nothing more important waits for the four, or the bill doubles.",
     "accepted": [
       {
-        "answer": "B",
-        "why": "Eleven minutes in two years is hard to match. What shops ask for brings money and customers, and messages between programs bring neither. So the four build what is asked for, and the bill is the price of their time.",
-        "cost": "€22,000 a month more than the machines would cost, for as long as it stays so.",
-        "whatFlips": "When nothing more important waits for the four, or the bill doubles."
+        "answer": "C",
+        "why": "The load is even, the skills are there, and so are the nights. The move is earned back within a year, and then the saving goes on. The four can begin when payments in three parts are done, or take turns.",
+        "cost": "Five months of four good people, and shops that wait longer or a saving that comes later.",
+        "whatFlips": "If the bill were half as high, or only one engineer knew the program."
       }
     ],
-    "runs": ["C", "C", "C"],
-    "contested": {
-      "why": "Both sides see the same sum. One side says: a saving that is earned back in a year and then goes on for ever is worth five months. The other says: these four people are the scarcest thing the firm has, and it should spend them on what shops ask for."
-    },
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-kubernetes-edge",

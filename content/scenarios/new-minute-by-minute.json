@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "too-many",
-      "text": "Five times too many readings arrive each second, and four people will care for a store that can take them"
+      "text": "The database takes a fifth of what will come, however it is tuned"
     },
     {
       "id": "all-know-it",

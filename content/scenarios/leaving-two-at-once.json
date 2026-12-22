@@ -7,11 +7,11 @@
   "choices": [
     {
       "id": "pay-every-day",
-      "text": "It pays for its freedom daily, and does without whatever only one of them has"
+      "text": "It pays for its freedom daily, and uses only what both of them have"
     },
     {
       "id": "safest-and-free",
-      "text": "It gets its freedom for nothing, since it uses each vendor half as much"
+      "text": "It gets its freedom for nothing, since each vendor is used only half as much"
     },
     {
       "id": "twice-as-fast",

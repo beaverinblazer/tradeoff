@@ -7,9 +7,9 @@
   "option": "C",
   "newFact": "A measurement: of a hundred starts, one fails because the phone has no connection just then.",
   "key": {
-    "answer": "less",
-    "why": "Whoever taps and sees nothing can’t tell why. For each failed start that the expensive target prevents, the phones bring about ten others that stay. The plan saves about one start in a thousand, and one in a hundred fails anyway. The target is still possible, but hardly anybody would notice it.",
-    "runs": ["less", "less", "less"],
+    "answer": "much-less",
+    "why": "Whoever taps and sees nothing can’t tell why. The plan saves about one start in a thousand, and ten in a thousand still fail because of the phones. So for €35,000 a month and half the new functions, hardly anybody would notice a difference.",
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "sre-embracing-risk",
