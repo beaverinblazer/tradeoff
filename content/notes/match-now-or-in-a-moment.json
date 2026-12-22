@@ -1,0 +1,17 @@
+{
+  "id": "match-now-or-in-a-moment",
+  "area": "search-and-location",
+  "title": "Match now, or wait a moment",
+  "text": "Somebody needs a ride, and a driver is near. To put the two together at once is quick. But two seconds later a second person may appear, for whom this driver would have been the only good one. If you collect for a few seconds and then match all of them together, the waiting often gets shorter for everybody on the whole.\nThe longer you collect, the more pairs there are to choose from, and each second is also one that everybody waits. If hardly anyone comes in that time, there is nothing to choose.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "timing-the-match",
+      "for": "Giving each request away at once is quick and often not the best; collecting for some time gives better pairs, and waiting longer than needed only costs time"
+    },
+    {
+      "source": "uber-matching",
+      "for": "A few seconds of waiting give several requests and drivers to choose from, and shorten the waiting for all together"
+    }
+  ]
+}

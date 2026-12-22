@@ -1,0 +1,36 @@
+{
+  "id": "nearly-nine-thousand-portraits",
+  "card": "note",
+  "note": "the-nearest-or-nearly",
+  "domain": "public",
+  "text": "A museum has 9,000 portraits, and each is stored as a vector. Whoever brings an old picture along can ask which of them it is most like. To compare it with all of them takes four milliseconds. An index would do it in one. About thirty people a day ask. A colleague has read that every search with vectors needs such an index.",
+  "choices": [
+    {
+      "id": "compare-them-all",
+      "text": "Without the index nothing is missed, and nobody has to wait"
+    },
+    {
+      "id": "index-is-four-times",
+      "text": "With the index it is four times as quick, and just as right"
+    },
+    {
+      "id": "index-for-later",
+      "text": "With the index the museum is ready, whatever the search has to do"
+    },
+    {
+      "id": "too-small-for-index",
+      "text": "The index would miss more here, for it needs millions to work"
+    }
+  ],
+  "key": {
+    "answer": "compare-them-all",
+    "why": "Four milliseconds are nothing to somebody who is standing in a museum. In return, the most similar portrait is always found. An index trades a little of that for time, and here there is no time to be won. If the museum ever has millions of pictures, it can still add one. Until then it is something to look after, for nothing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "pgvector",
+        "for": "By default every vector is compared and nothing is missed; an index for the nearest looks at only a part, is quicker, and misses some"
+      }
+    ]
+  }
+}

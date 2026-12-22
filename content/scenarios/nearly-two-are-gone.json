@@ -1,0 +1,36 @@
+{
+  "id": "nearly-two-are-gone",
+  "card": "note",
+  "note": "the-nearest-or-nearly",
+  "domain": "documents",
+  "text": "A program for shared documents has a search by meaning. On Friday the team gave it an index, and now an answer takes 20 milliseconds instead of 900. On Monday a customer writes that a text which used to be third is no longer in the list at all. The text is still there and hasn’t changed, and all indexes are up to date. A tester finds that out of a hundred texts that should be in the lists, eight are missing.",
+  "choices": [
+    {
+      "id": "let-it-look-further",
+      "text": "That is how it works: let it look further, for more time"
+    },
+    {
+      "id": "index-is-broken",
+      "text": "The index is broken, and has to be made again from the texts"
+    },
+    {
+      "id": "model-has-changed",
+      "text": "The model must have changed, so all texts need new vectors"
+    },
+    {
+      "id": "back-to-900",
+      "text": "Such an index can’t be used where people look for their own texts"
+    }
+  ],
+  "key": {
+    "answer": "let-it-look-further",
+    "why": "An ordinary index finds the same rows as before, only more quickly. This kind doesn’t promise that: it leaves out paths and misses some. Eight in a hundred is a setting, not a fault. With perhaps 60 milliseconds instead of 20 it will miss one or two, and that is still far from 900. How many are acceptable is a question for the team, and it can be measured every week.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "pgvector",
+        "for": "By default every vector is compared and nothing is missed; an index for the nearest looks at only a part, is quicker, and misses some"
+      }
+    ]
+  }
+}

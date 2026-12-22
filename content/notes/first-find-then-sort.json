@@ -1,0 +1,14 @@
+{
+  "id": "first-find-then-sort",
+  "area": "search-and-location",
+  "title": "First find some hundred, then sort those",
+  "text": "A clever score takes time for each thing that it judges, and nobody can wait until it has judged a million. So a list is often made in steps. A quick, rough one picks some hundred out of all there are. The clever one judges only these.\nOften a last step looks at the list as a whole: not five of the same kind in a row, nothing that was seen yesterday. What the first step leaves out, no later one can bring back.",
+  "decisions": [59],
+  "sources": [
+    {
+      "source": "google-recommendation-stages",
+      "for": "Three steps: find some hundred candidates among very many, score those, and then adjust the list as a whole"
+    }
+  ],
+  "ddia": [14]
+}

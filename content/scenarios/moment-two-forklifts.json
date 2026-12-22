@@ -1,0 +1,40 @@
+{
+  "id": "moment-two-forklifts",
+  "card": "note",
+  "note": "match-now-or-in-a-moment",
+  "domain": "logistics",
+  "text": "In a warehouse two forklifts are free. Pallet 1 is called: lift A needs 2 minutes to get there, and lift B 3. At once the program sends A. Four seconds later pallet 2 is called. A would have needed 3 minutes for it, and B needs 11. A colleague proposes to collect all calls for ten seconds before any lift is sent.",
+  "choices": [
+    {
+      "id": "seven-minutes-less",
+      "text": "Both pallets together would wait about seven minutes less"
+    },
+    {
+      "id": "ten-seconds-more",
+      "text": "Both pallets would only wait ten seconds longer than now"
+    },
+    {
+      "id": "one-minute-less",
+      "text": "Pallet 1 would be fetched a minute sooner, and pallet 2 as before"
+    },
+    {
+      "id": "same-in-the-end",
+      "text": "It would come to the same, for both lifts drive either way"
+    }
+  ],
+  "key": {
+    "answer": "seven-minutes-less",
+    "why": "Now it is 2 and 11 minutes, 13 in all. With both calls on the table, the program sends B to pallet 1 and A to pallet 2: 3 and 3, so 6 in all, and a few seconds of waiting. Pallet 1 comes a minute later than it could have. That is the price, and the other gains eight.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "timing-the-match",
+        "for": "Giving each request away at once is quick and often not the best; collecting for some time gives better pairs, and waiting longer than needed only costs time"
+      },
+      {
+        "source": "uber-matching",
+        "for": "A few seconds of waiting give several requests and drivers to choose from, and shorten the waiting for all together"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "rare-funny-funny-funny",
+  "card": "note",
+  "note": "which-text-comes-first",
+  "domain": "video",
+  "text": "The maker of a video wants it to be on top when people search for “funny cat”. So the word “funny” now stands in the description 500 times, one after the other. Before that it stood there twice, like in most good descriptions.",
+  "choices": [
+    {
+      "id": "no-better-or-worse",
+      "text": "The video hardly gains anything, and may even fall"
+    },
+    {
+      "id": "far-ahead",
+      "text": "The video is far ahead now, until others do the same"
+    },
+    {
+      "id": "five-hundredth",
+      "text": "Each “funny” now counts for a five-hundredth of what it did"
+    },
+    {
+      "id": "cat-is-lost",
+      "text": "“Cat” no longer counts, for it is drowned out by the other"
+    }
+  ],
+  "key": {
+    "answer": "no-better-or-worse",
+    "why": "A word that comes again adds less each time, and soon nothing more. Between two and 500 there is only a small gain. But the description has become very long, and long texts are held back, for both words. If the search only counted, the trick would work, and that is just why it doesn’t.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "bm25-and-beyond",
+        "for": "Rare words count for more, a word that comes again counts for less each time, and long texts are held back"
+      }
+    ]
+  }
+}

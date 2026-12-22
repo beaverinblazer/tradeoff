@@ -1,0 +1,36 @@
+{
+  "id": "rare-heron-and-noise",
+  "card": "note",
+  "note": "which-text-comes-first",
+  "domain": "public",
+  "text": "A public archive holds 200,000 letters. “Noise” stands in half of them, and “heron” in twenty. Somebody types “noise heron”. The first letter is about a night bar and has “noise” in it eight times, but no heron. The second is about a pond. It is about as long, and has “heron” in it once, and no noise.",
+  "choices": [
+    {
+      "id": "pond-first",
+      "text": "The pond comes first, for hardly any other letter has a heron"
+    },
+    {
+      "id": "bar-first",
+      "text": "The bar comes first, for eight times is more than once"
+    },
+    {
+      "id": "side-by-side",
+      "text": "Both come out about equal, for each has one of the two words"
+    },
+    {
+      "id": "neither",
+      "text": "Neither comes up, for no letter has both words in it"
+    }
+  ],
+  "key": {
+    "answer": "pond-first",
+    "why": "“Noise” is in every second letter, so it says next to nothing about what somebody wants. To find it eight times hardly helps, for each repeat brings less than the one before. “Heron” leaves twenty letters out of 200,000. One of the two words is enough to be found, but a letter that had both would be on top.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "bm25-and-beyond",
+        "for": "Rare words count for more, a word that comes again counts for less each time, and long texts are held back"
+      }
+    ]
+  }
+}

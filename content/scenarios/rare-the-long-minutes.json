@@ -1,0 +1,36 @@
+{
+  "id": "rare-the-long-minutes",
+  "card": "note",
+  "note": "which-text-comes-first",
+  "domain": "documents",
+  "text": "Two texts in a company’s search have the word “parking” in them three times each. One is a page about where to park. The other has the minutes of all meetings since 2011, on 400 pages. Somebody types “parking”.",
+  "choices": [
+    {
+      "id": "short-page-first",
+      "text": "The page comes first, for three times is a lot for one page"
+    },
+    {
+      "id": "both-the-same",
+      "text": "Both get the same points, for they have the word equally often"
+    },
+    {
+      "id": "minutes-first",
+      "text": "The minutes come first, for they have more to say on the whole"
+    },
+    {
+      "id": "newer-first",
+      "text": "Whichever was changed last comes first, as all else is equal"
+    }
+  ],
+  "key": {
+    "answer": "short-page-first",
+    "why": "In 400 pages nearly every word turns up some time, so three times says little there. On one page it says what the page is about. That is why a word search looks at how long a text is, compared with the others. How new a text is doesn’t count, unless somebody adds it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "bm25-and-beyond",
+        "for": "Rare words count for more, a word that comes again counts for less each time, and long texts are held back"
+      }
+    ]
+  }
+}

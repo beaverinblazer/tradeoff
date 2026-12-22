@@ -1,0 +1,36 @@
+{
+  "id": "first-the-house-by-the-lake",
+  "card": "note",
+  "note": "first-find-then-sort",
+  "domain": "stays",
+  "text": "A host complains that a house by the lake is never in the list for “quiet, by the water”. The team looks. The score gives the house 97 points of 100 for this search, more than any home that is shown. In the last months the score has been made better three times, and nothing has changed for the host.",
+  "choices": [
+    {
+      "id": "never-picked",
+      "text": "The house isn’t among those that the first step hands over"
+    },
+    {
+      "id": "score-is-wrong",
+      "text": "The score is wrong for this house, and 97 is too many"
+    },
+    {
+      "id": "last-step",
+      "text": "The last step has taken it out, as too much like the others"
+    },
+    {
+      "id": "others-got-better",
+      "text": "The score has got better for all homes, so the order stayed"
+    }
+  ],
+  "key": {
+    "answer": "never-picked",
+    "why": "97 points are more than any of the others has, so with the score alone the house would be on top. It was asked by hand, in the test. In a real search the score never gets to see the house, because the rough first step leaves it out. Perhaps the host wrote “lake”, and the first step looks for “water”. A better score can’t mend that. The last step could take out one or two, but not every time.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-recommendation-stages",
+        "for": "Three steps: find some hundred candidates among very many, score those, and then adjust the list as a whole"
+      }
+    ]
+  }
+}

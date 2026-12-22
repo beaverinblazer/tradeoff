@@ -1,0 +1,40 @@
+{
+  "id": "moment-ten-or-sixty-seconds",
+  "card": "note",
+  "note": "match-now-or-in-a-moment",
+  "domain": "energy",
+  "text": "Drivers ask an app for a free car charger. The app collects the questions and then shares out the chargers so that all of them together drive as little as possible. In a test, collecting for 10 seconds saved each driver 45 seconds on the road, on average. Collecting for 60 seconds saved 58. Whoever asks comes at some point during the collecting, and on average waits for half of it.",
+  "choices": [
+    {
+      "id": "ten-is-better",
+      "text": "Ten seconds are better: 40 seconds are won, instead of 28"
+    },
+    {
+      "id": "sixty-is-better",
+      "text": "Sixty seconds are better: 58 seconds are won, instead of 45"
+    },
+    {
+      "id": "at-once-is-best",
+      "text": "At once is best, for the drivers don’t have to wait at all"
+    },
+    {
+      "id": "even-longer",
+      "text": "Longer than sixty is better still, for the saving grows each time"
+    }
+  ],
+  "key": {
+    "answer": "ten-is-better",
+    "why": "With 10 seconds a driver waits 5 and saves 45: 40 are won. With 60, it’s 30 and 58, so 28. The first few seconds bring the most, because there is somebody to choose from at all. After that, each further second brings a little less, and costs as much as the one before. Not to wait at all would win nothing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "timing-the-match",
+        "for": "Giving each request away at once is quick and often not the best; collecting for some time gives better pairs, and waiting longer than needed only costs time"
+      },
+      {
+        "source": "uber-matching",
+        "for": "A few seconds of waiting give several requests and drivers to choose from, and shorten the waiting for all together"
+      }
+    ]
+  }
+}

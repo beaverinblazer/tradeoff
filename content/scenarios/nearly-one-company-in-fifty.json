@@ -1,0 +1,40 @@
+{
+  "id": "nearly-one-company-in-fifty",
+  "card": "note",
+  "note": "the-nearest-or-nearly",
+  "domain": "assistant",
+  "text": "An assistant serves fifty companies, all about the same size, and keeps their texts in one index. For each question the index brings the hundred nearest texts. Then a filter throws out all that belong to other companies, and the assistant reads the best eight that are left. Questions are about all kinds of things, and most companies have texts on them.",
+  "choices": [
+    {
+      "id": "about-two-left",
+      "text": "About two texts are left on average, and sometimes none"
+    },
+    {
+      "id": "eight-are-left",
+      "text": "The best eight are left, for a hundred are more than enough"
+    },
+    {
+      "id": "a-little-worse",
+      "text": "Eight are left, but some that are nearer have been missed"
+    },
+    {
+      "id": "others-get-through",
+      "text": "Some texts of other companies get through the filter"
+    }
+  ],
+  "key": {
+    "answer": "about-two-left",
+    "why": "Of a hundred texts, one in fifty belongs to this company: two. The filter works, it just comes too late. And eight good ones may lie further down, where the index has already stopped looking. The filter must come before the search or go along with it, or each company gets an index of its own.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-vector-filters",
+        "for": "A filter after the search can leave too few results, or none, if only little passes it"
+      },
+      {
+        "source": "pgvector",
+        "for": "By default every vector is compared and nothing is missed; an index for the nearest looks at only a part, is quicker, and misses some"
+      }
+    ]
+  }
+}

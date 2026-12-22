@@ -1,0 +1,36 @@
+{
+  "id": "typing-school-in-the-middle",
+  "card": "note",
+  "note": "while-somebody-types",
+  "domain": "public",
+  "text": "An office has a box in which people type the name of a school. “Mu” brings “Music School No. 2” at once. The office notices that many type “school”, or a town, and get no suggestions. For each name, the index holds its beginnings from the first letter on: “M”, “Mu”, “Mus” and so on, up to the whole name.",
+  "choices": [
+    {
+      "id": "each-word-begins",
+      "text": "The beginnings of every word belong into the index, and it grows"
+    },
+    {
+      "id": "faster-server",
+      "text": "A faster server is needed, for “school” is in too many names"
+    },
+    {
+      "id": "whole-words",
+      "text": "Whole words belong into the index, and not their beginnings"
+    },
+    {
+      "id": "people-must-learn",
+      "text": "Nothing can be done, for one has to know how a name begins"
+    }
+  ],
+  "key": {
+    "answer": "each-word-begins",
+    "why": "The index can only find what was put into it. “School” isn’t the beginning of “Music School No. 2”, so there is nothing to find. If each word of a name gets its beginnings, “sch” leads there too, for a larger index. Whole words alone would find “school”, but not “scho”, and somebody who is typing has mostly got half a word.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "elastic-search-as-you-type",
+        "for": "When a text is stored, the beginnings of its words are put into the index as well"
+      }
+    ]
+  }
+}
