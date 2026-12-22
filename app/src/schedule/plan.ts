@@ -2,6 +2,7 @@
 import { type Place, episodesDone, placesOf } from './boxes.ts';
 import type { LocalDay } from './days.ts';
 import type { Deck, PracticeCard, Topic } from './deck.ts';
+import { finalTestLeft, isFinalTestOver } from './final-test.ts';
 import {
   type Answer,
   type History,
@@ -252,13 +253,8 @@ export function planDay(deck: Deck, saved: History, today: LocalDay): Plan {
   );
 
   const next = deck.episodes.find(({ id }) => !done.has(id));
-  const tested = new Set(
-    saved.answers.flatMap(({ part, scenario }) => (part === 'final-test' ? [scenario] : [])),
-  );
-  // Once the closing unit has begun, the test is over: a scenario added to it later would come too late.
-  const isTestDue =
-    next?.closing && !deck.episodes.some(({ id, closing }) => closing && done.has(id));
-  const finalTest = isTestDue ? deck.finalTest.filter((id) => !tested.has(id)) : [];
+  const isTestDue = next?.closing && !isFinalTestOver(deck, saved, today);
+  const finalTest = isTestDue ? finalTestLeft(deck, saved) : [];
   const hadEpisode = [...done.values()].some(({ day }) => day === today);
   const episode = hadEpisode || finalTest.length > 0 ? undefined : next?.id;
 
