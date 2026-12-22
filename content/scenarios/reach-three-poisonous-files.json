@@ -1,0 +1,40 @@
+{
+  "id": "reach-three-poisonous-files",
+  "card": "fork",
+  "decision": 48,
+  "domain": "documents",
+  "text": "2,000 companies write their documents in one system. Three times last year a single company brought down everything: once with a damaged file, once with a search that never ended, once with a million little folders. Each time another part gave way, all 2,000 stood still for some hours, and that cost about €300,000 in refunds. No company ever sees another one’s documents. To run twelve systems instead of one would cost €30,000 more a month, for machines and for the people who look after them.",
+  "reasons": [
+    {
+      "id": "mostly-idle",
+      "text": "Twelve systems need much more room than one, and most of it would stand idle"
+    },
+    {
+      "id": "own-place-to-open",
+      "text": "If files were opened in a place of their own, a damaged one could do no harm to the rest"
+    },
+    {
+      "id": "never-meet",
+      "text": "The companies never work together, so eleven in twelve need not notice the file of the twelfth"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "never-meet",
+    "why": "Last year cost €900,000. With twelve systems each of the three would have hit one company in twelve, so about €75,000 in all. Add €360,000 for running them, and it is €435,000. A place of its own for opening files is much cheaper, and it would have helped once: €600,000 would still be gone. Nobody knows what the fourth company will think of. Twelve systems don’t need to know. It works only because the companies have nothing to do with each other.",
+    "cost": "€360,000 a year, and a small program in front that knows where each company lives. If that is down, all of them are.",
+    "whatFlips": "If it had been a damaged file all three times, a place of its own for opening files would have been enough, for far less money.",
+    "decidedBy": ["Each time another part gave way", "about €300,000 in refunds"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-cells",
+        "for": "Complete copies for a part of the customers keep a fault or a bad release from reaching the others"
+      },
+      {
+        "source": "aws-when-cells",
+        "for": "What copies cost: more machines, a layer in front, special tools; worth it only where failures are very dear"
+      }
+    ]
+  }
+}

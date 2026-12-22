@@ -1,0 +1,39 @@
+{
+  "id": "reach-the-gates-on-friday",
+  "card": "fork",
+  "decision": 48,
+  "domain": "events",
+  "text": "A ticket seller has 300 connections to its database, and whoever needs one takes one. On Friday at seven a big sale began. At the same time 20,000 people stood outside a stadium for 25 minutes, because the scanners at the gates couldn’t get a connection. The scanners need 20 of them. With 20 fewer, a big sale takes 21 minutes and a half instead of 20. Half of all buyers buy for several halls at once.",
+  "reasons": [
+    {
+      "id": "few-but-certain",
+      "text": "The scanners need little, but they need it at a certain moment"
+    },
+    {
+      "id": "each-hall",
+      "text": "If each hall had a system of its own, a sale for one could not disturb the others"
+    },
+    {
+      "id": "idle-all-day",
+      "text": "Connections kept for the scanners would do nothing for most of the day"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "few-but-certain",
+    "why": "20 of 300 connections belong to the scanners from now on. A big sale gets longer by a minute and a half, and nobody stands outside. On most days the 20 do nothing, that is true, and it is the price. A system for each hall would protect the gates as well. But every second purchase would then need two or three of them at once, and either all of it must work or none.",
+    "cost": "20 connections that mostly do nothing, and a big sale that takes a little longer.",
+    "whatFlips": "If every buyer bought for one hall only, and bad releases kept stopping everything, a system for each hall would be worth a thought.",
+    "decidedBy": [
+      "The scanners need 20 of them",
+      "Half of all buyers buy for several halls at once"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-bulkhead",
+        "for": "A pool for each kind of work or customer keeps one of them from using up all the room, and leaves some of it idle"
+      }
+    ]
+  }
+}
