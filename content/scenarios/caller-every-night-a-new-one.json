@@ -9,7 +9,7 @@
   "key": {
     "answer": "more",
     "why": "What spoke against the keys was the replacing. It hurt, so nobody did it, and a key in an old email went on working for months. Now it works until the next night, and nobody has to call anybody. With eight carriers there was never much else against it. Whoever steals tonight’s key still has a day, though, and may even fetch the next one. So somebody should look if one of the eight suddenly asks from two places.",
-    "runs": [],
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "owasp-secrets-management",

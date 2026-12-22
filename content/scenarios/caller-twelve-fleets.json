@@ -29,7 +29,7 @@
       "none of the firms took more than ten minutes",
       "that would mean a new system"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "owasp-secrets-management",

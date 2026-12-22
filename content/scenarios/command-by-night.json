@@ -21,7 +21,7 @@
   "key": {
     "answer": "where-it-is-used",
     "why": "The file goes past the check, and the next way in will do so too. Partners copy their lists from somewhere as well. A check for each way in has to be thought of each time, and guesses what a command looks like. If the text is given to the database as a value, it doesn’t matter by which way it came.",
-    "runs": [],
+    "runs": ["where-it-is-used", "where-it-is-used", "where-it-is-used"],
     "sources": [
       {
         "source": "owasp-sql-injection",

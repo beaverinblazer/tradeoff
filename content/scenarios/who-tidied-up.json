@@ -26,7 +26,7 @@
   "key": {
     "answer": "harmless-move",
     "why": "The right passes down from the folder above. That is what makes sharing so pleasant: let somebody in once, and all the rest follows. But it also means that a new place brings new readers. The eleven had been let into “Office” long ago. A good program knows this beforehand, since it can ask who will be able to see it, and says at the move: “Eleven more people will see this.”",
-    "runs": [],
+    "runs": ["harmless-move", "harmless-move", "harmless-move"],
     "sources": [
       {
         "source": "zanzibar",

@@ -9,7 +9,7 @@
   "key": {
     "answer": "more",
     "why": "The sore point of such a key is the lost or the new phone. If the key moves to the new one by itself, most of the forty trips are no longer needed, and a false page still gets nothing. It has a small price: whoever gets into that account might get the key as well. For somebody who loses the phone and the account together, the passport stays.",
-    "runs": [],
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "nist-authentication",

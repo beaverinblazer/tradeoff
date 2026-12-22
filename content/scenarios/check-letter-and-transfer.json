@@ -33,7 +33,7 @@
   "key": {
     "answer": "how-far-it-got",
     "why": "The clerk is the same before and after the letter is posted, and so is the shop. What has changed is the decision, and the payout. Only the service that keeps them knows if the letter is in the post or the bank has been there. So that service has to ask, at the moment when it changes something. The bank does come at some time of day, but nobody knows at which, so the clock doesn’t help.",
-    "runs": [],
+    "runs": ["how-far-it-got", "how-far-it-got", "how-far-it-got"],
     "sources": [
       {
         "source": "owasp-microservices-security",

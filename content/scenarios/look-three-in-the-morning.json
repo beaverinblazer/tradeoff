@@ -21,7 +21,7 @@
   "key": {
     "answer": "open-and-report",
     "why": "A lock that costs a life will be taken off, and then it is off for everybody. So there is a glass to break: the doctor gets in at once, says why, and in the morning somebody looks at it. Those who only want to know what a neighbour has will think twice. All records open for all, always, would have no such morning.",
-    "runs": [],
+    "runs": ["open-and-report", "open-and-report", "open-and-report"],
     "sources": [
       {
         "source": "azure-customer-lockbox",

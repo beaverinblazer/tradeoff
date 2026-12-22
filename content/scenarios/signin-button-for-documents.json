@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The idea is good: a false page gets nothing out of a key. What nobody has said yet is for whom it doesn’t work, and what happens on the worst day. The first good question finds out how strong the lock really is. The second finds out if there is a door for everybody.",
-    "runs": [],
+    "runs": [
+      ["lost-phone", "which-people"],
+      ["which-people", "lost-phone"],
+      ["which-people", "lost-phone"]
+    ],
     "sources": [
       {
         "source": "nist-authentication",

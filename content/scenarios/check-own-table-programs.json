@@ -28,7 +28,7 @@
       "writes the questions to it themselves",
       "Two of the fourteen companies are competitors"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "postgres-row-security",

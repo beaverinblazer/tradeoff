@@ -21,7 +21,7 @@
   "key": {
     "answer": "all-three-out",
     "why": "All three show the same password, so to the lab each of them is simply the practice. And deleting the program doesn’t take the password away from its maker, who may have kept it. If each program had its own yes, the practice could take back one and leave two.",
-    "runs": [],
+    "runs": ["all-three-out", "all-three-out", "all-three-out"],
     "sources": [
       {
         "source": "rfc-6749",

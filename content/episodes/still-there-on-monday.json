@@ -43,7 +43,7 @@
       "answer": "one-set",
       "reason": "five-copies",
       "why": "The gateway sees every request, but not the phone number in the answer, and it would have to learn all pages of all five services. A test for each copy sounds careful. But it only knows the rule that its team has written into it. On Friday, three tests would have been green and wrong, because nobody had told those teams either. If all five ask in one place, a change is made once and holds everywhere. The price: this place has to be quick and must hardly ever be down, for now all five wait for it.",
-      "runs": []
+      "runs": ["one-set", "one-set", "one-set"]
     }
   },
   "ladder": {

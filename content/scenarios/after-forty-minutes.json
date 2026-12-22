@@ -21,7 +21,7 @@
   "key": {
     "answer": "nobody-can-say",
     "why": "The server was the witness, and it was wiped. How long had the program been there? What did it send, and where to? The team now has to act as if everything on that server had been read. A copy of the disk would have taken a little longer. Another server for the sale and this one unplugged would have been better still.",
-    "runs": [],
+    "runs": ["nobody-can-say", "nobody-can-say", "nobody-can-say"],
     "sources": [
       {
         "source": "nist-incident-response",

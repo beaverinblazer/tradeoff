@@ -21,7 +21,7 @@
   "key": {
     "answer": "under-an-hour",
     "why": "The thief doesn’t go back, but forward: hash 0000, hash 0001, and compare. After 10,000 tries of a quarter of a second, or 42 minutes, each code is found. What was mixed in is on the list too. It only makes the thief begin again for each code. A slow hash protects a long password. Four digits need something else: a till that locks after a few tries, and a list that isn’t stolen.",
-    "runs": [],
+    "runs": ["under-an-hour", "under-an-hour", "under-an-hour"],
     "sources": [
       {
         "source": "owasp-password-storage",

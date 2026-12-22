@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Cleaner” sounds like a job, and with a job come the same rights everywhere. But a door code belongs to one house. The first good question finds out if the right hangs on the house. The second finds out who gives it. If the answers are “only some” and “the host”, three roles are three words, and the real rights are missing.",
-    "runs": [],
+    "runs": [
+      ["who-gives-it", "every-house"],
+      ["every-house", "who-gives-it"],
+      ["every-house", "who-gives-it"]
+    ],
     "sources": [
       {
         "source": "owasp-authorization",

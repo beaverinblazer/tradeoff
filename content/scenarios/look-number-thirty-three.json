@@ -21,7 +21,7 @@
   "key": {
     "answer": "four-in-five",
     "why": "2,400 of 3,000 are four in five. A small page that shows the number and what it means is enough for those, and there is nothing private on it. That leaves 600, twenty a day, and for so few a second person can really look and say yes. With 3,000 they would soon click without reading.",
-    "runs": [],
+    "runs": ["four-in-five", "four-in-five", "four-in-five"],
     "sources": [
       {
         "source": "azure-customer-lockbox",

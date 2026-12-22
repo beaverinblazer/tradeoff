@@ -28,7 +28,7 @@
       "a grandfather, last year’s trainer, the photographer",
       "it gets longer every week"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "zanzibar",

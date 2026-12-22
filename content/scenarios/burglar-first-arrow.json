@@ -21,7 +21,7 @@
   "key": {
     "answer": "the-stations",
     "why": "The first arrow comes from a box that we don’t watch, and it stands with somebody who earns more if it says more. The other two run between our own machines. The list will be paid exactly as it is, right or wrong, and the mistake has long been in it by then. The database is worth a look too, later in the hour.",
-    "runs": [],
+    "runs": ["the-stations", "the-stations", "the-stations"],
     "sources": [
       {
         "source": "owasp-threat-modeling",

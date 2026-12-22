@@ -21,7 +21,7 @@
   "key": {
     "answer": "inside-address",
     "why": "The test asked if it works, with 40 hosts who wanted it to. A burglar asks whose hand opens the address: it is a server that is allowed into rooms where the host isn’t. And the address of the salaries is spelled quite correctly. So the server that takes pictures should stand where it can reach nothing of ours.",
-    "runs": [],
+    "runs": ["inside-address", "inside-address", "inside-address"],
     "sources": [
       {
         "source": "owasp-threat-modeling",

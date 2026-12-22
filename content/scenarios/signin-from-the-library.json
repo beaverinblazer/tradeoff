@@ -28,7 +28,7 @@
       "on a computer in a library or on a relative’s phone",
       "may not depend on an account that people have with a private company"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "nist-authentication",

@@ -29,7 +29,7 @@
       "in summer nobody has time for them",
       "sign in there each day"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "nist-authentication",

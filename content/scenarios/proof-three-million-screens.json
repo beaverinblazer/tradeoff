@@ -29,7 +29,7 @@
       "can answer 20,000 questions a second",
       "ten minutes later, nothing may play"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "rfc-9700",

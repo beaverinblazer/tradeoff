@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "For sixteen programs nothing has changed, and the evening is still early enough there. But with a stolen phone somebody could now send another person’s pay elsewhere, for up to twelve hours. So the seventeenth has to ask at that moment whether the account is still open, or want the password once more. The choice still fits most of the work, but no longer all of it.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "owasp-json-web-tokens",

@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "Twelve servers sound like twelve places that check. But it is still one program that asks one store, and three times as many clicks from an office are still few. It would be different if twelve different programs each asked the store for every click, and one click went through five of them. Then somebody would have to count.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "owasp-session-management",

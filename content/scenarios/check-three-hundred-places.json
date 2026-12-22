@@ -23,7 +23,7 @@
         "whatFlips": "If a second program read the same table, it would not know the function, and only the table could still say no."
       }
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "postgres-row-security",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "their-browsers",
     "why": "The first wall held: the database wasn’t fooled. But the text travels on, and the next one to read it is a browser, for which other things are commands. So each place that uses the text needs its own wall. Being stored safely doesn’t make it harmless.",
-    "runs": [],
+    "runs": ["their-browsers", "their-browsers", "their-browsers"],
     "sources": [
       {
         "source": "owasp-cross-site-scripting",

@@ -43,7 +43,7 @@
       "answer": "key-in-phone",
       "reason": "nothing-to-type",
       "why": "Nobody guessed anything on Thursday. The couriers handed it over themselves, the code too. A password of sixteen characters is typed into the wrong page just as quickly, if with more mistakes, and a third code would have been the third thing they typed in. The key in the phone looks at the address first. If it isn’t ours, it doesn’t answer, however good the colours are. What remains is the day on which a phone is lost: then we have to know the courier by some other way, and that way must not be easier than the front door.",
-      "runs": []
+      "runs": ["key-in-phone", "key-in-phone", "key-in-phone"]
     }
   },
   "ladder": {

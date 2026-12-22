@@ -16,7 +16,7 @@
     "why": "The tool can break everything that customers see, so nobody who has left may still get in. The company’s own list knows that, and the tool’s list has forgotten 31. So let the company accounts open the door, and give the sixty from outside such an account with an end date. The five hours in March need an answer too: two accounts for emergencies, kept in a safe and tried twice a year. And the false page is caught where the company signs people in, with a key instead of a password, for all its tools at once.",
     "cost": "When the company accounts are down, only the two emergency accounts are left. Somebody has to look after those.",
     "whatFlips": "If most of the users came from fifty other firms, the company’s list would know hardly any of them.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "entra-revoke-access",

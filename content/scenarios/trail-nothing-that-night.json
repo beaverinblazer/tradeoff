@@ -21,7 +21,7 @@
   "key": {
     "answer": "proves-nothing",
     "why": "Any of the four could have done it and tidied up. But perhaps it was somebody who came in by another way, and there never was an entry. The log can’t tell the two apart. If a copy had gone at once to a place where the four can’t change anything, an empty hour would mean something. That protects the four as well.",
-    "runs": [],
+    "runs": ["proves-nothing", "proves-nothing", "proves-nothing"],
     "sources": [
       {
         "source": "owasp-logging",

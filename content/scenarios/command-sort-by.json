@@ -21,7 +21,7 @@
   "key": {
     "answer": "own-list",
     "why": "As a value it doesn’t work, the text says so. And whoever forbids one character bets that nobody finds a way without it. There are eleven columns, or thirty. So the program compares what it got with its own list and puts in its own word. What the browser sent never gets into the command.",
-    "runs": [],
+    "runs": ["own-list", "own-list", "own-list"],
     "sources": [
       {
         "source": "owasp-sql-injection",

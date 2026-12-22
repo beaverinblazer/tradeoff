@@ -25,7 +25,7 @@
     "whatFlips": "If each house decided for itself who may lend its old maps, the same job would no longer have the same rights everywhere.",
     "reason": "few-clear-jobs",
     "decidedBy": ["There are five jobs", "may lend any book to any reader, in all nineteen houses"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "owasp-authorization",

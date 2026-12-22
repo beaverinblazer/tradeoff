@@ -28,7 +28,7 @@
       "The rule is the same in all eleven services",
       "late, one of them by nineteen days"
     ],
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "owasp-authorization-patterns",

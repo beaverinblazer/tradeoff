@@ -21,7 +21,7 @@
   "key": {
     "answer": "five-remain",
     "why": "The log can only write down what it sees, and it sees “office”. It is of no use to protect a log well if it has nothing to say. Seven accounts would have cost an hour once. They would also help the four who didn’t do it.",
-    "runs": [],
+    "runs": ["five-remain", "five-remain", "five-remain"],
     "sources": [
       {
         "source": "owasp-logging",

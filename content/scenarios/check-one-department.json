@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "“Is an administrator” is a fact about the caller, and the gateway can know that. “Looks after this person’s department” needs the person who is to be changed, and the gateway sees only a number in an address. So the main check has to move to where the people are kept. The gateway may go on turning away everybody who isn’t an administrator at all.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "owasp-microservices-security",

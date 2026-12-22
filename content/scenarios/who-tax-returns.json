@@ -29,7 +29,7 @@
       "if it isn’t the return of a relative",
       "All of this stands in the return and in the staff files"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "nist-attribute-access",

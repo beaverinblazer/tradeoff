@@ -21,7 +21,7 @@
   "key": {
     "answer": "not-on-the-list",
     "why": "The 31 points were right for the drawing of that day. Since then, anybody who knows the email address can send something in, and the AI reads it. No calendar would have told the team that. What makes such a list old is a new arrow on the drawing, after two years or after two weeks.",
-    "runs": [],
+    "runs": ["not-on-the-list", "not-on-the-list", "not-on-the-list"],
     "sources": [
       {
         "source": "owasp-threat-modeling",

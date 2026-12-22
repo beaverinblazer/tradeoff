@@ -21,7 +21,7 @@
   "key": {
     "answer": "running-since-two",
     "why": "The build at two fell right into the eight hours. Withdrawing a version takes it from the page, not from the programs that already have it. The next build would even put it right. But until then a stranger’s code is running, and what it has seen since two o’clock is another question. With fixed versions, that night would have passed them by.",
-    "runs": [],
+    "runs": ["running-since-two", "running-since-two", "running-since-two"],
     "sources": [
       {
         "source": "slsa-threats",

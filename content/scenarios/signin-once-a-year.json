@@ -33,7 +33,7 @@
   "key": {
     "answer": "way-back-is-door",
     "why": "It makes little difference how good the lock is if nearly everybody comes through the side door. An angler has forgotten the password, a former pupil has lost the phone and the address. So the work belongs into the way back: a code by post, a second person who vouches, or a proof made anew each time. The shared computer is only at the fishing club, and 70,000 people in a month are no crowd.",
-    "runs": [],
+    "runs": ["way-back-is-door", "way-back-is-door", "way-back-is-door"],
     "sources": [
       {
         "source": "nist-authentication",

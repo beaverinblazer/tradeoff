@@ -21,7 +21,7 @@
   "key": {
     "answer": "one-small-program",
     "why": "Five wrong tries for 40,000 numbers are 200,000 requests. At ten a second, that is five and a half hours. The lock was meant to keep strangers out, and now a stranger uses it to keep everybody out. It is better to slow down each further try, and to look at where the tries come from.",
-    "runs": [],
+    "runs": ["one-small-program", "one-small-program", "one-small-program"],
     "sources": [
       {
         "source": "owasp-credential-stuffing",

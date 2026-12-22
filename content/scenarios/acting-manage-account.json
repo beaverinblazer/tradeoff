@@ -21,7 +21,7 @@
   "key": {
     "answer": "redirect-money",
     "why": "Not giving away the password was right, but the yes was too large. What counts is not what an app is for, but what its token allows. The page should have asked for “read and change the calendar”. Then the thieves would have had a calendar.",
-    "runs": [],
+    "runs": ["redirect-money", "redirect-money", "redirect-money"],
     "sources": [
       {
         "source": "rfc-6749",

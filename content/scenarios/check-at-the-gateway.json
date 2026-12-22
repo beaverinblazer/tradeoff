@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Nobody gets past it” holds two claims. The first is that the gateway knows enough to decide, and that is only true for rules about the caller. The second is that there is no other way in. Ask for both, and leave the products to somebody else.",
-    "runs": [],
+    "runs": [
+      ["another-way-in", "needs-the-record"],
+      ["needs-the-record", "another-way-in"],
+      ["another-way-in", "needs-the-record"]
+    ],
     "sources": [
       {
         "source": "owasp-microservices-security",

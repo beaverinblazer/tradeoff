@@ -21,7 +21,7 @@
   "key": {
     "answer": "wednesday-at-nine",
     "why": "The 72 hours run from the moment the clinic knows of it, not from the break-in, so they end on Wednesday at 9:00. Noon is too late, and somebody else has to write. The number of letters can follow. What counts first is that it happened, what kind of letters they are, and what is being done.",
-    "runs": [],
+    "runs": ["wednesday-at-nine", "wednesday-at-nine", "wednesday-at-nine"],
     "sources": [
       {
         "source": "gdpr-33",

@@ -28,7 +28,7 @@
       "its maker signs in from outside to look after it",
       "one of them signs new versions of all its products"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "nist-zero-trust",

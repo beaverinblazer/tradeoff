@@ -28,7 +28,7 @@
       "chooses for each patient four or five people",
       "the names of all who can read these notes today"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "nist-attribute-access",

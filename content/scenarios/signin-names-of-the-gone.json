@@ -28,7 +28,7 @@
       "on the same day",
       "214 accounts in the program belong to people who left long ago"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "entra-revoke-access",

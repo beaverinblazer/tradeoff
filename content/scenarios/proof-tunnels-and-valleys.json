@@ -26,7 +26,7 @@
   "key": {
     "answer": "poor-signal",
     "why": "The phone asks for a new proof, the server replaces the stored one, and then the train goes into a tunnel. The answer never arrives. When the signal is back, the phone asks once more, with the only stored proof it has. That is the old one, and to the server this looks just like a thief. So the rule does what it should, and hits the wrong people. It helps to accept the last one again for a few seconds, or to tie the stored proof to the phone.",
-    "runs": [],
+    "runs": ["poor-signal", "poor-signal", "poor-signal"],
     "sources": [
       {
         "source": "rfc-9700",

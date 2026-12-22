@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "A key isn’t safe because it is secret. It is safe as long as somebody would notice that it isn’t secret any more, and could end it quickly. The first good question asks for that. The second asks how bad the hours until then would be.",
-    "runs": [],
+    "runs": [
+      ["what-it-opens", "who-replaces"],
+      ["what-it-opens", "who-replaces"],
+      ["what-it-opens", "who-replaces"]
+    ],
     "sources": [
       {
         "source": "owasp-secrets-management",

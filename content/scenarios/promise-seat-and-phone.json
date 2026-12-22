@@ -21,7 +21,7 @@
   "key": {
     "answer": "phone-readable",
     "why": "A changed seat is noticed at the door, that is what the signature is for. But it hides nothing: any phone that can read square codes shows the number. So put into it only what a stranger may know, such as the number of the ticket.",
-    "runs": [],
+    "runs": ["phone-readable", "phone-readable", "phone-readable"],
     "sources": [
       {
         "source": "owasp-json-web-tokens",

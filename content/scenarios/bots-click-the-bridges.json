@@ -21,7 +21,7 @@
   "key": {
     "answer": "fifth-of-a-cent",
     "why": "€2 for 1,000 puzzles is 0.2 cents each. People do solve them, just not the people the forum thinks of. If the puzzle were a hundred times as dear, it would still be 20 cents against €5, and real runners would have gone by then. What helps is on the other side: the voucher comes after the first run, or after a month.",
-    "runs": [],
+    "runs": ["fifth-of-a-cent", "fifth-of-a-cent", "fifth-of-a-cent"],
     "sources": [
       {
         "source": "owasp-credential-stuffing",

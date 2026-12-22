@@ -21,7 +21,7 @@
   "key": {
     "answer": "who-buys-how",
     "why": "Nothing was broken, not even a rule. The bots did what the page is made for, 1,250 times or more, each time as somebody else. More machines would have served them even faster. It shows if you put the buyers side by side: accounts from last week, one kind of device, three seconds from start to payment.",
-    "runs": [],
+    "runs": ["who-buys-how", "who-buys-how", "who-buys-how"],
     "sources": [
       {
         "source": "owasp-automated-threats",

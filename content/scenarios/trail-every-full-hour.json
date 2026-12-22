@@ -21,7 +21,7 @@
   "key": {
     "answer": "came-not-what",
     "why": "The copy of 14:00 has the entry of 13:40, and nobody can take it out again. The entry of 14:20 waited for 15:00, and by then it was gone. So the time between two copies is the time a burglar has for tidying up. If each line goes off at once, there is nothing left to tidy.",
-    "runs": [],
+    "runs": ["came-not-what", "came-not-what", "came-not-what"],
     "sources": [
       {
         "source": "owasp-logging",

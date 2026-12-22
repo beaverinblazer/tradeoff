@@ -21,7 +21,7 @@
   "key": {
     "answer": "thirty-readers",
     "why": "What people type is only hashed later, just before it is compared. The form still has the password itself, and the log takes the form word for word. That the log can’t be changed makes it worse, for now nobody can take the passwords out. So decide field by field what goes in.",
-    "runs": [],
+    "runs": ["thirty-readers", "thirty-readers", "thirty-readers"],
     "sources": [
       {
         "source": "owasp-logging",

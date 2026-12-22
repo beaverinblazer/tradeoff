@@ -29,7 +29,7 @@
       "the one who signed the prescription",
       "a team changes its rule about twice a year, when its own part of the clinic asks for it"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "owasp-authorization-patterns",

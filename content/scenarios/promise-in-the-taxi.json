@@ -21,7 +21,7 @@
   "key": {
     "answer": "like-any-other",
     "why": "Nobody has to guess a key that lies beside the lock. Encrypting helps when the thief gets one of the two and not the other. If the key had been kept outside the database, the copy in the taxi would have been useless, at least for the numbers.",
-    "runs": [],
+    "runs": ["like-any-other", "like-any-other", "like-any-other"],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

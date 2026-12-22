@@ -15,7 +15,7 @@
     "why": "Three wishes pull in three directions. The guests want to stay signed in for half a year, the thief must be out within twenty minutes, and on Tuesdays the store is gone for three. A proof for ten minutes, renewed after five, does all of it: five minutes to notice and ten to run out are fifteen, so the thief is out in time, nobody has to sign in, and a restart of three minutes falls between two renewals. And the nine services stop asking 40,000 times a second.",
     "cost": "The renewing has to be built well: a stored proof for half a year is what a thief will want next, so it is replaced at each use.",
     "whatFlips": "If a thief asked for money in the first minute, ten minutes would be too long, and each message to a host would have to look at the store.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "rfc-9700",

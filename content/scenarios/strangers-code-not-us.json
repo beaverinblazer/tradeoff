@@ -21,7 +21,7 @@
   "key": {
     "answer": "brought-along",
     "why": "In the file there is only what the team chose itself. Each of the eighteen has libraries of its own, and these have some too. What is really in the program is known by the build that put it together. If it writes a list each time, the answer takes five minutes and is true.",
-    "runs": [],
+    "runs": ["brought-along", "brought-along", "brought-along"],
     "sources": [
       {
         "source": "owasp-supply-chain",

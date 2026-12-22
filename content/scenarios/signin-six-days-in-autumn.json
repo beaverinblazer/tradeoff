@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "It is tempting to bring the sign-in home after such an autumn. But what was lost here? That a break-in there is also one here was the price from the first day, and now it has been paid once. The reasons still stand: 4,000 people begin or leave every month, and only the chains know who. Passwords of its own would be a prize for thieves too, and nothing says that the company would guard them better. What should change is something else: paying out money needs a second yes, and the company must be able to end all sign-ins of one chain by itself.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "okta-2023",

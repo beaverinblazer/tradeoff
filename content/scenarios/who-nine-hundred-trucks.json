@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "So much more of everything sounds like a new system. But the rule says “every truck”, and it is as short for 900 as for 120. Roles don’t get difficult because there is more to look after. They get difficult through exceptions, when the same job may do something here and not there. Ask again when the first role is called “driver, but only for the north”.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "nist-attribute-access",

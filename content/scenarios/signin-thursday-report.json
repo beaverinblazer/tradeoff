@@ -26,7 +26,7 @@
   "key": {
     "answer": "ends-here-too",
     "why": "The firm did everything right. But its system was asked only once, when the person signed in. After that the program gave out a proof of its own, and that one knew nothing of Monday. So the program must look again: by ending its own sessions after some hours, by asking the firm’s system now and then, or by letting that system tell it.",
-    "runs": [],
+    "runs": ["ends-here-too", "ends-here-too", "ends-here-too"],
     "sources": [
       {
         "source": "entra-revoke-access",

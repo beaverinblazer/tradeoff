@@ -43,7 +43,7 @@
       "answer": "own-short-lived",
       "reason": "already-inside",
       "why": "The stranger didn’t climb over the wall. We fetched them ourselves, at six in the morning. So “from inside” says nothing any more. A key for each service that is called sounds better. But the photo service has the keys that it needs, and now the stranger has them too, for nine days at least. With an identity of its own, the photo service can show only that it is the photo service, and the pay service has no business with photos. What is stolen today is worthless in an hour, unless the stranger is still inside. So it doesn’t replace throwing the library out.",
-      "runs": []
+      "runs": ["own-short-lived", "own-short-lived", "own-short-lived"]
     }
   },
   "ladder": {

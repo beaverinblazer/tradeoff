@@ -29,7 +29,7 @@
       "600 customers’ files had been copied",
       "about 20 clicks a second in all"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "owasp-session-management",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "five-past-eleven",
     "why": "Taking back the yes stops the next token, not the one that is already out. That one was fetched at 10:05 and is good for an hour, whatever happens at 10:10. If 55 minutes are too long, the tokens must be shorter, or the stations must ask somebody each time.",
-    "runs": [],
+    "runs": ["five-past-eleven", "five-past-eleven", "five-past-eleven"],
     "sources": [
       {
         "source": "rfc-6749",

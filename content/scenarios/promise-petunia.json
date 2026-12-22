@@ -21,7 +21,7 @@
   "key": {
     "answer": "can-read-all",
     "why": "Support doesn’t sit down and guess. The forum keeps the passwords so that they can be read, and so can whoever steals the list. Many members will use the same one for their email. A forum that hashes can’t answer the question at all. It can only offer to set a new one.",
-    "runs": [],
+    "runs": ["can-read-all", "can-read-all", "can-read-all"],
     "sources": [
       {
         "source": "owasp-password-storage",

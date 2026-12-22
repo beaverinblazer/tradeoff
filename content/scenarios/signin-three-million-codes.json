@@ -29,7 +29,7 @@
       "each message costs five cents",
       "at most four years old"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "owasp-credential-stuffing",

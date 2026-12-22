@@ -43,7 +43,7 @@
       "answer": "link-to-each",
       "reason": "what-belongs",
       "why": "“Bookkeeper of two” doesn’t say which two. So Oulu would need three more roles, and new ones in summer, and soon the board is full. A rule needs a fact that these two share and the other seven don’t, and there is none: the only fact is that somebody chose them. That is a link, from this person to this restaurant. Orders, invoices and staff hang on the restaurant and come along. In summer you take away one link and add another. The price: nobody can read any more what a bookkeeper may do from a single line. You have to ask, and follow the links.",
-      "runs": []
+      "runs": ["link-to-each", "link-to-each", "link-to-each"]
     }
   },
   "ladder": {

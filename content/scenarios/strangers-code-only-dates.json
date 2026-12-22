@@ -21,7 +21,7 @@
   "key": {
     "answer": "whatever-we-can",
     "why": "Forty lines are what it has today. The next version can have as many as it likes, and it runs inside the payout program, with all its rights. What a library is for says nothing about what it can do. Perhaps the forty lines are better written by the team itself.",
-    "runs": [],
+    "runs": ["whatever-we-can", "whatever-we-can", "whatever-we-can"],
     "sources": [
       {
         "source": "slsa-threats",

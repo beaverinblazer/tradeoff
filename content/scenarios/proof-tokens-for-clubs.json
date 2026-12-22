@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Everybody does that” is no reason, but it doesn’t make tokens wrong either. Two facts decide: how soon somebody must be out, and how many ask. With one program, tokens would solve a problem that the team doesn’t have, and bring one that it doesn’t have yet.",
-    "runs": [],
+    "runs": [
+      ["how-soon", "how-many-check"],
+      ["how-many-check", "how-soon"],
+      ["how-soon", "how-many-check"]
+    ],
     "sources": [
       {
         "source": "owasp-json-web-tokens",

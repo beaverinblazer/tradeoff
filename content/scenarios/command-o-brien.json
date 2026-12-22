@@ -21,7 +21,7 @@
   "key": {
     "answer": "part-of-command",
     "why": "In a command, the little stroke says where a text ends. So for the database the name was over after the O, and “Brien” was the next word of the command. O’Brien did that by accident. Others would do it on purpose, and there are other ways than this character. If the name is given as a value, it is saved as it is spelled.",
-    "runs": [],
+    "runs": ["part-of-command", "part-of-command", "part-of-command"],
     "sources": [
       {
         "source": "owasp-sql-injection",

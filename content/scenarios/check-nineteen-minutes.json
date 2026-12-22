@@ -26,7 +26,7 @@
   "key": {
     "answer": "one-stands-still",
     "why": "For nineteen minutes the new service gave no answer, and so the twenty said no, as they should. With rules of their own, each of them could have gone on alone. That is what the change has cost. One can win some of it back: run the service in several copies, or give each of the twenty the rules to work out itself. To say yes when nobody answers would be the wrong way out.",
-    "runs": [],
+    "runs": ["one-stands-still", "one-stands-still", "one-stands-still"],
     "sources": [
       {
         "source": "owasp-authorization-patterns",

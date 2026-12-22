@@ -21,7 +21,7 @@
   "key": {
     "answer": "rare-one",
     "why": "Per year, that is €200,000 for the first, about €47,000 for the second and €120,000 for the third. The weekly one hurts the most to look at and does the least. The ten years are a guess, of course. But even at once in fifteen years the first would still be ahead.",
-    "runs": [],
+    "runs": ["rare-one", "rare-one", "rare-one"],
     "sources": [
       {
         "source": "owasp-threat-modeling",

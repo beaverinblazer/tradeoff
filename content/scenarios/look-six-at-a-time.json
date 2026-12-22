@@ -21,7 +21,7 @@
   "key": {
     "answer": "about-six",
     "why": "The stranger is now one of the 200, with that person’s questions, and so with about six guests. The other 199 have their own. Before May it would have been two million. The new rule doesn’t keep the thief out. It decides what the theft is worth.",
-    "runs": [],
+    "runs": ["about-six", "about-six", "about-six"],
     "sources": [
       {
         "source": "azure-customer-lockbox",

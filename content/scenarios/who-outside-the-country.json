@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "Who may see which file is still decided person by person, and nothing does that better than a link. But where somebody sits at this moment, and at which computer, is a fact. No link knows it. So a rule has to come on top, and each look into such a file now has to pass both. The choice stays, but it no longer does everything.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "nist-attribute-access",

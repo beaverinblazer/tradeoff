@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "Everything that spoke for it is gone. It was one team, and now it is two. Nothing came in from outside, and now strangers’ files are opened there, of which one may be built to take over the program that opens it. And whoever is in the network could reach the traffic lights and not only the lamps. From now on, each program must show who it is.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "nist-zero-trust",
