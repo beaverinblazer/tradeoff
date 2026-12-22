@@ -1,0 +1,32 @@
+{
+  "id": "conn-while-the-lab-thinks",
+  "note": "no-connection-left",
+  "domain": "clinics",
+  "text": "In front of a clinic group’s database stands a pool that lends out 40 connections. A question takes ten milliseconds, so there was always plenty. Since Monday one program borrows a connection, asks a laboratory over the internet for a result, waits two seconds for it, writes it down and gives the connection back. It does so 25 times a second.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "two-more-busy",
+      "text": "It is one program of many, so the others hardly notice it"
+    },
+    {
+      "id": "database-too-slow",
+      "text": "The database now takes two seconds for each question"
+    },
+    {
+      "id": "all-forty-lent",
+      "text": "Soon all 40 are lent out, and the others wait for one"
+    }
+  ],
+  "key": {
+    "answer": "all-forty-lent",
+    "why": "25 times a second, for two seconds each: that takes 50 connections, and there are 40. They are lent to a program that only waits for somebody else. The database is nearly idle, and still nobody gets through to it. So ask the laboratory first, and borrow a connection only for the writing. Then the same work takes a quarter of a connection.",
+    "runs": ["all-forty-lent", "all-forty-lent", "all-forty-lent"],
+    "sources": [
+      {
+        "source": "aws-rds-proxy",
+        "for": "A pool in front of the database lends out few connections to many programs; if too many ask, they wait or are refused"
+      }
+    ]
+  }
+}

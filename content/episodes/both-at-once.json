@@ -1,0 +1,42 @@
+{
+  "id": "both-at-once",
+  "unit": 14,
+  "place": 2,
+  "title": "Both at once",
+  "story": "The second region for the north is on the drawing. “With this one we have three,” says the plan, “and they will never all fail at the same time.” They stand in different countries, and there is no line between the north and the south.\n\n“Never,” says Liis, and lets the word stand there for a while. Then Liis turns the laptop round. “These people had five.”",
+  "diagram": {
+    "id": "dinner-time",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Datadog, March 2023. The company watches over other companies’ systems, from regions that stand on different continents and with three cloud providers. Each region works for itself: no lines run between them, and no part steers them all. New versions of the company’s own programs go to one region after the other. One morning, between six and seven, tens of thousands of machines lose their network. It happens in five regions, in the same hour. A machine that is restarted is well again. It takes more than a day until everything works. What had happened?",
+    "choices": [
+      {
+        "id": "own-version",
+        "text": "A new version of the company’s own program had a mistake, and it went to all the regions that morning"
+      },
+      {
+        "id": "moved-over",
+        "text": "One region failed first, and its work moved to the next ones, until they fell over as well"
+      },
+      {
+        "id": "system-update",
+        "text": "On all of them the operating system updated itself, at the same hour, as it had been set to do long ago"
+      },
+      {
+        "id": "steering-part",
+        "text": "The part that steers all the regions was down, and without it they could no longer find each other"
+      }
+    ],
+    "key": {
+      "answer": "system-update",
+      "why": "The machines’ operating system could fetch security updates by itself, an old setting that nobody thought of any more. It did so everywhere between six and seven. The update restarted a part of the network, and that part threw away the routes over which the programs talk to each other. On a machine that has just started this doesn’t happen, so no obvious test would have shown it. The regions had no line between them, but they had the same clock and the same setting. The company had thought of nearly everything that connects regions, and it said later that it had failed to imagine this. So look for what is the same in all of them: updates, certificates, settings, the hour. Then let it happen in one region first."
+    },
+    "postmortem": "datadog-2023"
+  },
+  "ladder": {
+    "decision": 35,
+    "steps": [3, 4]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "conn-three-thousand-allowed",
+  "note": "no-connection-left",
+  "domain": "documents",
+  "text": "A database has 16 processors, and all of them are busy. It allows 300 connections, and in the afternoon each of them has a question running. Programs that come later get an error. The team raises the limit to 3,000.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "ten-times-more",
+      "text": "About ten times as many questions are answered each second"
+    },
+    {
+      "id": "begun-not-done",
+      "text": "More questions are begun, and hardly any more are finished"
+    },
+    {
+      "id": "errors-as-before",
+      "text": "The errors stay as they were, because the processors are busy"
+    }
+  ],
+  "key": {
+    "answer": "begun-not-done",
+    "why": "The errors do go away, for now everybody gets in. But inside, the same 16 processors share their time among more questions, so each takes longer. And every connection needs some memory besides. The limit was where one felt it, and not what was missing. A few connections and a short wait in front of them would serve people better.",
+    "runs": ["begun-not-done", "begun-not-done", "begun-not-done"],
+    "sources": [
+      {
+        "source": "postgres-connections",
+        "for": "The number of connections is limited, usually to about 100 in PostgreSQL, and a higher limit takes more memory"
+      },
+      {
+        "source": "aws-rds-proxy",
+        "for": "A pool in front of the database lends out few connections to many programs; if too many ask, they wait or are refused"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "a-third-of-the-bill",
+  "unit": 14,
+  "place": 5,
+  "title": "A third of the bill",
+  "story": "There is now a list of machines that do nothing at night, and somebody is working on a contract for the rest. One line of the bill cares about neither: “Traffic, €300,000.”\n\n“But we don’t send anything,” says Marek. “We are the ones who get the orders.” Liis has drawn what goes back and forth in a month. The region stands in three buildings, some kilometres apart, so that one may burn down. Inside a building, traffic is free. From one building to the next, each gigabyte costs about two cents: one where it leaves, one where it arrives.",
+  "diagram": {
+    "id": "dinner-time",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the arrow that costs us the most.",
+    "key": {
+      "answer": "servers-menus",
+      "why": "The thickest arrow is the one to the cache, with 40,000 terabytes, and it costs nothing: both ends stand in building 1. Only two arrows cross the street. To the copy of the orders go 1,000 terabytes, for about €20,000, and they buy something: if the building burns down, the orders are still there. From the menu store come 14,000 terabytes, or 14 million gigabytes, for about €280,000 a month. And the menus change once or twice a day. A copy of them in each building, and most of that arrow is gone. It means one more thing to keep in step, and some months of work. But here that is soon paid for. (Prices are approximate, as in 2026.)",
+      "runs": ["servers-menus", "servers-menus", "servers-menus"]
+    }
+  },
+  "ladder": {
+    "decision": 63,
+    "steps": [4, 5]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "goal",
+  "unit": 14,
+  "place": 3,
+  "title": "Goal!",
+  "story": "In the sixty-third minute Estonia scores against Portugal. All over the north people jump up, hug each other and find that they are hungry. Within seconds the orders triple.\n\nThe part that watches the servers sees it at once and asks for new ones. After a minute they are there. That is quick, and it is too late: the queue has grown, and people have closed the app and gone to the fridge. “We lost the second half,” says Marek, who means the orders.\n\n“At least the servers did come,” says Liis. “Elsewhere they didn’t.”",
+  "diagram": {
+    "id": "dinner-time",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Slack, January 2021. It is the first working day of the year, after the quietest weeks. In the morning, as America comes to work, first some messages fail and then nothing opens any more. Changes of the same day are taken back, and nothing gets better. The servers that answer people have less to compute than usual, and yet nearly all of their workers are taken. In a quarter of an hour the system asks for 1,200 more servers. They are handed over, but most of them never begin to work. What had happened?",
+    "choices": [
+      {
+        "id": "too-little-power",
+        "text": "So many people came at once that the servers had too little computing power for them"
+      },
+      {
+        "id": "network-full",
+        "text": "The network between the company’s own systems was too small for the crowd and lost messages"
+      },
+      {
+        "id": "bad-change",
+        "text": "A change made that morning caused every page to ask for much more than before"
+      },
+      {
+        "id": "no-machines",
+        "text": "The cloud provider had no more machines to give on this first day of the year"
+      }
+    ],
+    "key": {
+      "answer": "network-full",
+      "why": "In the middle of the network, the provider ran a part that was meant to grow by itself. After the holidays it did not grow fast enough, and it dropped messages. So the workers waited for answers: all taken, with little to compute. The system first took that for a quiet hour and removed some servers, then saw the taken workers and asked for 1,200. Another program has to make each new server ready. It works over the same bad network, had never seen so many at once, and broke down. So the new servers stood there and did nothing. More machines help only if that is what’s missing, and if whatever makes them can carry the day. The company wrote itself a reminder: before the next holidays end, ask for a larger network."
+    },
+    "postmortem": "slack-2021"
+  },
+  "ladder": {
+    "decision": 37,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["what-breaks-first", "no-connection-left"]
+}

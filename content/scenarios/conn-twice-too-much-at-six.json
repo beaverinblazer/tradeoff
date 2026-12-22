@@ -1,0 +1,32 @@
+{
+  "id": "conn-twice-too-much-at-six",
+  "note": "no-connection-left",
+  "domain": "energy",
+  "text": "2,000 small programs want to know from a database who may charge a car and at what price. A pool stands in between: it holds 100 connections, and lets nobody wait longer than three seconds. At six in the evening, for ten minutes, twice as many questions come as the database can answer.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "half-get-no",
+      "text": "The database goes on at its pace, and about half of the questions are refused"
+    },
+    {
+      "id": "all-a-bit-later",
+      "text": "Everybody gets an answer, only some seconds later than usual"
+    },
+    {
+      "id": "overrun",
+      "text": "All 2,000 reach the database at once, and it answers nobody"
+    }
+  ],
+  "key": {
+    "answer": "half-get-no",
+    "why": "A pool lends out, it doesn’t work. The database answers as many questions as before, about half of those that come. The others wait, and after three seconds they are refused. With twice as much as it can do, waiting doesn’t help either: the line only gets longer for ten minutes. Without the pool it would be worse, for then the database might fall over. But who hears no, and what a car does then, still has to be decided.",
+    "runs": ["half-get-no", "half-get-no", "half-get-no"],
+    "sources": [
+      {
+        "source": "aws-rds-proxy",
+        "for": "A pool in front of the database lends out few connections to many programs; if too many ask, they wait or are refused"
+      }
+    ]
+  }
+}

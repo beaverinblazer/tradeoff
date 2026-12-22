@@ -1,0 +1,53 @@
+{
+  "id": "dark-at-twenty-to-seven",
+  "unit": 14,
+  "place": 1,
+  "title": "Dark at 18:40",
+  "story": "At 18:40 the whole northern region goes dark: all its buildings, all our machines in them, and with them dinner in ten countries. In the south they are eating as if nothing had happened.\n\nThere is nothing to repair, and nobody to call who doesn’t know already. Marek has restarted the phone, the laptop and, to be safe, the coffee machine. After three hours everything comes back by itself. By then hundreds of thousands of people have found something in the fridge.\n\nThe next morning the question is on the table: what do we want next time? “A few minutes without orders,” says everybody. “And the last few seconds of orders, if it has to be.” Three hours, says nobody.",
+  "diagram": {
+    "id": "dinner-time",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we prepare for taking orders?",
+    "choices": [
+      {
+        "id": "copies-elsewhere",
+        "text": "Copies in another region, and a plan to build everything anew there"
+      },
+      {
+        "id": "ready-region",
+        "text": "A second region that has everything already and waits"
+      },
+      {
+        "id": "both-take-orders",
+        "text": "Two regions in the north that both take orders all the time"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "never-notice",
+        "text": "If both take orders, nobody will ever notice when one is gone"
+      },
+      {
+        "id": "rare-evening",
+        "text": "Such an evening is rare, so it may cost some hours"
+      },
+      {
+        "id": "minutes-will-do",
+        "text": "Some minutes are bearable, some hours are not"
+      }
+    ],
+    "key": {
+      "answer": "ready-region",
+      "reason": "minutes-will-do",
+      "why": "Three hours were too long, and to build everything anew takes hours as well, on a day when everybody else is asking for machines. So somebody has to be waiting. A second region that already has the data, down to the last seconds, only needs the switch, and that takes minutes. Two regions that both take orders would save these minutes too. But each needs room for everybody, every new version goes to both, and each order must belong to one of them. Nobody has asked for that. What everybody forgets is to try the switch. Put a date on it now, while you still remember yesterday.",
+      "runs": ["ready-region", "ready-region", "ready-region"]
+    }
+  },
+  "ladder": {
+    "decision": 35,
+    "steps": [1, 2]
+  }
+}
