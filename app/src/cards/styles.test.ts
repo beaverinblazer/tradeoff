@@ -27,6 +27,12 @@ describe('the cards’ styles', () => {
     expect(rule('.card fieldset')).toContain('min-width: 0');
   });
 
+  it('the word on a button stays whole: the buttons go under each other first', () => {
+    expect(rule('.card button')).toContain('overflow-wrap: normal');
+    expect(rule('.card .taps')).toContain('flex-wrap: wrap');
+    expect(rule('.card .taps button')).toMatch(/flex: 1 0 /);
+  });
+
   it('the focus has a visible ring, round the whole choice', () => {
     expect(rule('.card :focus-visible')).toContain('outline: 2px solid var(--accent)');
     expect(rule('.card .choice:has(input:focus-visible)')).toContain(

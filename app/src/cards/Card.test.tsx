@@ -1,5 +1,6 @@
 import type { Scenario } from '@tradeoff/content/schema';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/preact';
+import { render as draw } from 'preact';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyHistory, recordAnswer } from '../schedule/history.ts';
 import { Card, type CardProps } from './Card.tsx';
@@ -211,6 +212,15 @@ describe('focus', () => {
     answerByTouch(shift);
     expect(focused()).toBe('Right');
     expect(document.activeElement?.tagName).toBe('H3');
+  });
+
+  it('is there as soon as the card is, so that no key is lost', () => {
+    // Drawn as in the app, without the test library waiting for all that comes later.
+    const root = document.body.appendChild(document.createElement('div'));
+    draw(cardOf(shift), root);
+    expect(focused()).toBe(questionOf(shift, library).heading);
+    draw(null, root);
+    root.remove();
   });
 
   it('comes with the card’s start, then with the scenario and its marks, in view', () => {

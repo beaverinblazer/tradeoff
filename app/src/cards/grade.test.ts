@@ -43,6 +43,7 @@ describe('a fork', () => {
 
   it('a reason never lifts a wrong option, nor lowers an accepted one', () => {
     expect(grade(fork, { picks: ['A'], reason: 'apart' })).toBe('wrong');
+    expect(grade(fork, { picks: ['A'], reason: 'cheap' })).toBe('wrong');
     expect(grade(fork, { picks: ['C'], reason: 'again' })).toBe('partial');
     expect(grade(fork, { picks: ['C'], reason: 'cheap' })).toBe('partial');
   });

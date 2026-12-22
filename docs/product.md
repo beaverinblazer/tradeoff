@@ -154,6 +154,13 @@ The schedule tracks each **decision**, not each card, and every review draws a s
 
 Every answer also takes a quick confidence tap, so the app can see whether your confidence tracks your accuracy, a sign of judgment. A right answer counts as Good and a wrong one as Again, with Redel's intervals: 0, 1, 3, 7, 16, 35, 75 and 150 days.
 
+**How a card works** (`app/src/cards/`):
+
+- **Commit, then see.** The choice comes first, with a reason on a fork and the accepted cost, in the learner's own words, on a messy case. The confidence tap (low, medium, high) comes last and gives the answer; nothing can be changed after it.
+- **Right, partial, wrong.** An accepted answer is partial. So are the right option for another reason, the next answer over on a shift, and two questions worth at least half of what the best two are. Where experts split on a shift or an ask card, what one of the three runs answered is partial too. The cost named on a messy case is not graded: it stands next to the key's.
+- **After the answer:** the result, whether experts split, why, what it costs, what would flip it, and the source, with the deciding words marked in the scenario. An accepted answer makes its own case, and a wrong option says when it would win.
+- **Reasons, choices and questions are shuffled,** the same way every time for a scenario. Options keep their letters.
+
 **How the schedule decides** (`app/src/schedule/`, its numbers in `rules.ts`):
 
 - **When a topic comes back.** Right moves it up one interval; wrong sends it back to the start, and it returns the same day, 3 cards later, while the time for reviews lasts. Partial credit is not wrong: the topic waits out the same interval again. A right answer counts up to a fifth of the interval early; before that it doesn't move the topic up.

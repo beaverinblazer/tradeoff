@@ -130,10 +130,15 @@
 }
 
 .card .taps {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
   margin-bottom: var(--space-2);
+}
+
+/* As wide as each other where there is room; with large letters they wrap. */
+.card .taps button {
+  flex: 1 0 6rem;
 }
 
 .card button {
@@ -149,6 +154,8 @@
   color: var(--on-accent);
   font: inherit;
   font-weight: 600;
+  /* Its word stays whole. */
+  overflow-wrap: normal;
   cursor: pointer;
 }
 

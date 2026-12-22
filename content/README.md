@@ -33,10 +33,14 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 - **Answer keys** hold what the three independent runs answered. If a run differs from the answer,
   the item needs `contested` with the reason experts split, and the other answer goes in
   `accepted`, for partial credit. For a shift, only another direction counts as differing; for an ask
-  card, only questions worth less; neither has an `accepted` list.
+  card, only questions worth less; neither has an `accepted` list, and what a run answered earns
+  partial credit there once the item is contested.
 - **An accepted answer makes its own case.** It has the same fields as the answer itself: why, and
   on a fork its reason, deciding words, cost and what flips it. A learner who picks it and gives its
   reason is right about the reason, and a Defend card on it is judged by its own cost.
+- **Order.** The app shuffles reasons, choices and questions, so none may lean on its place ("all of
+  the above"). A fork's right option with another reason earns only partial credit, so exactly one
+  reason must be the one that decides.
 - **Quotes.** `decidedBy` and a messy case's `constraints` repeat the scenario's words exactly.
 - **Fast-moving content** has `checked`, the day it was last checked. Decisions and notes in
   `ai-features` and `ai-agents` must have it. It fails once it is more than six months old, even if

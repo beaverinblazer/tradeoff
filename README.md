@@ -51,6 +51,11 @@ scheduler, pure functions with no screen or storage, in `app/src/schedule/`. Eve
 <http://localhost:5173/preview/diagram.html> shows made-up ones to try; `app/preview/` is not in the
 build.
 
+`app/src/cards/` is one component, `Card`, for all seven kinds of card. What a card asks
+(`question.ts`), how it is graded (`grade.ts`) and what it says after the answer (`feedback.ts`) are
+pure functions. Made-up cards to answer: <http://localhost:5173/preview/cards.html>, or one of them
+with its id, as in `cards.html#fixture-ask`.
+
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.
 

@@ -165,10 +165,10 @@ const question = (id: string, worth: number, text: string, why: string) => ({
   why,
 });
 const questions = [
-  question('waits', 3, 'Does anybody wait for the answer?', 'If so, only a direct call will do.'),
-  question('again', 2, 'Will anybody read old changes again?', 'If so, a log beats a queue.'),
   question('many', 1, 'How many changes are there a second?', 'All four can take this many.'),
+  question('waits', 3, 'Does anybody wait for the answer?', 'If so, only a direct call will do.'),
   question('language', 0, 'Which language are the services in?', 'All four work with any.'),
+  question('again', 2, 'Will anybody read old changes again?', 'If so, a log beats a queue.'),
 ];
 const askKey = {
   why: 'Who waits and who reads again decide between the four. The rest is detail.',
