@@ -2,8 +2,8 @@
   "id": "healthy-busy-evening",
   "card": "note",
   "note": "what-a-health-check-asks",
-  "domain": "energy",
-  "text": "It is six in the evening, and everybody plugs in a car. Eight servers of a charging company share 3,600 questions a second, and each of them can manage 500. Whoever answers the balancer’s check too late is taken out for five minutes. One server has just been taken out.",
+  "domain": "video",
+  "text": "It is Sunday evening, and everybody wants to see how the series ends. Eight servers of a video site share 3,600 requests a second, and each of them can manage 500. Whoever answers the balancer’s check too late is taken out for five minutes. One server has just been taken out.",
   "choices": [
     {
       "id": "fewer-carry-more",
@@ -15,7 +15,7 @@
     },
     {
       "id": "balances-out",
-      "text": "The load drops by an eighth, because the cars at the missing server simply wait"
+      "text": "The load drops by an eighth, because the viewers at the missing server simply wait"
     }
   ],
   "key": {
