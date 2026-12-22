@@ -52,7 +52,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Only our own staff use it, and they can wait a day | **A** no promise | Now and then a day without it | Google SRE book, ch. 3 |
 | 2 | Restaurants now use it every day. They notice when it is down, but two hours a quarter would not lose them | **B** a modest target | Someone on call, and slower releases once the error budget is spent | Google SRE book, ch. 3 |
 | 3 | Restaurants now take their orders on it: each minute down costs more than the engineering that would prevent it, and all it needs can match | **C** a very high target | The next step up may cost 100 times as much (2017), and change gets slower | Google SRE book, ch. 3 |
-| 4 | It can no longer work without a partner's system that promises 99.9% | ↩ **B** a modest target | Being honest about it: more spending on our side can't lift it | [AWS: availability](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/availability.html) |
+| 4 | It can no longer work without a partner's system that promises 99.9% | ↩ **B** a modest target | Being honest about it: more spending on our side can't lift it | AWS: availability with dependencies |
 
 ## Unit 2: APIs
 
