@@ -1,0 +1,32 @@
+{
+  "id": "apart-slow-morning",
+  "card": "note",
+  "note": "storage-apart-from-computing",
+  "domain": "assistant",
+  "text": "To save money, the computer beside a cloud database is switched off at night. The data lies in a storage service across the network. Every morning, the first questions take twenty times as long as they do at noon.",
+  "choices": [
+    {
+      "id": "fetch-over-network",
+      "text": "The computer has nothing at hand yet and must fetch it over the network"
+    },
+    {
+      "id": "data-was-lost",
+      "text": "Part of the data gets lost at night and has to be made again"
+    },
+    {
+      "id": "night-made-larger",
+      "text": "The storage has grown during the night, so each search takes longer"
+    }
+  ],
+  "key": {
+    "answer": "fetch-over-network",
+    "why": "What is read often is kept near the processor, and that is gone when the computer goes off. The data itself is safe in the storage. By noon the most wanted parts are close by again. Whether slow mornings are worth the saving is another question.",
+    "runs": ["fetch-over-network", "fetch-over-network", "fetch-over-network"],
+    "sources": [
+      {
+        "source": "neon-architecture",
+        "for": "Computing and storage talk over the network; a computer can be stopped and started without moving data, and keeps what it reads often close by"
+      }
+    ]
+  }
+}

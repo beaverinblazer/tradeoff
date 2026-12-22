@@ -1,0 +1,32 @@
+{
+  "id": "average-since-spring",
+  "card": "note",
+  "note": "what-an-average-hides",
+  "domain": "energy",
+  "text": "The app for car chargers answers in 300 milliseconds on average, today as in spring. Since then, three times as many drivers have complained that it is slow.",
+  "choices": [
+    {
+      "id": "look-at-slowest",
+      "text": "Look at the slowest answers, for they may be much slower while the average hardly moves"
+    },
+    {
+      "id": "drivers-impatient",
+      "text": "Drivers have become less patient, because the numbers are the same"
+    },
+    {
+      "id": "measure-longer",
+      "text": "Measure the average over a longer time, so that it becomes more exact"
+    }
+  ],
+  "key": {
+    "answer": "look-at-slowest",
+    "why": "If one answer in fifty takes four seconds and no longer one, the average rises by 60 milliseconds, and any small gain elsewhere hides that. For these drivers it is the difference between waiting and giving up.",
+    "runs": ["look-at-slowest", "look-at-slowest", "look-at-slowest"],
+    "sources": [
+      {
+        "source": "sre-service-levels",
+        "for": "An average hides the slow requests: look at the slowest twentieth or hundredth as well"
+      }
+    ]
+  }
+}

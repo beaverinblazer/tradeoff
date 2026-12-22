@@ -1,0 +1,32 @@
+{
+  "id": "fault-three-evenings",
+  "card": "note",
+  "note": "a-fault-is-not-a-failure",
+  "domain": "public",
+  "text": "An agency’s site was down on three evenings last year. Each time somebody had just typed a change into the settings by hand. Now there is money, and the plan is to buy a third server.",
+  "choices": [
+    {
+      "id": "check-changes",
+      "text": "A check before each change would have helped, and a third server wouldn’t"
+    },
+    {
+      "id": "third-server-helps",
+      "text": "With a third server, two would have gone on working"
+    },
+    {
+      "id": "more-training",
+      "text": "It was carelessness, so whoever typed it needs a course"
+    }
+  ],
+  "key": {
+    "answer": "check-changes",
+    "why": "No machine was broken on the three evenings. The wrong setting would have gone to the third server too. And people make mistakes after every course. What helps is a second look, or a trial on one server first.",
+    "runs": ["check-changes", "check-changes", "check-changes"],
+    "sources": [
+      {
+        "source": "internet-service-failures",
+        "for": "A fault in a part need not become a failure of the service; in two of three services, mistakes by the people who ran them were the main cause of failures"
+      }
+    ]
+  }
+}

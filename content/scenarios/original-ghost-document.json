@@ -1,0 +1,32 @@
+{
+  "id": "original-ghost-document",
+  "card": "note",
+  "note": "the-original-and-its-copies",
+  "domain": "documents",
+  "text": "The search finds a contract. You click on it, and the program says that there is no such document. The search works with a list of its own, which is made from the documents each night.",
+  "choices": [
+    {
+      "id": "documents-are-right",
+      "text": "The contract was deleted, and the list hasn’t heard of it yet"
+    },
+    {
+      "id": "list-is-right",
+      "text": "The contract is lost, since the list still knows it"
+    },
+    {
+      "id": "cannot-know",
+      "text": "Nobody can say which of them is right without asking the author"
+    }
+  ],
+  "key": {
+    "answer": "documents-are-right",
+    "why": "The list is made from the documents, never the other way round. So if they disagree, the documents are right, and the list is behind. Tonight it will be made anew, and the ghost is gone.",
+    "runs": ["documents-are-right", "documents-are-right", "documents-are-right"],
+    "sources": [
+      {
+        "source": "azure-materialized-view",
+        "for": "What was worked out from the original can be thrown away and built again; nobody changes it directly"
+      }
+    ]
+  }
+}

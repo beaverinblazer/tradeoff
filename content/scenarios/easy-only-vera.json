@@ -1,0 +1,32 @@
+{
+  "id": "easy-only-vera",
+  "card": "note",
+  "note": "easy-to-run",
+  "domain": "clinics",
+  "text": "Two designs for a clinic’s lab results are equally good on paper. One uses three clever tricks, and Vera, who thought of them, can explain them well. The other is plain, and a new colleague had it running again after ten minutes.",
+  "choices": [
+    {
+      "id": "plain-one",
+      "text": "Take the plain one, because Vera won’t be there on every bad night"
+    },
+    {
+      "id": "clever-one",
+      "text": "Take the clever one, as long as Vera writes everything down"
+    },
+    {
+      "id": "either-one",
+      "text": "Take either of them, since they are equally good"
+    }
+  ],
+  "key": {
+    "answer": "plain-one",
+    "why": "They are equal on paper, and nobody has to get up at night for paper. A trick has to be understood again by everybody who repairs it. What Vera writes down helps, but not as much as having nothing to explain.",
+    "runs": ["plain-one", "plain-one", "plain-one"],
+    "sources": [
+      {
+        "source": "operations-friendly-services",
+        "for": "Keep it simple, let it restart and repair itself, and turn long instructions into scripts that have been tried"
+      }
+    ]
+  }
+}

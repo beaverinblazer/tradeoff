@@ -1,0 +1,18 @@
+{
+  "id": "what-an-average-hides",
+  "area": "scale-and-choosing",
+  "title": "What an average hides",
+  "text": "An average is one number for everybody, and often it fits nobody. If 95 answers take 50 milliseconds and five take three seconds, the average is about 200. No one has ever waited 200.\nSo ask for the middle one, and for the slowest in a hundred. And count how many answers a page needs: if it waits for twenty, and one answer in a hundred is slow, then nearly every fifth page is slow.",
+  "decisions": [34],
+  "sources": [
+    {
+      "source": "sre-service-levels",
+      "for": "An average hides the slow requests: look at the slowest twentieth or hundredth as well"
+    },
+    {
+      "source": "tail-at-scale",
+      "for": "A page that waits for many answers is as slow as the slowest of them, so rare slow answers become common"
+    }
+  ],
+  "ddia": [2]
+}

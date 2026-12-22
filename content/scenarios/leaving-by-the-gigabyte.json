@@ -1,0 +1,32 @@
+{
+  "id": "leaving-by-the-gigabyte",
+  "card": "note",
+  "note": "leaving-a-vendor",
+  "domain": "video",
+  "text": "A video site keeps 900 terabytes with a vendor. Another one is cheaper by €2,000 a month. To take data out costs 5 cents for each gigabyte.",
+  "choices": [
+    {
+      "id": "two-years",
+      "text": "Leaving costs €45,000, and it takes nearly two years to earn that back"
+    },
+    {
+      "id": "two-weeks",
+      "text": "Leaving costs €450, and that is earned back in the first week"
+    },
+    {
+      "id": "never-back",
+      "text": "Leaving costs €4.5 million, so the site is tied for ever"
+    }
+  ],
+  "key": {
+    "answer": "two-years",
+    "why": "900 terabytes are 900,000 gigabytes, and at 5 cents that is €45,000. Divided by €2,000 it makes about 23 months, without the work of moving. Such fees are one reason why so few ever go.",
+    "runs": ["two-years", "two-years", "two-years"],
+    "sources": [
+      {
+        "source": "uk-cloud-market",
+        "for": "Fewer than one customer in a hundred changes the cloud provider in a year; fees for taking data out and services that differ stand in the way"
+      }
+    ]
+  }
+}

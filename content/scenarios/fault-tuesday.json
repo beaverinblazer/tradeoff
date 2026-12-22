@@ -1,0 +1,32 @@
+{
+  "id": "fault-tuesday",
+  "card": "note",
+  "note": "a-fault-is-not-a-failure",
+  "domain": "energy",
+  "text": "On Tuesday one of the two computers that steer the chargers in a city died. The other took over, and no driver noticed. On Friday the team is still proud of that, and the dead one still lies there.",
+  "choices": [
+    {
+      "id": "next-one-hurts",
+      "text": "The next fault will be a failure, so the dead computer comes first now"
+    },
+    {
+      "id": "proved-enough",
+      "text": "One computer has turned out to be enough, so the second can stay off"
+    },
+    {
+      "id": "report-failure",
+      "text": "It was a failure, even if no driver noticed, and the drivers should be told"
+    }
+  ],
+  "key": {
+    "answer": "next-one-hurts",
+    "why": "It was a fault, and the design did its work. But that work can be done only once. Until the second computer is back, there is nothing between the next fault and the drivers.",
+    "runs": ["next-one-hurts", "next-one-hurts", "next-one-hurts"],
+    "sources": [
+      {
+        "source": "internet-service-failures",
+        "for": "A fault in a part need not become a failure of the service; in two of three services, mistakes by the people who ran them were the main cause of failures"
+      }
+    ]
+  }
+}

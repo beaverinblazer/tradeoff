@@ -1,0 +1,32 @@
+{
+  "id": "original-sums-only",
+  "card": "note",
+  "note": "the-original-and-its-copies",
+  "domain": "energy",
+  "text": "To save room, a company deletes the readings of its meters after a month and keeps the sum of each day. In June it turns out that the sums have been worked out wrongly since January.",
+  "choices": [
+    {
+      "id": "cannot-be-redone",
+      "text": "The sums until May can’t be made again, because what they were made from is gone"
+    },
+    {
+      "id": "work-out-again",
+      "text": "The program can be put right and the sums worked out again since January"
+    },
+    {
+      "id": "sums-are-original",
+      "text": "The sums count as right now, since nothing contradicts them"
+    }
+  ],
+  "key": {
+    "answer": "cannot-be-redone",
+    "why": "What is worked out can be thrown away because the original is there. Here it was done the other way round. Whoever deletes an original should be sure that nobody will ever want to work it out again, or keep it somewhere cheap.",
+    "runs": ["cannot-be-redone", "cannot-be-redone", "cannot-be-redone"],
+    "sources": [
+      {
+        "source": "azure-materialized-view",
+        "for": "What was worked out from the original can be thrown away and built again; nobody changes it directly"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "apart-thirty-copies",
+  "card": "note",
+  "note": "storage-apart-from-computing",
+  "domain": "platform",
+  "text": "Thirty programmers each want a database of their own to try things out, and use it for an hour or two a day. The database they rent keeps its storage and its computers apart.",
+  "choices": [
+    {
+      "id": "pay-for-hours",
+      "text": "The computers can be off most of the day, and the data stays"
+    },
+    {
+      "id": "always-on",
+      "text": "All thirty computers must stay on, or the data is gone"
+    },
+    {
+      "id": "share-one",
+      "text": "Only one can be used at a time, since the storage is shared"
+    }
+  ],
+  "key": {
+    "answer": "pay-for-hours",
+    "why": "The data doesn’t live in the computer, so the computer may go. It is started when somebody needs it, a little slowly at first. What is left at night is the bill for the storage.",
+    "runs": ["pay-for-hours", "pay-for-hours", "pay-for-hours"],
+    "sources": [
+      {
+        "source": "neon-architecture",
+        "for": "Computing and storage talk over the network; a computer can be stopped and started without moving data, and keeps what it reads often close by"
+      },
+      {
+        "source": "aurora-storage",
+        "for": "The storage grows and shrinks by itself, and does not depend on how many computers read from it"
+      }
+    ]
+  }
+}

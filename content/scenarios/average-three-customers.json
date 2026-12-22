@@ -1,0 +1,32 @@
+{
+  "id": "average-three-customers",
+  "card": "note",
+  "note": "what-an-average-hides",
+  "domain": "documents",
+  "text": "A program for documents opens 99 of 100 pages within half a second. The rest take six. The team looks up who that is: nearly always the same three customers. They have the most pages, and they pay a third of all the income.",
+  "choices": [
+    {
+      "id": "best-ones-wait",
+      "text": "The best customers wait, although only one page in a hundred is slow"
+    },
+    {
+      "id": "good-enough",
+      "text": "99 of 100 is a good number, so the team can turn to other things"
+    },
+    {
+      "id": "three-of-many",
+      "text": "Three customers are too few to change a program for them"
+    }
+  ],
+  "key": {
+    "answer": "best-ones-wait",
+    "why": "One page in a hundred sounds like bad luck that everybody shares. Here it always hits the same ones. Whoever has the most data often waits the longest, so look at who is behind the slow hundredth before you call it small.",
+    "runs": ["best-ones-wait", "best-ones-wait", "best-ones-wait"],
+    "sources": [
+      {
+        "source": "sre-service-levels",
+        "for": "An average hides the slow requests: look at the slowest twentieth or hundredth as well"
+      }
+    ]
+  }
+}

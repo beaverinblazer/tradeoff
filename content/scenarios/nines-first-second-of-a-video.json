@@ -3,12 +3,12 @@
   "card": "shift",
   "decision": 34,
   "domain": "video",
-  "text": "A video app for phones wants a target of 99.99%: videos may fail to start for about four minutes a month. That means €35,000 a month, and new functions every second week.",
+  "text": "In a video app for phones, videos fail to start for about forty minutes a month. That is 99.9%. A plan wants 99.99%, or four minutes. It means €35,000 a month, and new functions only every second week.",
   "option": "C",
   "newFact": "A measurement: of a hundred starts, one fails because the phone has no connection just then.",
   "key": {
     "answer": "less",
-    "why": "Whoever taps and sees nothing can’t tell why. For each failed start that the expensive target prevents, the phones bring about ten others that stay. Going from 99.9% to 99.99% saves one start in a thousand, and one in a hundred fails anyway. The target is still possible, but hardly anybody would notice it.",
+    "why": "Whoever taps and sees nothing can’t tell why. For each failed start that the expensive target prevents, the phones bring about ten others that stay. The plan saves about one start in a thousand, and one in a hundred fails anyway. The target is still possible, but hardly anybody would notice it.",
     "runs": ["less", "less", "less"],
     "sources": [
       {

@@ -1,0 +1,32 @@
+{
+  "id": "leaving-two-at-once",
+  "card": "note",
+  "note": "leaving-a-vendor",
+  "domain": "payments",
+  "text": "“We will never be tied to anybody,” says a payment firm of fifteen people. So each of its programs has to run with two cloud vendors, every day.",
+  "choices": [
+    {
+      "id": "pay-every-day",
+      "text": "It pays for its freedom daily, and does without whatever only one of them has"
+    },
+    {
+      "id": "safest-and-free",
+      "text": "It gets its freedom for nothing, since it uses each vendor half as much"
+    },
+    {
+      "id": "twice-as-fast",
+      "text": "It gets new things done sooner, since it can pick the best of both"
+    }
+  ],
+  "key": {
+    "answer": "pay-every-day",
+    "why": "Fifteen people have to know two vendors, and test everything twice. And whatever is good at only one of them is out of reach. For some that is worth it. Most would be better off with one, and a plan for leaving.",
+    "runs": ["pay-every-day", "pay-every-day", "pay-every-day"],
+    "sources": [
+      {
+        "source": "uk-cloud-market",
+        "for": "Fewer than one customer in a hundred changes the cloud provider in a year; fees for taking data out and services that differ stand in the way"
+      }
+    ]
+  }
+}
