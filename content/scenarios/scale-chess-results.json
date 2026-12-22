@@ -1,0 +1,40 @@
+{
+  "id": "scale-chess-results",
+  "card": "fork",
+  "decision": 1,
+  "domain": "community",
+  "text": "Two friends have built an app where chess clubs post their results. It took them three weeks of evenings. Eleven clubs want to try it in September. One of them has a newsletter with 20,000 readers and says it may write about the app. That could bring thousands of people in a week, or nobody.",
+  "reasons": [
+    {
+      "id": "guess-and-cheap",
+      "text": "The crowd is only a maybe, and a second version would take a few weeks"
+    },
+    {
+      "id": "known-crowd",
+      "text": "A newsletter has a known number of readers, so the load can be planned"
+    },
+    {
+      "id": "steady-growth",
+      "text": "Clubs bring other clubs, so the numbers will climb steadily"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Nobody knows if the crowd comes, and building the app again would take three weeks. So what the eleven clubs need is enough. If the newsletter does write about it, the friends will have real numbers, and a busy week to be proud of.",
+    "cost": "If thousands do come at once, the app may be slow or down for some days, just when people see it for the first time.",
+    "whatFlips": "A date for the article, or a second version that would take half a year instead of three weeks.",
+    "reason": "guess-and-cheap",
+    "decidedBy": ["It took them three weeks", "or nobody"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-cost-principles",
+        "for": "Designing beyond planned growth may not pay off"
+      },
+      {
+        "source": "sacrificial-architecture",
+        "for": "Early on, being able to change matters more than being ready for a large load"
+      }
+    ]
+  }
+}

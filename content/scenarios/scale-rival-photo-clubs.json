@@ -1,0 +1,24 @@
+{
+  "id": "scale-rival-photo-clubs",
+  "card": "shift",
+  "decision": 1,
+  "domain": "community",
+  "text": "An app for photo clubs has 6,000 members, and for two years the number has grown by about 7% a month. A new design would take five months. The team plans one with room for ten times today.",
+  "option": "B",
+  "newFact": "A rival tells the newspapers that it has two million members.",
+  "key": {
+    "answer": "same",
+    "why": "The rival’s number says how large such an app can become, not how fast this one grows. The members, the 7% and the five months are as they were. A large number in the news feels like a reason to build bigger. But a design rests on your own load, unless something about it has changed.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "azure-performance-principles",
+        "for": "Plan capacity from what was measured and what can be forecast"
+      },
+      {
+        "source": "dean-wsdm-2009",
+        "for": "Design for about ten times, and plan a rewrite before about a hundred times"
+      }
+    ]
+  }
+}

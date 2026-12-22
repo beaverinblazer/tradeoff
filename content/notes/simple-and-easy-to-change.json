@@ -1,0 +1,13 @@
+{
+  "id": "simple-and-easy-to-change",
+  "area": "scale-and-choosing",
+  "title": "Simple, and easy to change",
+  "text": "Some of the difficulty belongs to the problem: an order must be paid, cooked and brought to a door. The rest we add ourselves, and we can take it out again.\nTwo questions help. Can somebody explain the design to a new colleague in five minutes? And if one choice turns out wrong, how much has to change with it? Parts that know little about each other can be changed one at a time. And a part that isn’t there never breaks.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "sre-simplicity",
+      "for": "Difficulty that belongs to the problem and difficulty we add, small releases, and code as a liability"
+    }
+  ]
+}

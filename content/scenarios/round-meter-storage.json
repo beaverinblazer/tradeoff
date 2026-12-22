@@ -1,0 +1,32 @@
+{
+  "id": "round-meter-storage",
+  "card": "note",
+  "note": "round-numbers",
+  "domain": "energy",
+  "text": "Each of 200,000 meters sends a reading of 100 bytes every 15 minutes. The company wants to keep them all for a year.",
+  "choices": [
+    {
+      "id": "one-disk",
+      "text": "That is roughly 700 GB, which fits on one large disk"
+    },
+    {
+      "id": "in-memory",
+      "text": "That is roughly 7 GB, which fits into the memory of a laptop"
+    },
+    {
+      "id": "many-machines",
+      "text": "That is roughly 70 TB, which needs a room of its own"
+    }
+  ],
+  "key": {
+    "answer": "one-disk",
+    "why": "96 readings a day from 200,000 meters are about 20 million, and at 100 bytes each that makes 2 GB a day. Times 365 is about 700 GB. Whether it is 600 or 800 changes nothing: it is not 7 and not 70,000.",
+    "runs": ["one-disk", "one-disk", "one-disk"],
+    "sources": [
+      {
+        "source": "sre-large-system-design",
+        "for": "Rough, reasonable numbers are enough to turn a drawing into machines, and to rule designs out"
+      }
+    ]
+  }
+}

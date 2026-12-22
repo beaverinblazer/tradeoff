@@ -1,0 +1,13 @@
+{
+  "id": "how-machines-share",
+  "area": "scale-and-choosing",
+  "title": "How machines share work: memory, disk or nothing",
+  "text": "Machines can work together in three ways. Many processors share one memory: that is one large computer, simple to program, and it only comes in certain sizes. Or several computers share the same disks: then they must agree on every write. Or they share nothing, and each looks after its own part of the data.\nSharing nothing grows the furthest. The price: somebody must decide who holds what, and keep the work evenly spread. And a second machine helps only if it doesn’t wait for the same thing as the first.",
+  "decisions": [],
+  "sources": [
+    {
+      "source": "shared-nothing",
+      "for": "Three ways to build a system from many processors, and what each is good and bad at"
+    }
+  ]
+}

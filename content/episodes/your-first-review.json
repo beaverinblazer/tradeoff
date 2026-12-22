@@ -1,0 +1,50 @@
+{
+  "id": "your-first-review",
+  "unit": 1,
+  "place": 1,
+  "title": "Your first review",
+  "story": "You have just joined a small company in Tallinn. In six weeks it opens: people will order dinner on their phones, and couriers on bicycles will bring it. There are three engineers, one server and a lot of coffee. Your task is to lead the design reviews.\n\nOn your second day Liis, one of the three, puts a drawing on the table. It has three boxes. “Can we go live with this?” The next meeting starts in ten minutes.",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "You have ten minutes. What do you ask first?",
+    "choices": [
+      {
+        "id": "one-server",
+        "text": "Why is there only one server?"
+      },
+      {
+        "id": "night-call",
+        "text": "Who gets the call when it breaks at night?"
+      },
+      {
+        "id": "what-for",
+        "text": "What may never go wrong, and for how many orders?"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "others-depend",
+        "text": "Without this answer, no other answer can be called good or bad"
+      },
+      {
+        "id": "breaks-first",
+        "text": "It points at the part that will break first"
+      },
+      {
+        "id": "quick-to-fix",
+        "text": "It is the one thing that can still be put right before the opening"
+      }
+    ],
+    "key": {
+      "answer": "what-for",
+      "reason": "others-depend",
+      "why": "One server may be plenty for a hundred orders a day, and far too little for a hundred thousand. Until you know what may never go wrong and for how many orders, you can’t say if one server is a mistake. Here the answer was: no paid order may ever get lost, and a hundred orders a day would make everybody happy. Suddenly three boxes look quite good. The other two questions are good ones too, but they come second.",
+      "runs": ["what-for", "what-for", "what-for"]
+    }
+  },
+  "notes": ["ask-before-drawing", "challenge-a-design"]
+}

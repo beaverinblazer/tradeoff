@@ -1,0 +1,32 @@
+{
+  "id": "challenge-forgotten-reason",
+  "card": "note",
+  "note": "challenge-a-design",
+  "domain": "stays",
+  "text": "After a lively hour everybody agreed that search results are put in order on the server, not on the phone. Four months later a new colleague asks why. Nobody can remember, so the lively hour takes place again.",
+  "choices": [
+    {
+      "id": "write-three-lines",
+      "text": "Three lines were missing: what was decided, what was turned down, and why"
+    },
+    {
+      "id": "longer-review",
+      "text": "The review was too short to settle such a question"
+    },
+    {
+      "id": "bad-decision",
+      "text": "The decision was weak, or somebody would still know the reason"
+    }
+  ],
+  "key": {
+    "answer": "write-three-lines",
+    "why": "Good decisions are forgotten as quickly as bad ones. Three lines would have saved the second hour, and they would also say when to think again: if the reason is gone, so is the decision.",
+    "runs": ["write-three-lines", "write-three-lines", "write-three-lines"],
+    "sources": [
+      {
+        "source": "azure-decision-record",
+        "for": "Record the context, the options and the reason, and add a new record when a decision changes"
+      }
+    ]
+  }
+}

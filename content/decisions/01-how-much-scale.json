@@ -1,0 +1,151 @@
+{
+  "number": 1,
+  "unit": 1,
+  "area": "scale-and-choosing",
+  "question": "How much scale do we design for now?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Today’s load, with its limit written down",
+      "winsWhen": "Growth is a guess, and replacing the design later is cheap.",
+      "costs": "A limit you know about. If growth comes after all, you redesign, perhaps in a hurry.",
+      "givenAwayBy": [
+        "today’s load",
+        "current load",
+        "simplest thing",
+        "as small as possible",
+        "start small",
+        "rewrite it later"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Room for about ten times today",
+      "winsWhen": "Growth is visible in the numbers, and a redesign takes months.",
+      "costs": "Work and machines now for load that is not here yet, and still a redesign one day.",
+      "givenAwayBy": [
+        "ten times",
+        "10×",
+        "10x",
+        "tenfold",
+        "order of magnitude",
+        "headroom",
+        "room to grow"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "The final scale from day one",
+      "winsWhen": "The load is signed or has a fixed date, or the choice is nearly impossible to undo.",
+      "costs": "Months of work before the first extra user. If the load never comes, most of it is wasted.",
+      "givenAwayBy": [
+        "final scale",
+        "full scale",
+        "full load",
+        "from day one",
+        "final size",
+        "end state"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Time until the first version works",
+      "values": {
+        "A": "Short",
+        "B": "Longer",
+        "C": "Longest, often months"
+      }
+    },
+    {
+      "name": "Cost while the load is still small",
+      "values": {
+        "A": "Low",
+        "B": "Some machines and work are idle",
+        "C": "Most of it is idle"
+      }
+    },
+    {
+      "name": "If growth comes sooner than expected",
+      "values": {
+        "A": "You redesign under pressure",
+        "B": "You have time to plan the next design",
+        "C": "You are ready, if the guess was right"
+      }
+    },
+    {
+      "name": "If growth never comes",
+      "values": {
+        "A": "Almost nothing is lost",
+        "B": "A little is lost",
+        "C": "Months are lost"
+      }
+    },
+    {
+      "name": "Parts to keep running",
+      "values": {
+        "A": "Few",
+        "B": "A few more",
+        "C": "Many, from the first day"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How sure the growth is: a signed number, a measured curve or a hope.",
+    "What changing the design later costs: a weekend, or half a year.",
+    "What too much load would do: a slow page, or a lost day that never comes back.",
+    "How many people there are to build it and keep it running."
+  ],
+  "whatFlips": [
+    "A signed contract or a launch date moves today’s load to the final scale.",
+    "A redesign that now takes months instead of weeks moves today’s load to ten times.",
+    "A choice that turns out to be easy to undo moves the final scale back to today’s load."
+  ],
+  "keepInMind": [
+    "Write the limit down as a number, with the point at which work on the next design begins: “It carries 40 orders a minute. At 20, we start.”",
+    "More machines are not more speed. Some large systems needed hundreds of processor cores to beat one well-written program on a single one (2015).",
+    "Only the parts that are hard to undo need the long look ahead. The rest can stay small."
+  ],
+  "lens": {
+    "questions": [
+      "What is today’s number, and what was it three months ago?",
+      "Which part reaches its limit first, and at what number?",
+      "If this is too small, how long does the next design take?",
+      "What do we not build while we build this?"
+    ],
+    "warningSigns": [
+      "A number for the future that nobody can explain.",
+      "“We will need it anyway”, with no date.",
+      "Many machines for a load that one could carry.",
+      "A limit that everybody feels and nobody has written down."
+    ],
+    "strongAnswer": "“We have 1,600 orders a day, and the number has grown all year. The next redesign takes six months. So this one carries 16,000 a day, and at 8,000 we start on the one after it.”"
+  },
+  "sources": [
+    {
+      "source": "dean-wsdm-2009",
+      "for": "Design for about ten times the growth, and plan to rewrite before about a hundred times: the right design at one size can be very wrong at another"
+    },
+    {
+      "source": "sacrificial-architecture",
+      "for": "Replacing a system later can be the plan, and not a failure"
+    },
+    {
+      "source": "cost-paper",
+      "for": "Many large systems need a lot of machines to beat one good program, or never do"
+    },
+    {
+      "source": "azure-cost-principles",
+      "for": "Designing beyond the planned growth may not pay off"
+    },
+    {
+      "source": "azure-performance-principles",
+      "for": "Plan capacity from measurements, and wait with major optimizations until there is data"
+    },
+    {
+      "source": "sre-launches",
+      "for": "Machines for a launch must be asked for far enough ahead"
+    }
+  ],
+  "ddia": [1, 2]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "simple-two-spare-parts",
+  "card": "note",
+  "note": "simple-and-easy-to-change",
+  "domain": "public",
+  "text": "Two designs for parking permits do the same job. One has three parts. The other has nine, and two of them are there “in case we need them one day”. Nobody can say when.",
+  "choices": [
+    {
+      "id": "leave-them-out",
+      "text": "Without a date they are only something more to look after"
+    },
+    {
+      "id": "no-harm",
+      "text": "A part that is not used does no harm, so they can stay"
+    },
+    {
+      "id": "small-is-simple",
+      "text": "Nine parts are the simpler design, since each of them is smaller"
+    }
+  ],
+  "key": {
+    "answer": "leave-them-out",
+    "why": "Each part has to be updated, watched and explained, also when it does nothing. If the day comes, the part can be added then, and by that time you will know what it must do.",
+    "runs": ["leave-them-out", "leave-them-out", "leave-them-out"],
+    "sources": [
+      {
+        "source": "sre-simplicity",
+        "for": "Difficulty that belongs to the problem and difficulty we add, small releases, and code as a liability"
+      }
+    ]
+  }
+}

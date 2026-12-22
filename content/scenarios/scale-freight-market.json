@@ -1,0 +1,41 @@
+{
+  "id": "scale-freight-market",
+  "card": "price",
+  "decision": 1,
+  "domain": "logistics",
+  "text": "A new market place for empty trucks builds for all of Europe at once: many machines in three countries, everything doubled. Today it has twelve customers in one port, and the first of them can start in eight months.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "early-lessons",
+      "text": "Months of learning from real use"
+    },
+    {
+      "id": "sudden-crowd",
+      "text": "Safety against a sudden crowd"
+    },
+    {
+      "id": "more-machines",
+      "text": "The chance to add machines later"
+    },
+    {
+      "id": "low-price-each",
+      "text": "A low cost for each truck once there are very many"
+    }
+  ],
+  "key": {
+    "answer": "early-lessons",
+    "why": "The market place is ready for a crowd, can add machines, and may be cheap for each truck one day. What it doesn’t have is somebody who uses it. For eight months nobody tells the team what is wrong with it, and what they learn then may change the design they have just built for a whole continent.",
+    "runs": ["early-lessons", "early-lessons", "early-lessons"],
+    "sources": [
+      {
+        "source": "sacrificial-architecture",
+        "for": "Early on, being able to change matters more than being ready for a large load"
+      },
+      {
+        "source": "azure-cost-principles",
+        "for": "Designing beyond planned growth may not pay off"
+      }
+    ]
+  }
+}

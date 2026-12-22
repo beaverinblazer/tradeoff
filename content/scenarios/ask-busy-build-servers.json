@@ -1,0 +1,32 @@
+{
+  "id": "ask-busy-build-servers",
+  "card": "note",
+  "note": "ask-before-drawing",
+  "domain": "platform",
+  "text": "The build servers are 70% busy, says a large screen in the corridor. It has said so for weeks. The programmers who wait for their builds call them slow. Nobody has asked how long they wait.",
+  "choices": [
+    {
+      "id": "measure-the-wait",
+      "text": "The minutes that people sit and wait are the number to start from"
+    },
+    {
+      "id": "all-is-well",
+      "text": "At 70% there is room left, so the servers are not the problem"
+    },
+    {
+      "id": "buy-more",
+      "text": "More servers come first, and the questions afterwards"
+    }
+  ],
+  "key": {
+    "answer": "measure-the-wait",
+    "why": "How busy a server is, is easy to measure, and no programmer has ever felt it. They feel the minutes until their build is done. That is the number a better design must bring down.",
+    "runs": ["measure-the-wait", "measure-the-wait", "measure-the-wait"],
+    "sources": [
+      {
+        "source": "sre-service-levels",
+        "for": "Start from what users care about, not from what is easy to measure"
+      }
+    ]
+  }
+}

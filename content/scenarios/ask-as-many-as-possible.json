@@ -1,0 +1,32 @@
+{
+  "id": "ask-as-many-as-possible",
+  "card": "note",
+  "note": "ask-before-drawing",
+  "domain": "video",
+  "text": "A sports club wants to show its matches live. How many people will watch? “As many as possible!” Last season, the best match had 3,000 viewers.",
+  "choices": [
+    {
+      "id": "start-from-last",
+      "text": "Last season’s number is a start, and how fast it may grow is the next question"
+    },
+    {
+      "id": "any-number",
+      "text": "The design must be able to carry any number of people"
+    },
+    {
+      "id": "no-design-yet",
+      "text": "Without a firm number for next season, no design can be made"
+    }
+  ],
+  "key": {
+    "answer": "start-from-last",
+    "why": "“As many as possible” is a wish and not a size. You rarely get a firm number, and you don’t need one: 3,000, and a guess at how much more, already rules out most drawings.",
+    "runs": ["start-from-last", "start-from-last", "start-from-last"],
+    "sources": [
+      {
+        "source": "azure-reliability-principles",
+        "for": "Agree on the important flows, the targets and the expected load, and let the design follow from them"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "challenge-battery-level",
+  "card": "note",
+  "note": "challenge-a-design",
+  "domain": "energy",
+  "text": "A plan for charging cars at night stands on five assumptions. Four of them would cost some days if they were wrong. The fifth: every car tells the charger how full its battery is. If that is wrong, there is no plan. Nobody has tried it with a real car.",
+  "choices": [
+    {
+      "id": "try-real-cars",
+      "text": "Borrow some cars this week and see"
+    },
+    {
+      "id": "small-ones-first",
+      "text": "Check the four small assumptions first, because that is quicker"
+    },
+    {
+      "id": "note-and-go-on",
+      "text": "Write the fifth down as a risk, and begin to build"
+    }
+  ],
+  "key": {
+    "answer": "try-real-cars",
+    "why": "One assumption carries the whole plan, and an afternoon with a few cars could prove it wrong. That is the cheapest day you will ever spend on it. To write a risk down is good, but not when you can remove it this week.",
+    "runs": ["try-real-cars", "try-real-cars", "try-real-cars"],
+    "sources": [
+      {
+        "source": "atam",
+        "for": "A review looks for risks early, and does not try to predict everything exactly"
+      }
+    ]
+  }
+}

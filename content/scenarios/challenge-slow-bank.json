@@ -1,0 +1,32 @@
+{
+  "id": "challenge-slow-bank",
+  "card": "note",
+  "note": "challenge-a-design",
+  "domain": "payments",
+  "text": "You are reading a colleague’s design for refunds. You are nearly sure it will go wrong when the bank is slow. The review starts in an hour.",
+  "choices": [
+    {
+      "id": "ask-and-listen",
+      "text": "Ask what happens if an answer takes a whole minute, and let them work it out"
+    },
+    {
+      "id": "bring-a-drawing",
+      "text": "Bring a better drawing of your own, so that no time is lost"
+    },
+    {
+      "id": "say-it-later",
+      "text": "Let it pass, and mention it in private afterwards"
+    }
+  ],
+  "key": {
+    "answer": "ask-and-listen",
+    "why": "A question shows the weak point and leaves the design with the person who made it. Perhaps they have an answer you didn’t think of. If you bring your own drawing, it is your design from then on, and you will be asked about it at night.",
+    "runs": ["ask-and-listen", "ask-and-listen", "ask-and-listen"],
+    "sources": [
+      {
+        "source": "atam",
+        "for": "A review looks for risks early, and does not try to predict everything exactly"
+      }
+    ]
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "decision": 1,
+  "setting": "The part that takes orders, in a delivery company that has just opened in one city.",
+  "steps": [
+    {
+      "change": "We open next month. Nobody knows how many people will order, and the code is small enough to replace in a few weeks.",
+      "best": "A",
+      "why": "Every number about the future is a guess here, and a wrong guess costs only a few weeks. So build what the first months need, and write down how much it can carry.",
+      "youPay": "A limit you know about, and a redesign if you pass it."
+    },
+    {
+      "change": "Orders have doubled every three months for a year. The code can still be replaced in a few weeks.",
+      "best": "A",
+      "why": "The growth is real now, but an answer to it still takes only a few weeks. If you wait, you design with measured numbers and not with guessed ones. One thing changes: somebody must watch how close the limit is.",
+      "youPay": "The same limit, and the duty to watch it.",
+      "contested": {
+        "why": "Orders that double every three months are sixteen times as many after a year. So some would build room for ten times now, and do the work once and in peace. Others wait, because the work stays small and every month brings better numbers."
+      }
+    },
+    {
+      "change": "The code has grown. Replacing it would now take half a year.",
+      "best": "B",
+      "why": "In half a year the load is four times as large, so a design for today would be full before the next one is ready. Room for about ten times buys the time to build the one after it. Much more than that is wasted: at a hundred times the load, another design is usually right.",
+      "youPay": "Work now for load that is not here yet."
+    },
+    {
+      "change": "A contract is signed. On 1 September it brings fifty times today’s orders.",
+      "best": "C",
+      "why": "Now the load has a number and a date, so it is no guess any more. Room for ten times would be full on the first morning. The work, the tests and the machines must all be ready before that day.",
+      "youPay": "Months of work before the first extra order, and a costly mistake if the contract falls through."
+    },
+    {
+      "change": "Now it is about something else: a new page for party orders. Nobody knows if anyone will open it, and it can be replaced in a week.",
+      "best": "A",
+      "why": "The company is large by now, but this page has no visitors yet. What counts is how sure its own load is and what a second try costs: a week.",
+      "youPay": "Perhaps doing it again, which is cheap here."
+    }
+  ],
+  "sources": [
+    {
+      "source": "dean-wsdm-2009",
+      "for": "Room for about ten times, and a rewrite before about a hundred times"
+    },
+    {
+      "source": "sacrificial-architecture",
+      "for": "Building something you expect to replace"
+    },
+    {
+      "source": "azure-cost-principles",
+      "for": "Not building beyond planned growth"
+    },
+    {
+      "source": "azure-performance-principles",
+      "for": "Waiting with major changes until use has been measured"
+    },
+    {
+      "source": "sre-launches",
+      "for": "Asking for capacity well before a launch"
+    },
+    {
+      "source": "cost-paper",
+      "for": "What a design for many machines costs when the load is small"
+    }
+  ]
+}

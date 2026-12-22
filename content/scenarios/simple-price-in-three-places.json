@@ -1,0 +1,32 @@
+{
+  "id": "simple-price-in-three-places",
+  "card": "note",
+  "note": "simple-and-easy-to-change",
+  "domain": "stays",
+  "text": "The price of a night is worked out in three places: on the search page, on the booking page and on the bill. Each has code of its own. In May the city brings in a tourist tax.",
+  "choices": [
+    {
+      "id": "may-differ",
+      "text": "Whoever forgets one of the three will show guests two different amounts"
+    },
+    {
+      "id": "safer-by-three",
+      "text": "Three separate sums are safer, for two of them will always be right"
+    },
+    {
+      "id": "tax-is-hard",
+      "text": "Taxes are difficult, and no design can change that"
+    }
+  ],
+  "key": {
+    "answer": "may-differ",
+    "why": "The tax belongs to the problem. Having to add it three times doesn’t: we made that ourselves. With one place that knows the price, May would be a small change.",
+    "runs": ["may-differ", "may-differ", "may-differ"],
+    "sources": [
+      {
+        "source": "sre-simplicity",
+        "for": "Difficulty that belongs to the problem and difficulty we add, small releases, and code as a liability"
+      }
+    ]
+  }
+}

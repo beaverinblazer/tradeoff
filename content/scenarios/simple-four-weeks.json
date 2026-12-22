@@ -1,0 +1,32 @@
+{
+  "id": "simple-four-weeks",
+  "card": "note",
+  "note": "simple-and-easy-to-change",
+  "domain": "assistant",
+  "text": "New colleagues need four weeks until they understand how a customer’s question reaches the right answer. “Our business is complicated,” says the team. The rules of the business fit on one page.",
+  "choices": [
+    {
+      "id": "added-by-design",
+      "text": "Most of what is hard here was built in, and can be taken out"
+    },
+    {
+      "id": "learn-it",
+      "text": "What is hard here belongs to the business, so everybody has to learn it"
+    },
+    {
+      "id": "better-guide",
+      "text": "What is missing is a longer guide for new colleagues"
+    }
+  ],
+  "key": {
+    "answer": "added-by-design",
+    "why": "If the rules take one page and the system takes four weeks, the difference was added on the way. It crept in one good reason at a time. A longer guide would only describe it better.",
+    "runs": ["added-by-design", "added-by-design", "added-by-design"],
+    "sources": [
+      {
+        "source": "sre-simplicity",
+        "for": "Difficulty that belongs to the problem and difficulty we add, small releases, and code as a liability"
+      }
+    ]
+  }
+}

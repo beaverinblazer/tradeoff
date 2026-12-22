@@ -1,0 +1,48 @@
+{
+  "id": "scale-seats-and-licences",
+  "card": "compare",
+  "decision": 1,
+  "cases": [
+    {
+      "domain": "events",
+      "text": "A stadium sells its 40,000 season seats every year on the first Saturday in June, and all of them are gone by noon. There is no way to add a seat."
+    },
+    {
+      "domain": "public",
+      "text": "By law, all 26,000 taxis in a country must carry a new digital licence from 1 January. Without it they stay at home."
+    }
+  ],
+  "choices": [
+    {
+      "id": "known-before",
+      "text": "How much comes, and on which day, is known long before"
+    },
+    {
+      "id": "money-lost",
+      "text": "A failure would be costly, so nothing else counts"
+    },
+    {
+      "id": "slow-climb",
+      "text": "The load climbs slowly enough to follow it"
+    },
+    {
+      "id": "cheap-to-redo",
+      "text": "A mistake can be put right cheaply the week after"
+    }
+  ],
+  "key": {
+    "answer": "known-before",
+    "why": "Seats and taxis have little in common, but both loads can be read from a calendar. That is the case where you build for the whole size from the start. The cost of a failure matters too, but by itself it doesn’t tell you how much to build.",
+    "runs": ["known-before", "known-before", "known-before"],
+    "sources": [
+      {
+        "source": "sre-launches",
+        "for": "A launch can bring many times the normal load, and machines for it must be asked for well ahead"
+      },
+      {
+        "source": "azure-performance-principles",
+        "for": "Plan capacity from what was measured and what can be forecast"
+      }
+    ]
+  }
+}
