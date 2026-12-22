@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The shop hears nothing and asks again, which is the right thing to do. So the question isn’t how to stop it, but how to recognise it. That depends on what the call does, and on what it brings along.",
-    "runs": [],
+    "runs": [
+      ["same-wish", "set-or-add"],
+      ["set-or-add", "same-wish"],
+      ["same-wish", "set-or-add"]
+    ],
     "sources": [
       {
         "source": "aws-safe-retries",

@@ -28,7 +28,7 @@
     "why": "Thirty is a promise, and 34 is a limit. If the museum says yes to 36, about thirty come. Should there be 35 one day, the guide sees it at the door, so the stairs are safe, and the one left over gets a Sunday. With a strict thirty nobody is ever sent away, and every Friday five to eight places stay empty while sixty people sit at home. And to keep places until people answer doesn’t help if they don’t answer.",
     "cost": "Now and then somebody has come for nothing, and the guide works on a Sunday.",
     "whatFlips": "If people came by train from another country for it, a walk on Sunday wouldn’t make it good.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "us-oversold-flights",

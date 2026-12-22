@@ -43,7 +43,7 @@
       "answer": "one-with-the-plan",
       "reason": "nobody-sees-all",
       "why": "The order was lost between two steps. One was done, and the next never heard of it. So all four logs are right, and more words in them would be right too. No step took longer than a minute either: the one that is missing never began. What we lack is somebody who knows that after the fourth comes the fifth. One part that has the plan calls each step, writes down what is done, sees at once that nothing is happening, and knows what must be undone. With three steps that would have been too much. With six it is a relief, for support most of all.",
-      "runs": []
+      "runs": ["one-with-the-plan", "one-with-the-plan", "one-with-the-plan"]
     }
   },
   "ladder": {

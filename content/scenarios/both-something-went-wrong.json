@@ -26,7 +26,7 @@
   "key": {
     "answer": "right-first-time",
     "why": "The database can’t always tell a real clash from one that only looks like it. To be safe it throws one of the two out, and says so. That is part of the deal: whoever uses this setting must run such a change again. Here the program doesn’t, so the guests do it by hand. Booking and looking at other homes goes on as before.",
-    "runs": [],
+    "runs": ["right-first-time", "right-first-time", "right-first-time"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

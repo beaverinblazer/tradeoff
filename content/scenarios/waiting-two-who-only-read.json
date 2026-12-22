@@ -25,7 +25,7 @@
   "key": {
     "answer": "one-thrown-out",
     "why": "Both hold the row as readers. To change it, each needs the other to let go, and neither does before it is done. So there is no first and no second. If each program says at the beginning that it is going to change the row, the second waits right there, and all is well.",
-    "runs": [],
+    "runs": ["one-thrown-out", "one-thrown-out", "one-thrown-out"],
     "sources": [
       {
         "source": "postgres-explicit-locking",

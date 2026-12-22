@@ -25,7 +25,7 @@
   "key": {
     "answer": "same-mistake-twice",
     "why": "The program finds out if somebody has changed a sum by hand, or if a change got lost. It can’t find a mistake in the sums themselves, for it makes the same one. A check needs a second way: other code, or better, numbers from somebody else. The bank’s statement knows how much really went out.",
-    "runs": [],
+    "runs": ["same-mistake-twice", "same-mistake-twice", "same-mistake-twice"],
     "sources": [
       {
         "source": "sre-data-integrity",

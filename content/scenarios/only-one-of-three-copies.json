@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The team asks for a product, and has already chosen the kind of solution. Whether a lock is needed at all depends on two things: what two at once would do, and whether the place where the result goes can look after itself.",
-    "runs": [],
+    "runs": [
+      ["where-it-goes", "two-at-once"],
+      ["two-at-once", "where-it-goes"],
+      ["where-it-goes", "two-at-once"]
+    ],
     "sources": [
       {
         "source": "kleppmann-distributed-locking",

@@ -33,7 +33,7 @@
   "key": {
     "answer": "twice-is-fine",
     "why": "“Off” and “Bed 12, potassium” both say how things are to be, or how they are. The second time changes nothing, so nobody has to work out if the first one got through. One simply goes on until an answer comes. The poor line is only in the garage, and even a good one can lose an answer. A person who has to read it is there only in the clinic.",
-    "runs": [],
+    "runs": ["twice-is-fine", "twice-is-fine", "twice-is-fine"],
     "sources": [
       {
         "source": "aws-safe-retries",

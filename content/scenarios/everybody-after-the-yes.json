@@ -25,7 +25,7 @@
   "key": {
     "answer": "has-to-wait",
     "why": "The coordinator may have decided “yes” and told only the other one, just before it broke. Or it had decided “no”. From here both look the same. If this one gives up and the other has finished, the two disagree for good. Even if the other has heard nothing either, the decision may stand in the coordinator’s log. So: bring the coordinator back, or let a person decide who knows what is in that log.",
-    "runs": [],
+    "runs": ["has-to-wait", "has-to-wait", "has-to-wait"],
     "sources": [
       {
         "source": "consensus-on-commit",

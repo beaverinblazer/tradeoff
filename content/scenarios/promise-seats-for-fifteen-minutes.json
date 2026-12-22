@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "Fifteen minutes cost nothing to whoever only wants to block seats. So the price of this choice, seats that wait for nobody, has gone up a lot. People still need their four minutes, though, and without them they would lose their seat while typing. So the idea stays, but it needs limits: a shorter time, a few seats for each person, and something that a program can’t do a thousand times.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "building-on-quicksand",

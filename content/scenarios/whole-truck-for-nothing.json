@@ -21,14 +21,11 @@
   "key": {
     "answer": "C",
     "reason": "how-far-it-got",
-    "decidedBy": [
-      "listen to fourteen kinds of messages",
-      "four teams had to change their code"
-    ],
+    "decidedBy": ["listen to fourteen kinds of messages", "four teams had to change their code"],
     "why": "The way back is the hard part, and it is spread over five services. If one part knows the plan, it calls each step, writes down that it is done, and after a no it takes back exactly what was done. A new step is then a change in one place. The five teams aren’t free today: in May, four of them had to change something for a fifth. And customs is another office, which won’t hold anything open until the others are ready.",
     "cost": "One more part to build and to keep running. If it stands still, all moves stand still.",
     "whatFlips": "With two or three steps, and a no once in a while, each could go on starting the next.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-saga",

@@ -33,7 +33,7 @@
   "key": {
     "answer": "as-good-as-another",
     "why": "The guest was promised a room, not room 214, and the customer forty boxes, not these forty. So a broken promise costs a walk across the street, or a walk to the next shelf. That makes it easy to say yes at once. The hotel knew that it was promising more than it had, and the warehouse didn’t: the forklift came later. If somebody had booked the one room with the balcony, there would be nothing to swap it for.",
-    "runs": [],
+    "runs": ["as-good-as-another", "as-good-as-another", "as-good-as-another"],
     "sources": [
       {
         "source": "building-on-quicksand",

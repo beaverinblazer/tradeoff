@@ -25,7 +25,7 @@
   "key": {
     "answer": "both-get-it",
     "why": "Each sees the evening as it was when it began, and it was empty. Each adds a row of its own, so they don’t meet on any row, and nothing fails. The unchanging picture is just what hides the other booking. At “serializable” the database would throw one of them out.",
-    "runs": [],
+    "runs": ["both-get-it", "both-get-it", "both-get-it"],
     "sources": [
       {
         "source": "critique-of-isolation-levels",

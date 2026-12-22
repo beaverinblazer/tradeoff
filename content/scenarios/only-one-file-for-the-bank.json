@@ -15,7 +15,7 @@
     "why": "The bank can’t refuse anything, so a number that rises helps nobody there. And a lock that runs out is dangerous here: a copy that wakes up goes on and sends the second file. But “the file for 3 March” can be one row in the company’s own database. A copy may send only if it was the one that put the row in, and it does so before it sends. If it then dies, no other copy sends anything. That’s the price, and the evening has room for it: at half past six an alarm rings, one of the two people asks the bank, and decides.",
     "cost": "Once in a long while no file goes out by itself, and a person has to look.",
     "whatFlips": "If the bank refused a second file for the same day, every copy could simply try again until one gets through.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "postgres-constraints",

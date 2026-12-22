@@ -21,14 +21,11 @@
   "key": {
     "answer": "B",
     "reason": "crowd-and-short",
-    "decidedBy": [
-      "All of that takes 6 milliseconds",
-      "every second sale begins again"
-    ],
+    "decidedBy": ["All of that takes 6 milliseconds", "every second sale begins again"],
     "why": "120 sales of 6 milliseconds each make 720 milliseconds of work in every second. In a queue that fits, and each sale does its sum once. Beginning again does it twice or five times, and most of all when there is most to do. Four pages of rules don’t fit into one statement. And if the database watched over everything, it too would throw out one of two sales that meet, so they’d begin again as before.",
     "cost": "On Saturdays a sale waits for those before it. And at about 160 sales a second the row is full.",
     "whatFlips": "If the fee no longer depended on the old sum, the database could simply add each sale to the row in one step.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgres-explicit-locking",

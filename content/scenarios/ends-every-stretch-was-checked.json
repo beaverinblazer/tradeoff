@@ -25,7 +25,7 @@
   "key": {
     "answer": "only-between-machines",
     "why": "In the third machine the film lay in memory for a moment, and there a few bytes changed. What the machine then sent on arrived perfectly. A check on each stretch can’t see that, however many stretches there are. The studio must work out a sum over the whole film, and the site must work it out again from what it has saved.",
-    "runs": [],
+    "runs": ["only-between-machines", "only-between-machines", "only-between-machines"],
     "sources": [
       {
         "source": "end-to-end-arguments",

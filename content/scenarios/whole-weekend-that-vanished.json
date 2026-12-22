@@ -26,7 +26,7 @@
   "key": {
     "answer": "stays-as-shown",
     "why": "Each step is finished by itself, and everybody can see it, although a later one may still fail. So for twenty seconds there was a train, and then there wasn’t. The part that leads knows how far it is, gives the train back, and can learn a fourth step. It can also help here: the page can say “We are putting your weekend together” until the last step is done.",
-    "runs": [],
+    "runs": ["stays-as-shown", "stays-as-shown", "stays-as-shown"],
     "sources": [
       {
         "source": "azure-saga",

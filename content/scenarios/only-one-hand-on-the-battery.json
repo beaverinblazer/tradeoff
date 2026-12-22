@@ -21,14 +21,11 @@
   "key": {
     "answer": "C",
     "reason": "battery-can-tell",
-    "decidedBy": [
-      "for up to forty seconds",
-      "must have a new order within ten seconds"
-    ],
+    "decidedBy": ["for up to forty seconds", "must have a new order within ten seconds"],
     "why": "A limit of a minute would outlast the sleep. But if a program dies, the battery would wait a minute for its next order, and it may wait ten seconds. So the limit has to be shorter than the longest sleep, and one of them will wake up too late again. The battery can protect itself: each lock comes with a higher number, each order brings it along, and an order with a lower number than the last is refused.",
     "cost": "The battery’s own program has to be changed, and every order must bring its number.",
     "whatFlips": "If a wrong order cost a few cents, the lock alone would do.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "redis-distributed-locks",

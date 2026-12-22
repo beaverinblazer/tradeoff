@@ -25,7 +25,7 @@
   "key": {
     "answer": "last-four-are-enough",
     "why": "“Visa, ending in 4242” is all a person needs to know their card. The payment company sends these facts along with its answer, and they aren’t secret. A whole number, encrypted or not, brings the company under all of the rules, with perhaps more than 300 points to fulfil. All that for a line that nobody can read anyway.",
-    "runs": [],
+    "runs": ["last-four-are-enough", "last-four-are-enough", "last-four-are-enough"],
     "sources": [
       {
         "source": "stripe-security",

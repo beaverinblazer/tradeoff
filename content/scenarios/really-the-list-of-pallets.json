@@ -25,7 +25,7 @@
   "key": {
     "answer": "all-stand-still",
     "why": "One after another also means that nobody can overtake. The list is a request like the others and takes its turn, and behind it 6,000 scans pile up. The store is quick because everything it does is short. For the list, the office needs a copy, or many small questions.",
-    "runs": [],
+    "runs": ["all-stand-still", "all-stand-still", "all-stand-still"],
     "sources": [
       {
         "source": "redis-latency",

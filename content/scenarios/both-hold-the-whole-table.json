@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The team brings a cure that stops all shops because of one. Which rows the rule looks at says how much has to be protected. How often two meet and how long the work takes says how.",
-    "runs": [],
+    "runs": [
+      ["how-often-how-long", "which-rows"],
+      ["which-rows", "how-often-how-long"],
+      ["how-often-how-long", "which-rows"]
+    ],
     "sources": [
       {
         "source": "postgres-explicit-locking",

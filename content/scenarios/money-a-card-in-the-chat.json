@@ -25,7 +25,7 @@
   "key": {
     "answer": "now-they-have-one",
     "why": "The rules ask who stores, handles or passes on card numbers, and not if they wanted to. And the chat is not only in one database: it is in the log, in the backup, and it went to the model. So look for sixteen digits before anything is stored, and strike them out. The good way that payments take doesn’t help against people who want to be helpful.",
-    "runs": [],
+    "runs": ["now-they-have-one", "now-they-have-one", "now-they-have-one"],
     "sources": [
       {
         "source": "stripe-security",

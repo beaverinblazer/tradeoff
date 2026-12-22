@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“All or none” has four ways, and two facts choose between them. If the three could be one, that is the simplest. If not, it matters who can still say no, and what can be taken back.",
-    "runs": [],
+    "runs": [
+      ["whose-and-why-apart", "no-and-undo"],
+      ["whose-and-why-apart", "no-and-undo"],
+      ["whose-and-why-apart", "no-and-undo"]
+    ],
     "sources": [
       {
         "source": "azure-microservice-boundaries",

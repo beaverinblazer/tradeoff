@@ -25,7 +25,7 @@
   "key": {
     "answer": "means-fetched",
     "why": "The message system has kept its promise: it handed the result over. What the lab wanted to know is something else, and only the doctor’s program can say it, after it has saved the result. Until then the lab must go on asking, or send it again. To keep results for a week would help somebody who notices. Here nobody noticed.",
-    "runs": [],
+    "runs": ["means-fetched", "means-fetched", "means-fetched"],
     "sources": [
       {
         "source": "end-to-end-arguments",

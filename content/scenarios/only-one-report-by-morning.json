@@ -26,7 +26,7 @@
   "key": {
     "answer": "never-two",
     "why": "At 2:40 the lock was over, but the first machine wasn’t done. It was only slow, and nobody can see that from outside. So a second one began. That is the trade: because the lock ends by itself, a machine that has died can’t block the report for ever. For that, two may be at work now and then. If it’s to be one report, the later file could simply take the name of the first.",
-    "runs": [],
+    "runs": ["never-two", "never-two", "never-two"],
     "sources": [
       {
         "source": "redis-distributed-locks",

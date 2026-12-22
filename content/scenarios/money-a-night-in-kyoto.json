@@ -25,7 +25,7 @@
   "key": {
     "answer": "hundredth",
     "why": "The smallest unit of the yen is the yen itself. So 18000 is 18,000 yen, about a hundred euros, and nothing has to be divided. The guest reads 180, which is about one euro, and presses “Book” very quickly. How many places a currency has belongs to the currency, and not into the code as a 100.",
-    "runs": [],
+    "runs": ["hundredth", "hundredth", "hundredth"],
     "sources": [
       {
         "source": "stripe-currencies",

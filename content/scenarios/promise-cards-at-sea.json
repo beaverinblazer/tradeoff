@@ -21,14 +21,11 @@
   "key": {
     "answer": "C",
     "reason": "small-loss",
-    "decidedBy": [
-      "one in 250 was refused afterwards",
-      "it sold for €3,300 instead of €5,600"
-    ],
+    "decidedBy": ["one in 250 was refused afterwards", "it sold for €3,300 instead of €5,600"],
     "why": "Of 400 payments one or two are refused, at €14 each: about €22 a trip. To avoid that, the bar would give up €2,300. Nobody will bring back the €22, and nobody has to: here, to make it good means that the bar carries the loss itself. To wait for the port helps only as long as the guests are still there, and they leave at once.",
     "cost": "About €22 a trip, and a rule for how much one card may buy.",
     "whatFlips": "If the ship also sold watches for €2,000, one bad card would cost more than a whole evening of cash. Those should wait for the bank.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "building-on-quicksand",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "too-little",
     "why": "Berta was counted before the money came, and Zeta after it had gone. So €50,000 are on neither side. Each question saw only finished changes, but from two moments. One transaction doesn’t help at this setting: the second question still sees the later moment. One single question would, and so would “repeatable read”.",
-    "runs": [],
+    "runs": ["too-little", "too-little", "too-little"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

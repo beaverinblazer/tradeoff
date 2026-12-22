@@ -25,7 +25,7 @@
   "key": {
     "answer": "both-count",
     "why": "When two statements want the same row, the second waits until the first is done, looks at the row again and works with the new number. A heart would get lost if the program read the number, added one itself and saved the result. The usual setting is enough for a change that needs nothing but its own row.",
-    "runs": [],
+    "runs": ["both-count", "both-count", "both-count"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

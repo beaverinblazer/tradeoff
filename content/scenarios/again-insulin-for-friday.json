@@ -3,19 +3,19 @@
   "card": "messy",
   "decision": 23,
   "domain": "clinics",
-  "text": "A clinic orders medicine through the program of a wholesaler. Twice a week no answer comes, and nobody knows if the order went through. The form has a field “Your reference”, which the wholesaler prints on the box and never compares with anything. Today’s orders can be looked up there. A new one is on that list within a minute, now and then only after ten. A second box of insulin costs €900 and may go back for €15. If none comes, eleven patients have nothing on Friday.",
+  "text": "A clinic orders medicine through the program of a wholesaler. Twice a week no answer comes, and nobody knows if the order went through. The wholesaler sends what a form asks for, and can’t see what the clinic still has. The form has a field “Your reference”, and the wholesaler refuses a form whose reference is on today’s list already. An order gets onto that list within a minute, now and then only after ten. A second box of insulin costs €900 and may go back for €15. If none comes, eleven patients have nothing on Friday.",
   "constraints": [
     "nobody knows if the order went through",
-    "never compares with anything",
+    "now and then only after ten",
     "may go back for €15",
     "eleven patients have nothing on Friday"
   ],
   "key": {
     "answer": "B",
-    "why": "None is far worse than two, so the clinic must try again. But the wholesaler takes every form for a new order, so the clinic has to do the comparing. It gives each order a reference of its own and keeps the same one for every try. Before the next try it waits a minute and looks if the reference is on the list. If it is, the order went through. If not, it sends the form again with the same reference. To send only once would save €15 and risk Friday.",
+    "why": "None is far worse than two, so the clinic must try again. Each order gets a reference of its own, and every try carries the same one. If the first try went through, the wholesaler refuses the second, and that is good news. It isn’t perfect: an order that is late for the list lets a second one pass. To wait a few minutes before trying again makes that rarer, and a box too many costs €15. To send only once would save the €15 and risk Friday.",
     "cost": "If an order comes onto the list late, a second box arrives, and goes back for €15.",
     "whatFlips": "If a box couldn’t go back, somebody would have to ring the wholesaler before a second try.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "aws-safe-retries",

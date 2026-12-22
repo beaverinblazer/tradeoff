@@ -21,14 +21,11 @@
   "key": {
     "answer": "D",
     "reason": "newer-is-there",
-    "decidedBy": [
-      "reports that twice a second",
-      "it is about three seconds old"
-    ],
+    "decidedBy": ["reports that twice a second", "it is about three seconds old"],
     "why": "In three seconds a forklift has sent six newer reports. The old one says only where it was. It is true that a repeat does no harm on the screen, but it does in the air: a third of the radio is full of news from the past, and the scanners wait for it. If a report is lost, the next one comes half a second later.",
     "cost": "Between bad racks, a forklift may stand still on the screen for a second or two.",
     "whatFlips": "If a report said something that happens only once, such as “pallet dropped”, there would be no next one to make up for it.",
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "kafka-design",

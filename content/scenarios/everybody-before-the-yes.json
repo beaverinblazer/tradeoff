@@ -25,7 +25,7 @@
   "key": {
     "answer": "third-is-free",
     "why": "Without the third yes, nobody can have decided to finish. The third one knows that, because it’s its own yes that is missing. So it can stop and let its rows go. The first two can’t know it. For them the third may have said yes, and they have given their word. The line runs exactly at the moment of the promise.",
-    "runs": [],
+    "runs": ["third-is-free", "third-is-free", "third-is-free"],
     "sources": [
       {
         "source": "consensus-on-commit",

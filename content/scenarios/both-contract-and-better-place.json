@@ -33,7 +33,7 @@
   "key": {
     "answer": "seldom-and-again",
     "why": "In four seconds two pallets of 90,000 are moved, so it is nearly never the one in question. With the contracts it is once in three months. In both, it would be a waste to keep others away for so long. It is enough to look at the end if anything has changed, and to do it again if so. Only the contract has a person who can be asked, and only the pallets are done at night.",
-    "runs": [],
+    "runs": ["seldom-and-again", "seldom-and-again", "seldom-and-again"],
     "sources": [
       {
         "source": "rfc-9110",

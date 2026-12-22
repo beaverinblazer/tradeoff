@@ -21,14 +21,11 @@
   "key": {
     "answer": "C",
     "reason": "waits-for-outsider",
-    "decidedBy": [
-      "on windy days in three seconds",
-      "The database takes 200 connections"
-    ],
+    "decidedBy": ["on windy days in three seconds", "The database takes 200 connections"],
     "why": "On a calm day 200 cars of 100 milliseconds each need 20 connections. On a windy day, at three seconds each, they need 600, and there are 200. Then nothing works any more, for anybody. So read the account, let it go, ask the grid company, and look when saving if it is still the same. One statement can’t do it, for the answer from outside comes in between.",
     "cost": "Three times a day a program has to ask the grid company again.",
     "whatFlips": "If the grid company’s answer didn’t depend on the account, it could be asked first. Then nothing would lie between reading and saving, and one step would do.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "postgres-explicit-locking",

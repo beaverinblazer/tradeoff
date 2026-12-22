@@ -25,7 +25,7 @@
   "key": {
     "answer": "made-too-late",
     "why": "The server sees two purchases arrive and gives each a fine name of its own. It can’t know that they are one wish. The phone knows. So the name must be made there, when the person presses, and go along with every try. The network has done nothing wrong: it was given two messages.",
-    "runs": [],
+    "runs": ["made-too-late", "made-too-late", "made-too-late"],
     "sources": [
       {
         "source": "aws-safe-retries",

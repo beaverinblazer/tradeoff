@@ -25,7 +25,7 @@
   "key": {
     "answer": "many-small-parts",
     "why": "In forty minutes, 240,000 other changes pass by, and any of them can be the one that doesn’t fit. To run it again is right for something that takes milliseconds. Here the next try has the same chance, which is next to none. Half the time, or half the changes, is still a hundred thousand. In parts of a hundred documents each, a part is thrown out now and then, and takes a second to run again.",
-    "runs": [],
+    "runs": ["many-small-parts", "many-small-parts", "many-small-parts"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

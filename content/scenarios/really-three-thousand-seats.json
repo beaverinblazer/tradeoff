@@ -25,7 +25,7 @@
   "key": {
     "answer": "falls-behind",
     "why": "3,000 times 0.4 milliseconds are 1,200 milliseconds, and a second has 1,000. So the line gets longer every second, and after ten minutes it is two minutes long. No seat is sold twice, for they still come one after another. That is the good side, and the limit too: with one thread, the only cures are shorter work, or concerts shared out over several.",
-    "runs": [],
+    "runs": ["falls-behind", "falls-behind", "falls-behind"],
     "sources": [
       {
         "source": "redis-latency",

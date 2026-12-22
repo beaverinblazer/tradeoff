@@ -25,7 +25,7 @@
   "key": {
     "answer": "sixteen-hours",
     "why": "All have to say yes, so all have to be there. Three databases and a coordinator, four hours each and not at the same time: that makes sixteen. And if one goes down between its yes and the end, rows of the others stay held as well. Agreement has its price, and the price is paid by whoever could have gone on alone.",
-    "runs": [],
+    "runs": ["sixteen-hours", "sixteen-hours", "sixteen-hours"],
     "sources": [
       {
         "source": "consensus-on-commit",

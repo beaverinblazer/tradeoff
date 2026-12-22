@@ -25,7 +25,7 @@
   "key": {
     "answer": "leave-out-the-fresh",
     "why": "A check that is wrong 897 times is no longer read, and that is worse than none, for everybody believes that it is there. Whatever is only late isn’t wrong yet. After a day, the payments have arrived, and three lines are left, which somebody will read. A limit of 1,000 would have hidden the three as well.",
-    "runs": [],
+    "runs": ["leave-out-the-fresh", "leave-out-the-fresh", "leave-out-the-fresh"],
     "sources": [
       {
         "source": "sre-data-integrity",

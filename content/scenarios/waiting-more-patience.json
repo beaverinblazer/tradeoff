@@ -25,7 +25,7 @@
   "key": {
     "answer": "a-minute-for-nothing",
     "why": "If two wait for each other, time doesn’t help. Neither can go on until the other lets go. With a minute’s patience, both stand for a minute, and everybody behind them too. The cure is to take the rows in the same order everywhere. And whoever is thrown out all the same must be run again by the program, not by the user.",
-    "runs": [],
+    "runs": ["a-minute-for-nothing", "a-minute-for-nothing", "a-minute-for-nothing"],
     "sources": [
       {
         "source": "postgres-explicit-locking",

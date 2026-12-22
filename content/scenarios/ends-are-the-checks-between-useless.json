@@ -25,7 +25,7 @@
   "key": {
     "answer": "they-save-time",
     "why": "The colleague is right that the promise comes from the end alone. But one build in ten times four hours is 24 minutes on average, and the checks cost six. With them a damaged stretch is sent again at once, and not the whole way. So they aren’t there to be sure. They are there to be quicker.",
-    "runs": [],
+    "runs": ["they-save-time", "they-save-time", "they-save-time"],
     "sources": [
       {
         "source": "end-to-end-arguments",

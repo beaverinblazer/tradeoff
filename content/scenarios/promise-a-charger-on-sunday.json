@@ -26,7 +26,7 @@
   "key": {
     "answer": "goes-on-without",
     "why": "If only one place may say yes, there is no yes without it. For fifty minutes nobody could book, although 1,500 chargers stood there free. That’s the other side of “never twice”. The firm could say: during such an hour we say yes all the same, and whoever finds the charger taken gets the next one and a free charge. It would then have to apologise now and then.",
-    "runs": [],
+    "runs": ["goes-on-without", "goes-on-without", "goes-on-without"],
     "sources": [
       {
         "source": "coordination-avoidance",

@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "For nineteen of twenty repeats nothing has changed. But for the twentieth, the bank has forgotten the key, takes the charge for a new one and takes the money again. Keys are still the right idea. Only they must be kept for as long as a repeat can come: the company has to keep its own for a week, and look there before it asks the bank.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "stripe-idempotent-requests",

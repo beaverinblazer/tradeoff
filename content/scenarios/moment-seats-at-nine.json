@@ -25,7 +25,7 @@
   "key": {
     "answer": "true-at-nine",
     "why": "The picture is right, and it is a picture of 9:00. Nothing in it changes, while outside the sales go on. For a report that’s perfect. Whoever wants to sell something must look at the row as it is now, and take the seat in the same step.",
-    "runs": [],
+    "runs": ["true-at-nine", "true-at-nine", "true-at-nine"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Never” sounds like a rule and is a price that nobody has named. On one side is what a broken promise costs, times how often it happens. On the other is what the check loses. With both numbers the team can answer its own question.",
-    "runs": [],
+    "runs": [
+      ["how-often-and-dear", "what-waiting-loses"],
+      ["what-waiting-loses", "how-often-and-dear"],
+      ["what-waiting-loses", "how-often-and-dear"]
+    ],
     "sources": [
       {
         "source": "building-on-quicksand",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "payments-and-a-tenth",
     "why": "One hour for the payments, and a tenth of the other 49 hours is about five: that fits into six. A mistake with money is found the next morning, one in a subtitle after ten days at most. A full check at the weekend would need more hours than a weekend’s nights have, and payments would be wrong for up to a week.",
-    "runs": [],
+    "runs": ["payments-and-a-tenth", "payments-and-a-tenth", "payments-and-a-tenth"],
     "sources": [
       {
         "source": "sre-data-integrity",

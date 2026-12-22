@@ -25,7 +25,7 @@
   "key": {
     "answer": "may-never-have-been-true",
     "why": "What a change has read counts only once the database has let it through. Before that it may have seen a mix that never existed in any order. An email can’t be thrown out with it. So first let the change through, with a note “to be sent”, and send afterwards. That it would also be sent twice is true, and the smaller harm.",
-    "runs": [],
+    "runs": ["may-never-have-been-true", "may-never-have-been-true", "may-never-have-been-true"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

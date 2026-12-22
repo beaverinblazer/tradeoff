@@ -25,7 +25,7 @@
   "key": {
     "answer": "up-to-three-sixty",
     "why": "Each rounding can be wrong by half a cent, and there are 720: that’s 360 cents. Mostly they cancel out, but not for somebody whose freezer uses the same every hour. Whole cents are exact, only there are too few of them here. So keep the hours with more places, in an exact type, add them up, and round once at the end.",
-    "runs": [],
+    "runs": ["up-to-three-sixty", "up-to-three-sixty", "up-to-three-sixty"],
     "sources": [
       {
         "source": "postgres-numeric-types",

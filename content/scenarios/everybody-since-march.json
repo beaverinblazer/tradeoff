@@ -25,7 +25,7 @@
   "key": {
     "answer": "still-there",
     "why": "An ordinary open transaction would be gone after a restart. But this one has said “I can finish, even after a crash”, and so it is on disk. Nobody but the one who asked, or a person in its place, may end it. Somebody has to find out how it went in the other database, and then finish it here or roll it back by hand.",
-    "runs": [],
+    "runs": ["still-there", "still-there", "still-there"],
     "sources": [
       {
         "source": "postgres-prepare-transaction",

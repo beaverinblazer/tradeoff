@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "600 times half a millisecond is 300 milliseconds. So the row is busy for less than a third of each second, and hardly anybody has to wait. Fifteen times as many people sounds like a new design, but the rule is still one number in one row. At about 2,000 a second it would be time to think again.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

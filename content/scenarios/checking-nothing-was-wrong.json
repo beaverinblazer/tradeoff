@@ -25,7 +25,7 @@
   "key": {
     "answer": "to-be-on-the-safe-side",
     "why": "To remember every row and to follow every chain to its end would be too dear. So the database remembers whole pages now and then, and throws out what only looks dangerous. That is never wrong, only sometimes unnecessary. The answer is the same in both cases, and doesn’t take a day: run it again.",
-    "runs": [],
+    "runs": ["to-be-on-the-safe-side", "to-be-on-the-safe-side", "to-be-on-the-safe-side"],
     "sources": [
       {
         "source": "serializable-snapshot-isolation",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "lower-number-first",
     "why": "Anna’s transfer holds Anna and wants Ben, and Ben’s holds Ben and wants Anna. If the receiver goes first, it’s the same trouble the other way round. But if both begin with the lower number, both want the same row first. One gets it, the other waits, and nobody holds what the other needs.",
-    "runs": [],
+    "runs": ["lower-number-first", "lower-number-first", "lower-number-first"],
     "sources": [
       {
         "source": "postgres-explicit-locking",

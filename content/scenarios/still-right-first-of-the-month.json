@@ -25,7 +25,7 @@
   "key": {
     "answer": "no-good-backup-left",
     "why": "From 3 March to 1 April are 29 days, and the oldest backup is from 18 March. It has the mistake in it too. A backup copies what is there, right or wrong. So look more often than the backups reach back: every day, or at least every week.",
-    "runs": [],
+    "runs": ["no-good-backup-left", "no-good-backup-left", "no-good-backup-left"],
     "sources": [
       {
         "source": "sre-data-integrity",

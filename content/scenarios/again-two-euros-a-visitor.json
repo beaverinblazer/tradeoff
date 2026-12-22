@@ -26,7 +26,7 @@
   "key": {
     "answer": "how-many-missing",
     "why": "A message that got lost leaves no gap that one could see. There may have been 41,320 visitors, or 42,000. For the control room that made no difference. For a bill it does. If each sensor also sent, once an hour, how many it has counted so far, the sum could be put right.",
-    "runs": [],
+    "runs": ["how-many-missing", "how-many-missing", "how-many-missing"],
     "sources": [
       {
         "source": "kafka-design",

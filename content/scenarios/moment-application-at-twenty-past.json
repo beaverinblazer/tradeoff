@@ -25,7 +25,7 @@
   "key": {
     "answer": "not-there-at-all",
     "why": "The backup shows the moment at which it began, 2:00, and at that moment there was no application. When the table is read makes no difference. That is good, for all tables fit together. It also means that a backup is as old as its beginning, not its end.",
-    "runs": [],
+    "runs": ["not-there-at-all", "not-there-at-all", "not-there-at-all"],
     "sources": [
       {
         "source": "postgres-pg-dump",

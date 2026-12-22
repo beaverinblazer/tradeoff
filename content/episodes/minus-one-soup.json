@@ -43,7 +43,7 @@
       "answer": "database-takes-one",
       "reason": "one-number",
       "why": "Between looking and taking there was a gap, and the second order fitted into it. All three proposals close it. But nothing happens in the gap: the service looks at one number and takes one off. So there needn’t be one. “Take one off, if at least one is left” is a single sentence, and the database can do that by itself. The second order hears that nothing is left. It doesn’t have to wait for our service, and it doesn’t have to start over. That two people seldom meet is true, and it would make starting over cheap. Not having to is cheaper.",
-      "runs": []
+      "runs": ["database-takes-one", "database-takes-one", "database-takes-one"]
     }
   },
   "ladder": {

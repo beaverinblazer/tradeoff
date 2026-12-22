@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "The first database has promised and must hold its row until it hears that the other has promised too. That is at least 20 milliseconds there and 20 back. So the owner’s row can change 25 times a second at most, and it has to change 60 times. The rule is as important as before, but both databases can no longer wait for each other. The two must go into one database, or the steps must follow each other and be undone if needed.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "postgres-prepare-transaction",

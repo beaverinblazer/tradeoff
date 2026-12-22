@@ -25,7 +25,7 @@
   "key": {
     "answer": "most-of-the-second",
     "why": "At 1,000 a second, ten changes ask the bank, for 80 milliseconds each: that alone is 800 milliseconds of each second, in which nothing else happens. And every change that comes meanwhile waits too. So the thread must never wait for somebody outside. It asks first, and does the change when the answer is there.",
-    "runs": [],
+    "runs": ["most-of-the-second", "most-of-the-second", "most-of-the-second"],
     "sources": [
       {
         "source": "redis-scripts",

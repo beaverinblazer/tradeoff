@@ -25,7 +25,7 @@
   "key": {
     "answer": "can-run-at-noon",
     "why": "Guests write new versions, and the report goes on reading the old ones. Nobody waits for anybody, and the sum is right for the moment at which it began. The report does cost something by day: work for the disk, and old versions that must be kept for forty minutes. That may be a reason for the night. But the reason they give isn’t one.",
-    "runs": [],
+    "runs": ["can-run-at-noon", "can-run-at-noon", "can-run-at-noon"],
     "sources": [
       {
         "source": "postgres-mvcc",

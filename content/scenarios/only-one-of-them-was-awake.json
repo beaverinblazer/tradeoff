@@ -33,7 +33,7 @@
   "key": {
     "answer": "did-not-notice",
     "why": "For the program no time has passed, and the tablet shows what it showed ten minutes ago. Neither can feel that it was away. With more patience it would happen less often, but there is always a longer pause, and meanwhile nobody does the work. So the check belongs where the task is carried out: the servers, or whoever hands out the goods, must be able to say “That’s no longer yours”.",
-    "runs": [],
+    "runs": ["did-not-notice", "did-not-notice", "did-not-notice"],
     "sources": [
       {
         "source": "kleppmann-distributed-locking",

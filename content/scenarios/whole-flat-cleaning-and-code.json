@@ -21,14 +21,11 @@
   "key": {
     "answer": "D",
     "reason": "few-and-apart",
-    "decidedBy": [
-      "three services of three teams",
-      "Each of the three can take back its part"
-    ],
+    "decidedBy": ["three services of three teams", "Each of the three can take back its part"],
     "why": "Booked, planned, code made: that is short enough for everybody to know it. Each service does its part and says so, and the next one begins. If the plan is full, the booking hears of it and is taken back. Nobody has to wait, for an hour is fine. A fourth service would work too, but somebody would have to look after it, for something that goes wrong once a week. And to get all three to agree first would tie three teams together at every booking.",
     "cost": "To find out where a booking is stuck, one has to ask three teams.",
     "whatFlips": "With a fourth and a fifth step, or a desk that has to say every day how far each booking is, one part that leads would be worth it.",
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "azure-saga",

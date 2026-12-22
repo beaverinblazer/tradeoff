@@ -25,7 +25,7 @@
   "key": {
     "answer": "never-happens",
     "why": "“In between” doesn’t exist here: the next change begins when this one has ended. What the colleague has learnt is right for databases where many work at once. Here it costs a little time and frightens the next reader. But if a second program ever writes to the same rows, all of this is no longer true.",
-    "runs": [],
+    "runs": ["never-happens", "never-happens", "never-happens"],
     "sources": [
       {
         "source": "redis-scripts",

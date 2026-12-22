@@ -14,7 +14,7 @@
     "key": {
       "answer": "pays-out",
       "why": "When it restarts, the platform goes back a little and reads the last orders again. It can do that safely, because it saves its totals and how far it has read in one step. So a second round leaves no trace in the totals. But the bank isn’t part of that step. In the first round it was asked to pay, and in the second it was asked again, and nobody had told it that this was the same payment. The promise is true, and it ends where the platform ends. Whatever leaves it needs a mark of its own, so that the other side can recognise it.",
-      "runs": []
+      "runs": ["pays-out", "pays-out", "pays-out"]
     }
   },
   "ladder": {

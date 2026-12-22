@@ -25,7 +25,7 @@
   "key": {
     "answer": "changes-pile-up",
     "why": "Here a reader keeps others from changing what it has read, until it is done. In four minutes that’s nearly every contract. 50 a minute for four minutes: up to 200 changes stand in line. The sum will be right for it. In a database that keeps old versions, the author would have been right.",
-    "runs": [],
+    "runs": ["changes-pile-up", "changes-pile-up", "changes-pile-up"],
     "sources": [
       {
         "source": "serializable-snapshot-isolation",

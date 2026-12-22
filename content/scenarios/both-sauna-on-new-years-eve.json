@@ -21,14 +21,11 @@
   "key": {
     "answer": "A",
     "reason": "one-of-each",
-    "decidedBy": [
-      "for a full hour",
-      "if it finds none for that sauna and that hour"
-    ],
+    "decidedBy": ["for a full hour", "if it finds none for that sauna and that hour"],
     "why": "The program reads a whole evening, but the rule is small: this sauna and this hour, once. The database can promise that by itself, whichever of the three ways a booking comes in. People can look as long as they like. If two press in the same second, one of them reads “just taken”. To close the evening while somebody chooses would stop two families, and all the others too.",
     "cost": "Whoever is second learns it only after pressing, and has to choose again.",
     "whatFlips": "If a family could book any stretch of time, from 18:10 to 19:40, two bookings could overlap without being equal, and one unique value would no longer be enough.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "postgres-constraints",

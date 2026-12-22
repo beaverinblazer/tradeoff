@@ -268,11 +268,11 @@ Last night the phone rang twenty times for the person on duty. Twenty times a se
 
 ### 9.1 Minus one soup
 
-The kitchen had one portion of soup left, and two people ordered it. Now the screen says −1. The order service reads the number, takes one off and saves the result.
+The kitchen had one portion of soup left, and two people ordered it in the same second. Now the screen says −1. The order service looks if a portion is left, and then has one taken off.
 
 - **Ladder:** 21, steps 1–2
 - **Exercise (fork):** What do we change: check when saving that nothing has changed, and if so start again; let the database take one off in a single step, if one is left; or hold the row while the service works? *Answer:* a single step. *Reason:* the whole rule fits into it, so nothing can happen in between, and nobody has to wait or start again.
-- **Diagram:** adds the two arrows, read and save, for both customers.
+- **Diagram:** one arrow from the service to the portions: it looks, then takes.
 - **Notes:** N51, N53
 
 ### 9.2 Everyone wants the same bun
@@ -299,7 +299,7 @@ Placing an order has grown to six steps, and each one starts the next. A custome
 
 - **Ladder:** 22, steps 3–5
 - **Exercise (fork):** What do we add: more text in the logs of all six steps, a rule that no step may take longer than a minute, or one part that knows the plan and calls each step? *Answer:* one part that knows the plan. *Reason:* today nobody can see the whole of it.
-- **Diagram:** adds three more steps, each with an arrow to the next.
+- **Diagram:** the six steps, each with an arrow to the next.
 - **Notes:** N56
 
 ### 9.5 Pressed once, paid twice

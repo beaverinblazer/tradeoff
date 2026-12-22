@@ -21,14 +21,11 @@
   "key": {
     "answer": "A",
     "reason": "same-four-people",
-    "decidedBy": [
-      "The same four people look after both",
-      "A permit without a fee may not exist"
-    ],
+    "decidedBy": ["The same four people look after both", "A permit without a fee may not exist"],
     "why": "Two services are worth their trouble if two teams want to go different ways. Here there is one team, nobody else is interested, and the two things are always wanted together. In one database, a permit and its fee are saved in one step or not at all, and there is nothing to undo or to wait for. All the other ways repair a border that nobody needs.",
     "cost": "If fees are ever to be replaced alone, they must first be taken apart again.",
     "whatFlips": "If the fees were kept by the tax office, with its own people and rules, they couldn’t be moved into the same database.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-microservice-boundaries",

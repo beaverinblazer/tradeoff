@@ -25,7 +25,7 @@
   "key": {
     "answer": "hundred-gigabytes",
     "why": "500 KB a second for 60 hours, which are 216,000 seconds, make 108 GB. The database can’t know what the open transaction will ask next. So it keeps each version that could belong to Friday’s picture or came after it, also in tables it never looked at. Nobody had to wait, and that is why nobody noticed.",
-    "runs": [],
+    "runs": ["hundred-gigabytes", "hundred-gigabytes", "hundred-gigabytes"],
     "sources": [
       {
         "source": "postgres-vacuuming",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "already-one-moment",
     "why": "A single question sees the data as it was when it began, however long it takes. What comes in during the two minutes isn’t in it. The mix would only be possible if the report asked two questions, one after the other. So the colleague’s rule is right for many reports, and not for this one.",
-    "runs": [],
+    "runs": ["already-one-moment", "already-one-moment", "already-one-moment"],
     "sources": [
       {
         "source": "postgres-transaction-isolation",

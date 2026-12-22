@@ -15,7 +15,7 @@
     "why": "The bank and the organiser are other companies. They won’t come into our database, and they won’t hold anything open for us. So it has to be a row of steps, and what to do next depends on how far it got. Before the new ticket is made, everything can be taken back. After it, nothing can, and the rest must be tried until it works. One part that knows this, and writes down each step, also answers the hundred fans. As the three programs belong to the same two people, it can live in one of them.",
     "cost": "That part must be built well: it has to go on after a crash where it had stopped. And buyers read “paid” some time before they have a ticket.",
     "whatFlips": "If the site only passed on the buyer’s name, with no money in between, two steps would be left, and the first could start the second.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-saga",

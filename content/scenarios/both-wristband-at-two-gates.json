@@ -23,7 +23,7 @@
         "whatFlips": "If nobody were there to set tickets free, the marks that stay behind would keep honest guests outside."
       }
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgres-explicit-locking",
