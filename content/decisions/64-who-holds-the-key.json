@@ -23,7 +23,7 @@
       "id": "B",
       "name": "Our program encrypts a few fields, and has the key",
       "winsWhen": "Those who look after the database or its backups must not read a few fields, and we hardly ever search them.",
-      "costs": "Only an exact match can still be found, nothing can be sorted, and there are keys to look after.",
+      "costs": "As a rule only an exact match can still be found, and nothing sorted. Some databases can do more, for room and time. And there are keys to look after.",
       "givenAwayBy": [
         "field-level encryption",
         "field level encryption",
@@ -78,7 +78,7 @@
       "name": "Searching and sorting",
       "values": {
         "A": "As always",
-        "B": "Only an exact match, and that gives a little away",
+        "B": "As a rule only an exact match, and that gives a little away",
         "C": "Only on the device"
       }
     },
@@ -150,6 +150,10 @@
     {
       "source": "mongodb-client-side-encryption",
       "for": "The program encrypts fields before it sends them, so the database never sees them in the clear"
+    },
+    {
+      "source": "mongodb-queryable-encryption",
+      "for": "One database that can also search encrypted fields by range and by parts of a word, for more storage and slower queries"
     },
     {
       "source": "aws-searchable-encryption",

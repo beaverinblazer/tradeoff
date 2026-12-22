@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "cant-hand-over",
-      "text": "What the company can’t read, nobody can demand from it"
+      "text": "What the company can’t read, it can’t hand over"
     },
     {
       "id": "helps-nine-thousand",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "C",
     "reason": "cant-hand-over",
-    "why": "Both ways cost something. 1 in 500 means that 1,000 people a year lose their diary for good, and nobody can help them. On the other side are 40,000 who left, with €800,000 a year, because the diary could be read. People who write a diary have told us what they fear more. No promise, no lock on the disk and no key in the program would have helped against the 14 letters: whoever can read has to hand over. So the key belongs on the phones, and somebody has to work hard on that printed code.",
+    "why": "Both ways cost something. 1 in 500 means that 1,000 people a year lose their diary for good, and nobody can help them. On the other side are 40,000 who left, with €800,000 a year, because the diary could be read. People who write a diary have told us what they fear more. No promise, no lock on the disk and no key in the program would have helped against the 14 letters: whoever can read can be made to hand over. So the key belongs on the phones, and somebody has to work hard on that printed code.",
     "cost": "1,000 diaries a year that are gone for good, and a support team that can only say how sorry it is.",
     "whatFlips": "If it were recipes and not diaries, the 1,000 would weigh more than what a court might read.",
     "decidedBy": [

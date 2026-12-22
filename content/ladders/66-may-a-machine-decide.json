@@ -11,7 +11,7 @@
     {
       "change": "The question is now whether a courier’s account is closed. That ends their income.",
       "best": "B",
-      "why": "A mistake here can’t be made good with a voucher next week. So the program may point at a case, and a person decides, who sees what happened, has the time, and may say no. For platforms, a law of the EU asks for exactly that; the countries had to make it their own law by 2 December 2026. A person who only presses “yes” doesn’t count.",
+      "why": "A mistake here can’t be made good with a voucher next week. So the program may point at a case, and a person decides, who sees what happened, has the time, and may say no. For platforms, a law of the EU asks for a person here (Directive 2024/2831, Article 10); the countries had to make it their own law by 2 December 2026. A person who only presses “yes” doesn’t count.",
       "youPay": "People with time, the facts and the power to say no, on Sundays too.",
       "contested": {
         "why": "Research on such rules says that people mostly can’t overrule a machine: they trust it, or have no time. Then the person protects nobody and only makes the program look safe. Whoever takes this seriously would do without the score sooner, and close accounts by rules that everybody can read. The other side answers that people can do it if they see more than the program does and are asked how often they said no."
@@ -33,7 +33,7 @@
   "sources": [
     {
       "source": "gdpr",
-      "for": "Article 22: a serious decision may be left to a program alone only for a contract, with a clear yes or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      "for": "Article 22: a serious decision may be left to a program alone only where a contract needs it, with a clear yes, or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
     },
     {
       "source": "automated-decisions-guidelines",

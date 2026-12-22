@@ -2,7 +2,7 @@
   "id": "seen-twelve-without-a-name",
   "note": "being-watched",
   "domain": "platform",
-  "text": "A company measures which of its tools are used, and by whom. Names are left out, “so nobody is watched”. What remains is the team, the hour and the tool. The team for the pay slips has two members. One of them works from six in the morning, the other from ten. On Thursday somebody asks why the pay slips weren’t touched before ten all week.",
+  "text": "A company measures which of its tools are used. It shows the team and the hour, and no names. Teams with fewer than five people aren’t shown at all, “so nobody is watched”. The team for the pay slips has six. This week, five of them are on holiday. On Thursday somebody asks why the pay slips weren’t touched before ten all week.",
   "card": "note",
   "choices": [
     {
@@ -11,21 +11,25 @@
     },
     {
       "id": "no-name-no-person",
-      "text": "It shows nothing about a person, since the names were left out"
+      "text": "It shows nothing about a person, since the team has more than five people"
     },
     {
       "id": "team-was-late",
-      "text": "It shows that the team begins too late, and nothing about one of them"
+      "text": "It shows that the team begins later in the holidays, and nothing about one of them"
     }
   ],
   "key": {
     "answer": "names-or-not",
-    "why": "Two people, two times of the day: whoever knows the team reads the name from the clock. A name is only one way to find somebody. A small team, an unusual hour or a rare tool will do as well. If one wants to know which tools are used, one doesn’t need the hour, and teams of two are counted together with others. Then it is about tools again.",
+    "why": "Six are enough for the rule, and this week the team is one person who gets up late. Whoever knows about the holidays reads the name from the calendar. The limit counted who belongs to the team, and it should have counted who was there. A name is only one way to find somebody: an unusual hour or a rare tool will do as well. If one wants to know which tools are used, one doesn’t need the hour, and a month in one number is enough. Then it is about tools again.",
     "runs": ["names-or-not", "names-or-not", "names-or-not"],
     "sources": [
       {
         "source": "conseil-etat-warehouse",
         "for": "Showing at once that somebody has stood still for ten minutes was allowed; keeping every figure about every worker for 31 days was not"
+      },
+      {
+        "source": "nist-de-identifying",
+        "for": "A number about a few people can point at one of them, so groups below a limit are not shown; that alone isn’t always enough"
       }
     ]
   }

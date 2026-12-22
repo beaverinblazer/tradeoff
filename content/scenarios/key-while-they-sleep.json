@@ -3,11 +3,11 @@
   "decision": 64,
   "domain": "assistant",
   "card": "fork",
-  "text": "An assistant reads the mail of 30,000 people each night and puts on their phone in the morning what is urgent. For that it has a pass to each mailbox. It fetches the passes one after the other, by the person’s number, and nobody ever searches them. They lie in a database that another firm looks after, and that firm keeps three backups in three places. At night one phone in three is switched off.",
+  "text": "An assistant reads the mail of 30,000 people each night and puts on their phones what is urgent. For that it has a pass to each mailbox. A phone would need an hour for this, and one in three is off at night. The passes lie in the database of another firm, on locked disks. By contract its people may not open a table, and an inspector comes twice a year. In March somebody who left that firm took another customer’s tables along. To turn the passes into noise first would take three weeks. If the key then got lost, 30,000 people would have to connect their mailbox anew.",
   "reasons": [
     {
       "id": "needed-at-night",
-      "text": "The assistant needs the passes at night, and the other firm never does"
+      "text": "The firm’s people may not read the passes, and still could"
     },
     {
       "id": "whole-mailbox",
@@ -15,16 +15,20 @@
     },
     {
       "id": "firm-locks-up",
-      "text": "The other firm’s disks are locked, so no stranger can read the passes there"
+      "text": "With locked disks, a contract and an inspector, the passes are safe enough there"
     }
   ],
   "key": {
     "answer": "B",
     "reason": "needed-at-night",
-    "why": "Two sides, and one line between them. The assistant has to use the passes while people sleep, so the key can’t be only on their phones: one in three is off. The other firm has to keep the passes and their backups, and never has to read one. So the program encrypts them before they leave, and keeps the key where that firm can’t get at it. Locked disks would help against a thief in that firm’s building, and not against the firm itself. That nobody searches the passes makes it cheap.",
-    "cost": "A key without which 30,000 people have to connect their mailbox again.",
-    "whatFlips": "If the phones were always on and did the reading themselves, the passes could stay on them.",
-    "decidedBy": ["another firm looks after", "At night one phone in three is switched off"],
+    "why": "A contract says what people may do, and an inspector says in June what they did in March. The disks are locked for whoever carries one away, and not for somebody who opens a table at work. So all three were there in March, and the tables went all the same. One such table would be 30,000 mailboxes. Against that, three weeks are little. Only the phones would be safer still, but one in three is off when the mail has to be read. So the assistant’s own program turns the passes into noise, and keeps the key where that firm can’t get at it.",
+    "cost": "Three weeks, and a key that must never get lost: it needs a copy in another safe place.",
+    "whatFlips": "If the passes were good for one night only, a table taken along would be worth nothing the next day, and locked disks would do.",
+    "decidedBy": [
+      "may not open a table",
+      "took another customer’s tables along",
+      "one in three is off at night"
+    ],
     "runs": ["B", "B", "B"],
     "sources": [
       {

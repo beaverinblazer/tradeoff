@@ -8,7 +8,7 @@
   "choices": [
     {
       "id": "database-counts",
-      "text": "That the database can count and sort by the diagnosis"
+      "text": "That the database by itself can count and sort patients by their diagnosis"
     },
     {
       "id": "staff-see-noise",

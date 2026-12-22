@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "gdpr",
-        "for": "Article 7: a yes must be as easy to take back as to give, and doesn’t count for much if the service is refused without it"
+        "for": "Article 7: a yes must be as easy to take back as to give. Recital 42: it isn’t free if a no has a bad consequence. Recital 43: nor if separate purposes can’t be answered one by one"
       },
       {
         "source": "edpb-consent",

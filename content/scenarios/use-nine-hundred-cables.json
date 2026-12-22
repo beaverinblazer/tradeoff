@@ -1,0 +1,44 @@
+{
+  "id": "use-nine-hundred-cables",
+  "decision": 65,
+  "domain": "energy",
+  "card": "fork",
+  "text": "A power company reads 300,000 meters every quarter of an hour, for the bills. An office outside is to say how thick 900 cables must be, each with 40 to 300 houses on it. What counts is the quarter of an hour in which the houses on a cable use the most together. “From the highest number of each house we can’t work that out,” writes the office, “so send us all readings, without the names. If we have to guess, each cable costs €400 more.” In its readings one sees when a house is empty. When the company last asked its customers something, 35 in 100 answered.",
+  "reasons": [
+    {
+      "id": "cable-serves-a-street",
+      "text": "What a cable has to carry is what all its houses use together"
+    },
+    {
+      "id": "both-electricity",
+      "text": "Without the readings of each house, nobody can find the quarter of an hour that counts"
+    },
+    {
+      "id": "peoples-homes",
+      "text": "It is about people’s homes, so nothing may happen before they have agreed"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "cable-serves-a-street",
+    "why": "The office is right that the highest number of each house won’t do. But it doesn’t follow that it needs each house. The company can add up the houses of a cable for every quarter of an hour, before anything leaves, and send that. In it is all that the cable feels, and among 40 houses nobody sees which one is on holiday. The readings without names would still show it to whoever knows the street. To ask would bring 35 houses in 100, and the cable carries all of them. And to leave it would cost €360,000, and protect nobody better than the sums do.",
+    "cost": "Somebody has to do the adding up, and if the office has another question, it has to ask again.",
+    "whatFlips": "If the office were to say which houses can have a faster charger, it would be about houses, and each would have to be asked.",
+    "decidedBy": [
+      "use the most together",
+      "In its readings one sees when a house is empty",
+      "35 in 100 answered"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "anonymisation-opinion",
+        "for": "Totals can be anonymous if nobody can be picked out, linked or worked out from them; making them is itself a use of personal data"
+      },
+      {
+        "source": "gdpr",
+        "for": "Article 6(4): what to look at before a new use: how close it is to the first one, the context, the kind of data, what it can do to people, and what protects them"
+      }
+    ]
+  }
+}

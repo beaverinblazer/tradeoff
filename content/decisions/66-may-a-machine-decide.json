@@ -106,9 +106,9 @@
     }
   ],
   "keepInMind": [
-    "In the EU, the data protection regulation (GDPR, Article 22) lets a program alone decide something serious only for a contract, with a clear yes, or under a law of its own. With a contract or a yes, a person must be there to look at it. It is in force. In December 2026 a reform was being discussed: the Commission and the member states want to say that a contract is reason enough, even if a person could have decided. Parliament had not decided.",
-    "For people who work through a platform, an EU law goes further: whether an account is restricted or closed, a person decides. The countries had to bring it into their own law by 2 December 2026.",
-    "The EU’s AI Act counts programs that judge people at work, for credit or for support from the state among those with a high risk. Its duties for them begin on 2 December 2027 (as of December 2026).",
+    "In the EU, the data protection regulation (GDPR, Article 22) lets a program alone decide something serious only where a contract needs it, with a clear yes, or under a law of its own. With a contract or a yes, a person must be there to look at it. It is in force. In December 2026 a reform was being discussed: the Commission and the member states want to say that a contract can need it even if a person could decide as well. Parliament had not decided.",
+    "For people who work through a platform, an EU law goes further: whether an account is restricted or closed, a person decides (Directive 2024/2831, Article 10). The countries had to bring it into their own law by 2 December 2026.",
+    "The EU’s AI Act (Annex III) counts programs that judge people at work, for credit or for support from the state among those with a high risk. Its duties for them begin on 2 December 2027 (as of December 2026).",
     "A score from another firm that everybody follows is the decision, whatever it is called.",
     "Elsewhere other laws hold. This page is about the design, and no legal advice."
   ],
@@ -128,13 +128,13 @@
     "strongAnswer": "“Vouchers up to €5 the program gives by itself, and whoever gets none can write to us. Whether an account is closed, a person decides, with the whole file open and twenty minutes for it. They go against the program in one case of nine, and we look at that number each month. If it falls to zero, we’ll have a problem and not a good program.”"
   },
   "contested": {
-    "why": "The law in the EU relies on a person who can really overrule the machine. Ben Green has gone through 41 such rules and the research on them: people mostly can’t do that job, and the rule makes faulty programs look safe. The split is not about how bad the harm is. It is about whether the second way protects anybody. It does where people see more than the program, have time, and are known to say no. Where they see the same number and have twenty seconds, the critics are right, and then the third way is the honest one. One of our cards stands on this line, the one with the money for rent."
+    "why": "The law in the EU relies on a person who can really overrule the machine. Ben Green has gone through 41 such rules and the research on them: people mostly can’t do that job, and the rule makes faulty programs look safe. The split is not about how bad the harm is. It is about whether the second way protects anybody. It does where people see more than the program, have time, and are known to say no. Where they see the same number and have twenty seconds, the critics are right, and then the third way is the honest one. Our cards don’t split over it, for each says what the person gets to see, or how often they say no. With that in hand, both sides mostly come to the same answer. What they argue about is how it will be before anybody has counted."
   },
   "checked": "2026-12-22",
   "sources": [
     {
       "source": "gdpr",
-      "for": "Article 22: a serious decision may be left to a program alone only for a contract, with a clear yes or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      "for": "Article 22: a serious decision may be left to a program alone only where a contract needs it, with a clear yes, or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
     },
     {
       "source": "automated-decisions-guidelines",
@@ -170,7 +170,7 @@
     },
     {
       "source": "eu-platform-ranking-council",
-      "for": "The member states’ position of 21 October 2026: the right in Article 22 stays, and a contract may be reason enough even if a person could have decided"
+      "for": "The member states’ position of 21 October 2026: the right in Article 22 stays, and a decision by a program alone can be necessary for a contract even if a person could take it as well"
     },
     {
       "source": "eu-platform-ranking-parliament",

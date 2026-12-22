@@ -58,7 +58,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Couriers' routes: they settle complaints for a month, and after that only totals matter | **B** keep for a time we set, then delete or summarise | A job that finds every copy, and questions we can no longer answer | GDPR, Article 5 |
-| 2 | Invoices: the law wants every detail for seven years, and a customer asks us to remove theirs now | **A** keep it as long as the law says | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17; Estonian Accounting Act, § 12 |
+| 2 | Invoices: the law wants them kept for seven years, and a customer asks us to remove theirs now | **A** keep it as long as the law says | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17; Estonian Accounting Act, § 12 |
 | 3 | Customers' birth dates: “they may be useful one day” | **C** don't collect | An idea that comes later starts with no data | GDPR, Article 5 |
 | 4 | A birth date is now needed for orders with alcohol, until the order is handed over | ↩ **B** keep for a time we set, then delete | A job that finds every copy | GDPR, Article 5 |
 

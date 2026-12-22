@@ -1,0 +1,32 @@
+{
+  "id": "loop-none-of-four",
+  "note": "results-that-make-themselves-true",
+  "domain": "energy",
+  "text": "A power company looks for meters that somebody has tampered with, and a program says where to look. The company knows that one mustn’t just count what was found, so it counts for each visit. In the old town it was 150 of 900 visits. In the new town, where the program hardly ever sends anybody, it was none of 4. “One in six there, and none here,” says the report, “so next year all visits go to the old town.”",
+  "card": "note",
+  "choices": [
+    {
+      "id": "every-second-time",
+      "text": "If it were one in six there too, four visits would still find nothing every second time"
+    },
+    {
+      "id": "counted-right",
+      "text": "The report is right, since it has counted for each visit, and not everything together"
+    },
+    {
+      "id": "less-anyway",
+      "text": "Four visits are few, but they do show that it is less than in the old town"
+    }
+  ],
+  "key": {
+    "answer": "every-second-time",
+    "why": "Suppose the new town is just like the old one. Then a visit finds nothing five times in six. Four visits in a row find nothing in 0.83 × 0.83 × 0.83 × 0.83 of all cases, and that is about a half. So “none of 4” is what one would see in a clean town, and just as well in this one. To count for each visit was right. But one has to have been there often enough, and the program saw to it that nobody was. If all visits go to the old town now, nobody will ever know. Fifty in the new town, drawn by chance, would tell.",
+    "runs": ["every-second-time", "every-second-time", "every-second-time"],
+    "sources": [
+      {
+        "source": "runaway-feedback-loops",
+        "for": "If one checks where checks have found something, one is sent there again and again, whatever the truth is; what comes in from outside helps, but not enough"
+      }
+    ]
+  }
+}
