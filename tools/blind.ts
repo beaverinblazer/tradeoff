@@ -173,14 +173,18 @@ function report([name]: readonly string[]) {
 
 const readingFolder = (number: number) => join(FOLDER, `direct-${number}`);
 
-/** The batches of the direct readers so far, in order. */
-function readings(): Readings[] {
-  const found: Readings[] = [];
-  for (let number = 1; ; number += 1) {
-    const file = join(readingFolder(number), READINGS_FILE);
-    if (!existsSync(file)) return found;
-    found.push(Readings.parse(JSON.parse(readFileSync(file, 'utf8'))));
-  }
+/** The batches of the direct readers that are there, in order; one in between may have been deleted. */
+function readings(): { number: number; batch: Readings }[] {
+  if (!existsSync(FOLDER)) return [];
+  return readdirSync(FOLDER)
+    .flatMap((name) => /^direct-(\d+)$/.exec(name)?.[1] ?? [])
+    .map(Number)
+    .filter((number) => existsSync(join(readingFolder(number), READINGS_FILE)))
+    .sort((a, b) => a - b)
+    .map((number) => {
+      const file = join(readingFolder(number), READINGS_FILE);
+      return { number, batch: Readings.parse(JSON.parse(readFileSync(file, 'utf8'))) };
+    });
 }
 
 function direct(args: readonly string[]) {
@@ -194,7 +198,7 @@ function direct(args: readonly string[]) {
   const earlier = readings();
   const chosen = choose(
     ids,
-    earlier.map(({ shown }) => shown),
+    earlier.map(({ batch }) => batch.shown),
     readingPrint,
     (item) => askedOf(item) !== undefined,
   );
@@ -202,7 +206,7 @@ function direct(args: readonly string[]) {
     console.log(NOTHING);
     return;
   }
-  const number = earlier.length + 1;
+  const number = (earlier.at(-1)?.number ?? 0) + 1;
   const dir = readingFolder(number);
   mkdirSync(dir, { recursive: true });
   const sheets = readerSheets(chosen, readers, `direct ${number}`);
@@ -219,18 +223,18 @@ function direct(args: readonly string[]) {
 function directReport() {
   const all: Reading[] = [];
   const problems: string[] = [];
-  readings().forEach((batch, i) => {
+  for (const { number, batch } of readings()) {
     for (const sheet of batch.sheets) {
-      const file = join(readingFolder(i + 1), `${sheet.name}.answers.json`);
+      const file = join(readingFolder(number), `${sheet.name}.answers.json`);
       if (!existsSync(file)) {
         problems.push(`${file} is not there yet`);
         continue;
       }
       const read = readVerdicts(batch, sheet, readFileSync(file, 'utf8'));
       all.push(...read.readings);
-      problems.push(...read.problems.map((problem) => `direct-${i + 1}: ${problem}`));
+      problems.push(...read.problems.map((problem) => `direct-${number}: ${problem}`));
     }
-  });
+  }
   console.log(readingsText(allItems().filter(askedOf), all));
   if (problems.length > 0) throw new Refusal(problems.join('\n'));
 }

@@ -38,6 +38,11 @@ test('only the kinds of card it was measured on have a question', () => {
   assert.deepEqual(new Set(kinds), new Set(['fork', 'messy', 'price', 'compare', 'note']));
 });
 
+test('the fork of an episode is asked about like the fork of a card', () => {
+  const story = itemAt('episodes/fixture-story.json');
+  assert.match(textOf(story)[0] ?? '', /which of the options fits it best/);
+});
+
 test('forks and notes are asked about on sheets of their own', () => {
   const texts = textOf(itemAt(FORK), itemAt(NOTE));
   assert.equal(texts.length, 2);
@@ -89,6 +94,7 @@ const reading = (verdict: 0 | 1 | 2, quote = 'ten orders a day'): Reading => ({
 test('what one reader flags is given to two more, and then it counts if most of them flag it', () => {
   const report = (...readings: Reading[]) => readingsText([fork], readings);
   assert.match(report(reading(2)), /--readers 2 fixture-fork\n/);
+  assert.match(report(reading(2), reading(0)), /^FLAGGED, AND NOT READ BY THREE YET/);
   assert.match(report(reading(2), reading(1), reading(0)), /^FLAGGED BY MOST/);
   assert.match(report(reading(1), reading(0), reading(0)), /^FLAGGED BY FEW/);
   assert.equal(report(reading(0)), '1 of 1 items were flagged by nobody.');
@@ -97,6 +103,11 @@ test('what one reader flags is given to two more, and then it counts if most of 
 test('a quote that isn’t in the text is marked', () => {
   assert.match(readingsText([fork], [reading(1, 'nine orders')]), /not in the text word for word/);
   assert.doesNotMatch(readingsText([fork], [reading(1)]), /word for word/);
+});
+
+test('the choices of a card stand in one order for every reader', () => {
+  const turned = { ...fork, choices: [...fork.choices].reverse() };
+  assert.equal(readingPrint(turned), readingPrint(fork));
 });
 
 test('a reading from before the card changed doesn’t count, and the card is named', () => {

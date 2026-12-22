@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 12,
   "domain": "logistics",
-  "text": "A warehouse charges its customers for each pallet and hour. Between the racks, scanners often have no signal, and some reports arrive a day late: “Pallet 88 left at 14:10 yesterday.” Then everything since 14:10 was wrong: the free places, the stock and the bill. People correct about 200 such sums a day by hand. A team of nine looks after this program and nothing else, and three of them have built ledgers for a bank.",
+  "text": "A warehouse charges its customers for each pallet and hour. Between the racks, scanners often have no signal, and some reports arrive a day late: “Pallet 88 left at 14:10 yesterday.” Then everything since 14:10 was wrong: the free places, the stock and the bill. People correct about 200 such sums a day by hand. A team of nine looks after this program and nothing else.",
   "reasons": [
     {
       "id": "worked-out-again",

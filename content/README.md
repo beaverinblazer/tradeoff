@@ -360,13 +360,16 @@ How to use the direct reader:
 1. `./tradeoff blind direct` writes sheets of up to thirty cards that your branch adds, with the right answer
    marked. It takes forks, messy cases, the forks of episodes, price and compare cards and notes; on other
    kinds the reader was not measured. `./tradeoff blind direct <id> <id>` takes the items you name.
-2. Give each file in `blind/direct-<batch>/` to a fresh agent of its own. A cheap model is enough.
+2. Give each file in `blind/direct-<batch>/` to a fresh agent of its own. Claude Sonnet is enough, and the only
+   model that was measured.
 3. `./tradeoff blind direct report` shows every flag with its quote, over all batches, for the cards as they are
    now. It prints the command that gives the flagged ones to two more readers.
 4. Judge each quote yourself. **A flag is a place to look, not a verdict**, not even if all three agree: on units
-   1 to 18 one reader flagged 90 of 1,140 items, two more agreed on 73 of them, and 21 were reworded. Most
-   of the others were facts that the case needs: a price, a trial, how things are done today.
-5. Reword a sentence that states the answer, or the reason for it as a conclusion. Keep a fact that decides, and
+   1 to 18 one reader flagged 90 of 1,140 items. Of two more readers, both agreed on 60 of them and one on 13. In
+   the end 32 of the 90 were reworded; most of the others were facts that the case needs: a price, a trial, how
+   things are done today.
+5. The test: put the sentence beside the key's reason and beside the right choice. If it says the same, it goes.
+   Often an event can stand in its place, from which the learner gets there. Keep a fact that decides, and
    say it as a fact. Then `decidedBy` and `constraints` must match, and the card gets three new blind runs and
    one direct reader. If the runs now leave the key, a fact is gone that the case needs.
 

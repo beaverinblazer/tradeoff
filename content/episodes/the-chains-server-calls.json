@@ -3,7 +3,7 @@
   "unit": 6,
   "place": 7,
   "title": "The chain’s server calls",
-  "story": "The pizza chain has a new server, and from Monday on it wants to fetch its orders from us by itself. The first request arrives on Friday, for a try. It says: “Hello, this is the pizza chain.” “I could say that too,” says Liis.\n\nSo it needs something to show. Marek asks the chain who would look after such a thing at their end. “Our trainee,” they say, “until the end of the month.” Liis puts down the pencil and tells us what became of four small things that nobody was looking after.",
+  "story": "The pizza chain has a new server, and from Monday on it wants to fetch its orders from us by itself. The first request arrives on Friday, for a try. It says: “Hello, this is the pizza chain.” “I could say that too,” says Liis.\n\nSo it needs something to show. Marek asks the chain who would look after such a thing at their end. “Our trainee,” they say, “until the end of the month.” Liis puts down the pencil and tells us about a company that had thousands of such things.",
   "diagram": {
     "id": "who-gets-in",
     "step": 7

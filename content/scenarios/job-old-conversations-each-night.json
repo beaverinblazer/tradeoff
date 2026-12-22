@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 61,
   "domain": "assistant",
-  "text": "Every night, a company with an assistant goes through 400 terabytes of recorded conversations, with rules of its own that change each day. Nothing can be left out. The work can be cut into as many pieces as one likes. One computer needs 120 hours for it, the largest there is needs 20, and the night has six. The analysts’ store could run the rules too. It charges €5 for each terabyte it reads. Rented computers are €1 an hour each. If the company has many of them, one of its engineers will be busy with them for a day a week, which is about €2,500 a month.",
+  "text": "Every night, a company with an assistant goes through 400 terabytes of recorded conversations, with rules of its own that change each day. Nothing can be left out. The rules look at each conversation by itself. One computer needs 120 hours for it, the largest there is needs 20, and the night has six. The analysts’ store could run the rules too. It charges €5 for each terabyte it reads. Rented computers are €1 an hour each. If the company has many of them, one of its engineers will be busy with them for a day a week, which is about €2,500 a month.",
   "reasons": [
     {
       "id": "no-machines-to-mind",

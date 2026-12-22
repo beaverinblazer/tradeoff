@@ -109,6 +109,11 @@ test('direct readers get what the branch adds once, their verdicts are reported,
     blind('direct', 'fixture-shift').stderr,
     /not a kind for these sheets: fixture-shift/,
   );
+  assert.match(blind('direct', '--readers', 'two').stderr, /--readers takes a number/);
+
+  rmSync(join(repository, 'blind', 'direct-1'), { recursive: true });
+  const next = blind('direct', 'fixture-note').stdout;
+  assert.match(next, /direct-3/, 'after a deleted batch, no other one is written over');
 });
 
 test('the counts are over what the branch adds, the named cards, or all of them', () => {

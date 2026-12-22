@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "door-in-the-list",
-    "why": "To know an address is not to know who receives something there. On a site where anybody can open an account, a file can go to a stranger, and the box lets it through, because the address is on the list. It isn’t the number that counts: if that one is among them, three are as open as twelve. For each address, ask who can read there what is sent there.",
+    "why": "To know an address is not to know who receives something there. On a popular site like that, nearly anybody can open an account, so a file can go to a stranger, and the box lets it through, because the address is on the list. It isn’t the number that counts: if that one is among them, three are as open as twelve. For each address, ask who can read there what is sent there.",
     "runs": ["door-in-the-list", "door-in-the-list", "door-in-the-list"],
     "sources": [
       {
