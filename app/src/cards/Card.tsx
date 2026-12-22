@@ -6,7 +6,7 @@ import { Asked } from './Asked.tsx';
 import { feedbackOf } from './feedback.ts';
 import { type Given, grade } from './grade.ts';
 import { type Library, domainName } from './library.ts';
-import { questionOf } from './question.ts';
+import { KIND_LINES, questionOf } from './question.ts';
 
 export interface CardProps {
   scenario: Scenario;
@@ -17,6 +17,8 @@ export interface CardProps {
   onNext: () => void;
   /** More to do with an answered card, above Next; never in a test. */
   more?: ((given: Given) => ComponentChildren) | undefined;
+  /** The learner has not met this kind of card: it says what the kind is. */
+  isNewKind?: boolean;
   /** In a test: the card says only that the answer is in. */
   hidesAnswer?: boolean;
   /** An answer given before, shown again with what came after it. */
@@ -34,6 +36,7 @@ export const Card = ({
   onAnswer,
   onNext,
   more,
+  isNewKind = false,
   hidesAnswer = false,
   before,
 }: CardProps) => (
@@ -42,7 +45,10 @@ export const Card = ({
     question={
       hidesAnswer
         ? { ...questionOf(scenario, library), about: domainOf(scenario, library) }
-        : questionOf(scenario, library)
+        : {
+            ...questionOf(scenario, library),
+            ...(isNewKind ? { explains: KIND_LINES[scenario.card] } : {}),
+          }
     }
     feedbackOf={(given) => (hidesAnswer ? undefined : feedbackOf(scenario, given, library))}
     asksConfidence

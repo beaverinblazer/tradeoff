@@ -14,6 +14,8 @@ export interface Item {
 export interface Question {
   /** The kind of card, and the domain it is set in. */
   about: string;
+  /** What this kind of card wants, for who has not met it. */
+  explains?: string;
   heading: string;
   /** The scenario: one text, or two cases with their domains. */
   scenes: readonly { title?: string; text: string }[];
@@ -43,6 +45,17 @@ export const KIND_NAMES: Readonly<Record<CardKind, string>> = {
   price: 'Price',
   compare: 'Compare',
   note: 'Note',
+};
+
+/** Said once, over the first card of its kind. */
+export const KIND_LINES: Readonly<Record<CardKind, string>> = {
+  fork: 'Fork: a new case. Choose what fits it best, and why.',
+  messy: 'Messy case: no choice is clean. Take the best one, and name what it costs.',
+  shift: 'Shift: one fact changes. Say what that does to the choice.',
+  ask: 'Ask: too little is known. Pick the questions worth asking first.',
+  price: 'Price: the choice is made. Say what was given up for it.',
+  compare: 'Compare: two cases look different. Find what they share.',
+  note: 'Note: a fact you have read about. Say what it means here.',
 };
 
 export const DIRECTIONS: Readonly<Record<Direction, string>> = {

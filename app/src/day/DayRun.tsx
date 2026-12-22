@@ -10,7 +10,13 @@ import { Episode } from '../episode/Episode.tsx';
 import { episodeName, stillFits } from '../episode/parts.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
-import { believable, emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
+import {
+  believable,
+  emptyHistory,
+  isTest,
+  recordAnswer,
+  recordEpisode,
+} from '../schedule/history.ts';
 import { AfterCard } from '../sessions/AfterCard.tsx';
 import { answered } from './answered.ts';
 import { type Day, type Step, aboutMinutes, totals } from './day.ts';
@@ -179,6 +185,10 @@ function StepScreen(props: StepProps) {
           scenario={scenario}
           library={content}
           before={before}
+          // The log has this card too, once it is answered.
+          isNewKind={store.state.history.answers.every(
+            (one) => isTest(one) || one.card !== card.card || one.scenario === card.scenario,
+          )}
           onAnswer={(answer, given) => {
             // Another tab may have answered it meanwhile; no scenario comes twice in a day.
             const isDone = planned().answers.some(

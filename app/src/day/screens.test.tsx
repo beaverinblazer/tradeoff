@@ -4,6 +4,8 @@ import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
 import { found } from '../cards/library.ts';
+import { KIND_LINES } from '../cards/question.ts';
+import { timesOf } from '../cards/reading.ts';
 import type { Content } from '../content/content.ts';
 import { fixtureContent } from '../content/fixture.ts';
 import { readSaved } from '../progress/database.ts';
@@ -18,7 +20,7 @@ import {
 } from '../schedule/history.ts';
 import { checkDigit } from '../sessions/code.ts';
 import { changeMemo, readMemo } from '../sessions/memo.ts';
-import { dayOf } from './day.ts';
+import { aboutMinutes, dayOf } from './day.ts';
 
 const content = fixtureContent();
 let store: ProgressStore;
@@ -152,7 +154,7 @@ describe('a day', () => {
 
   it('says before it starts what it holds and about how long it takes', async () => {
     await open();
-    expect(page()).toContain('Today takes about 7 minutes.');
+    expect(page()).toContain('Today takes about 3 minutes.');
     const parts = [...document.querySelectorAll('.parts li')].map((one) => one.textContent);
     expect(parts).toHaveLength(2);
     expect(parts[0]).toContain('twelve o’clock');
@@ -320,12 +322,84 @@ describe('a day', () => {
     await open();
     await start();
     const bar = () => screen.getByRole<HTMLProgressElement>('progressbar');
-    // In seconds, as the time next to it: the episode is 360 of them, the two new cards 30.
-    expect([bar().value, bar().max]).toEqual([0, 390]);
+    // In seconds, as the time next to it.
+    const times = timesOf(content);
+    const episode = times.episode('fixture-lunch');
+    const whole = bar().max;
+    expect(bar().value).toBe(0);
+    expect(whole).toBeGreaterThan(episode);
     answerIt();
     press('Enter');
-    expect([bar().value, bar().max]).toEqual([90, 390]);
-    expect(page()).toContain('about 5 minutes left');
+    // The first of its four parts.
+    expect([bar().value, bar().max]).toEqual([episode / 4, whole]);
+    expect(page()).toContain(`${aboutMinutes(whole - episode / 4)} left`);
+  });
+
+  it('explains a kind of card over the first one of it, and never again', async () => {
+    await seed('fixture-lunch');
+    await open();
+    await start('Go on');
+    // The two new cards of the first episode are both of the kind Note.
+    expect(document.querySelector('.about')?.textContent).toMatch(/^Note/);
+    expect(page()).toContain(KIND_LINES.note);
+    answerIt();
+    expect(page()).toContain(KIND_LINES.note);
+    press('Enter');
+    expect(document.querySelector('.about')?.textContent).toMatch(/^Note/);
+    expect(page()).not.toContain(KIND_LINES.note);
+  });
+
+  it('that has no episode because many reviews wait says why', async () => {
+    const many = Array.from({ length: 40 }, (_, i) => 40 + i);
+    const [fork] = content.scenarios.filter((one) => one.card === 'fork');
+    const [decision] = content.decisions;
+    const [first] = content.episodes;
+    const large: Content = {
+      ...content,
+      decisions: [
+        ...content.decisions,
+        ...many.map((number) => ({ ...found(decision, 'decision'), number, confusedWith: [] })),
+      ],
+      ladders: [
+        ...content.ladders,
+        ...many.map((decision) => ({ ...found(content.ladders[0], 'ladder'), decision })),
+      ],
+      scenarios: [
+        ...content.scenarios,
+        ...many.flatMap((decision) =>
+          [1, 2].map((n) => ({
+            ...found(fork, 'fork'),
+            id: `many-${decision}-${n}`,
+            decision,
+          })),
+        ),
+      ],
+      episodes: [
+        ...content.episodes,
+        ...many.map((decision, i) => ({
+          ...found(first, 'episode'),
+          id: `many-${decision}`,
+          place: 100 + i,
+          ladder: { decision, steps: [1] },
+          notes: [],
+        })),
+      ],
+    };
+    const log = new ProgressStore();
+    await log.load();
+    let history = emptyHistory();
+    for (const topic of many) {
+      history = recordEpisode(history, `many-${topic}`, new Date());
+      const card = { topic, scenario: `many-${topic}-1`, card: 'fork', part: 'new' } as const;
+      history = recordAnswer(history, { ...card, result: 'right', confidence: 'low' }, new Date());
+    }
+    await log.record(history);
+    log.close();
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/today', large);
+    expect(page()).toContain('today is for them');
+    expect(document.querySelector('.parts')?.textContent).not.toContain('Episode');
+    expect(page()).toMatch(/Today takes about (19|20) minutes\./);
   });
 
   it('that crosses midnight stops at Today, and starts no other day by itself', async () => {
@@ -358,14 +432,17 @@ const UNIT = ['fixture-lunch', 'fixture-weak-point', 'fixture-busy-second', 'fix
 describe('the first day', () => {
   const WELCOME = 'Welcome to Tradeoff';
 
-  it('opens with what Tradeoff is, how long a day takes and where it is saved, in three sentences', async () => {
+  it('opens with what Tradeoff is, how long a day takes and where it is saved, in a few sentences', async () => {
     await open();
     const welcome = screen.getByRole('heading', { name: WELCOME }).parentElement;
     const text = welcome?.querySelector('p')?.textContent ?? '';
     expect(text).toMatch(/judge system designs/);
-    expect(text).toMatch(/15 to 20 minutes a day/);
+    expect(text).toMatch(/A day takes 15 to 20 minutes, and the first ones are shorter/);
     expect(text).toMatch(/saved on this device only/);
-    expect(text.match(/\.( |$)/g)).toHaveLength(3);
+    expect(text.match(/\.( |$)/g)).toHaveLength(4);
+    expect(screen.getByRole('link', { name: 'Import your progress' }).getAttribute('href')).toBe(
+      '#/backup',
+    );
     // Before anything that is asked of the learner.
     expect(document.querySelector('.day h2')?.textContent).toBe(WELCOME);
   });
@@ -445,7 +522,7 @@ describe('a mock review', () => {
   it('is not there on the first day, and Start leads into the lesson', async () => {
     await open('#/today', withMocks);
     expect(page()).not.toMatch(/mock/i);
-    expect(page()).toContain('Today takes about 7 minutes.');
+    expect(page()).toContain('Today takes about 3 minutes.');
     await start();
     expect(title()).toBe('Episode 1.1');
     await doTheRest();

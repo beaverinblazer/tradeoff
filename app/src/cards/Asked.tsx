@@ -117,6 +117,7 @@ export function Asked(props: AskedProps) {
       <p class="about" ref={start}>
         {question.about}
       </p>
+      {question.explains !== undefined && <p class="hint">{question.explains}</p>}
       {intro}
       {!isOnDrawing && drawn}
       <Heading id={id} class="asked" tabIndex={-1}>
