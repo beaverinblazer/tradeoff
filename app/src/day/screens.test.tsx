@@ -439,7 +439,9 @@ describe('the first day', () => {
     expect(text).toMatch(/judge system designs/);
     expect(text).toMatch(/A day takes 15 to 20 minutes, and the first ones are shorter/);
     expect(text).toMatch(/saved on this device only/);
-    expect(text.match(/\.( |$)/g)).toHaveLength(4);
+    expect(text).toContain(`in ${content.episodes.length} short episodes`);
+    expect(text).toMatch(/the whole course takes about eight to ten months/);
+    expect(text.match(/\.( |$)/g)).toHaveLength(5);
     expect(screen.getByRole('link', { name: 'Import your progress' }).getAttribute('href')).toBe(
       '#/backup',
     );

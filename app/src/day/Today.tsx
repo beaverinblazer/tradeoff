@@ -46,7 +46,7 @@ export function Today({ content, store }: DayProps) {
   return (
     <div class="day">
       <h1>Today</h1>
-      {!day.isCourseBegun && <Welcome />}
+      {!day.isCourseBegun && <Welcome episodes={content.episodes.length} />}
       <FirstTestOffer content={content} store={store} today={today} />
       <FinalTestOffer content={content} store={store} today={today} isNext={!day.next} />
       {day.next && !day.isOnTop ? (
