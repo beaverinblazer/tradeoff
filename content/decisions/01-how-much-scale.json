@@ -105,6 +105,10 @@
     {
       "decision": 19,
       "why": "That one asks what to do once a database has met its limit. How far away the limit is depends on the growth you expect here."
+    },
+    {
+      "decision": 37,
+      "why": "That one has more machines of the same design ready for the busiest hour. This one asks whether the design itself is for the right size."
     }
   ],
   "keepInMind": [

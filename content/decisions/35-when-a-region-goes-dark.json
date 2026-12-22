@@ -1,0 +1,176 @@
+{
+  "number": 35,
+  "unit": 14,
+  "area": "running-it",
+  "question": "What happens when a whole region goes down?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Build it anew elsewhere, from copies",
+      "winsWhen": "Some hours without it are bearable, and so is losing what came in since the last copy.",
+      "costs": "Hours of work on the worst day, and whatever is newer than the last copy.",
+      "givenAwayBy": [
+        "build it anew",
+        "rebuild elsewhere",
+        "restore elsewhere",
+        "backup and restore",
+        "restore from backup",
+        "cold standby"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A second region that stands ready",
+      "winsWhen": "It may be gone for minutes, not hours, and one region at a time can do all the writing.",
+      "costs": "Machines that mostly wait, and a switch that has to be practised.",
+      "givenAwayBy": [
+        "stands ready",
+        "standby",
+        "warm standby",
+        "hot standby",
+        "pilot light",
+        "passive region",
+        "active-passive",
+        "failover"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Several regions, all at work",
+      "winsWhen": "Hardly any pause is allowed, and no two regions have to change the same thing.",
+      "costs": "Room for everybody in each region, and every new version in all of them.",
+      "givenAwayBy": [
+        "all at work",
+        "active-active",
+        "active/active",
+        "all regions live",
+        "multi-region active",
+        "both regions live"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Without it for",
+      "values": {
+        "A": "Hours",
+        "B": "Minutes",
+        "C": "Nearly no time"
+      }
+    },
+    {
+      "name": "What gets lost",
+      "values": {
+        "A": "All since the last copy",
+        "B": "The last seconds, as a rule",
+        "C": "The last seconds, or nothing"
+      }
+    },
+    {
+      "name": "What you pay on a good day",
+      "values": {
+        "A": "The copies",
+        "B": "The copies, and some or all of the machines again",
+        "C": "Room in each region for all of the work"
+      }
+    },
+    {
+      "name": "Who writes where",
+      "values": {
+        "A": "One region",
+        "B": "One region at a time",
+        "C": "Every region, so clashes must be ruled out"
+      }
+    },
+    {
+      "name": "How you know that it works",
+      "values": {
+        "A": "Build it up once, with a watch",
+        "B": "Switch over now and then",
+        "C": "It works every day, if each has room for all"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How long it may be gone, counted to the moment when people can work again.",
+    "How much of what came in last may be lost.",
+    "What the hours would cost, how often they come, and what the second region costs every month.",
+    "Whether two regions would ever have to change the same thing.",
+    "When somebody last really did it."
+  ],
+  "whatFlips": [
+    "If only seconds may be lost, copies made once a night are no longer enough.",
+    "If two regions must change the same count, and nobody can say which change stays, let one region write.",
+    "If something you can’t work without lives in the same region and nowhere else, a second region of your own helps little."
+  ],
+  "confusedWith": [
+    {
+      "decision": 16,
+      "why": "That one decides where a write may go, day by day. Two regions at work need an answer to it first."
+    },
+    {
+      "decision": 25,
+      "why": "That one is about one service that is gone while the rest works. Here everything in one place is gone at once."
+    },
+    {
+      "decision": 30,
+      "why": "That one is about one leader and its copies. Here a person or a program has to move everything, not only the database."
+    },
+    {
+      "decision": 34,
+      "why": "That one sets how long it may be down at all. This one is one of the dearest ways to keep to it."
+    },
+    {
+      "decision": 45,
+      "why": "That one brings back data that somebody has destroyed. A second region doesn’t help there: it has copied the mistake within seconds."
+    },
+    {
+      "decision": 48,
+      "why": "That one is about faults that travel, such as a bad release. This one is about a place that is gone."
+    }
+  ],
+  "keepInMind": [
+    "A region that has never taken over is a hope with a monthly bill.",
+    "A small second region has to grow on the very day when everybody else asks for machines too.",
+    "Two regions are only independent in what they don’t share. The same update at the same hour is something shared.",
+    "Copies are still needed. A wrong command reaches every region that is in step."
+  ],
+  "lens": {
+    "questions": [
+      "How long may it be gone, and who has said so?",
+      "When did the second region last do the real work, and for how long?",
+      "What would it still need from the first one?",
+      "Could it carry everybody, today?"
+    ],
+    "warningSigns": [
+      "“If the worst happens, we just switch over.”",
+      "A way to switch that starts on a machine in the region that is gone.",
+      "Two regions at work, each of them 70% busy.",
+      "The dearest way for something that nobody would miss before tomorrow."
+    ],
+    "strongAnswer": "“Ordering may be gone for ten minutes, and the sales figures for a day. So ordering gets a second region that stands ready, and the figures get copies. We switch every quarter, on a Tuesday morning; last time it took seven minutes. Both regions at work would save those seven, and cost us twice the releases.”"
+  },
+  "sources": [
+    {
+      "source": "aws-dr-options",
+      "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+    },
+    {
+      "source": "aws-dr-strategies",
+      "for": "How long each way takes: building up from copies within hours or a day, a small region that is running within minutes"
+    },
+    {
+      "source": "aws-dr-tested",
+      "for": "Only a way back that is used often works; the second place may have become too small meanwhile"
+    },
+    {
+      "source": "azure-disaster-recovery",
+      "for": "Which way fits which loss: hours are cheap, minutes need a region that is ready, and no pause needs several at work"
+    },
+    {
+      "source": "datadog-2023",
+      "for": "Regions with nothing between them failed in the same hour, because the same automatic update ran in all of them"
+    }
+  ],
+  "ddia": [6]
+}

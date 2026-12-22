@@ -1,0 +1,40 @@
+{
+  "id": "dark-the-card-company-too",
+  "card": "fork",
+  "decision": 35,
+  "domain": "energy",
+  "text": "At 300 places along the motorways, drivers charge their cars. Before a charger starts, the charging company asks a card company if the card is good. By their contract there is no power without that yes. The contract allows no second card company, and runs until 2029. Both companies happen to run their programs in the same region, and the card company has only this one. It says so on its own page. Two winters ago the region was dark for five hours, and people slept in their cars. A second place with everything running would cost the charging company €11,000 a month.",
+  "reasons": [
+    {
+      "id": "slept-in-cars",
+      "text": "People slept in their cars, so five hours are far too long"
+    },
+    {
+      "id": "no-yes-anyway",
+      "text": "Without the card company’s yes, no charger starts anyway"
+    },
+    {
+      "id": "half-go-on",
+      "text": "If two places shared the chargers, half of them would have gone on"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "no-yes-anyway",
+    "why": "Suppose the charging company had been running somewhere else two winters ago. It would have asked if the card is good, and nobody would have answered. All 300 places would have stood still for the same five hours, for €11,000 a month. So keep copies in another region, for the day when this one never comes back, and put the money and the pressure into the next contract. Five hours are far too long, that is true. Only a second place of our own doesn’t shorten them.",
+    "cost": "If it happens again, people sleep in their cars again, and the company can only say why.",
+    "whatFlips": "Once the card company has a second region too, machines that are already running elsewhere are worth a new sum.",
+    "decidedBy": ["there is no power without that yes", "the card company has only this one"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+      },
+      {
+        "source": "aws-availability-dependencies",
+        "for": "What a system can’t work without limits how reliable it can be"
+      }
+    ]
+  }
+}

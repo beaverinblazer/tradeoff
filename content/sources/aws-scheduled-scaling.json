@@ -1,0 +1,7 @@
+{
+  "id": "aws-scheduled-scaling",
+  "title": "Amazon EC2 Auto Scaling: Scheduled scaling",
+  "url": "https://docs.aws.amazon.com/autoscaling/ec2/userguide/ec2-auto-scaling-scheduled-scaling.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

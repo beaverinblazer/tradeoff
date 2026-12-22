@@ -1,0 +1,25 @@
+{
+  "id": "bill-films-from-2009",
+  "card": "messy",
+  "decision": 63,
+  "domain": "video",
+  "text": "A site keeps 4,000 terabytes of films, for €80,000 a month. The oldest are from 2009, and its creators have been promised that no film ever disappears. Each film lies there in eleven sizes, and the player takes the one that fits. Three of the eleven were made for phones that are hardly sold any more. They take up a quarter of the space, and one viewer in 400 gets one of them. Without them, that viewer would get the next smaller size. Another way of packing would halve everything. It costs €350,000 to pack all films again, and one viewer in nine has a device that can’t open them. Between them, these devices ask for every one of the eleven sizes. For a signature for three years, there is a tenth off.",
+  "constraints": [
+    "no film ever disappears",
+    "one viewer in 400 gets one of them",
+    "one viewer in nine has a device that can’t open them"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Without the three sizes, €20,000 a month are saved, and it is a few days’ work. No film disappears. One viewer in 400 sees a picture that is a little less sharp. The other packing looks twice as good, with €40,000, and would be paid for in nine months. But for one viewer in nine the old files would have to stay as well, in every size, so there would be more to keep, not less. The tenth is €8,000, and it is better to sign for what is left afterwards.",
+    "cost": "One viewer in 400 gets a picture that is less sharp. And if these sizes are ever wanted again, they have to be made again.",
+    "whatFlips": "In a few years, when nearly every device can open the new files, the old ones can go. Then the other packing saves twice as much, and is paid for in under a year.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "finops-usage-optimization",
+        "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+      }
+    ]
+  }
+}

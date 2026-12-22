@@ -1,0 +1,40 @@
+{
+  "id": "dark-free-through-the-tunnel",
+  "card": "fork",
+  "decision": 35,
+  "domain": "public",
+  "text": "When the program for a country’s road tolls stands still, the barriers open and everybody drives through for free. That is €900 a minute on average, and by law nothing may be charged afterwards. Twice in six years its region was dark for more than a day. To set everything up on new machines elsewhere takes five hours; that was tried in May. If machines in a second place had everything already and only waited, it would be eight minutes, for €6,000 a month. If both places opened barriers all the time, no driver would notice anything, and that would be €15,000 a month.",
+  "reasons": [
+    {
+      "id": "seldom",
+      "text": "Twice in six years is seldom, and five hours are known and tried"
+    },
+    {
+      "id": "no-driver-notices",
+      "text": "If no driver ever notices anything, not one toll is lost"
+    },
+    {
+      "id": "five-free-hours",
+      "text": "Five free hours every three years cost more than machines that wait"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "five-free-hours",
+    "why": "Five hours are 300 minutes, so €270,000 every third year, or €90,000 a year. The machines that wait cost €72,000 a year, and their eight minutes about €2,400 more: together some €74,000. Both places at work cost €180,000 a year, to save those €2,400. So the middle is the cheapest, though not by much: with half the traffic it would be the five hours.",
+    "cost": "€72,000 a year for machines that wait, and a switch that must be tried again and again so that it stays at eight minutes.",
+    "whatFlips": "At €450 a minute the five hours would cost €45,000 a year, and setting everything up anew would be the cheapest.",
+    "decidedBy": ["€900 a minute on average", "it would be eight minutes, for €6,000 a month"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+      },
+      {
+        "source": "azure-disaster-recovery",
+        "for": "Which way fits which loss: hours are cheap, minutes need a region that is ready, and no pause needs several at work"
+      }
+    ]
+  }
+}

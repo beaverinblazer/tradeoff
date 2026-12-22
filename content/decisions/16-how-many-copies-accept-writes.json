@@ -115,6 +115,10 @@
     {
       "decision": 19,
       "why": "With more leaders, every copy still has all the data and does all the writes. That one gives each machine a part of both."
+    },
+    {
+      "decision": 35,
+      "why": "That one keeps you selling when a whole region is gone. This one asks who may write on an ordinary day."
     }
   ],
   "keepInMind": [

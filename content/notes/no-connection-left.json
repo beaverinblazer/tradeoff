@@ -1,0 +1,21 @@
+{
+  "id": "no-connection-left",
+  "area": "failure-and-overload",
+  "title": "When the database has no connection left",
+  "text": "Every program that asks a database keeps a connection to it open, or several, because opening one takes time. The database allows only so many, for each costs it memory. PostgreSQL usually comes with a limit of about 100.\nSo before you add servers, multiply: servers times connections. The one that comes too late gets an error, even if the database has little to do.\nA pool can stand in between. It keeps a few connections and lends one out for each question or each group of changes. If too many ask at once, they wait or are refused. The database gets no faster by it. It only is never overrun. And a program can’t count on getting the same connection twice.",
+  "decisions": [37],
+  "sources": [
+    {
+      "source": "aws-rds-proxy",
+      "for": "A pool in front of the database lends out few connections to many programs; if too many ask, they wait or are refused"
+    },
+    {
+      "source": "postgres-connections",
+      "for": "The number of connections is limited, usually to about 100 in PostgreSQL, and a higher limit takes more memory"
+    },
+    {
+      "source": "pgbouncer-features",
+      "for": "A pool that lends a connection for one group of changes breaks what a program has set on its connection"
+    }
+  ]
+}

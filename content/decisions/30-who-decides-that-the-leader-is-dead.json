@@ -109,6 +109,10 @@
     {
       "decision": 34,
       "why": "That one says how long you may be gone. This one says who makes sure of it."
+    },
+    {
+      "decision": 35,
+      "why": "That one moves everything to another region: servers, data and customers. This one moves the lead from one machine to its copy."
     }
   ],
   "keepInMind": [

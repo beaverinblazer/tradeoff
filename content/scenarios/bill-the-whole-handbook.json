@@ -1,0 +1,24 @@
+{
+  "id": "bill-the-whole-handbook",
+  "card": "shift",
+  "decision": 63,
+  "domain": "assistant",
+  "text": "With every question, an assistant sends the whole handbook of that company to its model. That costs €9,000 a month. If it sent only the pages that fit the question, it would be a fifth of that. Two people would need four months for it, about €90,000. A year ago that was put off.",
+  "option": "D",
+  "newFact": "There are three times as many questions now. And the maker of the model has halved its price.",
+  "key": {
+    "answer": "more",
+    "why": "Three times the questions at half the price make one and a half times the bill: €13,500 a month. Four fifths of that are €10,800, and the work is paid for after a little more than eight months, no longer after twelve and a half. So it is a better idea than a year ago, though not three times as good. And look at how it goes on: the questions have grown faster than the price has fallen.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "finops-usage-optimization",
+        "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+      },
+      {
+        "source": "finops-unit-economics",
+        "for": "A rising bill is not always bad: it depends on what it buys, so look at the cost of one unit"
+      }
+    ]
+  }
+}

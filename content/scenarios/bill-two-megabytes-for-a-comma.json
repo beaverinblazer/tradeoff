@@ -1,0 +1,40 @@
+{
+  "id": "bill-two-megabytes-for-a-comma",
+  "card": "fork",
+  "decision": 63,
+  "domain": "documents",
+  "text": "Forty people have a document open, and one of them types a comma. Then the program sends the document to all forty once more: the whole of it, two megabytes on average. Of the €80,000 a month that everything costs, €46,000 are for this traffic. It has been so for two years, and one user costs as much as ever. For a promise to buy the same traffic for two more years, the provider takes off a fifth. Three engineers have tried something with one customer: only the comma travels. There it was a twentieth of the traffic. For all customers they would need four months, about €130,000. In that time they would otherwise make the search faster.",
+  "reasons": [
+    {
+      "id": "same-as-ever",
+      "text": "One user costs as much as ever, so nothing has got worse"
+    },
+    {
+      "id": "a-fifth-tomorrow",
+      "text": "A fifth less tomorrow is better than a promise for the autumn"
+    },
+    {
+      "id": "one-habit",
+      "text": "One habit of the program makes more than half of the bill"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "one-habit",
+    "why": "If it is a twentieth, about €44,000 a month are saved, and €130,000 are back after three months. Even if it becomes only a half, it takes less than six. The fifth is €9,000 a month, and whoever takes it can’t do the other: for two years the traffic must be bought, needed or not. That a user costs as much as ever only shows that it has always been too much.",
+    "cost": "Four months of three engineers, a slower search until then, and new faults where text could get mixed up.",
+    "whatFlips": "If the traffic were €5,000 a month and not €46,000, the work would need more than two years to pay for itself.",
+    "decidedBy": ["€46,000 are for this traffic", "There it was a twentieth of the traffic"],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "finops-usage-optimization",
+        "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+      },
+      {
+        "source": "finops-rate-optimization",
+        "for": "Discounts for a promise of one to three years suit what runs all the time; what is cut or rebuilt later may still have to be paid"
+      }
+    ]
+  }
+}

@@ -101,6 +101,10 @@
       "why": "There everything works, and there is too much to do. Here something is broken, and we work round it."
     },
     {
+      "decision": 35,
+      "why": "There a whole region is gone, with everything in it. Here one service is gone, and the rest works."
+    },
+    {
       "decision": 48,
       "why": "That one is about how many people a failure reaches. This one is about what those people see."
     }

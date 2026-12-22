@@ -1,0 +1,32 @@
+{
+  "id": "push-and-let-go",
+  "note": "what-breaks-first",
+  "domain": "public",
+  "text": "A city tests the page where people get a parking permit. It works well with 300 requests a second. At 500 it begins to show only errors. The team goes back to 300, and the errors go on. After ten minutes somebody restarts all the servers, and then 300 work well again.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "three-hundred-too-many",
+      "text": "300 are really too many, and the first result was luck"
+    },
+    {
+      "id": "stays-down",
+      "text": "After a short rush, the usual 300 a second are enough to keep it down"
+    },
+    {
+      "id": "restart-each-night",
+      "text": "If the servers were restarted every night, 500 would do no harm"
+    }
+  ],
+  "key": {
+    "answer": "stays-down",
+    "why": "At 300 it doesn’t get up again. While it lies there, requests pile up or are tried again, and even 300 keep it down. So one short rush in the morning can be enough for a day without permits, as long as the usual 300 go on coming. With far fewer it might get up by itself, or somebody notices and restarts it. That is worse than the limit of 500. You learn it only if you let the load fall again after it has broken. A part that turns some away early would never have got there.",
+    "runs": ["stays-down", "stays-down", "stays-down"],
+    "sources": [
+      {
+        "source": "sre-cascading-failures",
+        "for": "Push each part until it breaks, slowly and all at once, and see if it recovers when the load falls again"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "peak-the-last-episode",
+  "card": "messy",
+  "decision": 37,
+  "domain": "video",
+  "text": "New episodes of a series come on Fridays, and the site’s own list of programmes says at what hour. In the first two minutes thirty times as many people press “play” as just before. Two machines are enough for the rest of the week. A new one is ready after nine minutes, because it first loads the whole catalogue. One episode in eight is moved, sometimes only an hour before, and then the list is the first to know. To run sixty machines all week would cost €25,000 a month, and €3,000 is there. How many people will come, nobody knows exactly: it was once twice as many as expected.",
+  "constraints": [
+    "In the first two minutes thirty times as many people press “play”",
+    "A new one is ready after nine minutes",
+    "One episode in eight is moved, sometimes only an hour before",
+    "€3,000 is there"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "After nine minutes the first two are long over, so machines that follow the crowd are too late. Sixty all week are too dear. But the hour stands in the site’s own list, also when it is moved, and an hour’s notice is enough for nine minutes. So the plan must read the list, and not a calendar that somebody fills in. A machine costs about 60 cents an hour: even 120 of them, for twice the crowd, are less than €150 for two hours every Friday.",
+    "cost": "Whoever moves an episode without changing the list has a bad Friday. And on most evenings half of the machines have nothing to do.",
+    "whatFlips": "If episodes simply appeared, without any hour in the list, enough machines would have to run all Friday, and €3,000 a month would no longer do.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-scheduled-scaling",
+        "for": "For a load that changes at known times, more machines are started at a set time and stopped at another"
+      },
+      {
+        "source": "aws-predictive-scaling",
+        "for": "Machines that are there before a peak that comes back help most when they are slow to start"
+      }
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "id": "dark-seventy-and-seventy",
+  "card": "price",
+  "decision": 35,
+  "domain": "public",
+  "text": "An agency’s tax pages work in two regions at once, and each person lands in the nearer one. In 2024 one of the two went dark, and nobody noticed. Since then many more people send their forms online. On the last evening of April both regions were 70 per cent busy. Now somebody wants to put the planning permits there as well: “Three tenths are free on both sides.”",
+  "option": "C",
+  "choices": [
+    {
+      "id": "same-minute",
+      "text": "That a new version reaches everybody in the same minute"
+    },
+    {
+      "id": "fill-it-up",
+      "text": "That each region may be filled up as far as it will go"
+    },
+    {
+      "id": "no-copies",
+      "text": "That a wrong command can be taken back from the other side"
+    },
+    {
+      "id": "near-is-quick",
+      "text": "That people far away wait no longer than all the others"
+    }
+  ],
+  "key": {
+    "answer": "fill-it-up",
+    "why": "If one region goes dark now, the other gets 70 and 70, so 140 per cent, and then both are gone. What looks like three free tenths on both sides is really a hole of four. With two regions at work, each may be half full at the busiest hour and no more, and the empty half is what you pay for. In 2024 it was still so.",
+    "runs": ["fill-it-up", "fill-it-up", "fill-it-up"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "With several regions at work, test if the others can carry everything when one is lost"
+      },
+      {
+        "source": "azure-disaster-recovery",
+        "for": "Which way fits which loss: hours are cheap, minutes need a region that is ready, and no pause needs several at work"
+      }
+    ]
+  }
+}

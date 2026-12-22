@@ -1,0 +1,63 @@
+{
+  "id": "dark-ninety-thousand-homes",
+  "card": "ask",
+  "decision": 35,
+  "domain": "energy",
+  "text": "“We don’t lose any sleep over that,” says a company that steers the heating in 90,000 homes from one region. “If it goes dark, a second one takes over. It has been standing there for two years.” That is all you are told.",
+  "questions": [
+    {
+      "id": "all-homes-last",
+      "text": "When were all 90,000 homes last steered from the second one?",
+      "worth": 3,
+      "why": "If never, nobody knows if it works, if it is large enough, or how long it takes. That decides whether there is a second region at all."
+    },
+    {
+      "id": "home-hears-nothing",
+      "text": "What does the heating in a home do if it hears nothing for a day?",
+      "worth": 3,
+      "why": "If it simply goes on as yesterday, the company may need no second region, and copies would do. If it goes off in January, minutes count."
+    },
+    {
+      "id": "how-old",
+      "text": "How old are the data in the second one?",
+      "worth": 1,
+      "why": "Good to know. But most homes would do with yesterday’s settings."
+    },
+    {
+      "id": "who-gives-the-word",
+      "text": "Who gives the word to switch over?",
+      "worth": 1,
+      "why": "It has to be settled, and it saves some minutes. It doesn’t say whether the switch works."
+    },
+    {
+      "id": "how-far",
+      "text": "How many kilometres lie between the two?",
+      "worth": 0,
+      "why": "Far enough for a fire or a flood. More than that you won’t learn from it."
+    },
+    {
+      "id": "why-two-years",
+      "text": "Why was it set up two years ago, and not earlier?",
+      "worth": 0,
+      "why": "That is history. The question is what it can do today."
+    }
+  ],
+  "key": {
+    "why": "Two things are open: does it work, and is it needed? The first is answered by the last time it really did the work, for all homes. The second by what happens in a home when nobody steers it. All the rest comes after that.",
+    "runs": [
+      ["all-homes-last", "home-hears-nothing"],
+      ["home-hears-nothing", "all-homes-last"],
+      ["home-hears-nothing", "all-homes-last"]
+    ],
+    "sources": [
+      {
+        "source": "aws-dr-tested",
+        "for": "Only a way back that is used often works; the second place may have become too small meanwhile"
+      },
+      {
+        "source": "aws-dr-strategies",
+        "for": "How long each way takes: building up from copies within hours or a day, a small region that is running within minutes"
+      }
+    ]
+  }
+}

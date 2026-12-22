@@ -1,0 +1,36 @@
+{
+  "id": "peak-one-building-in-three",
+  "card": "fork",
+  "decision": 37,
+  "domain": "payments",
+  "text": "Shops all over the world use a payment company, so its 30 machines are about equally busy at every hour: fully. Ten stand in each of three buildings, and a machine costs €400 a month. About once in four years a building loses its power. Last time a program asked for ten new machines in the other two at once. So did everybody else who had been in that building, and the last one came after fifty minutes. Until then every third payment failed. Since then it is in the contracts: if payments fail for more than ten minutes, €400,000 are due.",
+  "reasons": [
+    {
+      "id": "others-ask-too",
+      "text": "On that day, everybody else wants new machines as well"
+    },
+    {
+      "id": "known-to-come",
+      "text": "It comes every four years or so, and one can be ready for that"
+    },
+    {
+      "id": "minutes-as-a-rule",
+      "text": "A new machine is ready within minutes, as a rule"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "others-ask-too",
+    "why": "The new machines are quick on any day but this one. So they must be running before: if one building goes, the two others must carry 30 machines’ worth, 15 each. That makes 45, not 40. With 40, about 27 would be left. The 15 more cost €72,000 a year, and once in four years they save €400,000, so €100,000 a year. It pays, though not by a wide margin.",
+    "cost": "€6,000 a month for machines that do nothing for four years.",
+    "whatFlips": "Without the €400,000 in the contracts, fifty bad minutes in four years would be cheaper than fifteen machines.",
+    "decidedBy": ["the last one came after fifty minutes", "€400,000 are due"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-static-stability",
+        "for": "Have the machines running before a building fails: with three buildings that is half as many again"
+      }
+    ]
+  }
+}
