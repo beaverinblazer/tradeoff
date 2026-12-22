@@ -15,9 +15,9 @@
       "youPay": "A thank-you that knows nothing about the order."
     },
     {
-      "change": "It should answer questions about orders by email, thousands a day. Nearly all want one of a few things. A poorer answer now and then is all right.",
+      "change": "It should answer questions about orders by email, thousands a day. Half of them write because they can’t get into the app. Nearly all want one of a few things. A poorer answer now and then is all right.",
       "best": "B",
-      "why": "This time all three are needed. So one part reads the email and fills in a small form: which order, which question. It sees no orders. The other part sees the order and the form, and never the email. A stranger’s sentence ends at the form, because there is no field for it. The answer goes to the address that belongs to the order, and not to one from the email.",
+      "why": "Where people can sign in, a link to their order is better still, and the agent needs no private data. But half of these can’t, so this time all three are needed. So one part reads the email and fills in a small form: which order, which question. It sees no orders. The other part sees the order and the form, and never the email. A stranger’s sentence ends at the form, because there is no field for it. The answer goes to the address that belongs to the order, and not to one from the email.",
       "youPay": "Some questions that it can no longer answer."
     },
     {

@@ -246,7 +246,7 @@ A dispute runs over three orders, two payments and nine messages, in two languag
 
 ### 18.3 The rules of twenty cities
 
-Twenty cities have twenty sets of rules about food and delivery, thousands of pages in all. We want one table that compares them. The table is worth a lot to us.
+Twenty cities have twenty sets of rules about food and delivery, thousands of pages in all. We want one table that compares them. The table is worth a lot to us, and each new question means reading it all again.
 
 - **Ladder:** 74, steps 1–4
 - **Exercise (fork):** Who reads: one agent that shares the cities out to helpers, one that takes city after city, or two that check each other? *Answer:* one that shares them out. *Reason:* no city's rules depend on another's, and there is too much for one memory. Experts split, so one that takes city after city is accepted: it is slower, and far cheaper.

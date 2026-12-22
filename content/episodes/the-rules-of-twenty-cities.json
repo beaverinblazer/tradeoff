@@ -3,7 +3,7 @@
   "unit": 18,
   "place": 3,
   "title": "The rules of twenty cities",
-  "story": "How hot must a soup be when it arrives? Where may a bicycle wait? Until when may a guest complain? Every city has an answer, on several hundred pages, and no two agree. Last year we paid €200,000, because nobody had read page 212.\n\nSo now we want a table: twenty cities, thirty questions, and next to each answer the page where it stands. Liis has begun to read. After a week, Liis is in the second city. “An agent does a city in an hour,” says Marek. “But it has begun to mix up the soups.”",
+  "story": "How hot must a soup be when it arrives? Where may a bicycle wait? Until when may a guest complain? Every city has an answer, on several hundred pages, and no two agree. Last year we paid €200,000, because nobody had read page 212.\n\nSo now we want a table: twenty cities, thirty questions, and next to each answer the page where it stands. Liis has begun to read. After a week, Liis is in the second city. “An agent does a city in an hour,” says Marek. “But it has begun to mix up the soups.” Liis looks at the thirty questions. “And when somebody thinks of a thirty-first,” says Liis, “we read it all again.”",
   "diagram": {
     "id": "hands-of-its-own",
     "step": 3
@@ -42,12 +42,12 @@
     "key": {
       "answer": "shares-out",
       "reason": "cities-apart",
-      "why": "What holds for soup in one city says nothing about the next, so twenty can be read at the same time. And each helper has only one city in its memory, so the soups stay where they belong. The leader gets twenty short reports, all in the same form, and makes the table. That costs several times what one agent costs alone: some hundred euros, against €200,000 for one page. Two that both read everything would both mix up the soups.",
+      "why": "What holds for soup in one city says nothing about the next, so twenty can be read at the same time. And each helper has only one city in its memory, so the soups stay where they belong. The leader gets twenty short reports, all in the same form, and makes the table. And the thirty-first question, which is sure to come, is answered before lunch. That costs several times what one agent costs alone: some hundred euros, against €200,000 for one page. Two that both read everything would both mix up the soups.",
       "accepted": [
         {
           "answer": "city-after-city",
           "reason": "same-eyes",
-          "why": "One agent can do it as well, if it writes down each city’s row and begins the next one with an empty memory. Then no soup gets mixed up, every row is made in the same way, and it costs a fraction. It takes a day instead of an hour or two, and nobody has said that the table is needed today. Experts split on just this. What speaks for the helpers is mostly time."
+          "why": "One agent can do it as well, if it writes down each city’s row and begins the next one with an empty memory. Then no soup gets mixed up, every row is made in the same way, and it costs a fraction. But it takes a day instead of an hour or two, and another day for each new question. Experts split on just this: is the time worth several times the price?"
         }
       ],
       "runs": ["shares-out", "shares-out", "shares-out"]

@@ -217,7 +217,7 @@ Moves fast: these five carry the map's dates for 73 to 77.
 | --- | --- | --- | --- | --- |
 | 1 | It sums up public reviews for our staff. The worst a planted line can do is a poor summary | **D** filter and watch | A silly summary now and then | Meta, Agents Rule of Two |
 | 2 | It should now thank reviewers by email. It was given everything we know about them, their orders included | **A** take something away: the orders | A thank-you that knows nothing about the order | Meta, Agents Rule of Two |
-| 3 | It must answer questions about orders by email: strangers' text, private data and sending, thousands of times a day. What each message asks for fits a short form, and a poorer answer now and then is acceptable | **B** keep the reader apart | Some questions it can no longer answer | Design Patterns; CaMeL |
+| 3 | It must answer questions about orders by email: strangers' text, private data and sending, thousands of times a day. Half of the people can't get into the app; where a link and a sign-in would do, taking the data away is better still. What each message asks for fits a short form, and a poorer answer now and then is acceptable | **B** keep the reader apart | Some questions it can no longer answer | Design Patterns; CaMeL |
 | 4 | The questions are now disputes that fit no form, fifteen a day | **C** a person approves | A person reads each one before it goes out | Meta, Agents Rule of Two |
 | 5 | There are 900 a day, more than anyone can read. Most fit a form after all, and the rest may get a poorer answer | ↩ **B** keep the reader apart | Some disputes it can no longer answer | Design Patterns; Anthropic, Claude Code auto mode (from 75) |
 

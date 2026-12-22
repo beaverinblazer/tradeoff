@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 74,
   "domain": "logistics",
-  "text": "A shipping firm must know by Friday noon which of 45 ports its new ship can use. It is Thursday noon. Each port has some 300 pages on depth, cranes and fees, and no port’s answer says anything about the next. An agent needs 50 minutes for a port. When one of them did many ports in a row, it began to give ports the fees of others. Started afresh for each port, it made no such mistakes. In a trial, reading several ports at once cost four times as much per port: €8 and not €2. Every day without an answer, the ship waits for €20,000.",
+  "text": "A shipping firm wants to know which of 45 ports its new ship can use. Each port has some 300 pages on depth, cranes and fees, and no port’s answer says anything about the next. An agent needs 50 minutes for a port. When one of them did many ports in a row, it began to give ports the fees of others. Started afresh for each port, it made no such mistakes. In a trial, ten ports at once cost four times as much per port: €8 and not €2. Until the last answer is there, the ship lies at a berth for €25 an hour, day and night.",
   "reasons": [
     {
       "id": "not-in-a-row",
@@ -20,14 +20,14 @@
   ],
   "key": {
     "answer": "B",
-    "why": "45 ports of 50 minutes each are more than 37 hours, and there are 24. To start afresh for each port cures the mix-ups, but not the clock. Side by side they are done in the afternoon. The price is €360 and not €90, and a day of waiting costs €20,000. If the 45 parts are known as clearly as here, a few lines of code can hand them out, and an agent has to lead only if new questions come up on the way.",
+    "why": "One agent that starts afresh for each port makes no mix-ups, and its 45 answers cost only €90. But they take 37 and a half hours, and the berth for that time costs €938. Ten at once are done in a little over four hours: €360 for the answers and about €100 for the berth. So the dear answers are the cheap ones. If the 45 parts are known as clearly as here, a few lines of code can hand them out, and an agent has to lead only if new questions come up on the way.",
     "cost": "Four times the money, and whoever puts the answers together has read no port’s papers.",
-    "whatFlips": "If the answer were due in a week, one agent that starts afresh for each port would do it for a quarter of the money.",
+    "whatFlips": "If no berth had to be paid, one agent that starts afresh for each port would do it for €90 and not €360.",
     "reason": "not-in-a-row",
     "decidedBy": [
-      "It is Thursday noon",
+      "no port’s answer says anything about the next",
       "An agent needs 50 minutes for a port",
-      "no port’s answer says anything about the next"
+      "for €25 an hour"
     ],
     "runs": ["B", "B", "B"],
     "sources": [

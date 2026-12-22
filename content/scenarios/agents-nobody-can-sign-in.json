@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 74,
   "domain": "platform",
-  "text": "An agent looks after the program that signs 900 programmers in, and changes it 30 times a month. Each change touches the same four files. All tests pass, and yet since spring four changes have locked everybody out, for two hours each time. A team tried something with 60 old changes, 20 of which had a fault. Asked to go over its own work again, the agent found 2 of the 20. Started with nothing but the task and the finished change, it found 9. It also named 30 faults that weren’t any, and for each of those a programmer needs five minutes.",
+  "text": "An agent looks after the program that signs 90 programmers in, and changes it 30 times a month. Each change touches the same four files. All tests pass, and yet last year four changes locked everybody out, for two hours each time. A team tried something with 60 old changes, 20 of which had a fault. Asked to go over its own work again, the agent found 2 of the 20, and named nothing that wasn’t a fault. Started with nothing but the task and the finished change, it found 9. It also named 30 faults that weren’t any, and each of those takes a programmer an hour.",
   "reasons": [
     {
       "id": "passes-over",
@@ -20,13 +20,14 @@
   ],
   "key": {
     "answer": "C",
-    "why": "30 wrong remarks in 60 changes are 15 a month, a little more than an hour for one programmer. One lock-out is two hours for 900. If nearly half of the faults are found, that is worth many such hours, even if it prevents only one or two lock-outs a year. To go over its own work found 2 of 20: whoever remembers why a line is there believes it. And to share out the work wouldn’t help, since every change is about the same four files.",
-    "cost": "An hour a month for remarks that are wrong, a second run each time, and 11 of 20 faults still get through.",
-    "whatFlips": "If a fault here only made a page look odd, the wrong remarks would cost more than the faults.",
+    "why": "Four lock-outs of two hours cost 90 people 720 hours a year. If nearly half of such faults are found, that saves some 320. The wrong remarks are 15 a month, so 180 hours a year. Something is left over, though less than one would think. Going over its own work costs nothing here, but one fault in ten saves only 72 hours: whoever remembers why a line is there believes it. That is this team’s own test, and elsewhere the difference was smaller. To share out the work wouldn’t help, since every change is about the same four files.",
+    "cost": "15 hours a month for remarks that are wrong, a second run each time, and 11 of 20 faults still get through.",
+    "whatFlips": "With twenty programmers instead of 90, the wrong remarks would cost more hours than the lock-outs.",
     "reason": "passes-over",
     "decidedBy": [
-      "Started with nothing but the task and the finished change, it found 9",
-      "for two hours each time"
+      "it found 9",
+      "for two hours each time",
+      "each of those takes a programmer an hour"
     ],
     "runs": ["C", "C", "C"],
     "sources": [

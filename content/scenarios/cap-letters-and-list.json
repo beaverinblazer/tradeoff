@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "hundred-thirty-twice",
-    "why": "The limit was right, and nobody had thought about what comes after it. A stop can come between any two steps, so between the tariff and the letter too. Whoever sets a limit also needs a list: what is done, for whom, and what was just under way. Then a new start goes on where the old one ended. A machine that breaks down would have done the same, limit or not.",
+    "why": "The limit was right, and nobody had thought about what comes after it. A stop can come between any two steps, so between the tariff and the letter too. Whoever sets a limit also needs a list: what is done, for whom, and what was just under way. Then a new start goes on where the old one ended. Without one it stops near customer 131 again, and the last seventy never get their turn. A machine that breaks down would have done the same, limit or not.",
     "runs": ["hundred-thirty-twice", "hundred-thirty-twice", "hundred-thirty-twice"],
     "sources": [
       {

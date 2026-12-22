@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "4,000 questions at a cent are €40 a day, and nobody stands before a wrong door. The hourly list costs €30, and 50 people lose a quarter of an hour each. Every five minutes would still send four or so to the wrong door, and cost €360. The list can only come near to what the plan simply knows. And the queue? Four seconds for 4,000 people are four and a half hours in all. The fifty at the wrong door lose twelve and a half.",
+    "why": "4,000 questions at a cent are €40 a day, and nobody stands before a wrong door. The hourly list costs €30, and 50 people lose a quarter of an hour each. Every quarter of an hour, twelve would still go wrong, for €120, and every five minutes four, for €360. The list can only come near to what the plan simply knows. And the queue? It moves four seconds more slowly for each patient. That is a nuisance, but nobody misses the doctor because of it.",
     "cost": "Four seconds for each patient, and if the plan can’t be reached, there is no answer at all.",
     "whatFlips": "If the plan changed once a month, the assistant’s own list would be right nearly always, and at once.",
     "reason": "plan-knows",

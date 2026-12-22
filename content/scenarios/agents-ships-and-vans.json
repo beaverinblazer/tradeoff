@@ -5,11 +5,11 @@
   "domain": "documents",
   "text": "An agent translates contracts. A second one, which knows nothing of the first one’s work, compares each translation with the original and finds about every second mistake. A mistake that gets through costs €4,000 on average.",
   "option": "C",
-  "newFact": "The first agent has a better model now and makes half as many mistakes. And since May the contracts are about ships and no longer about vans. A mistake that gets through costs €8,000.",
+  "newFact": "The first agent has a better model now and makes a third as many mistakes. And since May the contracts are about ships and no longer about vans. A mistake that gets through costs €40,000.",
   "key": {
-    "answer": "same",
-    "why": "Half as many mistakes, each of them twice as dear: what the second look saves is the same as before. It also costs the same as before. If you heard only of the better model, you would think that the check had become a luxury. If you heard only of the ships, you would want two of them. What counts is the number of mistakes times the price of one.",
-    "runs": ["same", "same", "same"],
+    "answer": "more",
+    "why": "A third as many mistakes, and each of them ten times as dear: what the second look saves is more than three times what it was, and it costs the same. If you heard only of the better model, you would think that the check had become a luxury. What counts is the number of mistakes times the price of one, and the ships weigh more. But somebody should count again what the second agent finds, now that it reads about anchors.",
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "claude-code-best-practices",

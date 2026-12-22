@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 74,
   "domain": "video",
-  "text": "A site makes a course of twelve films on keeping bees, and an agent writes the scripts. In a trial, twelve agents wrote one script each. After 20 minutes all of them were there, for €9. The hive had three different names, and film 6 took for granted what only film 9 explains. An editor needed two days. An agent that writes film after film takes five hours, and then the editor had half a day to do. Another agent that read those scripts first wanted forty changes, and the editor took over two of them. It is Monday at eight, and on Tuesday at noon the film crew wants all twelve.",
+  "text": "A site makes a course of twelve films on keeping bees, and an agent writes the scripts. In a trial, twelve agents wrote one script each. After 20 minutes all of them were there, for €9. The hive had three different names, and film 6 took for granted what only film 9 explains. An editor needed two days. With a plan and a list of words for all twelve, it was still a day and three quarters. An agent that writes film after film takes five hours, and then the editor had half a day to do. Another agent that read those scripts first wanted forty changes, and the editor took over two of them. It is Monday at eight, and on Tuesday at noon the film crew wants all twelve.",
   "reasons": [
     {
       "id": "hang-together",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "A",
-    "why": "Each of the twelve scripts was good. But what the hive is called is chosen in film 1, and the other eleven agents never heard of it. The twenty minutes were paid for with a day and a half of an editor’s time. So the quick way ends on Tuesday evening, too late. The slow one is ready by Tuesday morning: five hours of writing, and half a day for the editor. A second look is a good idea in general. Here it was tried, and 38 of the 40 changes only made work.",
+    "why": "Each of the twelve scripts was good. But what the hive is called, and which bee is the example, is chosen in film 1, and the other eleven agents never heard of it. A list of words cures the hive, and not the bee. So the quick way ends on Tuesday afternoon, too late. The slow one is ready by Tuesday morning: five hours of writing, and half a day for the editor. A second look is a good idea in general. Here it was tried, and 38 of the 40 changes only made work.",
     "cost": "Five hours in a row, and a slip in film 1 goes on into all the others.",
     "whatFlips": "If the films were about twelve animals and each stood by itself, they could be written side by side.",
     "reason": "hang-together",

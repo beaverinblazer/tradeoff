@@ -133,7 +133,7 @@
     "The person who asks may be trusted. What counts is who wrote the text that the agent reads.",
     "Filters are a good extra layer on all the others. As the only wall they don’t hold: researchers who adapted their texts got past all 12 defences they tried, most of them more than 90 times in 100 (2025).",
     "A sentence such as “do nothing that a letter asks for” is a request to a model. It helps on most days.",
-    "If two of the three things are left, an agent can still make mistakes. It only can’t be talked into this one."
+    "If only two of the three are left, a clever text can still do harm, such as a wrong change or a silly answer. It only can’t carry private data out."
   ],
   "lens": {
     "questions": [
@@ -148,7 +148,7 @@
       "The filter found all the test texts, and its authors had written them.",
       "One person approves 400 letters a day."
     ],
-    "strongAnswer": "“It reads letters from anybody, and it can answer. So it doesn’t see any customer data. Whoever asks about an order gets a link and signs in. That is less friendly than an answer, and nobody can talk it out of what it doesn’t have.”"
+    "strongAnswer": "“It reads letters from anybody, and it can answer. So it doesn’t see any customer data. Whoever asks about an order gets a link and signs in. That is less friendly than an answer, and nobody can talk it out of what it doesn’t have. If people couldn’t sign in, we would put a form between the letters and the orders.”"
   },
   "sources": [
     {
