@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "Two of the three things now have a better home. If the hot tub stands in the calendar and in the notes, one of them will be wrong some day, and it won’t be the calendar. So the agent looks there. But the tone in which the host likes to write stands in no calendar, and for that the page is still right. It has only become shorter.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "anthropic-context-engineering",
