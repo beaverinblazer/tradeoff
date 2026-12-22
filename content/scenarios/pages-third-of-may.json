@@ -25,7 +25,7 @@
     "whatFlips": "If the auditor wanted to add up all six million, a file would be the better thing to ask for.",
     "reason": "counts-past",
     "decidedBy": ["counts past three million rows", "reads on for an hour"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgres-limit-offset",

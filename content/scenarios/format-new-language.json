@@ -21,7 +21,7 @@
   "key": {
     "answer": "translate-first",
     "why": "Bytes are bytes, but only the old language knows what these ones mean. So before the move, an old program must read everything once and write it in a format that both know. It would have been cheaper on the first day: what is kept, or sent to others, should not belong to one language.",
-    "runs": [],
+    "runs": ["translate-first", "translate-first", "translate-first"],
     "sources": [
       {
         "source": "python-pickle",

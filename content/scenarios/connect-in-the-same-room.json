@@ -21,7 +21,7 @@
   "key": {
     "answer": "hardly-felt",
     "why": "Opening costs two trips here as well. But two trips of half a millisecond are one millisecond, beside 80 of work. On a phone far away, the same habit would be the main trouble. So first ask how long a trip is, and only then count the trips. If it takes ten minutes to switch on, do it all the same.",
-    "runs": [],
+    "runs": ["hardly-felt", "hardly-felt", "hardly-felt"],
     "sources": [
       {
         "source": "rfc-7413",

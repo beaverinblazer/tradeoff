@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "8,000 looks like a different world. But 8,000 questions in 600 seconds are 13 a second, next to the 300 that come anyway. Nobody will notice them, and ten minutes are still early enough. It would be another matter if they all asked at the full hour. So let each program begin at a time of its own.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "github-webhooks",

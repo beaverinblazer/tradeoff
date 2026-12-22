@@ -21,7 +21,7 @@
   "key": {
     "answer": "fails-on-old",
     "why": "The old files have no language, and nothing says what to put there instead. In Avro that is an error, and a good one: better than guessing. With a default value, such as “unknown”, the same program reads old files and new ones. So give one to every field you add.",
-    "runs": [],
+    "runs": ["fails-on-old", "fails-on-old", "fails-on-old"],
     "sources": [
       {
         "source": "avro-specification",

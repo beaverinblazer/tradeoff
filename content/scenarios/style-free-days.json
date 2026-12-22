@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 3,
   "domain": "stays",
-  "text": "A site for holiday homes tells 3,000 travel pages which days are free. On a January evening they ask 20,000 times a second, and nearly always about the same 500 homes in the Alps. Before anybody pays, the site checks the days once more. A network company stands between the site and the world, and it can keep a copy of any answer that has an address of its own. Some travel pages also show the photos, others only the days.",
+  "text": "A site for holiday homes tells 3,000 travel pages which days are free. On a January evening they ask 20,000 times a second, and nearly always about the same 500 homes in the Alps. Before anybody pays, the site checks the days once more. A network company stands between the site and the world, and already keeps copies of the site’s photos and pages. No two travel pages show the same: one wants the days and the price, another also photos, a third only the days.",
   "reasons": [
     {
       "id": "kept-on-the-way",
@@ -26,9 +26,9 @@
     "reason": "kept-on-the-way",
     "decidedBy": [
       "the same 500 homes in the Alps",
-      "keep a copy of any answer that has an address of its own"
+      "already keeps copies of the site’s photos and pages"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "graphql-caching",

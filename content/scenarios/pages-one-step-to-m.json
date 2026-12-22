@@ -23,7 +23,7 @@
         "whatFlips": "If the program that prints the cards can’t be changed, it goes on printing some twice."
       }
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "slack-pagination",

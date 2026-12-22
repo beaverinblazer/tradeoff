@@ -21,7 +21,7 @@
   "key": {
     "answer": "own-small-door",
     "why": "To cut the shared answer would take the other apps’ data away. And 200 kilobytes for four lines cost the watch time and battery. In a service of its own, the team can decide on Tuesday and have it on Wednesday. Its price: one more service that somebody must look after.",
-    "runs": [],
+    "runs": ["own-small-door", "own-small-door", "own-small-door"],
     "sources": [
       {
         "source": "azure-backends-for-frontends",

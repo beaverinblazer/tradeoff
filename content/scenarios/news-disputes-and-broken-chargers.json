@@ -33,7 +33,7 @@
   "key": {
     "answer": "rare-and-sudden",
     "why": "One has seven days, the other one hour. What they share is how seldom it happens: a program that asks every ten minutes would ask thousands of times for a single piece of news. Both receivers have a server that can be called. So let it be called when there is something to say, and let it ask once a night in case a call got lost.",
-    "runs": [],
+    "runs": ["rare-and-sudden", "rare-and-sudden", "rare-and-sudden"],
     "sources": [
       {
         "source": "github-webhooks",

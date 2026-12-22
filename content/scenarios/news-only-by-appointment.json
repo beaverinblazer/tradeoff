@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "The line was there because people watch while things change. Now one list is made at seven and stays right until the evening. The screen can fetch it when it is switched on, and perhaps again every hour. To hold a line open all day would be care for nothing.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "rfc-6455",

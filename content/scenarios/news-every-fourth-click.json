@@ -28,7 +28,7 @@
       "every fourth click hit a seat that was already gone",
       "can answer 5,000 questions a second"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "rfc-6455",

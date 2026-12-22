@@ -33,7 +33,7 @@
   "key": {
     "answer": "all-and-no-hurry",
     "why": "One is about money and has a date. The other is about photos and has a whole winter. But neither of them wants to look at a page. They want all of it, once, and an hour or a day makes no difference. So make a file while nobody waits, and tell them where it is. Thousands of pages, one after another, would be work for both sides.",
-    "runs": [],
+    "runs": ["all-and-no-hurry", "all-and-no-hurry", "all-and-no-hurry"],
     "sources": [
       {
         "source": "shopify-bulk-operations",

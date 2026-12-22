@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 3,
   "domain": "community",
-  "text": "The app of a company for sports clubs runs on phones, on watches, on the trainers’ tablets, on the website and on a screen in the clubhouse. A watch shows two lines, a tablet forty. Every month there are new screens, and each needs some mix of players, matches, photos and songs that was never asked for before. Its makers then write to the six people behind the interface and wait, nine days on average. The clubs’ public pages must also be found by search engines.",
+  "text": "The app of a company for sports clubs runs on phones, on watches, on the trainers’ tablets, on the website and on a screen in the clubhouse. A watch shows two lines, a tablet forty. Every month there are new screens, and each needs some mix of players, matches, photos and songs that was never asked for before. Its makers then write to the six people behind the interface and wait, nine days on average. The website changes little: for two years it has asked the same twelve questions. The clubs’ public pages must also be found by search engines.",
   "reasons": [
     {
       "id": "new-mix-each-time",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "The nine days are the problem, and they come from the mixes. If a screen can say for itself which fields it wants, its makers no longer have to ask. There is one team that can look after the whole, and it now spends its time on limits and on slow queries, not on the hundredth special answer. The search engines read the finished web pages. They never see the interface.",
+    "why": "The nine days are the problem, and they come from the mixes. If a screen can say for itself which fields it wants, its makers no longer have to ask. There is one team that can look after the whole, and it now spends its time on limits and on slow queries, not on the hundredth special answer. The website alone wouldn’t need any of this, and it can go on asking its twelve questions. The search engines read the finished pages. They never see the interface.",
     "cost": "Ordinary web caches no longer help. The six people must limit what one query may cost.",
     "whatFlips": "If all the screens showed nearly the same, a few fixed answers would do, and nobody would wait for a new one.",
     "reason": "new-mix-each-time",
@@ -28,7 +28,7 @@
       "some mix of players, matches, photos and songs that was never asked for before",
       "nine days on average"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-service-api-design",

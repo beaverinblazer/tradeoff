@@ -21,7 +21,7 @@
   "key": {
     "answer": "adviser-stands-still",
     "why": "That a new field gets skipped is no law of nature. In JSON, whoever writes the reading program decides it. So the office should say from the first day: “Skip what you don’t know.” Then this program would be wrong and not the office. It would still be kind to write before adding.",
-    "runs": [],
+    "runs": ["adviser-stands-still", "adviser-stands-still", "adviser-stands-still"],
     "sources": [
       {
         "source": "microsoft-service-versioning",

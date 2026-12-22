@@ -25,7 +25,7 @@
     "whatFlips": "If the company wrote all sixty apps itself, it could change them and the interface on the same day.",
     "reason": "no-true-price",
     "decidedBy": ["also while a car is charging", "others need a year"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "google-aip-180",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "look-before-accepting",
     "why": "Whether a port exists can be looked up in a millisecond. Such a mistake belongs in the first answer, while the customer is still sitting there. Only what the work itself brings to light may come later. “Accepted” promises that the work has begun, and not that it will end well.",
-    "runs": [],
+    "runs": ["look-before-accepting", "look-before-accepting", "look-before-accepting"],
     "sources": [
       {
         "source": "azure-async-request-reply",

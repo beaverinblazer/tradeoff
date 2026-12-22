@@ -25,7 +25,7 @@
     "whatFlips": "If a charger reported only once a minute, the text would need 8 MB a month, and the technicians would be right.",
     "reason": "fits-the-card",
     "decidedBy": ["once a second", "pays for 100 MB a month"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "microsoft-grpc-comparison",

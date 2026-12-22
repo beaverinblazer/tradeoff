@@ -21,7 +21,7 @@
   "key": {
     "answer": "other-digits",
     "why": "JSON itself really sets no limit. But many programs, those in a browser too, turn each number into one that is exact only up to about 16 digits. The rest is rounded, and nobody hears of it. Two payments can then look like the same one. As text, all twenty digits arrive.",
-    "runs": [],
+    "runs": ["other-digits", "other-digits", "other-digits"],
     "sources": [
       {
         "source": "rfc-8259",

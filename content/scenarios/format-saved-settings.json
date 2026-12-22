@@ -21,7 +21,7 @@
   "key": {
     "answer": "strangers-code",
     "why": "A format like this can hold more than data: while reading, it may call functions. So nobody should open such a file from a stranger, and a customer is one. JSON can hold only values. It takes a few lines more, and the worst that comes out of it is a strange font.",
-    "runs": [],
+    "runs": ["strangers-code", "strangers-code", "strangers-code"],
     "sources": [
       {
         "source": "python-pickle",

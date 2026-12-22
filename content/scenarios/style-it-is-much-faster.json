@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The plan names a tool and an advantage, but not a problem. The first question can end the plan: a browser can’t call it directly. The second says what there is to win. With both answers the team can decide for itself.",
-    "runs": [],
+    "runs": [
+      ["where-time-goes", "who-calls"],
+      ["who-calls", "where-time-goes"],
+      ["who-calls", "where-time-goes"]
+    ],
     "sources": [
       {
         "source": "microsoft-grpc-comparison",

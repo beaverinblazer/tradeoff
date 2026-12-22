@@ -21,7 +21,7 @@
   "key": {
     "answer": "three-times-one",
     "why": "A door for each app pays off when the apps want different things. Here all three want the same, so each change must be made three times, and the way gets one step longer. If the tablet goes its own way one day, it can still get a door of its own.",
-    "runs": [],
+    "runs": ["three-times-one", "three-times-one", "three-times-one"],
     "sources": [
       {
         "source": "azure-backends-for-frontends",

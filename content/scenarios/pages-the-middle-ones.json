@@ -25,7 +25,7 @@
     "whatFlips": "If a search found 200,000 homes, the middle would be slow, and a filter by price would be the better way into it.",
     "reason": "into-the-middle",
     "decidedBy": ["a search finds 400 homes at most", "They click straight into the middle"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "postgres-limit-offset",

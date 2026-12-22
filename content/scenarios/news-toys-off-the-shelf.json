@@ -28,7 +28,7 @@
       "a laptop under the counter that is shut at six",
       "by the evening of the next day"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "github-webhooks",

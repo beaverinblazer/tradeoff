@@ -21,7 +21,7 @@
   "key": {
     "answer": "colour-gone",
     "why": "The old version skipped the colour while reading, as it should. But it then wrote back only what it knew. Reading worked and saving did the harm. Some formats, Protobuf for one, can carry unknown fields along. Otherwise change only the title, and leave the rest of the document alone.",
-    "runs": [],
+    "runs": ["colour-gone", "colour-gone", "colour-gone"],
     "sources": [
       {
         "source": "protobuf-proto3",

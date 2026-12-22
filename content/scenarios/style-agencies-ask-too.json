@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "The seven screens still want their own mixes, so the choice keeps most of its ground. But until now the list of 130 queries was the protection, and for strangers there can be no such list. One of them may ask for all homes, with all their guests, with all of these guests’ homes. So each query now needs a limit on depth or cost, and somebody has to answer the agency that runs into it. A plain second interface for the agencies would be another way out.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "graphql-security",

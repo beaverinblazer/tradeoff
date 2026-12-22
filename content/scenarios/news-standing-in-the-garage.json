@@ -25,7 +25,7 @@
     "whatFlips": "If the charging only had to begin some time in the night, a question every quarter of an hour would be enough.",
     "reason": "soon-and-unreachable",
     "decidedBy": ["nobody can reach them from outside", "should begin within two seconds"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "rfc-6455",

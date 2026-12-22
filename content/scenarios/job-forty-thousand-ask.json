@@ -21,7 +21,7 @@
   "key": {
     "answer": "say-when",
     "why": "The programs aren’t rude. Nobody told them that it takes an hour. With “ask again in thirty minutes”, 40,000 questions a second become about twenty, and nothing has to be bought. To stay silent makes it worse, since a program that gets no answer mostly asks once more.",
-    "runs": [],
+    "runs": ["say-when", "say-when", "say-when"],
     "sources": [
       {
         "source": "azure-async-request-reply",

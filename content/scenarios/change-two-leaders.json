@@ -23,7 +23,7 @@
         "whatFlips": "If neither the association nor the old phones would ever show more than one name anyway, a second form would win nothing."
       }
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "google-aip-180",

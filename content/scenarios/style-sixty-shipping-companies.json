@@ -23,7 +23,7 @@
         "whatFlips": "If the translating layer couldn’t do exactly what the thirty old programs expect, there would be two interfaces after all."
       }
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "microsoft-grpc-comparison",

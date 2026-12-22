@@ -26,7 +26,7 @@
   "key": {
     "answer": "repair-once",
     "why": "As long as both versions live, every mistake must be looked for twice, and so must every new law. 4% of the permits can easily cost half of the work. The other three things are just what the old version is kept for, or have nothing to do with it. Next to each old version belongs a number: what it costs us this month.",
-    "runs": [],
+    "runs": ["repair-once", "repair-once", "repair-once"],
     "sources": [
       {
         "source": "azure-service-api-design",

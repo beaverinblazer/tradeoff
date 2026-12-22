@@ -21,7 +21,7 @@
   "key": {
     "answer": "check-in-one-place",
     "why": "A service for one kind of app should hold only what is special about that app. Who is calling has to be checked for all of them in the same way, and the next weakness is sure to come. In one place, it is repaired once. A list is better than nothing, until there is a fifth service.",
-    "runs": [],
+    "runs": ["check-in-one-place", "check-in-one-place", "check-in-one-place"],
     "sources": [
       {
         "source": "azure-backends-for-frontends",

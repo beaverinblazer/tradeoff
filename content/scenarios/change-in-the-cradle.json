@@ -28,7 +28,7 @@
       "can take 64 letters, and today’s answers have up to 58",
       "it won’t start before it has been in its cradle"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "microsoft-service-versioning",

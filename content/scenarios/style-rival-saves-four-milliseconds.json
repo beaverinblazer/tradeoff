@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "Three calls times four milliseconds is 12 milliseconds, in a sale that takes 8,000. No buyer will notice. The 6,000 shops, however, would all have to change their programs, and some would need new tools for it. The news is about speed, and speed was never the reason for this choice.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "microsoft-grpc-comparison",

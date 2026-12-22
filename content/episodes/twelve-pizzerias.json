@@ -43,7 +43,7 @@
       "answer": "rest",
       "reason": "their-own-tools",
       "why": "We didn’t choose these tills, and nobody can ask their maker. So we offer what nearly everything can do, however old it is: open a web address and read the answer. The two programmers can try it in a browser, and they will really be done before lunch. gRPC would be smaller and faster. But somebody would first have to teach it to a till that nobody looks after. And GraphQL is good for many screens with many wishes. A till has one wish, and it is always the same.",
-      "runs": []
+      "runs": ["rest", "rest", "rest"]
     }
   },
   "ladder": {

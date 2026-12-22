@@ -33,7 +33,7 @@
   "key": {
     "answer": "one-hand-no-pause",
     "why": "In the first case a buyer waits, in the second nobody does. In the first there are questions, in the second only reports. What they share is that nobody outside takes part and that the messages never stop. So both ends can agree on a small, strict form, made from one description, and it pays off every second.",
-    "runs": [],
+    "runs": ["one-hand-no-pause", "one-hand-no-pause", "one-hand-no-pause"],
     "sources": [
       {
         "source": "microsoft-grpc-comparison",

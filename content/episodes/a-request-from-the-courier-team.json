@@ -43,7 +43,7 @@
       "answer": "both-at-once",
       "reason": "one-pair-of-hands",
       "why": "The careful ways are there for readers that we can’t change. This one we can, and the log shows no other. So Liis and Marek change both programs on Tuesday evening, let the couriers wait for a minute, and look at the first ten orders. Then the strange list is gone. The other two ways would work too. But they leave something behind that will still lie there in two years, and then somebody has to find out who needs it.",
-      "runs": []
+      "runs": ["both-at-once", "both-at-once", "both-at-once"]
     }
   },
   "ladder": {

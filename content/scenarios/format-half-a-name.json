@@ -21,7 +21,7 @@
   "key": {
     "answer": "short-but-blind",
     "why": "Without the 130 bytes of names, about 50 are left. The names haven’t disappeared, though. They stand in a description that both ends must have, and so must whoever wants to look into a message at night. For millions of meters that is a good trade, for one a day it isn’t.",
-    "runs": [],
+    "runs": ["short-but-blind", "short-but-blind", "short-but-blind"],
     "sources": [
       {
         "source": "microsoft-grpc-comparison",

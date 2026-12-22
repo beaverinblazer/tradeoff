@@ -21,7 +21,7 @@
   "key": {
     "answer": "opened-every-time",
     "why": "A minute is longer than thirty seconds, so the line has always been closed when the next message comes. The short message travels behind two trips and all that the encryption needs. If the server waited for ninety seconds, one connection could last all day. Whoever sets such a number should know how often people call.",
-    "runs": [],
+    "runs": ["opened-every-time", "opened-every-time", "opened-every-time"],
     "sources": [
       {
         "source": "rfc-7413",

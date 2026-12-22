@@ -25,7 +25,7 @@
     "whatFlips": "If old payouts were often corrected, the program would have to look at the whole list again, once a night for example.",
     "reason": "knows-where-it-was",
     "decidedBy": ["since then it has kept them", "there were 3,000 in one hour"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "google-aip-158",

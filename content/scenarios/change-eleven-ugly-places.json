@@ -28,7 +28,7 @@
       "each payment must also show the fee of the card company",
       "900 shops still use it"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "google-aip-180",

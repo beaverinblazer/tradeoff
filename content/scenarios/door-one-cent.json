@@ -21,7 +21,7 @@
   "key": {
     "answer": "fee-goes-behind",
     "why": "What the fee is doesn’t depend on the screen. How it is shown does. If each front service has the rules of the business in it, they drift apart, this time by a cent. An agreement on rounding would last until the next rule. The two doors themselves may stay, for what really differs.",
-    "runs": [],
+    "runs": ["fee-goes-behind", "fee-goes-behind", "fee-goes-behind"],
     "sources": [
       {
         "source": "azure-backends-for-frontends",

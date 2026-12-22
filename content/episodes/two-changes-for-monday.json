@@ -14,7 +14,7 @@
     "key": {
       "answer": "till",
       "why": "The old app has never heard of a note for the courier. It skips it, and nobody misses anything. The price it shows is even right. The till adds the tax to a price that has the tax in it already, and a pizza for €12 is suddenly nearly €15. Nothing stops, nothing turns red. In a few weeks somebody in the chain’s office will wonder, or the guests will. A note can simply be added. A price that means something new can’t, although its name stays the same.",
-      "runs": []
+      "runs": ["till", "till", "till"]
     }
   },
   "ladder": {

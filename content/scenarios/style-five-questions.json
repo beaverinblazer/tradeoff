@@ -28,7 +28,7 @@
       "only five kinds of question",
       "Two people look after the interface, beside other work"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-service-api-design",

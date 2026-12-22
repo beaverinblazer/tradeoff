@@ -21,7 +21,7 @@
   "key": {
     "answer": "ten-less",
     "why": "Three trips make 600 of the 620: open the connection, agree on the encryption, ask. The faster server saves ten milliseconds, and nobody will thank it. Two of the three trips are gone if a connection is already open. And a server nearer to the phone makes each trip shorter.",
-    "runs": [],
+    "runs": ["ten-less", "ten-less", "ten-less"],
     "sources": [
       {
         "source": "rfc-7413",

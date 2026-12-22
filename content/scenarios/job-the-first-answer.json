@@ -21,7 +21,7 @@
   "key": {
     "answer": "where-to-ask",
     "why": "For a connection of five minutes, somebody would have to change every network in between, also those that belong to others. And next year the report takes six. If the first answer is only “accepted, ask here”, the report may take as long as it likes, and the shop can even switch off its computer meanwhile.",
-    "runs": [],
+    "runs": ["where-to-ask", "where-to-ask", "where-to-ask"],
     "sources": [
       {
         "source": "azure-async-request-reply",

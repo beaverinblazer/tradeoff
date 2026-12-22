@@ -26,7 +26,7 @@
   "key": {
     "answer": "read-as-it-is",
     "why": "The messages are numbers without names now. To see what the crane really sent, the technician needs a special tool and the right version of the description. There are such tools, but they have to be there at two in the morning, and somebody must have practised with them. The other three things are no loss: gRPC is good at them.",
-    "runs": [],
+    "runs": ["read-as-it-is", "read-as-it-is", "read-as-it-is"],
     "sources": [
       {
         "source": "microsoft-grpc-comparison",
