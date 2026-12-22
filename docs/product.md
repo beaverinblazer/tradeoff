@@ -72,24 +72,28 @@ The app checks choices, directions and questions in fixed form. Open argument is
 
 ## A day with Tradeoff
 
-Today is one button and takes 15–20 minutes. The time is budgeted in seconds per card type, not by the number of cards, so maturing cards never stretch the day.
+Today is one button and takes 15–20 minutes, never more than 20 by its own reckoning. The first days are shorter, since nothing is there to review yet. The time comes from the words of each card and episode, not from the number of cards, so maturing cards never stretch the day (see How long things take).
 
 | Part | Time | What happens |
 | --- | --- | --- |
-| Reviews | About 9 min | About 15–20 due decisions, each as a fresh scenario at about 30 seconds including your reason; at most 3 slow cards a day |
-| Messy case | About 1 min | Once you have mastered some decisions: one case where several constraints conflict |
-| Next episode | About 6 min | A story paragraph, the diagram, one exercise, and the next steps of a decision ladder |
-| New decisions | About 3 min | The first fresh scenarios of the decision the episode introduced |
+| Next episode | 3–10 min, about 6 | A story paragraph, the diagram, one exercise, and the next steps of a decision ladder |
+| New decisions | At most 4 min | The first fresh scenarios of the decision the episode introduced |
+| Messy case | About 1½ min | Once you have mastered some decisions: one case where several constraints conflict |
+| Reviews | What is left of the 20 min | Due decisions, each as a fresh scenario at about 1½ minutes; at most 3 slow cards a day |
+
+**A day for reviews.** When the reviews that wait would take more than 15 minutes, the day has only them, and Today says so; the episode or AI session comes after it. There are at most two such days in a row, so the course goes on for somebody who gets many wrong too. For somebody who gets four of five cards right it is about one day in three. Without these days, reviews and episodes don't both fit into 20 minutes: the reviews pile up to over 100 and wait more than two weeks past their day, which is the very spacing the course rests on. A longer course is the lesser loss.
+
+**How long the course takes.** For somebody who gets four of five cards right and misses one day in six, the 130 episodes take about 240 to 260 days learned, ten to eleven months. With nine of ten right it is about 190 days learned, with three of five right over 400. `./tradeoff days` runs the whole course for a made-up learner and tells the times of the days and what waits.
 
 **After every three or four episodes** an AI session takes the place of that day's episode: about once a week for somebody who learns on four or five days a week. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. A boss fight and your own design take about 15 minutes, a teach-back, a drill and a field mission about 10. Mock reviews, at about 30 minutes each, are offers beside the day and never part of it.
 
 **The first day** has a welcome, the first episode with its first cards, and one offer, the first test. Nothing longer stands before the first lesson.
 
-**Missed days** don't pile up: reviews are capped, and Today picks up where you are.
+**Missed days** don't make a longer day: Today picks up where you are, with a day or two for reviews if many wait.
 
 **With time left** the learner may go on once the day is done: one more episode, as often as they like. It is an offer, and the day counts as done without it.
 
-**After the course** Today shows about 5 minutes of reviews, and offers one AI session a month beside them (see The session of the month). It is after the course once every episode online is done; when new episodes come, Today goes back to them.
+**After the course** Today shows at most 10 minutes of reviews, and offers one AI session a month beside them (see The session of the month). It is after the course once every episode online is done; when new episodes come, Today goes back to them.
 
 ## Content: the story, the units, the decisions
 
@@ -149,14 +153,16 @@ The schedule tracks each **decision**, not each card, and every review draws a s
 
 | Card | You do | Checked by | Time |
 | --- | --- | --- | --- |
-| Fork | Read a fresh scenario, pick an option, give one reason (a tap or one line), and only then see the answer | The app; the reason is compared with the key's | About 30 s |
-| Shift | A new fact arrives: does it make an option much less, less, equally, more or much more suitable? | The app, with partial credit for the next answer over, and a note where experts split | About 20 s |
-| Ask | A vague design: pick the 2 questions you would ask first | The app, scored by how much each answer would change the decision | About 30 s |
-| Price | You chose X: what did you give up? | The app | About 15 s |
-| Compare | Two cases from different domains share one deep reason: name it | The app | About 30 s |
-| Note | A fact from a concept note meets a concrete system: what follows from it? | The app | About 15 s |
-| Messy case | 3 or more constraints in conflict; choose, and name the cost you accept | The app for the choice; contested keys are shown as contested | About 60 s, once a day |
+| Fork | Read a fresh scenario, pick an option, give one reason (a tap or one line), and only then see the answer | The app; the reason is compared with the key's | About 95 s |
+| Shift | A new fact arrives: does it make an option much less, less, equally, more or much more suitable? | The app, with partial credit for the next answer over, and a note where experts split | About 60 s |
+| Ask | A vague design: pick the 2 questions you would ask first | The app, scored by how much each answer would change the decision | About 75 s |
+| Price | You chose X: what did you give up? | The app | About 60 s |
+| Compare | Two cases from different domains share one deep reason: name it | The app | About 70 s |
+| Note | A fact from a concept note meets a concrete system: what follows from it? | The app | About 50 s |
+| Messy case | 3 or more constraints in conflict; choose, and name the cost you accept | The app for the choice; contested keys are shown as contested | About 95 s, once a day |
 | Defend | The AI pushes back on a choice; you answer in 60 seconds, by voice or text | The AI, against a fixed guide: constraint named, cost admitted, what would flip it | 1–2 min, at most 3 a day |
+
+**How long things take** (`app/src/cards/reading.ts`, its numbers in `app/src/schedule/rules.ts`). The times above are the middle ones; each card has its own, and so has each episode: the words read before and after the answer, at 220 a minute, and 10 seconds to think for each thing it asks for. An estimate gets 30 seconds, a look at a diagram 15. What is folded and the sources are not counted. The reading speed lies between the 238 words a minute that adults read of English non-fiction on average, and about 200 for those who read it as a second language ([Brysbaert 2019](https://doi.org/10.1016/j.jml.2019.104047), a review of 190 studies). The seconds to think are our own estimates: no learner was timed.
 
 Every answer also takes a quick confidence tap, so the app can see whether your confidence tracks your accuracy, a sign of judgment. A right answer counts as Good and a wrong one as Again, with Redel's intervals: 0, 1, 3, 7, 16, 35, 75 and 150 days.
 
@@ -164,6 +170,7 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 
 - **Commit, then see.** The choice comes first, with a reason on a fork and the accepted cost, in the learner's own words, on a messy case. The confidence tap (low, medium, high) comes last and gives the answer; nothing can be changed after it.
 - **Right, partial, wrong.** An accepted answer is partial. So are the right option for another reason, the next answer over on a shift, and two questions worth at least half of what the best two are. Where experts split on a shift or an ask card, what one of the three runs answered is partial too. The cost named on a messy case is not graded: it stands next to the key's.
+- **Each kind is explained once,** in a line over the first card of it, never in a test.
 - **After the answer:** the result, whether experts split, why, what it costs, what would flip it, and the source, with the deciding words marked in the scenario. An accepted answer makes its own case, and a wrong option says when it would win.
 - **Reasons, choices and questions are shuffled,** the same way every time for a scenario. Options keep their letters.
 
@@ -171,17 +178,17 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 
 - **When a topic comes back.** Right moves it up one interval; wrong sends it back to the start, and it returns the same day, 3 cards later, while the time for reviews lasts. Partial credit is not wrong: the topic waits out the same interval again. A right answer counts up to a fifth of the interval early; before that it doesn't move the topic up.
 - **Which scenario.** One you have not seen, from another domain than the last, and of the kind of card you have met least. Once you have seen them all, the one from longest ago. Never the same one twice in a day, and never one kept for the two tests.
-- **Which reviews, when more are due than fit.** Decisions an AI session found weak, then those lost today, then the longest due. The rest wait, and the next episode still comes.
+- **Which reviews, when more are due than fit.** Decisions an AI session found weak, then those lost today, then the longest due. The rest wait. If they would take more than 15 minutes as a day begins, it is a day for reviews, by the log from before that day, so it stays one while they are answered.
 - **Confusable decisions** stand next to each other. When there is time left, a decision due alone brings one forward whose review already counts.
 - **A decision opens** when the last episode that teaches its ladder is done, and a note when the first episode that shows it is. A new decision gets up to 3 scenarios on its first day, a note 1.
 - **A messy case** comes from decisions that have reached the 16-day interval. It is the decision's review if that is due. One you have seen returns only as such a review, once it is the one seen longest ago of all the decision's cards.
-- **Slow cards** are messy cases and Defend cards, 3 a day in all. A Defend takes its time from the reviews, so the day stays within its 20 minutes.
+- **Slow cards** are messy cases and Defend cards, 3 a day in all. A Defend takes its time from the reviews, and a messy case comes only when it still fits beside the episode or the AI session, so the day stays within its 20 minutes.
 - **The closing unit** opens after every earlier episode and the final test.
-- **One more episode** may follow once nothing of the day is left. It brings the first scenarios of what it opened, in 3 minutes of their own, and no reviews. An AI session that waits is offered before the episode after it, and nothing is offered behind the final test. The next day is planned as usual.
+- **One more episode** may follow once nothing of the day is left. It brings the first scenarios of what it opened, in 4 minutes of their own, and no reviews. An AI session that waits is offered before the episode after it, and nothing is offered behind the final test. The next day is planned as usual.
 
 **How a day runs** (`app/src/day/`):
 
-- **Until the first episode is done** Today opens with a welcome in three sentences: what Tradeoff teaches, that a day takes 15 to 20 minutes, and that everything is saved on this device only.
+- **Until the first episode is done** Today opens with a short welcome: what Tradeoff teaches, that a day takes 15 to 20 minutes and the first ones less, that everything is saved on this device only, and the way to Import for somebody from another device.
 - **Today** lists the parts of the day with their times, and one button starts it or goes on. The cards an episode will open are counted before it is done, so the time doesn't jump.
 - **After each answer** the day is worked out again from the log, so leaving, reloading or answering in another tab changes nothing. An answer is saved before Next, and a card answered in two tabs counts once, with its first answer.
 - **After a reload,** or a Defend that was left, the card answered last is there again with what its answer was worth, until Next. That is kept in this browser only.
@@ -210,7 +217,7 @@ What is saved is a log of what the learner did, with the learner's own calendar 
 - **What can't be read stays.** A damaged entry is counted, told and exported as it is, and the rest works. A log that a newer version saved, or that the browser can't open, is not written to.
 - **What can't be saved is said,** with what to do: storage is full, or a private window or a setting blocks it. Those answers stay in the tab, go into an export and are tried again, and the browser asks before the tab closes, where it can.
 - **Export** gives a JSON file with the log and its version, and nothing that names the learner. **Import** checks the file, says what it will add, then puts both logs together with equal entries once, so the order of imports doesn't matter and a second one changes nothing.
-- **The browser may still clear it.** The app asks the browser to keep the data, at most once a week. It reminds the learner to export when something is new and the last copy is 14 days old, or 30 if the browser agreed; “Not now” is quiet for a week.
+- **The browser may still clear it.** The app asks the browser to keep the data, at most once a week. It reminds the learner to export when something is new and the last copy is 14 days old, or 30 if the browser agreed. An import counts as a copy. With no copy at all and no such agreement, the first reminder comes 4 days after the first entry, since Safari may clear the data after a week without a visit. “Not now” is quiet for a week.
 
 **Answer keys:** each is generated three times independently, and every scenario is checked for wording that gives the answer away. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; learners' reports are the check (see Content correctness).
 
@@ -312,7 +319,7 @@ Checks that tell judgment from memorisation:
 - **Do you judge, or remember?** The memorisation check over the last 7 days. More than 15 points better on seen scenarios is called a sign of remembering.
 - **Do you know when you are right?** How often each confidence tap was right in the last 28 days. Confidence means something when the surest taps are right at least 10 points more often than the least sure and the middle fits between them. High that is right less than 80% of the time is said.
 - **How far the course is,** and the decisions that have reached the 16-day interval.
-- **AI sessions,** once one has scores: the points of each, in the order they were done, as coaching notes, and which the learner tapped in.
+- **AI sessions,** once one has scores: the points of each, in the order they were done, as coaching notes, and which the learner tapped in. All but the last five are folded.
 - **Days learned, and the streak.** A day with only a test counts as learned. The streak counts days learned, and a break of up to 3 days does not end it, so four days a week keep it. After a longer break the screen shows the days learned and no streak, and says nothing of what was missed.
 
 - **The first test and the final test,** once the final one is done: both results side by side, as right answers and not in percent, and what they say about the course.
@@ -390,7 +397,9 @@ A clickable link back was considered and rejected:
 - **A Claude page:** lives on claude.ai, not your domain.
 - **Custom GPTs, Projects:** retired, changing, or not shareable publicly.
 
-**Privacy.** Nothing is collected and there are no cookies, so the privacy note is short: everything stays on your device, and sessions happen in your own chat app under its own terms.
+**Privacy.** Nothing is collected and there are no cookies, so the privacy note is short. It is linked at the foot of every screen (`app/src/progress/Privacy.tsx`) and says what is saved and where, that nothing of it is sent, that Cloudflare sees ordinary web requests, and that sessions happen in your own chat app under its own terms. While reports have an address, it also says what whoever reads one sees. A change to what the app saves or sends changes the note in the same commit.
+
+**Around the screens.** Each has a title of its own in the tab and the history. An address that nothing is at says so and leads to Today. Without JavaScript, or when the app's script doesn't come within 8 seconds, the page says so and offers to load again. A shared link shows a title and a description, and no picture.
 
 **How it is built:**
 
@@ -440,7 +449,7 @@ The biggest risk is an app that makes you good at cards but not at design review
 | A chat app changes or breaks its links | The prompt is always on the clipboard, so a paste still works; nothing depends on one vendor |
 | Free-plan limits cutting sessions short | Sessions kept to about 15 minutes; either app can be used |
 | Progress lost: browser data cleared, or a week without a visit in Safari, which then [deletes it](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) | The app asks the browser to keep it; export reminders; the back-up page says what can happen |
-| The day stretching past 20 minutes | Time budgeted per card type; at most 3 slow cards a day |
+| The day stretching past 20 minutes | Time worked out from the words of each card; days for reviews; at most 3 slow cards a day |
 | Releasing to the public with no trial group | The 5-day sample with you; reports and quick fixes after release |
 
 **Open questions**

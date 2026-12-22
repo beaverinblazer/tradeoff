@@ -40,6 +40,7 @@ sigstore, so the first pnpm install fails its attestation check. Don't turn veri
 | `lint`, `types`, `test` | ESLint and Prettier's check (no `any`); TypeScript; the app's, the tools' and the content check's tests |
 | `check:content` | Refuses content that must not ship, with the file and the reason ([`content/README.md`](content/README.md)) |
 | `blind` | Sheets for the blind runs that make the cards’ answer keys, and what they answered ([`content/README.md`](content/README.md)) |
+| `days` | Runs the whole course day by day for a made-up learner and tells how long the days are, how many reviews wait and when it is done; `./tradeoff days 0.6 0.3` is one who gets 60% right and misses 30% of the days. Run it after a change to the schedule or to many cards (about a minute) |
 | `check` | Everything: lint, types, tests, HTML validation, the content check, a build with its site check and a secrets scan, the independent parts at the same time (about 5 seconds) |
 | `exec <command>` | A one-off command with the pinned tools: `./tradeoff exec pnpm why preact` |
 | `wrangler`, `live-ids`, `deploy` | Cloudflare's tool; publishing (below) |
@@ -56,13 +57,16 @@ Entries are only ever added; nothing changes or deletes one. With `./tradeoff de
 <http://localhost:5173/preview/progress.html> has buttons that record made-up answers, damage an
 entry or pretend a newer version saved the log.
 
+`app/src/routes.ts` has every address and its title; a new screen gets both there, and its line in
+`IS_BUSY` in `app/src/offline/updates.ts`.
+
 `app/src/diagram/` draws a diagram from its content at a step. With `./tradeoff dev` running,
 <http://localhost:5173/preview/diagram.html> shows made-up ones to try; `app/preview/` is not in the
 build.
 
 `app/src/cards/` is one component, `Card`, for all seven kinds of card. What a card asks
-(`question.ts`), how it is graded (`grade.ts`) and what it says after the answer (`feedback.ts`) are
-pure functions. Made-up cards to answer: <http://localhost:5173/preview/cards.html>, or one of them
+(`question.ts`), how it is graded (`grade.ts`), what it says after the answer (`feedback.ts`) and how
+long it takes by its words (`reading.ts`) are pure functions. Made-up cards to answer: <http://localhost:5173/preview/cards.html>, or one of them
 with its id, as in `cards.html#fixture-ask`. Under `Card` is `Asked`, the question with its keys,
 focus and feedback; an episode's exercise and its ladder steps are asked through it too.
 
