@@ -1,0 +1,41 @@
+{
+  "id": "restore-housing-benefit",
+  "card": "messy",
+  "decision": 45,
+  "domain": "public",
+  "text": "An agency pays housing benefit. By law, no more than one hour of applications may be lost. Until now it has kept only last night’s copy. A supplier runs the database, and one of its accounts can delete everything there, the copies too. After an accident the offices must be able to work again within four hours. A copy at a second company would take a day to bring back. This year’s money is enough for one new thing: either that second company, or keeping every change.",
+  "constraints": [
+    "no more than one hour of applications may be lost",
+    "one of its accounts can delete everything there",
+    "within four hours",
+    "enough for one new thing"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The law and the four hours can only be met by keeping every change close to the database. A copy at a second company would be a day late, and up to a day old. The supplier’s account is a real danger, but a rarer one than a wrong command. It goes on the list for next year, with a date.",
+    "cost": "For a year, one account at the supplier can still destroy everything.",
+    "whatFlips": "If criminals had already got into that supplier once, the second company would come first.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "A lost hour is a problem with the law. If everything is lost, thousands of people have no money for their rent, and nobody can say who was owed what. A copy that one account can’t delete protects against the one accident from which there is no way back.",
+        "cost": "For a year the agency breaks the rule about one hour each time it has to go back to last night’s copy.",
+        "whatFlips": "If the supplier divided that account’s rights between two people, the danger would be much smaller."
+      }
+    ],
+    "runs": ["B", "B", "B"],
+    "contested": {
+      "why": "Each choice leaves one danger open. One side covers the accident that is likely and that the law speaks about. The other covers the one that is rare and can’t be put right. Experts weigh a likely small harm against a rare huge one differently."
+    },
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      },
+      {
+        "source": "cisa-ransomware",
+        "for": "Attackers try to delete or lock every backup they can reach, so one should be offline"
+      }
+    ]
+  }
+}

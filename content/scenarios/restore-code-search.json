@@ -1,0 +1,39 @@
+{
+  "id": "restore-code-search",
+  "card": "fork",
+  "decision": 45,
+  "domain": "platform",
+  "text": "With one tool, 600 programmers can search all the code of their company. The tool reads the code and builds a database from it, which takes three hours for everything. New code comes in every few minutes. The account that runs the tool can delete the database and every copy of it. When the search was gone for an afternoon last year, people grumbled and went for a coffee.",
+  "reasons": [
+    {
+      "id": "made-from-code",
+      "text": "Everything in it can be made again from the code"
+    },
+    {
+      "id": "one-account",
+      "text": "One account can delete the database and every copy"
+    },
+    {
+      "id": "new-all-the-time",
+      "text": "It changes every few minutes, so a copy is soon too old"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The code itself lives somewhere else, and this database can be built from it in three hours. So even the worst day costs an afternoon and some coffee. A simple copy makes it a little quicker, and the tool then reads what is new. That one account can delete all of it is true, but there is nothing here that would be lost.",
+    "cost": "After an accident the search misses the newest code for a while.",
+    "whatFlips": "If programmers kept notes in the tool that exist nowhere else, those would need better protection.",
+    "reason": "made-from-code",
+    "decidedBy": [
+      "builds a database from it, which takes three hours for everything",
+      "people grumbled and went for a coffee"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-what-to-back-up",
+        "for": "Choose the protection by what the data is worth, and by whether it can be made again"
+      }
+    ]
+  }
+}

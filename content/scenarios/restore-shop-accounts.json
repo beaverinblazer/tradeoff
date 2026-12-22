@@ -1,0 +1,40 @@
+{
+  "id": "restore-shop-accounts",
+  "card": "fork",
+  "decision": 45,
+  "domain": "payments",
+  "text": "A company takes card payments for 9,000 shops, about 400 a minute, and its database is the only place that knows what each shop is owed. In March a script put wrong account numbers into it. The script ran at 14:10, and somebody noticed at 14:25. It took nine days to clean up by hand, and there will be other scripts. The backups are looked after by another department, with accounts that the payments team doesn’t have.",
+  "reasons": [
+    {
+      "id": "not-even-an-hour",
+      "text": "Hours of payments can’t be made again, and a mistake can happen at any minute"
+    },
+    {
+      "id": "all-in-one-place",
+      "text": "This is the only place that knows the numbers, so another one is needed far away"
+    },
+    {
+      "id": "found-quickly",
+      "text": "The mistake was found within fifteen minutes, so there is little to bring back"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "If the company could only go back to last night, it would lose more than ten hours of payments, and nobody could type those in again. It must get back to 14:09. That needs the changes since the last copy, each with its time. And the danger that one person destroys the backups too is small here, since another department holds them.",
+    "cost": "The log of changes must be kept without gaps. The good payments between 14:09 and 14:25 must be put back in separately.",
+    "whatFlips": "If the payments team could delete the backups with its own accounts, one copy would have to lie beyond its reach as well.",
+    "reason": "not-even-an-hour",
+    "decidedBy": [
+      "about 400 a minute",
+      "the only place that knows what each shop is owed",
+      "with accounts that the payments team doesn’t have"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      }
+    ]
+  }
+}

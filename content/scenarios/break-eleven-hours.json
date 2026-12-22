@@ -1,0 +1,36 @@
+{
+  "id": "break-eleven-hours",
+  "card": "note",
+  "note": "breaking-it-on-purpose",
+  "domain": "clinics",
+  "text": "“We can bring all records back within two hours,” says the plan of a group of clinics. On a Saturday in October they try it for the first time, on a spare machine. All the records come back. It takes eleven hours.",
+  "choices": [
+    {
+      "id": "plan-is-wrong",
+      "text": "The day was a success, because now they know that the plan is wrong"
+    },
+    {
+      "id": "test-failed",
+      "text": "The test has failed, so the backups can’t be used"
+    },
+    {
+      "id": "all-is-fine",
+      "text": "All is fine, because nothing was lost"
+    }
+  ],
+  "key": {
+    "answer": "plan-is-wrong",
+    "why": "The backups are good, and the two hours were a wish. Now the clinics can choose: make it quicker, or work on paper for a day. Either way they learned it on a quiet Saturday, and not with a full waiting room.",
+    "runs": ["plan-is-wrong", "plan-is-wrong", "plan-is-wrong"],
+    "sources": [
+      {
+        "source": "aws-test-restores",
+        "for": "Only bringing data back shows whether it works and how long it takes"
+      },
+      {
+        "source": "principles-of-chaos",
+        "for": "Say what normal looks like, expect it to stay so, cause a real kind of trouble, and keep the harm small"
+      }
+    ]
+  }
+}

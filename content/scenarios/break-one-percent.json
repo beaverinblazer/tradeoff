@@ -1,0 +1,32 @@
+{
+  "id": "break-one-percent",
+  "card": "note",
+  "note": "breaking-it-on-purpose",
+  "domain": "events",
+  "text": "A ticket seller wants to know if buyers can still pay when the seat map is down. The team has written down what is normal, and what it expects. How does it begin?",
+  "choices": [
+    {
+      "id": "few-and-a-switch",
+      "text": "With one buyer in a hundred, and with a switch that ends it at once"
+    },
+    {
+      "id": "biggest-evening",
+      "text": "On the busiest evening of the year, with all buyers, since that is the real case"
+    },
+    {
+      "id": "ask-the-team",
+      "text": "By asking each engineer what would happen"
+    }
+  ],
+  "key": {
+    "answer": "few-and-a-switch",
+    "why": "Real buyers show what no plan can. But if the guess is wrong, a hundredth of them have a bad minute and not all of them. Once it has worked with a few, more can follow.",
+    "runs": ["few-and-a-switch", "few-and-a-switch", "few-and-a-switch"],
+    "sources": [
+      {
+        "source": "principles-of-chaos",
+        "for": "Say what normal looks like, expect it to stay so, cause a real kind of trouble, and keep the harm small"
+      }
+    ]
+  }
+}

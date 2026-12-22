@@ -1,0 +1,44 @@
+{
+  "decision": 45,
+  "setting": "The company’s databases, one after another.",
+  "steps": [
+    {
+      "change": "The menus. Restaurants can send them to us again, and losing a day of changes is annoying but no more.",
+      "best": "A",
+      "why": "What would be lost can be made again: a few hundred new prices and dishes. One copy each night is cheap, simple to understand and simple to bring back.",
+      "youPay": "Up to a day of changes."
+    },
+    {
+      "change": "The orders. An hour lost is too much, and a wrong command can come at any minute.",
+      "best": "B",
+      "why": "Nobody can make yesterday’s paid orders again from memory. If every change is kept as well, the database can be brought back to the minute before the mistake. A live second copy wouldn’t help: it follows the mistake at once.",
+      "youPay": "A log of changes to keep without gaps. And the good orders after that minute go too."
+    },
+    {
+      "change": "You find out that one account can delete the orders database and all its backups together.",
+      "best": "C",
+      "why": "Up to now the backups were made for mistakes. Whoever gets hold of this account, or uses it when tired, can take away the way back as well. So one copy must lie where this account doesn’t reach. The log of changes stays: the new copy comes on top.",
+      "youPay": "One more copy, which takes longer to bring back and must be tested too."
+    },
+    {
+      "change": "A database that holds only sums worked out from the orders, for charts. Working out one day again takes twenty minutes.",
+      "best": "A",
+      "why": "Nothing in here is lost for good as long as the orders are safe. A copy from last night, and twenty minutes of sums, bring everything back. If the orders have a strong protection, that doesn’t mean every table needs one.",
+      "youPay": "Up to a day of sums to do again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-continuous-archiving",
+      "for": "What a full copy and the log of changes can bring back"
+    },
+    {
+      "source": "cisa-ransomware",
+      "for": "Why one copy should be offline"
+    },
+    {
+      "source": "aws-what-to-back-up",
+      "for": "Data that can be made again from other data may need less protection"
+    }
+  ]
+}

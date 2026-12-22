@@ -1,0 +1,40 @@
+{
+  "id": "restore-song-lists",
+  "card": "fork",
+  "decision": 45,
+  "domain": "community",
+  "text": "Nine hundred choirs keep their song lists in a small app: what they rehearse, and for which concert. Most of them change something once a week. Last spring a faulty version of the app emptied the table on a Tuesday afternoon, and there was no backup at all. “Type in this week’s changes again? That’s ten minutes,” wrote one choir. “But the whole list took us years.” Two people look after the app in their evenings.",
+  "reasons": [
+    {
+      "id": "typed-again",
+      "text": "What is new since yesterday can be typed in again in minutes"
+    },
+    {
+      "id": "middle-of-the-day",
+      "text": "The accident came in the middle of a day, so every minute must be covered"
+    },
+    {
+      "id": "two-in-the-evening",
+      "text": "Two tired people can easily destroy everything, the backup too"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The years of work must never be lost again, but a day of it may be. The choir said so itself: ten minutes of typing. For that, one copy a night is enough, and two people can look after it in their evenings. To cover every minute would mean more to run and to watch, and it would save almost nobody anything.",
+    "cost": "After an accident, some choirs type in what they changed that day.",
+    "whatFlips": "If the app also took payments for concert tickets, a lost day couldn’t be typed in again.",
+    "reason": "typed-again",
+    "decidedBy": ["That’s ten minutes", "Most of them change something once a week"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      },
+      {
+        "source": "aws-what-to-back-up",
+        "for": "Choose the protection by what the data is worth, and by whether it can be made again"
+      }
+    ]
+  }
+}

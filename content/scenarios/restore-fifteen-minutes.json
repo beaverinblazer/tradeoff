@@ -1,0 +1,20 @@
+{
+  "id": "restore-fifteen-minutes",
+  "card": "shift",
+  "decision": 45,
+  "domain": "documents",
+  "text": "Companies write their reports and letters in a shared program. All texts are copied once, at two in the morning. The customers know this, and they pay little.",
+  "option": "A",
+  "newFact": "A bank becomes a customer. Its contract says: after any accident, at most fifteen minutes of work may be missing.",
+  "key": {
+    "answer": "much-less",
+    "why": "With one copy at two in the morning, an accident at five in the afternoon costs fifteen hours of work. The contract allows fifteen minutes. More copies a day would only come a little closer. What is needed now is every change since the last copy. The other customers will be glad of it too.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "postgres-continuous-archiving",
+        "for": "A copy alone brings back its own moment; with the log of changes, any moment since then"
+      }
+    ]
+  }
+}
