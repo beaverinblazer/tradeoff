@@ -1,0 +1,54 @@
+{
+  "id": "who-waits-for-whom",
+  "number": 12,
+  "kind": "field-mission",
+  "title": "Who waits for whom?",
+  "version": 1,
+  "unit": 5,
+  "after": "waiting-for-thursday",
+  "decisions": [13],
+  "persona": "You are an experienced engineer who has seen many designs and likes to hear about one more. You are warm and curious, and you never blame the people who built it. What interests you is what the learner asked and heard, and what can be concluded from it. You know that an answer such as “that never happens” is also an answer.",
+  "case": "This week, put one question to a design at work: “Who waits here for whose answer, and what happens if none comes?”\nHow to go about it:\n- Choose one small thing that somebody does and that reaches more than one program: an order, a sign-up, a file that is sent. A drawing that is on the wall already will do.\n- Ask somebody who knows it well, at a desk or in a meeting. Say that you are learning to ask such questions. That is true, and it helps.\n- For each arrow, ask three things: does the sender wait? What do people see if no answer comes? And if the sender doesn’t wait, how would anybody notice that something never arrived?\n- Write down three or four sentences: what you asked, what you heard, and what surprised you.\nIf there is no such design at work, take a service you use yourself, such as a shop that sends parcels, and work out the answers from what you can see.\nThen come back and tell the chat about it. Leave out names of companies, people and customers: “the shop”, “the program for invoices” is enough.",
+  "guide": [
+    {
+      "dimension": "The question",
+      "scores": [
+        "Asked nobody and looked at nothing",
+        "Asked in general whether it is reliable",
+        "Asked who waits, for the design as a whole",
+        "Asked who waits at one certain arrow, and what happens without an answer",
+        "Asked that, and followed up on the answer: how long, how often, who notices"
+      ]
+    },
+    {
+      "dimension": "What the answer means",
+      "scores": [
+        "Says nothing about it",
+        "Repeats what was said",
+        "Says who waits for whom",
+        "Says for one arrow what people would see if no answer came",
+        "Says that, and what would get lost without anybody noticing"
+      ]
+    },
+    {
+      "dimension": "Whether it fits",
+      "scores": [
+        "No opinion",
+        "Waiting is bad, or a queue is good, as a rule",
+        "Says for one arrow whether waiting is right, without a reason",
+        "Says why, from what the sender needs to know at that moment",
+        "Says that, and what the other way would cost there"
+      ]
+    },
+    {
+      "dimension": "What to ask next",
+      "scores": [
+        "Nothing",
+        "“I would look into it more”",
+        "Names a topic",
+        "Names one question and who could answer it",
+        "Names that, and which answer would change the design"
+      ]
+    }
+  ]
+}
