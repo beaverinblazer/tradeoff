@@ -83,6 +83,9 @@ describe('the privacy note', () => {
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Privacy');
     });
     const text = screen.getByRole('main').textContent;
+    expect(text).toContain('no accounts, no cookies and no statistics');
+    expect(text).toContain('For a card you take there, the text has your answer in it');
+    expect(text).toContain('Safari may do so after a week without a visit');
     expect(text).toContain('Only in this browser, on this device');
     expect(text).toContain('is not sent to us or to anybody else');
     expect(text).toContain('Cloudflare, which hosts this site, sees ordinary web requests');
@@ -123,7 +126,7 @@ describe('the address', () => {
 describe('routeFromHash', () => {
   it('opens Today for its own hash and an empty hash, and says when it does not know one', () => {
     for (const hash of ['#/today', '', '#', '#/']) expect(routeFromHash(hash)).toBe('today');
-    for (const hash of ['#/nowhere', '#today-is', '#/Today']) {
+    for (const hash of ['#/test/xyz', '#/test', '#/nowhere', '#today-is', '#/Today']) {
       expect(routeFromHash(hash)).toBe('unknown');
     }
   });

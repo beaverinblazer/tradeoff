@@ -18,9 +18,12 @@ export type Route = z.infer<typeof Route>;
 
 const partsOf = (hash: string) => hash.replace(/^#\/?/, '').split('/');
 
-/** The screen a location hash names ("#/today"); none is Today. */
+const isTestName = (name: string | undefined) => name === 'first' || name === 'final';
+
+/** The screen a location hash names ("#/today"); none is Today, and there are two tests. */
 export function routeFromHash(hash: string): Route {
-  const [name] = partsOf(hash);
+  const [name, detail] = partsOf(hash);
+  if (name === 'test' && !isTestName(detail)) return 'unknown';
   return name ? Route.catch('unknown').parse(name) : 'today';
 }
 
@@ -47,7 +50,7 @@ export function titleFromHash(hash: string): string {
       ? `Decision ${detail}`
       : route === 'session' && detail !== undefined
         ? `AI session ${detail}`
-        : route === 'test' && (detail === 'first' || detail === 'final')
+        : route === 'test' && isTestName(detail)
           ? `The ${detail} test`
           : NAMES[route];
   return `${name} · Tradeoff`;

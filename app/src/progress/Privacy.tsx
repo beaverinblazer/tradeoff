@@ -21,7 +21,8 @@ export function Privacy() {
           course, so that it works offline.
         </p>
         <p>
-          It is gone when you clear this browser’s data for the site. <a href="#/backup">Back up</a>{' '}
+          It is gone when you clear this browser’s data for the site. The browser may also clear it
+          by itself: Safari may do so after a week without a visit. <a href="#/backup">Back up</a>{' '}
           has the export, which is a file on your device.
         </p>
       </section>
