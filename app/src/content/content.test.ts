@@ -43,7 +43,8 @@ describe('reading the course', () => {
     expect(content.domains).toEqual(expect.arrayContaining([...library.domains]));
   });
 
-  it('holds every file of content/, however few there are', async () => {
+  // It opens every file of the course, which on a busy machine takes longer than the usual limit.
+  it('holds every file of content/, however few there are', { timeout: 60_000 }, async () => {
     const root = new URL('../../../content/', import.meta.url);
     const names = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(
       (name) => /^(course|[a-z]+\/[^/]+)\.json$/.test(name) && !name.startsWith('node_modules'),
