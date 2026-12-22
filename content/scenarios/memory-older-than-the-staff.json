@@ -1,9 +1,9 @@
 {
-  "id": "memory-nine-hundred-old-programs",
+  "id": "memory-older-than-the-staff",
   "card": "fork",
   "decision": 77,
   "domain": "platform",
-  "text": "A bank has 900 old programs, and hardly anybody knows them. An agent answers the programmers’ questions: “What does this one do, and who needs it?” Everything is in the code, but to find it out takes twelve minutes and €2. There are 150 questions a day, and most are about the same forty programs. Each program has a version number that goes up with every change. On a normal day two of the forty change. Last year a team wrote a handbook by hand. After half a year a third of it was wrong, and nobody could say which third.",
+  "text": "Some of a bank’s 340 programs are older than the people who look after them. An agent answers the programmers’ questions: “What does this one do, and who needs it?” Everything is in the code, but to find it out takes twelve minutes and €2. There are 150 questions a day, and most are about the same forty programs. Each program has a version number that goes up with every change. On a normal day two of the forty change. Last year a team wrote a handbook by hand. After half a year a third of it was wrong, and nobody could say which third.",
   "reasons": [
     {
       "id": "twelve-minutes-again",
