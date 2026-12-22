@@ -25,7 +25,7 @@
   "key": {
     "answer": "no-decision",
     "why": "Three may be gone, but the main building takes four with it. More than half of seven is four, and only three are left. The three can’t say “now we are the whole group” either, for the other four might be thinking the same. With three, two and two machines, any building could go dark.",
-    "runs": [],
+    "runs": ["no-decision", "no-decision", "no-decision"],
     "sources": [
       {
         "source": "etcd-faq",

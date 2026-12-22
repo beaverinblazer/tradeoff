@@ -21,7 +21,7 @@
   "key": {
     "answer": "three-hours",
     "why": "The backup didn’t look at everything at one o’clock. It read one table after another, for three hours. What was read at ten knows nothing of eleven. So the log is needed from the moment the backup was begun. Some of it is then in the backup already, and that does no harm: the copy knows how to deal with it.",
-    "runs": [],
+    "runs": ["three-hours", "three-hours", "three-hours"],
     "sources": [
       {
         "source": "postgres-continuous-archiving",

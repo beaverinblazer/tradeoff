@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "Four seconds are neither much nor little. It depends on two things: what the reader does with the value, and whether anything stands between an old value and the harm. A page can be fine with minutes, and another not with one second.",
-    "runs": [],
+    "runs": [
+      ["who-and-next", "noticed-in-time"],
+      ["who-and-next", "noticed-in-time"],
+      ["who-and-next", "noticed-in-time"]
+    ],
     "sources": [
       {
         "source": "dynamodb-read-consistency",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "agree-not-first",
     "why": "The rule makes sure that both offices have the same list. It doesn’t find out who was earlier, for that is in no number. If Aveiro shouldn’t win each time, throw dice once and use the result as the rule. What matters for the machines is only that all of them apply the same one.",
-    "runs": [],
+    "runs": ["agree-not-first", "agree-not-first", "agree-not-first"],
     "sources": [
       {
         "source": "lamport-time-clocks",

@@ -26,7 +26,7 @@
   "key": {
     "answer": "really-last",
     "why": "Scanner 7 wrote 10:05 on its scan, two minutes later than the real last one. So the rule worked, and the wrong change won. “Last” means the highest number on a clock, and there are as many clocks as scanners. Both halls agree about the pallet, without any person, and both are wrong.",
-    "runs": [],
+    "runs": ["really-last", "really-last", "really-last"],
     "sources": [
       {
         "source": "cassandra-dynamo",

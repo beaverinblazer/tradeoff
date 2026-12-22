@@ -4,12 +4,12 @@
   "decision": 18,
   "domain": "energy",
   "option": "C",
-  "text": "Before a car charger starts, it asks how much credit the customer has left. The answer always comes from the main database, because the copies are up to five seconds behind, and last year some customers used that: they had credit for one car and started three. Nobody got that money back. In the evening the main database is so busy that a start takes two seconds.",
+  "text": "Before a car charger starts, it asks how much credit the customer has left. The answer always comes from the main database, because the copies are up to five seconds behind, and last year some customers used that: they had credit for one car and started three. Nobody got that money back. In the evening the main database is so busy that the answer takes two seconds, and some customers pull the plug out again and drive on.",
   "newFact": "Since June each start sets €30 aside, in one step in the main database. If less than that is left, the charger doesn’t start.",
   "key": {
     "answer": "much-less",
-    "why": "The question before the start was the only guard, so it had to have the newest answer. Now the start itself is the guard: it looks and takes in one step, and the third car gets nothing, whatever the screen said before. The credit on the screen has become a hint. It may come from a copy, and the main database has one question less in the evening.",
-    "runs": [],
+    "why": "The question before the start was the only guard, so it had to have the newest answer. Now the start itself is the guard: it looks and takes in one step, and the third car gets nothing, whatever the screen said before. The credit on the screen has become a hint. It may come from a copy at once, and what is left of the old choice is two seconds of waiting and the customers who drive on.",
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "dynamodb-items",

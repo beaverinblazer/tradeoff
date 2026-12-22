@@ -29,7 +29,7 @@
     "why": "Three times six minutes cost €2,700 a year. Three hours once in ten years cost €27,000, so another €2,700 a year. Together that is half of what the two machines cost: €10,800. Half a minute is much shorter, that is true. But you don’t pay for the ratio, you pay for the minutes. And with the machines there would be something new that can break and has to be understood.",
     "cost": "About €5,400 a year, and once in ten years an afternoon on which nothing is built.",
     "whatFlips": "If a minute cost €400, or if the machine died every month, the two machines would pay for themselves.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "aws-dr-options",

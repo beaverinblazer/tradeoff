@@ -43,7 +43,7 @@
       "answer": "own-changes",
       "reason": "own-only",
       "why": "Nobody has ever missed somebody else’s order on this page. What people miss is what they did a moment ago. So for some seconds after an order, this customer’s page is read from the database that took it. That is 275 orders a second, so a few hundred extra reads, and there is room for them. Everybody else goes on reading from the copy. If all 4,000 went to the main database, it couldn’t manage. And three seconds are short for us, but long for somebody who has just paid and sees nothing.",
-      "runs": []
+      "runs": ["own-changes", "own-changes", "own-changes"]
     }
   },
   "ladder": {

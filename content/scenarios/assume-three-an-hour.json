@@ -25,7 +25,7 @@
   "key": {
     "answer": "three-an-hour",
     "why": "500 machines send 30,000 reports an hour, and one in 10,000 of them is late. That makes three. “Nearly always in time” is a good line, and still it isn’t “always”. If two reports in a row had to be missing, it would be far rarer, as long as they aren’t late for the same reason.",
-    "runs": [],
+    "runs": ["three-an-hour", "three-an-hour", "three-an-hour"],
     "sources": [
       {
         "source": "failure-detectors",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "must-be-three",
     "why": "While a write is going on, a reader may see the old or the new value. But with the first one who sees the new one, the matter is settled. With one copy, a value can’t be 3 and then 2 again. If the first branch had read 2, the second could have read either.",
-    "runs": [],
+    "runs": ["must-be-three", "must-be-three", "must-be-three"],
     "sources": [
       {
         "source": "etcd-guarantees",

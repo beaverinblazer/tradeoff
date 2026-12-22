@@ -25,7 +25,7 @@
   "key": {
     "answer": "at-night",
     "why": "When the backup is there, 6 × 30 = 180 GB of changes are missing. The copy reads them at 45 GB an hour. But in each of these hours 30 more are written, so it only gets 15 nearer. 180 divided by 15 is 12 hours. If the site wrote 45 GB an hour, it would really never get there.",
-    "runs": [],
+    "runs": ["at-night", "at-night", "at-night"],
     "sources": [
       {
         "source": "postgres-continuous-archiving",

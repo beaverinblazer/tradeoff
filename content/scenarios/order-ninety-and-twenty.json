@@ -25,7 +25,7 @@
   "key": {
     "answer": "cannot-tell",
     "why": "A’s high number only shows that A was busy. Step 20 in B may have been last night, and step 90 in A a week ago. The numbers are made for one thing: what builds on something else comes after it. Where nothing builds on anything, they still put all into one order, but it means nothing.",
-    "runs": [],
+    "runs": ["cannot-tell", "cannot-tell", "cannot-tell"],
     "sources": [
       {
         "source": "lamport-time-clocks",

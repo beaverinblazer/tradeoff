@@ -25,7 +25,7 @@
   "key": {
     "answer": "waits-90",
     "why": "On ordinary days Turin is always first, and Oslo only follows. Without Turin, each booking has to wait for Oslo, nearly four times as long. Nothing fails. But who promises a speed should work it out for the day on which the near one is gone.",
-    "runs": [],
+    "runs": ["waits-90", "waits-90", "waits-90"],
     "sources": [
       {
         "source": "raft-paper",

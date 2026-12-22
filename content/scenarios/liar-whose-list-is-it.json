@@ -25,7 +25,7 @@
   "key": {
     "answer": "may-be-lied-to",
     "why": "At home all machines belong to one owner, and none of them has a reason to lie. Here, each owner could make its machine say something else. So this is one of the few cases for an agreement that bears liars. “A server that checks” would be simpler, but whose would it be? That is just what they can’t agree on.",
-    "runs": [],
+    "runs": ["may-be-lied-to", "may-be-lied-to", "may-be-lied-to"],
     "sources": [
       {
         "source": "byzantine-generals",

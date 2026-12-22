@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“The later one wins” is a rule for things that nobody will miss. The team has just had a case in which somebody did. So ask what the changes are: what is lost with one of them, and if both could stay.",
-    "runs": [],
+    "runs": [
+      ["both-together", "what-is-gone"],
+      ["what-is-gone", "both-together"],
+      ["what-is-gone", "both-together"]
+    ],
     "sources": [
       {
         "source": "couchdb-conflicts",

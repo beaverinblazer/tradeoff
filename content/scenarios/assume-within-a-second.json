@@ -25,7 +25,7 @@
   "key": {
     "answer": "both-run",
     "why": "For B, silence for a second means: A is off. That is right only as long as the assumption about the line is. Now A is running, its messages are on the way, and B starts. So this design doesn’t get slow on a bad night, it gets wrong. Better: A must stop by itself if it can’t be sure that B hears it.",
-    "runs": [],
+    "runs": ["both-run", "both-run", "both-run"],
     "sources": [
       {
         "source": "failure-detectors",

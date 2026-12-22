@@ -25,7 +25,7 @@
   "key": {
     "answer": "did-not-jump",
     "why": "Whoever answers must have seen the question, so must have seen the 45. The next number then has to be 46 or more. This phone has gone on counting from its own 30, and that is a mistake in the program. Between two messages that know nothing of each other, any order would be all right. Between a question and its answer it isn’t.",
-    "runs": [],
+    "runs": ["did-not-jump", "did-not-jump", "did-not-jump"],
     "sources": [
       {
         "source": "lamport-time-clocks",

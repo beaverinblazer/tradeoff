@@ -25,7 +25,7 @@
     "why": "180 people times four minutes are twelve hours of waiting each day. Against that stand €1,100 and at most fifty minutes of a lawyer’s time in a month. No rule here needs one place that sees every change: two versions of a sentence can lie side by side until somebody has read them.",
     "cost": "A second store, and somebody who puts five contracts a month together.",
     "whatFlips": "If both offices worked on the same contracts all day, the putting together would take longer than the waiting.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "dynamodb-global-tables",

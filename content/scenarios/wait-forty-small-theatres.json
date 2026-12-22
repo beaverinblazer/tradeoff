@@ -25,7 +25,7 @@
     "why": "Fourteen times €60 in four years is not much, and you could leave it at that, if the cure cost anything. It doesn’t: a millisecond for each ticket, and four mornings a year on which two people have to press again five minutes later. The third machine would save these eight buyers their five minutes, for €8,400.",
     "cost": "Nobody can buy while the copy is down. If that ever lasts for an evening, somebody must be allowed to switch the waiting off.",
     "whatFlips": "If the copy stood in another country, 60 milliseconds away, or were down every evening, it would be another sum.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgres-warm-standby",

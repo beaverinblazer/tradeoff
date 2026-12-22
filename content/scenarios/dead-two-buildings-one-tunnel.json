@@ -16,7 +16,7 @@
     "why": "The copy has everything, so it could take over at once. The question is only who may say so. If the new building decided by itself, water in the tunnel would make two lists of medicines. The third machine doesn’t help: when the old building burns, the new one can’t reach it, since the line begins in the old one. So somebody has to go and look. That takes some minutes, and paper lasts for 45.",
     "cost": "Some minutes of paper until somebody has looked.",
     "whatFlips": "If the new building had a line of its own to the outside, the third machine could vote with it. Then nobody would have to run.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgres-failover",

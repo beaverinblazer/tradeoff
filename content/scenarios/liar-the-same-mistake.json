@@ -25,7 +25,7 @@
   "key": {
     "answer": "all-agree",
     "why": "A vote helps against one that is different from the rest. Here none is. All four have the same mistake, so they confirm each other. Four programs by four teams would be a remedy, and a very dear one. A check is cheaper: a price that is half of yesterday’s has to be looked at by somebody.",
-    "runs": [],
+    "runs": ["all-agree", "all-agree", "all-agree"],
     "sources": [
       {
         "source": "byzantine-generals",

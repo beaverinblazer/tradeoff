@@ -21,7 +21,7 @@
   "key": {
     "answer": "old-balance",
     "why": "Nobody has told it yet that there is a new one. It feels as if it had been in charge without a break, and its memory is from twelve seconds ago. So before it answers, it should ask one of the others: “Am I still the one?” Then it would hear the news.",
-    "runs": [],
+    "runs": ["old-balance", "old-balance", "old-balance"],
     "sources": [
       {
         "source": "etcd-guarantees",

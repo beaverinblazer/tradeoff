@@ -25,7 +25,7 @@
   "key": {
     "answer": "server-checks",
     "why": "Your servers all believe the same false message, so they would agree on nine million. They aren’t the liars. What is missing is a check: how many points can be won in that time, and has the server seen the moves? A signature only shows that it came from this app, and the app is what was changed.",
-    "runs": [],
+    "runs": ["server-checks", "server-checks", "server-checks"],
     "sources": [
       {
         "source": "byzantine-generals",

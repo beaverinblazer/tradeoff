@@ -26,7 +26,7 @@
   "key": {
     "answer": "one-after-another",
     "why": "Each change now waits for a trip to another country. For one person that is nothing: 25 milliseconds. For 1.5 million changes, one after another, it is ten hours. Many people can still save at the same time, because their trips overlap. The program could do the same: save a thousand readings in one go, and it makes a thousandth of the trips.",
-    "runs": [],
+    "runs": ["one-after-another", "one-after-another", "one-after-another"],
     "sources": [
       {
         "source": "raft-paper",

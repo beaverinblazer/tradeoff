@@ -28,7 +28,7 @@
     "why": "Wrong bills cost €60 a day, about €22,000 a year. Finding out each time costs €45 a day, about €16,000. If only the customer’s own country may change a contract, there is nothing left to find out. The other office then sends its 250 changes a day over the line. In 200 hours a year that doesn’t work, and about 2,100 customers are rung up again, for €8,300. And no rule can join two halves of a contract.",
     "cost": "About €8,300 a year for calls, and changes for the other country that take a moment longer.",
     "whatFlips": "If half of all changes were for the other country, or the line were down every week for a day, the calls would cost more than the clashes.",
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "cockroach-regional-tables",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "main-stops",
     "why": "20 GB a day fill 500 GB in 25 days. The main machine keeps its word to a copy that isn’t there any more. The first copy reads its log as before and notices nothing until the main one stops. So a promise like this needs a limit, or somebody who looks at how far back the slowest reader is.",
-    "runs": [],
+    "runs": ["main-stops", "main-stops", "main-stops"],
     "sources": [
       {
         "source": "postgres-warm-standby",

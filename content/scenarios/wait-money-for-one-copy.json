@@ -15,7 +15,7 @@
     "why": "The cheap copy abroad looks like the best of both. But if a change waits 40 milliseconds for it, a row can take 25 changes a second, and the flea market needs thirty. If nothing waits, the last payments are missing when the machine dies, and that is a fine about every other year. So the copy goes next door, and each payment waits a millisecond for it. That is €19,200 a year more than abroad, plus €6,000 for the minutes when the copy is down. Half a fine a year is €100,000.",
     "cost": "€30,000 a year for the copy, no payments while it is down, and a flood would take both.",
     "whatFlips": "If the sums of a shop were spread over several rows, the copy abroad could keep up, and would be the better one.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgres-warm-standby",

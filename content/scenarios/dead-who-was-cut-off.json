@@ -33,7 +33,7 @@
   "key": {
     "answer": "judge-cut-off",
     "why": "Both heard nothing, and both took that for news about the other side. It was news about themselves. The cable was cut on the copy’s side, and the radio was broken in the south. To wait longer wouldn’t have changed that. A second and a third observer in other places would have: then the one that is cut off is alone with its opinion.",
-    "runs": [],
+    "runs": ["judge-cut-off", "judge-cut-off", "judge-cut-off"],
     "sources": [
       {
         "source": "etcd-failures",

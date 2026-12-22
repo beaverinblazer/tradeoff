@@ -21,7 +21,7 @@
   "key": {
     "answer": "only-the-gap",
     "why": "The copy knows the last place in the log that it has read. The main machine still has everything from there on, for ten minutes are much less than two days. A gap in time isn’t a gap in the data as long as the log is there. After three days without a line, the nine hours would be right.",
-    "runs": [],
+    "runs": ["only-the-gap", "only-the-gap", "only-the-gap"],
     "sources": [
       {
         "source": "postgres-warm-standby",

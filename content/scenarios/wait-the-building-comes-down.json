@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "Forty times as far sounds like the end of waiting. With eight trips it would be: a third of a second for each purchase. But now there is one trip, so a purchase takes 40 milliseconds longer instead of 8, and nobody notices up to 100. What the waiting buys is the same as before, and a copy in another city even survives a fire in this one. What counts is not the distance, but the distance times the number of trips.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "postgres-warm-standby",

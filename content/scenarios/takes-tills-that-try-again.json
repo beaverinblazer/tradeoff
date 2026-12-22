@@ -28,7 +28,7 @@
     "why": "It sounds as if no write could ever be refused. But what counts is that no sale gets lost, and that is what the tills see to: for two and a half minutes a year they try again. The nine machines would cost €96,000 a year for that. And they would take a sale here and its refund there, so that somebody else would have to put the two in order.",
     "cost": "Two and a half minutes a year in which nothing is written down, and tills that must keep trying.",
     "whatFlips": "If the tills forgot a sale after sending it, each of the thirty seconds would lose some.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "dynamo-paper",

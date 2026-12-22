@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The team has brought the answer and left the reason at home. The first question looks for the pain: distance, or a cut line, or nothing. The second one finds out if two places may write at all.",
-    "runs": [],
+    "runs": [
+      ["goes-wrong-today", "both-same-thing"],
+      ["both-same-thing", "goes-wrong-today"],
+      ["both-same-thing", "goes-wrong-today"]
+    ],
     "sources": [
       {
         "source": "dynamodb-global-tables",

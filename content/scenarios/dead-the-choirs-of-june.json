@@ -25,7 +25,7 @@
     "why": "The offer is right about the minute. But who would have had something from it? The pages were there all the time. Four people waited for 50 minutes and then typed nine lines. For €260 a month, that can happen quite often. What is worth more is a look at the backup: can it be read, and does the new machine still take less than an hour?",
     "cost": "An hour without changes now and then, and some lines to type again.",
     "whatFlips": "If the site also sold tickets, each minute would cost money, and a sale can’t be typed in again from memory.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "aws-dr-options",

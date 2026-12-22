@@ -29,7 +29,7 @@
     "why": "Nine minutes, three times a year, cost €108,000. Eight switches of 20 seconds cost less than €11,000, and five of them are for nothing. So the colleague is right, and it doesn’t matter. A switch for nothing is only bad if something gets lost. Here every confirmed payment is in two buildings, and one of any two buildings has it. To be right for ten years is a good record, but it takes nine minutes.",
     "cost": "Payments stop five times a year although nothing is broken.",
     "whatFlips": "If the other two buildings were some seconds behind, each false alarm could lose payments. Then somebody should look first.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "etcd-failures",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "after-65",
     "why": "This clock in Linux doesn’t count while the machine is asleep. When the tablet wakes up, 25 minutes are missing, and they come on top. So a clock that never jumps can still be wrong for you. Linux has another one that counts the sleep as well, and here it would have been the right one.",
-    "runs": [],
+    "runs": ["after-65", "after-65", "after-65"],
     "sources": [
       {
         "source": "linux-clock-gettime",

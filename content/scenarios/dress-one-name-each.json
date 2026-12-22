@@ -25,7 +25,7 @@
   "key": {
     "answer": "same-thing",
     "why": "“Who may have number 700?” is the question “Who leads?” in another dress. In that one second, both cities can say yes. To make the second shorter makes it rarer. Either one place answers for each number, or both agree before the yes. Or you take the question away, and each city gives out numbers of its own.",
-    "runs": [],
+    "runs": ["same-thing", "same-thing", "same-thing"],
     "sources": [
       {
         "source": "failure-detectors",

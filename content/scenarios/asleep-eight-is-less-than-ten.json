@@ -25,7 +25,7 @@
   "key": {
     "answer": "already-possible",
     "why": "The work needs time as well. Four seconds of it and eight of standing still are twelve, and the permit is good for ten. So the last commands of such a round come two seconds too late, perhaps in the middle of somebody else’s. To look in the middle doesn’t rule it out, for the pause can come right after the look. And next year’s longest pause may be a longer one.",
-    "runs": [],
+    "runs": ["already-possible", "already-possible", "already-possible"],
     "sources": [
       {
         "source": "gce-live-migration",

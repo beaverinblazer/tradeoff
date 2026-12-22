@@ -26,7 +26,7 @@
   "key": {
     "answer": "other-device",
     "why": "The browser on the phone knows about the change. The one on the laptop doesn’t, so it takes whatever the next copy has. For the program, the two are different readers. To cover them, the last change would have to be remembered for the person, in a place that both devices ask, and that is one more thing to run. On the phone all is well, and some seconds later on the laptop too.",
-    "runs": [],
+    "runs": ["other-device", "other-device", "other-device"],
     "sources": [
       {
         "source": "mongodb-causal",

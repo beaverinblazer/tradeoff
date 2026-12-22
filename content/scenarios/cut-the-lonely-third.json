@@ -25,7 +25,7 @@
   "key": {
     "answer": "west-stops",
     "why": "North and south are two of three, so nothing can be decided without one of them. The west can’t know what they are giving out just now. If it went on, one plate could be on two cars. If each region had numbers of its own from the start, “W 1000 to W 2000”, nobody would have to ask at all.",
-    "runs": [],
+    "runs": ["west-stops", "west-stops", "west-stops"],
     "sources": [
       {
         "source": "cap-perspectives",

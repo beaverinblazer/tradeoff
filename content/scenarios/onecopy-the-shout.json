@@ -25,7 +25,7 @@
   "key": {
     "answer": "broken",
     "why": "After one of them has seen the new score, nobody who looks later may see the old one. The second friend looked later. That each phone sees the same in the end is a much weaker promise. Whether it matters for a match is another question. Without the shout, nobody would have noticed.",
-    "runs": [],
+    "runs": ["broken", "broken", "broken"],
     "sources": [
       {
         "source": "etcd-guarantees",

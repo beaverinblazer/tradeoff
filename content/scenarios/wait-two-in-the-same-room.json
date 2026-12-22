@@ -25,7 +25,7 @@
     "why": "Two of three sounds safer than one certain machine. But it doesn’t say which two, and the two quickest stand under the same pipe. That costs about €6,000 a year. If each deal waits for the machine across the street, nothing confirmed can drown any more, and the two hours in which it is down cost €3,000. What counts is not how many have it, but what they have in common.",
     "cost": "No deals for two hours a year, while the machine across the street is down.",
     "whatFlips": "If there were a third building with space for one of the two, two of three would be right again.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "raft-paper",

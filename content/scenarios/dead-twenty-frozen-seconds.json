@@ -5,11 +5,11 @@
   "domain": "platform",
   "option": "C",
   "text": "A service sends out text messages for shops. Its database is on three machines in three buildings, and whatever is confirmed is in two of them. If the first one is silent for 5 seconds, the other two choose a new one. Until that works, no text goes out for 30 seconds. The shops notice nothing up to a minute.",
-  "newFact": "Since May a new kind of backup is made, four times a day. While it begins, the first machine stands still for up to 20 seconds. The time of silence can be set to 25 seconds.",
+  "newFact": "Since May a new kind of backup is made, four times a day. While it begins, the first machine stands still for up to 40 seconds. The time of silence can be set to 45 seconds.",
   "key": {
-    "answer": "less",
-    "why": "With 5 seconds, a healthy machine would be replaced up to four times a day. With 25, that is over. But after a real death it now takes 55 seconds until texts go out again, and the shops notice from 60 on. The choice still holds, since nobody could be quicker. But it was well inside its limit, and now it only just fits.",
-    "runs": [],
+    "answer": "same",
+    "why": "A healthy machine is now replaced up to four times a day. That sounds like a fault, but it costs 35 seconds each time, and the shops notice nothing up to a minute. Nothing gets lost either, for whatever is confirmed is in two buildings. The obvious repair would be worse: with 45 seconds of silence, a machine that is really dead would stop the texts for 75 seconds. So leave the 5 seconds as they are, and the choice fits as well as before.",
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "etcd-failures",

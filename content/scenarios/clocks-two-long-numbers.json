@@ -21,7 +21,7 @@
   "key": {
     "answer": "longer-running",
     "why": "Each of these clocks began at zero when its server was started, and nobody has started both in the same second. So only two numbers from the same server can be compared. For lines from two servers you need the time of day, with its small mistakes, or something that travels along with the payment.",
-    "runs": [],
+    "runs": ["longer-running", "longer-running", "longer-running"],
     "sources": [
       {
         "source": "linux-clock-gettime",

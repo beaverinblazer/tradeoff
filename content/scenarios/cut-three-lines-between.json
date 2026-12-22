@@ -25,7 +25,7 @@
   "key": {
     "answer": "seldom-not-never",
     "why": "More lines make a cut rare, and that is worth its money. But one day all three are down, or a router between them. Then the database either says no or may be wrong. So ask the maker what it does then. An answer such as “that can’t happen” is one too, only not a good one.",
-    "runs": [],
+    "runs": ["seldom-not-never", "seldom-not-never", "seldom-not-never"],
     "sources": [
       {
         "source": "cap-perspectives",

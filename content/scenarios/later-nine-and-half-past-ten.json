@@ -21,7 +21,7 @@
   "key": {
     "answer": "neither-knew",
     "why": "The later note is later, that is true. But whoever wrote it hadn’t seen the first one, so it can’t have been meant as a correction. “At the same time” doesn’t mean the same minute here. It means that neither knew of the other. If the second foreman had read “seal broken” first, their note would replace it.",
-    "runs": [],
+    "runs": ["neither-knew", "neither-knew", "neither-knew"],
     "sources": [
       {
         "source": "dynamo-paper",

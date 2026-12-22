@@ -25,7 +25,7 @@
   "key": {
     "answer": "ignores-both",
     "why": "The third was made from the second, and that from the first. So everything that was meant to stay is in the third one already. If your phone joined them all, guests would be back who had been crossed out on purpose. In which order they arrive says something about the way, and nothing about the versions.",
-    "runs": [],
+    "runs": ["ignores-both", "ignores-both", "ignores-both"],
     "sources": [
       {
         "source": "dynamo-paper",

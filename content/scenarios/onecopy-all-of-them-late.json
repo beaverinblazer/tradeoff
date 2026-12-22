@@ -25,7 +25,7 @@
   "key": {
     "answer": "still-old",
     "why": "That all agree is only half of it. The other half is that a confirmed change is there for everyone from that moment on. For ten seconds, all three agree on the wrong gate. With the readers alone nobody would notice. But the driver heard of it by telephone, and the telephone was quicker.",
-    "runs": [],
+    "runs": ["still-old", "still-old", "still-old"],
     "sources": [
       {
         "source": "etcd-guarantees",

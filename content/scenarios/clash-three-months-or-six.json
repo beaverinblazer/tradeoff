@@ -33,7 +33,7 @@
   "key": {
     "answer": "not-in-the-data",
     "why": "There is no rule that gets three and six right, and none for the well. The middle would be four and a half months, and nobody wants that. The later one may be the one who knew less. And to keep both as if nothing had happened means that somebody drinks. The two people know why they wrote what they wrote. So keep both, say loudly that there are two, and ask.",
-    "runs": [],
+    "runs": ["not-in-the-data", "not-in-the-data", "not-in-the-data"],
     "sources": [
       {
         "source": "couchdb-conflicts",

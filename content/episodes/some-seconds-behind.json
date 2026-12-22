@@ -14,7 +14,7 @@
     "key": {
       "answer": "wish-copy",
       "why": "Everybody can change a note until the cook begins. If somebody has just added “no nuts” and the copy is ten seconds behind, the cook reads the old note, cooks, and nobody looks again. So this one has to come from the database that takes the orders. It is one read for each dish, and it isn’t dear. A photo from yesterday is still a photo of the dish. A rating more or less changes nothing. And if the number of portions is old, the check at ordering catches it. The question is never only how old something is. It is what somebody does with it, and who looks afterwards.",
-      "runs": []
+      "runs": ["wish-copy", "wish-copy", "wish-copy"]
     }
   },
   "ladder": {

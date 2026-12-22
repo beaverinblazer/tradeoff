@@ -43,7 +43,7 @@
       "answer": "join-them",
       "reason": "both-added",
       "why": "A curry and a cake can be in one basket, and that is all the family ever wanted. So we put in whatever either phone has added. The later one has seen nothing of the curry, so it didn’t decide against it. And to ask would mean a question after each tunnel, with an answer that is nearly always “both”. One thing can go wrong: if somebody has taken the cake out, it may be back. They see it before they pay. For the grandfather’s allergy note we would think again.",
-      "runs": []
+      "runs": ["join-them", "join-them", "join-them"]
     }
   },
   "ladder": {

@@ -28,7 +28,7 @@
     "why": "Four times five hours at €9,000 are €180,000 a year. That is less than a second cable and far more than a second database. So Durban writes down its own moves and tells Antwerp when it can. Pallets never clash, because each hall moves only its own. Addresses do, some forty times a year, and a clerk can ring up forty customers.",
     "cost": "€70,000 a year, and a rule or a person for the addresses that were changed twice.",
     "whatFlips": "If the cable failed for an hour a year, waiting for it would be cheaper than the second database.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "dynamodb-global-tables",

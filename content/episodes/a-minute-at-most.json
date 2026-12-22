@@ -43,7 +43,7 @@
       "answer": "three-by-vote",
       "reason": "minute-and-cut-off",
       "why": "A minute is over before a person has found their glasses. A program is quick enough. But if the cable to its machine is cut, it takes a healthy leader for dead, and then two of them lead. With three voters, whoever is cut off is alone and can’t decide anything. And the one that is chosen has every order that counted, because two of three had it. That is why this is right here, and wouldn’t have been last week, when the only copy that could be reached was seconds behind. For the south, somebody still has to press.",
-      "runs": []
+      "runs": ["three-by-vote", "three-by-vote", "three-by-vote"]
     }
   },
   "ladder": {

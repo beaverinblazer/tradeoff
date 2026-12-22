@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 28,
   "domain": "events",
-  "text": "At a festival each door counts for itself how many people it has let in, and reports the number once a minute: “Report 7: 412 so far.” The reports travel by radio and by cable, whichever is free, and land in two databases, which tell each other what they have. Again and again one has report 7 when the other already has report 8, with 430. “If two numbers clash, they should be added up,” says a colleague who has just built a stock list. The team would like to be sure that no visitor gets lost.",
+  "text": "At a festival each door keeps a count of its own: one up for whoever comes in, one down for whoever leaves. Once a minute it reports: “Report 7: 412.” The reports travel by radio and by cable, whichever is free, and land in two databases, which tell each other what they have. Again and again one has report 7 when the other already has report 8, with 405. “If two numbers clash, they should be added up,” says a colleague who has just built a stock list. The team would like to be sure that no visitor gets lost.",
   "reasons": [
     {
       "id": "one-door-counts",
@@ -11,7 +11,7 @@
     },
     {
       "id": "nobody-lost",
-      "text": "If both are added up, no visitor can get lost"
+      "text": "If both numbers are added up, no visitor can get lost"
     },
     {
       "id": "two-databases",
@@ -21,11 +21,11 @@
   "key": {
     "answer": "A",
     "reason": "one-door-counts",
-    "decidedBy": ["each door counts for itself", "“Report 7: 412 so far.”"],
-    "why": "412 and 430 aren’t two halves. The second number has the first in it, so to add them would make 842 people out of 430. Only one writes: the door. So there is an older and a newer report, and the number on it says which is which, without any clock. In a stock list, two people take boxes from the same shelf, and there adding is right. What decides is what the number means.",
+    "decidedBy": ["each door keeps a count of its own", "“Report 7: 412.”"],
+    "why": "412 and 405 aren’t two halves. The second number has the first in it, and then some people left. To add them would make 817 people out of 405, and to take the higher one would keep seven inside who have gone home. Only one writes: the door. So there is an older and a newer report, and the number on it says which is which, without any clock. In a stock list, two people take boxes from the same shelf, and there adding is right. What decides is what the number means.",
     "cost": "Report 7 is gone. If somebody wants to know later how full it was at each minute, the reports must be kept as well.",
     "whatFlips": "If two people counted at the same door, each for themselves, their numbers would have to be added.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "cassandra-dynamo",

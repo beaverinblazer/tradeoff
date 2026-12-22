@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "On one side stands what a crash would take, on the other what the waiting takes every day. The team has said nothing about either. With both answers it is a small sum.",
-    "runs": [],
+    "runs": [
+      ["last-second", "trip-to-copy"],
+      ["trip-to-copy", "last-second"],
+      ["last-second", "trip-to-copy"]
+    ],
     "sources": [
       {
         "source": "postgres-warm-standby",

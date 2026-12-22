@@ -25,7 +25,7 @@
   "key": {
     "answer": "no-writing",
     "why": "A write needs three yeses, and only two machines can say it. Reading needs one answer, and any of the two can give it, with the newest value. If both waited for two of three, both would go on tonight. For that, each of the many reads would ask two machines all year.",
-    "runs": [],
+    "runs": ["no-writing", "no-writing", "no-writing"],
     "sources": [
       {
         "source": "cassandra-dynamo",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "seven",
     "why": "More than two thirds must be honest. With six, four honest ones are exactly two thirds, and that isn’t enough. With seven, five are honest. Five banks would do if the two could only fall silent. But a liar does more harm than a dead one: it can tell each of the others something else.",
-    "runs": [],
+    "runs": ["seven", "seven", "seven"],
     "sources": [
       {
         "source": "byzantine-generals",

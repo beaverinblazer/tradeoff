@@ -25,7 +25,7 @@
   "key": {
     "answer": "each-has-more",
     "why": "A knows a fourth change from the river, and B doesn’t. B knows three changes from the valley that A lacks. So neither contains the other, and someone has to join them. The sum says nothing: with river 4 and valley 5, B would have been the newer one, and not because nine is more than six.",
-    "runs": [],
+    "runs": ["each-has-more", "each-has-more", "each-has-more"],
     "sources": [
       {
         "source": "dynamo-paper",

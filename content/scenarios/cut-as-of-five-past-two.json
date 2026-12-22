@@ -21,7 +21,7 @@
   "key": {
     "answer": "no-bookings-gone",
     "why": "An honest old list is a good idea, and for looking it is often enough. But it only answers another question: “How was it at 14:05?” To the question “Is this bed free now?” the south says nothing, and it takes no booking. So it did choose. It chose for each thing by itself, and that is how it should be.",
-    "runs": [],
+    "runs": ["no-bookings-gone", "no-bookings-gone", "no-bookings-gone"],
     "sources": [
       {
         "source": "cap-perspectives",

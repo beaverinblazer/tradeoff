@@ -25,7 +25,7 @@
   "key": {
     "answer": "no-vote",
     "why": "The three numbers do differ, and they may. No view in Porto can make one in Gdansk wrong. In whichever order you add them up, the total is the same. A vote is needed where one answer rules out another: one berth, one leader, one name. A sum rules out nothing.",
-    "runs": [],
+    "runs": ["no-vote", "no-vote", "no-vote"],
     "sources": [
       {
         "source": "coordination-avoidance",

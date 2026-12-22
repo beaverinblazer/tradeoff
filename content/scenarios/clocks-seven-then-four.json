@@ -25,7 +25,7 @@
   "key": {
     "answer": "file-was-right",
     "why": "Each line was written below the one before it. So the order in the file is what really happened. The clock was three seconds fast, and between the two lines somebody or something set it right. Whoever sorts by time trusts the clock more than the file, and here it is the other way round.",
-    "runs": [],
+    "runs": ["file-was-right", "file-was-right", "file-was-right"],
     "sources": [
       {
         "source": "cloudflare-2017",

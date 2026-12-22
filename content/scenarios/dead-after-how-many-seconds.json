@@ -24,10 +24,10 @@
       "why": "You need it for the number of seconds. First it must be clear that a program may do this at all."
     },
     {
-      "id": "longest-pause",
-      "text": "What is the longest silence of a healthy database?",
+      "id": "how-long-itself",
+      "text": "How long does it take until the copy takes writes?",
       "worth": 1,
-      "why": "It helps to choose the number. But it doesn’t say what a mistake costs."
+      "why": "It is part of the pause after a real death. But it doesn’t say what a mistake costs."
     },
     {
       "id": "how-large",
@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The message asks for a number, and the number is the last question. First: what is lost if the program is wrong, and how can it be wrong? With a copy that is behind and a watcher on one machine, no number of seconds is right.",
-    "runs": [],
+    "runs": [
+      ["has-everything", "who-watches"],
+      ["has-everything", "who-watches"],
+      ["has-everything", "who-watches"]
+    ],
     "sources": [
       {
         "source": "github-2018",

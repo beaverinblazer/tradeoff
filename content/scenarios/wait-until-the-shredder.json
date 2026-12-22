@@ -33,7 +33,7 @@
   "key": {
     "answer": "nobody-else",
     "why": "The camera and the clerk both believe the yes, and throw the original away. If the one machine dies now, the scene and the sheet are gone for good. As long as the sender still has it, a lost write is a small matter: it is sent again. So ask what people do when they hear “saved”. Here the yes should come only when the second machine has it.",
-    "runs": [],
+    "runs": ["nobody-else", "nobody-else", "nobody-else"],
     "sources": [
       {
         "source": "postgres-warm-standby",

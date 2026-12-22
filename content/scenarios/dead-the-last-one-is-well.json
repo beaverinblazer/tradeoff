@@ -26,7 +26,7 @@
   "key": {
     "answer": "may-not-alone",
     "why": "The third machine can’t know that the other two are dead. Perhaps only its line is cut, and those two are taking entries together. So it needs one more voice, and none is left. Nothing was lost, and nothing was old. The port paid for never having two lists. It could have put a new third machine somewhere on the first day of the asbestos.",
-    "runs": [],
+    "runs": ["may-not-alone", "may-not-alone", "may-not-alone"],
     "sources": [
       {
         "source": "etcd-failures",

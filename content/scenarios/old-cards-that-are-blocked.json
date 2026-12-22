@@ -28,7 +28,7 @@
     "why": "Four times €140 on thirty days are €16,800, and the machines cost €11,000. It isn’t the average that hurts but the busy evening, when the copy is far behind and the thieves are out as well. The person who blocks the card isn’t the one who reads, so it doesn’t help that they see their own change. The till has to get what is true now.",
     "cost": "€11,000 a month, a little more time for each payment, and an answer for the minutes when the main database is down.",
     "whatFlips": "If it happened twice a day, or if the copy were never more than a second behind, the copy would be good enough.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "dynamodb-read-consistency",

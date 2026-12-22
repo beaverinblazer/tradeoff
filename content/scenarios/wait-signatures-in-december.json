@@ -25,7 +25,7 @@
     "why": "Five times twenty minutes at €450 are €45,000 a year, and a third machine costs €28,800. It has to be used in the right way: a signature counts as soon as any two of the three have it. To wait for all three would make it worse, for then two machines could stop everybody. The colleague’s way costs nothing and would be common sense for many things. Here the auditor has ruled it out.",
     "cost": "€28,800 a year, and a third machine to look after.",
     "whatFlips": "If the copy stood still for ten minutes a year, waiting for that one copy would be cheaper.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "raft-paper",

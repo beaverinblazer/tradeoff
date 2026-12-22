@@ -15,7 +15,7 @@
     "why": "Three hours at €8,000 are €24,000 a year. If both decided alone, the cable would burn once in about 67 years, which doesn’t sound bad. But a 67th of €40 million is €600,000 a year. The fixed halves are safe, and with €60,000 dearer than waiting. So one room decides, and the other waits when the line is down.",
     "cost": "€24,000 a year, and a southern room that can only look on in those hours.",
     "whatFlips": "If the line were down for a week, or if each island got by with half of the cable, fixed halves would be the better way.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "coordination-avoidance",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "first-entry",
     "why": "The hard part was done when all agreed on one order. Now each machine can look for itself: the first entry for berth 4 counts, and the second is void. Nobody has to ask or vote again. That is why a common list is such a useful thing. A lock is only one way to read it.",
-    "runs": [],
+    "runs": ["first-entry", "first-entry", "first-entry"],
     "sources": [
       {
         "source": "raft-paper",

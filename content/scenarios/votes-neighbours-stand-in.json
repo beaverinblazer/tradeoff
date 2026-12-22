@@ -25,7 +25,7 @@
   "key": {
     "answer": "sees-old",
     "why": "The sum counts on reading and writing asking the same three machines. Here the write went to one of the three and to two neighbours. The two that the reader asks haven’t heard of it yet. Some moments later the neighbours hand it on. So nothing is lost, and nothing failed. It was only old.",
-    "runs": [],
+    "runs": ["sees-old", "sees-old", "sees-old"],
     "sources": [
       {
         "source": "dynamo-paper",

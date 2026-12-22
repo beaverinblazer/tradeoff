@@ -25,7 +25,7 @@
     "why": "The telephone costs 45 hours a year, about €2,250. For that, eight patients get what they need. The rule looks good because it is nearly always right. But when it is wrong, it says nothing: the plan looks like any other. The two nurses know why they changed it, and that isn’t in the data. As long as nine calls a month are possible, they are cheap.",
     "cost": "25 minutes of a pharmacist’s time for each case, and a patient who waits for the new dose.",
     "whatFlips": "If it happened ninety times a day, nobody could make the calls. Then it would have to be prevented, so that only one of the two may change a plan.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "couchdb-conflicts",

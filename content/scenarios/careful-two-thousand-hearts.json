@@ -25,7 +25,7 @@
   "key": {
     "answer": "wrong-guest",
     "why": "2,000 times a second, three disks confirm something that nobody will want to know a moment later. Nine machines would have even more to do, for then five disks must confirm each time. The heartbeats can go into the memory of an ordinary service. Only when a station has been silent for long, that is worth an entry.",
-    "runs": [],
+    "runs": ["wrong-guest", "wrong-guest", "wrong-guest"],
     "sources": [
       {
         "source": "etcd-why",

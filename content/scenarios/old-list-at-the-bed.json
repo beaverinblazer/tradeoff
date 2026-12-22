@@ -15,7 +15,7 @@
     "why": "The nurse acts at once, and nobody looks again. A doctor on another floor made the change, so it doesn’t help if people see their own. Seven times a year a patient gets something that was stopped, and nobody at a bed will notice the fifth of a second. That leaves the three hours. The paper is up to an hour old then, and the copy only as old as the failure. So the tablet can show the copy and write above it: “as of 10:40, please ask”.",
     "cost": "A little time at each look, and a rule for the three hours that everybody knows.",
     "whatFlips": "If the main database were down for an hour every day, the hospital would live with the copy, and the doctors would have to ring up when they stop something.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "dynamodb-read-consistency",

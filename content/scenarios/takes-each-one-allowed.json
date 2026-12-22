@@ -33,7 +33,7 @@
   "key": {
     "answer": "seen-together",
     "why": "No till and no port did anything wrong. €300 is less than €500, and 895 is less than 900. Only the sum breaks the rule, and nobody sees the sum in time. To compare every minute makes it rarer, but the two parents paid within the same one. No record was lost either. A rule about a total needs one place that sees every change, or a fixed share for each side.",
-    "runs": [],
+    "runs": ["seen-together", "seen-together", "seen-together"],
     "sources": [
       {
         "source": "coordination-avoidance",

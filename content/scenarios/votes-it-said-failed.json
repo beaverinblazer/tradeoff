@@ -21,7 +21,7 @@
   "key": {
     "answer": "one-had-it",
     "why": "The write went to all three copies. One said yes, and that wasn’t enough for the store to say “done”. But the one keeps what it has, and later it passes it on. So “failed” means here: not confirmed. The clerk should set the price once more, whichever is right, and look again.",
-    "runs": [],
+    "runs": ["one-had-it", "one-had-it", "one-had-it"],
     "sources": [
       {
         "source": "cassandra-dynamo",

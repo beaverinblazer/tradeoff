@@ -25,7 +25,7 @@
   "key": {
     "answer": "lift",
     "why": "That is one line, it seldom changes, and two programs with different opinions would break the lift. 300 places that change each second would wear out the store. What is on the shelves is important too. But important isn’t enough: it is large, and one database can look after it.",
-    "runs": [],
+    "runs": ["lift", "lift", "lift"],
     "sources": [
       {
         "source": "etcd-why",

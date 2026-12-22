@@ -25,7 +25,7 @@
   "key": {
     "answer": "late-not-false",
     "why": "That messages arrive soon is something this design needs only to get on. On Friday that didn’t hold, so it stood still. What must never happen, two equal numbers, doesn’t depend on it. Whether four minutes are too long is a good question. But then you need a better network, not a design that guesses.",
-    "runs": [],
+    "runs": ["late-not-false", "late-not-false", "late-not-false"],
     "sources": [
       {
         "source": "raft-paper",

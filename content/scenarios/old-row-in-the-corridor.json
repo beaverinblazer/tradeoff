@@ -25,7 +25,7 @@
     "why": "The calls cost about €14,000 a month, so even reading everything from the main database would pay. But why pay for four million plans, when 3,000 of them are the trouble? For a minute after a change, that organiser reads from the main database, and everybody else from the copies. That costs next to nothing.",
     "cost": "Something has to remember who has just changed what. And a colleague of the organiser, on another computer, still sees the old plan for some seconds.",
     "whatFlips": "If two organisers always worked on one plan together, each would need the other’s changes at once.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "mongodb-causal",

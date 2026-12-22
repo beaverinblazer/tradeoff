@@ -25,7 +25,7 @@
   "key": {
     "answer": "above-forty",
     "why": "If Faro had written 13, its answer would stand before the question in every list. So Faro jumps ahead first and then goes on counting. The numbers in between are simply missing in Faro, and that doesn’t matter. They are for sorting, not for counting how much was done.",
-    "runs": [],
+    "runs": ["above-forty", "above-forty", "above-forty"],
     "sources": [
       {
         "source": "lamport-time-clocks",

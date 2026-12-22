@@ -25,7 +25,7 @@
     "why": "Drivers act on the map, and nothing checks it later. That sounds like a case for the latest value. But a car has nine minutes to get there first, and ten seconds more or less hardly count: of fifty who are too late, perhaps one could have been warned by a fresher map. €3,000 a month would buy the same letters. What helps is to look again on the way, and tell the driver that somebody was quicker.",
     "cost": "A map that is some seconds old, and drivers who still find a car now and then.",
     "whatFlips": "If the drivers stood in front of the car park and chose from there, ten seconds would matter.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "dynamodb-read-consistency",

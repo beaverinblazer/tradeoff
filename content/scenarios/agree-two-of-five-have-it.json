@@ -25,7 +25,7 @@
   "key": {
     "answer": "either-way",
     "why": "If the machine that has film 88 becomes the leader, it passes it on. If another one does, the entry is overwritten. Two of five was never a majority, and nobody was told that it was decided. So no promise is broken. Whoever sent the film has no answer and has to ask again.",
-    "runs": [],
+    "runs": ["either-way", "either-way", "either-way"],
     "sources": [
       {
         "source": "raft-paper",

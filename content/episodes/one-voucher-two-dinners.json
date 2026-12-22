@@ -43,7 +43,7 @@
       "answer": "one-place",
       "reason": "only-one-sees",
       "why": "Each region was right, by its own list. The mistake is that there are two. A second is short, but for two cousins on the telephone it is long enough, and they will find it every time. So one place crosses out all vouchers, and both regions ask it. For the south that is one trip of 180 milliseconds, and only for the one order in fifty that has a voucher. All other orders stay as quick as they are. If the line is cut, no voucher works in the south for that time. That is unpleasant, and cheaper than 900 dinners.",
-      "runs": []
+      "runs": ["one-place", "one-place", "one-place"]
     }
   },
   "ladder": {

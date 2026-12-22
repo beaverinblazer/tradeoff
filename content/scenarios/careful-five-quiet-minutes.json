@@ -25,7 +25,7 @@
   "key": {
     "answer": "go-on",
     "why": "What a service knows was right on Monday morning, and nothing has moved since. So it is still right. Had a service moved, the others would have asked at the old address, for the store can’t confirm anything with two of five. If the services asked before each call and remembered nothing, five minutes would have stopped everything.",
-    "runs": [],
+    "runs": ["go-on", "go-on", "go-on"],
     "sources": [
       {
         "source": "etcd-failures",

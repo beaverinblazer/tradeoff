@@ -9,7 +9,7 @@
   "key": {
     "answer": "more",
     "why": "Its weak spot was that records had a home where nobody lived any more. Now the home follows the member, and what was one in five becomes one in ninety. The rest is as before: one place for each record, and no clash. The move itself is the moment to test well, for then two countries must agree for a second whose record it is.",
-    "runs": [],
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "cockroach-regional-tables",

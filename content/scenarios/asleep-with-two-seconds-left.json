@@ -25,7 +25,7 @@
   "key": {
     "answer": "three-late",
     "why": "Between looking and writing lies a gap, and the five seconds fell into it. The program goes on with its next line, and that is “write”. It doesn’t look again. By then the other one may have set new prices, and they are overwritten. A larger reserve than two seconds makes that rarer. Only the place that saves the prices can refuse it.",
-    "runs": [],
+    "runs": ["three-late", "three-late", "three-late"],
     "sources": [
       {
         "source": "kleppmann-distributed-locking",

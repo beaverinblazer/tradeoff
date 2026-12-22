@@ -28,7 +28,7 @@
     "why": "A hundred times a day, a quarter of them, €11 each: that is €275 a day, about €8,000 a month. The machines cost €14,000 and wouldn’t even save all of it. While somebody looks at the photos for three minutes, the home can go as well. No home is given twice, since the booking checks. If you want to do something for the hundred, show them the house next door.",
     "cost": "A hundred people a day hear at the last step that they are too late.",
     "whatFlips": "If the booking didn’t look again, or if most of the hundred left for good, the sum would turn round.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "dynamodb-read-consistency",

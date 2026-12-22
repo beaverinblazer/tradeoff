@@ -21,7 +21,7 @@
   "key": {
     "answer": "writes-only",
     "why": "The old leader has itself and one more, two of five. For a yes it needs three. So the ship waits, and after some time it must ask elsewhere. Two machines may believe that they lead, and that does no harm as long as only one of them can get a majority. When the cable is back, the old one hears of the vote and gives up what it couldn’t confirm.",
-    "runs": [],
+    "runs": ["writes-only", "writes-only", "writes-only"],
     "sources": [
       {
         "source": "raft-paper",

@@ -25,7 +25,7 @@
   "key": {
     "answer": "moved",
     "why": "One database can let one of two writers win, so on good days it works. But who takes over for the database? If it has a copy, someone must decide when that one counts. That is the same problem, now without a name. For many teams it is good enough, if they know it and can live with some quiet minutes.",
-    "runs": [],
+    "runs": ["moved", "moved", "moved"],
     "sources": [
       {
         "source": "chubby-paper",

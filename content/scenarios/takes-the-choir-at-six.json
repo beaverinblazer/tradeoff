@@ -26,7 +26,7 @@
   "key": {
     "answer": "stays-saved",
     "why": "Nobody made a mistake. Ida’s change was taken and confirmed, and then a page with a later time came and took its place, with the old hour in it. That is the deal: no change is refused, so none can be told that somebody else was there first. In the end all five machines agree, on the page without Ida’s change.",
-    "runs": [],
+    "runs": ["stays-saved", "stays-saved", "stays-saved"],
     "sources": [
       {
         "source": "cassandra-dynamo",

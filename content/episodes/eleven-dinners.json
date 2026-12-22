@@ -43,7 +43,7 @@
       "answer": "wait-next-door",
       "reason": "two-places",
       "why": "The copy did its job. It just hadn’t heard of the eleven yet, and we had said “thank you” all the same. A second copy in the south would have been even further behind. One that is made each hour would lack up to an hour. So the order of things has to change: first the next building has it, then we say “thank you”. That costs one millisecond for each write. It costs something else as well: if the next building is silent, no order can be confirmed at all. That is the question for tomorrow’s review.",
-      "runs": []
+      "runs": ["wait-next-door", "wait-next-door", "wait-next-door"]
     }
   },
   "ladder": {

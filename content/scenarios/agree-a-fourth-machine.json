@@ -25,7 +25,7 @@
   "key": {
     "answer": "still-one",
     "why": "More than half of four is three. So with four machines, only one may be gone, as with three. The fourth has to be paid and can break as well. Two may be gone only when there are five. That is why such groups nearly always have an odd number.",
-    "runs": [],
+    "runs": ["still-one", "still-one", "still-one"],
     "sources": [
       {
         "source": "etcd-faq",
