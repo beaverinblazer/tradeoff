@@ -417,6 +417,34 @@ describe('the way back', () => {
   });
 });
 
+describe('a session saved while the clock was far ahead', () => {
+  const ahead = () =>
+    recordSession(after(...RUSH), 2, [13], new Date(2027, 0, 21, 12), {
+      scores: [4, 3, 2, 4],
+      chat: 'claude',
+      prompt: '1.1',
+      source: 'code',
+    });
+
+  it('can be done or put off, as the plan asks for it, and its code is taken again', async () => {
+    const { store } = await session(2, ahead());
+    expect(page()).not.toContain('order chain: done');
+    expect(button('Not now')).toBeTruthy();
+    fireEvent.click(button('Claude'));
+    paste(CODE);
+    expect(page()).toContain('order chain: done');
+    expect(store.state.history.sessions).toHaveLength(2);
+  });
+
+  it('stands among those that wait', async () => {
+    const log = recordSession(ahead(), 1, [], NOW);
+    await show((store) => <Sessions course={course} store={store} />, log);
+    const [waiting, done] = screen.getAllByRole('list');
+    expect(waiting?.textContent).toContain('the order chain');
+    expect(done?.textContent).not.toContain('the order chain');
+  });
+});
+
 describe('the list of sessions', () => {
   it('has those that wait and those done, and none that is still to come', async () => {
     const log = recordSession(after(...RUSH), 1, [], NOW);

@@ -9,6 +9,7 @@ import { localDay } from '../schedule/days.ts';
 import {
   type ChatApp,
   type SessionDone,
+  believable,
   emptyHistory,
   recordSession,
   sessionsOnce,
@@ -49,7 +50,7 @@ const Elsewhere = ({ says }: { says: string }) => (
 
 /** Another session is another screen: nothing of the last one stays. */
 export function SessionScreen({ number, course, store }: SessionScreenProps) {
-  const { ready, history } = useProgress(store);
+  const { ready, history: saved } = useProgress(store);
   const deck = useMemo(() => deckOf(course), [course]);
   const session = course.sessions.find((one) => one.number === number);
   if (!session) return <Elsewhere says="There is no such session." />;
@@ -61,6 +62,8 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
       </>
     );
   }
+  // As the plan sees it: a session dated far ahead is still to do, or the day would lead here for ever.
+  const history = believable(saved, localDay(new Date()));
   const done = sessionsOnce(history.sessions).filter((one) => one.session === number);
   const isWaiting = waitingSessions(deck, history).some((one) => one.number === number);
   if (done.length === 0 && !isWaiting) {
@@ -108,8 +111,9 @@ function OneSession({ session, course, store, done }: OneSessionProps) {
       source,
     };
     const entry = recordSession(emptyHistory(), session.number, weak, new Date(), scoring);
-    const known = sessionsOnce(store.state.history.sessions).length;
-    const all = [...store.state.history.sessions, ...entry.sessions];
+    const { sessions } = believable(store.state.history, localDay(new Date()));
+    const known = sessionsOnce(sessions).length;
+    const all = [...sessions, ...entry.sessions];
     if (sessionsOnce(all).length === known) return false;
     void store.record(entry);
     isSwitched.current = true;

@@ -4,7 +4,8 @@ import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { dayInWords } from '../progress/words.ts';
 import { deckOf } from '../schedule/deck.ts';
-import { sessionsOnce } from '../schedule/history.ts';
+import { localDay } from '../schedule/days.ts';
+import { believable, sessionsOnce } from '../schedule/history.ts';
 import { waitingSessions } from '../schedule/sessions.ts';
 import type { SessionCourse } from './course.ts';
 import { SESSION_KINDS, minutesOf } from './kinds.ts';
@@ -16,7 +17,8 @@ interface SessionsProps {
 }
 
 export function Sessions({ course, store }: SessionsProps) {
-  const { ready, history } = useProgress(store);
+  const { ready, history: saved } = useProgress(store);
+  const history = believable(saved, localDay(new Date()));
   const deck = useMemo(() => deckOf(course), [course]);
   const lastDone = new Map(
     sessionsOnce(history.sessions).map(({ session, day }) => [session, day]),

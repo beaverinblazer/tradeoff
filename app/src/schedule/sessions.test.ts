@@ -113,6 +113,14 @@ const deckUnits = [
   { number: 3, title: 'FIXTURE: closing', kind: 'closing' as const },
 ];
 
+it('a session done on a clock that was far ahead is still due, and done once that day is near', () => {
+  const one = learner().does('one').on('2030-01-01').doesSession().on(day(1));
+  expect(one.history.sessions).toHaveLength(1);
+  expect(one.plan.session).toBe(10);
+  one.on('2030-01-01');
+  expect(one.plan.session).toBeUndefined();
+});
+
 describe('a session put off', () => {
   const putOff = () => learner().does('one').on(day(1)).putsOff(10);
 

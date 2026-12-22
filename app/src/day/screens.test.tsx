@@ -389,6 +389,24 @@ describe('an answered card in the day', () => {
     expect(page()).toContain('Nothing comes back here');
   });
 
+  it('is offered no Defend once the day has no room left for one', async () => {
+    await answeredFork();
+    const defend = {
+      topic: 99,
+      scenario: 'fixture-other',
+      card: 'defend',
+      part: 'review',
+    } as const;
+    for (let i = 0; i < 9; i++) {
+      const given = { ...defend, result: 'right', confidence: 'high' } as const;
+      await store.record(recordAnswer(emptyHistory(), given, new Date(2026, 11, 1, 10, i)));
+    }
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: 'Defend it in the chat' })).toBeNull();
+    });
+    expect(screen.getByRole('button', { name: 'Ask why' })).toBeTruthy();
+  });
+
   it('can be defended, with its own confidence, and the day goes on after it', async () => {
     await answeredFork();
     const before = store.state.history.answers.length;
