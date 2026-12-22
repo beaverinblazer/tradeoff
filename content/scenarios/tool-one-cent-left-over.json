@@ -33,7 +33,7 @@
   "key": {
     "answer": "worked-out-again",
     "why": "The small sum and the four phones are only in the first case, and the law is only in the second. Both share something else. The way to the result is known, and somebody with a pencil is going to check it. So there is nothing to guess, and a result that is nearly always right would be noticed the first time it isn’t. That is work for ordinary code, whoever proposes what.",
-    "runs": [],
+    "runs": ["worked-out-again", "worked-out-again", "worked-out-again"],
     "sources": [
       {
         "source": "google-rules-of-ml",

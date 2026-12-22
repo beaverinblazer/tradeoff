@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Poor” is a word for two different troubles. Twenty answers show which of the two it is, and the right document beside the question shows it a second time. Both together take an hour, and training takes weeks.",
-    "runs": [],
+    "runs": [
+      ["twenty-wrong-ones", "put-it-beside"],
+      ["twenty-wrong-ones", "put-it-beside"],
+      ["twenty-wrong-ones", "put-it-beside"]
+    ],
     "sources": [
       {
         "source": "openai-llm-accuracy",

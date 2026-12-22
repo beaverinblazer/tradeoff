@@ -29,7 +29,7 @@
     "why": "300 messages for 14 kinds of doctor are about twenty for each, in five languages: enough to test with, not to train with. And for the new department there are none. A language model needs a sentence about each kind of doctor, and next year one more. It will sometimes be wrong, and sometimes answer differently to the same words. But it only proposes, and a nurse sees it. The 200 words show how far a list gets: they miss two in five.",
     "cost": "A small price for each message, and no good answer if somebody asks why it said knee and not back.",
     "whatFlips": "If nobody saw the proposals, and a wrong doctor meant six weeks of waiting, a proposal that is sometimes wrong wouldn’t be enough.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "anthropic-ticket-routing",

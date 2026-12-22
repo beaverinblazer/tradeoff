@@ -21,7 +21,7 @@
   "key": {
     "answer": "carry-the-heading",
     "why": "The page was the right one, and the model has read both sentences. But “in this case” means nothing if the heading has been cut off. No model can guess it, and a careful one could at most have asked. If each piece carries the title of its page and its heading, the search finds it more easily too.",
-    "runs": [],
+    "runs": ["carry-the-heading", "carry-the-heading", "carry-the-heading"],
     "sources": [
       {
         "source": "anthropic-contextual-retrieval",

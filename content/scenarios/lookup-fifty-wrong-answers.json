@@ -21,7 +21,7 @@
   "key": {
     "answer": "seven-at-most",
     "why": "34 and 9 are 43, and in those the sentence that mattered was never in front of the model. The strongest one can’t read what isn’t there. That leaves 7. The two weeks are better spent on the 34: why weren’t these pages found? After that come the 9, where the pages have to be cut in another way.",
-    "runs": [],
+    "runs": ["seven-at-most", "seven-at-most", "seven-at-most"],
     "sources": [
       {
         "source": "ragas",

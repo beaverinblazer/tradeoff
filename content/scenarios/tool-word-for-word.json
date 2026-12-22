@@ -26,7 +26,7 @@
   "key": {
     "answer": "same-to-same",
     "why": "A language model doesn’t look its answer up. It makes it anew each time, and in a doubtful case it can fall this way or that. Most mails go right, and customers can write as they like. But nobody can promise that two equal mails are treated alike, and no test finds that out for good. Where this matters, let the model pick out the facts, and let code decide from them. Then at least the deciding is the same each time.",
-    "runs": [],
+    "runs": ["same-to-same", "same-to-same", "same-to-same"],
     "sources": [
       {
         "source": "anthropic-glossary",

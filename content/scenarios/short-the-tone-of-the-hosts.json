@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "The 2,000 answers are still there, and so is the reason: a tone that can be shown better than described. But the way to it has become dearer. The site would have to learn to run a model, only for the tone. So it is time to try the simple thing again: some of the 2,000 answers in each question, with a newer model. If that gets to four in five, nobody will miss the training. If it doesn’t, there are six months to find somebody who runs a model for them.",
-    "runs": [],
+    "runs": ["much-less", "less", "less"],
     "sources": [
       {
         "source": "openai-deprecations",

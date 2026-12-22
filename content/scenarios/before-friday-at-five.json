@@ -7,9 +7,9 @@
   "option": "A",
   "newFact": "From next month on, the draft goes out by itself on Friday at five if the chair hasn’t opened it by then. In half of the clubs nobody opens it.",
   "key": {
-    "answer": "much-less",
-    "why": "Nothing had to stand in between, because somebody stood at the end: a chair who knows the club and would see at once that the picnic is on Sunday. In half of the clubs that person is now gone. The members don’t know what is wrong, and stand in the park on Saturday. The line on top is still there, and it tells them who wrote it, not what is wrong. Either nothing goes out that nobody has opened, or a program has to compare the dates with the calendar.",
-    "runs": [],
+    "answer": "less",
+    "why": "Nothing had to stand in between, because somebody stood at the end: a chair who knows the club and would see at once that the picnic is on Sunday. In half of the clubs that person is now gone. The members don’t know what is wrong, and stand in the park on Saturday. The line on top is still there, and it tells them who wrote it, not what is wrong. In the other half nothing has changed, and a picnic on the wrong day is no tragedy. So it still works, and clearly less well. It helps if nothing goes out that nobody has opened, or if a program compares the dates with the calendar.",
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "microsoft-overreliance",

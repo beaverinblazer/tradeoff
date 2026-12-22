@@ -21,7 +21,7 @@
   "key": {
     "answer": "ten-euros-a-day",
     "why": "2 million times 0.02 cents is €400 a night, and only one guess in forty is ever looked at. For the 50,000 it would be €10. A twentieth of a second nobody notices. There is a third way too: nothing here is newer than last month, so once a month would do for all, and costs €400 in thirty days. What is wrong is only every night, for everybody.",
-    "runs": [],
+    "runs": ["ten-euros-a-day", "ten-euros-a-day", "ten-euros-a-day"],
     "sources": [
       {
         "source": "google-static-dynamic-inference",

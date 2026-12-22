@@ -29,7 +29,7 @@
     "why": "Six in 2,000 sounds like nothing. At 1,500 quotes a day it is four or five wrong ones, and about €110. After some nine weeks the mistakes have cost as much as the four weeks of work, and they go on. The list already says what is right, so there is nothing to guess and nothing to learn. If people want to write about fridges, a model can read the size out of their words, and the program works out the price.",
     "cost": "€7,000 and four weeks, and a programmer again whenever the list changes.",
     "whatFlips": "At 30 quotes a day, the mistakes would cost about €2 a day, and the program wouldn’t pay for itself in years.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "google-rules-of-ml",

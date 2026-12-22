@@ -15,7 +15,7 @@
     "why": "A lawyer reads every proposal, so one might think that nothing more is needed. But the test says otherwise: a ruling that sounds right is believed, and two in three didn’t look it up. For a program that is easy, since a ruling is in the register or it isn’t. If it isn’t there, show the paragraph without the ruling, and say so. That is wrong for 1 in 20 real ones, and costs a lawyer one look at a shelf. The second is worth it: a ruling that doesn’t exist, in front of a judge, is remembered for years.",
     "cost": "A second for each proposal, and 1 real ruling in 20 is marked as not found.",
     "whatFlips": "If the lawyers looked up every ruling anyway, or if the register had only half of them, it would be more trouble than help.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "microsoft-overreliance",

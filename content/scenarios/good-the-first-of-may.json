@@ -28,7 +28,7 @@
     "why": "There is a right answer to each of the 4,000, and somebody has already typed it. What went wrong was the comparing, not the idea. If both dates are brought into the same form first, “1 May” and “01.05.” are equal, and that is an afternoon of work. The second model forgives the date, and also 38 wrong sums in 100. A bookkeeper finds them all, and needs days for it, before every release.",
     "cost": "An afternoon for the dates, and another one when somebody finds the next way to write a sum.",
     "whatFlips": "If the program wrote a sentence about each invoice instead of a row, there would be nothing to compare it with.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "llm-as-a-judge",

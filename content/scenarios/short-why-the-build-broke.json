@@ -29,7 +29,7 @@
     "why": "The large model knows how, and it has shown it 6,000 times. The small one needs exactly that: the same task, again and again, with the right answer. It doesn’t have to become wise, only good at three lines about builds. The trial says that it nearly is, for €3,300 a month or a little more. To send fewer pages would help if most weren’t needed, but they are. And the large one that works costs €30,000 a month more than one that nearly does.",
     "cost": "Six in a hundred that aren’t as good, and training again when the errors change or the model ends.",
     "whatFlips": "If it happened 3,000 times a month, the large one would cost €33, and nobody would train anything.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "aws-model-customization",

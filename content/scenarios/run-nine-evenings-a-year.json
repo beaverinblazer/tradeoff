@@ -15,7 +15,7 @@
   "choices": [
     {
       "id": "nobody-knows-when",
-      "text": "Nobody can say beforehand on which day it will be a lot"
+      "text": "Nobody can say beforehand, not even a week ahead, on which day it will be a lot"
     },
     {
       "id": "law-sets-the-day",
@@ -33,7 +33,7 @@
   "key": {
     "answer": "idle-most-days",
     "why": "The tax office knows its two weeks years ahead, and the grid company knows nothing. Only one group is sitting in the dark. What both have is a handful of days on which a great deal is asked, and a long quiet time. A machine for a model costs the same on a quiet day. So both do well to pay for each question, whether the crowd is announced or not. What they should ask the provider is how many questions at once it allows on such a day.",
-    "runs": [],
+    "runs": ["idle-most-days", "idle-most-days", "idle-most-days"],
     "sources": [
       {
         "source": "on-premise-llm-cost",

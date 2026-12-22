@@ -29,7 +29,7 @@
     "why": "Nothing has to be looked up: the facts are right. The nurses know how it should sound, and nine pages haven’t said it. Examples in the question showed it a little, and similar ones a little more, but both have come to an end at 58. 3,000 rewritten letters are what training needs: many good examples of one habit. If it reaches 80 has to be seen, with letters that weren’t used for the training. When the provider ends this model, it has to be done again.",
     "cost": "Training and tests, and all of it again when this model is switched off.",
     "whatFlips": "If the letters had been wrong about the medicine, more letters wouldn’t have helped, and the record of the patient would have to go along.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "openai-llm-accuracy",

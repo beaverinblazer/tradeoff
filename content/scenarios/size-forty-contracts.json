@@ -29,7 +29,7 @@
     "why": "Thirty times the price sounds like a lot, but thirty times what? The dearer one costs €12 a day, and the other 40 cents. For the €12, the firm is spared the change that the small one overlooks in 6 more contracts of 100. That is two or three a day, each worth two hours of a lawyer. Nothing here says which contracts are the hard ones. And even if something did, there are only €12 a day to be saved.",
     "cost": "Thirty times the price, for easy contracts too.",
     "whatFlips": "With a million contracts a day, and overlooked changes that cost a minute, the price of the model would decide.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "openai-agents-guide",

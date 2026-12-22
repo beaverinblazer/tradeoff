@@ -29,7 +29,7 @@
     "why": "The doctor reads each note in any case. What differs is the wait and the corrections. With the large one that is 25 seconds, and 40 more in one case of ten: 29 on average. With the small one it is 4 seconds, and 40 more in three cases of ten: 16. So the one that makes more mistakes gets everybody home sooner. That holds only because the doctors do find the mistakes, and the second reader has shown that. Look again after half a year, for people who correct a lot may begin to skim.",
     "cost": "Three notes in ten have a mistake that a doctor has to see.",
     "whatFlips": "If a correction took two minutes, the small one would cost 40 seconds a visit and the large one 37.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "anthropic-choosing-a-model",

@@ -30,7 +30,7 @@
     "why": "All pages each time: €3,600 for the reading, and 360 wrong answers for €1,800, or €5,400 in all. Pieces with their chapter’s title: €180 and 630 wrong answers for €3,150, or €3,330. So the search stays, and the trouble was how the book had been cut up: a piece that says “not in this case” is useless if nobody knows which case. The four wrong ones with all the pages show something too. Even with everything in front of it, a model overlooks things.",
     "cost": "270 wrong answers a month that all 600 pages would have prevented.",
     "whatFlips": "If a wrong answer cost €20, the three in a hundred would cost €5,400 a month, and all the pages would be worth their €3,600.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "anthropic-contextual-retrieval",

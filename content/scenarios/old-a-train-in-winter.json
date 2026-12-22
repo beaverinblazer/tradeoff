@@ -21,7 +21,7 @@
   "key": {
     "answer": "never-seen",
     "why": "In all that it has learned, January means empty. Ten years of empty Januaries would make it only more certain. And it doesn’t notice anything by itself: it learns when somebody trains it with new cases. Until there are enough of them, the owner knows more than the model, so let the owner set a lowest price.",
-    "runs": [],
+    "runs": ["never-seen", "never-seen", "never-seen"],
     "sources": [
       {
         "source": "google-ml-monitoring",

@@ -30,7 +30,7 @@
     "why": "Count both, the answers and the calls. The large one costs €12,000, and 9,000 wrong answers cost €18,000: €30,000 in all. The third way costs €3,000, and its 24,000 wrong answers €48,000. The small one alone costs next to nothing, and its calls cost €60,000. The third way would be the best of the three if the check could tell a wrong answer. But the small one sounds sure, and after two months the check still lets eight in a hundred through.",
     "cost": "€12,000 a month for the answers, most of them to easy questions.",
     "whatFlips": "If the check found nearly every mistake, so that 96 of 100 were right for 1 cent, the third way would cost €27,000 and win.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "frugal-gpt",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "most-said-nothing",
     "why": "90% is true for those who pressed something, and that is 4 in 100. People press when they are delighted or cross, and the others put the phone away. A thumb also tells what somebody liked, not what was right: whoever gets a wrong breakfast time in charming words may well press up. Use the thumbs to find cases worth reading, not to count.",
-    "runs": [],
+    "runs": ["most-said-nothing", "most-said-nothing", "most-said-nothing"],
     "sources": [
       {
         "source": "anthropic-agent-evals",

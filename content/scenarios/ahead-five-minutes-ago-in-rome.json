@@ -21,7 +21,7 @@
   "key": {
     "answer": "needs-the-coffee",
     "why": "Last night there was no coffee and no watch, and two points were quite right. What gives the thief away is five minutes old. If the points came at noon, the next one would come at two. So something has to look at the last few minutes during the payment, and quickly. The points of the night can go in with it: for the habits of a year, last night is new enough.",
-    "runs": [],
+    "runs": ["needs-the-coffee", "needs-the-coffee", "needs-the-coffee"],
     "sources": [
       {
         "source": "google-static-dynamic-inference",

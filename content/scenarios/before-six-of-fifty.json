@@ -30,7 +30,7 @@
     "why": "Two people who read, and 44 of 50 get past them: that is no check, only the feeling of one. With five minutes each it would be better, but that is 58 hours a day, and there are 14. The program stops about 35 right answers a day, and some wrong ones as well. If that is 50 in all, the clerks need not quite seven hours for them. So they do less than before, and what they do has a point. That sums and dates are right isn’t everything. Let the clerks use the hours that are left to read some answers with care.",
     "cost": "Some 35 right answers a day come out later, and whatever is neither a sum nor a date gets through.",
     "whatFlips": "If there were 100 a day, two clerks could read each with care, and would see more than sums.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "anthropic-auto-mode",

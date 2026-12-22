@@ -26,7 +26,7 @@
   "key": {
     "answer": "choosing-the-moment",
     "why": "The new model may well be better, there is no machine in the cellar, and a quiet month costs little. All that is kept. But the date was set by somebody else, and it fell into the autumn of the new search. Nine months of notice is a lot. Others give two. So plan for it as for a holiday that comes every year, and keep the tests ready. Whoever runs a model as a file of their own changes it when it suits them.",
-    "runs": [],
+    "runs": ["choosing-the-moment", "choosing-the-moment", "choosing-the-moment"],
     "sources": [
       {
         "source": "openai-deprecations",

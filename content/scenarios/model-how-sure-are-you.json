@@ -21,7 +21,7 @@
   "key": {
     "answer": "tells-nothing",
     "why": "27 of 180 is 15 in a hundred, and 3 of 20 is 15 in a hundred as well. Whether the model calls itself sure or not, just as many are wrong. There are more mistakes among the sure ones only because there are more of them. So here the word is decoration. Other signs may be better, such as whether the sentence that it quotes really stands in the contract.",
-    "runs": [],
+    "runs": ["tells-nothing", "tells-nothing", "tells-nothing"],
     "sources": [
       {
         "source": "nist-generative-ai-profile",

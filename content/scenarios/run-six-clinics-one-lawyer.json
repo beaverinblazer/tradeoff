@@ -11,7 +11,7 @@
     },
     {
       "id": "health-stays-here",
-      "text": "What ails people is as private as anything can be, so it must stay in the house"
+      "text": "What ails people is as private as anything can be, so it must stay in the house, whatever anybody signs"
     },
     {
       "id": "phones-can-do-it",
@@ -29,7 +29,7 @@
     "why": "“Patients” makes one think of a machine in the cellar. But the question is what the rules for these mails demand, and somebody has looked: a contract, a place, no learning, and the provider signs. Then the ordinary things decide. 17 drafts more in a hundred can be sent as they are. And the one person who would look after the machine is already up on a ladder with a telephone cable.",
     "cost": "A price for each draft, and new tests whenever the provider ends a version.",
     "whatFlips": "If the law said that these mails may reach nobody outside, 71 of 100 would have to do.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "openai-your-data",

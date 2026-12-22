@@ -9,7 +9,7 @@
   "key": {
     "answer": "more",
     "why": "The small gain has grown. Before, nine films in ten were cheap, and now 17 in 20 are, which is a little less. But there are three times as many, so the saving is about €2,550 a month instead of €900. The day of work is still €500. What was hardly worth it is now clearly worth it. If the share of hard films went on growing, it would turn around some day.",
-    "runs": [],
+    "runs": ["more", "more", "much-more"],
     "sources": [
       {
         "source": "frugal-gpt",

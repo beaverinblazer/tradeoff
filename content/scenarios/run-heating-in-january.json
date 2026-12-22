@@ -5,11 +5,11 @@
   "domain": "assistant",
   "text": "A firm that sells heating lets a provider’s model answer its customers. Last year it worked out what a machine of its own would cost, with a model that passes the firm’s tests too: about the same as the calls.",
   "option": "A",
-  "newFact": "The provider has halved its price. There are now twenty times as many questions in January as in July. The version in use will be switched off in seven months, and the firm’s 300 tests run in one night.",
+  "newFact": "The provider has lowered its price a little. There are now five times as many questions in January as in July. The version in use will be switched off in seven months, and the firm’s 300 tests run in one night.",
   "key": {
     "answer": "more",
-    "why": "Three things are new. Half the price speaks for the calls. January and July speak for them too: a machine has to be large enough for January, and in July it stands about. Only the third speaks against them, for the firm doesn’t choose the date. But with seven months and tests that run in a night, that is some days of work. What was even last year has now moved clearly towards the calls.",
-    "runs": [],
+    "why": "Three things are new. A lower price speaks for the calls. January and July speak for them even more: a machine has to be large enough for January, and in July it stands about. Only the third speaks against them, for the firm doesn’t choose the date. But with seven months and tests that run in a night, that is some days of work. What was even last year has now moved towards the calls.",
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "on-premise-llm-cost",

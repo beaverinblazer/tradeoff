@@ -26,7 +26,7 @@
   "key": {
     "answer": "right-ones-get-through",
     "why": "The check does its work: no invented price gets out, nobody has to read along, and it does that ten thousand times a day. But it can’t tell a price that was worked out from one that was made up. Both aren’t in the list, so both are held back. Count how often that happens, or nobody will ever know: people who call don’t say why. Here it helps if code works out the difference, and the model only writes the sentence around it.",
-    "runs": [],
+    "runs": ["right-ones-get-through", "right-ones-get-through", "right-ones-get-through"],
     "sources": [
       {
         "source": "aws-automated-reasoning",

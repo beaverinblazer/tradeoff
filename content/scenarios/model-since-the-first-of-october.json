@@ -21,7 +21,7 @@
   "key": {
     "answer": "send-the-price",
     "why": "The model learned from texts that were written before some day. What has been put on a website since then doesn’t reach it, and it doesn’t go and look by itself. It doesn’t hesitate either: €41 was right for years. So a program has to send along what the office knows today, with each question that needs it.",
-    "runs": [],
+    "runs": ["send-the-price", "send-the-price", "send-the-price"],
     "sources": [
       {
         "source": "anthropic-glossary",

@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "Two numbers decide: what is saved, and what gets worse. The team has named neither. “Too much” may be €80, and “small” may be good enough or not. A few hundred of their own questions show that in a day.",
-    "runs": [],
+    "runs": [
+      ["what-is-saved", "own-questions"],
+      ["own-questions", "what-is-saved"],
+      ["own-questions", "what-is-saved"]
+    ],
     "sources": [
       {
         "source": "anthropic-choosing-a-model",

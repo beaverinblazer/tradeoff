@@ -21,7 +21,7 @@
   "key": {
     "answer": "ask-for-a-version",
     "why": "The same 100 letters, the same program, and eleven fewer are right. So it can’t be the letters. What is left is the one thing that somebody else can change: which model answers to that name. With an exact version the change would have waited until the team was ready. The saved letters have done just what they are for.",
-    "runs": [],
+    "runs": ["ask-for-a-version", "ask-for-a-version", "ask-for-a-version"],
     "sources": [
       {
         "source": "chatgpt-behavior-changing",

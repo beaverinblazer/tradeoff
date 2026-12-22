@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "Three points more is a statement about two things: the questions and whoever gave the points. If the questions aren’t like those of guests, or the points aren’t like those of people, then 92 is just a number.",
-    "runs": [],
+    "runs": [
+      ["who-gave-the-points", "real-questions"],
+      ["real-questions", "who-gave-the-points"],
+      ["real-questions", "who-gave-the-points"]
+    ],
     "sources": [
       {
         "source": "openai-evaluation",

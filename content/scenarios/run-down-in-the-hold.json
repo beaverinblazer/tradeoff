@@ -25,7 +25,7 @@
     "why": "Four hours without a connection, and two minutes for a report: whatever has to be asked elsewhere comes too late, from a provider or from the firm itself. So the model has to be where the worker is. That is possible, because all phones are new enough and belong to the firm. Seven reports in a hundred are wrong, and a clerk reads them in the evening, while the crate can still be found. The better model could read them once more when the shift is over.",
     "cost": "Six reports in a hundred that the provider’s model would have got right, and a large download to every phone.",
     "whatFlips": "If the crates stood on deck until evening, the photos could wait for a connection, and the better model would do it.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "android-on-device-ai",

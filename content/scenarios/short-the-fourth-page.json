@@ -26,7 +26,7 @@
   "key": {
     "answer": "knows-what-it-missed",
     "why": "The pages can be changed, the answer names them, and 900 are no trouble. But the model knows only what was found. That a page is missing it can’t see, and so it can’t say so either. The answer sounds complete, and that is the dangerous part. Send what is known about the patient into the search, and test with questions for which the exceptions matter. And where a missed page can harm somebody, don’t let a search have the last word.",
-    "runs": [],
+    "runs": ["knows-what-it-missed", "knows-what-it-missed", "knows-what-it-missed"],
     "sources": [
       {
         "source": "openai-llm-accuracy",

@@ -43,7 +43,7 @@
       "answer": "look-up-page",
       "reason": "too-many-too-new",
       "why": "Three pages with every question were fine. 40,000 restaurants with a page or two are some 60,000 pages, for a question about one soup. No model of today reads that much at once, and if one did, each answer would cost a fortune. Training would take in the rules as they were on that day, and by evening some hundred would have changed. It might also give Vilnius the honour of Porto. But we know which restaurant is asking. So our program fetches its page and sends it along: one page, as it is now. If the page isn’t there, the helper should say so, and that has to be tried out.",
-      "runs": []
+      "runs": ["look-up-page", "look-up-page", "look-up-page"]
     }
   },
   "ladder": {

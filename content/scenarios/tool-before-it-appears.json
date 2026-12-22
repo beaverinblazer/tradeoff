@@ -29,7 +29,7 @@
     "why": "The volunteers have done the dear part: 900,000 comments with a right answer. A small model trained on them does this one thing, in a few thousandths of a second, and it doesn’t get dearer with 4 million a day. The language model is good, but ten times too slow for a comment that is waiting to appear. And half of the rude ones get past the list. Whether the small model gets near 96 has to be tested. If it doesn’t, the slower one can take a second look at the doubtful ones after they have appeared.",
     "cost": "The two engineers, for good: new words and new jokes have to be learned again and again.",
     "whatFlips": "If comments could wait ten seconds and there were 4,000 a day, the language model would do.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "google-rules-of-ml",

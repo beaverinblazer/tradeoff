@@ -21,7 +21,7 @@
   "key": {
     "answer": "before-the-mail",
     "why": "Two and three weeks are 35 days. If the board has met the day before, six more weeks are needed: 77 days. With luck it is less, but nobody plans a clinic’s work around luck. So test the next model as soon as there is one, or ask the board for a shorter way when only the version changes. On the last day, requests to the old model simply fail.",
-    "runs": [],
+    "runs": ["before-the-mail", "before-the-mail", "before-the-mail"],
     "sources": [
       {
         "source": "anthropic-deprecations",

@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "20 letters were a little over three hours of reading. 50 are more than eight, and for one person that would be too much: the reading would become a click. But now there are two, and each has about four hours of it. A letter still gets its ten minutes, and it still ends somebody’s business. Whether they really read can be seen from the one in eight that they change. If that becomes one in a hundred, look again.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "anthropic-auto-mode",

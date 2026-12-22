@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "What made it necessary is gone, so the choice stands on weaker feet: a provider’s stronger models are now open to the office. But the machines are paid for, they are busy, and the two people know them. As long as the summaries are good enough, there is no hurry. The next time is when the tests show that a better model is needed, or when the machines grow old. Whoever begins from nothing today would probably call a provider.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "on-premise-llm-cost",

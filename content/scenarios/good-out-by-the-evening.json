@@ -16,7 +16,7 @@
     "why": "A change every day in 14 languages can’t be judged with 120 answers, which is about eight for each language. The second model reads enough to see a difference by evening. In German its marks are worth as much as a person’s, and in Maltese they aren’t. That is no reason to throw it away, but one to know where it is blind. Have it compared in each language, and let the two people read where it is weak: Maltese every day, and some of the others in turn. What slips through is taken back in the morning.",
     "cost": "A day with bad answers now and then, and the two people must go on comparing.",
     "whatFlips": "If something bad couldn’t be taken back, one change a week with people reading would be better than one a day.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "openai-evaluation",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "after-three-months",
     "why": "From 4% to 6% takes four months. But the new model must be ready by then, and that takes one month. So it begins after three. Whoever begins at 6% has a month in which it costs money, at 6.5% in the end. If the training runs by itself and takes a night, the sum looks better. Measure again after some rounds: the half a point may not stay a half.",
-    "runs": [],
+    "runs": ["after-three-months", "after-three-months", "after-three-months"],
     "sources": [
       {
         "source": "google-ml-monitoring",

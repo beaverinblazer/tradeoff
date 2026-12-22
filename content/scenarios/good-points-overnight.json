@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "Not one summary has got better, and yet there are eight points more. So the ruler has changed and not the thing that is measured. The new judge may be the better one. But the 88 in 100 was about the old one, and nobody knows what the new one’s marks are worth. An afternoon with the editors and the 200 summaries would tell. Until then, its points can’t be compared with anything, least of all with last month’s.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "openai-evaluation",

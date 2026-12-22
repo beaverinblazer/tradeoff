@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Covered” means two things: that customers are warned, and that the agency needn’t pay. The line does neither well. What is needed depends on whether a customer can see a mistake, and on what it costs if they can’t.",
-    "runs": [],
+    "runs": [
+      ["who-relied-on-it", "notice-it"],
+      ["who-relied-on-it", "notice-it"],
+      ["notice-it", "who-relied-on-it"]
+    ],
     "sources": [
       {
         "source": "microsoft-overreliance",

@@ -43,7 +43,7 @@
       "answer": "cook-reads",
       "reason": "hard-to-see",
       "why": "Every sentence about the bun was true, and the one that mattered was missing. The guest can’t see that, or there would have been no question. The line “made by AI” should be there all the same, and in the EU people have to be told, since August 2026. But it tells them who has written it, not what is missing. A cook sees it at once. With ten a day that can be done, and with care. It takes some minutes, and somebody who is hungry and allergic can wait for that. When it’s 300 a day, it will have to be done in another way, for then the cooks will only press a button.",
-      "runs": []
+      "runs": ["cook-reads", "cook-reads", "cook-reads"]
     }
   },
   "ladder": {

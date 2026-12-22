@@ -33,7 +33,7 @@
   "key": {
     "answer": "seen-beforehand",
     "why": "Handwriting is only in the first case. The number of values and the patient who can’t judge are only in the second. In both, a mark is there before any model has begun: the scanner’s note, or the number on the sheet. That is worth a lot. The easy ones can go to a small model and the hard ones straight to the large one, and nobody has to find out from a bad answer. Where no such mark exists, somebody has to judge the first answer, and that is much harder.",
-    "runs": [],
+    "runs": ["seen-beforehand", "seen-beforehand", "seen-beforehand"],
     "sources": [
       {
         "source": "frugal-gpt",

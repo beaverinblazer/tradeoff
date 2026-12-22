@@ -21,7 +21,7 @@
   "key": {
     "answer": "read-the-thirty",
     "why": "38 more and 30 fewer make eight, and the eight hide both. Whoever cancels a trip will now often get a wrong answer, and for a travel agency that is dear. But it is one subject. Perhaps one sentence in the instructions is enough, and then all 38 are a gain. A total says if two models differ, and only side by side do you see where.",
-    "runs": [],
+    "runs": ["read-the-thirty", "read-the-thirty", "read-the-thirty"],
     "sources": [
       {
         "source": "anthropic-agent-evals",

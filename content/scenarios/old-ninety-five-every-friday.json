@@ -21,7 +21,7 @@
   "key": {
     "answer": "old-posts-old-news",
     "why": "The model is the same, and the 1,000 posts are the same, so it’s always 95. That only shows that nothing has broken. What has changed is the advertising, and it isn’t in the test. A model doesn’t forget, it just learns nothing new. Take some posts of last week each time, have somebody mark them, and see what it makes of those.",
-    "runs": [],
+    "runs": ["old-posts-old-news", "old-posts-old-news", "old-posts-old-news"],
     "sources": [
       {
         "source": "google-ml-monitoring",

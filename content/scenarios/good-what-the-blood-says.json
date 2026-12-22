@@ -29,7 +29,7 @@
     "why": "Nine, fourteen, and only four in common: the doctors have different things in mind, and nothing is written down. As long as that is so, nobody can teach a judge anything, and 57 best marks out of 60 show what it knows about it. So the two sit down together with the fifteen they don’t agree on, and write down why. That is a guide. Ten weeks with a day each are enough for several hundred explanations. A program can check that “high” is said of a high value. It can’t check if somebody will lie awake.",
     "cost": "Ten weeks in which two doctors read, and no more than some hundreds of cases.",
     "whatFlips": "If the two agreed on a guide, and a judge with that guide found what they find, it could read the thousands.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "openai-evaluation",

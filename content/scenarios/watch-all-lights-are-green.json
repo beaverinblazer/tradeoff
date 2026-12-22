@@ -21,7 +21,7 @@
   "key": {
     "answer": "count-the-length",
     "why": "There was no error: a sentence came, and it came quickly. It even came more quickly because there was less of it. All three lights look at whether the answer arrives, and none at what is in it. The average length would have shown it on Wednesday by noon. That doesn’t say if a description is good. But a number that suddenly jumps is a good reason to read ten of them.",
-    "runs": [],
+    "runs": ["count-the-length", "count-the-length", "count-the-length"],
     "sources": [
       {
         "source": "nist-generative-ai-profile",

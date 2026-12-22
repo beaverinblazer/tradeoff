@@ -33,7 +33,7 @@
   "key": {
     "answer": "cant-see-it",
     "why": "The danger and the picture are only in the first case, and the signature only in the second. But both people ask because they can’t judge it themselves. So the answer looks all right, whether it is or not, and a line that it was made by AI helps neither of them. Something has to stand in between that knows more than the reader: a check that recognises the bad cases, or somebody who knows mushrooms or Finnish.",
-    "runs": [],
+    "runs": ["cant-see-it", "cant-see-it", "cant-see-it"],
     "sources": [
       {
         "source": "microsoft-overreliance",

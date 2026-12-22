@@ -29,7 +29,7 @@
     "why": "24 answers a day name a wrong fee, and each can cost the difference for a year. A shop can’t see it, or it wouldn’t ask. For the two people it would be 33 hours of comparing a day. But comparing a number with a line in a table is no work for people. A program does it for every answer. If the fee isn’t the right one for this card and this country, the shop gets the line from the table itself. That a machine wrote it wouldn’t have helped in Lisbon.",
     "cost": "Now and then a right answer is held back, because the program didn’t understand which card was meant.",
     "whatFlips": "If there were no table, and each fee was agreed on by letter, somebody would have to look.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "air-canada-chatbot",

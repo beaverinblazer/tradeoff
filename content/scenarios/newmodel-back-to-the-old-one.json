@@ -21,7 +21,7 @@
   "key": {
     "answer": "both-go-back",
     "why": "The old model has done well for a year with the old instructions. Now it reads those that were written for the other one. What suits one model may puzzle the next, in both directions. So a version is the two together, and the settings too: saved together, tested together, and brought back together.",
-    "runs": [],
+    "runs": ["both-go-back", "both-go-back", "both-go-back"],
     "sources": [
       {
         "source": "chatgpt-behavior-changing",

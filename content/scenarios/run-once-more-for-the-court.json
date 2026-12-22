@@ -29,7 +29,7 @@
     "why": "By the usual sum it is clear: €90 against €1,400, for a machine that sleeps. But the office has to show in seven years what this version does, and a provider’s version is gone after two. Saved answers don’t help, for the court wants to see it work. A model that the office has as a file can be started again whenever a judge asks. The price can be brought down, for the machine needn’t run all night. That texts may not leave is written nowhere in this case.",
     "cost": "€1,400 a month for little work, or less if the machine only runs when it is needed.",
     "whatFlips": "If the court were content with the saved answers and the reasons for them, the calls for €90 would be right.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "openai-deprecations",

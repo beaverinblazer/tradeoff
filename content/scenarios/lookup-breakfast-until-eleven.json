@@ -21,7 +21,7 @@
   "key": {
     "answer": "search-is-fine",
     "why": "The right sentence was there, whole and in front. So it was found, and it was cut well. What went wrong is the reading, 17 times out of 20. Tell the model which day it is, have it name the sentence that it rests on, or try another one. More pieces would only give it more to overlook.",
-    "runs": [],
+    "runs": ["search-is-fine", "search-is-fine", "search-is-fine"],
     "sources": [
       {
         "source": "ragas",

@@ -33,7 +33,7 @@
   "key": {
     "answer": "nobody-has-said-what",
     "why": "The noise makes people angry only in the first case. 3,000 a day and one’s own name are only in the second. In both, those who should know don’t agree, and nobody has written anything down. As long as that is so, there is nothing that a program or a second model could judge by. So people first have to read together and argue, until a guide comes out of it. Or it turns out that each host needs a guide of their own.",
-    "runs": [],
+    "runs": ["nobody-has-said-what", "nobody-has-said-what", "nobody-has-said-what"],
     "sources": [
       {
         "source": "openai-evaluation",

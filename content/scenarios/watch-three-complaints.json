@@ -21,7 +21,7 @@
   "key": {
     "answer": "fourteen-hundred",
     "why": "14 of 200 is 7 in a hundred, and 7 in a hundred of 20,000 is 1,400. It may be 900 or 2,200, for 200 isn’t many, but it isn’t three. Who complains to a shoe shop? They bought the wrong size, or they went to another shop. Complaints tell you that something is wrong. How much is wrong you only find out by looking.",
-    "runs": [],
+    "runs": ["fourteen-hundred", "fourteen-hundred", "fourteen-hundred"],
     "sources": [
       {
         "source": "nist-generative-ai-profile",

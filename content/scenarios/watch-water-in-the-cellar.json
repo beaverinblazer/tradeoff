@@ -21,7 +21,7 @@
   "key": {
     "answer": "say-the-number",
     "why": "What was missing wasn’t a model but a sentence: “Please call this number.” It costs nothing, needs no model, and the clerk can take more calls than come in. Every provider is down now and then, whatever it promises. A second one would help too, if somebody keeps testing it, for €2,000 a month. If 400 people an hour wrote, the clerk would no longer be enough.",
-    "runs": [],
+    "runs": ["say-the-number", "say-the-number", "say-the-number"],
     "sources": [
       {
         "source": "nist-generative-ai-profile",

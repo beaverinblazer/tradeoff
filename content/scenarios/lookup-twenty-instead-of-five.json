@@ -21,7 +21,7 @@
   "key": {
     "answer": "found-more-used-less",
     "why": "With five pieces, 74 of 80 were used well, which is more than nine in ten. With twenty it’s 71 of 95, or three in four. So the search does find more, but the right piece now stands somewhere among nineteen others, and gets overlooked. Fifty would make that worse. It may help to fetch twenty, sort them once more, and hand on the best five.",
-    "runs": [],
+    "runs": ["found-more-used-less", "found-more-used-less", "found-more-used-less"],
     "sources": [
       {
         "source": "lost-in-the-middle",

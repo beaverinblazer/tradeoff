@@ -21,7 +21,7 @@
   "key": {
     "answer": "fourteen-thousand",
     "why": "For the first question it reads 100 words. For the second it reads the first question, the first answer and the new question: 400. Each time it’s 300 more, and for the tenth 2,800. Together that is 14,500, which is 145 times as much as for one question. 3,000 is what the whole conversation is long. Many providers charge less for what they have just read, but it is read all the same. So long conversations are shortened, or summed up on the way.",
-    "runs": [],
+    "runs": ["fourteen-thousand", "fourteen-thousand", "fourteen-thousand"],
     "sources": [
       {
         "source": "anthropic-glossary",

@@ -29,7 +29,7 @@
     "why": "94 in 100 is a good number about the wrong thing. Most letters are fine, and whoever says “fine” to nearly all of them is nearly always right. The question is what happens with the bad ones, and the 40 letters answer it: 11 noticed, against 37. A family without its benefit waits for months. 80 hours four times a year are two people for a week each quarter. And a program could check the law if the facts came as numbers. Here they stand in the middle of a letter about a divorce.",
     "cost": "320 hours a year, and even the clerks overlook three in forty.",
     "whatFlips": "If the second model, with a better guide, noticed 36 of the 40, the clerks would only have to read a sample.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "openai-evaluation",

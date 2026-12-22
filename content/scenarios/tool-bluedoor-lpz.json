@@ -16,7 +16,7 @@
     "why": "The list has outgrown its two keepers: every rule breaks another. The language model is the best of the three, and at 3 million a day a tenth of a cent is €3,000, or some €90,000 a month. That is a lot for three labels in a hundred. The shops have given 5 million right answers for nothing, and they go on doing so. The two people get a new job, not a smaller one: fresh examples, new training, and a look at what has got worse.",
     "cost": "Three labels in a hundred that the language model would have got right, and the two people, for good.",
     "whatFlips": "With 30,000 payments a day, the language model would cost €30 a day, and nobody would have to look after a training.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "google-rules-of-ml",

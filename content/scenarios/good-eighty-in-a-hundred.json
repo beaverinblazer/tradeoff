@@ -30,7 +30,7 @@
     "why": "80 in 100 sounds poor, until you ask what a person would get: 81. Nobody can be nearer to the three than they are to one another. They would need 27 hours each for 2,000 descriptions, and there are ten until evening. Fewer descriptions wouldn’t show a difference of two in a hundred. And no program can tick off if it is clear who is speaking. What the three should do with their Friday is mark a hundred, and see if the 80 is still an 80.",
     "cost": "The three have to compare themselves with it again and again, and what the guide doesn’t say, it doesn’t see.",
     "whatFlips": "If there were a release once a quarter, the three could read for a week and would find things that aren’t in the guide.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "llm-as-a-judge",

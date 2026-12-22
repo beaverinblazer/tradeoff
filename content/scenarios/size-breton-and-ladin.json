@@ -29,7 +29,7 @@
     "why": "The large one for everybody would cost about €6,700 a day, and there are €1,000. The small one for everybody costs €400, and each day 60,000 posts come out as nonsense, always for the same clubs. But the language says beforehand where it will go wrong. So 94 in 100 go to the small one, for €376, and 120,000 posts to the large one, for €400. That is within the €1,000, and Breton is as good as French.",
     "cost": "Two models to test after each change, and a list of languages to keep up.",
     "whatFlips": "If the small one failed in any language now and then, and nothing showed where, the list would be of no use.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "frugal-gpt",

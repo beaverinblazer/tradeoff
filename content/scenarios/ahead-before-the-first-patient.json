@@ -21,7 +21,7 @@
   "key": {
     "answer": "those-with-news",
     "why": "For 97 in 100, nothing has changed since the evening, and somebody has read those. If all were written when the door opens, nobody would have looked at them, and each time the doctor would wait for twenty seconds. For the other three, the new result may be the reason why they are here. So write these again before eight. What has to be known is only which ones they are.",
-    "runs": [],
+    "runs": ["those-with-news", "those-with-news", "those-with-news"],
     "sources": [
       {
         "source": "google-static-dynamic-inference",

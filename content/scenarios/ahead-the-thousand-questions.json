@@ -21,7 +21,7 @@
   "key": {
     "answer": "still-needed",
     "why": "3,600 questions a day aren’t on the list, and people will always find new ones. The next 1,000 are asked less often than the first, so they help less. But the 5,400 are worth having: they come at once, cost nothing during the day, and somebody has read them. So both: first look at the list, and if there is nothing, ask the model.",
-    "runs": [],
+    "runs": ["still-needed", "still-needed", "still-needed"],
     "sources": [
       {
         "source": "google-static-dynamic-inference",

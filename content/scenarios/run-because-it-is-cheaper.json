@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“Cheaper” was worked out for machines that are full, with a model that is good enough. Both have to be true, and both can be looked up: the calls of last month hour by hour, and the tests.",
-    "runs": [],
+    "runs": [
+      ["hour-by-hour", "passed-the-tests"],
+      ["hour-by-hour", "passed-the-tests"],
+      ["hour-by-hour", "passed-the-tests"]
+    ],
     "sources": [
       {
         "source": "on-premise-llm-cost",

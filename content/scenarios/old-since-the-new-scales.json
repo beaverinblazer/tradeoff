@@ -21,7 +21,7 @@
   "key": {
     "answer": "look-at-the-weights",
     "why": "A model that grows old gets worse little by little, and for all depots. This came in one night, and at three. Something about what it is fed must have changed, and there are new scales. Perhaps they weigh in pounds, or with the pallet. If it were trained now with these numbers, it would learn the mistake as well.",
-    "runs": [],
+    "runs": ["look-at-the-weights", "look-at-the-weights", "look-at-the-weights"],
     "sources": [
       {
         "source": "google-ml-monitoring",

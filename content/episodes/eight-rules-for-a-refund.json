@@ -43,7 +43,7 @@
       "answer": "ordinary-code",
       "reason": "rules-are-written",
       "why": "Eight rules, and in each one a number. How late the dinner was and what it cost, our system knows already. A few lines of code work out the rest, today and tomorrow in the same way, and can say which rule it was. 96 of 100 sounds good, until one remembers that the table manages 100. A small model would learn the rules from the examples, together with every slip of the two, and learn them again when rule five changes. People do describe their trouble in a thousand ways, and there a language model may help. But that is the letter, and not the sum. The two people are glad. They would rather talk to customers.",
-      "runs": []
+      "runs": ["ordinary-code", "ordinary-code", "ordinary-code"]
     }
   },
   "ladder": {

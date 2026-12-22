@@ -29,7 +29,7 @@
     "why": "Nine dangerous ones in 500 is about one a day. The program finds what contradicts its list. Seven times out of nine nothing contradicted it, because the sentence that mattered wasn’t there. A longer list doesn’t change that. The pharmacist sees it, and 60 times three minutes are three hours out of four. So it can be done, and done with care. The two hours are the price. Until then the app can say: “Please wait with it, somebody is looking.” The program stays in front, and spares the pharmacist the plain cases.",
     "cost": "Two hours of waiting, and three hours a day of somebody who knows.",
     "whatFlips": "With 200 questions a day it would be ten hours of reading, and then either more pharmacists or fewer kinds of answers would be needed.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "microsoft-overreliance",

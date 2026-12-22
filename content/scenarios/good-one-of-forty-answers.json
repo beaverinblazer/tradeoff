@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-more",
     "why": "Until now the program could check only the outside: a link and a length. Whether the answer was any good, it couldn’t tell. Now there is one right answer out of forty for each question, and it has been noted down. To compare two numbers is just what a program is good at. 2,000 cases take a second, before each release and after each small change. People are still needed to look at the forty answers, and at new questions that none of them fits.",
-    "runs": [],
+    "runs": ["much-more", "much-more", "much-more"],
     "sources": [
       {
         "source": "anthropic-agent-evals",

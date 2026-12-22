@@ -33,7 +33,7 @@
   "key": {
     "answer": "old-by-tomorrow",
     "why": "The snow is only in the second case, and the journey only in the first. The old mails and messages may well have taught both of them a nice tone. But three doses or none, free or not: that is true for some hours. It stands in a list somewhere, and has to be read there at the moment of asking. Whatever a model has learned was true when it learned it.",
-    "runs": [],
+    "runs": ["old-by-tomorrow", "old-by-tomorrow", "old-by-tomorrow"],
     "sources": [
       {
         "source": "fine-tuning-new-knowledge",

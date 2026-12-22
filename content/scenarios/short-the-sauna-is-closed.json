@@ -30,7 +30,7 @@
     "why": "The whole book costs €300 a month more. Six wrong answers fewer in a hundred are 2,400 visits to the desk, or €2,400. A search is for what is too large to send along, and 34 pages aren’t. With ten pages the search would do better, but a third of the book could still miss the exception, and it saves little. Learning a book by training is slow, and mixes what it says with what the model makes up.",
     "cost": "€300 a month, and with every question the page about the sauna is read, even if it’s about the bus.",
     "whatFlips": "If the book had 3,000 pages, sending all of it along would cost more than the desk.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "anthropic-contextual-retrieval",

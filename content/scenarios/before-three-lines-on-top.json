@@ -30,7 +30,7 @@
     "why": "There are 3,000 wrong ones a month. The second model would find 1,800 of them, and save people 1,800 minutes, which is 30 hours. For that, everybody waits two seconds, 300,000 times: 167 hours. A mistake is cheap here for one reason: the link stands beside each line, and people follow it. That was watched and not only hoped. So show the lines at once, with a note about who wrote them.",
     "cost": "3,000 wrong lines a month, and a minute for each.",
     "whatFlips": "If people copied the lines into contracts without opening the document, a wrong one would cost much more than a minute.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "microsoft-overreliance",

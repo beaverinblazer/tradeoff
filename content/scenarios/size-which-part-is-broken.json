@@ -23,7 +23,7 @@
         "whatFlips": "If there were only time for one attempt, it would have to be the one whose failure means something."
       }
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "contested": {
       "why": "Vendors themselves advise both ways. Those who begin at the top want a clear yes or no first. Those who begin small say that a yes at six times the price is no yes. How firm the 2 cents are, nobody has asked."
     },

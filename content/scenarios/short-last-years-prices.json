@@ -15,7 +15,7 @@
     "why": "There are two troubles in one. How it talks came from the training, and that is good. What a rake costs is a fact, and it changes every week. Training on Sunday teaches it slowly, and forgets the old price even more slowly: one in nine is wrong on Monday morning. The prices are in the shop’s database. Look up what is asked about, and send it along. The way of talking can come from twenty chats when this model ends, so nothing holds the shop to it.",
     "cost": "A look into the database for each question, and a rake that nobody finds if it is called something else there.",
     "whatFlips": "If the prices were right and customers complained about the tone, looking things up would be no help.",
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "fine-tuning-new-knowledge",

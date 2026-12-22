@@ -26,7 +26,7 @@
   "key": {
     "answer": "what-people-think",
     "why": "The second model has done what it can do: judged thousands of free texts by one guide. But it likes long answers, as many such judges do. So every version that wrote a little more won, and after six months there were fourteen lines. Nobody had asked a reader. Whoever lets a model judge has to compare it with people now and then, and count the simple things too, such as the length.",
-    "runs": [],
+    "runs": ["what-people-think", "what-people-think", "what-people-think"],
     "sources": [
       {
         "source": "llm-as-a-judge",

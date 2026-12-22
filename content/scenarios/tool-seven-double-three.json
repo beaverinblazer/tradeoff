@@ -29,7 +29,7 @@
     "why": "2 in 100 of 200,000 are 4,000 numbers a month. The simple program misses 400 of them, which costs €1,200. The model would miss 40, which costs €120. So it saves €1,080 a month, for €1,900. It is clearly the better reader, and that isn’t worth its price here. Nobody can train a small model either, as long as there are no examples. The 400 are worth keeping, though: they show the next trick, and a rule for number words catches many of them.",
     "cost": "400 numbers a month slip through, and some guests book without the site.",
     "whatFlips": "If each one that slips through cost €10, the model would save €3,600 a month for €1,900.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "google-rules-of-ml",

@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "“AI” in the question is an answer before anybody has looked at the job. What makes a roster right decides if code can do it, and who sees a mistake decides if anything less exact would do.",
-    "runs": [],
+    "runs": [
+      ["rules-of-a-roster", "who-sees-a-mistake"],
+      ["who-sees-a-mistake", "rules-of-a-roster"],
+      ["who-sees-a-mistake", "rules-of-a-roster"]
+    ],
     "sources": [
       {
         "source": "google-rules-of-ml",

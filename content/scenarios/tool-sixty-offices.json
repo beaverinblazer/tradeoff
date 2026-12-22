@@ -25,7 +25,7 @@
     "why": "At 9 in 100, some 810 letters a day come back to the post room. It manages 600, so each evening 210 more are lying there, and after a month 4,000. At 5 in 100 it is 450, and the evening ends with an empty table. Two more people could send on the rest, but they would cost more than the €165 a day that are saved. Everything else speaks for the small program: many examples, one narrow job, great numbers. That is why it was right to test it.",
     "cost": "€180 a day, and now and then the same letter goes two ways.",
     "whatFlips": "If the program got down to 6 in 100, 540 letters would come back, the post room would manage, and €165 a day would be saved.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "anthropic-ticket-routing",

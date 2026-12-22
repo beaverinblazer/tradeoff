@@ -26,7 +26,7 @@
   "key": {
     "answer": "no-longer-than-needed",
     "why": "Easy questions are cheap, most people are served quickly, and a hard question does reach the large model. But it gets there late: it has to fail first. Two seconds for the first try, two for the check, nine for the second try. With the large one alone it would be nine. Those who ask the hardest questions wait the longest. It helps if something shows beforehand which ones they are, so that these begin at the right place.",
-    "runs": [],
+    "runs": ["no-longer-than-needed", "no-longer-than-needed", "no-longer-than-needed"],
     "sources": [
       {
         "source": "anthropic-cost-and-intelligence",
