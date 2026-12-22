@@ -3,24 +3,24 @@
   "card": "note",
   "note": "which-price-does-the-order-meet",
   "domain": "payments",
-  "text": "A program checks each payment against a table of stolen cards. It works by the rule that is right for prices: what counts is what the table said at the time of the payment. At 10:00 a woman reports that her card was stolen. At 10:05 a payment comes in that a shop had made with this card at 9:58, without a connection.",
+  "text": "A program checks each payment against a table of stolen cards. The table keeps for each card from when on it counts as stolen. At 10:00 a woman reports that hers is gone. At 10:05 a payment with this card comes in, which a shop had made at 9:58 without a connection. The programmer remembers how it was with prices, and asks which time to look up.",
   "choices": [
     {
-      "id": "lets-it-through",
-      "text": "The payment goes through, for at 9:58 the card wasn’t on the list"
+      "id": "newest-knowledge",
+      "text": "The present: whatever is in the table by now counts"
     },
     {
-      "id": "stops-it",
-      "text": "The payment is stopped, for the card is on the list by now"
+      "id": "time-of-payment",
+      "text": "9:58: what was in the table when the card was used counts"
     },
     {
-      "id": "asks-both",
-      "text": "The payment waits, for the two times contradict each other"
+      "id": "time-of-last-check",
+      "text": "9:58 first, and the present only for large sums"
     }
   ],
   "key": {
-    "answer": "lets-it-through",
-    "why": "By the rule for prices, that is right. Here it is a pity, for perhaps the goods are still in the shop. Nobody wants to know what we knew at 9:58. We want to know if the card is stolen, and now we know it. With a price, what counted then is what was agreed. With a suspicion, the newest knowledge counts. So “then or now” isn’t a question for the tool, but one for each table.",
+    "answer": "newest-knowledge",
+    "why": "With a price, what was valid then is what was agreed. With a suspicion, the newest knowledge counts. The card may well have been stolen at 9:50, and nobody knew it yet. If the program asks for 9:58, it lets the payment through, although everybody knows better by now, and perhaps the goods are still in the shop. So “then or now” isn’t a question for the tool, but one for each table.",
     "runs": [],
     "sources": [
       {

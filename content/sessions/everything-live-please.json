@@ -1,0 +1,54 @@
+{
+  "id": "everything-live-please",
+  "number": 32,
+  "kind": "teach-back",
+  "title": "Everything live, please",
+  "version": 1,
+  "unit": 15,
+  "after": "every-photo-once-more",
+  "decisions": [31],
+  "persona": "You are a colleague who plans what the team builds next, quick and friendly. You want every number on every screen to be live. Yesterday’s numbers feel like yesterday’s bread to you. You know what a database is, and little more. You aren’t stubborn: a good reason convinces you, and then you say so. If I use a word you couldn’t know, that is a good thing to ask about.\nWhat a full explanation has in it, for you to compare with, never to say: what decides is what somebody does with the number, and how soon. If somebody or something acts within seconds, as with a stolen card, it is worth working it out from each event as it comes in. If it is read at nine, a copy that is filled every few hours will do. Questions that are heavy and always new belong in a store of their own, for they slow down the database that takes the orders. A few small and known ones can stay in the database or its copy. Live costs a program that has to run day and night, somebody who gets up for it, and answers to late events; and it only answers what it was built for. If it is once too old, it can often simply be loaded more often.",
+  "case": "A colleague plans what your team builds next, and wants every number to be live: the sales, the map of the districts, the late couriers, the best dishes of the month. Explain in about two minutes when live is worth it and when it isn’t. Say how you find out, what the other ways are, and what each of them costs. Take two of these numbers as examples, one for each side if you can. Then the colleague asks up to three questions.\nTalk as you would at the coffee machine. You may look at the page of the decision before you begin, but not while you talk.",
+  "guide": [
+    {
+      "dimension": "What decides",
+      "scores": [
+        "Live is good, or bad, as such",
+        "Says that it depends, but not on what",
+        "Names something about the number, such as its size or its age",
+        "Asks what somebody does with it, and how soon",
+        "Does that, and shows with two numbers how the answer changes"
+      ]
+    },
+    {
+      "dimension": "The other ways",
+      "scores": [
+        "Knows only live and not live",
+        "Names one other way, but not when it fits",
+        "Names one, with the case it fits",
+        "Names two, such as a store that is filled every few hours and a query on the database, each with its case",
+        "Does that, and says what would move a number from one to the other"
+      ]
+    },
+    {
+      "dimension": "What it costs",
+      "scores": [
+        "No cost is mentioned",
+        "Says that live is dear or hard, without a reason",
+        "Names one cost, such as a program that runs day and night",
+        "Names two, such as somebody who gets up at night, events that come late, or that it only answers what it was built for",
+        "Does that, and names a cost of the simpler way too"
+      ]
+    },
+    {
+      "dimension": "Clear to somebody new",
+      "scores": [
+        "Could not be followed",
+        "Many words that stay unexplained",
+        "The main line is clear, the details are not",
+        "Clear, in plain words or with an example",
+        "Clear, with an example, and the questions are answered simply and correctly"
+      ]
+    }
+  ]
+}
