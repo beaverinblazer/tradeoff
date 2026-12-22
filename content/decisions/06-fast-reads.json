@@ -159,6 +159,10 @@
     {
       "decision": 42,
       "why": "A cached copy may be thrown away and fetched again. A second field in the record must be kept right."
+    },
+    {
+      "decision": 31,
+      "why": "That one is about people who dig in the data with ever new questions. This one is about pages that customers open."
     }
   ],
   "keepInMind": [

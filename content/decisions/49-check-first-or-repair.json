@@ -115,6 +115,10 @@
     {
       "decision": 28,
       "why": "There, two copies disagree, and one value has to be found. Here, one rule was broken, and somebody has to make up for it."
+    },
+    {
+      "decision": 62,
+      "why": "There, a number changes because something came in late, and nobody has broken a promise."
     }
   ],
   "keepInMind": [

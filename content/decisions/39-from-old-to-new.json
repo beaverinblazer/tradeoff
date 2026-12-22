@@ -118,6 +118,10 @@
     {
       "decision": 51,
       "why": "That one changes a single table inside a system that stays. This one replaces the system."
+    },
+    {
+      "decision": 32,
+      "why": "There, both stores stay for good. Here they are only in step until the move is done."
     }
   ],
   "keepInMind": [

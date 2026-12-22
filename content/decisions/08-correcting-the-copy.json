@@ -115,6 +115,10 @@
     {
       "decision": 7,
       "why": "That one asks where the copy lies. In a browser no delete of ours reaches it, so the place already rules out some of these ways."
+    },
+    {
+      "decision": 32,
+      "why": "A copy in a cache may be thrown away. That one is about a second store that is meant to stay, and must not drift away from the first."
     }
   ],
   "keepInMind": [

@@ -3,7 +3,7 @@
   "card": "ask",
   "decision": 32,
   "domain": "assistant",
-  "text": "“Our assistant sometimes answers from documents that have long been changed,” says a team. “Its index gets out of step with the database. We’ll write to both more carefully from now on.” That is all you are told.",
+  "text": "“Our assistant sometimes answers from what a document said months ago,” says a team. “An hour behind would be fine. But its index gets out of step with the database. We’ll write to both more carefully from now on.” That is all you are told.",
   "questions": [
     {
       "id": "how-long-anew",
@@ -18,10 +18,10 @@
       "why": "If others do, no care in this code will help, for it never hears of it."
     },
     {
-      "id": "how-old-may-it-be",
-      "text": "How old may an answer be?",
-      "worth": 2,
-      "why": "Necessary to choose. But first one has to know where the mistakes come from."
+      "id": "how-often-changed",
+      "text": "How many documents are changed on a normal day?",
+      "worth": 1,
+      "why": "Good to know for the load. But fifty or fifty thousand, the index gets out of step in the same way."
     },
     {
       "id": "how-many-differ",

@@ -7,8 +7,8 @@
   "option": "A",
   "newFact": "The site has bought another one, with four times as many views as its own, old ones and new ones. And the program has been changed: it keeps yesterday’s sums, and only adds the views of the past day.",
   "key": {
-    "answer": "more",
-    "why": "Five times as many views would be 25 hours for a night of seven. But the program doesn’t read them any more. The views of one day are about a thousandth of all those years: some seconds, and for both sites together a minute or two. So one computer now has more room than before, and not less. Once, for the first sums, everything has to be read. That takes a little more than a day, and then it is over.",
+    "answer": "much-more",
+    "why": "Five times as many views would be 25 hours for a night of seven. But the program doesn’t read them any more. The views of one day are about a thousandth of all those years: some seconds, and for both sites together a minute or two. So one computer that was nearly full now has nearly the whole night left. Once, for the first sums, everything has to be read. That takes a little more than a day, and then it is over.",
     "runs": [],
     "sources": [
       {
