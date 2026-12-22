@@ -3,30 +3,30 @@
   "card": "fork",
   "decision": 20,
   "domain": "payments",
-  "text": "A payment company divides its data over 16 machines. 24,000 times a second, one of its 30,000 shops opens a page that puts together its payments, refunds and fees. A machine can work on 5,000 such pages a second, and that is as many as it can do, whether it does all of a page or only a part. The team has tried two ways. Divided by the number of the payment, all machines are equally busy, to within one per cent. Divided by shop, the busiest has half as much again to do as the average.",
+  "text": "A payment company will divide its data over many machines. Each second, 24,000 payments are saved, and 3,000 times one of its 30,000 shops opens a page with all its payments, refunds and fees. A machine can do 5,000 pieces of work a second: each payment saved is one, and so is each page it has to help with. It costs €1,500 a month. Divided by shop, the busiest machine has half as much again to do as the average, although shops are moved about for €1,000 a month. Divided by the number of the payment, all are equally busy, and nothing is ever moved.",
   "reasons": [
     {
-      "id": "one-machine-a-page",
-      "text": "A page that asks about one shop then needs one machine, and not all sixteen"
+      "id": "fewer-machines",
+      "text": "A page is then work for one machine and not for all, so fewer machines are needed"
     },
     {
       "id": "use-every-machine",
       "text": "Only if all machines are equally busy can they be used to the full"
     },
     {
-      "id": "numbers-in-a-row",
-      "text": "Shops have numbers in a row, so each one is quickly found"
+      "id": "nothing-to-move",
+      "text": "To move shops about costs money every month, and an even split costs none"
     }
   ],
   "key": {
     "answer": "A",
-    "reason": "one-machine-a-page",
-    "why": "The even way is even because all sixteen work on every page. So each has 24,000 pages a second to do, and it can do 5,000. By shop, a page needs one machine. That makes 1,500 pages on average, and 2,250 on the busiest. That is uneven, and less than half of what it can take. Equal is worth nothing if everybody does everything.",
-    "cost": "Some machines are fuller than others, and a question about all shops has to ask all sixteen.",
-    "whatFlips": "If one shop alone brought 6,000 pages a second, it would be too much for any machine and would have to be divided further.",
+    "reason": "fewer-machines",
+    "why": "By number, every page needs every machine. So each has 3,000 pages to work on, however many machines there are, and room for only 2,000 payments. That makes twelve. By shop, a page is work for one machine. Together that is 27,000 pieces of work, and even with half as much again on the busiest, nine are enough. Three fewer save €4,500 a month, and moving shops about costs €1,000. Equal is worth little if everybody does everything.",
+    "cost": "€1,000 a month for moving shops about, and a question about all shops has to ask every machine.",
+    "whatFlips": "With only 500 pages a second, six machines would do for the even split, and by shop it would take eight. Then the number of the payment would win.",
     "decidedBy": [
-      "a page that puts together its payments, refunds and fees",
-      "A machine can work on 5,000 such pages a second"
+      "3,000 times one of its 30,000 shops opens a page",
+      "the busiest machine has half as much again to do as the average"
     ],
     "runs": ["A", "A", "A"],
     "sources": [
