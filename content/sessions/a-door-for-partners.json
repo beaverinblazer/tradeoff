@@ -1,0 +1,59 @@
+{
+  "id": "a-door-for-partners",
+  "number": 15,
+  "kind": "boss-fight",
+  "title": "A door for partners",
+  "version": 1,
+  "unit": 6,
+  "after": "a-library-for-thumbnails",
+  "decisions": [92, 44, 47],
+  "persona": "You are a confident senior engineer in a food delivery company, and you have worked on this design for five weeks. You are friendly and quick, and proud of how easy it is for partners. You like to say “one door, one lock, and it’s a good lock”.",
+  "case": "We are opening a door for partners: makers of tills, of route planners, of programs for bookkeeping. If a restaurant agrees, a partner’s program may read its orders, with the customer’s name, address and phone number. We begin with 40 partners in six weeks, and next year there will be 300.\nThis is how it goes: a partner’s program calls us with our partner key and says for which restaurant it comes. It gets a signed token with the partner and the restaurant in it. With each request it shows the token at the gateway, which checks the signature and lets it through to the order service.\nFacts, if I ask:\n- The token is good for 30 days. “Their programs are old, and nobody wants to sign in every hour.” If I ask how one is ended earlier: “It ends by itself.” If I ask what happens when a restaurant throws a partner out: “The partner disappears from its page at once. The token goes on until its last day.”\n- A program asks for an order by its number, and the numbers go up one by one. If I ask who checks that the order is from the restaurant in the token: “The gateway has let them in, so we know them. The order service gives what the gateway asks for.”\n- All partners have the same key. “So there is only one to look after.” It is in the guide for partners. If I ask how we replace it: “We write to all of them. I’d say three weeks.” If I ask how we know which partner is calling: “They say so when they ask for the token.”\n- In the test with three partners everything worked, 200 requests a second, each answered in 30 milliseconds.\n- The signature is a good one, and the gateway has never been down.",
+  "hiddenFlaws": [
+    "The token is good for 30 days, and nobody can take it back. A restaurant throws a partner out, or a token is stolen, and for up to a month it still opens the orders with names and addresses. Give out short ones that are renewed, and renew only while the restaurant agrees.",
+    "Only the gateway checks anything, and it checks the signature. Nobody asks if this order belongs to the restaurant in the token, so a partner can count through the numbers and read the orders of all restaurants. The order service has the order in its hands, and has to compare.",
+    "All partners share one key, so whoever has it can say they are any partner, for any restaurant. If one of 40 loses it, all have to change, and that takes three weeks. Each partner needs a key of its own, with somebody who looks after it and a way to replace it in minutes."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right before the first partner comes"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Is it secure?”",
+        "Asks for one number or one case",
+        "Asks what happens on the day something is lost or somebody is thrown out",
+        "Asks that, follows one request to its end, and uses the answers in the next question"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against a kind of token or key as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one part what fits old programs and what doesn’t, and why",
+        "Says what is good in the design, what doesn’t fit, what the change costs and what would turn it round"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

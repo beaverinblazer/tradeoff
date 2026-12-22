@@ -290,6 +290,14 @@
       "end": "order-service",
       "kind": "waits",
       "from": 1,
+      "until": 3
+    },
+    {
+      "id": "to-orders-too",
+      "start": "gateway",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 5,
       "until": 5
     },
     {

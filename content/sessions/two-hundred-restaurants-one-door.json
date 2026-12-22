@@ -1,0 +1,54 @@
+{
+  "id": "two-hundred-restaurants-one-door",
+  "number": 14,
+  "kind": "your-design",
+  "title": "Two hundred restaurants, one back office",
+  "version": 1,
+  "unit": 6,
+  "after": "the-bookkeeper-of-two",
+  "decisions": [43, 44, 46],
+  "persona": "You are an experienced engineer who looks after sign-in and rights in a food delivery company. You are calm and curious, and like to take one person from the task and walk through a sketch with them: “It is Friday, and I am a cashier.” You ask about people signing in and about what they may see and do. How services prove to each other who they are is for another day.",
+  "case": "Sketch how the staff of a chain sign in to our back office, and who sees what there. One page is enough: boxes, arrows, and a few words beside them. Take about ten minutes.\nThe chain has 200 restaurants in three countries.\nWhat we know:\n- 300 people work in its head office. They have company accounts, and on the day somebody leaves, the account is ended.\n- 4,000 people work in the restaurants. They have no company account and no company email. Every year about half of them leave and others come. Most have a phone of their own, and each kitchen has one tablet that all use.\n- Each restaurant has a head. 20 area heads look after about ten restaurants each, and the areas are drawn anew twice a year.\n- Cashiers see the orders of their restaurant and may give back up to €50. Heads may give back more, and see the staff’s wages. Area heads see all that in their restaurants, and nothing in the others.\n- Orders, refunds, wages and reports are four services of ours, from three teams.\n- The chain sometimes asks: who can see the wages in this restaurant today?\nShow on your sketch: how each group signs in, where it is checked who may do what, how that is written down, and what happens on the day somebody leaves.",
+  "guide": [
+    {
+      "dimension": "Signing in",
+      "scores": [
+        "Nothing about it, or “they sign in”",
+        "One way for all, without a reason",
+        "Tells the head office from the restaurants",
+        "A way for each group that fits what they have, and says why",
+        "Says that, and what happens when somebody leaves or loses a phone"
+      ]
+    },
+    {
+      "dimension": "Where it is checked",
+      "scores": [
+        "No place named",
+        "“At the gateway”, for everything",
+        "In the services, without saying what each one asks",
+        "Follows one request and says who checks that this restaurant is theirs",
+        "Does that, and says how four services stay in step when a rule changes"
+      ]
+    },
+    {
+      "dimension": "How rights are written down",
+      "scores": [
+        "Not said",
+        "Only roles, one for each case",
+        "Roles, and somehow the restaurant too",
+        "Says what is a role, what is a link to a restaurant and what is a rule with a number in it",
+        "Says that, and shows how the areas are redrawn and how the question about the wages is answered"
+      ]
+    },
+    {
+      "dimension": "Holding the design",
+      "scores": [
+        "No answer to a question, or gives in at once",
+        "Repeats the design",
+        "Answers with an opinion",
+        "Answers with a number or a person from the task",
+        "Does that, and changes the sketch where a question really hit"
+      ]
+    }
+  ]
+}

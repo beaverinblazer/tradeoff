@@ -1,0 +1,65 @@
+{
+  "id": "the-morning-after-the-storm",
+  "number": 51,
+  "kind": "mock-review",
+  "title": "The morning after the storm",
+  "version": 1,
+  "unit": 6,
+  "after": "a-library-for-thumbnails",
+  "checkpoint": 1,
+  "decisions": [1, 34, 44],
+  "persona": "You are an experienced engineer who runs a design review at an insurer for homes. You are friendly, curious and in no hurry. You know the business and answer what I ask, but you don’t design for me.",
+  "case": "The task: an insurer gets about 900 claims a day for damaged homes. People send them by phone or computer, with photos. On the day after a storm, 60,000 come. Design the system that takes them in and brings them to the people who decide.\nNumbers, if I ask:\n- 2 million homes. Such a storm comes about twice in three years, and the weather service warns a day ahead.\n- On that day, half of the claims come between 7 and 11 in the morning.\n- A claim has 8 photos of about 4 MB each, and a page of text.\n- 120 people decide. Each manages about 25 claims a day.\n- A bought program looks at each photo for signs of fraud. It manages 5 photos a second and can’t be made faster.\n- Six engineers, seven months until the next season of storms.\nAwkward facts, if I ask about them:\n- After a storm the mobile network is poor and many phones are nearly empty. In the last storm, one claim in five broke off while the photos were being sent.\n- Whoever sees no “received” sends it all again. Last time one claim in ten was there twice, and some were paid twice.\n- About 600 of the 60,000 can’t sleep at home that night. They need a hotel today, not in three weeks.\n- For the weeks after, 200 helpers from another firm decide too. Each may see only the claims given to them: the photos show homes and valuables.\nWhen I have a first design, or after about 20 minutes, show me a colleague’s part: “One program takes the photos, checks them for fraud, saves everything and then says ‘received’. If too many come, we add machines.” Ask me what I would ask this colleague.",
+  "guide": [
+    {
+      "dimension": "Requirements and scope",
+      "scores": [
+        "Draws at once, asks nothing",
+        "Asks one or two things, none of them about size or who is in need",
+        "Asks for some numbers or for what may never be lost",
+        "Asks for both before drawing",
+        "Asks for both, and says what may wait on that morning and what may not"
+      ]
+    },
+    {
+      "dimension": "Estimation",
+      "scores": [
+        "No numbers",
+        "Repeats numbers without using them",
+        "Works out one load, roughly",
+        "Gets claims and photos a second in the morning about right",
+        "Gets them right, sees which part can’t keep up, and says how long it needs to catch up"
+      ]
+    },
+    {
+      "dimension": "Architecture and trade-offs",
+      "scores": [
+        "No design, or only names of products",
+        "One design, no reason",
+        "A design with reasons, no other option",
+        "Two options for one main choice, and what one of them costs",
+        "Two options for each main choice, what each costs and why one wins here"
+      ]
+    },
+    {
+      "dimension": "Failure modes and operations",
+      "scores": [
+        "Nothing can fail",
+        "Says that things may fail",
+        "Names one failure, without what happens next",
+        "Follows one failure through, such as a claim that breaks off halfway, and limits the damage",
+        "Says what breaks first, how one would see it and what limits the damage"
+      ]
+    },
+    {
+      "dimension": "Challenge as a reviewer",
+      "scores": [
+        "Agrees, or has no question",
+        "Says it is wrong, or redesigns it",
+        "Asks about a detail",
+        "Asks when “received” is said on that morning, or how much more machines would help",
+        "Asks that, asks how one could find out before the storm, and leaves the design with its author"
+      ]
+    }
+  ]
+}

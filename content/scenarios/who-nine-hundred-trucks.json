@@ -1,0 +1,24 @@
+{
+  "id": "who-nine-hundred-trucks",
+  "card": "shift",
+  "decision": 46,
+  "domain": "logistics",
+  "text": "A freight company has five jobs, among them the driver, the office and the workshop. Whoever has a job may do the same with every truck and every load. Rights are given by job, and it takes a minute to give them to somebody new. The company has 120 trucks.",
+  "option": "A",
+  "newFact": "It takes over the trucks of a rival. From summer on there are 900, and seven times as many loads. The five jobs stay as they are.",
+  "key": {
+    "answer": "same",
+    "why": "So much more of everything sounds like a new system. But the rule says “every truck”, and it is as short for 900 as for 120. Roles don’t get difficult because there is more to look after. They get difficult through exceptions, when the same job may do something here and not there. Ask again when the first role is called “driver, but only for the north”.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-attribute-access",
+        "for": "Roles can multiply until many of them have only a few members; rules about facts can use the time and the place"
+      },
+      {
+        "source": "owasp-authorization",
+        "for": "Prefers rules about facts or links to roles for applications, since roles are simple at first and multiply as a product grows"
+      }
+    ]
+  }
+}
