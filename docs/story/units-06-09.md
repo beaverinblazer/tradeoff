@@ -141,8 +141,8 @@ Since Monday the search answers slowly. Most of the requests come from thousands
 A partner's program has asked for a report over a whole year, eighty times in one minute. Nobody has broken a rule. The database is at its limit, and lunch is getting slow for everyone.
 
 - **Ladder:** 26, steps 3–4
-- **Exercise (flaw):** Tap the part where one more limit would have helped. *Answer:* the report service, the only one that knows what a report costs.
-- **Diagram:** adds the partner and the report service. Every part now shows its limit: the edge has one for each address, the gateway 100 calls a minute for each partner, the services have none.
+- **Exercise (flaw):** Tap the service in which one more limit would have helped. *Answer:* the report service, the only one that knows what a report costs.
+- **Diagram:** adds the partner and the report service. Two parts show their limit: the edge has one for each address, the gateway 100 calls a minute for each partner.
 - **Notes:** N41
 
 ### 7.7 Eight seconds at noon
@@ -150,7 +150,7 @@ A partner's program has asked for a report over a whole year, eighty times in on
 It is 12:00, and every machine we have is running. The page that picks dishes for each person takes eight seconds, and people leave after four. In last month's trial 31 people in 100 ordered when they saw their own picks, 31 when they saw the city's best sellers, and 24 when they saw an empty space.
 
 - **Ladder:** 27, steps 1–4
-- **Exercise (fork):** What do we do for the next hour: let people wait in line, show everyone the best sellers, or turn half of them away? *Answer:* show the best sellers. *Reason:* it costs almost nothing to make, and people order as much.
+- **Exercise (fork):** What do we do for the next hour: let people wait in line, show everyone the best sellers, or pick for half of them and show the others none? *Answer:* show the best sellers. *Reason:* it costs almost nothing to make, and people order as much.
 - **Diagram:** adds the service that picks dishes.
 - **Notes:** none
 
