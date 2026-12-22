@@ -14,7 +14,7 @@ import {
   recordEpisode,
   sessionsOnce,
 } from '../schedule/history.ts';
-import { type PlannedCard, planDay } from '../schedule/plan.ts';
+import { type Asked, type Plan, type PlannedCard, planDay } from '../schedule/plan.ts';
 import { EPISODE_SECONDS, SECONDS } from '../schedule/rules.ts';
 import type { PutOff } from '../schedule/sessions.ts';
 
@@ -50,7 +50,13 @@ export interface Day {
   waitsForTest: boolean;
   /** Every episode is done. */
   isCourseDone: boolean;
+  /** The day is done, and what is left or done since then was asked for on top. */
+  isOnTop: boolean;
+  /** Once nothing is left: what the learner may go on with, and how long it takes. */
+  more: More | undefined;
 }
+
+export type More = Exclude<Step, { card: PlannedCard }> & { seconds: number };
 
 const secondsOf = (cards: readonly Pick<Answer, 'card'>[]) =>
   cards.reduce((sum, { card }) => sum + SECONDS[card], 0);
@@ -62,16 +68,23 @@ function partOf({ card, part }: Answer): DayPart['id'] | undefined {
   return part === 'new' ? 'new' : 'reviews';
 }
 
-/** `putOff`: the AI sessions the learner has put off. */
+/** What an episode or a session is called. */
+export const titleOf = (one: Exclude<Step, { card: PlannedCard }>): string =>
+  one.part === 'session'
+    ? `AI session: ${one.session.title}`
+    : `${episodeName(one.episode)}: ${one.episode.title}`;
+
+/** `putOff`: the AI sessions the learner has put off. `asked`: the episode asked for on top. */
 export function dayOf(
   content: Content,
   deck: Deck,
   history: History,
   now: Date,
   putOff: PutOff = {},
+  asked?: Asked,
 ): Day {
   const day = localDay(now);
-  const plan = planDay(deck, history, day, putOff);
+  const plan = planDay(deck, history, day, putOff, asked);
   const done = episodesDone(history);
   const episodeOf = (id: string) =>
     found(
@@ -85,12 +98,14 @@ export function dayOf(
     sessionsOnce(history.sessions).flatMap((one) => (one.day === day ? one.session : [])),
   );
   const sessions = content.sessions.filter(({ number }) => numbers.has(number));
-  const session = content.sessions.find(({ number }) => number === plan.session);
+  const sessionOf = (number: number | undefined) =>
+    content.sessions.find((one) => one.number === number);
+  const session = sessionOf(plan.session);
   const episode = plan.episode === undefined ? undefined : episodeOf(plan.episode);
   // What the episode will open is part of the day before it is open.
-  const fresh = episode
-    ? planDay(deck, recordEpisode(history, episode.id, now), day, putOff).fresh
-    : plan.fresh;
+  const openedBy = ({ id }: Episode) =>
+    planDay(deck, recordEpisode(history, id, now), day, putOff).fresh;
+  const fresh = episode ? openedBy(episode) : plan.fresh;
 
   const cards = (id: DayPart['id'], title: string, left: readonly PlannedCard[]): DayPart => {
     const given = answers.filter((answer) => partOf(answer) === id);
@@ -111,15 +126,25 @@ export function dayOf(
     secondsDone: isDone ? seconds : 0,
     secondsLeft: isDone ? 0 : seconds,
   });
+  const secondsOfSession = (one: Session) =>
+    deck.sessions.find(({ number }) => number === one.number)?.seconds ?? 0;
   const sessionPart = (one: Session, isDone: boolean) =>
-    whole(
-      'session',
-      `AI session: ${one.title}`,
-      deck.sessions.find(({ number }) => number === one.number)?.seconds ?? 0,
-      isDone,
-    );
+    whole('session', titleOf({ part: 'session', session: one }), secondsOfSession(one), isDone);
   const episodePart = (one: Episode, isDone: boolean) =>
-    whole('episode', `${episodeName(one)}: ${one.title}`, EPISODE_SECONDS, isDone);
+    whole('episode', titleOf({ part: 'episode', episode: one }), EPISODE_SECONDS, isDone);
+
+  const moreOf = (more: NonNullable<Plan['more']>): More | undefined => {
+    if ('session' in more) {
+      const one = sessionOf(more.session);
+      return one && { part: 'session', session: one, seconds: secondsOfSession(one) };
+    }
+    const one = episodeOf(more.episode);
+    return {
+      part: 'episode',
+      episode: one,
+      seconds: EPISODE_SECONDS + secondsOf(openedBy(one)),
+    };
+  };
 
   const parts = [
     cards('reviews', 'Reviews', plan.reviews),
@@ -151,6 +176,8 @@ export function dayOf(
     defends: plan.defends,
     waitsForTest: plan.finalTest.length > 0,
     isCourseDone: deck.episodes.every(({ id }) => done.has(id)),
+    isOnTop: asked?.day === day,
+    more: plan.more && moreOf(plan.more),
   };
 }
 

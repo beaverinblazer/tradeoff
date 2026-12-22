@@ -12,7 +12,7 @@ import {
   recordEpisode,
   recordSession,
 } from './history.ts';
-import { type PlannedCard, planDay } from './plan.ts';
+import { type Asked, type PlannedCard, planDay } from './plan.ts';
 import type { PutOff } from './sessions.ts';
 
 /** A scenario of a decision, or of a note when the topic is an id. */
@@ -95,6 +95,7 @@ export const manyDecisions = (count: number, scenarios = 9): Deck => {
 export class Learner {
   history: History = emptyHistory();
   putOff: PutOff = {};
+  asked: Asked | undefined;
   private clock = 0;
 
   constructor(
@@ -114,7 +115,7 @@ export class Learner {
   }
 
   get plan() {
-    return planDay(this.deck, this.history, this.day, this.putOff);
+    return planDay(this.deck, this.history, this.day, this.putOff, this.asked);
   }
 
   does(...episodes: string[]) {
@@ -136,6 +137,25 @@ export class Learner {
   /** Answers a review of a topic that today's plan may not hold. */
   meets(topic: TopicId, id: string, result: Result = 'right', card: PlannedCard['card'] = 'fork') {
     return this.answers({ topic, scenario: id, card, part: 'review' }, result);
+  }
+
+  /** Asks for one more episode, which must be on offer, and does it when it comes. */
+  goesOn() {
+    const { more } = this.plan;
+    if (!more || !('episode' in more)) throw new Error('no episode is on offer');
+    this.asked = { day: this.day, episode: more.episode };
+    if (this.plan.episode !== more.episode) throw new Error('what was asked for does not come');
+    return this.does(more.episode);
+  }
+
+  /** Answers what today still holds, all of it right, but no episode or session. */
+  answersAll() {
+    for (;;) {
+      const { reviews, messy, fresh } = this.plan;
+      const card = reviews[0] ?? messy ?? fresh[0];
+      if (!card) return this;
+      this.answers(card);
+    }
   }
 
   /** Puts an AI session off, today. */

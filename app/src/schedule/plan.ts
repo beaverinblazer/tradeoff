@@ -32,12 +32,21 @@ import {
 /** A card to show; with a result and a confidence it is the answer to record. */
 export type PlannedCard = Pick<Answer, 'topic' | 'scenario' | 'card' | 'part'>;
 
+/** One more episode that the learner asked for, once the day was done. It holds for that day only. */
+export interface Asked {
+  day: LocalDay;
+  episode: string;
+}
+
 export interface Plan {
   reviews: PlannedCard[];
   messy: PlannedCard | undefined;
   /** The number of the AI session that is due. It takes the episode's place, but a mock review is extra. */
   session: number | undefined;
-  /** The next episode, unless one or a session in its place was done today, or such a session is due. */
+  /**
+   * The next episode, unless one or a session in its place was done today, or such a session is due.
+   * One more comes only when it was asked for.
+   */
   episode: string | undefined;
   /** Scenarios of the final test still to answer: it comes between the capstone and the closing unit. */
   finalTest: readonly string[];
@@ -47,6 +56,8 @@ export interface Plan {
   defends: number;
   /** About how long the cards and the episode or the session take, without the final test and Defend cards. */
   seconds: number;
+  /** Once nothing is left: what may come on top, a session that waits before the episode after it. */
+  more: { session: number } | { episode: string } | undefined;
 }
 
 /** A topic open for practice, with where it stands. */
@@ -198,8 +209,22 @@ function firstScenarios(open: readonly Open[], today: LocalDay): PlannedCard[] {
   return turns.flat();
 }
 
-/** `putOff`: the AI sessions the learner has put off, which let the next episode come first. */
-export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: PutOff = {}): Plan {
+const onTop = (session: number | undefined, episode: string | undefined): Plan['more'] => {
+  if (session !== undefined) return { session };
+  return episode === undefined ? undefined : { episode };
+};
+
+/**
+ * `putOff`: the AI sessions the learner has put off, which let the next episode come first.
+ * `asked`: the episode asked for on top of a day that was done.
+ */
+export function planDay(
+  deck: Deck,
+  saved: History,
+  today: LocalDay,
+  putOff: PutOff = {},
+  asked?: Asked,
+): Plan {
   const history = believable(saved, today);
   const places = placesOf(deck, history);
   const open = deck.topics.flatMap((topic): Open[] => {
@@ -248,9 +273,17 @@ export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: Put
     answeredToday,
   );
 
+  // Each episode of the day has this time for what it opened.
+  const lastEpisode = [...done.values()]
+    .filter(({ day }) => day === today)
+    .reduce((last, { at }) => (at > last ? at : last), '');
   const fresh = within(
     NEW_SECONDS -
-      secondsOf(answeredToday.filter(({ part, card }) => part === 'new' && card !== 'defend')),
+      secondsOf(
+        answeredToday.filter(
+          ({ part, card, at }) => part === 'new' && card !== 'defend' && at >= lastEpisode,
+        ),
+      ),
     firstScenarios(
       open.filter((one) => isNew(one, today)),
       today,
@@ -269,7 +302,11 @@ export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: Put
   const session = hadEpisode || hadToday.length > 0 ? undefined : waiting;
   const isTaken =
     hadEpisode || hadToday.some((one) => !extra.has(one.session)) || session?.isExtra === false;
-  const episode = isTaken || untested.length > 0 ? undefined : next?.id;
+  const following = untested.length > 0 ? undefined : next?.id;
+  const isAsked = !waiting && asked?.day === today && asked.episode === following;
+  const episode = isTaken && !isAsked ? undefined : following;
+  const isLeft =
+    [...reviews, ...fresh].length > 0 || [messy, session, episode].some((one) => one !== undefined);
 
   return {
     reviews,
@@ -286,5 +323,6 @@ export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: Put
       secondsOf([...reviews, ...(messy ? [messy] : []), ...fresh]) +
       (session?.seconds ?? 0) +
       (episode === undefined ? 0 : EPISODE_SECONDS),
+    more: isLeft ? undefined : onTop(waiting?.number, following),
   };
 }

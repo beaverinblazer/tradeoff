@@ -13,7 +13,10 @@ export type DayNow = (history?: History) => Day;
 export function useDayNow(content: Content, store: ProgressStore): DayNow {
   const deck = useMemo(() => deckOf(content), [content]);
   return useCallback(
-    (history = store.state.history) => dayOf(content, deck, history, new Date(), readMemo().putOff),
+    (history = store.state.history) => {
+      const { putOff, asked } = readMemo();
+      return dayOf(content, deck, history, new Date(), putOff, asked);
+    },
     [content, deck, store],
   );
 }

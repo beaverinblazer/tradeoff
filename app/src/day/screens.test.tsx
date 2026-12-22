@@ -56,7 +56,7 @@ afterEach(async () => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
-  changeMemo({ chat: undefined, putOff: {}, defend: undefined });
+  changeMemo({ chat: undefined, putOff: {}, asked: undefined, defend: undefined });
   localStorage.clear();
   location.hash = '';
 });
@@ -259,8 +259,9 @@ describe('a day', () => {
     await open();
     await start();
     await doTheRest();
-    expect(page()).toContain('You did:');
-    expect(page()).not.toMatch(/minute/);
+    const did = document.querySelector('section ul')?.textContent;
+    expect(did).toContain('2 cards on new decisions');
+    expect(did).not.toMatch(/minute/);
   });
 
   it('goes on after a reload where the learner was', async () => {
@@ -316,8 +317,88 @@ describe('a day', () => {
   });
 });
 
+const UNIT = ['fixture-lunch', 'fixture-weak-point', 'fixture-busy-second', 'fixture-outage'];
+
+describe('one more episode', () => {
+  const more = () => screen.getByRole('button', { name: 'One more episode' });
+  /** The first day done, and the next episode asked for. */
+  async function askForMore() {
+    await open();
+    await start();
+    await doTheRest();
+    fireEvent.click(more());
+    await screen.findByRole('progressbar');
+    expect(title()).toBe('Episode 1.2');
+  }
+
+  it('is offered when the day is done, and never on the way there', async () => {
+    await open();
+    expect(screen.queryByRole('button', { name: 'One more episode' })).toBeNull();
+    await start();
+    await doTheRest();
+    expect(page()).toContain('That’s it for today');
+    expect(page()).toContain('If you want to go on now, next is Episode 1.2');
+    // An offer, not the button of the day.
+    expect(more().classList.contains('main')).toBe(false);
+  });
+
+  it('comes at once with what it opens, and then the next one is on offer', async () => {
+    await askForMore();
+    await doTheRest();
+    expect(store.state.history.episodes).toHaveLength(2);
+    expect(store.state.history.answers.some(({ topic }) => topic === 13)).toBe(true);
+    expect(page()).toContain('next is Episode 1.3');
+    fireEvent.click(more());
+    await screen.findByRole('progressbar');
+    expect(title()).toBe('Episode 1.3');
+  });
+
+  it('is still there after a reload, on a day that counts as done', async () => {
+    await askForMore();
+    await reload();
+    expect(title()).toBe('Episode 1.2');
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(title()).toBe('Today');
+    });
+    await reload();
+    expect(page()).toContain('That’s it for today');
+    expect(page()).toContain('What you went on with is still open');
+    expect(document.querySelector('section ul')?.textContent).not.toContain('Episode 1.2');
+    await start('Go on');
+    expect(title()).toBe('Episode 1.2');
+  });
+
+  it('that was left is the next day’s episode, and that day is as usual', async () => {
+    await askForMore();
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(title()).toBe('Today');
+    });
+    await nextMorning(2);
+    expect(page()).toContain('Today takes');
+    await start();
+    await doTheRest();
+    expect(store.state.history.episodes).toHaveLength(2);
+    expect(more()).toBeTruthy();
+  });
+
+  it('comes after an AI session that waits, which is offered first', async () => {
+    await seed(...UNIT, 'fixture-short');
+    await open('#/day');
+    await doTheRest();
+    expect(screen.queryByRole('button', { name: 'One more episode' })).toBeNull();
+    expect(page()).toContain('next is AI session: FIXTURE: a boss fight, about 15 minutes');
+    fireEvent.click(screen.getByRole('link', { name: 'To the AI session' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Not now' }));
+    await waitFor(() => {
+      expect(page()).toContain('next is Episode 2.1');
+    });
+    expect(more()).toBeTruthy();
+  });
+});
+
 describe('the AI session that is due', () => {
-  const UNIT = ['fixture-lunch', 'fixture-weak-point', 'fixture-busy-second', 'fixture-outage'];
   const CODE = 'TR1-S01-4.3.2.4-W13-K9';
   /** The morning after the last episode of the unit, on which its boss fight comes first. */
   async function toSession() {

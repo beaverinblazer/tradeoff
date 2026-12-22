@@ -40,7 +40,8 @@
   min-width: 10rem;
 }
 
-.day .button.main + p {
+.day .button.main + p,
+.day > section + p {
   margin-top: var(--space-3);
 }
 

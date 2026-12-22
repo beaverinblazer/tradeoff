@@ -203,7 +203,7 @@ function OneSession({ session, course, store, done }: OneSessionProps) {
         <section>
           <h2>No time now?</h2>
           <p>
-            Put it off and go on with today’s episode. It stays in the list of AI sessions, and
+            Put it off and go on with the next episode. It stays in the list of AI sessions, and
             comes up again in a week.
           </p>
           <p class="actions">

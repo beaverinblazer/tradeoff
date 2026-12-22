@@ -85,6 +85,8 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 
 **Missed days** don't pile up: reviews are capped, and Today picks up where you are.
 
+**With time left** the learner may go on once the day is done: one more episode, as often as they like. It is an offer, and the day counts as done without it.
+
 **After the course** Today shows about 5 minutes of reviews, plus one AI session a month.
 
 ## Content: the story, the units, the decisions
@@ -173,6 +175,7 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 - **A messy case** comes from decisions that have reached the 16-day interval. It is the decision's review if that is due. One you have seen returns only as such a review, once it is the one seen longest ago of all the decision's cards.
 - **Slow cards** are messy cases and Defend cards, 3 a day in all. A Defend takes its time from the reviews, so the day stays within its 20 minutes.
 - **The closing unit** opens after every earlier episode and the final test.
+- **One more episode** may follow once nothing of the day is left. It brings the first scenarios of what it opened, in 3 minutes of their own, and no reviews. An AI session that waits is offered before the episode after it, and nothing is offered behind the final test. The next day is planned as usual.
 
 **How a day runs** (`app/src/day/`):
 
@@ -183,6 +186,7 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 - **An AI session that is due** stands in the episode's place, and once it is done the day has no episode. A mock review is extra: the episode still comes. When an episode was already done that day, the session waits for the next one. It has an address of its own, so it is still there when a phone reloads the page behind the chat app, and it leads back into the day.
 - **A day that crosses midnight** ends on Today after the card or episode at hand; the new day starts with the button. An episode finished after midnight is the new day's episode.
 - **At the end** Today says what was done, and nothing about how long it took or about days that were missed.
+- **Going on** is offered under that, with what comes next and about how long it takes. The episode asked for, and the day it was asked on, are kept in this browser, apart from the log: a reload leads back to it, and the next day it is simply the next episode. Meanwhile Today still says that the day is done.
 
 **How an episode runs** (`app/src/episode/`):
 
@@ -232,7 +236,7 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 
 **When a session comes** (`app/src/schedule/sessions.ts`):
 
-- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. A mock review is extra: its day has its episode too. There is one session a day, and the final test waits for the last one.
+- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. A mock review is extra: its day has its episode too. There is one session a day, unless the learner goes on after the day is done, and the final test waits for the last one.
 - **It can be put off.** “Not now” lets the next episode come at once. The session stays in the list of AI sessions and comes up again after a week. What was put off is kept in this browser, apart from the log.
 - **It can be done again** from the list, as often as the learner wants.
 
