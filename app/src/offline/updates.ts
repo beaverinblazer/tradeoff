@@ -62,7 +62,7 @@ export function keepUpToDate({
   if (!container || !OFFLINE) return () => undefined;
   const mine = versionIn(document);
   let next: string | undefined;
-  let askedAt = 0;
+  let askedAt = Date.now();
 
   const look = async () => {
     if (container.controller) next = await nextVersion().catch(() => undefined);
@@ -70,15 +70,18 @@ export function keepUpToDate({
   // Registering again costs nothing, and starts over when the first download failed.
   const register = () => container.register('/sw.js', { updateViaCache: 'none' });
   const ask = async () => {
+    askedAt = Date.now();
     try {
       await (await register()).update();
-      askedAt = Date.now();
     } catch {
-      // Offline, or the download failed: it is asked again later, and the app works on without it.
+      // Offline, or the download failed: it is asked again when the app is next looked at, and the
+      // app works on without it.
+      askedAt = 0;
     }
   };
+  const isSeen = () => document.visibilityState === 'visible';
   const askInTime = () => {
-    if (document.visibilityState === 'visible' && Date.now() - askedAt >= HOUR) void ask();
+    if (isSeen() && Date.now() - askedAt >= HOUR) void ask();
   };
   const askNow = () => void ask();
   const goOver = ({ oldURL, newURL }: HashChangeEvent) => {
@@ -92,7 +95,10 @@ export function keepUpToDate({
   document.addEventListener('visibilitychange', askInTime);
   addEventListener('online', askNow);
   addEventListener('hashchange', goOver);
-  const timer = setInterval(askInTime, HOUR);
+  // Each time, whenever it was last asked: a second too early would make it two hours.
+  const timer = setInterval(() => {
+    if (isSeen()) void ask();
+  }, HOUR);
   // A new version may have taken over while this page was loading.
   onChange();
   // The browser asks too when a page opens, but in its own time.

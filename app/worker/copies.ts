@@ -2,12 +2,17 @@
 // page is written last, so a cache that has a page has everything.
 import { PAGE, type Release, isFrom } from './release.ts';
 
-/** Only caches with this name are the app's; it never touches another. */
+/** Each copy's cache is named so. The app touches no other cache but the one below. */
 export const PREFIX = 'tradeoff-app-';
+/** Which copies have been in use. */
+const USED = 'tradeoff-used';
 
 const nameOf = ({ version }: Release) => PREFIX + version;
 
 const ours = async () => (await caches.keys()).filter((name) => name.startsWith(PREFIX));
+
+const others = async (release: Release) =>
+  (await ours()).filter((name) => name !== nameOf(release));
 
 /** The file as it goes into the copy, or undefined when it is not that release's. */
 async function checked(
@@ -25,9 +30,9 @@ async function checked(
   return new Response(bytes, { headers });
 }
 
-/** From a copy that is here, this version's or an earlier one's, else from the network. */
+/** From another version's copy when it did not change, else from the network. */
 async function find(release: Release, path: string): Promise<Response> {
-  for (const name of await ours()) {
+  for (const name of await others(release)) {
     const kept = await (await caches.open(name)).match(path);
     const same = await checked(release, path, kept);
     if (same) return same;
@@ -41,12 +46,15 @@ async function find(release: Release, path: string): Promise<Response> {
 }
 
 /**
- * Makes this release's copy whole, or fails. What did arrive stays, for the next try; but when the
- * device is full it goes, as the learner's progress needs the room more.
+ * Makes this release's copy whole, or fails. What did arrive stays, for the next try; but on a full
+ * device a copy that never got its page goes, as the learner's progress needs the room more. One that
+ * has its page may be in use: a new worker can come with the same files.
  */
 export async function download(release: Release): Promise<void> {
   const cache = await caches.open(nameOf(release));
+  const hadPage = (await cache.match(PAGE)) !== undefined;
   const add = async (path: string) => {
+    if (await checked(release, path, await cache.match(path))) return;
     await cache.put(path, await find(release, path));
   };
   try {
@@ -54,24 +62,35 @@ export async function download(release: Release): Promise<void> {
     for (const result of results) if (result.status === 'rejected') throw result.reason;
     await add(PAGE);
   } catch (error) {
-    if (error instanceof DOMException && error.name === 'QuotaExceededError') {
+    const isFull = error instanceof DOMException && error.name === 'QuotaExceededError';
+    if (isFull && !hadPage) {
       await caches.delete(nameOf(release));
     }
     throw error;
   }
 }
 
-/** Deletes old copies but for the last whole one: a tab that is still open may run it. */
+/** The names of the copies that have been in use, the last one first. */
+async function readUsed(): Promise<string[]> {
+  const kept = await (await caches.open(USED)).match(PAGE);
+  return kept ? (await kept.text()).split(' ') : [];
+}
+
+/**
+ * Deletes every copy but this release's and the one in use before it, which an open tab may run. The
+ * caches' own order would not tell: it is that of their making, and a version can come back.
+ */
 export async function clean(release: Release): Promise<void> {
-  const others = (await ours()).filter((name) => name !== nameOf(release));
-  let last: string | undefined;
-  for (const name of others) if (await (await caches.open(name)).match(PAGE)) last = name;
-  for (const name of others) if (name !== last) await caches.delete(name);
+  const mine = nameOf(release);
+  const inUse = [mine, ...(await readUsed()).filter((name) => name !== mine)].slice(0, 2);
+  for (const name of await ours()) if (!inUse.includes(name)) await caches.delete(name);
+  // After the deleting, so that a full device has room for it.
+  await (await caches.open(USED)).put(PAGE, new Response(inUse.join(' ')));
 }
 
 /** Deletes every copy. */
 export async function forget(): Promise<void> {
-  for (const name of await ours()) await caches.delete(name);
+  for (const name of [...(await ours()), USED]) await caches.delete(name);
 }
 
 /**
@@ -106,8 +125,7 @@ async function page(release: Release, request: Request): Promise<Response> {
 /** Answers for a file of the app: from this release's copy, an older one's, or the network. */
 export async function answer(release: Release, path: string, request: Request): Promise<Response> {
   if (path === PAGE) return page(release, request);
-  const others = (await ours()).filter((name) => name !== nameOf(release));
-  for (const name of [nameOf(release), ...others]) {
+  for (const name of [nameOf(release), ...(await others(release))]) {
     const kept = await (await caches.open(name)).match(path);
     if (kept) return kept;
   }

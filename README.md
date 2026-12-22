@@ -119,10 +119,11 @@ version made from the contents of every file, and the list of the files with a h
   the learner moves to another screen (`app/src/offline/updates.ts`): never on a card or in an episode,
   between the day and a session, or with something unsaved.
 - **How it is found.** The browser asks for `sw.js` when a page opens; an open app asks too, after loading,
-  every hour, when it is looked at again after an hour and when it is back online. So a learner who opens
+  every hour while it is on the screen, when it is looked at again after an hour and when it is back online. So a learner who opens
   the app after a deploy starts on the old version, and has the new one some seconds later, at the next
   screen.
-- **The learner's log** is not the worker's: it only touches caches named `tradeoff-app-…`.
+- **The learner's log** is not the worker's: it only touches the caches named `tradeoff-app-…`, one for
+  each version, and `tradeoff-used`, which says which of them was in use last. It keeps the last two.
 
 The dev server has no worker. To try one, run `./tradeoff build` and `./tradeoff preview`; the browser
 then keeps that build for `localhost:4173` until you clear its site data.

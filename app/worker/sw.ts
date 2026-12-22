@@ -16,7 +16,9 @@ if (release) {
     event.waitUntil(download(release).then(() => self.skipWaiting()));
   });
   self.addEventListener('activate', (event) => {
-    event.waitUntil(clean(release).then(() => self.clients.claim()));
+    // Tabs are told of the new version even when there is no room to clean up.
+    const cleaned = clean(release).catch(() => undefined);
+    event.waitUntil(cleaned.then(() => self.clients.claim()));
   });
   self.addEventListener('fetch', (event) => {
     const path = fileFor(release, event.request);

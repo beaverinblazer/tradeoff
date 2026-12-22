@@ -31,6 +31,13 @@ export async function releaseOf(version: string, site: Site): Promise<Release> {
   return { version, files };
 }
 
+const TYPES: Readonly<Record<string, string>> = { js: 'text/javascript', svg: 'image/svg+xml' };
+export const typeOf = (path: string) => TYPES[path.split('.')[1] ?? ''] ?? 'text/html';
+
+/** As it comes from the network: with its type, and packed on the way. */
+const sent = (path: string, text: string) =>
+  new Response(text, { headers: { 'Content-Type': typeOf(path), 'Content-Encoding': 'br' } });
+
 class MemoryCache {
   readonly entries = new Map<string, Response>();
   constructor(private readonly device: Device) {}
@@ -61,6 +68,11 @@ export class Device {
   /** How many files a new version had when it took over. */
   heldAtSkip = 0;
 
+  /** The versions that have a copy here. */
+  get copies() {
+    return [...this.caches.keys()].flatMap((name) => name.split(PREFIX)[1] ?? []);
+  }
+
   constructor(public site: Site) {
     vi.stubGlobal('caches', {
       open: (name: string) => {
@@ -78,12 +90,13 @@ export class Device {
 
   private async fetch(path: string, mode?: RequestCache): Promise<Response> {
     const cached = this.httpCache[path];
-    if (mode === 'force-cache' && cached !== undefined) return new Response(cached);
+    if (mode === 'force-cache' && cached !== undefined) return sent(path, cached);
     this.asked.push(path);
     await Promise.resolve();
     if (!this.isOnline) throw new TypeError('no network');
     // Pages answers for a file it does not have with the app's page, and 200.
-    return new Response(this.site[path] ?? this.site['/']);
+    const text = this.site[path];
+    return text === undefined ? sent('/', this.site['/'] ?? '') : sent(path, text);
   }
 
   /** The browser starts the site's worker, as its code does with this release as its first line. */
@@ -118,22 +131,23 @@ export class Device {
       await Promise.all(waits);
       return response;
     };
+    /** What the worker answers; undefined when it leaves the request to the browser. */
+    const ask = (path: string, init?: RequestInit) =>
+      fire('fetch', { request: new Request(new URL(path, ORIGIN), init) });
     return {
       calls,
       listensTo: (type: string) => handlers.has(type),
       install: () => fire('install'),
       activate: () => fire('activate'),
-      /** What the worker answers; undefined when it leaves the request to the browser. */
-      get: async (path: string, init?: RequestInit) => {
-        const request = new Request(new URL(path, ORIGIN), init);
-        return (await fire('fetch', { request }))?.text();
-      },
+      ask,
+      /** The text of what the worker answers. */
+      get: async (path: string, init?: RequestInit) => (await ask(path, init))?.text(),
     };
   }
 
   /** Puts a version on the site, and takes it as a browser does. */
-  async update(version: string, course?: string) {
-    this.site = siteOf(version, course);
+  async update(version: string, course?: string, more: Site = {}) {
+    this.site = { ...siteOf(version, course), ...more };
     const worker = await this.worker(await releaseOf(version, this.site));
     await worker.install();
     await worker.activate();

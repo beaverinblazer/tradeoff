@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PREFIX } from './copies.ts';
-import { Device, pageOf, releaseOf, siteOf } from './fixture.ts';
+import { Device, pageOf, releaseOf, siteOf, typeOf } from './fixture.ts';
 
 afterEach(() => {
   vi.unstubAllGlobals();
@@ -21,6 +21,17 @@ describe('offline', () => {
     expect(await worker.get('/assets/files-one.js')).toBe('the course one');
     expect(await worker.get('/icons/icon.svg')).toBe('<svg/>');
     expect(device.asked).toEqual([]);
+  });
+
+  it('every file has the type it came with, or a browser would refuse the script', async () => {
+    const device = new Device({});
+    const worker = await device.update('v1');
+    for (const path of ['/', script('v1'), '/icons/icon.svg']) {
+      const headers = (await worker.ask(path))?.headers;
+      expect(headers?.get('Content-Type'), path).toBe(typeOf(path));
+      // The copy is not packed any more.
+      expect(headers?.get('Content-Encoding'), path).toBeNull();
+    }
   });
 
   it('the device test page, version.txt, the worker and other sites are never answered for', async () => {
@@ -125,7 +136,7 @@ describe('a new version', () => {
     device.isOnline = false;
     expect(await worker.get('/assets/files-two.js')).toBe('the course two');
     expect(await worker.get('/')).toBe(pageOf('v3'));
-    expect([...device.caches.keys()]).toEqual([`${PREFIX}v2`, `${PREFIX}v3`]);
+    expect(device.copies).toEqual(['v2', 'v3']);
   });
 
   it('deletes what is left of one that never got whole, not the one that tabs still run', async () => {
@@ -135,9 +146,34 @@ describe('a new version', () => {
     await expect(
       (await device.worker(await releaseOf('v2', siteOf('v2', 'two')))).install(),
     ).rejects.toThrow();
-    expect(device.caches.has(`${PREFIX}v2`)).toBe(true);
+    expect(device.copies).toEqual(['v1', 'v2']);
     await device.update('v3');
-    expect([...device.caches.keys()]).toEqual([`${PREFIX}v1`, `${PREFIX}v3`]);
+    expect(device.copies).toEqual(['v1', 'v3']);
+  });
+
+  it('answers with its own file where the one before it had another', async () => {
+    const device = new Device({});
+    await device.update('v1', 'one', { '/icons/icon.svg': '<svg>old</svg>' });
+    const worker = await device.update('v2');
+    expect(await worker.get('/icons/icon.svg')).toBe('<svg/>');
+  });
+
+  it('after a bad one was undone leaves the good one that tabs run, not the bad one', async () => {
+    const device = new Device({});
+    await device.update('good', 'one');
+    await device.update('bad', 'two');
+    await device.update('good', 'one');
+    await device.update('next', 'three');
+    expect(device.copies).toEqual(['good', 'next']);
+  });
+
+  it('is told to open tabs even when there is no room to clean up', async () => {
+    const device = new Device(siteOf('v1'));
+    const worker = await device.worker(await releaseOf('v1', device.site));
+    await worker.install();
+    device.isFull = true;
+    await worker.activate();
+    expect(worker.calls).toContain('claim');
   });
 
   it('can be an earlier one again, which is how a bad one is undone', async () => {
@@ -158,6 +194,30 @@ describe('the device', () => {
     const worker = await device.worker(await releaseOf('v1', device.site));
     await expect(worker.install()).rejects.toThrow('full');
     expect([...device.caches.keys()]).toEqual([]);
+  });
+
+  it('that is full keeps the copy in use when only the worker changed', async () => {
+    const device = new Device({});
+    await device.update('v1');
+    device.isFull = true;
+    device.asked = [];
+    const next = await device.worker(await releaseOf('v1', device.site));
+    await next.install();
+    await next.activate();
+    expect(device.asked).toEqual([]);
+    device.isOnline = false;
+    expect(await next.get('/')).toBe(pageOf('v1'));
+  });
+
+  it('that is full, and lost a part of the copy, keeps the rest', async () => {
+    const device = new Device({});
+    const worker = await device.update('v1');
+    device.caches.get(`${PREFIX}v1`)?.entries.delete('/icons/icon.svg');
+    device.isFull = true;
+    await worker.get('/');
+    device.isOnline = false;
+    expect(await worker.get('/')).toBe(pageOf('v1'));
+    expect(await worker.get(script('v1'))).toBe('the script of v1');
   });
 
   it('that lost a part of the copy opens the site’s page, and gets the part back', async () => {

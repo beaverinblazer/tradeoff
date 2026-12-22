@@ -70,6 +70,7 @@ afterEach(() => {
   Reflect.deleteProperty(navigator, 'serviceWorker');
   document.head.innerHTML = '';
   vi.unstubAllGlobals();
+  vi.restoreAllMocks();
   vi.useRealTimers();
 });
 
@@ -176,19 +177,41 @@ describe('an open app', () => {
 
   const updates = () => workers.asked.filter((one) => one === 'update').length;
 
-  it('looks for a new version every hour, and when it is looked at after a week', async () => {
+  /** An answer takes a moment, as it does from a site. */
+  const slowly = () => new Promise<void>((resolve) => setTimeout(resolve, 300));
+  const see = async (state: 'visible' | 'hidden') => {
+    vi.spyOn(document, 'visibilityState', 'get').mockReturnValue(state);
+    document.dispatchEvent(new Event('visibilitychange'));
+    await vi.advanceTimersByTimeAsync(1_000);
+  };
+
+  it('looks for a new version every hour', async () => {
+    workers.updating = slowly;
+    await start({ loaded: slowly() });
+    await vi.advanceTimersByTimeAsync(1_000);
+    workers.asked = [];
+    await vi.advanceTimersByTimeAsync(10 * HOUR);
+    expect(updates()).toBe(10);
+  });
+
+  it('does not look while nobody sees it, but does when it is looked at after a week', async () => {
     await start();
     workers.asked = [];
-    await vi.advanceTimersByTimeAsync(HOUR);
-    expect(updates()).toBe(1);
-    document.dispatchEvent(new Event('visibilitychange'));
-    await settle();
-    expect(updates()).toBe(1);
+    await see('hidden');
+    await vi.advanceTimersByTimeAsync(3 * HOUR);
+    expect(updates()).toBe(0);
     // A phone does not run the timers of an app that is not on the screen.
     vi.setSystemTime(Date.now() + 7 * 24 * HOUR);
-    document.dispatchEvent(new Event('visibilitychange'));
-    await settle();
-    expect(updates()).toBe(2);
+    await see('visible');
+    expect(updates()).toBe(1);
+    await see('visible');
+    expect(updates()).toBe(1);
+  });
+
+  it('leaves the network to the course while that loads', async () => {
+    await start({ loaded: new Promise(() => undefined) });
+    await see('visible');
+    expect(workers.asked).toEqual([]);
   });
 
   it('looks for a new version when it is back online, also after a download that failed', async () => {

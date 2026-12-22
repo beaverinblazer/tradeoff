@@ -1,0 +1,43 @@
+import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+
+const keepUpToDate = vi.fn<(options: { loaded: unknown; hasUnsaved: () => boolean }) => void>();
+const content = Promise.resolve(undefined);
+let isUnsaved = false;
+vi.mock('./offline/updates', () => ({ keepUpToDate }));
+vi.mock('./content/load', () => ({ loadContent: () => content }));
+vi.mock('./App', () => ({ App: () => 'the app' }));
+vi.mock('./progress/store', () => ({
+  ProgressStore: class {
+    load = () => Promise.resolve();
+    get hasUnsaved() {
+      return isUnsaved;
+    }
+  },
+}));
+
+beforeEach(() => {
+  vi.resetModules();
+  document.body.innerHTML = '<div id="app"><p>Loading Tradeoff…</p></div>';
+});
+afterEach(() => {
+  vi.unstubAllEnvs();
+  keepUpToDate.mockReset();
+});
+
+it('the built app takes the place of the loading line, and keeps itself on the device', async () => {
+  vi.stubEnv('PROD', true);
+  await import('./main');
+  expect(document.body.textContent).toBe('the app');
+  expect(keepUpToDate).toHaveBeenCalledOnce();
+  const options = keepUpToDate.mock.calls[0]?.[0];
+  expect(options?.loaded).toBe(content);
+  expect(options?.hasUnsaved()).toBe(false);
+  isUnsaved = true;
+  expect(options?.hasUnsaved()).toBe(true);
+});
+
+it('the dev server has no worker, which would keep old code', async () => {
+  vi.stubEnv('PROD', false);
+  await import('./main');
+  expect(keepUpToDate).not.toHaveBeenCalled();
+});

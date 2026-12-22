@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/pr
 import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
+import * as updates from '../offline/updates.ts';
 import { emptyHistory } from '../schedule/history.ts';
 import { DATABASE, add } from './database.ts';
 import { answer, answers, everyKind, fileOf } from './fixture.ts';
@@ -48,6 +49,13 @@ const choose = (file: File) => {
   });
 };
 
+describe('the back-up page', () => {
+  it('says that an app added from Safari starts with no progress, and how to take it along', async () => {
+    await open('#/backup');
+    await says(/On your home screen.*starts with no progress.*export here, then import/);
+  });
+});
+
 describe('import', () => {
   it('says what a file adds before it does, and adds it on the learner’s word', async () => {
     await add(answers(0, 2));
@@ -83,11 +91,14 @@ describe('import', () => {
   });
 
   it('says why a file is refused, and that nothing was changed', async () => {
+    const fetching = vi.spyOn(updates, 'fetchNewest').mockResolvedValue();
     await open('#/backup');
     choose(new File(['{"app":'], 'half.json'));
     await says(/half\.json: This file is damaged or cut off.* Nothing was changed\./);
     choose(fileOf(everyKind(), VERSION + 1));
     await says(/fixture\.json: This file is from a newer version/);
+    // For the reload that this message asks for.
+    expect(fetching).toHaveBeenCalledOnce();
   });
 
   it('says how many entries of a file can’t be read before adding the rest', async () => {
@@ -211,6 +222,9 @@ describe('the messages above every screen', () => {
     await open('#/today');
     await says('It is safe. Reload the page');
     expect(actions()).toEqual(['Reload', 'Back up']);
+    const fetching = vi.spyOn(updates, 'fetchNewest').mockReturnValue(new Promise(() => undefined));
+    fireEvent.click(button('Reload'));
+    expect(fetching).toHaveBeenCalledOnce();
   });
 
   it('put the copy before the reload when a reload would lose something', async () => {
