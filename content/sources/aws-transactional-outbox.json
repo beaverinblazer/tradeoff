@@ -1,0 +1,7 @@
+{
+  "id": "aws-transactional-outbox",
+  "title": "AWS: Transactional outbox pattern",
+  "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

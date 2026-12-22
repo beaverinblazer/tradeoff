@@ -1,0 +1,7 @@
+{
+  "id": "azure-queue-load-leveling",
+  "title": "Azure: Queue-Based Load Leveling pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

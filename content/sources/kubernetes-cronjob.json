@@ -1,0 +1,7 @@
+{
+  "id": "kubernetes-cronjob",
+  "title": "Kubernetes: CronJob",
+  "url": "https://kubernetes.io/docs/concepts/workloads/controllers/cron-jobs/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

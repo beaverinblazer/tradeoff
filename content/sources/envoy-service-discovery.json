@@ -1,0 +1,7 @@
+{
+  "id": "envoy-service-discovery",
+  "title": "Envoy: Service discovery",
+  "url": "https://www.envoyproxy.io/docs/envoy/latest/intro/arch_overview/upstream/service_discovery",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}
