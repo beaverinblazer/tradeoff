@@ -1,0 +1,79 @@
+/* The progress screen. */
+.growth section {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.growth h2 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1.125rem;
+}
+
+.growth h3 {
+  margin: 0;
+  font-size: var(--text-base);
+}
+
+.growth p {
+  margin: var(--space-2) 0;
+}
+
+.growth .big {
+  font-size: var(--text-title);
+}
+
+.growth .aside {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.growth .figure {
+  margin-top: var(--space-3);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+}
+
+.growth dl {
+  display: grid;
+  gap: var(--space-2);
+  margin: var(--space-3) 0;
+}
+
+.growth dt {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.growth dd {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+}
+
+.growth .track {
+  display: block;
+  height: 8px;
+  border-radius: 4px;
+  background: var(--line);
+}
+
+.growth .track > span {
+  display: block;
+  height: 100%;
+  border-radius: 4px;
+  background: var(--accent);
+}
+
+/* Colours the system picks for itself would hide the bar. */
+@media (forced-colors: active) {
+  .growth .track {
+    border: 1px solid CanvasText;
+  }
+
+  .growth .track > span {
+    background: CanvasText;
+    forced-color-adjust: none;
+  }
+}

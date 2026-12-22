@@ -1,7 +1,16 @@
 import { z } from 'zod';
 
 // The screens the shell can show; later issues add theirs here.
-const Route = z.enum(['today', 'day', 'session', 'sessions', 'defend', 'backup']);
+const Route = z.enum([
+  'today',
+  'day',
+  'session',
+  'sessions',
+  'defend',
+  'decisions',
+  'progress',
+  'backup',
+]);
 export type Route = z.infer<typeof Route>;
 
 const partsOf = (hash: string) => hash.replace(/^#\/?/, '').split('/');
@@ -12,7 +21,7 @@ export function routeFromHash(hash: string): Route {
   return parsed.success ? parsed.data : 'today';
 }
 
-/** Which one of the screen's things a hash names: 7 in "#/session/7". */
+/** Which one of the screen's things a hash names: 13 in "#/decisions/13". */
 export function detailFromHash(hash: string): string | undefined {
   const detail = partsOf(hash)[1];
   return detail === '' ? undefined : detail;

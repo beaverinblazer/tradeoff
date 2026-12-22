@@ -9,8 +9,8 @@ design reviews, teach-backs) that run in the chat app you already have: Claude o
 No account, no API key; your progress stays in your browser.
 
 Planned home: <https://tradeoffapp.pages.dev>. Status: the app runs a whole day (reviews, messy
-case, episode, new decisions) and keeps and backs up progress; the content and the other features
-follow. The live site is the
+case, episode, new decisions), has a page for each decision and a progress screen, and keeps and
+backs up progress; the content and the other features follow. The live site is the
 [device test](docs/proofs/README.md#device-test) at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
@@ -77,10 +77,16 @@ day, a month later and a fresh start.
 
 `app/src/sessions/` has the AI sessions: the prompt (`prompt.ts`), the result code (`code.ts`), Defend and
 Ask why, and their screens: `#/session/7`, `#/sessions` and `#/defend`. `planDay` says which session is
-due, in `plan.session`, and the running day leads to its address; the session leads back to `#/day`. The day
-gives `Card` its `AfterCard`, with Defend and Ask why, as `more`. What this browser remembers apart from the log (the chat app,
-what was put off, a Defend that waits for its result) is in `memo.ts`. To try them with a made-up course:
+due, in `plan.session`, and the running day leads to its address; the session leads back to `#/day`. The
+day gives `Card` its `AfterCard`, with Defend and Ask why, as `more`. What this browser remembers apart
+from the log (the chat app, what was put off, a Defend that waits for its result) is in `memo.ts`. To try
+them with a made-up course:
 <http://localhost:5173/preview/sessions.html>.
+
+`app/src/decisions/` is the list of decisions and the page of each, `app/src/growth/` the progress
+screen. Both take the course, the log and the day. What may be seen is decided in `standing.ts`. A
+made-up course of the real size, with learners at four points of it:
+<http://localhost:5173/preview/course.html#/decisions/1>, and `#/decisions` or `#/progress`.
 
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.

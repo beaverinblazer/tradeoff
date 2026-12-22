@@ -4,6 +4,8 @@ import { CourseGate } from './content/CourseGate';
 import type { Content } from './content/content';
 import { DayRun } from './day/DayRun';
 import { Today } from './day/Today';
+import { Decisions } from './decisions/Decisions';
+import { Growth } from './growth/Growth';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
 import { type ProgressStore, guardUnsaved } from './progress/store';
@@ -47,8 +49,25 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
       {(course) => <DefendScreen course={course} store={store} />}
     </CourseGate>
   ),
+  decisions: ({ store, content, detail }) => (
+    <CourseGate content={content} title="Decisions">
+      {(course) => <Decisions content={course} store={store} detail={detail} />}
+    </CourseGate>
+  ),
+  progress: ({ store, content }) => (
+    <CourseGate content={content} title="Progress">
+      {(course) => <Growth content={course} store={store} />}
+    </CourseGate>
+  ),
   backup: Backup,
 };
+
+/** The links beside the name. */
+const LINKS: readonly { route: Route; text: string }[] = [
+  { route: 'decisions', text: 'Decisions' },
+  { route: 'progress', text: 'Progress' },
+  { route: 'backup', text: 'Back up' },
+];
 
 /** The address's hash, followed as it changes. */
 function useHash(onChange: () => void): string {
@@ -87,9 +106,15 @@ export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
           <a class="name" href="#/today">
             Tradeoff
           </a>
-          <a href="#/backup" {...(route === 'backup' ? { 'aria-current': 'page' } : {})}>
-            Back up
-          </a>
+          {LINKS.map((link) => (
+            <a
+              key={link.route}
+              href={`#/${link.route}`}
+              {...(route === link.route ? { 'aria-current': 'page' } : {})}
+            >
+              {link.text}
+            </a>
+          ))}
         </nav>
       </header>
       <main class="screen" ref={main} tabIndex={-1}>

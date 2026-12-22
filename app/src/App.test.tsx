@@ -2,6 +2,7 @@ import { cleanup, render, screen, waitFor } from '@testing-library/preact';
 import { render as draw } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { course } from './decisions/fixture';
 import { ProgressStore } from './progress/store';
 import { detailFromHash, routeFromHash } from './routes';
 
@@ -42,6 +43,37 @@ describe('app shell', () => {
     expect(document.activeElement).toBe(screen.getByRole('main'));
     expect(scroll).toHaveBeenCalledWith(0, 0);
     expect(screen.getByRole('link', { current: 'page' }).textContent).toBe('Back up');
+  });
+});
+
+describe('the address', () => {
+  it('leads from the list to a decision and on to another, with one course for every screen', async () => {
+    vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
+    const ready = new ProgressStore();
+    ready.state = { ...ready.state, ready: true };
+    location.hash = '#/decisions/1';
+    render(<App store={ready} content={Promise.resolve(course)} />);
+    const heading = () => screen.getByRole('heading', { level: 1 }).textContent;
+    await waitFor(() => {
+      expect(heading()).toBe('FIXTURE: how do we make reads fast for hot data?');
+    });
+    location.hash = '#/decisions/2';
+    await waitFor(() => {
+      expect(heading()).toBe('FIXTURE: one application or several services?');
+    });
+    location.hash = '#/progress';
+    await waitFor(() => {
+      expect(heading()).toBe('Progress');
+    });
+    ready.close();
+  });
+
+  it('names one thing of a screen in its second part, or none', () => {
+    expect(routeFromHash('#/decisions/13')).toBe('decisions');
+    expect(detailFromHash('#/decisions/13')).toBe('13');
+    for (const hash of ['#/decisions', '#/decisions/', '']) {
+      expect(detailFromHash(hash)).toBeUndefined();
+    }
   });
 });
 

@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { RESULT_WORDS } from '../cards/feedback.ts';
 import { decisionOf, optionOf } from '../cards/library.ts';
-import { answered } from '../day/answered.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { type ChatApp, emptyHistory, recordAnswer } from '../schedule/history.ts';
@@ -95,8 +94,6 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
     } as const;
     void store.record(recordAnswer(emptyHistory(), answer, new Date()));
     changeMemo({ defend: undefined });
-    // The card it came from is done with: the day goes on after it.
-    answered.forget();
     setSaved({ scores, isOwnReport: source === 'self' });
     return true;
   };

@@ -2,6 +2,7 @@
 import { type Place, episodesDone, placesOf } from './boxes.ts';
 import type { LocalDay } from './days.ts';
 import type { Deck, PracticeCard, Topic } from './deck.ts';
+import { finalTestLeft, isFinalTestOver } from './final-test.ts';
 import {
   type Answer,
   type History,
@@ -257,15 +258,10 @@ export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: Put
   );
 
   const next = deck.episodes.find(({ id }) => !done.has(id));
-  const tested = new Set(
-    saved.answers.flatMap(({ part, scenario }) => (part === 'final-test' ? [scenario] : [])),
-  );
-  // Once the closing unit has begun, the test is over: a scenario added to it later would come too late.
-  const isTestDue =
-    next?.closing && !deck.episodes.some(({ id, closing }) => closing && done.has(id));
+  const isTestDue = next?.closing && !isFinalTestOver(deck, saved, today);
+  const untested = isTestDue ? finalTestLeft(deck, saved) : [];
   // A session that waits comes before the final test, and before the closing unit.
   const waiting = nextSession(deck, history, today, putOff);
-  const untested = isTestDue ? deck.finalTest.filter((id) => !tested.has(id)) : [];
   const finalTest = waiting ? [] : untested;
   const extra = new Set(deck.sessions.flatMap((one) => (one.isExtra ? [one.number] : [])));
   const hadToday = sessionsOnce(history.sessions).filter(({ day }) => day === today);

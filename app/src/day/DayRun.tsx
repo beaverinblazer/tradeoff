@@ -191,9 +191,7 @@ function StepScreen(props: StepProps) {
           onNext={onNext}
           more={(given) => {
             const { answers } = store.state.history;
-            const answer = answers.findLast(
-              (one) => one.scenario === card.scenario && one.card !== 'defend',
-            );
+            const answer = answers.findLast((one) => one.scenario === card.scenario);
             return (
               answer && (
                 <AfterCard
