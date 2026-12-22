@@ -43,9 +43,9 @@ export interface Topic {
 
 export interface PlannedSession {
   number: number;
-  /** The episode it follows; none for the mock review before the course. */
+  /** The episode it follows; none for the mock review of week 0. */
   after: string | undefined;
-  /** A mock review: its day has an episode too. */
+  /** A mock review: offered beside the day, and never in it. */
   isExtra: boolean;
   seconds: number;
 }

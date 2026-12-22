@@ -14,7 +14,7 @@ import {
   sessionsOnce,
 } from './history.ts';
 import { type Use, lastMet, pickCard } from './pick.ts';
-import { type PutOff, nextSession } from './sessions.ts';
+import { type PutOff, mockReviewOf, nextSession } from './sessions.ts';
 import {
   AFTER_COURSE_SECONDS,
   AGAIN_GAP,
@@ -41,13 +41,15 @@ export interface Asked {
 export interface Plan {
   reviews: PlannedCard[];
   messy: PlannedCard | undefined;
-  /** The number of the AI session that is due. It takes the episode's place, but a mock review is extra. */
+  /** The number of the AI session that is due. It takes the episode's place. */
   session: number | undefined;
   /**
    * The next episode, unless one or a session in its place was done today, or such a session is due.
    * One more comes only when it was asked for.
    */
   episode: string | undefined;
+  /** The number of the mock review on offer beside the day: nothing else here counts it or waits for it. */
+  mockReview: number | undefined;
   /** Scenarios of the final test still to answer: it comes between the capstone and the closing unit. */
   finalTest: readonly string[];
   /** The first scenarios of what the episodes opened. */
@@ -293,15 +295,19 @@ export function planDay(
   const next = deck.episodes.find(({ id }) => !done.has(id));
   const isTestDue = next?.closing && !isFinalTestOver(deck, saved, today);
   const untested = isTestDue ? finalTestLeft(deck, saved) : [];
-  // A session that waits comes before the final test, and before the closing unit.
+  // A session that waits comes before the final test, and before the closing unit; a mock review,
+  // which is only offered, holds up neither.
   const waiting = nextSession(deck, history, today, putOff);
   const finalTest = waiting ? [] : untested;
   const extra = new Set(deck.sessions.flatMap((one) => (one.isExtra ? [one.number] : [])));
-  const hadToday = sessionsOnce(history.sessions).filter(({ day }) => day === today);
+  const hadSession = sessionsOnce(history.sessions).some(
+    ({ day, session }) => day === today && !extra.has(session),
+  );
   const hadEpisode = [...done.values()].some(({ day }) => day === today);
-  const session = hadEpisode || hadToday.length > 0 ? undefined : waiting;
-  const isTaken =
-    hadEpisode || hadToday.some((one) => !extra.has(one.session)) || session?.isExtra === false;
+  const session = hadEpisode || hadSession ? undefined : waiting;
+  // One AI session a day is enough.
+  const mockReview = session || hadSession ? undefined : mockReviewOf(deck, history, today, putOff);
+  const isTaken = hadEpisode || hadSession || session !== undefined;
   const following = untested.length > 0 ? undefined : next?.id;
   const isAsked = !waiting && asked?.day === today && asked.episode === following;
   const episode = isTaken && !isAsked ? undefined : following;
@@ -312,6 +318,7 @@ export function planDay(
     reviews,
     messy,
     session: session?.number,
+    mockReview: mockReview?.number,
     episode,
     finalTest,
     fresh,

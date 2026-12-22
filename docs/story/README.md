@@ -117,13 +117,13 @@ written, on decisions whose ladder is done by then, and each hides something els
 That makes 40 sessions and 138 episodes. A session takes the place of that day's episode, so this is
 once a week for somebody who learns on four or five days a week.
 
-**Mock reviews** are extra. Each is set outside the food company and outside the
+**Mock reviews** are extra: offers beside the day, which nothing waits for. Each is set outside the food company and outside the
 domains of the practice scenarios, on a problem that appears nowhere else in the course, and each has
 a fork that the course has not taught by then.
 
 | Mock review | When | The problem | Not taught yet |
 | --- | --- | --- | --- |
-| 0 | Week 0, before 1.1 | Cars rented by the minute: 3,000 cars in one city, opened with a phone, also in underground garages | Everything |
+| 0 | Week 0, from the day after 1.1 | Cars rented by the minute: 3,000 cars in one city, opened with a phone, also in underground garages | Every decision |
 | 1 | After unit 6 | An insurer on the morning after a storm: 60,000 claims with photos in a day, instead of 900 | What gives when more comes than we can do (27), where large photos travel (94), machines for the peak (37) |
 | 2 | After unit 12 | A weather service that warns 4 million people of floods, from 9,000 gauges that often report late | When a number is final (62), what happens when a region is lost (35), may a machine send the warning alone (66) |
 | 3 | After unit 19, before the final test | Greenhouses run from afar: 700 of them, with valves, heating and lamps that must go on when the line is dead | A fork that the course doesn't have: when a valve hears nothing, does it close, stay as it is or follow its last plan? |

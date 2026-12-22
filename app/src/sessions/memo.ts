@@ -3,6 +3,7 @@
 import { CodeNumber, Day, OptionId, Slug } from '@tradeoff/content/schema';
 import { useState } from 'preact/hooks';
 import { z } from 'zod';
+import type { LocalDay } from '../schedule/days.ts';
 import { ChatApp, Confidence, Part } from '../schedule/history.ts';
 
 /** A choice taken to the chat. It outlives a reload, which phones do behind the chat app. */
@@ -56,6 +57,10 @@ export function changeMemo(change: { [K in keyof Memo]?: Memo[K] | undefined }):
   }
   return memo;
 }
+
+/** The learner said “Not now” to a session. */
+export const putOffToday = (session: number, today: LocalDay) =>
+  changeMemo({ putOff: { ...readMemo().putOff, [session]: today } });
 
 /** The chat app the learner picked, and a way to change it. */
 export function useChat(): [ChatApp | undefined, (chat: ChatApp | undefined) => void] {

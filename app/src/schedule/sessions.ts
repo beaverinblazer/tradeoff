@@ -1,9 +1,10 @@
-// Which AI session is due, from the log and the content.
+// Which AI session is due, and which mock review is on offer, from the log and the content.
 import { episodesDone } from './boxes.ts';
 import { type LocalDay, addDays } from './days.ts';
 import type { Deck, PlannedSession } from './deck.ts';
+import { courseStart } from './first-test.ts';
 import type { History } from './history.ts';
-import { PUT_OFF_DAYS } from './rules.ts';
+import { BASELINE_DAYS, PUT_OFF_DAYS } from './rules.ts';
 
 /** When the learner put a session off, by its number. */
 export type PutOff = Readonly<Record<string, LocalDay>>;
@@ -21,11 +22,41 @@ export function waitingSessions(deck: Deck, history: History): PlannedSession[] 
 const isPutOff = (day: LocalDay | undefined, today: LocalDay) =>
   day !== undefined && day <= addDays(today, 1) && today < addDays(day, PUT_OFF_DAYS);
 
-/** The session that comes before the next episode: the first that waits and is not put off. */
+/**
+ * The session that takes the next episode's place: the first that waits and is not put off. A mock
+ * review takes no place.
+ */
 export const nextSession = (
   deck: Deck,
   history: History,
   today: LocalDay,
   putOff: PutOff,
 ): PlannedSession | undefined =>
-  waitingSessions(deck, history).find(({ number }) => !isPutOff(putOff[number], today));
+  waitingSessions(deck, history).find(
+    ({ number, isExtra }) => !isExtra && !isPutOff(putOff[number], today),
+  );
+
+/**
+ * The mock review to offer beside the day: the last one the learner has come to, from the day after
+ * its episode. That of week 0 comes the day after the first episode, and only while it can still be
+ * a first measurement: in the first week, and before any AI session has practised what it scores.
+ */
+export function mockReviewOf(
+  deck: Deck,
+  history: History,
+  today: LocalDay,
+  putOff: PutOff,
+): PlannedSession | undefined {
+  const done = episodesDone(history);
+  const start = courseStart(done);
+  const mock = deck.sessions.findLast(
+    ({ isExtra, after }) => isExtra && (after === undefined || done.has(after)),
+  );
+  if (!mock || start === undefined) return undefined;
+  const { number, after } = mock;
+  const opened = after === undefined ? start : (done.get(after)?.day ?? today);
+  const isLate =
+    after === undefined && (today >= addDays(start, BASELINE_DAYS) || history.sessions.length > 0);
+  const isDone = history.sessions.some(({ session }) => session === number);
+  return opened >= today || isLate || isDone || isPutOff(putOff[number], today) ? undefined : mock;
+}

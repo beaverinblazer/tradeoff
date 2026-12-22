@@ -19,10 +19,11 @@ import type { CodeResult, Expected } from './code.ts';
 import { type SessionCourse, decisionsOf } from './course.ts';
 import { HandOff } from './HandOff.tsx';
 import { CONFIDENTIAL, SESSION_KINDS, minutesOf } from './kinds.ts';
-import { changeMemo, readMemo, useChat } from './memo.ts';
+import { putOffToday, useChat } from './memo.ts';
 import { promptVersion, sessionPrompt } from './prompt.ts';
 import { ResultForm } from './ResultForm.tsx';
 import { Scores } from './Scores.tsx';
+import { whenPutOff } from './words.ts';
 import './sessions.css';
 
 interface SessionScreenProps {
@@ -31,10 +32,8 @@ interface SessionScreenProps {
   store: ProgressStore;
 }
 
-/** Back into the day, which leads on to Today when nothing is left. */
-const goOn = () => {
-  location.hash = '#/day';
-};
+/** Back into the day, which leads on to Today when nothing is left. A mock review is not part of it. */
+const backFrom = ({ kind }: Session) => (kind === 'mock-review' ? '#/today' : '#/day');
 
 const Elsewhere = ({ says }: { says: string }) => (
   <>
@@ -131,8 +130,8 @@ function OneSession({ session, course, store, done }: OneSessionProps) {
         </h1>
         <Result session={session} course={course} last={last} />
         <p class="actions">
-          <a class="button main" href="#/day">
-            Go on with today
+          <a class="button main" href={backFrom(session)}>
+            {session.kind === 'mock-review' ? 'Back to today' : 'Go on with today'}
           </a>
           <button
             type="button"
@@ -203,17 +202,17 @@ function OneSession({ session, course, store, done }: OneSessionProps) {
         <section>
           <h2>No time now?</h2>
           <p>
-            Put it off and go on with the next episode. It stays in the list of AI sessions, and
-            comes up again in a week.
+            {session.kind === 'mock-review'
+              ? `Your day goes on without it. ${whenPutOff(session)}`
+              : 'Put it off and go on with the next episode. It stays in the list of AI sessions, and comes up again in a week.'}
           </p>
           <p class="actions">
             <button
               type="button"
               class="button"
               onClick={() => {
-                const { putOff } = readMemo();
-                changeMemo({ putOff: { ...putOff, [session.number]: localDay(new Date()) } });
-                goOn();
+                putOffToday(session.number, localDay(new Date()));
+                location.hash = backFrom(session);
               }}
             >
               Not now

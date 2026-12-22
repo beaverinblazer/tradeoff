@@ -8,6 +8,32 @@
   margin: 0 0 var(--space-3);
 }
 
+.welcome p {
+  margin: 0 0 var(--space-4);
+}
+
+/* What Today offers beside the day: a test, a mock review. */
+.offer {
+  margin-bottom: var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+}
+
+.offer p {
+  margin: 0 0 var(--space-3);
+}
+
+.offer p:last-child {
+  margin: 0;
+}
+
+/* It takes the focus in place of the button that was pressed. */
+.offer p:focus {
+  outline: none;
+}
+
 .parts {
   margin: 0 0 var(--space-4);
   border: 1px solid var(--line);
@@ -41,7 +67,8 @@
 }
 
 .day .button.main + p,
-.day > section + p {
+.day > section + p,
+.day > .button.main + section {
   margin-top: var(--space-3);
 }
 

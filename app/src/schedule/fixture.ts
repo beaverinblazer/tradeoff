@@ -172,6 +172,14 @@ export class Learner {
     return this;
   }
 
+  /** Does the mock review on offer. */
+  doesMock() {
+    const { mockReview } = this.plan;
+    if (mockReview === undefined) throw new Error('no mock review is on offer');
+    this.history = recordSession(this.history, mockReview, [], this.now());
+    return this;
+  }
+
   /** The same result code each time, with these weak decisions. */
   pastesCode(...weak: number[]) {
     const scoring: Scoring = { scores: [1, 2], chat: 'claude', prompt: '1.1', source: 'code' };

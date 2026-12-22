@@ -2,19 +2,16 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from './days.ts';
 import { Learner, decision, deckWith, episode, forks, later, session } from './fixture.ts';
-import { EPISODE_SECONDS, PUT_OFF_DAYS, SESSION_SECONDS } from './rules.ts';
+import { recordSession } from './history.ts';
+import { BASELINE_DAYS, PUT_OFF_DAYS } from './rules.ts';
 import { waitingSessions } from './sessions.ts';
 
 const DAY = '2026-12-22';
 const day = (n: number) => addDays(DAY, n);
 
 const episodes = [episode('one', 1, 1), episode('two', 2), episode('three', 3), later];
-const deck = deckWith({
-  decisions: [decision(1)],
-  scenarios: forks(1, 9),
-  episodes,
-  sessions: [session(30, 'two', 'mock-review'), session(20, 'two'), session(10, 'one')],
-});
+const sessions = [session(30, 'two', 'mock-review'), session(20, 'two'), session(10, 'one')];
+const deck = deckWith({ decisions: [decision(1)], scenarios: forks(1, 9), episodes, sessions });
 const learner = () => new Learner(deck, DAY);
 
 describe('the AI session that is due', () => {
@@ -39,38 +36,6 @@ describe('the AI session that is due', () => {
     one.on(day(2));
     expect(one.plan.session).toBeUndefined();
     expect(one.plan.episode).toBe('two');
-  });
-
-  it('a mock review comes after the session that follows the same episode, a day later', () => {
-    const one = learner().does('one').on(day(1)).doesSession().on(day(2)).does('two');
-    one.on(day(3));
-    expect(one.plan.session).toBe(20);
-    one.doesSession();
-    expect(one.plan.session).toBeUndefined();
-    one.on(day(4));
-    expect(one.plan.session).toBe(30);
-  });
-
-  it('a mock review is extra: its day has its episode, before and after it is done', () => {
-    const start = deckWith({ episodes, sessions: [session(5, undefined, 'mock-review')] });
-    const one = new Learner(start, DAY);
-    expect(one.plan).toMatchObject({ session: 5, episode: 'one' });
-    one.doesSession();
-    expect(one.plan).toMatchObject({ session: undefined, episode: 'one' });
-    one.does('one');
-    expect(one.plan).toMatchObject({ session: undefined, episode: undefined });
-  });
-
-  it('a last mock review does not open the closing unit before the final test', () => {
-    const end = deckWith({
-      course: { units: deckUnits, tests: { weekZero: [], final: ['kept'] } },
-      episodes: [episode('last', 1), episode('closing', 1, undefined, 3)],
-      sessions: [session(9, 'last', 'mock-review')],
-    });
-    const one = new Learner(end, DAY).does('last').on(day(1));
-    expect(one.plan).toMatchObject({ session: 9, episode: undefined, finalTest: [] });
-    one.doesSession();
-    expect(one.plan).toMatchObject({ episode: undefined, finalTest: ['kept'] });
   });
 
   it('comes before the final test, which waits for it', () => {
@@ -108,12 +73,6 @@ describe('the AI session that is due', () => {
       expect(one.plan.session, kind).toBe(10);
       expect(one.plan.seconds, kind).toBe(minutes * 60);
     }
-  });
-
-  it('a mock review counts beside its day’s episode', () => {
-    const start = deckWith({ episodes, sessions: [session(5, undefined, 'mock-review')] });
-    const { plan } = new Learner(start, DAY);
-    expect(plan.seconds).toBe(SESSION_SECONDS['mock-review'] + EPISODE_SECONDS);
   });
 });
 
@@ -155,6 +114,123 @@ describe('a session put off', () => {
   it('by a clock that was far ahead is not put off', () => {
     const one = learner().does('one').on('2030-01-01').putsOff(10).on(day(1));
     expect(one.plan.session).toBe(10);
+  });
+});
+
+describe('a mock review', () => {
+  const [START, LAST] = [5, 30];
+  const course = deckWith({
+    decisions: [decision(1)],
+    scenarios: forks(1, 9),
+    episodes,
+    sessions: [session(START, undefined, 'mock-review'), ...sessions],
+  });
+  const starts = () => new Learner(course, DAY);
+  /** The morning after the episode that a session and a mock review follow. */
+  const bothWait = () => starts().does('one').putsOff(10).does('two').on(day(1));
+
+  it('is never the session of the day, nor in its time, and its day has its episode', () => {
+    const one = starts().does('one').putsOff(10).on(day(1));
+    expect(one.plan).toMatchObject({ mockReview: START, session: undefined, episode: 'two' });
+    const without = new Learner(deck, DAY).does('one').putsOff(10).on(day(1));
+    expect(one.plan.seconds).toBe(without.plan.seconds);
+    one.doesMock();
+    expect(one.plan).toMatchObject({ mockReview: undefined, session: undefined, episode: 'two' });
+    expect(one.plan.seconds).toBe(without.plan.seconds);
+  });
+
+  it('done on a day with an AI session, it leaves the session in its place', () => {
+    const one = starts().does('one').on(day(1));
+    expect(one.plan.session).toBe(10);
+    one.history = recordSession(one.history, START, [], new Date(`${day(1)}T10:00`));
+    expect(one.plan.session).toBe(10);
+  });
+
+  it('that of week 0 is on offer from the day after the first episode, never on the first day', () => {
+    const one = starts();
+    expect(one.plan.mockReview).toBeUndefined();
+    expect(one.on(day(3)).plan.mockReview).toBeUndefined();
+    one.does('one').putsOff(10);
+    expect(one.plan.mockReview).toBeUndefined();
+    expect(one.on(day(4)).plan.mockReview).toBe(START);
+  });
+
+  it('that of week 0 is on offer in the first week only', () => {
+    const one = starts().does('one');
+    one.putOff = { 10: day(3) };
+    expect(one.on(day(BASELINE_DAYS - 1)).plan.mockReview).toBe(START);
+    expect(one.on(day(BASELINE_DAYS)).plan.mockReview).toBeUndefined();
+  });
+
+  it('that of week 0 is no first measurement once an AI session was done', () => {
+    const one = starts().does('one').on(day(1)).doesSession().on(day(2));
+    expect(one.plan.mockReview).toBeUndefined();
+    expect(waitingSessions(course, one.history).map(({ number }) => number)).toContain(START);
+  });
+
+  it('leaves its day to an AI session, due or done, and comes after it', () => {
+    const one = bothWait();
+    expect(one.plan).toMatchObject({ session: 20, mockReview: undefined });
+    one.doesSession();
+    expect(one.plan).toMatchObject({ session: undefined, mockReview: undefined });
+    expect(one.on(day(2)).plan.mockReview).toBe(LAST);
+  });
+
+  it('comes at once when that session is put off, and is not on offer the day of its episode', () => {
+    expect(bothWait().putsOff(20).plan.mockReview).toBe(LAST);
+    const one = starts().on(day(-20)).does('one').on(DAY).putsOff(10).does('two').putsOff(20);
+    expect(one.plan.mockReview).toBeUndefined();
+  });
+
+  it('put off, comes up again after a week; that of week 0 does not', () => {
+    const one = bothWait().doesSession().on(day(2)).putsOff(LAST).putsOff(10);
+    expect(one.plan.mockReview).toBeUndefined();
+    one.putOff = { [LAST]: day(2), 10: day(5) };
+    expect(one.on(day(1 + PUT_OFF_DAYS)).plan.mockReview).toBeUndefined();
+    expect(one.on(day(2 + PUT_OFF_DAYS)).plan.mockReview).toBe(LAST);
+    for (let first = 1; first < BASELINE_DAYS; first++) {
+      const early = starts().does('one').on(day(first)).putsOff(START);
+      expect(early.on(day(first + PUT_OFF_DAYS)).plan.mockReview).toBeUndefined();
+    }
+  });
+
+  it('only the last one the learner has come to is on offer; the others stay in the list', () => {
+    const later = deckWith({
+      episodes,
+      sessions: [session(6, 'one', 'mock-review'), session(7, 'two', 'mock-review')],
+    });
+    const one = new Learner(later, DAY).does('one').on(day(1));
+    expect(one.plan.mockReview).toBe(6);
+    one.does('two').on(day(2));
+    expect(one.plan.mockReview).toBe(7);
+    one.doesMock();
+    expect(one.on(day(3)).plan.mockReview).toBeUndefined();
+    expect(waitingSessions(later, one.history).map(({ number }) => number)).toEqual([6]);
+  });
+
+  describe('at the end of the course', () => {
+    const end = deckWith({
+      course: { units: deckUnits, tests: { weekZero: [], final: ['kept'] } },
+      episodes: [episode('last', 1), episode('closing', 1, undefined, 3)],
+      sessions: [session(9, 'last', 'mock-review')],
+    });
+    const atEnd = () => new Learner(end, DAY).does('last').on(day(1));
+
+    it('holds up neither the final test nor, after it, the closing unit: untouched, put off or done', () => {
+      const ways = [atEnd(), atEnd().putsOff(9), atEnd().doesMock()];
+      for (const one of ways) {
+        expect(one.plan).toMatchObject({ finalTest: ['kept'], episode: undefined });
+        one.answers({ topic: 1, scenario: 'kept', card: 'fork', part: 'final-test' });
+        expect(one.plan).toMatchObject({ finalTest: [], episode: 'closing' });
+      }
+    });
+
+    it('does not stand before one more episode', () => {
+      const one = bothWait().putsOff(20).does('three');
+      expect(one.plan.mockReview).toBe(LAST);
+      expect(one.answersAll().plan.more).toEqual({ episode: 'later' });
+      expect(one.goesOn().history.episodes).toHaveLength(4);
+    });
   });
 });
 

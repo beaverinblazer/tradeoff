@@ -1,20 +1,4 @@
-/* The two tests: their offers on Today. The test itself looks like the day. */
-.test-offer {
-  margin-bottom: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: var(--space-3);
-}
-
-.test-offer p {
-  margin: 0 0 var(--space-3);
-}
-
-.test-offer .actions {
-  margin: 0;
-}
-
+/* The two tests: what Today says once the first is put off. The test itself looks like the day. */
 .test-line {
   margin: var(--space-3) 0;
   color: var(--muted);

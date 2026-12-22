@@ -7,8 +7,10 @@ import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
 import { localDay } from '../schedule/days.ts';
 import { changeMemo } from '../sessions/memo.ts';
+import { MockOffer } from '../sessions/MockOffer.tsx';
 import { type Day, type DayPart, aboutMinutes, titleOf, totals } from './day.ts';
 import { useDayNow, useToday } from './useDay.ts';
+import { Welcome } from './Welcome.tsx';
 import './day.css';
 
 export interface DayProps {
@@ -44,6 +46,7 @@ export function Today({ content, store }: DayProps) {
   return (
     <div class="day">
       <h1>Today</h1>
+      {!day.isCourseBegun && <Welcome />}
       <FirstTestOffer content={content} store={store} today={today} />
       <FinalTestOffer content={content} store={store} today={today} isNext={!day.next} />
       {day.next && !day.isOnTop ? (
@@ -52,6 +55,7 @@ export function Today({ content, store }: DayProps) {
         // With only the final test to do, it is not true that nothing is.
         !(day.waitsForTest && day.parts.length === 0) && <Over day={day} onTop={onTop} />
       )}
+      {day.mockReview && <MockOffer key={day.day} {...day.mockReview} />}
       {content.sessions.length > 0 && (
         <p>
           <a class="button" href="#/sessions">
@@ -74,7 +78,7 @@ function Ahead({ day }: { day: Day }) {
       <p>
         {done === 0
           ? `Today takes ${aboutMinutes(secondsLeft)}.`
-          : `${done} of ${done + left} done, ${aboutMinutes(secondsLeft)} left.`}
+          : `${left === 0 ? 'Nearly done' : `${done} of ${done + left} done`}, ${aboutMinutes(secondsLeft)} left.`}
       </p>
       <Parts parts={day.parts} />
       <button type="button" class="button main" onClick={goOn}>
@@ -87,22 +91,23 @@ function Ahead({ day }: { day: Day }) {
 function Parts({ parts }: { parts: readonly DayPart[] }) {
   return (
     <ul class="parts">
-      {parts.map(({ id, title, done, left, secondsLeft }) => (
-        <li key={title} {...(left === 0 ? { class: 'done' } : {})}>
-          <span>{title}</span>
-          <span class="much">{howMuch(id, done, left, secondsLeft)}</span>
+      {parts.map((part) => (
+        <li key={part.title} {...(part.left + part.again === 0 ? { class: 'done' } : {})}>
+          <span>{part.title}</span>
+          <span class="much">{howMuch(part)}</span>
         </li>
       ))}
     </ul>
   );
 }
 
-function howMuch(id: DayPart['id'], done: number, left: number, seconds: number): string {
+function howMuch({ id, done, left, again, secondsLeft }: DayPart): string {
   const isOne = id === 'episode' || id === 'session' || id === 'messy';
-  if (left === 0) return isOne ? 'Done' : `${done} done`;
-  if (isOne) return aboutMinutes(seconds);
+  if (left + again === 0) return isOne ? 'Done' : `${done} done`;
+  const time = aboutMinutes(secondsLeft);
+  if (isOne) return time;
   const cards = done === 0 ? counted(left, 'card') : `${done} of ${done + left} done`;
-  return `${cards}, ${aboutMinutes(seconds)}`;
+  return [cards, ...(again > 0 ? [`${again} once more`] : []), time].join(', ');
 }
 
 const doneIn = ({ id, title, done }: DayPart): string => {

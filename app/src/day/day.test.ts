@@ -148,15 +148,70 @@ describe('an AI session that is due', () => {
     expect(idsOf(again)).toContain('episode');
   });
 
-  it('that is a mock review is extra: the episode follows it', () => {
+  it('that is a mock review is beside the day: in none of its parts or times, also once it is done', () => {
     const mock = { kind: 'mock-review', checkpoint: 1 } as const;
     const due = withSession(begun(), at(5), mock);
-    expect(idsOf(due)).toEqual(expect.arrayContaining(['session', 'episode']));
-    expect(idsOf(due).indexOf('session')).toBeLessThan(idsOf(due).indexOf('episode'));
-    expect(due.next?.part).toBe('session');
-    expect(due.parts.find(({ id }) => id === 'session')).toMatchObject({ secondsLeft: 30 * 60 });
-    const history = recordSession(begun(), session.number, [], at(5));
-    expect(withSession(history, at(5), mock).next?.part).toBe('episode');
+    expect(due.mockReview).toMatchObject({ session: { number: session.number }, seconds: 30 * 60 });
+    const done = withSession(recordSession(begun(), session.number, [], at(5)), at(5), mock);
+    expect(done.mockReview).toBeUndefined();
+    for (const { parts, next } of [due, done]) {
+      expect(parts).toEqual(day(begun(), at(5)).parts);
+      expect(next?.part).toBe('episode');
+    }
+  });
+});
+
+describe('the count of the cards', () => {
+  /** Goes through a day's cards; each topic's first answer is wrong so many times. */
+  const through = (start: History, on: number, wrongs: number) => {
+    let history = start;
+    const seen: { topic: Answer['topic']; count: number; isAgain: boolean }[] = [];
+    const lost = new Map<unknown, number>();
+    for (;;) {
+      const now = day(history, at(on));
+      const { next } = now;
+      if (!next || !('card' in next)) return { seen, history, end: now };
+      const own = found(
+        now.parts.find(({ id }) => id === next.part),
+        'part',
+      );
+      const { topic } = next.card;
+      seen.push({ topic, count: own.done + own.left, isAgain: next.isAgain });
+      const times = lost.get(topic) ?? 0;
+      lost.set(topic, times + 1);
+      const result = times < wrongs ? 'wrong' : 'right';
+      history = recordAnswer(history, { ...next.card, result, confidence: 'low' }, at(on));
+    }
+  };
+
+  it('of new decisions does not grow when one is wrong: it comes back as once more', () => {
+    const start = recordEpisode(emptyHistory(), 'fixture-lunch', at(1));
+    const { seen, end } = through(start, 1, 1);
+    expect(seen.map(({ count }) => count)).toEqual(seen.map(() => 2));
+    expect(seen.map(({ isAgain }) => isAgain)).toEqual([false, false, true]);
+    expect(end.parts.find(({ id }) => id === 'new')).toMatchObject({ done: 2, left: 0, again: 0 });
+  });
+
+  it('of new decisions all right has none that comes once more', () => {
+    const { seen } = through(begun(), 2, 0);
+    expect(seen.length).toBeGreaterThan(1);
+    expect(seen.every(({ isAgain }) => !isAgain)).toBe(true);
+  });
+
+  it('of a new decision’s own first cards, one after a wrong answer is not once more', () => {
+    const { seen } = through(begun(), 2, 1);
+    expect(new Set(seen.map(({ count }) => count)).size).toBe(1);
+    expect(seen.filter(({ isAgain }) => !isAgain)).toHaveLength(seen[0]?.count ?? 0);
+    const own = seen.filter(({ topic }) => topic === 13).map(({ isAgain }) => isAgain);
+    expect(own.slice(0, 3)).toEqual([false, false, false]);
+  });
+
+  it('of reviews does not grow either', () => {
+    const episodes = deck.episodes.map(({ id }) => id);
+    const start = episodes.reduce((all, id) => recordEpisode(all, id, at(1)), emptyHistory());
+    const { seen } = through(through(start, 1, 0).history, 4, 1);
+    expect(seen.some(({ isAgain }) => isAgain)).toBe(true);
+    expect(new Set(seen.map(({ count }) => count)).size).toBe(1);
   });
 });
 

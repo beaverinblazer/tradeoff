@@ -93,7 +93,7 @@ export function FirstTestOffer(props: OfferProps) {
     );
   }
   return (
-    <section class="test-offer">
+    <section class="offer">
       <h2>
         {answered > 0
           ? `The first test: ${answered} of ${answered + left.length} done`
@@ -142,7 +142,7 @@ export function FinalTestOffer({ isNext, ...props }: OfferProps & { isNext: bool
   if (left.length === 0) return null;
   const hadFirst = history.answers.some(({ part }) => part === 'week-zero-test');
   return (
-    <section class="test-offer">
+    <section class="offer">
       <h2>
         {answered > 0
           ? `The final test: ${answered} of ${answered + left.length} done`

@@ -81,7 +81,9 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 | Next episode | About 6 min | A story paragraph, the diagram, one exercise, and the next steps of a decision ladder |
 | New decisions | About 3 min | The first fresh scenarios of the decision the episode introduced |
 
-**After every three or four episodes** an AI session takes the place of that day's episode: about once a week for somebody who learns on four or five days a week. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. A boss fight and your own design take about 15 minutes, a teach-back, a drill and a field mission about 10. Mock reviews at the checkpoints are extra, at about 30 minutes each.
+**After every three or four episodes** an AI session takes the place of that day's episode: about once a week for somebody who learns on four or five days a week. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. A boss fight and your own design take about 15 minutes, a teach-back, a drill and a field mission about 10. Mock reviews, at about 30 minutes each, are offers beside the day and never part of it.
+
+**The first day** has a welcome, the first episode with its first cards, and one offer, the first test. Nothing longer stands before the first lesson.
 
 **Missed days** don't pile up: reviews are capped, and Today picks up where you are.
 
@@ -179,11 +181,13 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 
 **How a day runs** (`app/src/day/`):
 
+- **Until the first episode is done** Today opens with a welcome in three sentences: what Tradeoff teaches, that a day takes 15 to 20 minutes, and that everything is saved on this device only.
 - **Today** lists the parts of the day with their times, and one button starts it or goes on. The cards an episode will open are counted before it is done, so the time doesn't jump.
 - **After each answer** the day is worked out again from the log, so leaving, reloading or answering in another tab changes nothing. An answer is saved before Next, and a card answered in two tabs counts once, with its first answer.
 - **After a reload,** or a Defend that was left, the card answered last is there again with what its answer was worth, until Next. That is kept in this browser only.
-- **How far it is** is told in time, in the bar as in the words next to it: an episode is one thing to do, but most of the day. A review that comes back after a wrong answer says “once more”.
-- **An AI session that is due** stands in the episode's place, and once it is done the day has no episode. A mock review is extra: the episode still comes. When an episode was already done that day, the session waits for the next one. It has an address of its own, so it is still there when a phone reloads the page behind the chat app, and it leads back into the day.
+- **How far it is** is told in time, in the bar as in the words next to it: an episode is one thing to do, but most of the day. A card that comes back after a wrong answer, a review or a new one, says “once more” and is not counted a second time, so “1 of 2” doesn't become “2 of 3”.
+- **An AI session that is due** stands in the episode's place, and once it is done the day has no episode. When an episode was already done that day, the session waits for the next one. It has an address of its own, so it is still there when a phone reloads the page behind the chat app, and it leads back into the day.
+- **A mock review** is an offer in a card of its own under the day, with its length, why it is worth it and “Not now”. It is in neither the day's list nor its minutes, Start never leads to it, and its screen leads back to Today.
 - **A day that crosses midnight** ends on Today after the card or episode at hand; the new day starts with the button. An episode finished after midnight is the new day's episode.
 - **The two tests** are not part of the day's time. Today offers them over its list (see Measuring whether it works).
 - **At the end** Today says what was done, and nothing about how long it took or about days that were missed.
@@ -233,12 +237,14 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 | Challenge drill | In rotation | Three designs on decisions already taught are pitched one after the other, in a few sentences each. For each you have 90 seconds for your best question, by voice, and may ask one more. How good the questions were is said only at the end, in one grade over all three |
 | Field mission | In rotation | You log a question you asked at work and the answer you got; the AI helps you read it |
 | Ask why | Any answered card | You ask about the card in front of you; its context goes along, and nothing comes back |
-| Mock review | Week 0, before the first episode, then at the three checkpoints | A full review on a held-out practice problem, about 30 minutes |
+| Mock review | Offered in week 0, from the second day on, then at the three checkpoints | A full review on a held-out practice problem, about 30 minutes |
 
 **When a session comes** (`app/src/schedule/sessions.ts`):
 
-- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. A mock review is extra: its day has its episode too. There is one session a day, unless the learner goes on after the day is done, and the final test waits for the last one.
+- **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. There is one session a day, unless the learner goes on after the day is done, and the final test waits for the last one.
 - **It can be put off.** “Not now” lets the next episode come at once. The session stays in the list of AI sessions and comes up again after a week. What was put off is kept in this browser, apart from the log.
+- **A mock review takes no place.** It is offered from the day after its episode, on a day without another AI session, for as long as the learner doesn't answer; “Not now” is quiet for a week. Only the last one they have come to is offered, and the ones before it stay in the list. Nothing waits for it: not the next episode, not the final test, not the closing unit.
+- **The mock review of week 0** is offered from the day after the first episode, for a week from that episode, like the first test, and only until another AI session is done. An episode or a few teach little of what it scores; after a week the course has taught estimating, comparing options and questioning a design, and an AI session has practised just that with a grade. It is offered once: “Not now” lasts longer than its week. It stays in the list, as practice.
 - **It can be done again** from the list, as often as the learner wants.
 
 **From a card:**
@@ -272,7 +278,7 @@ No key and no server: the prompt goes in by a click, and the result comes back a
 
 ## Measuring whether it works
 
-A mock design review in week 0 sets the baseline. The same scoring guide is used again at three checkpoints, after about a third, two thirds and all of the course, each time on a new practice problem held out from the course.
+A mock design review in week 0 sets the baseline, for a learner who takes the offer; without it, the first checkpoint is what later ones are compared with. The same scoring guide is used again at three checkpoints, after about a third, two thirds and all of the course, each time on a new practice problem held out from the course.
 
 | Dimension | What a 4 out of 4 looks like |
 | --- | --- |

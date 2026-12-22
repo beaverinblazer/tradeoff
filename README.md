@@ -75,6 +75,8 @@ the screen, in local storage, for a reload. With `./tradeoff dev` running,
 <http://localhost:5173/preview/day.html> is the app on the made-up course, with buttons for the next
 day, a month later and a fresh start.
 
+Today also has what is offered beside the day: the two tests, and in `day.mockReview` a mock review.
+
 `app/src/sessions/` has the AI sessions: the prompt (`prompt.ts`), the result code (`code.ts`), Defend and
 Ask why, and their screens: `#/session/7`, `#/sessions` and `#/defend`. `planDay` says which session is
 due, in `plan.session`, and the running day leads to its address; the session leads back to `#/day`. The

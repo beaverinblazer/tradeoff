@@ -326,8 +326,7 @@ describe('the session’s screen', () => {
 
   it('put off, it lets the next episode come and stays in the list', async () => {
     location.hash = '#/session/2';
-    // The mock review of week 0 is done, so that this one is next.
-    const log = recordSession(after(...RUSH), 1, [], new Date(2026, 11, 21, 12));
+    const log = after(...RUSH);
     const { store, unmount } = await session(2, log);
     const plan = () => planDay(deckOf(course), store.state.history, TODAY, readMemo().putOff);
     expect(plan()).toMatchObject({ session: 2, episode: undefined });

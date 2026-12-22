@@ -4,11 +4,12 @@ import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
 import { found } from '../cards/library.ts';
+import type { Content } from '../content/content.ts';
 import { fixtureContent } from '../content/fixture.ts';
 import { readSaved } from '../progress/database.ts';
 import { ProgressStore } from '../progress/store.ts';
 import { deckOf } from '../schedule/deck.ts';
-import { emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
+import { emptyHistory, recordAnswer, recordEpisode, recordSession } from '../schedule/history.ts';
 import { checkDigit } from '../sessions/code.ts';
 import { changeMemo, readMemo } from '../sessions/memo.ts';
 import { dayOf } from './day.ts';
@@ -16,23 +17,23 @@ import { dayOf } from './day.ts';
 const content = fixtureContent();
 let store: ProgressStore;
 
-const show = () => render(<App store={store} content={Promise.resolve(content)} />);
+const show = (its = content) => render(<App store={store} content={Promise.resolve(its)} />);
 /** The app at a screen, with the log read; again after a cleanup it is as after a reload. */
-async function open(hash = '#/today') {
+async function open(hash = '#/today', its = content) {
   location.hash = hash;
   store = new ProgressStore();
   await store.load();
-  show();
+  show(its);
   await screen.findByRole('heading', { level: 1 });
   await waitFor(() => {
     expect(page()).not.toMatch(/Loading|One moment/);
   });
 }
-const reload = async () => {
+const reload = async (its = content) => {
   await store.record(emptyHistory());
   cleanup();
   store.close();
-  await open(location.hash);
+  await open(location.hash, its);
 };
 
 beforeEach(() => {
@@ -318,6 +319,157 @@ describe('a day', () => {
 });
 
 const UNIT = ['fixture-lunch', 'fixture-weak-point', 'fixture-busy-second', 'fixture-outage'];
+
+describe('the first day', () => {
+  const WELCOME = 'Welcome to Tradeoff';
+
+  it('opens with what Tradeoff is, how long a day takes and where it is saved, in three sentences', async () => {
+    await open();
+    const welcome = screen.getByRole('heading', { name: WELCOME }).parentElement;
+    const text = welcome?.querySelector('p')?.textContent ?? '';
+    expect(text).toMatch(/judge system designs/);
+    expect(text).toMatch(/15 to 20 minutes a day/);
+    expect(text).toMatch(/saved on this device only/);
+    expect(text.match(/\.( |$)/g)).toHaveLength(3);
+    // Before anything that is asked of the learner.
+    expect(document.querySelector('.day h2')?.textContent).toBe(WELCOME);
+  });
+
+  it('keeps its welcome until the first episode is done, and not longer', async () => {
+    await open();
+    await start();
+    location.hash = '#/today';
+    expect(await screen.findByRole('heading', { name: WELCOME })).toBeTruthy();
+    await store.record(recordEpisode(emptyHistory(), 'fixture-lunch', new Date()));
+    await waitFor(() => {
+      expect(screen.queryByRole('heading', { name: WELCOME })).toBeNull();
+    });
+  });
+
+  it('says that a new card comes once more, and counts it no second time', async () => {
+    await seed('fixture-lunch');
+    await open('#/day');
+    const wrong = () => {
+      const { next } = dayOf(content, deckOf(content), store.state.history, new Date());
+      if (!next || !('card' in next)) throw new Error('no card is next');
+      return { ...next.card, result: 'wrong', confidence: 'low' } as const;
+    };
+    expect(title()).toBe('New decisions 1 of 2');
+    await store.record(recordAnswer(emptyHistory(), wrong(), new Date()));
+    await store.record(recordAnswer(emptyHistory(), wrong(), new Date()));
+    await reload();
+    expect(title()).toBe('New decisions, once more');
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(page()).toContain('Nearly done, about 1 minute left.');
+    });
+    expect(document.querySelector('.parts li:last-child')?.textContent).toContain(
+      '2 of 2 done, 1 once more, about 1 minute',
+    );
+  });
+});
+
+describe('a mock review', () => {
+  const mocks = (...after: (string | undefined)[]): Content['sessions'] => {
+    const [boss] = content.sessions;
+    return after.map((episode, i) => ({
+      ...found(boss, 'session'),
+      id: `fixture-mock-${i}`,
+      number: 40 + i,
+      kind: 'mock-review',
+      title: `FIXTURE: mock ${i}`,
+      checkpoint: i,
+      after: episode,
+      unit: undefined,
+      hiddenFlaws: [],
+    }));
+  };
+  const withMocks = { ...content, sessions: mocks(undefined, 'fixture-outage') };
+  const offer = () => screen.queryByRole('heading', { name: /mock review/ });
+
+  it('is not there on the first day, and Start leads into the lesson', async () => {
+    await open('#/today', withMocks);
+    expect(page()).not.toMatch(/mock/i);
+    expect(page()).toContain('Today takes about 7 minutes.');
+    await start();
+    expect(title()).toBe('Episode 1.1');
+    await doTheRest();
+    expect(page()).not.toMatch(/mock/i);
+  });
+
+  it('is offered from the second day on, with its length and its reason, beside the day', async () => {
+    await seed('fixture-lunch');
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/today', content);
+    const [list, takes] = [document.querySelector('.parts'), /Today takes [^.]+/.exec(page())?.[0]];
+    const without = list?.textContent;
+    cleanup();
+    store.close();
+    await open('#/today', withMocks);
+    const card = offer()?.parentElement?.textContent;
+    expect(card).toContain('FIXTURE: mock 0, about 30 minutes in your own chat app');
+    expect(card).toContain('you can see what has changed');
+    expect(document.querySelector('.parts')?.textContent).toBe(without);
+    expect(page()).toContain(takes);
+    expect([...document.querySelectorAll('.button.main')].map((one) => one.textContent)).toEqual([
+      'Start',
+    ]);
+    await start();
+    expect(title()).not.toContain('mock');
+  });
+
+  it('put off, it is gone, and the keyboard is at what that means', async () => {
+    await seed('fixture-lunch');
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/today', withMocks);
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    expect(offer()).toBeNull();
+    expect(document.activeElement?.textContent).toMatch(
+      /^The mock review is put off.*only in your first week/,
+    );
+    expect(readMemo().putOff).toEqual({ 40: '2026-12-02' });
+    await reload(withMocks);
+    expect(page()).not.toMatch(/mock/i);
+    fireEvent.click(screen.getByRole('link', { name: 'All AI sessions' }));
+    expect(await screen.findByRole('link', { name: 'FIXTURE: mock 0' })).toBeTruthy();
+  });
+
+  it('put off on its own screen, or done there, it leads back to Today and not into the day', async () => {
+    await seed('fixture-lunch');
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/today', withMocks);
+    fireEvent.click(screen.getByRole('link', { name: 'To the mock review' }));
+    await waitFor(() => {
+      expect(title()).toBe('FIXTURE: mock 0');
+    });
+    expect(page()).toContain('Your day goes on without it.');
+    expect(page()).not.toContain('go on with the next episode');
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    await waitFor(() => {
+      expect(title()).toBe('Today');
+    });
+    expect(offer()).toBeNull();
+    await store.record(recordSession(emptyHistory(), 40, [], new Date()));
+    location.hash = '#/session/40';
+    const back = await screen.findByRole('link', { name: 'Back to today' });
+    expect(back.getAttribute('href')).toBe('#/today');
+  });
+
+  it('a later one says that it comes back in a week, and is still there when the day is done', async () => {
+    await seed(...UNIT);
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/today', withMocks);
+    await start();
+    await doTheRest();
+    expect(page()).toContain('That’s it for today');
+    expect(screen.getByRole('button', { name: 'One more episode' })).toBeTruthy();
+    expect(offer()?.parentElement?.textContent).toContain('FIXTURE: mock 1, about 30 minutes');
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    expect(document.activeElement?.textContent).toMatch(
+      /^The mock review is put off.*Today offers it again in a week/,
+    );
+  });
+});
 
 describe('one more episode', () => {
   const more = () => screen.getByRole('button', { name: 'One more episode' });

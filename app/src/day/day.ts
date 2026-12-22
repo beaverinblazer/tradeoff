@@ -15,7 +15,7 @@ import {
   sessionsOnce,
 } from '../schedule/history.ts';
 import { type Asked, type Plan, type PlannedCard, planDay } from '../schedule/plan.ts';
-import { EPISODE_SECONDS, SECONDS } from '../schedule/rules.ts';
+import { EPISODE_SECONDS, FIRST_DAY, SECONDS } from '../schedule/rules.ts';
 import type { PutOff } from '../schedule/sessions.ts';
 
 /** One thing to do. */
@@ -23,7 +23,7 @@ export type Step =
   | {
       part: 'reviews' | 'messy' | 'new';
       card: PlannedCard;
-      /** A review that comes back, because its last answer today was wrong. */
+      /** It comes back, because the last answer on it today was wrong. */
       isAgain: boolean;
     }
   | { part: 'session'; session: Session }
@@ -32,9 +32,11 @@ export type Step =
 export interface DayPart {
   id: Step['part'];
   title: string;
-  /** Cards, or 1 for an episode or a session. */
+  /** Cards, or 1 for an episode or a session. Their sum doesn't grow with wrong answers. */
   done: number;
   left: number;
+  /** Cards still to come once more after a wrong answer, in neither of the two. */
+  again: number;
   secondsDone: number;
   secondsLeft: number;
 }
@@ -44,10 +46,14 @@ export interface Day {
   /** In the order they come; only those with something in them. */
   parts: readonly DayPart[];
   next: Step | undefined;
+  /** A mock review on offer, beside the day: in none of its parts or times. */
+  mockReview: { session: Session; seconds: number } | undefined;
   /** How many Defends may still follow an answer today. */
   defends: number;
   /** The next episode is behind the final test. */
   waitsForTest: boolean;
+  /** The first episode is done. */
+  isCourseBegun: boolean;
   /** Every episode is done. */
   isCourseDone: boolean;
   /** The day is done, and what is left or done since then was asked for on top. */
@@ -66,6 +72,20 @@ function partOf({ card, part }: Answer): DayPart['id'] | undefined {
   if (card === 'defend') return undefined;
   if (card === 'messy') return 'messy';
   return part === 'new' ? 'new' : 'reviews';
+}
+
+/**
+ * Of one part's cards of today, in order: which come once more, after a wrong answer. The day counts on
+ * one review of a topic, and on its first day on as many cards as it opens with.
+ */
+function onceMore(id: DayPart['id'], cards: readonly Pick<Answer, 'topic'>[]): boolean[] {
+  const had = new Map<Answer['topic'], number>();
+  return cards.map(({ topic }) => {
+    const before = had.get(topic) ?? 0;
+    had.set(topic, before + 1);
+    const planned = id === 'new' ? FIRST_DAY[typeof topic === 'number' ? 'decision' : 'note'] : 1;
+    return before >= planned;
+  });
 }
 
 /** What an episode or a session is called. */
@@ -97,10 +117,13 @@ export function dayOf(
   const numbers = new Set(
     sessionsOnce(history.sessions).flatMap((one) => (one.day === day ? one.session : [])),
   );
-  const sessions = content.sessions.filter(({ number }) => numbers.has(number));
+  const sessions = content.sessions.filter(
+    ({ number, kind }) => numbers.has(number) && kind !== 'mock-review',
+  );
   const sessionOf = (number: number | undefined) =>
     content.sessions.find((one) => one.number === number);
   const session = sessionOf(plan.session);
+  const mockReview = sessionOf(plan.mockReview);
   const episode = plan.episode === undefined ? undefined : episodeOf(plan.episode);
   // What the episode will open is part of the day before it is open.
   const openedBy = ({ id }: Episode) =>
@@ -109,11 +132,14 @@ export function dayOf(
 
   const cards = (id: DayPart['id'], title: string, left: readonly PlannedCard[]): DayPart => {
     const given = answers.filter((answer) => partOf(answer) === id);
+    const flags = onceMore(id, [...given, ...left]);
+    const cardsLeft = flags.slice(given.length);
     return {
       id,
       title,
-      done: given.length,
-      left: left.length,
+      done: flags.slice(0, given.length).filter((isAgain) => !isAgain).length,
+      left: cardsLeft.filter((isAgain) => !isAgain).length,
+      again: cardsLeft.filter((isAgain) => isAgain).length,
       secondsDone: secondsOf(given),
       secondsLeft: secondsOf(left),
     };
@@ -123,6 +149,7 @@ export function dayOf(
     title,
     done: isDone ? 1 : 0,
     left: isDone ? 0 : 1,
+    again: 0,
     secondsDone: isDone ? seconds : 0,
     secondsLeft: isDone ? 0 : seconds,
   });
@@ -156,14 +183,15 @@ export function dayOf(
     cards('new', 'New decisions', fresh),
   ].filter((part) => part.done + part.left > 0);
 
+  const isAgain = (part: DayPart['id'], card: PlannedCard): boolean => {
+    if (part === 'reviews') {
+      return answers.findLast(({ topic }) => topic === card.topic)?.result === 'wrong';
+    }
+    const given = answers.filter((answer) => partOf(answer) === part);
+    return onceMore(part, [...given, card]).at(-1) === true;
+  };
   const step = (part: 'reviews' | 'messy' | 'new', card: PlannedCard | undefined) =>
-    card && {
-      part,
-      card,
-      isAgain:
-        part === 'reviews' &&
-        answers.findLast(({ topic }) => topic === card.topic)?.result === 'wrong',
-    };
+    card && { part, card, isAgain: isAgain(part, card) };
   return {
     day,
     parts,
@@ -173,8 +201,10 @@ export function dayOf(
       (session && { part: 'session', session }) ??
       (episode && { part: 'episode', episode }) ??
       step('new', plan.fresh[0]),
+    mockReview: mockReview && { session: mockReview, seconds: secondsOfSession(mockReview) },
     defends: plan.defends,
     waitsForTest: plan.finalTest.length > 0,
+    isCourseBegun: done.size > 0,
     isCourseDone: deck.episodes.every(({ id }) => done.has(id)),
     isOnTop: asked?.day === day,
     more: plan.more && moreOf(plan.more),

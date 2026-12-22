@@ -347,6 +347,21 @@ describe('the final test', () => {
     ]);
   });
 
+  it('is there beside a mock review that nobody has touched', async () => {
+    const [boss] = content.sessions;
+    const last = BEFORE_LAST.at(-1)?.id;
+    if (!boss || !last) throw new Error('the made-up course is too small');
+    const mock = { ...boss, kind: 'mock-review' as const, checkpoint: 3, after: last };
+    await seed(course());
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/today', { ...content, sessions: [mock] });
+    expect(screen.getByRole('link', { name: 'To the mock review' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('link', { name: 'Start the final test' }));
+    await waitFor(() => {
+      expect(title()).toBe('Final test: question 1 of 7');
+    });
+  });
+
   it('stands before the last unit also for a learner who asks for one more episode', async () => {
     const kept = content.scenarios.filter(({ id }) => QUESTIONS.includes(id));
     await seed(course(BEFORE_LAST, new Date(2026, 11, 1, 8)));

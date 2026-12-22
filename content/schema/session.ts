@@ -38,7 +38,7 @@ export const Session = z
     /** Stored with each score, so scores months apart can be compared; raise it on any change. */
     version: z.int().min(1),
     unit: UnitNumber.optional(),
-    /** The episode it follows. The mock review of week 0 comes before the first and has none. */
+    /** The episode it follows. The mock review of week 0 follows none. */
     after: Slug.optional(),
     /** Mock reviews only: 0 is week 0, then the three checkpoints. */
     checkpoint: z.int().min(0).max(3).optional(),

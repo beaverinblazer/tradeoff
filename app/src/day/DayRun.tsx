@@ -111,18 +111,19 @@ type StepHere = Exclude<Step, { part: 'session' }>;
 /** Where the learner is in the day. */
 function Bar({ day, step, share }: { day: Day; step: StepHere; share: number }) {
   const { secondsDone, secondsLeft } = totals(day);
-  const part = day.parts.find((one) => one.id === step.part && one.left > 0);
+  const part = day.parts.find((one) => one.id === step.part && one.left + one.again > 0);
   const name = { reviews: 'Reviews', messy: 'Messy case', new: 'New decisions' };
   const title = step.part === 'episode' ? episodeName(step.episode) : name[step.part];
   const count = part ? part.done + part.left : 0;
+  const isAgain = 'card' in step && step.isAgain;
   // In time, as the text says it: an episode is one thing, and most of the day.
   const secondsShared = share * (part?.secondsLeft ?? 0);
   return (
     <header class="bar">
       <h1>
         {title}
-        {part && count > 1 && ` ${part.done + 1} of ${count}`}
-        {'card' in step && step.isAgain && ', once more'}
+        {part && count > 1 && !isAgain && ` ${part.done + 1} of ${count}`}
+        {isAgain && ', once more'}
       </h1>
       <p>{aboutMinutes(secondsLeft - secondsShared)} left</p>
       <progress

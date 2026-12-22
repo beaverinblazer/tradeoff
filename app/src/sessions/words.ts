@@ -1,4 +1,5 @@
-// What the learner is told about a pasted code, in plain words.
+// What the learner is told about a pasted code and a session put off, in plain words.
+import type { Session } from '@tradeoff/content/schema';
 import { counted } from '../progress/words.ts';
 import type { Expected, Refusal } from './code.ts';
 
@@ -25,6 +26,12 @@ export function refusalText(refused: Refusal, { kind, lines }: Expected): string
       return `This code names decision ${refused.decision} as weak, and this session is not about it. Ask the chat to correct it, or tap the result in below.`;
   }
 }
+
+/** Where a mock review is after “Not now”. That of week 0 has no second week to come back in. */
+export const whenPutOff = ({ after }: Pick<Session, 'after'>): string =>
+  after === undefined
+    ? 'It stays in the list of AI sessions, but it shows where you started only in your first week.'
+    : 'It stays in the list of AI sessions, and Today offers it again in a week.';
 
 /** Said wherever scores are shown. */
 export const COACHING =
