@@ -21,7 +21,7 @@
   "key": {
     "answer": "go-in-as-they-are",
     "why": "“Insulin – is kept at – 2 to 8 degrees” is one more fact of three parts, like all the others. There is no column that would have to be added, and no medicine must have one. That is the strong side of the heap. The weak side: nothing tells you which medicines have no temperature yet.",
-    "runs": [],
+    "runs": ["go-in-as-they-are", "go-in-as-they-are", "go-in-as-they-are"],
     "sources": [
       {
         "source": "rdf-primer",

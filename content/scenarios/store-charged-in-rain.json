@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "40,000 reports a second still have to be written, and the app still asks for one charger at a time, so the choice keeps its ground. But a store that is read by key can’t answer the first question, or the next one. It now needs a helper: a copy of the data for such questions, in a store that is made for them. Two days are enough for that.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "azure-data-store-models",

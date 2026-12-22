@@ -21,7 +21,7 @@
   "key": {
     "answer": "row-without-file",
     "why": "The database keeps what it has confirmed, and it has no idea of the other store. A doctor will open the row and see no picture. If the program saved the file first, there would be a file without a row instead. That wastes some space, but it disturbs nobody.",
-    "runs": [],
+    "runs": ["row-without-file", "row-without-file", "row-without-file"],
     "sources": [
       {
         "source": "blob-or-not",

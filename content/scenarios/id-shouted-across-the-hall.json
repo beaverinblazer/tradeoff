@@ -15,7 +15,7 @@
     "why": "Try to shout 36 characters across a hall. A short number is what these people need, and one database can easily hand out thirty a day. The other facts are true, and small. In one hour a year, a mechanic waits for a number. The firm can count the repairs, and what would it do with that? A misheard digit is a nuisance: if the page shows the forklift too, the mistake is noticed at once.",
     "cost": "For an hour a year no repair can be written down, and two misheard digits lead to another forklift.",
     "whatFlips": "If a second hall had to go on by itself while the line is down, it couldn’t wait for the next number.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "rfc-9562",

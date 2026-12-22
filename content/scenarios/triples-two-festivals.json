@@ -21,7 +21,7 @@
   "key": {
     "answer": "two-bands",
     "why": "No table is needed: every fact fits into the heap as it is. But facts hang together only where they use the same name for a thing. If one says “Kai and the Boats” and the other “4471”, nothing meets. One more fact, that the two are the same, can join them.",
-    "runs": [],
+    "runs": ["two-bands", "two-bands", "two-bands"],
     "sources": [
       {
         "source": "rdf-primer",

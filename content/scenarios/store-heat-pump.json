@@ -28,7 +28,7 @@
       "40 million conversations a day, with about 20 messages each",
       "the last 30 messages of this conversation"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-data-store-models",

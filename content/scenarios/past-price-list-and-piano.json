@@ -33,7 +33,7 @@
   "key": {
     "answer": "now-and-how",
     "why": "One change is months old and the other has just happened. But in both cases the program itself is content with the present: may the guest read, where is the piano? And in both, a person asks who and when. So the present is kept as it is, and each change is written down beside it. No past has to be worked out again.",
-    "runs": [],
+    "runs": ["now-and-how", "now-and-how", "now-and-how"],
     "sources": [
       {
         "source": "sql-server-temporal",

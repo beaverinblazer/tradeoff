@@ -21,7 +21,7 @@
   "key": {
     "answer": "still-row-by-row",
     "why": "What has to go is a day, and every piece contains some of that day. So not one of them can go as a whole. The bills would gain something, it is true. But the trouble is at night. If the table is cut by month, an old month goes in one go.",
-    "runs": [],
+    "runs": ["still-row-by-row", "still-row-by-row", "still-row-by-row"],
     "sources": [
       {
         "source": "postgres-partitioning",

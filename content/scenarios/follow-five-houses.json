@@ -21,7 +21,7 @@
   "key": {
     "answer": "two-to-five",
     "why": "House 2 is dark by the first rule. Then the second makes house 3 dark. And now that house 3 is dark, the same rule holds for house 4, and then for 5. The rule goes only one step, but it is used on its own results until nothing new comes.",
-    "runs": [],
+    "runs": ["two-to-five", "two-to-five", "two-to-five"],
     "sources": [
       {
         "source": "souffle-tutorial",

@@ -14,7 +14,7 @@
     "key": {
       "answer": "receipt-price",
       "why": "On Wednesday the lasagne went up from €11 to €12.50. Since then the receipt says that on Tuesday somebody paid €12.50, and the bank says €11. The price of a dish and the price that was agreed look like the same thing stored twice. They are two things: one belongs to the dish and changes, the other belongs to the order and never will. The photo may be a newer one, and the name too. Nobody has paid the name.",
-      "runs": []
+      "runs": ["receipt-price", "receipt-price", "receipt-price"]
     }
   },
   "ladder": {

@@ -3,7 +3,7 @@
   "card": "price",
   "decision": 11,
   "domain": "public",
-  "text": "A town hall’s table of parking permits has 14 columns, and since Tuesday an index on each of them. Whatever a clerk looks for, it is there at once. In June the whole old town needs new permits, and 80,000 people apply within a few days.",
+  "text": "Clerks at a town hall look for parking permits by street, by name, by number plate and by eleven other things. Since Tuesday, the table has an index of this kind for each of the fourteen. Whatever a clerk looks for, it is there at once. In June the whole old town needs new permits, and 80,000 people apply within a few days.",
   "option": "B",
   "choices": [
     {
@@ -11,8 +11,8 @@
       "text": "That a new permit is saved quickly"
     },
     {
-      "id": "two-columns",
-      "text": "That a search by street and surname together is quick as well"
+      "id": "by-street",
+      "text": "That a search by street alone is quick as well"
     },
     {
       "id": "just-saved",
@@ -25,8 +25,8 @@
   ],
   "key": {
     "answer": "quick-saving",
-    "why": "Each new permit is now written in fifteen places: the table and fourteen indexes. On a quiet Tuesday nobody feels that. With 80,000 applications it is more than a million writes, for columns that no clerk ever searches by. An index is up to date as soon as the row is saved, so searches also find what is new.",
-    "runs": [],
+    "why": "Each new permit is now written in fifteen places: the table and fourteen indexes. On a quiet Tuesday no clerk feels that. With 80,000 applications it is more than a million writes, and for most of these searches only a few clerks ever ask. An index is up to date as soon as the row is saved, so a search also finds what is new.",
+    "runs": ["quick-saving", "quick-saving", "quick-saving"],
     "sources": [
       {
         "source": "postgres-indexes",

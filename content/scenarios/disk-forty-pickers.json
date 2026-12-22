@@ -25,7 +25,7 @@
     "whatFlips": "If changes came a hundred times as often, the disk might not keep up, and one would have to put up with some late lists.",
     "reason": "aisles-on-time",
     "decidedBy": ["each time a whole aisle, shelf by shelf", "forty people stand still"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "myrocks",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "file-unknown",
     "why": "At midnight there was no contract yet, so the database brought back knows nothing of it. At four there was one, so its file is there. Each backup is right, and together they don’t fit. Taken in the other order, there would be a row without its file. With the file in the row, one backup would hold both or neither.",
-    "runs": [],
+    "runs": ["file-unknown", "file-unknown", "file-unknown"],
     "sources": [
       {
         "source": "blob-or-not",

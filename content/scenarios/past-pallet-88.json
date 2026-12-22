@@ -28,7 +28,7 @@
       "Then everything since 14:10 was wrong",
       "People correct about 200 such sums a day by hand"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "fowler-event-sourcing",

@@ -127,6 +127,16 @@
     "Questions that hardly ever repeat move a cache to copies of the database.",
     "A number that is added up from millions of rows moves an index to a result worked out beforehand."
   ],
+  "confusedWith": [
+    {
+      "decision": 10,
+      "why": "A slow page is not yet a reason for another kind of database."
+    },
+    {
+      "decision": 11,
+      "why": "An index is one of the cures. That one asks which index."
+    }
+  ],
   "keepInMind": [
     "Look at the query plan first. It takes a few minutes, and an index may be all you need.",
     "A cache can hide a slow query, but whoever comes first after the copy has run out still waits for it.",

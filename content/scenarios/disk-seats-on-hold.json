@@ -28,7 +28,7 @@
       "400,000 seats are on hold at once, about 200 bytes for each",
       "If the holds are gone, buyers read “Please choose again”"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "redis-persistence",

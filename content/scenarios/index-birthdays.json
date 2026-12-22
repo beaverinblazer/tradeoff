@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "An index is good when a few rows are picked out of many, and often. The first question asks for the few and the many, the second for the often. After that, one more is worth asking: how often is this table written to? Each write pays for the index.",
-    "runs": [],
+    "runs": [
+      ["how-many-match", "how-often"],
+      ["how-often", "how-many-match"],
+      ["how-many-match", "how-often"]
+    ],
     "sources": [
       {
         "source": "postgres-indexes",

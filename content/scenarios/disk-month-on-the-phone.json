@@ -26,7 +26,7 @@
   "key": {
     "answer": "evenly-quick",
     "why": "A month is a long stretch, and this engine has to put it together from several places. Now and then it is also busy tidying up, and then the month takes longer, with the customer on the line. New readings are first written to a log, so a power cut does no harm. And they usually take up less space than before.",
-    "runs": [],
+    "runs": ["evenly-quick", "evenly-quick", "evenly-quick"],
     "sources": [
       {
         "source": "myrocks",

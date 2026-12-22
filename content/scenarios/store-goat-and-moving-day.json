@@ -33,7 +33,7 @@
   "key": {
     "answer": "all-or-none",
     "why": "The goat is a detail of the houses, and the number a detail of the contracts. What both share is a click that touches three records. If only two of the three are changed, a paid house is still free, or two families pay for the same lamp. Tables change all of them in one step.",
-    "runs": [],
+    "runs": ["all-or-none", "all-or-none", "all-or-none"],
     "sources": [
       {
         "source": "azure-data-store-models",

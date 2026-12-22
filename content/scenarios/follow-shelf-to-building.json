@@ -21,7 +21,7 @@
   "key": {
     "answer": "two-plain-steps",
     "why": "A query calls itself when nobody can say how many steps there are. Here it’s two for every shelf, whatever the number of shelves. The colleague’s query would find the building as well. But the next person to read it will wonder what they have missed.",
-    "runs": [],
+    "runs": ["two-plain-steps", "two-plain-steps", "two-plain-steps"],
     "sources": [
       {
         "source": "postgres-recursive",

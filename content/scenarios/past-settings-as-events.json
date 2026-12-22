@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "The team has described how, and not what for. Settings are usually read as they are now. If an administrator wants to see who gave a guest access, a list of changes beside them is enough. Only if old settings had to be worked out again under new rules would events as the source be worth their price.",
-    "runs": [],
+    "runs": [
+      ["who-asks", "again-or-read"],
+      ["again-or-read", "who-asks"],
+      ["again-or-read", "who-asks"]
+    ],
     "sources": [
       {
         "source": "azure-event-sourcing",

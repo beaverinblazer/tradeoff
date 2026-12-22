@@ -25,7 +25,7 @@
     "whatFlips": "If a court’s decision changed who had owned what in the years before, and everything after that had to be worked out again, the changes themselves would be the better source.",
     "reason": "read-not-again",
     "decidedBy": ["what the register said on a certain day", "from that day on"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "sql-server-temporal",

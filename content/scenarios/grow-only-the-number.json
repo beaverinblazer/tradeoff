@@ -21,7 +21,7 @@
   "key": {
     "answer": "all-sixty",
     "why": "The table is cut by month, and the question names no month. So the number may be in any of the pieces, and the database asks sixty indexes instead of one. For one phone call that is fine. If most questions came like this, the cut would do more harm than good.",
-    "runs": [],
+    "runs": ["all-sixty", "all-sixty", "all-sixty"],
     "sources": [
       {
         "source": "postgres-partitioning",

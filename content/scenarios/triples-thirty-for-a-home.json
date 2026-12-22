@@ -21,7 +21,7 @@
   "key": {
     "answer": "gathers-thirty",
     "why": "4,000 pages a second are 120,000 facts a second, for something that is always read as a whole. The heap is good at taking in facts from many sources that don’t know each other. Here there is one source, with one form. So the site pays the price and has no use for what it buys.",
-    "runs": [],
+    "runs": ["gathers-thirty", "gathers-thirty", "gathers-thirty"],
     "sources": [
       {
         "source": "rdf-primer",

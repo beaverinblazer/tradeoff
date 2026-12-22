@@ -21,7 +21,7 @@
   "key": {
     "answer": "many-small-pieces",
     "why": "No guest asks for homes that were added in March. So no search can leave out a piece, and each has to look into all of them. And 9,000 rows are a small table, even if it has twenty more tomorrow. Cutting is for tables so large that they are hard to look after, and for questions that name the cut.",
-    "runs": [],
+    "runs": ["many-small-pieces", "many-small-pieces", "many-small-pieces"],
     "sources": [
       {
         "source": "postgres-partitioning",

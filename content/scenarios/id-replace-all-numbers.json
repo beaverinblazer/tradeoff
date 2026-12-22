@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "To change every id is a lot of work, so there should be a reason. There are two good ones: records are made in more than one place, or strangers see ids that tell them too much. Perhaps it holds for one table out of forty. After these two, ask how large that table is, because then the kind of random id matters.",
-    "runs": [],
+    "runs": [
+      ["who-makes-them", "who-sees-them"],
+      ["who-makes-them", "who-sees-them"],
+      ["who-makes-them", "who-sees-them"]
+    ],
     "sources": [
       {
         "source": "rfc-9562",

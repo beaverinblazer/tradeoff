@@ -38,7 +38,11 @@
   ],
   "key": {
     "why": "What the model likes is a matter of a few lines: a program can hand it a booking in any form. How data is stored depends on what it is asked, and on what must change with it. Those two answers decide, and the team has given neither.",
-    "runs": [],
+    "runs": [
+      ["which-questions", "change-together"],
+      ["which-questions", "change-together"],
+      ["which-questions", "change-together"]
+    ],
     "sources": [
       {
         "source": "azure-data-store-models",

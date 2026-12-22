@@ -3,7 +3,7 @@
   "unit": 4,
   "place": 9,
   "title": "What the bag says",
-  "story": "Phones now make their reports themselves, signal or no signal. And there is something new: the courier has a small printer. If a bag is damaged, a label goes on it with the id of the report. With that id, the customer can ask us what happened, and we find the report.\n\nUntil then the bag stands in the hallway. Neighbours read what stands in hallways. They needn’t learn at which minute somebody’s dinner fell down the stairs, says Liis. They have probably heard it anyway, says Marek.",
+  "story": "Phones now make their reports themselves, signal or no signal. And there is something new: the courier has a small printer. If a bag is damaged, a label goes on it with the id of the report. With that id, the customer can ask us what happened, and we find the report.\n\nUntil then the bag stands in the hallway, and neighbours read what stands in hallways. Last week one of them asked a customer about a curry for two, at 14:10 on a Tuesday. It was printed on the delivery slip. The slip has had no time on it since.",
   "diagram": {
     "id": "what-we-store",
     "step": 9
@@ -43,7 +43,7 @@
       "answer": "random",
       "reason": "strangers-read-it",
       "why": "The next number is out, because in the car park there is nobody to ask for it. That still leaves two, and a phone can make both alone. One of them begins with the time, down to the millisecond, for everybody who knows how to read it. So it’s the fully random one. In a very large table it would make writing slower, but bags don’t fall that often. Customers will have a long id to read out. If they complain, a pattern on the label that a phone can scan helps more than an id with the time in it.",
-      "runs": []
+      "runs": ["random", "random", "random"]
     }
   },
   "ladder": {

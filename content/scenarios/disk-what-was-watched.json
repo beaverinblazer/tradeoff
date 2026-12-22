@@ -29,7 +29,7 @@
       "a third of each page is empty",
       "half a second is quick enough"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "rocksdb-space",

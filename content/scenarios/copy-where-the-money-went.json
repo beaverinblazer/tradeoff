@@ -15,7 +15,7 @@
     "why": "Nothing here is slow, and the account hardly ever changes. So it looks as if one place were enough: the shop’s record. Then the shop changes its account, and its payouts of three years all seem to have gone to the new bank. Support sends the shop to a bank that has never seen the money. So each payout keeps the account it went to. The shop’s record still holds the account for tonight.",
     "cost": "The same number stands on a thousand payouts. If one was written down wrongly, it stays there, with a correction beside it.",
     "whatFlips": "If the page only showed where the next payout will go, the shop’s record would be the right and only place.",
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "helland-outside-inside",

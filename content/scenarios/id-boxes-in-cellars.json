@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 90,
   "domain": "energy",
-  "text": "In 400 cellars, boxes collect the readings of electricity meters. Each reading gets its id in the box, because the line to the centre is sometimes down for hours. All in all, 2,000 readings a second go into one table, and it holds 60 billion. The ids are seen only by the company’s own staff. In each reading stands the time at which it was taken. Last month the disk couldn’t keep up, and readings arrived late.",
+  "text": "In 400 cellars, boxes collect the readings of electricity meters. Each reading gets its id in the box, because the line to the centre is sometimes down for hours. All in all, 2,000 readings a second go into one table, and it holds 60 billion. The ids are seen only by the company’s own staff. In each reading stands the time at which it was taken. The database has a machine with 512 GB of memory.",
   "reasons": [
     {
       "id": "no-line-and-large",
@@ -20,16 +20,16 @@
   ],
   "key": {
     "answer": "C",
-    "why": "A box in a cellar can’t ask for the next number while the line is down. So it must make an id that nobody else will make. A fully random one would do that. But each new reading would then land somewhere else in an index over 60 billion rows, on a disk that is at its limit. With the time at the front, new ones land close together. The time stands in the reading anyway, for the same people.",
+    "why": "A box in a cellar can’t ask for the next number while the line is down. So it must make an id that nobody else will make. A fully random one would do that. But 60 billion ids of 16 bytes are nearly 1 TB, about twice the memory. Each new reading would land somewhere else in that, and most of the time the disk would have to fetch the place first, 2,000 times a second. With the time at the front, new ones land close together. The time stands in the reading anyway, for the same people.",
     "cost": "16 bytes for each id, 60 billion times.",
     "whatFlips": "If all readings were first saved in one database, with a line that is never down, a number would be half as large and do the same.",
     "reason": "no-line-and-large",
     "decidedBy": [
       "the line to the centre is sometimes down for hours",
       "it holds 60 billion",
-      "the disk couldn’t keep up"
+      "512 GB of memory"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "rfc-9562",

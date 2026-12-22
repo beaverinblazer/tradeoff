@@ -43,7 +43,7 @@
       "answer": "waiting-only",
       "reason": "one-in-a-thousand",
       "why": "Both indexes would make the list quick. But the one over all states has 400,000 entries, and 399,600 of them say “has its yes”, which nobody ever asks for. The other has 400. If a dish that got its yes last year now costs a euro more, that small index needn’t know about it. So even in a table with so many writes it costs next to nothing. It helps with this one question and no other, and this one is asked all day.",
-      "runs": []
+      "runs": ["waiting-only", "waiting-only", "waiting-only"]
     }
   },
   "ladder": {

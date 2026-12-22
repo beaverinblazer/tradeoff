@@ -21,7 +21,7 @@
   "key": {
     "answer": "mostly-old-plans",
     "why": "200,000 times 20 MB are 4 TB, eight hundred times all the rest. Whatever is in a row is copied with it, tonight and every night. Beside the database, the plans would need to be copied only once. But then the office would have to see to it that rows and files stay in step.",
-    "runs": [],
+    "runs": ["mostly-old-plans", "mostly-old-plans", "mostly-old-plans"],
     "sources": [
       {
         "source": "blob-or-not",

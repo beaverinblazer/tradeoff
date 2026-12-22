@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "on-the-link",
-      "text": "The date belongs to the link, between a member and a course"
+      "text": "The date belongs to neither of the two alone, but to what joins them"
     },
     {
       "id": "on-the-member",
@@ -20,8 +20,8 @@
   ],
   "key": {
     "answer": "on-the-link",
-    "why": "“Since when?” has no answer for a member alone, nor for a course alone. It has one for the two together, and the link is what stands for that. In ordinary tables it would be a column in the table that says who trains where.",
-    "runs": [],
+    "why": "“Since when?” has no answer for a member alone, nor for a course alone. It has one for the two together, and what joins them is the link: a link can carry facts of its own. In ordinary tables it would be a column in the table that says who trains where.",
+    "runs": ["on-the-link", "on-the-link", "on-the-link"],
     "sources": [
       {
         "source": "sql-server-graph",

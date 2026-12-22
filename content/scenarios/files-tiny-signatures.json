@@ -21,7 +21,7 @@
   "key": {
     "answer": "fits-in-the-row",
     "why": "6 KB is little more than a long email, and 3,000 a day are 18 MB. In the row, the delivery and its signature are saved in one step: both or neither. A backup brings back what has been there. But these pictures go missing because one of the two steps fails.",
-    "runs": [],
+    "runs": ["fits-in-the-row", "fits-in-the-row", "fits-in-the-row"],
     "sources": [
       {
         "source": "blob-or-not",

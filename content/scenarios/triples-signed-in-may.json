@@ -21,7 +21,7 @@
   "key": {
     "answer": "more-than-one",
     "why": "“Contract 17 – signed by – Berg” and “Contract 17 – signed on – 3 May” are two facts, and what holds them together is contract 17. “Berg on 3 May” is no thing that another fact could begin with. And the last part may be a plain value, such as a day.",
-    "runs": [],
+    "runs": ["more-than-one", "more-than-one", "more-than-one"],
     "sources": [
       {
         "source": "rdf-primer",

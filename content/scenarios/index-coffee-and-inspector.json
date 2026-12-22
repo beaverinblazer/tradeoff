@@ -33,7 +33,7 @@
   "key": {
     "answer": "pays-all-year",
     "why": "Both questions want a few rows out of a great many, and an index would find them at once. But it would have to be kept up day and night, for two dozen questions a year or for four. A coffee is cheaper. The number of new rows differs a lot between the two, and so does the time there is. What is the same is how rarely somebody asks.",
-    "runs": [],
+    "runs": ["pays-all-year", "pays-all-year", "pays-all-year"],
     "sources": [
       {
         "source": "postgres-indexes",

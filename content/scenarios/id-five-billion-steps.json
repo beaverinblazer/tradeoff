@@ -25,7 +25,7 @@
     "whatFlips": "If shops saw these ids, two of them a month apart would tell how much business the company does.",
     "reason": "stays-inside",
     "decidedBy": ["all written by one database", "Their id never leaves the company"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "owasp-idor",

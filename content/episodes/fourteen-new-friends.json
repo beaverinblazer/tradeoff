@@ -43,7 +43,7 @@
       "answer": "better-question",
       "reason": "twice-a-month",
       "why": "Marek is right that this is what graph databases are for. The way from one friend to the next has no fixed length. But SQL can follow such a way too: a query calls itself until nobody new turns up. It may take some minutes, and two evenings a month have some minutes. A second kind of store would have to be filled, watched, backed up and brought up to date on all the other days as well. If we wanted to check every order this way before it is accepted, we would talk about it again.",
-      "runs": []
+      "runs": ["better-question", "better-question", "better-question"]
     }
   },
   "ladder": {

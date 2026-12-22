@@ -165,6 +165,42 @@
   ],
   "arrows": [
     {
+      "id": "receipt-price",
+      "start": "receipt",
+      "end": "dishes",
+      "label": "price",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "receipt-order",
+      "start": "receipt",
+      "end": "orders",
+      "label": "order",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "receipt-name",
+      "start": "receipt",
+      "end": "names",
+      "label": "name",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "receipt-photo",
+      "start": "receipt",
+      "end": "photos-of-dishes",
+      "label": "photo",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
       "id": "app-orders",
       "start": "application",
       "end": "orders",
@@ -235,42 +271,6 @@
       "kind": "waits",
       "from": 4,
       "until": 4
-    },
-    {
-      "id": "receipt-order",
-      "start": "receipt",
-      "end": "orders",
-      "label": "order",
-      "kind": "waits",
-      "from": 5,
-      "until": 5
-    },
-    {
-      "id": "receipt-name",
-      "start": "receipt",
-      "end": "names",
-      "label": "name",
-      "kind": "waits",
-      "from": 5,
-      "until": 5
-    },
-    {
-      "id": "receipt-photo",
-      "start": "receipt",
-      "end": "photos-of-dishes",
-      "label": "photo",
-      "kind": "waits",
-      "from": 5,
-      "until": 5
-    },
-    {
-      "id": "receipt-price",
-      "start": "receipt",
-      "end": "dishes",
-      "label": "price",
-      "kind": "waits",
-      "from": 5,
-      "until": 5
     },
     {
       "id": "sends-position",

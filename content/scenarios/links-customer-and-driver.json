@@ -21,7 +21,7 @@
   "key": {
     "answer": "two-short-steps",
     "why": "Nearly all data has links in it. What makes a graph worth having is a long way, or one whose length nobody knows. From a shipment to its driver is one step, today and next year. For that, nobody should have to look after another database.",
-    "runs": [],
+    "runs": ["two-short-steps", "two-short-steps", "two-short-steps"],
     "sources": [
       {
         "source": "azure-data-store-models",

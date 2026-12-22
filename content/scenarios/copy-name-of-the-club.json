@@ -25,7 +25,7 @@
     "whatFlips": "If fetching the names took 60 of the 90 milliseconds, and an old name for an hour did no harm, copies would be right.",
     "reason": "two-of-ninety",
     "decidedBy": ["58 for the posts, 30 for the pictures, 2 for the names"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "mongodb-duplicate-data",

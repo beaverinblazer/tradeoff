@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "people-and-films",
-      "text": "People and films are the points, and “watched to the end” is the link"
+      "text": "People and films are both points, and a link says who has seen what"
     },
     {
       "id": "films-only",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "people-and-films",
     "why": "The question goes from a film to people, and from them to other films. So both are points, and it takes the same kind of link twice. Could a person be a link? A link joins two points, and somebody who has watched forty films would have to be nearly eight hundred of them.",
-    "runs": [],
+    "runs": ["people-and-films", "people-and-films", "people-and-films"],
     "sources": [
       {
         "source": "neo4j-variable-length",

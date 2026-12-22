@@ -28,7 +28,7 @@
       "300 million tickets for 90,000 concerts",
       "every ticket for tonight is scanned, and its row changes"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "postgres-multicolumn-index",

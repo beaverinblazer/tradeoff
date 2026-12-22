@@ -29,7 +29,7 @@
       "1,000 new ones a second",
       "stands the minute in which it was written"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "rfc-9562",

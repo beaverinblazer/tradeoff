@@ -28,7 +28,7 @@
       "expect this year’s holiday plan at the top",
       "the right text is now among the first five in 190"
     ],
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "azure-data-store-models",

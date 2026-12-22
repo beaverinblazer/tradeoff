@@ -43,7 +43,7 @@
       "answer": "price-and-list",
       "reason": "who-and-when",
       "why": "The owner wants a name and a time. For that, each change needs one line: who, when, and what it was before. It is written in the same step as the new price, so the two can’t tell different stories. The page goes on reading the price as it is. We could also keep only the changes. But then the price of a margherita has to be worked out before anybody can order one, and all we would get for it is a past that can be worked out again. Nobody has asked for that. (It was the nephew.)",
-      "runs": []
+      "runs": ["price-and-list", "price-and-list", "price-and-list"]
     }
   },
   "ladder": {

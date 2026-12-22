@@ -28,7 +28,7 @@
       "90,000 of them are in the building",
       "The scanner always means the one that is here"
     ],
-    "runs": [],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "postgres-partial-index",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "no-links-followed",
     "why": "To add up March, one has to look at all the transfers of March, and it doesn’t matter which hangs on which. That is what tables are good at. The graph can still do it, but it isn’t what it is there for. One store that is excellent at one question may be ordinary at the next.",
-    "runs": [],
+    "runs": ["no-links-followed", "no-links-followed", "no-links-followed"],
     "sources": [
       {
         "source": "azure-data-store-models",

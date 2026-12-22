@@ -21,7 +21,7 @@
   "key": {
     "answer": "never-ends",
     "why": "Ada, Ben, Cleo, Ada, Ben: there is always somebody next. The query doesn’t know that it has been here before unless it is told to look. And the database finds nothing wrong: each of the three rows is fine by itself.",
-    "runs": [],
+    "runs": ["never-ends", "never-ends", "never-ends"],
     "sources": [
       {
         "source": "postgres-recursive",

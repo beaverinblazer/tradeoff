@@ -43,7 +43,7 @@
       "answer": "relational",
       "reason": "changes-with-others",
       "why": "The drawing is right about reading: whoever opens an order wants all of it. But look at the moment when it is written. The dish and the voucher aren’t part of the order. Other orders use them too, at this very second. If they lie in another store, the order can be there while the voucher is still good for another one, and we would have to notice and repair that ourselves. Couriers’ positions or menus that nobody else points to are another matter, and the ladder goes there next.",
-      "runs": []
+      "runs": ["relational", "relational", "relational"]
     }
   },
   "ladder": {
