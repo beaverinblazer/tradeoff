@@ -1,0 +1,40 @@
+{
+  "id": "bill-dearer-and-better",
+  "card": "fork",
+  "decision": 63,
+  "domain": "assistant",
+  "text": "An assistant answers 50,000 people a month. Since May a larger model does it. One conversation now costs 8 cents instead of 5, so the bill has gone from €2,500 to €4,000. People who aren’t helped are put through to a person, which costs €4 each time. That used to be 30 in 100, and now it is 24. If a small model took the easy questions, it would save €900 a month. To sort them, two engineers would need two months, about €32,000. For a promise to keep this model for a year, its maker takes off a tenth. The last two models were each replaced after seven months.",
+  "reasons": [
+    {
+      "id": "sixty-per-cent-more",
+      "text": "One conversation costs more than half as much again, and nothing stops that"
+    },
+    {
+      "id": "a-tenth-for-nothing",
+      "text": "A tenth off costs no work and begins tomorrow"
+    },
+    {
+      "id": "fewer-put-through",
+      "text": "It saves far more in people than it costs in model"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "fewer-put-through",
+    "why": "Six people in a hundred fewer are put through. Of 50,000 that is 3,000, at €4 each: €12,000 a month, for €1,500 more. The other two savings are small beside it. €900 a month would pay for the two engineers after three years. The tenth is €400 a month, and if this model is replaced after seven months like the last two, five months of the promise are left to pay for nothing.",
+    "cost": "The bill for the model looks bad in every report, since the €12,000 are on another bill.",
+    "whatFlips": "If the number of people put through had stayed at 30 in 100, the larger model would be €1,500 a month for nothing.",
+    "decidedBy": ["That used to be 30 in 100, and now it is 24", "which costs €4 each time"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "finops-unit-economics",
+        "for": "A rising bill is not always bad: it depends on what it buys, so look at the cost of one unit"
+      },
+      {
+        "source": "finops-usage-optimization",
+        "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+      }
+    ]
+  }
+}

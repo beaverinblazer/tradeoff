@@ -1,0 +1,54 @@
+{
+  "decision": 63,
+  "setting": "The monthly bill for running everything.",
+  "steps": [
+    {
+      "change": "In one year it has risen by 40%. In the same year, the orders have risen by 60%.",
+      "best": "A",
+      "why": "140 divided by 160 is about 0.88, so one order costs about an eighth less than a year ago. The bill has grown because the company has, and more slowly. That is good news with a large number on it. Look at it again next quarter, but don’t start a project because of the sum.",
+      "youPay": "A large number that you have to explain."
+    },
+    {
+      "change": "Somebody looks inside all the same. At night, a third of the machines do nothing at all.",
+      "best": "C",
+      "why": "One order has become cheaper, and still there is waste. The two don’t exclude each other. Machines that nobody needs at night can stop at night, and that costs a few days of work. A promise to pay for all of them would only make the waste cheaper.",
+      "youPay": "Time to find them, and care not to stop something that is needed after all."
+    },
+    {
+      "change": "That is done. What is left runs day and night, and it will still be needed in two years.",
+      "best": "B",
+      "why": "Nothing here can be left out. But whoever promises to stay pays less, often by a third or more. It was right to stop the waste first. Otherwise you would now have promised to pay for it for years.",
+      "youPay": "A promise for one to three years, whatever happens."
+    },
+    {
+      "change": "A year later, one line has grown to a third of the bill: traffic from one of our buildings to the next. Two people could change that in some months, and it would pay for their time within four months.",
+      "best": "D",
+      "why": "The machines are busy, and the promise has been made. But the way the parts talk to each other causes a third of the bill, and no discount changes that. Here it pays to change the drawing, because after four months the work has paid for itself.",
+      "youPay": "Months of two engineers’ time, and new faults in something that worked."
+    },
+    {
+      "change": "The next idea is on the table. It would take two people half a year and save €300 a month.",
+      "best": "A",
+      "why": "A year of an engineer’s work costs far more than the €3,600 that it would save in a year. In that time the two could build something that customers notice. The bill is as low as it is worth making it.",
+      "youPay": "A bill that stays as it is."
+    }
+  ],
+  "sources": [
+    {
+      "source": "finops-unit-economics",
+      "for": "A rising bill is not always bad: it depends on what it buys, so look at the cost of one unit"
+    },
+    {
+      "source": "finops-usage-optimization",
+      "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+    },
+    {
+      "source": "finops-rate-optimization",
+      "for": "Discounts for a promise of one to three years suit what runs all the time; what is cut or rebuilt later may still have to be paid"
+    },
+    {
+      "source": "aws-savings-plans",
+      "for": "The lower price is for a promise to use a certain amount every hour, for one year or three"
+    }
+  ]
+}

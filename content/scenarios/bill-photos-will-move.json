@@ -1,0 +1,24 @@
+{
+  "id": "bill-photos-will-move",
+  "card": "shift",
+  "decision": 63,
+  "domain": "community",
+  "text": "An app for sports clubs runs on 24 machines that are equally busy day and night, for €12,000 a month. The team is about to sign for all 24 for three years, because then the provider takes off half.",
+  "option": "B",
+  "newFact": "In about a year another firm is to keep the photos, and with them goes the work of 16 machines. Until then the number of members grows by a tenth.",
+  "key": {
+    "answer": "less",
+    "why": "A signature is still a good thing, but not this one. For two of the three years it would pay for some fifteen machines that have nothing to do. Eight or nine will surely still be there in three years: sign for those. For the 16 there are often promises for one year, with a smaller discount. The tenth more members is not even one machine of the nine that stay.",
+    "runs": ["much-less", "less", "less"],
+    "sources": [
+      {
+        "source": "finops-rate-optimization",
+        "for": "Discounts for a promise of one to three years suit what runs all the time; what is cut or rebuilt later may still have to be paid"
+      },
+      {
+        "source": "aws-savings-plans",
+        "for": "The lower price is for a promise to use a certain amount every hour, for one year or three"
+      }
+    ]
+  }
+}

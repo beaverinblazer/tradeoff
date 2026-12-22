@@ -1,0 +1,179 @@
+{
+  "number": 63,
+  "unit": 14,
+  "area": "running-it",
+  "question": "The bill is too high. What do we change?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Nothing: it is worth the money",
+      "winsWhen": "One order costs no more than before, or the rise buys something worth it. And what could still be saved wouldn’t pay for the work.",
+      "costs": "A large number that has to be explained again and again.",
+      "givenAwayBy": [
+        "worth the money",
+        "change nothing",
+        "do nothing",
+        "leave it as it is",
+        "cost per order",
+        "unit cost"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "The same for less, with a promise to stay",
+      "winsWhen": "A part runs all the time and will still be there in a year or three, also after everything that is about to be cut or rebuilt.",
+      "costs": "The freedom to stop, to shrink or to move, for one to three years.",
+      "givenAwayBy": [
+        "promise to stay",
+        "commitment",
+        "commit",
+        "reserved instances",
+        "savings plan",
+        "long-term contract",
+        "committed use"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Use less of it",
+      "winsWhen": "Much of what we pay for does nothing, is too large, or is hardly ever looked at and could lie somewhere cheaper.",
+      "costs": "Time to find it, and care not to switch off something that is needed after all.",
+      "givenAwayBy": [
+        "use less",
+        "switch off",
+        "switched off",
+        "rightsizing",
+        "rightsize",
+        "cheaper storage",
+        "delete what nobody needs"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "A cheaper design",
+      "winsWhen": "One part of the design causes much of the bill, and changing it pays for the work soon.",
+      "costs": "Months of engineers’ time, and new faults in something that worked.",
+      "givenAwayBy": [
+        "cheaper design",
+        "redesign",
+        "rebuild it",
+        "re-architect",
+        "rearchitect",
+        "change the design"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Work",
+      "values": {
+        "A": "None",
+        "B": "A signature, after some thought",
+        "C": "Days or weeks",
+        "D": "Months"
+      }
+    },
+    {
+      "name": "When it begins to save",
+      "values": {
+        "A": "Never",
+        "B": "At once",
+        "C": "Soon, piece by piece",
+        "D": "After the work, and first it costs"
+      }
+    },
+    {
+      "name": "What you give up",
+      "values": {
+        "A": "The saving",
+        "B": "Freedom, for years",
+        "C": "A little room and comfort",
+        "D": "What else these people would have built"
+      }
+    },
+    {
+      "name": "What can go wrong",
+      "values": {
+        "A": "You overlook real waste",
+        "B": "You pay for what you no longer need",
+        "C": "You stop something in use",
+        "D": "It takes longer and saves less"
+      }
+    },
+    {
+      "name": "If the business shrinks",
+      "values": {
+        "A": "The bill shrinks as far as the design lets it",
+        "B": "You go on paying",
+        "C": "Good",
+        "D": "The work may never pay for itself"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What one order costs, now and a year ago, not the sum at the bottom.",
+    "What the rise has bought.",
+    "Which part has grown, and what runs while nobody needs it.",
+    "What will surely still run in a year, and in three.",
+    "The saving, against what the engineers’ time costs."
+  ],
+  "whatFlips": [
+    "If a move or a new design is planned, wait with the promise, or give it only for what stays.",
+    "If a saving is smaller than the work it takes, leave it.",
+    "If the price of the dear part falls, the cheaper design may never pay for itself."
+  ],
+  "confusedWith": [
+    {
+      "decision": 2,
+      "why": "That one asks who runs a system: we or somebody else. This one leaves it where it is and looks at the bill."
+    },
+    {
+      "decision": 37,
+      "why": "That one is about having enough machines when everybody comes. This one is about paying less for those that we need."
+    }
+  ],
+  "keepInMind": [
+    "The last three add up. The usual order is: first stop the waste, then promise for what is left. Judge a new design by itself.",
+    "A promise is for an amount, not for a machine. If you use less, you pay all the same.",
+    "Look also at what isn’t a machine: traffic, storage, logs. AWS, for one, asks about one US cent for a gigabyte that leaves a building, and one more where it arrives (2026).",
+    "A good month is no proof. Compare a year with a year."
+  ],
+  "lens": {
+    "questions": [
+      "What does one order cost, and what did it cost a year ago?",
+      "Which line has grown, and what did we get for it?",
+      "What runs on Sunday at four in the morning, and for whom?",
+      "What will surely still be here in three years?"
+    ],
+    "warningSigns": [
+      "“The bill must come down by a third”, and nobody asks what it bought.",
+      "A promise for three years for something that is to be replaced in one.",
+      "Two people for half a year, to save a few hundred euros a month.",
+      "Machines that were started for a test, and nobody remembers which."
+    ],
+    "strongAnswer": "“The bill rose by 40%, and one order costs an eighth less than a year ago. So nothing is on fire. But a third of the machines run at night for nobody: that goes first. For what then still runs day and night, we promise three years. And traffic between buildings is a third of the bill, so somebody looks at that arrow for a week.”"
+  },
+  "sources": [
+    {
+      "source": "finops-unit-economics",
+      "for": "A rising bill is not always bad: it depends on what it buys, so look at the cost of one unit"
+    },
+    {
+      "source": "finops-rate-optimization",
+      "for": "Discounts for a promise of one to three years suit what runs all the time; what is cut or rebuilt later may still have to be paid"
+    },
+    {
+      "source": "finops-usage-optimization",
+      "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+    },
+    {
+      "source": "aws-savings-plans",
+      "for": "The lower price is for a promise to use a certain amount every hour, for one year or three"
+    },
+    {
+      "source": "aws-ec2-prices",
+      "for": "What traffic costs inside a building, and from one to another"
+    }
+  ],
+  "ddia": [1]
+}

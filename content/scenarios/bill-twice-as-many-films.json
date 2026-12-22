@@ -1,0 +1,41 @@
+{
+  "id": "bill-twice-as-many-films",
+  "card": "price",
+  "decision": 63,
+  "domain": "video",
+  "text": "In January a video site signed for three years: always the same number of machines of one kind, for 40 per cent less. In March the provider brought out a new kind. It turns out twice as many films an hour and costs only a little more. By April the largest competitor had moved to it.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "known-in-december",
+      "text": "That it knows in December what it will pay in the year after"
+    },
+    {
+      "id": "enough-on-busy-days",
+      "text": "That there are enough machines when many films come in"
+    },
+    {
+      "id": "go-to-something-better",
+      "text": "That it can go to something better when it comes along"
+    },
+    {
+      "id": "films-kept-twice",
+      "text": "That each film is kept in two places"
+    }
+  ],
+  "key": {
+    "answer": "go-to-something-better",
+    "why": "The site could move as well, but then it would pay twice: for the new machines, and for almost three more years also for the old ones. The 40 per cent were real, and they were the price for not moving. That is why many sign only for a part, or for one year. Some promises are for a sum of money and not for one kind of machine. They take off less, and they would have let the site go along in March.",
+    "runs": ["go-to-something-better", "go-to-something-better", "go-to-something-better"],
+    "sources": [
+      {
+        "source": "finops-rate-optimization",
+        "for": "Discounts for a promise of one to three years suit what runs all the time; what is cut or rebuilt later may still have to be paid"
+      },
+      {
+        "source": "aws-savings-plans",
+        "for": "The lower price is for a promise to use a certain amount every hour, for one year or three"
+      }
+    ]
+  }
+}

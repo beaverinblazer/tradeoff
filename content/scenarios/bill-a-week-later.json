@@ -1,0 +1,48 @@
+{
+  "id": "bill-a-week-later",
+  "card": "compare",
+  "decision": 63,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "A company with electricity meters has moved the readings of past years to storage at a quarter of the price. That saves €3,000 a month. The report on the first of the month reads all of them, as always. Reading from there costs money: €4,500 for each report."
+    },
+    {
+      "domain": "community",
+      "text": "An app for choirs had four machines that remembered finished pages. They were stopped, and €1,200 a month were saved. A week later the database couldn’t keep up. Now there is a larger one, for €2,600 more."
+    }
+  ],
+  "choices": [
+    {
+      "id": "too-long-promised",
+      "text": "They had promised to pay for longer than they needed it"
+    },
+    {
+      "id": "work-too-dear",
+      "text": "The engineers’ time cost more than what was saved"
+    },
+    {
+      "id": "back-on-another",
+      "text": "What was saved on one line came back on another"
+    },
+    {
+      "id": "still-in-use",
+      "text": "They stopped something that nobody had looked after"
+    }
+  ],
+  "key": {
+    "answer": "back-on-another",
+    "why": "Both looked at one line of the bill, and that line did get smaller. But the work didn’t go away: the readings are still read, and the pages still made. It only costs more somewhere else. So before you cut, ask what this thing keeps from happening, and afterwards look at the sum of all lines, not at yours.",
+    "runs": ["back-on-another", "back-on-another", "back-on-another"],
+    "sources": [
+      {
+        "source": "finops-usage-optimization",
+        "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+      },
+      {
+        "source": "aws-s3-storage-classes",
+        "for": "Storage that is cheap to keep costs something each time it is read"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "bill-meters-day-and-night",
+  "card": "fork",
+  "decision": 63,
+  "domain": "energy",
+  "text": "300,000 electricity meters report day and night. All year long, 40 machines that take in the readings are about 70 per cent busy. They cost €20,000 a month. The city has ordered the service for six more years. A new version comes in autumn, and then 30 machines will do. For a customer who signs for three years, the provider takes off 40 per cent. The programmers know something better still: if the readings came in another form, half of the 30 would be enough. Four people would need eight months for it, about €260,000.",
+  "reasons": [
+    {
+      "id": "half-is-more",
+      "text": "Half is more than 40 per cent, and it is ours for ever"
+    },
+    {
+      "id": "same-at-any-hour",
+      "text": "In three years the same meters will still report at any hour"
+    },
+    {
+      "id": "first-the-autumn",
+      "text": "Before the new version is there, nobody can know what is needed"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "same-at-any-hour",
+    "why": "Thirty machines cost €15,000 a month, and 40 per cent of that is €6,000, from the day of the signature. The other form of readings would save €7,500 a month, but first it costs €260,000: that is almost three years. And it makes no sense to do both, since then the signature would be for machines that nobody needs. Sign for 30, though, not for 40. The last ten are gone in autumn.",
+    "cost": "For three years the €9,000 are due, even if the city changes its mind or something better comes along.",
+    "whatFlips": "If the city’s order ended next year, a signature for three would be a bet on the next one.",
+    "decidedBy": ["The city has ordered the service for six more years", "about 70 per cent busy"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "finops-rate-optimization",
+        "for": "Discounts for a promise of one to three years suit what runs all the time; what is cut or rebuilt later may still have to be paid"
+      },
+      {
+        "source": "aws-savings-plans",
+        "for": "The lower price is for a promise to use a certain amount every hour, for one year or three"
+      }
+    ]
+  }
+}

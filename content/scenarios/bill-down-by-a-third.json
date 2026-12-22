@@ -1,0 +1,63 @@
+{
+  "id": "bill-down-by-a-third",
+  "card": "ask",
+  "decision": 63,
+  "domain": "documents",
+  "text": "“In one year our bill has gone up by half,” says a company with a program for shared documents. “It has to be a third lower by summer.” That is all you are told.",
+  "questions": [
+    {
+      "id": "how-many-users",
+      "text": "How many more people use it than a year ago?",
+      "worth": 3,
+      "why": "If twice as many do, each costs less than before, and perhaps nothing has to happen. If it is as many as ever, something is wrong."
+    },
+    {
+      "id": "which-line",
+      "text": "Which line of the bill has grown?",
+      "worth": 3,
+      "why": "Machines, storage or traffic: each leads to another answer. Without it, everybody saves a little everywhere."
+    },
+    {
+      "id": "signed-until",
+      "text": "What have they signed for, and until when?",
+      "worth": 2,
+      "why": "What is promised can’t be saved before then. It limits the answer, but it doesn’t say where to look."
+    },
+    {
+      "id": "nights-and-sundays",
+      "text": "Is there anything running that nobody has switched off?",
+      "worth": 1,
+      "why": "There nearly always is something. How much, you only see once you know the line."
+    },
+    {
+      "id": "what-others-pay",
+      "text": "What do other companies of this size pay?",
+      "worth": 0,
+      "why": "They have other customers and another design. It makes for good talk and for no decision."
+    },
+    {
+      "id": "who-ordered-it",
+      "text": "Who ordered the new machines?",
+      "worth": 0,
+      "why": "That finds somebody to blame, and no money."
+    }
+  ],
+  "key": {
+    "why": "“By half” is only one side of a fraction. The other is what the company got for it. And if it really is too much, it is seldom too much everywhere: find the line that has grown, and only then talk about how to make it smaller.",
+    "runs": [
+      ["which-line", "how-many-users"],
+      ["which-line", "how-many-users"],
+      ["which-line", "how-many-users"]
+    ],
+    "sources": [
+      {
+        "source": "finops-unit-economics",
+        "for": "A rising bill is not always bad: it depends on what it buys, so look at the cost of one unit"
+      },
+      {
+        "source": "finops-usage-optimization",
+        "for": "Take away what nobody uses, run things only when needed, and weigh each saving against the engineers’ time"
+      }
+    ]
+  }
+}
