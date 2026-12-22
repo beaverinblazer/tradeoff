@@ -63,7 +63,63 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
   explained (a scenario with its key, a ladder's steps, a story, a session's case), since they can be
   about its own people. An AI session's `persona` speaks to the AI, so there "you" may have a title.
 
-Not checked: wording that gives an answer away, and whether the course is complete.
+- **Give-aways** have [their own part](#wording-that-gives-the-answer-away) below.
+
+Not checked: whether the course is complete.
+
+## Wording that gives the answer away
+
+A scenario must make the learner weigh facts. In Phase 0, 3 of 16 named the answer's own tool, such as
+"already runs Redis". The check refuses wording like that, but it compares words, not meaning, so it
+is the first of three guards.
+
+### What the check refuses
+
+In a fork's or messy case's `text`:
+
+- **The answer's name**, or any word its option lists in `givenAwayBy`. Case, hyphens and endings
+  don't hide it. Naming another option is fine.
+- **A hint after a telling phrase**, such as "already runs" or "experienced with": one word from the
+  answer's names, or a product that no option lists.
+- **Somebody proposing what to do**, such as "asks whether copies could be kept nearby" or "better to
+  drop it", unless the proposal names another option.
+- **Four or more words in one sentence** that, of all the options, only the answer's name,
+  `givenAwayBy` and `winsWhen` have.
+
+In a price, compare or note card: two or more words in one sentence that only the right choice has.
+Shift and ask cards, and the story's episodes, are not checked.
+
+### What to write
+
+- **`givenAwayBy`**, on every option of a decision, once: product names, abbreviations, and phrases
+  that say it outright, about five to eight. A product that fits two options goes under both. Leave out
+  ordinary words any scenario on the decision needs, such as "customer". It may be `[]`, but not missing.
+- **A refused scenario is reworded.** Say what the fact does, not what it is called: "three engineers,
+  no one free to run something new" instead of "already runs Redis".
+- **`namesAnswer`**, only where the scenario can't do without the words: the words exactly as the check
+  quotes them, and why the case needs them. It excuses those words alone, and is refused once it
+  excuses nothing. "The check complains" is no reason: the reviewer of the batch reads each one.
+
+### What the check cannot see
+
+The answer in other words. On 69 cards written after the rule was finished
+(`tools/content/give-away-fixtures/set-c.json`), it caught 6 of 21 spoiled forks and 3 of 10 spoiled price
+and compare cards. It refused none of 28 clean forks and 1 of 10 clean cards. What it missed:
+
+- the solution described without its name ("each hospital gets a setup of its own");
+- a tool the team already has, told by what it does;
+- the option's own reason, reworded, so that nothing is left to weigh;
+- the cost of a price card, told in the text in other words.
+
+So a pass says only that the answer is not named. The other two guards:
+
+1. **The writer** reads each scenario once more with the answer in hand and strikes any sentence that
+   says what to build, or what the choice will cost, instead of a fact about the case. Then the test: is there a
+   fact in it that speaks for another option? If not, it gives itself away.
+2. **The blind runs** that make the answer key also say, for each scenario, whether a phrase gave
+   the answer away without weighing anything, and quote it. A phrase that all three runs quote is
+   rewritten, and the scenario is run again; one that one or two quote, the writer looks at. In Phase 0
+   the three runs agreed on exactly the 3 real ones, while a single run flagged 10 of 16.
 
 ## Adding a rule
 

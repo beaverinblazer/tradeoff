@@ -2,12 +2,16 @@ import type { ItemOf } from '../../../content/schema/index.ts';
 import { type Problem, type Rule, problem } from '../content.ts';
 import { type Span, type Word, isTelling, sentences } from '../words.ts';
 
-/** One thing the learner can pick, as the words that belong to it. */
+/** One thing the learner can pick, as words ready to compare. */
 export interface Pickable {
-  /** What it is called, by the decision and outside it. */
-  names: readonly string[];
-  /** What is said about it: when it wins, or the text of a choice. */
-  says: string;
+  /** What it is called, by the decision and outside it: each name's words, in order. */
+  names: readonly (readonly string[])[];
+  /** The same names, to look one up. */
+  called: ReadonlySet<string>;
+  /** The telling words of its names. */
+  nameWords: ReadonlySet<string>;
+  /** Those, and the telling words of what is said about it: when it wins, or a choice's text. */
+  allWords: ReadonlySet<string>;
 }
 
 /** Words of a scenario that give its answer away, and how. */
@@ -19,8 +23,17 @@ const stemsOf = (text: string) =>
   sentences(text)
     .flat()
     .map((word) => word.stem);
-const tellingWords = (texts: readonly string[]) =>
-  new Set(texts.flatMap(stemsOf).filter(isTelling));
+
+export function pickable(names: readonly string[], says: string): Pickable {
+  const stems = names.map(stemsOf);
+  const nameWords = stems.flat().filter(isTelling);
+  return {
+    names: stems,
+    called: new Set(stems.map((name) => name.join(' '))),
+    nameWords: new Set(nameWords),
+    allWords: new Set([...nameWords, ...stemsOf(says).filter(isTelling)]),
+  };
+}
 
 /** Every place where the words of `phrase` stand next to each other in a sentence. */
 const placesOf = (phrase: readonly string[], sentence: readonly Word[]): Span[] =>
@@ -34,15 +47,11 @@ const placesOf = (phrase: readonly string[], sentence: readonly Word[]): Span[] 
       });
 
 /** Its name, or a word that belongs to it. One that belongs to every option tells nothing. */
-function named(sentence: readonly Word[], right: Pickable, wrong: readonly Pickable[]): Clue[] {
-  const everywhere = (name: string) =>
-    wrong.every((other) => other.names.some((one) => stemsOf(one).join() === name));
-  return right.names
-    .map(stemsOf)
-    .filter((name) => !everywhere(name.join()))
+const named = (sentence: readonly Word[], right: Pickable, wrong: readonly Pickable[]): Clue[] =>
+  right.names
+    .filter((name) => !wrong.every((other) => other.called.has(name.join(' '))))
     .flatMap((name) => placesOf(name, sentence))
     .map((span) => ({ ...span, how: 'names its answer' }));
-}
 
 const VERB =
   '(?:runs?|running|operates?|operating|uses?|using|owns?|maintains?|hosts?|knows?|stores?|keeps?|generates?|builds?|sends?|pays? for|rel(?:y|ies) on)';
@@ -57,17 +66,16 @@ const PRODUCT =
 
 /** After such a phrase one word of the answer's names is enough, or a product nobody listed. */
 function alreadyThere(text: string, right: Pickable, wrong: readonly Pickable[]): Clue[] {
-  const others = wrong.map((one) => tellingWords(one.names));
-  const own = [...tellingWords(right.names)].filter(
-    (word) => !others.every((other) => other.has(word)),
-  );
-  const listed = new Set([right, ...wrong].flatMap((one) => one.names.flatMap(stemsOf)));
+  const pointsAt = (word: string) =>
+    right.nameWords.has(word) && !wrong.every((other) => other.nameWords.has(word));
+  const listed = (word: string) =>
+    [right, ...wrong].some((one) => one.names.some((name) => name.includes(word)));
   return [...text.matchAll(ALREADY)].flatMap(([all, clause = ''], i, matches) => {
     const start = (matches[i]?.index ?? 0) + all.length - clause.length;
     const after = `after "${all.slice(0, all.length - clause.length)}"`;
     const pointing = sentences(clause)
       .flat()
-      .filter((word) => own.includes(word.stem))
+      .filter((word) => pointsAt(word.stem))
       .map((word) => ({
         start: start + word.start,
         end: start + word.end,
@@ -75,8 +83,7 @@ function alreadyThere(text: string, right: Pickable, wrong: readonly Pickable[])
       }));
     const product = PRODUCT.exec(clause);
     const [upTo = '', name = ''] = product ?? [];
-    if (!product || right.names.length === 0 || stemsOf(name).some((word) => listed.has(word)))
-      return pointing;
+    if (!product || right.names.length === 0 || stemsOf(name).some(listed)) return pointing;
     const end = start + upTo.length;
     return [
       ...pointing,
@@ -128,8 +135,7 @@ function sharedWords(
   wrong: readonly Pickable[],
   enough: number,
 ): Clue[] {
-  const words = (one: Pickable) => tellingWords([...one.names, one.says]);
-  const all = [right, ...wrong].map(words);
+  const all = [right, ...wrong].map((one) => one.allWords);
   // What each answer has in the sentence that no other has.
   const [own = [], ...others] = all.map((mine) =>
     sentence.filter(
@@ -191,41 +197,42 @@ interface Checked {
   wrong: Pickable[];
 }
 
-type Decision = ItemOf<'decisions'>;
 type Scenario = ItemOf<'scenarios'>;
-
-const pick = <T extends { id: string }>(
-  list: readonly T[],
-  answer: string,
-  as: (one: T) => Pickable,
-) => {
-  const right = list.find((one) => one.id === answer);
-  return right && { right: as(right), wrong: list.filter((one) => one !== right).map(as) };
-};
+/** What a card offers, by id. */
+type Offered = ReadonlyMap<string, Pickable>;
 
 /** The texts to check. A shift shows its option on purpose, and an ask card has none to pick. */
-function checkedIn(card: Scenario, decisions: ReadonlyMap<number, Decision>): Checked[] {
+function checkedIn(card: Scenario, options: ReadonlyMap<number, Offered>): Checked[] {
   if (card.card === 'shift' || card.card === 'ask') return [];
-  const picks =
+  const offered: Offered | undefined =
     card.card === 'fork' || card.card === 'messy'
-      ? pick(decisions.get(card.decision)?.options ?? [], card.key.answer, (option) => ({
-          names: [option.name, ...option.givenAwayBy],
-          says: option.winsWhen,
-        }))
-      : pick(card.choices, card.key.answer, (choice) => ({ names: [], says: choice.text }));
-  if (!picks) return [];
+      ? options.get(card.decision)
+      : new Map(card.choices.map(({ id, text }) => [id, pickable([], text)]));
+  const right = offered?.get(card.key.answer);
+  if (!offered || !right) return [];
+  const wrong = [...offered.values()].filter((one) => one !== right);
   return card.card === 'compare'
-    ? card.cases.map(({ text }, i) => ({ at: `cases[${i}].text`, text, ...picks }))
-    : [{ at: 'text', text: card.text, ...picks }];
+    ? card.cases.map(({ text }, i) => ({ at: `cases[${i}].text`, text, right, wrong }))
+    : [{ at: 'text', text: card.text, right, wrong }];
 }
 
 /** A scenario's wording does not give its answer away, unless it says why it must. */
 export const giveAway: Rule = ({ items }) => {
-  const decisions = new Map(items.decisions.map(({ value }) => [value.number, value]));
+  const options = new Map(
+    items.decisions.map(({ value }) => [
+      value.number,
+      new Map(
+        value.options.map(({ id, name, givenAwayBy, winsWhen }) => [
+          id,
+          pickable([name, ...givenAwayBy], winsWhen),
+        ]),
+      ),
+    ]),
+  );
   return items.scenarios.flatMap(({ file, value }): Problem[] => {
     const allowed = 'namesAnswer' in value ? value.namesAnswer : [];
     const words = allowed.map((one) => one.words);
-    const found = checkedIn(value, decisions).map(({ at, text, right, wrong }) => ({
+    const found = checkedIn(value, options).map(({ at, text, right, wrong }) => ({
       at,
       ...giveAways(text, right, wrong, words),
     }));
