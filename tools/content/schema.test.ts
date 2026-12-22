@@ -220,6 +220,12 @@ refused(
   'exercise.key.contested',
   'the three runs disagree, so the item must be contested',
 );
+test('another answer is not listed twice for partial credit', () => {
+  const other = { answer: 'second', why: 'Made up' };
+  assert.deepEqual(problemsAfter(PRICE, { 'key.accepted': [other, other] }), [
+    { file: PRICE, at: 'key.accepted', reason: '"second" is listed twice as an answer' },
+  ]);
+});
 refused(
   'an exercise whose runs disagree is contested',
   'episodes/fixture-story.json',

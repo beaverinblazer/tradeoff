@@ -52,7 +52,7 @@ export const audienceNamed = (text: string, voice: Voice): string | undefined =>
 /** Fields that hold no text for the learner. */
 const NOT_TEXT = new Set<string | number>(['id', 'source', 'url']);
 
-/** Fields that tell a scene, or quote or answer it. */
+/** Fields that tell a scene, quote it, answer it or explain the answer. */
 const SCENE = new Set<string | number>([
   'text',
   'newFact',
@@ -64,6 +64,10 @@ const SCENE = new Set<string | number>([
   'symptoms',
   'case',
   'hiddenFlaws',
+  'why',
+  'cost',
+  'whatFlips',
+  'youPay',
   'label',
 ]);
 

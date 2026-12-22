@@ -45,9 +45,9 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
   references, not hints in the wording.
 - **The audience** is never a job title. "As a manager, …", "you are the tech lead" and "the learner
   is an engineer" are refused everywhere. "For tech leads:", "a guide for managers" and "engineers
-  must know" are refused in text that teaches, but allowed where a scene is told (a scenario's text
-  and choices, a ladder's setting and changes, a story, a session's case), since they can be about its
-  own people. An AI session's `persona` speaks to the AI, so there "you" may have a title.
+  must know" are refused in text that teaches, but allowed where a scene is told or
+  explained (a scenario with its key, a ladder's steps, a story, a session's case), since they can be
+  about its own people. An AI session's `persona` speaks to the AI, so there "you" may have a title.
 
 Not checked: wording that gives an answer away, and whether the course is complete.
 
