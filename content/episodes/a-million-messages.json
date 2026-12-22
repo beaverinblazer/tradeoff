@@ -1,0 +1,26 @@
+{
+  "id": "a-million-messages",
+  "unit": 17,
+  "place": 2,
+  "title": "A million messages",
+  "story": "Where is my curry? Why is there an onion in it? And sometimes there is only a photo of a bag, upside down. A million messages come in each month, and the support team writes nearly the same answers all day long.\n\nNow a model is to write a draft for each one, and the team sends it or strikes it out. With the largest model a draft costs 2 cents, and with a small one a tenth of a cent. “Two cents,” says Marek. “The napkins cost more.” Whether either of them is any good, nobody has tried. “Then we should,” says Liis. “But how much is it worth to us to find out?”",
+  "diagram": {
+    "id": "the-helper",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "How much more would the largest model cost than the small one, in a year?",
+    "unit": "euros",
+    "key": {
+      "low": 200000,
+      "high": 250000,
+      "why": "The difference is 1.9 cents a draft. A million a month and twelve months make 12 million drafts, and that is €228,000 a year. So Marek is right about one draft and wrong about the year. For €228,000 somebody can spend some weeks on finding out. But it’s only half the sum. If the drafts of the small one are worse, the team has to put them right, and half a minute of somebody’s time costs far more than 2 cents. So first find out what a good draft is, and then how small a model can be that still writes one."
+    }
+  },
+  "ladder": {
+    "decision": 68,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["predictions-ahead-or-on-request"]
+}

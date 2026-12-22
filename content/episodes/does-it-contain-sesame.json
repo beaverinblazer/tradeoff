@@ -1,0 +1,53 @@
+{
+  "id": "does-it-contain-sesame",
+  "unit": 17,
+  "place": 7,
+  "title": "Does it contain sesame?",
+  "story": "In Tallinn the helper now answers guests itself. “Does the tahini bun contain sesame?” asks one of them. “I’m allergic.” The helper is delighted. The bun is baked fresh every morning, it writes, with honey from the island, and most guests take two.\n\n“There’s nothing wrong in that,” says Marek. “No,” says Liis. Tahini is made of sesame.\n\nWhat is entered in the menu, the app says by itself. The helper gets what is left: about ten questions a day where nothing has been entered, or where somebody asks whether the same knife was used. The kitchens say that they have time for ten.",
+  "diagram": {
+    "id": "the-helper",
+    "step": 7
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What happens to these ten answers before a guest sees them?",
+    "choices": [
+      {
+        "id": "cook-reads",
+        "text": "A cook from that kitchen reads each one"
+      },
+      {
+        "id": "a-line-below",
+        "text": "They get a line that says “made by AI”"
+      },
+      {
+        "id": "nothing-at-all",
+        "text": "Nothing, they go out at once"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "hard-to-see",
+        "text": "A mistake is dangerous and hard to see, and ten a day can be read"
+      },
+      {
+        "id": "guest-is-warned",
+        "text": "A guest who knows that a machine wrote it will be careful"
+      },
+      {
+        "id": "hungry-now",
+        "text": "Whoever asks is hungry now, and ten a day are hardly worth the trouble"
+      }
+    ],
+    "key": {
+      "answer": "cook-reads",
+      "reason": "hard-to-see",
+      "why": "Every sentence about the bun was true, and the one that mattered was missing. The guest can’t see that, or there would have been no question. The line “made by AI” should be there all the same, and in the EU people have to be told, since August 2026. But it tells them who has written it, not what is missing. A cook sees it at once. With ten a day that can be done, and with care. It takes some minutes, and somebody who is hungry and allergic can wait for that. When it’s 300 a day, it will have to be done in another way, for then the cooks will only press a button.",
+      "runs": []
+    }
+  },
+  "ladder": {
+    "decision": 72,
+    "steps": [1, 2, 3, 4]
+  }
+}

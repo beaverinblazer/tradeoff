@@ -1,0 +1,203 @@
+{
+  "id": "the-helper",
+  "title": "The helper",
+  "boxes": [
+    {
+      "id": "customer",
+      "label": "Customer",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "support-team",
+      "label": "Support team",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "two-people",
+      "label": "Two people, by hand",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "refund-program",
+      "label": "Refund program",
+      "kind": "service",
+      "column": 2,
+      "row": 0,
+      "from": 2
+    },
+    {
+      "id": "refund-rules",
+      "label": "Eight rules",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "helper",
+      "label": "Helper",
+      "kind": "model",
+      "column": 1,
+      "row": 1,
+      "from": 2
+    },
+    {
+      "id": "provider",
+      "label": "Provider’s machines",
+      "kind": "external",
+      "column": 1,
+      "row": 2,
+      "from": 3
+    },
+    {
+      "id": "house-rules",
+      "label": "House rules",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 4
+    },
+    {
+      "id": "restaurant",
+      "label": "Restaurant",
+      "kind": "client",
+      "column": 2,
+      "row": 3,
+      "from": 4
+    },
+    {
+      "id": "disputes",
+      "label": "Disputes",
+      "kind": "store",
+      "column": 0,
+      "row": 1,
+      "from": 5
+    },
+    {
+      "id": "tests",
+      "label": "Tests before Monday",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 6
+    }
+  ],
+  "arrows": [
+    {
+      "id": "writes",
+      "start": "customer",
+      "end": "support-team",
+      "label": "messages",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "hands-over",
+      "start": "support-team",
+      "end": "two-people",
+      "label": "case",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "read-table",
+      "start": "two-people",
+      "end": "refund-rules",
+      "label": "read",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "asks-program",
+      "start": "support-team",
+      "end": "refund-program",
+      "label": "case",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "reads-table",
+      "start": "refund-program",
+      "end": "refund-rules",
+      "label": "reads",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "drafts",
+      "start": "support-team",
+      "end": "helper",
+      "label": "draft?",
+      "kind": "waits",
+      "from": 2
+    },
+    {
+      "id": "runs-on",
+      "start": "helper",
+      "end": "provider",
+      "label": "calls",
+      "kind": "waits",
+      "from": 3
+    },
+    {
+      "id": "changes-rules",
+      "start": "restaurant",
+      "end": "house-rules",
+      "label": "changes",
+      "kind": "does-not-wait",
+      "from": 4
+    },
+    {
+      "id": "looks-up",
+      "start": "helper",
+      "end": "house-rules",
+      "label": "looks up",
+      "kind": "waits",
+      "from": 5
+    },
+    {
+      "id": "proposes",
+      "start": "helper",
+      "end": "disputes",
+      "label": "proposes",
+      "kind": "does-not-wait",
+      "from": 5
+    },
+    {
+      "id": "decides",
+      "start": "support-team",
+      "end": "disputes",
+      "label": "decides",
+      "kind": "does-not-wait",
+      "from": 5
+    },
+    {
+      "id": "checks",
+      "start": "tests",
+      "end": "helper",
+      "label": "try out",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "answers",
+      "start": "helper",
+      "end": "customer",
+      "label": "answers",
+      "kind": "does-not-wait",
+      "from": 7
+    }
+  ]
+}

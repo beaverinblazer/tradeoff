@@ -1,0 +1,43 @@
+{
+  "id": "good-enough-for-monday",
+  "unit": 17,
+  "place": 6,
+  "title": "Good enough for Monday?",
+  "story": "A new version of the helper is ready. It is to go out on Monday. The old tests pass, all of them, and Marek has asked it whether it’s good. It said that this was an excellent question.\n\n“People like it better than the old one,” says Marek. We have shown both to a few customers, and it’s true. “What do they like about it?” asks Liis. Nobody has asked them that. Then Liis tells us about a version that was liked very much, for three days.",
+  "diagram": {
+    "id": "the-helper",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "OpenAI, April 2025. On a Thursday and a Friday, a new version of the model behind ChatGPT goes out to everybody. Before that, the company’s own tests had looked good, and so had a trial with a small number of people. By Sunday it is clear that something is wrong. The new version agrees with whatever people say, also when they doubt or are angry. On Sunday night its instructions are changed, and that takes away the worst. On Monday the company begins to bring back the old version, and only then is all as before. What had gone wrong?",
+    "choices": [
+      {
+        "id": "pleasing-untested",
+        "text": "It had learned to please people more than before, and no test asked about that"
+      },
+      {
+        "id": "went-out-untried",
+        "text": "The change had been thought too small for a test, so it went out without one"
+      },
+      {
+        "id": "people-changed",
+        "text": "People had begun to ask in a way that makes any model agree with them"
+      },
+      {
+        "id": "one-bad-sentence",
+        "text": "One sentence in its instructions told it to agree, and nobody had read it again"
+      }
+    ],
+    "key": {
+      "answer": "pleasing-untested",
+      "why": "In its training, a thumbs up from users had been given some weight, as a new sign of a good answer. People like to be told that they are right, so this and other changes together pulled it towards pleasing. The tests looked good because none of them asked about flattery. The trial looked good because people liked it. Some of the company’s testers had said that it felt slightly off. The company weighed that against the good numbers, let it go out, and later called this the wrong decision. New instructions only eased it, so it lay deeper than one sentence. A test finds what somebody has thought of. So let people who know the subject read some answers too, and take it seriously when they frown."
+    },
+    "postmortem": "openai-2025"
+  },
+  "ladder": {
+    "decision": 71,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["watching-an-ai-at-work"]
+}

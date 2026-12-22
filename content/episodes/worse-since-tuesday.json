@@ -1,0 +1,43 @@
+{
+  "id": "worse-since-tuesday",
+  "unit": 17,
+  "place": 3,
+  "title": "Worse since Tuesday",
+  "story": "Since Tuesday the helper has been strange. It answers most messages as well as ever. But now and then a draft makes no sense, or answers a question that nobody has asked. We haven’t changed anything. The model’s provider hasn’t announced anything either.\n\n“It’s tired,” says Marek. We call the model over the network, and what we see of it is its answers. Behind them stands a box, and the box isn’t ours. “It has happened to others,” says Liis, “and that time the provider wrote down what was in the box.”",
+  "diagram": {
+    "id": "the-helper",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Anthropic, August and September 2025. For weeks, people say that the company’s models have become worse. Many others use the same models and notice nothing. It begins with under one request in a hundred, and in the worst hour, for one model, it is 16 in 100. Whoever got a poor answer often gets the next poor one too. Here and there a Thai word stands in the middle of an English answer. Several models are affected, old and new. The company’s own tests don’t show it clearly. The company says that it never makes a model worse because there is much to do. What was going on?",
+    "choices": [
+      {
+        "id": "faults-in-serving",
+        "text": "Three faults in the machinery that runs the models, and each touched only some requests"
+      },
+      {
+        "id": "cheaper-at-peak",
+        "text": "At busy hours, part of the requests went to a cheaper model, to save computing power"
+      },
+      {
+        "id": "new-training",
+        "text": "The models had been trained again, and had lost something that they could do before"
+      },
+      {
+        "id": "people-got-used",
+        "text": "The models were the same, and people had got used to them and expected more"
+      }
+    ],
+    "key": {
+      "answer": "faults-in-serving",
+      "why": "Some requests went to servers that were set up for very long texts. That was the first fault, and it was rare, until an ordinary change in how the work is shared out made it frequent. Whoever had landed there usually stayed there. A wrong setting let words through that didn’t belong, and that is where the Thai came from. And a hidden mistake in a tool that prepares programs for the chips made the choice of the next word go wrong. Together they looked like chance. If the models had been trained again, it would have shown for everybody, and expectations don’t write Thai. The company’s tests had missed it, partly because the models often recover from a slip. So keep some hundred questions of your own, and ask them every day."
+    },
+    "postmortem": "anthropic-2025"
+  },
+  "ladder": {
+    "decision": 69,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["when-the-model-changes"]
+}
