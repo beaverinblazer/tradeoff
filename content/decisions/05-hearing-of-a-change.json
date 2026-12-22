@@ -93,6 +93,10 @@
     {
       "decision": 3,
       "why": "That is how to ask. This is who speaks first when there is news."
+    },
+    {
+      "decision": 13,
+      "why": "That one is about news between our own parts, which can all read from one queue. An outsider or a screen can’t."
     }
   ],
   "keepInMind": [

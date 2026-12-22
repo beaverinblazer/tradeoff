@@ -966,9 +966,11 @@ and answer keys must find a source for each one they use.
 - **What decides:** number of teams reading; how long the data lives; who upgrades first; cost of one bad message.
 - **What flips it:** keeping events for replay rules out A; producers outside our builds move B to C; one producer and one consumer move C to A.
 - **Easily confused with:** 4 (API callers can stay on an old version; stored data cannot); 51 (rows in a table can be rewritten).
-- **No source yet:** A rests on no source, and Confluent says that [production needs its registry](https://docs.confluent.io/platform/current/schema-registry/why.html). Until one is found, A can't be the one right answer of a card.
 - **Sources:**
   - [Confluent: schema evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) (docs): kinds of compatibility, and which side upgrades first in each.
+  - [Confluent: when a registry](https://docs.confluent.io/platform/current/schema-registry/why.html) (docs): a registry is for systems that aren't released together, which is why one team with one release can do without.
+  - [Azure: message encoding](https://learn.microsoft.com/en-us/azure/architecture/best-practices/message-encode) (docs): JSON can be read without a schema; keeping schemas in a store of their own has a price.
+  - [Buf: breaking changes](https://buf.build/docs/breaking/) (docs): the check in the build that compares a schema with its past version.
   - [Protocol Buffers guide](https://protobuf.dev/programming-guides/proto3/) (docs): never reuse a field number; reserve deleted ones.
 - **DDIA:** chapter 5.
 

@@ -1,0 +1,58 @@
+{
+  "decision": 13,
+  "setting": "The order service has a new order, and other parts of the company need to know.",
+  "steps": [
+    {
+      "change": "The customer looks at the screen and waits for the kitchen’s yes or no.",
+      "best": "A",
+      "why": "There is nothing to show until the kitchen has answered. So ask it, wait, and pass the answer on. Anything put in between would still have to bring an answer back, on a longer way.",
+      "youPay": "If the kitchen service is down, the order fails."
+    },
+    {
+      "change": "Every kitchen has agreed to take what comes, so nobody waits for an answer any more. Kitchen, couriers, messages and loyalty points only need to know, and at seven in the evening orders come all at once.",
+      "best": "B",
+      "why": "To call four parts one after another would make the customer wait for things that nobody shows them. A message can lie there until its receiver has time, or is back again. And a fifth receiver changes nothing for the order service.",
+      "youPay": "A broker to run, news that is a little late, and messages that come twice."
+    },
+    {
+      "change": "Analysts want to go through last month’s orders, from the first one on, and again whenever they have a new idea.",
+      "best": "C",
+      "why": "A queue forgets a message once it is done. A log keeps all events for as long as you say, and each reader has a place of its own in it. The analysts begin at the first of the month, and the couriers don’t notice.",
+      "youPay": "More to learn and to run, and a choice of how long events are kept."
+    },
+    {
+      "change": "About once in 50,000 orders, the service stops after saving the order and before writing the event. That order is never cooked. It may not happen any more.",
+      "best": "D",
+      "why": "Saving and announcing are two steps in two places, and between them there is always a moment to fail. So save the event in a table next to the order, in one step. A small program then takes it from there to the log. With few orders and nobody who reads old events, the table would do without the log.",
+      "youPay": "A table that must be emptied, and receivers that still see an event twice now and then."
+    },
+    {
+      "change": "Kitchens may now refuse an order, and the customer must see that at once.",
+      "best": "A",
+      "why": "It is the first step again: the screen needs an answer, so ask the kitchen and wait. That goes for the kitchen alone. The couriers, the messages and the points still hear of the order through the table and the log.",
+      "youPay": "If the kitchen service is down, the order fails. Nothing else on the list can do that."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-interservice",
+      "for": "A direct call when the answer is needed, messages when it isn’t"
+    },
+    {
+      "source": "azure-queue-load-leveling",
+      "for": "Messages wait in a queue until the receiver has time"
+    },
+    {
+      "source": "aws-sqs-visibility",
+      "for": "What a queue does with a message once it is done"
+    },
+    {
+      "source": "kafka-introduction",
+      "for": "Any number of readers, and events that stay after they have been read"
+    },
+    {
+      "source": "aws-transactional-outbox",
+      "for": "The record and its message saved in one step, with repeats to expect"
+    }
+  ]
+}

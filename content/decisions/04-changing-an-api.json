@@ -111,6 +111,14 @@
     {
       "decision": 91,
       "why": "How a list is paged is part of the interface, so changing it later is a change like any other, and seldom a harmless one."
+    },
+    {
+      "decision": 15,
+      "why": "Messages that are stored can’t be asked for in another version. That one asks who makes sure that old and new ones can still be read."
+    },
+    {
+      "decision": 39,
+      "why": "There the interface stays as it is, and the system behind it is replaced. Here the system stays, and what the callers see changes."
     }
   ],
   "keepInMind": [

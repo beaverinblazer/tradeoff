@@ -1,0 +1,156 @@
+{
+  "number": 14,
+  "unit": 5,
+  "area": "services-and-messages",
+  "question": "One application or several services?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One application, without fixed borders (simple monolith)",
+      "winsWhen": "There are one or two teams, and what belongs together still changes every few weeks.",
+      "costs": "The parts grow into each other if nobody watches.",
+      "givenAwayBy": ["simple monolith", "monolith", "single deployable", "keep it as one"]
+    },
+    {
+      "id": "B",
+      "name": "One application with strict borders inside (modular monolith)",
+      "winsWhen": "Several teams share it and can still release it together, or things in different parts must change in one step.",
+      "costs": "Rules between the parts that a tool must check, and one release and one breakdown for all.",
+      "givenAwayBy": [
+        "modular monolith",
+        "monolith",
+        "modules",
+        "module",
+        "strict borders",
+        "borders inside",
+        "Packwerk",
+        "Spring Modulith"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Separate services (microservices)",
+      "winsWhen": "Teams hold up each other’s releases, or one part must grow or fail apart from the rest, and the company can run many services.",
+      "costs": "Calls that can fail, steps that no longer happen together, and much more to run and to watch.",
+      "givenAwayBy": [
+        "microservice",
+        "microservices",
+        "separate services",
+        "separate service",
+        "service of its own",
+        "independently deployable"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "A release",
+      "values": {
+        "A": "All at once",
+        "B": "All at once",
+        "C": "Each part when it likes"
+      }
+    },
+    {
+      "name": "A call to another part",
+      "values": {
+        "A": "Inside the program: quick, and always answered",
+        "B": "The same, but only through the other part’s front door",
+        "C": "Over the network: slower, and it can fail"
+      }
+    },
+    {
+      "name": "Changing two parts in one step",
+      "values": {
+        "A": "Easy",
+        "B": "Easy",
+        "C": "Has to be built, with care"
+      }
+    },
+    {
+      "name": "One part crashes",
+      "values": {
+        "A": "All of it is down",
+        "B": "All of it is down",
+        "C": "The others go on, if they can do without it"
+      }
+    },
+    {
+      "name": "Moving a border",
+      "values": {
+        "A": "An afternoon",
+        "B": "A few days",
+        "C": "Weeks, with both teams"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How often does a release wait for somebody else’s part, and what does that cost?",
+    "Have the borders between the parts stayed the same for some months?",
+    "What must change together, or not at all?",
+    "Is there a part that needs other machines, or that may not pull the rest down with it?",
+    "Who has run more than one service before, and who gets up at night?"
+  ],
+  "whatFlips": [
+    "A second and a third team in the same program move one without borders to one with borders.",
+    "Releases that wait for each other week after week move strict borders to separate services.",
+    "One part that crashes, or needs very different machines, moves out alone. The rest can stay together.",
+    "One team that looks after many small services moves them back into one application."
+  ],
+  "confusedWith": [
+    {
+      "decision": 2,
+      "why": "That one asks whose program it is: ours, rented or free. This one asks how our own is cut up."
+    },
+    {
+      "decision": 13,
+      "why": "First comes the question whether to split at all. Only then do the parts need a way to tell each other things."
+    },
+    {
+      "decision": 39,
+      "why": "That one is about the way there. This one is about the shape you want in the end."
+    }
+  ],
+  "keepInMind": [
+    "Separate services with one common database have the costs of both and the gains of neither.",
+    "More users alone are no reason to split. One application can run on thirty machines.",
+    "Split where few things cross the border. If most changes need both sides, it is the wrong border."
+  ],
+  "lens": {
+    "questions": [
+      "What can’t we do today because it is one program?",
+      "Which parts were changed together in the last fifty changes?",
+      "What happens to an order if the second of these services doesn’t answer?",
+      "How many services does each team look after, at night too?"
+    ],
+    "warningSigns": [
+      "“It has become too big”, and nobody can say what for.",
+      "Every change needs a release of three services, in the right order.",
+      "Two services write to the same table.",
+      "More services than people."
+    ],
+    "strongAnswer": "“Four teams release together every evening, and nobody waits. What hurts is that everybody uses everybody’s tables. So we draw borders inside the program and let the build refuse whatever crosses them. If releases begin to wait, those borders will be the place to cut.”"
+  },
+  "contested": {
+    "why": "All sides list the same costs of separate services: slower calls, versions that don’t fit each other, much more to run. And all agree that releasing alone is the gain. They split on whether that gain needs a cut in the network. A Google paper from 2023 says no: write one application with clear parts, let a tool spread it over machines, and release it as a whole. Microsoft’s guide says when separate services are worth it: independent releases, small teams, parts that grow or fail alone, and people who can run them. Segment, a data company, went back from more than 140 services to one, and named what it lost: a crash hits everybody again. One of our cards has this split; the others say plainly who waits for whom."
+  },
+  "sources": [
+    {
+      "source": "azure-microservices",
+      "for": "What separate services bring, and what they ask of a company"
+    },
+    {
+      "source": "modern-cloud-applications",
+      "for": "Five costs of cutting an application into services, and another way"
+    },
+    {
+      "source": "spring-modulith-verification",
+      "for": "A tool that refuses calls into the inside of another part, and circles between parts"
+    },
+    {
+      "source": "goodbye-microservices",
+      "for": "A team that went back from more than 140 services to one, and what that cost"
+    }
+  ],
+  "ddia": [1]
+}

@@ -1,0 +1,48 @@
+{
+  "decision": 15,
+  "setting": "The messages that say what has happened to an order.",
+  "steps": [
+    {
+      "change": "One team writes them and reads them. Both programs are released together, and a message lives for a few minutes.",
+      "best": "A",
+      "why": "The four who write and the four who read are the same four. If a field changes, they change both sides in one release, and by then the old messages are gone. A description would only say again what everybody at the table knows.",
+      "youPay": "A mistake shows only when the reader stumbles over it."
+    },
+    {
+      "change": "The messages are kept for a year now and read again. Two more teams of ours use them, too.",
+      "best": "B",
+      "why": "A message from last spring can’t be changed any more, and the person who knows what it means may have left. So its form has to stand somewhere. In the code, the build can check each change: can the old messages still be read, and can the old readers read the new ones?",
+      "youPay": "A description to keep up, and changes that the build refuses."
+    },
+    {
+      "change": "Partners now write such messages as well, with programs that we never see.",
+      "best": "C",
+      "why": "Our build checks only what we build. A partner’s change would first be noticed by the reader that stops. What all of them have in common is the place where the messages come in, so the check has to stand there.",
+      "youPay": "One more system that everybody who writes depends on."
+    },
+    {
+      "change": "Another kind of message: “the bag is packed”, from the kitchen screen’s program to the one that lights a lamp. One team has both, and brings them out together. After a minute the message is gone.",
+      "best": "A",
+      "why": "No stranger writes it, nobody keeps it, and nobody reads it again. If the two ever don’t fit, a lamp stays dark until the next release. Not every message needs the care that the orders need.",
+      "youPay": "A mistake shows only when the lamp stays dark."
+    }
+  ],
+  "sources": [
+    {
+      "source": "confluent-when-registry",
+      "for": "A registry is for systems without a common release, across teams and companies"
+    },
+    {
+      "source": "azure-message-encoding",
+      "for": "JSON can be read without a schema, and a store for schemas has its cost"
+    },
+    {
+      "source": "buf-breaking",
+      "for": "The check in the build"
+    },
+    {
+      "source": "confluent-schema-evolution",
+      "for": "What old and new programs can still read"
+    }
+  ]
+}
