@@ -1,0 +1,54 @@
+{
+  "id": "red-dots-at-nine",
+  "unit": 15,
+  "place": 2,
+  "title": "Red dots at nine",
+  "story": "The analysts have their store. It gets the new orders every three hours, day and night, and the soup streets are now found in eleven seconds.\n\nTwo other teams want numbers that are “always up to date”. One wants to stop a stolen card before it pays again. Last week one bought thirty-one dinners in ten minutes, all of them sushi.\n\nThe other wants a map with a red dot on each district: the more orders, the redder. It is for the meeting at nine, where people decide what to do about the red ones. “It should be live,” they say, “so that it glows.” Our streaming platform is there anyway, and two people could have it glowing in two weeks. Whoever builds something on the platform also gets the telephone that rings when it stands still at night.",
+  "diagram": {
+    "id": "where-the-numbers-come-from",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How do we make the map?",
+    "choices": [
+      {
+        "id": "every-order",
+        "text": "From every order, as it comes in"
+      },
+      {
+        "id": "ask-the-orders",
+        "text": "Ask the orders database each time somebody opens it"
+      },
+      {
+        "id": "from-the-store",
+        "text": "From what the analysts’ store has in the morning"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "nobody-before-nine",
+        "text": "Nobody does anything with it before nine"
+      },
+      {
+        "id": "platform-is-there",
+        "text": "The platform is there anyway, and two weeks are not long"
+      },
+      {
+        "id": "right-to-the-second",
+        "text": "The orders database knows them all, to the second"
+      }
+    ],
+    "key": {
+      "answer": "from-the-store",
+      "reason": "nobody-before-nine",
+      "why": "Between midnight and nine, the map would glow for the cleaners. At nine it is looked at once, and for that the orders up to six o’clock are enough. If that is too old one day, let the store be filled at half past eight as well. The two weeks aren’t the dear part of the live map, the telephone at night is, year after year. With the stolen card it is the other way round: there somebody does something within seconds, and after three hours the sushi is eaten. So the same wish, “always up to date”, gets two different answers. What decides is not the number, but what happens next.",
+      "runs": ["from-the-store", "from-the-store", "from-the-store"]
+    }
+  },
+  "ladder": {
+    "decision": 31,
+    "steps": [3, 4]
+  },
+  "notes": ["counting-roughly", "which-price-does-the-order-meet"]
+}

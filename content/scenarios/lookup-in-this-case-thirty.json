@@ -1,0 +1,32 @@
+{
+  "id": "lookup-in-this-case-thirty",
+  "card": "note",
+  "note": "why-looking-things-up-fails",
+  "domain": "public",
+  "text": "“How long have I got to change my licence?” asks somebody who has moved here from abroad. The assistant of the office finds a piece of the right page. It says: “The time is 14 days. In this case it is 30.” The answer is: 14 days. Above that, on the page, stands “For people from abroad”. The cut runs between the two, and the part above wasn’t found.",
+  "choices": [
+    {
+      "id": "carry-the-heading",
+      "text": "Each piece should carry the heading under which it stood"
+    },
+    {
+      "id": "other-search",
+      "text": "The search should compare words and not meaning, since it found the wrong page"
+    },
+    {
+      "id": "stronger-model",
+      "text": "The model has overlooked a sentence, so a stronger one is needed"
+    }
+  ],
+  "key": {
+    "answer": "carry-the-heading",
+    "why": "The page was the right one, and the model has read both sentences. But “in this case” means nothing if the heading has been cut off. No model can guess it, and a careful one could at most have asked. If each piece carries the title of its page and its heading, the search finds it more easily too.",
+    "runs": ["carry-the-heading", "carry-the-heading", "carry-the-heading"],
+    "sources": [
+      {
+        "source": "anthropic-contextual-retrieval",
+        "for": "A piece cut out of a document may no longer say what it is about; pieces that carry their context are found more often"
+      }
+    ]
+  }
+}

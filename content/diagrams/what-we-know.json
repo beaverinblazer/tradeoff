@@ -1,0 +1,583 @@
+{
+  "id": "what-we-know",
+  "title": "What we know",
+  "boxes": [
+    {
+      "id": "customer",
+      "label": "New customer",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "name",
+      "label": "Name",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "on-the-bag",
+      "label": "On the bag",
+      "kind": "service",
+      "column": 2,
+      "row": 0,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "address",
+      "label": "Address",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "the-ride",
+      "label": "Courier rides there",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "phone-number",
+      "label": "Phone number",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "rings",
+      "label": "Courier rings",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "birth-date",
+      "label": "Birth date",
+      "kind": "store",
+      "column": 1,
+      "row": 3,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "know-better",
+      "label": "Know them better",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "customers",
+      "label": "Customers",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "addresses",
+      "label": "Orders with address",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "city",
+      "label": "City of Brno",
+      "kind": "external",
+      "column": 2,
+      "row": 0,
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "couriers",
+      "label": "Couriers",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "routes",
+      "label": "Routes, one month",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "complaints",
+      "label": "Complaints",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "orders-now",
+      "label": "Orders",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "totals",
+      "label": "Totals for each part",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "chart",
+      "label": "Chart: who is slower",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "shifts",
+      "label": "Shift plan",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "one-evening",
+      "label": "Three late meals",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "two-complaints",
+      "label": "Two complaints",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "program",
+      "label": "Program with a score",
+      "kind": "model",
+      "column": 1,
+      "row": 1,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "account",
+      "label": "Courier’s account",
+      "kind": "store",
+      "column": 1,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "courier",
+      "label": "Courier",
+      "kind": "client",
+      "column": 0,
+      "row": 3,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "support",
+      "label": "Support",
+      "kind": "service",
+      "column": 2,
+      "row": 3,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "deliveries",
+      "label": "All deliveries",
+      "kind": "store",
+      "column": 0,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "score",
+      "label": "Score",
+      "kind": "model",
+      "column": 1,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "found",
+      "label": "What they found",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "two-check",
+      "label": "Two people check",
+      "kind": "client",
+      "column": 1,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "by-the-river",
+      "label": "Two districts by the river",
+      "kind": "external",
+      "column": 0,
+      "row": 3,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "other-districts",
+      "label": "All other districts",
+      "kind": "external",
+      "column": 2,
+      "row": 3,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "all-couriers",
+      "label": "Couriers",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 6
+    },
+    {
+      "id": "app",
+      "label": "Courier app",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 6
+    },
+    {
+      "id": "bank-details",
+      "label": "Bank details",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "six-people",
+      "label": "Six who look after it",
+      "kind": "client",
+      "column": 2,
+      "row": 1,
+      "from": 6
+    },
+    {
+      "id": "pay-program",
+      "label": "Pay program",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 6
+    },
+    {
+      "id": "bank",
+      "label": "Bank",
+      "kind": "external",
+      "column": 2,
+      "row": 2,
+      "from": 6
+    }
+  ],
+  "arrows": [
+    {
+      "id": "gives-name",
+      "start": "customer",
+      "end": "name",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "name-for",
+      "start": "name",
+      "end": "on-the-bag",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "gives-address",
+      "start": "customer",
+      "end": "address",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "address-for",
+      "start": "address",
+      "end": "the-ride",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "gives-phone-number",
+      "start": "customer",
+      "end": "phone-number",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "phone-number-for",
+      "start": "phone-number",
+      "end": "rings",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "gives-birth-date",
+      "start": "customer",
+      "end": "birth-date",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "birth-date-for",
+      "start": "birth-date",
+      "end": "know-better",
+      "kind": "does-not-wait",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "order",
+      "start": "customers",
+      "end": "addresses",
+      "kind": "waits",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "whole-list",
+      "start": "addresses",
+      "end": "city",
+      "label": "?",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 2
+    },
+    {
+      "id": "ride",
+      "start": "couriers",
+      "end": "routes",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "settle",
+      "start": "routes",
+      "end": "complaints",
+      "kind": "does-not-wait",
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "added-up",
+      "start": "orders-now",
+      "end": "totals",
+      "kind": "does-not-wait",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "totals-out",
+      "start": "totals",
+      "end": "city",
+      "kind": "does-not-wait",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "routes-chart",
+      "start": "routes",
+      "end": "chart",
+      "kind": "does-not-wait",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "chart-shifts",
+      "start": "chart",
+      "end": "shifts",
+      "label": "?",
+      "kind": "does-not-wait",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "late-in",
+      "start": "one-evening",
+      "end": "program",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "complaints-in",
+      "start": "two-complaints",
+      "end": "program",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "closes",
+      "start": "program",
+      "end": "account",
+      "label": "closes",
+      "kind": "does-not-wait",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "cant-work",
+      "start": "courier",
+      "end": "account",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "asks-why",
+      "start": "courier",
+      "end": "support",
+      "label": "why?",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "deliveries-to-score",
+      "start": "deliveries",
+      "end": "score",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "score-to-checks",
+      "start": "score",
+      "end": "two-check",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "checks-river",
+      "start": "two-check",
+      "end": "by-the-river",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "checks-to-found",
+      "start": "two-check",
+      "end": "found",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "found-to-score",
+      "start": "found",
+      "end": "score",
+      "kind": "does-not-wait",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "types-in",
+      "start": "all-couriers",
+      "end": "app",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "saves",
+      "start": "app",
+      "end": "bank-details",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "open-the-table",
+      "start": "six-people",
+      "end": "bank-details",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "reads-on-friday",
+      "start": "pay-program",
+      "end": "bank-details",
+      "label": "Friday",
+      "kind": "waits",
+      "from": 6
+    },
+    {
+      "id": "pays",
+      "start": "pay-program",
+      "end": "bank",
+      "kind": "waits",
+      "from": 6
+    }
+  ]
+}

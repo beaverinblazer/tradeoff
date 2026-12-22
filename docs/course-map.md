@@ -1942,7 +1942,7 @@ and answer keys must find a source for each one they use.
 | **B.** Look up the relevant parts for each question (retrieval) | The material is too large to send each time; it is found by a search or by asking our own database |
 | **C.** Train the model on examples (fine-tuning) | The facts are there but the style, the format or the judgement is still wrong, or a cheaper model must learn one task; and we have good examples |
 
-- **What decides:** are facts missing, or behaviour; size of the material; how often it changes; must the answer show its source; can we still train and run it when the vendor changes.
+- **What decides:** are facts missing, or behaviour; size of the material; how often it changes; must the answer show its source; may this model be trained at all, and can we still train and run it when the vendor changes.
 - **What flips it:** a collection that outgrows the prompt, or makes each request too slow or dear, moves A to B; a wish for current facts moves C to B; retrieval that keeps missing the right part of a small collection moves B to A.
 - **Easily confused with:** 57 (how the looking up is done); 77 (what it learned while working for us).
 - **Keep in mind:** they are often combined. In A and B alike, our own code must check what this person may see before it reaches the model.
@@ -1952,6 +1952,7 @@ and answer keys must find a source for each one they use.
   - [Lost in the Middle (2023)](https://arxiv.org/abs/2307.03172) (paper): models can miss facts placed in the middle of a long prompt.
   - [Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? (2024)](https://arxiv.org/abs/2405.05904) (paper): training in new facts is slow to take and raises made-up answers.
   - [OpenAI, Optimizing LLM accuracy](https://developers.openai.com/api/docs/guides/optimizing-llm-accuracy) (docs): separate two problems: missing context (prompt or retrieval) and inconsistent behaviour (fine-tuning).
+  - [OpenAI, API deprecations](https://developers.openai.com/api/docs/deprecations) (docs): an offer to train can end. Customers there can no longer start training themselves since 15 December 2026, and a trained model ends with its base model. Others still offer it, [Google](https://docs.cloud.google.com/gemini/platform/models/capabilities/tuning) among them.
 
 ### 71. Who judges whether the AI's answers are good enough to release?
 
@@ -1980,14 +1981,15 @@ and answer keys must find a source for each one they use.
 | **C.** A person approves it first | A mistake is costly and hard to see, volume is low enough to read each one, and that person has the time and the knowledge to disagree |
 
 - **What decides:** can the reader see a mistake; harm of one; can a program recognise it; volume; delay allowed; does it go to a screen, or to another system that will act on it.
-- **What flips it:** a promise the company will be held to moves A to B or C; approvals given without reading move C to B.
+- **What flips it:** a wrong answer that the company would have to pay for moves A to B or C; approvals given without reading move C to B.
 - **Easily confused with:** 66 (the person the decision is about, who may never see the answer); 71 (a test on many cases before release); 75 (what it does, not what it says).
-- **Keep in mind:** a label that says “made by AI” does not take away the company's responsibility. What goes on to another system is always checked in code.
+- **Keep in mind:** a label that says “made by AI” tells who wrote it, not whether it is right. In 2024 a Canadian tribunal made an airline pay for what its chatbot had said; the decision mentions no such label, so it does not tell what one would change. In the EU, people must be told that they are dealing with an AI, unless it is obvious. What goes on to another system is always checked in code.
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
-  - [Barry Sookman, Moffatt v. Air Canada (2024)](https://barrysookman.com/2024/02/16/moffatt-v-air-canada-a-misrepresentation-by-an-ai-chatbot/) (essay): a tribunal held an airline liable for its website chatbot's wrong statement about fares (BC Civil Resolution Tribunal; the tribunal's own page refused the fetch).
+  - [Moffatt v. Air Canada, 2024 BCCRT 149](https://decisions.civilresolutionbc.ca/crt/crtd/en/item/525448/index.do) (law): an airline had to pay for its website chatbot's wrong statement about fares (British Columbia, a small claim, 14 February 2024; the page opens in a browser, and refuses scripts).
   - [OWASP LLM05:2025 Improper Output Handling](https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/) (docs): model output must be validated before it goes on to other systems.
   - [Anthropic, How we built Claude Code auto mode (2026)](https://www.anthropic.com/engineering/claude-code-auto-mode) (docs): people asked to approve many things stop looking.
+  - [EU AI Act, Article 50](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-50) (law): people must be told that they are dealing with an AI; [Article 113](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-113) (law): that applies since 2 August 2026.
 
 ### 73. Do we fix the steps, or let the model choose them?
 

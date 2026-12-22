@@ -1,0 +1,24 @@
+{
+  "id": "key-disks-locked-for-free",
+  "decision": 64,
+  "domain": "community",
+  "card": "shift",
+  "text": "40,000 members of clubs pay their fees through an app. It encrypts their bank details itself before they go to the database. The database is rented, and people of the provider can open its tables. The key lies somewhere else.",
+  "option": "B",
+  "newFact": "From this month, the provider encrypts all its disks, for nothing. An inspector has looked at it, and the app gets a certificate to hang up.",
+  "key": {
+    "answer": "same",
+    "why": "The new lock keeps out somebody who carries a disk out of the building. The app’s own lock keeps out the people of the provider, who come in through the door and have a table opened for them. For them nothing has changed, with or without a certificate. So it is as needed as before. The two don’t compete: one stands below the other, and to have both costs hardly anything.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+      },
+      {
+        "source": "mongodb-client-side-encryption",
+        "for": "The program encrypts fields before it sends them, so the database never sees them in the clear"
+      }
+    ]
+  }
+}

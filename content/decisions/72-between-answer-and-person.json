@@ -1,0 +1,169 @@
+{
+  "number": 72,
+  "unit": 17,
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "question": "What stands between the model’s answer and the person?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Nothing: they see it at once, marked as made by AI",
+      "winsWhen": "Whoever reads it can easily see a mistake, and a mistake costs little.",
+      "costs": "A wrong answer now and then, in front of everybody.",
+      "givenAwayBy": [
+        "made by AI",
+        "marked as AI",
+        "unchecked",
+        "no check at all",
+        "straight to the reader"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "An automatic check, with a safe answer when it fails",
+      "winsWhen": "A program can recognise the bad cases: a price that isn’t in the list, a source that doesn’t exist.",
+      "costs": "Some right answers are held back, and what the check doesn’t know gets through.",
+      "givenAwayBy": [
+        "automatic check",
+        "guardrail",
+        "guardrails",
+        "output filter",
+        "validator",
+        "safe answer",
+        "fallback answer"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A person approves it first",
+      "winsWhen": "A mistake is costly and hard to see, there are few enough to read each one with care, and that person knows the subject.",
+      "costs": "People wait, and somebody’s time goes into every answer.",
+      "givenAwayBy": [
+        "approves it first",
+        "human in the loop",
+        "human approval",
+        "sign off",
+        "approved by a person",
+        "four eyes"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who finds a mistake",
+      "values": {
+        "A": "Whoever reads it, if at all",
+        "B": "A program, if it is a known kind",
+        "C": "Somebody who knows, if they really read"
+      }
+    },
+    {
+      "name": "How long people wait",
+      "values": {
+        "A": "Not at all",
+        "B": "A moment",
+        "C": "Until somebody has time"
+      }
+    },
+    {
+      "name": "Ten times as many answers",
+      "values": {
+        "A": "No difference",
+        "B": "No difference",
+        "C": "Ten times the reading"
+      }
+    },
+    {
+      "name": "What gets through",
+      "values": {
+        "A": "Everything",
+        "B": "What the check doesn’t know",
+        "C": "What is overlooked when tired"
+      }
+    },
+    {
+      "name": "What goes wrong the other way",
+      "values": {
+        "A": "Nothing is held back",
+        "B": "Right answers are held back",
+        "C": "Right answers come late"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Can the person who reads it see that it is wrong?",
+    "What does it do if they don’t?",
+    "Could a program recognise the bad ones?",
+    "How many are there a day, and who has the time and the knowledge to read them?",
+    "Does it go to a person, or to another system that acts on it?"
+  ],
+  "whatFlips": [
+    "If the company has to pay for a wrong answer, a line “made by AI” isn’t enough, for it stops none.",
+    "If somebody approves without reading, that is no check any more. Look for something a program can recognise.",
+    "If answers may only repeat lines from a list, a program can do what a person did."
+  ],
+  "confusedWith": [
+    {
+      "decision": 66,
+      "why": "That one is about somebody who is decided about, and who may never see the answer. Here it is about whoever reads it."
+    },
+    {
+      "decision": 71,
+      "why": "That one asks if a whole version is good enough to go out. Here it is about each single answer, while people are using it."
+    },
+    {
+      "decision": 75,
+      "why": "That one is about what a model does. Here it is about what it says."
+    }
+  ],
+  "keepInMind": [
+    "The line “made by AI” says who wrote it, not whether it is right. In 2024 a Canadian tribunal made an airline pay for what its chatbot had said. The decision mentions no such line, so it doesn’t tell what one would change. Ask a lawyer.",
+    "What goes on to another system is always checked in code, whoever else has looked at it.",
+    "In the EU, people have to be told that they are dealing with an AI, unless that is obvious. That is in Article 50 of the AI Act, and applies since 2 August 2026."
+  ],
+  "lens": {
+    "questions": [
+      "How would the reader notice that this is wrong?",
+      "Which wrong answer would be the worst, and what stops it?",
+      "What does somebody see when the check says no?",
+      "How long does a person look at each one, and how often do they change something?"
+    ],
+    "warningSigns": [
+      "Under everything stands “may contain mistakes”, and that is all.",
+      "Whoever approves has twenty seconds for each.",
+      "The check has never stopped anything, or nobody knows how often it does.",
+      "Whoever approves couldn’t tell right from wrong either."
+    ],
+    "strongAnswer": "“A name for a new playlist goes out as it is, and if it’s silly, people laugh. For prices, a program compares each sum with the list, and if it isn’t there, people get the link to the list. What we say about cancer screening is read by a doctor. There are eight a day.”"
+  },
+  "sources": [
+    {
+      "source": "microsoft-overreliance",
+      "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+    },
+    {
+      "source": "aws-automated-reasoning",
+      "for": "An answer that contradicts the rules is written again, and if that fails, a safe standard answer goes out; a check covers only what it could read"
+    },
+    {
+      "source": "owasp-output-handling",
+      "for": "What a model writes has to be checked before another system uses it, like the input of any user"
+    },
+    {
+      "source": "moffatt-air-canada",
+      "for": "An airline had to pay for what its chatbot had told a customer; that the right text stood on another page of its site didn’t help (Canada, a small claim, final decision of 14 February 2024)"
+    },
+    {
+      "source": "anthropic-auto-mode",
+      "for": "People who are asked to approve many things stop looking"
+    },
+    {
+      "source": "eu-ai-act-transparency",
+      "for": "People who deal directly with an AI must be told so, unless it is obvious"
+    },
+    {
+      "source": "eu-ai-act-dates",
+      "for": "Article 50, which says so, applies since 2 August 2026"
+    }
+  ]
+}

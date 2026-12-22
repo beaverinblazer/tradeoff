@@ -1,0 +1,44 @@
+{
+  "id": "key-beside-the-lock",
+  "decision": 64,
+  "card": "compare",
+  "cases": [
+    {
+      "domain": "platform",
+      "text": "A team writes the backup of its build machine to a disk each night, encrypted. So that nobody has to search for the key when it is urgent, it lies in a file on the same disk."
+    },
+    {
+      "domain": "clinics",
+      "text": "A program for clinics encrypts what doctors write about a patient. Each patient has a key of their own. It is in the last column of the same row, so that it can’t be mixed up."
+    }
+  ],
+  "choices": [
+    {
+      "id": "beside-it",
+      "text": "Whoever gets hold of the data has the key too"
+    },
+    {
+      "id": "when-urgent",
+      "text": "It had to be quick when something is broken"
+    },
+    {
+      "id": "too-many-keys",
+      "text": "There are so many keys that somebody might mix them up"
+    },
+    {
+      "id": "wrong-layer",
+      "text": "What was encrypted is the disk, and not the single field"
+    }
+  ],
+  "key": {
+    "answer": "beside-it",
+    "why": "Both have done the hard part right, and then put the key under the doormat. A thief who has the disk has the file, and whoever can open the table reads the last column. A key protects only as long as it is harder to get than what it opens. So it lies somewhere else, with rights of its own, and one tries out twice a year whether it can be found when it is urgent.",
+    "runs": ["beside-it", "beside-it", "beside-it"],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+      }
+    ]
+  }
+}

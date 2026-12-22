@@ -204,6 +204,27 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
     each decision, as you count the longest choice.
 46. Units written at the same time are compared card by card, by shape and not by words, before they are reviewed.
 
+**And from the reviews of units 15 to 18**
+
+47. Test each *wrong* choice against the cited source and the card's own numbers too. "Which shortens it most?" needs
+    every choice worked out: three blind runs once agreed with a wrong key, and ten lines of code found it.
+48. When a fix changes the question, all its choices are new: each was written to be wrong for the old one.
+49. An estimate's range leaves out the number that the typical mistake gives.
+50. For a shift, work out which share of the new case the choice still fits. Below half it isn't `less`.
+51. Count what is there already, not only what comes in; ask who is counted twice; ask what the second time costs.
+52. Give the harm to the other one of two people, and ask what it still does under the winner. A note on the person's
+    own device is the cheapest memory, and "show now, correct later" the cheapest check.
+53. If people leave in a test, say what drove them away. The same sign can speak for either side.
+54. Two choices that lead to the same act test a word, not a judgment.
+55. A source that is silent doesn't show that something wasn't there. A ruling covers only the facts it had, a law only
+    the cases that meet its conditions, and each part of a legal sentence has its own article.
+56. "Many tools do X" needs more than one tool's page. A sentence about "our cards" is checked against each card.
+57. The strong answer of a page is one of its options: it must survive every step and card of that decision. The first
+    ladder step changes a fact of the episode before it.
+58. Count the moral of the sums. If the careful choice always pays, the learner learns the wrong thing.
+59. `accepted` and `contested` are two things: three equal runs may leave an accepted answer, never `contested`.
+60. When a session that is online changes, open its result page as somebody who did the old version.
+
 **The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
 a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.
 

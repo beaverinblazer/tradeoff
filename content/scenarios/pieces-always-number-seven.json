@@ -1,0 +1,32 @@
+{
+  "id": "pieces-always-number-seven",
+  "card": "note",
+  "note": "who-runs-the-pieces",
+  "domain": "public",
+  "text": "A job reads a million old land records in 400 pieces. Piece 7 fails. The system starts it on another machine, where it fails as well, and then on a third. That is all that it does about failures. The other 399 pieces are done. In record 17,204 somebody typed a line break into a name in 1998.",
+  "choices": [
+    {
+      "id": "same-everywhere",
+      "text": "It will fail on every machine, however often it is tried"
+    },
+    {
+      "id": "one-more-try",
+      "text": "It will succeed as soon as it gets to a machine that is in better order than these three"
+    },
+    {
+      "id": "smaller-pieces",
+      "text": "It will succeed if the job is cut into 800 pieces"
+    }
+  ],
+  "key": {
+    "answer": "same-everywhere",
+    "why": "To try again elsewhere helps against machines that fail. Here the machines are fine, and the data brings the program down, everywhere in the same way. With smaller pieces the same record would lie in piece 14. So after a few tries it should stop, and say which record it was. Then somebody can decide if it may be left out. Google’s system had a setting for that: it left out whatever had brought a piece down more than once.",
+    "runs": ["same-everywhere", "same-everywhere", "same-everywhere"],
+    "sources": [
+      {
+        "source": "mapreduce-2004",
+        "for": "One part hands out the pieces and repeats those of a machine that has failed. The last ones are started twice; without that, sorting took 44% longer. Results only count when they are complete"
+      }
+    ]
+  }
+}

@@ -105,8 +105,16 @@
   ],
   "confusedWith": [
     {
+      "decision": 33,
+      "why": "That one asks how long anything about a person may be kept. It counts for an agent’s notes too, if they are about somebody."
+    },
+    {
       "decision": 76,
       "why": "That one is about a stranger’s text while the agent reads it. Here the text has become a note, and works on long after the stranger has gone."
+    },
+    {
+      "decision": 70,
+      "why": "That one is about facts that were written down for everybody, and how they reach a model. Here it is about what the agent itself has noted, for one task or one person."
     }
   ],
   "keepInMind": [

@@ -1,0 +1,40 @@
+{
+  "id": "key-tablets-on-the-train",
+  "decision": 64,
+  "domain": "public",
+  "card": "fork",
+  "text": "Inspectors of a city go from house to house with 900 tablets. On each lie the files for the day: names, addresses, who lives alone. 14 tablets a year are left on a train. An inspector has to find a file by the street, or by any word in it, also in a cellar without a network. After a minute the tablet locks itself. The firm that made the program offers a change: the text of the files would be noise until somebody opens one. Then one could no longer search for a word in them, and each file would open two seconds later.",
+  "reasons": [
+    {
+      "id": "device-gets-lost",
+      "text": "It is the device that gets lost, and whoever finds it isn’t signed in"
+    },
+    {
+      "id": "program-knows-best",
+      "text": "Only the program knows which fields are private, so it has to see to them"
+    },
+    {
+      "id": "lives-alone",
+      "text": "Who lives alone is so private that not even the city should be able to read it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "device-gets-lost",
+    "why": "The danger has a face: somebody finds a tablet on a train, screws it open and reads the disk. Against that it is enough if the tablet itself encrypts its disk and opens it only with the right code. The program doesn’t have to know about it, and the search for a word goes on working. The offer would protect against somebody who has the disk open and not the program, and nobody here is like that. An inspector who has to search and can’t will soon have a list on paper.",
+    "cost": "Whoever has a tablet and the code reads everything on it.",
+    "whatFlips": "If another firm took the tablets in for repair and unlocked them for that, the texts would need a lock of their own.",
+    "decidedBy": [
+      "14 tablets a year are left on a train",
+      "by any word in it",
+      "After a minute the tablet locks itself"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+      }
+    ]
+  }
+}

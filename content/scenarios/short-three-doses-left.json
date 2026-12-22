@@ -1,0 +1,52 @@
+{
+  "id": "short-three-doses-left",
+  "card": "compare",
+  "decision": 70,
+  "cases": [
+    {
+      "domain": "clinics",
+      "text": "“Have you got the vaccine for yellow fever?” people ask a clinic’s assistant. On Tuesday there were three doses, on Wednesday none, and on Friday forty. It was trained on the mails that the clinic wrote last year."
+    },
+    {
+      "domain": "stays",
+      "text": "“Is the hut free from Saturday?” people ask the helper of a mountain association, by text message, from up there. Six huts, and somebody books or cancels every few minutes. It has learned from two summers of messages."
+    }
+  ],
+  "choices": [
+    {
+      "id": "old-by-tomorrow",
+      "text": "What is asked for changes faster than anything can be learned"
+    },
+    {
+      "id": "much-depends-on-it",
+      "text": "If the answer is wrong, somebody stands in the snow at night"
+    },
+    {
+      "id": "good-examples",
+      "text": "The old answers show in what tone people want to be answered"
+    },
+    {
+      "id": "number-in-a-list",
+      "text": "Before a journey, people need to know it some weeks ahead"
+    }
+  ],
+  "key": {
+    "answer": "old-by-tomorrow",
+    "why": "The snow is only in the second case, and the journey only in the first. The old mails and messages may well have taught both of them a nice tone. But three doses or none, free or not: that is true for some hours. It stands in a list somewhere, and has to be read there at the moment of asking. Whatever a model has learned was true when it learned it.",
+    "runs": ["old-by-tomorrow", "old-by-tomorrow", "old-by-tomorrow"],
+    "sources": [
+      {
+        "source": "fine-tuning-new-knowledge",
+        "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+      },
+      {
+        "source": "retrieval-augmented-generation",
+        "for": "Text that is looked up made answers more factual than the model’s memory alone, and it can be kept up to date"
+      },
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      }
+    ]
+  }
+}

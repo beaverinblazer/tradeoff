@@ -1,0 +1,54 @@
+{
+  "id": "four-teams-read-our-tables",
+  "unit": 15,
+  "place": 6,
+  "title": "Four teams read our tables",
+  "story": "The list of changes is so practical that others have found it too. Four teams read along in the orders: the thank-you mails, the complaints, the forecast for the kitchens and the weekly pay. We heard of it on Tuesday.\n\nOn Tuesday we split one column into two, “street” and “house number”. That had been on the list since spring. By noon, 2,000 thank-you mails had gone out to a customer called “undefined”, and the kitchens expected nobody for dinner.\n\n“We didn’t touch anything of theirs,” says the order team, and that’s true. The four aren’t unreasonable either. They never wanted to know anything about columns, they say. They only care about orders.",
+  "diagram": {
+    "id": "where-the-numbers-come-from",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we give the four?",
+    "choices": [
+      {
+        "id": "a-warning",
+        "text": "A warning, two weeks before a table changes"
+      },
+      {
+        "id": "nightly-copy",
+        "text": "A copy of our tables, once a night"
+      },
+      {
+        "id": "own-messages",
+        "text": "Messages that we write for them, such as “order accepted”"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "time-to-prepare",
+        "text": "Then each team has the time to get ready for a change"
+      },
+      {
+        "id": "ours-can-change",
+        "text": "Then our tables can change, and what we tell others stays"
+      },
+      {
+        "id": "nobody-on-the-list",
+        "text": "Then nobody hangs on the live database by day any more"
+      }
+    ],
+    "key": {
+      "answer": "own-messages",
+      "reason": "ours-can-change",
+      "why": "With a warning, all four would still have to do something each time we tidy up, and soon we would no longer tidy up. A copy at night has the same columns, and breaks a day later. A message says what has happened, in words that we have chosen, and it doesn’t say how we keep it. Our program saves it in the same step as the order, so there is never one without the other. The kitchens have been getting their orders in this way for years. It has a price: somebody has to think about what “accepted” means, and then stand by it. The search may go on following the list of changes. It belongs to us, and it really wants every row.",
+      "runs": ["own-messages", "own-messages", "own-messages"]
+    }
+  },
+  "ladder": {
+    "decision": 32,
+    "steps": [4, 5]
+  },
+  "notes": ["a-result-moves-in", "work-now-or-work-later"]
+}

@@ -160,6 +160,10 @@
     {
       "decision": 79,
       "why": "The kind that fits best on paper may not repay running one more system. That one weighs the upkeep."
+    },
+    {
+      "decision": 31,
+      "why": "That one asks where questions for analysis get their answers. This one picks the store in which the product itself keeps its data."
     }
   ],
   "keepInMind": [

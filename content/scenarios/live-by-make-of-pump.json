@@ -1,0 +1,41 @@
+{
+  "id": "live-by-make-of-pump",
+  "card": "price",
+  "decision": 31,
+  "domain": "energy",
+  "text": "For two years, a program has added up what 9,000 heat pumps use, report by report as they come in. It shows for each town and hour how much it was, some seconds later. The reports themselves aren’t kept. Now a town would like to know which makes of pump ran at night last winter. The make is in every report.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "answer-to-a-new-question",
+      "text": "An answer about last winter to a question that is new today"
+    },
+    {
+      "id": "number-within-seconds",
+      "text": "A number that is there within some seconds, also at busy hours"
+    },
+    {
+      "id": "peace-for-the-database",
+      "text": "A main database that isn’t bothered by all of these questions"
+    },
+    {
+      "id": "towns-kept-apart",
+      "text": "That each town sees its own numbers and nobody else’s"
+    }
+  ],
+  "key": {
+    "answer": "answer-to-a-new-question",
+    "why": "The program had read every report, and kept what it had been told to keep: a sum for each town and hour. The makes went past it, two years long. From today it can count them too, and next winter there will be an answer. If the reports had gone into a store for analysis, this would be one more question to it. That is why many teams let the program run and also put each event away somewhere cheap.",
+    "runs": ["answer-to-a-new-question", "answer-to-a-new-question", "answer-to-a-new-question"],
+    "sources": [
+      {
+        "source": "azure-big-data-architectures",
+        "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+      },
+      {
+        "source": "azure-analytical-processing",
+        "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+      }
+    ]
+  }
+}

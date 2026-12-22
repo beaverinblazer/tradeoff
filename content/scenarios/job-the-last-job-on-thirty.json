@@ -1,0 +1,40 @@
+{
+  "id": "job-the-last-job-on-thirty",
+  "card": "fork",
+  "decision": 61,
+  "domain": "public",
+  "text": "An agency has thirty computers in its cellar that work together. Eleven of their twelve nightly jobs have moved away, and one is left, which must stay in the house: it works out who may get help with the rent. On the thirty it takes 45 minutes. Their contract ends now. It is only renewed for all thirty and for three years, for €72,000. In a test, one new computer for €9,000 did the job in four hours, and one for €20,000 did it in two. To write the job anew for a single computer costs €25,000. Nothing can start before midnight, and the clerks begin at seven. There are 3% more cases each month.",
+  "reasons": [
+    {
+      "id": "one-is-soon-too-small",
+      "text": "With 3% more cases each month, one computer is soon too small"
+    },
+    {
+      "id": "done-by-seven",
+      "text": "It has to be done by seven, and not as early as possible"
+    },
+    {
+      "id": "forty-five-minutes",
+      "text": "The thirty are done in 45 minutes, and one computer needs hours"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "done-by-seven",
+    "why": "There are seven hours. At 3% more a month, the small computer is full after 19 months. The large one isn’t after three years: two hours have become not quite six. So it is €20,000 and the €25,000 for writing the job anew, against €72,000. It is true that the thirty are quicker, and that would still be so in three years. But nobody is there at a quarter to one to look at the results.",
+    "cost": "The €25,000 come first. And in the third year there is no time left to begin again if the computer fails in the night.",
+    "whatFlips": "If there were 5% more cases each month, the large computer would be full after 26 months, before the three years are over.",
+    "decidedBy": [
+      "one for €20,000 did it in two",
+      "3% more cases each month",
+      "the clerks begin at seven"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "cost-paper",
+        "for": "Several systems for many machines were slower than one well-written program on one good machine, in its tests of 2015 on graphs"
+      }
+    ]
+  }
+}

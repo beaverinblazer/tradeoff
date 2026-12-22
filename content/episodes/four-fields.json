@@ -1,0 +1,25 @@
+{
+  "id": "four-fields",
+  "unit": 16,
+  "place": 1,
+  "title": "Four fields",
+  "story": "There is a new form for new customers, and it is short. Name, address, phone number, birth date. Liis has asked the team to write beside each field what it is for.\n\nMarek reads it aloud. The name goes on the bag. The address is where the courier rides. The phone number is for when nobody opens. And the birth date is there so that we know our customers better. “All sensible,” says Marek. “I’d fill that in.”\n\nSo will everybody who is hungry and new, in eleven countries.",
+  "diagram": {
+    "id": "what-we-know",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the box of the field that should not be on the form at all.",
+    "key": {
+      "answer": "birth-date",
+      "why": "Take each field away and see what goes wrong. Without a name, the wrong soup goes to the wrong door. Without an address there is no door. Without a phone number the courier stands in the rain. Without the birth date nothing goes wrong at all. “To know them better” is not a use but a wish, and nobody could say when it is fulfilled and the date can go. In the EU, the law asks for a purpose, and for no more data than it needs. But look at the other three as well: how long do we need the phone number? Until the bag is at the door, or until the last complaint. That belongs beside the field too.",
+      "runs": ["birth-date", "birth-date", "birth-date"]
+    }
+  },
+  "ladder": {
+    "decision": 33,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["being-watched"]
+}

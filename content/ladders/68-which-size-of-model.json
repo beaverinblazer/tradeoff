@@ -1,0 +1,51 @@
+{
+  "decision": 68,
+  "setting": "Answering customers’ messages with a language model.",
+  "steps": [
+    {
+      "change": "Nobody knows yet if any model can do it. A few people try it out for a month.",
+      "best": "A",
+      "why": "At this point you are asking one question: is it possible at all? If the largest fails, you know. If a small one fails, you don’t, for it may only have been too small. The price hardly counts while a few people try. And the answers that the largest gives show you how good good is.",
+      "youPay": "The highest price and the longest wait.",
+      "contested": {
+        "why": "Vendors advise both. Some say: begin with a small model and move up only where your tests show a gap, above all for simple work in great numbers. You learn as you go, and may never pay for more. The other side says that a failure then tells you nothing."
+      }
+    },
+    {
+      "change": "You now have tests of your own: 500 messages, and what a good answer to each would be. The cheapest model you tried passes them. There are a million messages a month.",
+      "best": "B",
+      "why": "The tests say what is good enough, and the cheapest one is. More than that nobody has asked for, and with a million a month each tenth of a cent is €1,000. The tests stay useful: run them again when the model, the prompt or the messages change.",
+      "youPay": "Testing again whenever something changes."
+    },
+    {
+      "change": "One message in ten is now a long dispute, and there the small one fails. The first lines nearly always show which ones these are. Thousands of old ones are marked.",
+      "best": "C",
+      "why": "For nine in ten nothing has changed, so why pay more for them? The tenth needs the large one. What makes it possible is the sign in the first lines, and thousands of marked cases to check it with. Without a sign, somebody would have to guess.",
+      "youPay": "Two models, and the check between them."
+    },
+    {
+      "change": "The disputes have changed. They begin like any other message, and the check passes on only one in three. A wrong answer to a dispute costs us a customer.",
+      "best": "A",
+      "why": "The arrangement stood on one thing: that hard cases can be told from easy ones. That is over, and two in three disputes now get a poor answer. If nobody finds a new sign, one model has to be good enough for all of them. That costs more for each message, and less than the customers. Go on looking for a sign, for with one the third step comes back.",
+      "youPay": "The highest price, for every message."
+    }
+  ],
+  "sources": [
+    {
+      "source": "openai-agents-guide",
+      "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+    },
+    {
+      "source": "anthropic-choosing-a-model",
+      "for": "Beginning with a fast, cheap model and moving up only for proven gaps is as sound a way as beginning with the most capable; tests of your own matter most"
+    },
+    {
+      "source": "frugal-gpt",
+      "for": "Asking a cheap model first can save much; learning when to pass a question on needs examples with a right answer that are like the real questions"
+    },
+    {
+      "source": "anthropic-cost-and-intelligence",
+      "for": "A second try with more power needs a sign that the first one failed; a check that lets bad work through doesn’t give it, and whoever is passed on waits for two runs"
+    }
+  ]
+}

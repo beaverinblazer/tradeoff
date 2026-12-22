@@ -135,6 +135,10 @@
     {
       "decision": 73,
       "why": "That one asks if anybody can list the steps beforehand. Here the steps are known, and they must hold together."
+    },
+    {
+      "decision": 32,
+      "why": "There, it is the same data in two places. Here, different steps in different places belong together."
     }
   ],
   "keepInMind": [

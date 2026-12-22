@@ -1,0 +1,37 @@
+{
+  "id": "decide-from-saturday-to-monday",
+  "decision": 66,
+  "domain": "community",
+  "card": "price",
+  "text": "In an app for clubs, an account is closed only after somebody of the company has looked at it, and nothing happens before. On Saturday morning a man begins to write to the girls of a football team, two hundred messages, each worse than the last. The program noticed it after the third, and put him on the list. The list is read on Monday at nine. “How could you leave that there for two days?” ask the parents.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "at-once",
+      "text": "That something happens in the minute in which the program notices"
+    },
+    {
+      "id": "is-noticed",
+      "text": "That such messages are noticed at all, also at weekends"
+    },
+    {
+      "id": "not-by-mistake",
+      "text": "That nobody’s account is closed by mistake, without a person having looked"
+    },
+    {
+      "id": "can-be-explained",
+      "text": "That one can tell the man afterwards why his account was closed"
+    }
+  ],
+  "key": {
+    "answer": "at-once",
+    "why": "The program had noticed after three messages. That it takes two days is the price of the person, and mostly one doesn’t feel it. The answer isn’t that programs should close accounts now. Between nothing and closing there is something small: hold back what he writes until somebody has looked. If it was a mistake, some messages come on Monday, and little has happened. The program may do the small thing at once, and the person does the final one.",
+    "runs": ["at-once", "at-once", "at-once"],
+    "sources": [
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      }
+    ]
+  }
+}

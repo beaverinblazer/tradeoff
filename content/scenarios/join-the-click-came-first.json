@@ -1,0 +1,32 @@
+{
+  "id": "join-the-click-came-first",
+  "card": "note",
+  "note": "which-price-does-the-order-meet",
+  "domain": "video",
+  "text": "A program brings together two streams: “ad was shown” and “ad was clicked”. They come from different servers. When a click arrives, it looks for the ad that was shown. If there is none, it throws the click away as a fake. About 2 in 100 clicks are thrown away, more in the evening.",
+  "choices": [
+    {
+      "id": "shown-comes-later",
+      "text": "Some are real, and only the other message is late"
+    },
+    {
+      "id": "fakes-in-evening",
+      "text": "They are fakes, and in the evening there are more of them"
+    },
+    {
+      "id": "clicks-too-old",
+      "text": "They are clicks on ads from the day before"
+    }
+  ],
+  "key": {
+    "answer": "shown-comes-later",
+    "why": "Of course the ad was shown first. But the message about it may take longer, above all when the servers have much to do. The order in which things happen and the one in which we hear of them are two orders. So the click should wait a while for its partner too. Only what has still found none after some minutes is worth a suspicion.",
+    "runs": ["shown-comes-later", "shown-comes-later", "shown-comes-later"],
+    "sources": [
+      {
+        "source": "flink-joins",
+        "for": "A join by the time of the event takes the value that was valid then, one by the present takes the newest. If two streams are joined without a limit in time, both sides have to be remembered for ever"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "keep-ten-years-from-the-last-visit",
+  "decision": 33,
+  "domain": "clinics",
+  "card": "fork",
+  "text": "A group of clinics keeps four million X-ray pictures. In its country, a clinic must have a patient’s pictures until ten years after that patient’s last visit. Of the pictures that are older than ten years, 3 in 1,000 are looked at again. Without them, the group would save €90,000 a year. The plan is to let each picture go on its tenth birthday. A woman who had a tooth out in 2012 has written and asks for just that. She has an appointment in March, as every year, and so have two thirds of the others.",
+  "reasons": [
+    {
+      "id": "clock-starts-again",
+      "text": "With each visit the ten years begin anew, for the old pictures too"
+    },
+    {
+      "id": "three-in-a-thousand",
+      "text": "Pictures that hardly anybody looks at are not worth €90,000 a year"
+    },
+    {
+      "id": "her-own-picture",
+      "text": "It is a picture of her, so she decides what becomes of it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "clock-starts-again",
+    "why": "The ten years don’t count from the picture but from the last visit. For somebody who comes every year they haven’t even begun. So the picture of 2012 stays, however seldom it is looked at. The woman has a right to ask, and she gets an answer: not yet, and why. The plan is right for one third at most, those who haven’t come for ten years. For them, the pictures should go.",
+    "cost": "Most of the €90,000 a year, and a letter that says no.",
+    "whatFlips": "If the law counted from the day of the picture, the plan would be right for all of them.",
+    "decidedBy": [
+      "until ten years after that patient’s last visit",
+      "She has an appointment in March, as every year, and so have two thirds of the others"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Articles 5 and 17: no more than the purpose needs and no longer, and that a legal duty to keep something comes before a wish to have it erased"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "decide-seventy-three-points",
+  "decision": 66,
+  "domain": "stays",
+  "card": "fork",
+  "text": "A company lets furnished flats for some months, 4,000 a year. For each applicant it buys a number between 1 and 100 from another firm. If it is under 75, an employee writes that it is a no. The employee sees the number and nothing else. What goes into it, the firm doesn’t tell: “That is our secret.” A man with 73 asks why. 25 such people a year go to a lawyer, and each of them costs the company €3,000. Before, there was a list on the page: three pay slips, rent no more than a third. Then 3.6 in 100 didn’t pay, and now it is 3.1. One who doesn’t pay costs €2,400.",
+  "reasons": [
+    {
+      "id": "nobody-can-say",
+      "text": "Nobody in the company can say what 73 means, and so nobody can put it right"
+    },
+    {
+      "id": "a-person-writes",
+      "text": "An employee writes the no, so it isn’t the number that decides"
+    },
+    {
+      "id": "fewer-dont-pay",
+      "text": "With the number, fewer people move in who then don’t pay"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "nobody-can-say",
+    "why": "The number keeps 20 people a year away who wouldn’t pay: €48,000. The 25 with a lawyer cost €75,000. But also without the sum: the employee sees a 73 and nothing that could speak against it. So the number decides, and the employee is its pen. The EU’s court said in 2023 of such scores that they are the decision, if those who get them let them play the determining role. With the list on the page, everybody can work out for themselves if it will be a no.",
+    "cost": "20 more people a year who don’t pay, €48,000, and three pay slips to read for each applicant.",
+    "whatFlips": "If the firm said what counts, and the employee saw the papers and could decide otherwise, the number could be one paper among others.",
+    "decidedBy": ["The employee sees the number and nothing else", "the firm doesn’t tell"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 22: a serious decision may be left to a program alone only where a contract needs it, with a clear yes, or under a law of its own; with a contract or a yes, people can get a person to look at it and contest it"
+      },
+      {
+        "source": "schufa-2023",
+        "for": "A score by another firm is itself the decision, if those who get it let it play a determining role"
+      },
+      {
+        "source": "automated-decisions-guidelines",
+        "for": "A person counts only with the authority and the knowledge to change the decision, and with all the facts; whoever only confirms doesn’t. A closed account or a refused loan is serious, most advertising is not"
+      }
+    ]
+  }
+}

@@ -1,0 +1,171 @@
+{
+  "number": 64,
+  "unit": 16,
+  "area": "security-and-privacy",
+  "question": "Who holds the key that can read this data?",
+  "options": [
+    {
+      "id": "A",
+      "name": "The storage encrypts it, and has the key",
+      "winsWhen": "The danger is a disk or a device that is lost or stolen.",
+      "costs": "No help against anybody who gets in through the program or the database: for them it is opened.",
+      "givenAwayBy": [
+        "disk encryption",
+        "encrypted disk",
+        "encryption at rest",
+        "encrypts its disks",
+        "full disk",
+        "TDE",
+        "storage encrypts"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Our program encrypts a few fields, and has the key",
+      "winsWhen": "Those who look after the database or its backups must not read a few fields, and we hardly ever search them.",
+      "costs": "As a rule only an exact match can still be found, and nothing sorted. Some databases can do more, for room and time. And there are keys to look after.",
+      "givenAwayBy": [
+        "field-level encryption",
+        "field level encryption",
+        "client-side encryption",
+        "program encrypts",
+        "application encrypts",
+        "encrypted fields",
+        "key management service"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Only the users’ own devices have the keys (end to end)",
+      "winsWhen": "Not even we may be able to read it, and our server only has to keep it and pass it on.",
+      "costs": "We can’t search it, look something up or help somebody who has lost everything.",
+      "givenAwayBy": [
+        "end to end",
+        "end-to-end",
+        "E2E",
+        "only the devices",
+        "zero knowledge",
+        "zero-knowledge"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "A disk is stolen",
+      "values": {
+        "A": "Nothing to read",
+        "B": "Those fields can’t be read, and for the rest it depends on the disk",
+        "C": "Nothing to read"
+      }
+    },
+    {
+      "name": "Somebody of ours opens the table",
+      "values": {
+        "A": "Reads everything",
+        "B": "Sees noise in those fields",
+        "C": "Sees noise"
+      }
+    },
+    {
+      "name": "Somebody gets in through the program",
+      "values": {
+        "A": "Reads what the program can read",
+        "B": "Reads what the program can read",
+        "C": "Finds noise, as long as the devices are safe"
+      }
+    },
+    {
+      "name": "Searching and sorting",
+      "values": {
+        "A": "As always",
+        "B": "As a rule only an exact match, and that gives a little away",
+        "C": "Only on the device"
+      }
+    },
+    {
+      "name": "A key is lost",
+      "values": {
+        "A": "The provider looks after it",
+        "B": "Those fields are gone, for all of them",
+        "C": "That user’s data is gone"
+      }
+    },
+    {
+      "name": "A court asks for it",
+      "values": {
+        "A": "We hand it over",
+        "B": "We hand it over",
+        "C": "We hand over noise"
+      }
+    }
+  ],
+  "whatDecides": [
+    "From whom should it be safe? Name them: a thief with a disk, the people who run the database, a stranger in the program, ourselves.",
+    "What does the server have to do with it: only keep it, or also search, sort and use it?",
+    "What happens to whoever loses the key?",
+    "Who might demand that we hand it over?"
+  ],
+  "whatFlips": [
+    "If those who run the database or keep its backups may not read some fields, the program encrypts them.",
+    "If the server has to look something up or do something with it at night, the users’ devices can’t be the only ones with a key.",
+    "If not even we may be able to read it, a key in our program is one too many.",
+    "If the strangers come in through the program, more encryption below it changes nothing. Then it is about sign-in and rights."
+  ],
+  "confusedWith": [
+    {
+      "decision": 33,
+      "why": "What we don’t keep needs no key. That question comes first."
+    },
+    {
+      "decision": 60,
+      "why": "That one puts customers’ data into separate places. A wall says who else lies beside it, and a key says who can read it."
+    }
+  ],
+  "keepInMind": [
+    "“It is encrypted” is half a sentence. The other half is who has the key.",
+    "The key never lies beside what it opens: not on the same disk, not in the same row, not in the same backup.",
+    "These can stand on top of each other. Disks that encrypt themselves cost next to nothing and are nearly always right, below any of the three.",
+    "Try once a year if an old backup and its key still belong together."
+  ],
+  "lens": {
+    "questions": [
+      "Whom does this keep out? And who gets in all the same?",
+      "Where does the key lie, and who can fetch it?",
+      "What can you no longer search or sort?",
+      "What do you say to somebody who has lost phone and recovery code?"
+    ],
+    "warningSigns": [
+      "“Everything is encrypted”, and nobody can say against whom.",
+      "The key in a file beside the backup.",
+      "Bank details that can be read by everybody who may repair the database.",
+      "A promise that nobody can read it, and a button in support that shows it."
+    ],
+    "strongAnswer": "“The disks encrypt themselves, against thieves in the data centre. The bank details are encrypted by the program that pays people, because twelve of us can open the database and none of us has to know them. We can still find an account by its exact number, and that is all we need. Against somebody who takes over the pay program itself, this doesn’t help. For that it has rights of its own.”"
+  },
+  "sources": [
+    {
+      "source": "owasp-cryptographic-storage",
+      "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+    },
+    {
+      "source": "mongodb-client-side-encryption",
+      "for": "The program encrypts fields before it sends them, so the database never sees them in the clear"
+    },
+    {
+      "source": "mongodb-queryable-encryption",
+      "for": "One database that can also search encrypted fields by range and by parts of a word, for more storage and slower queries"
+    },
+    {
+      "source": "aws-searchable-encryption",
+      "for": "Encrypted fields can be searched for an exact match, and that gives away a little about how often a value occurs"
+    },
+    {
+      "source": "apple-icloud-security",
+      "for": "If only the users’ devices have the keys, not even the company can read the data or bring it back for somebody who has lost everything"
+    },
+    {
+      "source": "apple-legal-process",
+      "for": "What Apple can decrypt, it can be made to hand over; what only the devices can decrypt, it can’t"
+    }
+  ]
+}

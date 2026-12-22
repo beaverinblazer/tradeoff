@@ -1,0 +1,36 @@
+{
+  "id": "seen-on-sunday-at-the-lake",
+  "note": "being-watched",
+  "domain": "energy",
+  "text": "People who repair chargers have an app that sends their position every minute, so that the nearest one gets the next job. It begins when they switch on the phone. A page shows the planners where everybody is. One Monday a planner asks a colleague: “Was the lake nice?”",
+  "card": "note",
+  "choices": [
+    {
+      "id": "stops-with-work",
+      "text": "The app has to know when work is over, and be quiet then"
+    },
+    {
+      "id": "planner-was-rude",
+      "text": "The planner may look, but shouldn’t have said anything about it"
+    },
+    {
+      "id": "ask-them-once",
+      "text": "All of them should be asked if they mind being seen on Sundays"
+    }
+  ],
+  "key": {
+    "answer": "stops-with-work",
+    "why": "For the next job, one has to know who is near and on duty. On Sunday nobody is on duty, so nothing should come in. That nobody talks about it would be worse: then they are seen and don’t know it. And whoever asks their own staff will mostly hear a yes that means little. In Italy a delivery company was fined in 2024, among other things because its app sent on riders’ positions while they weren’t working.",
+    "runs": ["stops-with-work", "stops-with-work", "stops-with-work"],
+    "sources": [
+      {
+        "source": "garante-riders",
+        "for": "Riders’ positions were sent on even while they weren’t working"
+      },
+      {
+        "source": "platform-work-directive",
+        "for": "Article 7: a platform may not collect data about people while they aren’t working or offering to work"
+      }
+    ]
+  }
+}

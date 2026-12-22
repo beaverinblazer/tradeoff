@@ -1,0 +1,32 @@
+{
+  "id": "grid-shelves-that-are-full",
+  "card": "note",
+  "note": "mostly-empty-grids",
+  "domain": "logistics",
+  "text": "A grid shows how many of each of 2,000 goods lie in each of 500 halls. Nearly every hall has nearly everything: 95 of 100 cells have a number in them. “Let’s only note the ones that are there,” says somebody, “to save room.” For each number, one then has to note the hall and the kind of goods as well.",
+  "choices": [
+    {
+      "id": "gets-larger",
+      "text": "It gets larger, about three times as large"
+    },
+    {
+      "id": "gets-a-little-smaller",
+      "text": "It gets a little smaller, by about 5 in 100"
+    },
+    {
+      "id": "gets-much-smaller",
+      "text": "It gets much smaller, as with all such grids"
+    }
+  ],
+  "key": {
+    "answer": "gets-larger",
+    "why": "Only 5 in 100 cells can be left out. For the other 95 there are now three numbers and not one: the hall, the goods, how many. So it is nearly three times as large. The form for empty grids pays for each cell that is there. It is worth it if there are few, and one should count them first.",
+    "runs": ["gets-larger", "gets-larger", "gets-larger"],
+    "sources": [
+      {
+        "source": "pandas-sparse",
+        "for": "Only the values that differ from one chosen value, such as “missing” or 0, are stored. In its example, 320 KB become a few hundred bytes"
+      }
+    ]
+  }
+}

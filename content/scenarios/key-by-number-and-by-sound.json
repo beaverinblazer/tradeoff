@@ -1,0 +1,34 @@
+{
+  "id": "key-by-number-and-by-sound",
+  "decision": 64,
+  "domain": "public",
+  "card": "messy",
+  "text": "A register holds two million people. Twelve people of another office run its database, and each can open every table. A rule says that they may not learn two things: somebody’s personal number, and whether somebody gets support. The desks search 9,000 times a day. In 6,000 cases they type in the personal number. In 3,000 they have only a name, and often only how it sounds. A field that has been made into noise can still be found if exactly the same is typed in, but no longer by its sound, and it can’t be sorted. Once a month somebody counts how many people get support. To open every row for that takes a night.",
+  "constraints": [
+    "they may not learn two things",
+    "In 6,000 cases they type in the personal number",
+    "often only how it sounds",
+    "To open every row for that takes a night"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The twelve open the tables, so locked disks don’t stop them, and the desks have to read, so the key can’t be with the citizens alone. That leaves the program. The rest is choosing the fields: the personal number, for it is always typed in exactly, and the support, for a night once a month is bearable. The name stays as it is, or 3,000 searches a day would find nothing. To encrypt everything would sound safer, and nobody at the desks could work.",
+    "cost": "A night of counting each month, a key to look after, and the twelve still see the names.",
+    "whatFlips": "If the desks had to find people by a part of the number, encrypting it would break their work, and the twelve would have to be kept out in another way.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "owasp-cryptographic-storage",
+        "for": "What to encrypt, and where, depends on whom it should keep out: a disk that encrypts itself helps against theft, and not against somebody who gets in from far away. Keep the key in another place than the data"
+      },
+      {
+        "source": "mongodb-client-side-encryption",
+        "for": "The program encrypts fields before it sends them, so the database never sees them in the clear"
+      },
+      {
+        "source": "aws-searchable-encryption",
+        "for": "Encrypted fields can be searched for an exact match, and that gives away a little about how often a value occurs"
+      }
+    ]
+  }
+}

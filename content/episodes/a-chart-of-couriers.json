@@ -1,0 +1,54 @@
+{
+  "id": "a-chart-of-couriers",
+  "unit": 16,
+  "place": 3,
+  "title": "A chart of couriers",
+  "story": "We keep the couriers’ routes for a month. That is what we have told them: if somebody complains about cold soup, one can see where it was.\n\nNow somebody has made a chart from last month’s routes. It shows who has become slower, one line for each courier, some green and some red. It is a beautiful chart. “We could plan the shifts with it,” says the planning team. “Friday evening for the green ones.” They have already asked 300 couriers if that would be all right. 288 said yes. Twelve asked what happens if they say no.\n\nLiis would like to know that too.",
+  "diagram": {
+    "id": "what-we-know",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "May we use the chart for the shifts?",
+    "choices": [
+      {
+        "id": "openly",
+        "text": "Yes, if we tell all couriers openly what we do"
+      },
+      {
+        "id": "those-who-agree",
+        "text": "Yes, but only for those who have agreed"
+      },
+      {
+        "id": "not-at-all",
+        "text": "No, and we plan the shifts without it"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "need-the-shifts",
+        "text": "They live on our shifts, so nobody can say no in peace"
+      },
+      {
+        "id": "agreed-is-agreed",
+        "text": "Whoever agrees knows what it is about, and we respect the others"
+      },
+      {
+        "id": "good-for-all",
+        "text": "Food that comes quickly on Friday is good for all, couriers too"
+      }
+    ],
+    "key": {
+      "answer": "not-at-all",
+      "reason": "need-the-shifts",
+      "why": "288 of 300 sounds like a yes. But the twelve asked the right question. Whoever says no fears for Friday evening, and on Friday evening one earns the most. So the others didn’t say yes to a chart, they said yes to their rent. An EU law on platform work says the same: such a yes can’t be taken as free (Directive 2024/2831, recital 39; the countries had to bring it into their own law by 2 December 2026). To say it openly is better than in silence, but the routes were kept for cold soup. And the chart can’t even tell why somebody is slower: a hill, a bad knee, or a careful ride. If the shifts need a better plan, let’s talk with the couriers about it, and not about them.",
+      "runs": ["not-at-all", "not-at-all", "not-at-all"]
+    }
+  },
+  "ladder": {
+    "decision": 65,
+    "steps": [4, 5]
+  },
+  "notes": []
+}

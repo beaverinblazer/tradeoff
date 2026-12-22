@@ -1,0 +1,31 @@
+{
+  "id": "tool-bluedoor-lpz",
+  "card": "messy",
+  "decision": 67,
+  "domain": "payments",
+  "text": "A company shows shops what they spend: travel, food, tools. For that, 3 million payments a day must get one of 40 labels, from a line such as “SQ BLUEDOOR 4411 LPZ”. Two people keep a list of 9,000 rules for it. Each week they add sixty, and break some others. It gets 72 of 100 right. A language model gets 90, for a tenth of a cent each. When a label is wrong, shops can correct it, and they’ve done that 5 million times. Trained on these corrections, a small program got to 87. The two people would then look after that instead.",
+  "constraints": [
+    "3 million payments a day",
+    "Each week they add sixty, and break some others",
+    "It gets 72 of 100 right",
+    "for a tenth of a cent each",
+    "they’ve done that 5 million times"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The list has outgrown its two keepers: every rule breaks another. The language model is the best of the three, and at 3 million a day a tenth of a cent is €3,000, or some €90,000 a month. That is a lot for three labels in a hundred. The shops have given 5 million right answers for nothing, and they go on doing so. The two people get a new job, not a smaller one: fresh examples, new training, and a look at what has got worse.",
+    "cost": "Three labels in a hundred that the language model would have got right, and the two people, for good.",
+    "whatFlips": "With 30,000 payments a day, the language model would cost €30 a day, and nobody would have to look after a training.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "hidden-technical-debt",
+        "for": "A trained model is quick to build and dear to keep running, year after year"
+      }
+    ]
+  }
+}

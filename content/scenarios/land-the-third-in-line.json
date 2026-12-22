@@ -1,0 +1,36 @@
+{
+  "id": "land-the-third-in-line",
+  "note": "where-the-data-may-live",
+  "domain": "clinics",
+  "text": "A group of clinics in the EU has its letters typed by a firm in a country that the EU has found safe. At holiday time, that firm passes some of the work on to a second one, in a country about which the EU has said nothing. The contract between the clinics and the first firm is in order. The clinics hear of it by chance.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "follow-the-letter",
+      "text": "The clinics have to see to it that the rules go along to the second firm"
+    },
+    {
+      "id": "first-firms-matter",
+      "text": "What the first firm does with the letters is that firm’s own matter"
+    },
+    {
+      "id": "safe-all-the-way",
+      "text": "The first country is safe, so what leaves from there is covered too"
+    }
+  ],
+  "key": {
+    "answer": "follow-the-letter",
+    "why": "The rule doesn’t end at the first border. It travels with the letter, to each country in line, and that the first one is safe says nothing about the second. So the contract should say who may be next, and that nobody comes next without being asked about. And on the clinics’ list there should be everybody who can read a letter, and not only those who send a bill.",
+    "runs": ["follow-the-letter", "follow-the-letter", "follow-the-letter"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 44: personal data may leave the EU only under the conditions of this chapter, also when it is passed on from there once more"
+      },
+      {
+        "source": "edpb-transfers",
+        "for": "To let a company in another country look at data on a screen, for support for example, is a transfer too; one’s own employee on a trip isn’t"
+      }
+    ]
+  }
+}

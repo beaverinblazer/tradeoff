@@ -1,0 +1,54 @@
+{
+  "id": "the-house-rules-of-40000-kitchens",
+  "unit": 17,
+  "place": 4,
+  "title": "The house rules of 40,000 kitchens",
+  "story": "The restaurants have a helper of their own now. It knows our three pages of refund rules, because they go along with every question. Then an owner in Vilnius asks whether guests may send back a soup in this house. The helper says yes, very kindly. In this house they may not. It’s a matter of honour, writes the owner.\n\nEach of the 40,000 restaurants has house rules like that, a page or two. Every few minutes, one of them is changed. “In Porto you may send back everything but the cook,” says Marek, who has begun to read.",
+  "diagram": {
+    "id": "the-helper",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How does the helper get to know the house rules?",
+    "choices": [
+      {
+        "id": "all-pages",
+        "text": "All the pages go along with every question"
+      },
+      {
+        "id": "train-on-pages",
+        "text": "The model is trained on all the pages"
+      },
+      {
+        "id": "look-up-page",
+        "text": "Our program looks up the right page"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "too-many-too-new",
+        "text": "There are far too many pages to send, and a different one changes every few minutes"
+      },
+      {
+        "id": "nothing-missed",
+        "text": "What goes along every time can’t be missed, as with the refund rules"
+      },
+      {
+        "id": "by-heart",
+        "text": "Whoever knows it by heart needs no search, and no long questions"
+      }
+    ],
+    "key": {
+      "answer": "look-up-page",
+      "reason": "too-many-too-new",
+      "why": "Three pages with every question were fine. 40,000 restaurants with a page or two are some 60,000 pages, for a question about one soup. No model of today reads that much at once, and if one did, each answer would cost a fortune. Training would take in the rules as they were on that day, and by evening some hundred would have changed. It might also give Vilnius the honour of Porto. But we know which restaurant is asking. So our program fetches its page and sends it along: one page, as it is now. If the page isn’t there, the helper should say so, and that has to be tried out.",
+      "runs": ["look-up-page", "look-up-page", "look-up-page"]
+    }
+  },
+  "ladder": {
+    "decision": 70,
+    "steps": [1, 2]
+  },
+  "notes": ["why-looking-things-up-fails"]
+}

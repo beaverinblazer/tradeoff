@@ -1,0 +1,40 @@
+{
+  "decision": 33,
+  "setting": "What the company knows about customers and couriers in the EU. Each step is about another kind of data, or a new use of it.",
+  "steps": [
+    {
+      "change": "The routes that couriers rode. They settle complaints, and those come within a month. After that we only want to know how long a ride takes in the rain.",
+      "best": "B",
+      "why": "For a month, each route has a use, and it needs the courier and the street. After that the use is over, and for the rain we need totals. So after a month the routes become totals, and the routes themselves go. That is also what the EU’s data protection law asks for: no longer than the purpose needs.",
+      "youPay": "A job that finds every copy, and questions about last spring that we can’t answer any more."
+    },
+    {
+      "change": "Invoices. In our country the law wants them kept for seven years. A customer writes and asks us to erase theirs today.",
+      "best": "A",
+      "why": "The right to be erased ends where a law says that something must be kept (GDPR, Article 17), and here one does. In Estonia, it is seven years from the end of the financial year (Accounting Act, § 12, as of December 2026). So the invoice stays, and we tell the customer why and until when. What isn’t on it, such as saved addresses, goes today.",
+      "youPay": "A pile to guard for years, and a letter that says no."
+    },
+    {
+      "change": "Birth dates of customers. “They may be useful one day,” says the draft of a new form.",
+      "best": "C",
+      "why": "Nobody can say for what. Then there is no purpose, and so nothing that could tell us when to delete them. What we never ask for can’t be stolen, needs no job and makes the form shorter.",
+      "youPay": "If somebody has an idea next year, it starts without data."
+    },
+    {
+      "change": "Wine is on the menu now. The app has to work out from the birth date if somebody is old enough, and the courier compares it with a passport at the door.",
+      "best": "B",
+      "why": "Now there is a use, and it has an end: the moment when the bag is handed over. Until then we need the date, and after that only that somebody has looked. So it is kept for this order, and then it goes. The idea for one day is still no reason to keep it.",
+      "youPay": "The job again, and a customer who has to type the date once more next time."
+    }
+  ],
+  "sources": [
+    {
+      "source": "gdpr",
+      "for": "Articles 5 and 17: no more than the purpose needs and no longer, and that a legal duty to keep something comes before a wish to have it erased"
+    },
+    {
+      "source": "estonia-accounting-act",
+      "for": "§ 12: invoices are kept for seven years from the end of the financial year; in force in December 2026"
+    }
+  ]
+}

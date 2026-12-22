@@ -1,0 +1,45 @@
+{
+  "id": "short-letters-in-plain-words",
+  "card": "fork",
+  "decision": 70,
+  "domain": "clinics",
+  "text": "A clinic has a model write letters that explain to patients what was found. It gets the finding and a guide for the tone. The nurses send 41 in 100 as they are and rewrite the rest. “They’re so cold,” they say. 3,000 rewritten letters are stored, and the provider lets customers train this model with them. Somebody has laid a hundred of them beside the drafts. “It looks like the one in spring, and that went away.” “Your daughter can come along on Tuesday.” “You’ve had this lump since 2019.” Hardly ever was a sentence only put in another way. A patient’s record often has more than 1,000 pages, and the model can take in 300.",
+  "reasons": [
+    {
+      "id": "guide-not-clear",
+      "text": "The guide doesn’t say well enough yet what a warm letter is"
+    },
+    {
+      "id": "facts-of-the-patient",
+      "text": "What makes the letters warm are facts about the patient that the model never had"
+    },
+    {
+      "id": "three-thousand-show",
+      "text": "Such a tone can be shown better than described, and there are 3,000 letters that show it"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "facts-of-the-patient",
+    "decidedBy": [
+      "It gets the finding and a guide for the tone",
+      "You’ve had this lump since 2019",
+      "Hardly ever was a sentence only put in another way",
+      "more than 1,000 pages, and the model can take in 300"
+    ],
+    "why": "“Cold” sounds like a matter of tone, and for tone 3,000 examples are a treasure. But look at what the nurses have added: a spring, a daughter, a year. They hardly ever changed how something was said. They said something that the model couldn’t know. A model trained on these letters would learn that warm letters have a daughter in them, and would make one up. The facts stand in the record. All of it is too much to send along, and the newest 300 pages wouldn’t do either, for 2019 may lie further back, so a program has to find the parts that belong to this finding: earlier results, notes, the next appointment. The guide can stay as it is.",
+    "cost": "A search in the record, which can miss the one line about the daughter.",
+    "whatFlips": "If the nurses had mostly said the same thing in other words, it would have been the tone, and the 3,000 letters could teach it.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "fine-tuning-new-knowledge",
+        "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+      }
+    ]
+  }
+}

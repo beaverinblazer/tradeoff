@@ -1,0 +1,14 @@
+{
+  "id": "predictions-ahead-or-on-request",
+  "area": "ai-features",
+  "checked": "2026-12-22",
+  "title": "Guesses made ahead, or on request",
+  "text": "A model’s guess can be made long before anybody asks for it: last night, for all customers, into a table. Then the answer is only a look into the table. That is quick, the machines work when they have nothing else to do, and somebody can look at the guesses before they are seen. But the table knows nothing of this morning, and it has no line for somebody new.\nOr the guess is made at the moment of asking. Then it can use what happened a second ago, and it works for everything. But the model has to be quick, and it has to be there whenever people are.",
+  "decisions": [67],
+  "sources": [
+    {
+      "source": "google-static-dynamic-inference",
+      "for": "Guesses made ahead are cheap and can be checked before anybody sees them, but there is none for what is new; guesses on request work for anything, and need a quick model and more watching"
+    }
+  ]
+}

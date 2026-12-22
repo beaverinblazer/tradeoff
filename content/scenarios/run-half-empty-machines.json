@@ -1,0 +1,44 @@
+{
+  "id": "run-half-empty-machines",
+  "card": "fork",
+  "decision": 69,
+  "domain": "assistant",
+  "text": "An assistant answers 600,000 questions a month, nearly all of them between eight and six. A provider takes 1 cent for each. A model that anybody may run passes the team’s tests just as well. Two machines for it would cost €9,000 a month, busy or not, and looking after them about €1,500. They could answer 3 million questions a month, which would be a third of a cent each. The number of questions grows by 5% a month. Machines can be had within a week, and moving would take six weeks.",
+  "reasons": [
+    {
+      "id": "third-of-a-cent",
+      "text": "A third of a cent is less than one cent, and the number of questions grows every month"
+    },
+    {
+      "id": "not-for-a-year",
+      "text": "At today’s number the calls are cheaper, and will be for most of a year"
+    },
+    {
+      "id": "your-own-date",
+      "text": "A provider can switch its model off, and the team should not depend on that"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "not-for-a-year",
+    "decidedBy": [
+      "600,000 questions a month",
+      "€9,000 a month, busy or not",
+      "grows by 5% a month"
+    ],
+    "why": "Today the calls cost €6,000 a month, and the machines would cost €10,500. The third of a cent is true only for machines that are full, and they would be a fifth full. The two are equal at 1,050,000 questions, and at 5% a month that takes almost a year. Six weeks before it is early enough to begin. Until then the team saves about €30,000, and by then there will be other models and other prices. That a model can be switched off is true, and since another one passes the tests, it isn’t a danger.",
+    "cost": "A cent for every question, and somebody who looks at the sum again in some months.",
+    "whatFlips": "If 2 million questions a month were asked, the calls would cost €20,000, and the machines still €10,500.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      },
+      {
+        "source": "openai-deprecations",
+        "for": "Hosted models are switched off some day; OpenAI promises at least six months’ notice for its general models, unless safety or compliance needs it faster"
+      }
+    ]
+  }
+}

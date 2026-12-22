@@ -88,6 +88,10 @@
     {
       "decision": 13,
       "why": "That one asks how news travels from part to part. You can send events and still keep only the current state."
+    },
+    {
+      "decision": 33,
+      "why": "Every change that is kept is one more place where a person’s data lies. How long it may lie there is asked over there."
     }
   ],
   "keepInMind": [

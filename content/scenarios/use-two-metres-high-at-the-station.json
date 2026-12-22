@@ -1,0 +1,44 @@
+{
+  "id": "use-two-metres-high-at-the-station",
+  "decision": 65,
+  "card": "compare",
+  "cases": [
+    {
+      "domain": "community",
+      "text": "The parents of a children’s choir agreed that photos may hang on the choir’s page in a club app. In spring one hangs at the station, two metres high. It advertises the bank that pays for the choir’s bus."
+    },
+    {
+      "domain": "documents",
+      "text": "The staff of 300 firms gave their mail addresses, to sign in to a program for documents. Since Monday they have been getting a letter every week about a calendar that the same company sells."
+    }
+  ],
+  "choices": [
+    {
+      "id": "given-for-one-thing",
+      "text": "People gave something for one thing, and it is used for another that nobody had mentioned"
+    },
+    {
+      "id": "children",
+      "text": "It is about children, and they can’t decide for themselves"
+    },
+    {
+      "id": "paid-from-outside",
+      "text": "Somebody from outside pays, and so may use what isn’t theirs at all"
+    },
+    {
+      "id": "again-and-again",
+      "text": "It comes again and again, until people complain about it"
+    }
+  ],
+  "key": {
+    "answer": "given-for-one-thing",
+    "why": "A page that parents look at isn’t a station, and a key isn’t a letterbox. In both cases there was a yes, and it was a yes to something else. The easy mistake is to keep only the yes, and not what it was for. So write both down: who agreed, and to what, in the words that they read.",
+    "runs": ["given-for-one-thing", "given-for-one-thing", "given-for-one-thing"],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 5: data is collected for a stated purpose and not used in a way that doesn’t fit it; statistics with safeguards count as fitting"
+      }
+    ]
+  }
+}

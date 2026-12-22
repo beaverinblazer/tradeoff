@@ -1,0 +1,36 @@
+{
+  "id": "seen-twelve-without-a-name",
+  "note": "being-watched",
+  "domain": "platform",
+  "text": "A company measures which of its tools are used. It shows the team and the hour, and no names. Teams with fewer than five people aren’t shown at all, “so nobody is watched”. The team for the pay slips has six. This week, five of them are on holiday. On Thursday somebody asks why the pay slips weren’t touched before ten all week.",
+  "card": "note",
+  "choices": [
+    {
+      "id": "names-or-not",
+      "text": "It shows what one person did, although there is no name in it"
+    },
+    {
+      "id": "no-name-no-person",
+      "text": "It shows nothing about a person, since the team has more than five people"
+    },
+    {
+      "id": "team-was-late",
+      "text": "It shows that the team begins later in the holidays, and nothing about one of them"
+    }
+  ],
+  "key": {
+    "answer": "names-or-not",
+    "why": "Six are enough for the rule, and this week the team is one person. Whoever knows about the holidays reads the name from the calendar. The limit counted who belongs to the team, and it should have counted who was there. A name is only one way to find somebody: an unusual hour or a rare tool will do as well. If one wants to know which tools are used, one doesn’t need the hour, and a month in one number is enough. Then it is about tools again.",
+    "runs": ["names-or-not", "names-or-not", "names-or-not"],
+    "sources": [
+      {
+        "source": "conseil-etat-warehouse",
+        "for": "Showing at once that somebody has stood still for ten minutes was allowed; keeping every figure about every worker for 31 days was not"
+      },
+      {
+        "source": "nist-de-identifying",
+        "for": "A number about a few people can point at one of them, so groups below a limit are not shown; that alone isn’t always enough"
+      }
+    ]
+  }
+}

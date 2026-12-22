@@ -1,0 +1,32 @@
+{
+  "id": "old-a-train-in-winter",
+  "card": "note",
+  "note": "models-grow-old",
+  "domain": "stays",
+  "text": "A model suggests prices for the rooms of a hotel in the mountains. It has learned from three years. In all of them the hotel was empty from January to March. Since this autumn a train has gone up there, and in January the hotel is full, at the price for an empty house.",
+  "choices": [
+    {
+      "id": "never-seen",
+      "text": "It has never seen a winter with a train, and more old winters won’t help"
+    },
+    {
+      "id": "ten-years",
+      "text": "With ten years instead of three, it would have been better prepared"
+    },
+    {
+      "id": "learns-by-itself",
+      "text": "By March it will have noticed by itself that people come"
+    }
+  ],
+  "key": {
+    "answer": "never-seen",
+    "why": "In all that it has learned, January means empty. Ten years of empty Januaries would make it only more certain. And it doesn’t notice anything by itself: it learns when somebody trains it with new cases. Until there are enough of them, the owner knows more than the model, so let the owner set a lowest price.",
+    "runs": ["never-seen", "never-seen", "never-seen"],
+    "sources": [
+      {
+        "source": "google-ml-monitoring",
+        "for": "A model gets worse slowly, as the world moves away from what it learned, or suddenly, when what it is fed changes; count its age, and compare what it sees now with what it learned from"
+      }
+    ]
+  }
+}

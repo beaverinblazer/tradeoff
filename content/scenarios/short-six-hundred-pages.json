@@ -1,0 +1,49 @@
+{
+  "id": "short-six-hundred-pages",
+  "card": "fork",
+  "decision": 70,
+  "domain": "documents",
+  "text": "An engineering office has 600 pages of rules, and an assistant that answers from them, 9,000 times a month. A search picks five pieces of half a page. In 100 answers, 19 are wrong, and in 15 of these the right piece wasn’t among the five. A wrong one costs about €5, in time. The team has tried two things. All 600 pages with each question: 4 wrong, for 40 cents and half a minute a question. And pieces that begin with the title of their chapter: 7 wrong, for 2 cents and three seconds.",
+  "reasons": [
+    {
+      "id": "fewest-mistakes",
+      "text": "With all the pages there, nothing can be missed, and 4 is the fewest mistakes"
+    },
+    {
+      "id": "both-costs-together",
+      "text": "Answers and mistakes together, it is the cheapest, though three more in a hundred are wrong"
+    },
+    {
+      "id": "learned-by-heart",
+      "text": "After 600 pages by heart, the model would need neither a search nor a long question"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "both-costs-together",
+    "decidedBy": [
+      "9,000 times a month",
+      "4 wrong, for 40 cents",
+      "7 wrong, for 2 cents",
+      "costs about €5"
+    ],
+    "why": "All pages each time: €3,600 for the reading, and 360 wrong answers for €1,800, or €5,400 in all. Pieces with their chapter’s title: €180 and 630 wrong answers for €3,150, or €3,330. So the search stays, and the trouble was how the book had been cut up: a piece that says “not in this case” is useless if nobody knows which case. The four wrong ones with all the pages show something too. Even with everything in front of it, a model overlooks things.",
+    "cost": "270 wrong answers a month that all 600 pages would have prevented.",
+    "whatFlips": "If a wrong answer cost €20, the three in a hundred would cost €5,400 a month, and all the pages would be worth their €3,600.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "anthropic-contextual-retrieval",
+        "for": "A small collection, of up to about 500 pages in 2024, can go along whole; a piece cut out of a document may no longer say what it is about"
+      },
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "lost-in-the-middle",
+        "for": "Models use a long prompt unevenly, and worst what stands in its middle"
+      }
+    ]
+  }
+}

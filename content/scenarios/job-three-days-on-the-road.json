@@ -1,0 +1,48 @@
+{
+  "id": "job-three-days-on-the-road",
+  "card": "compare",
+  "decision": 61,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "An office for maps has 60 terabytes of pictures from the air. A supplier with very fast computers works out in one hour where new houses stand. For three days before that, the pictures are on their way to the supplier."
+    },
+    {
+      "domain": "assistant",
+      "text": "Every night, 5 terabytes of conversations leave the analysts’ store and go to a group of forty computers. That takes four hours. After ten minutes the forty are done, and they send back a table with 200 rows."
+    }
+  ],
+  "choices": [
+    {
+      "id": "bringing-it-there",
+      "text": "Nearly all of the time goes into bringing the data to the work"
+    },
+    {
+      "id": "too-few-at-work",
+      "text": "There is too much work for the computers that are doing it"
+    },
+    {
+      "id": "a-piece-again",
+      "text": "One piece failed, and everything had to begin again"
+    },
+    {
+      "id": "most-is-not-needed",
+      "text": "Most of what they read isn’t needed for the result"
+    }
+  ],
+  "key": {
+    "answer": "bringing-it-there",
+    "why": "Faster computers would make the hour shorter, or the ten minutes, and nobody would notice. Three days and four hours are the way there. So first ask if the work can go to the data: a program weighs some kilobytes. It isn’t always possible, but it should be the first question, and not the number of computers.",
+    "runs": ["bringing-it-there", "bringing-it-there", "bringing-it-there"],
+    "sources": [
+      {
+        "source": "hdfs-design",
+        "for": "“Moving computation is cheaper than moving data”, above all when the data is huge"
+      },
+      {
+        "source": "snowflake-snowpark",
+        "for": "Snowflake also runs programs in Python, Java and Scala, where the data lies, without a cluster beside it"
+      }
+    ]
+  }
+}
