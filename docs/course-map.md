@@ -1597,7 +1597,7 @@ and answer keys must find a source for each one they use.
 - **Keep in mind:** on a busy table even an instant change can stop all traffic while it waits for a lock. Whatever wins, give it a short limit on waiting, and try again.
 - **Sources:**
   - [PostgreSQL: ALTER TABLE](https://www.postgresql.org/docs/current/sql-altertable.html) (docs): some changes are instant even on large tables; others rewrite the whole table and its indexes.
-  - [GoCardless: Zero-downtime Postgres migrations, 2015](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/) (postmortem): a quick change that waits for a lock blocks every query behind it.
+  - [GoCardless: Zero-downtime Postgres migrations](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/) (postmortem): a quick change that waits for a lock blocks every query behind it.
   - [Stripe: Online migrations at scale, 2017](https://stripe.com/blog/online-migrations) (essay): moving data in steps: write both, copy old rows, move reads, then writes, then remove the old.
   - [gh-ost: requirements and limitations](https://raw.githubusercontent.com/github/gh-ost/master/doc/requirements-and-limitations.md) (docs): a copy-and-swap tool has limits, such as no foreign keys.
 - **DDIA:** chapters 3, 5.

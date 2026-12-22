@@ -144,7 +144,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Only the office uses it, and a short break in the evening is fine | **A** all at once | The break, and a fault reaches everyone | Kubernetes: deployments |
 | 2 | Customers now use it day and night. Old and new can run side by side, and faults show quickly | **B** machine by machine | Two versions at once, and going back takes as long as going forward | Kubernetes: deployments |
 | 3 | There are now millions of orders a day, and a fault that shows late hurts very many | **C** a small share first | Slower releases, and numbers good enough to compare | Google SRE workbook: canarying; AWS Builders' Library: safe deployments |
-| 4 | This release is for a new country with a hundred orders a day: too few to compare. Going back must be instant | **D** two full copies | Two of everything for a while | [AWS: blue/green deployments](https://docs.aws.amazon.com/whitepapers/latest/blue-green-deployments/introduction.html) |
+| 4 | This release is for a new country with a hundred orders a day: too few to compare. Going back must be instant | **D** two full copies | Two of everything for a while | Google SRE workbook: canarying |
 | 5 | The release changes a table so that the old version can't work with it, and that can't be split into smaller steps. A short break at night is fine | ↩ **A** all at once | A closed shop for some minutes at night, and no quick way back | AWS Builders' Library: rollback safety |
 
 **Before step 5:** look hard for smaller steps that both versions can live with (51). Where they exist, **B**, **C** and **D** stay possible.
@@ -155,7 +155,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A new column that may stay empty. The table is large, but the database adds such a column without rewriting it | **A** one direct change | A short limit on waiting for the lock, and trying again | PostgreSQL: ALTER TABLE; GoCardless, 2015 |
+| 1 | A new column that may stay empty. The table is large, but the database adds such a column without rewriting it | **A** one direct change | A short limit on waiting for the lock, and trying again | PostgreSQL: ALTER TABLE; GoCardless |
 | 2 | The address moves to a table of its own, while old and new code both run | **B** in steps | Weeks in which both places are written | Stripe: Online migrations at scale; [GitLab: avoiding downtime in migrations](https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/) |
 | 3 | A number column must become larger, which locks half a billion rows for hours. Both versions of the code can live with it, and the disk is less than half full | **C** rebuild a copy and swap | Twice the space for a while, and a tool with limits of its own | PostgreSQL: ALTER TABLE; gh-ost |
 | 4 | The same change, on the table of 5,000 delivery zones | ↩ **A** one direct change | A lock for a moment | PostgreSQL: ALTER TABLE |

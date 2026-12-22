@@ -176,7 +176,7 @@ The payment provider took thirty seconds for each answer. After five minutes no 
 
 ### 8.1 Three people in Lisbon
 
-The firm we bought has a hundred orders a day, three engineers and an order service that runs on a computer under a desk. It is an ordinary web program, busy all day and never very busy. “Just put it where everything else runs,” says somebody.
+The firm we bought has a hundred orders a day, three engineers and an order service that runs on a computer under a desk. It is an ordinary web program, busy all day and never very busy. “Just put it where everything else runs,” says somebody. But the lawyers want the two firms kept apart until spring, so our people may not touch it, and the three look after it on their own.
 
 - **Ladder:** 50, steps 1–4
 - **Exercise (fork):** Where does their order service run: on machines they look after, on a cluster they run themselves, on a platform that runs their container for them, or as functions? *Answer:* on the platform. *Reason:* it is steady and ordinary work, and three people have no time to look after machines.
@@ -194,13 +194,13 @@ Our sixty services run on one cluster, and the team that looks after it would li
 
 ### 8.3 A small change at lunch
 
-On Tuesday a new version took the discounts away in all seven countries, and we noticed after forty minutes. The change was one line long.
+On Tuesday a new version took the discounts away in all six countries where our system runs, and we noticed after forty minutes. The change was one line long.
 
 - **Ladder:** 36, steps 1–3
 - **Exercise (outage):** Cloudflare, July 2019. At 13:42 one small rule changes. Minutes later, machines all over the world are fully busy, and a large part of the web shows errors for 27 minutes. No attack is found. What happened? *Answer:* checking some texts against the new rule took enormous work, and it had been sent to every machine at the same moment. *Postmortem:* [Cloudflare, 2019](https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/).
-- **Diagram:** adds the seven countries, each with its servers.
+- **Diagram:** adds the countries with their servers: Estonia, Poland and the four more.
 - **Notes:** N50
-- **Beside the table:** millions of orders a day (step 3) come in year 8. Now there are 800,000.
+- **Beside the table:** millions of orders a day (step 3) come in year 8. Now there are 800,000. Portugal is the seventh country, and gets our system only in 8.4.
 
 ### 8.4 A hundred orders a day
 
@@ -216,7 +216,7 @@ Lisbon gets our order system in place of its own. With a hundred orders a day, a
 We want to add one small rule to the table of orders. On a copy of the database it took a few hundred milliseconds. “So nobody will notice,” says somebody.
 
 - **Ladder:** 51, steps 1–4
-- **Exercise (outage):** GoCardless, 2015. A change to two empty tables, which nobody expects to take any time, starts on the live database. For fifteen seconds requests to the company time out, and then all is well again. What happened? *Answer:* the change waited for a lock behind a slow query, and every other query waited behind the change. *Postmortem:* [GoCardless, 2015](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/).
+- **Exercise (outage):** GoCardless (its report gives no year). A change to two empty tables, which nobody expects to take any time, starts on the live database. For fifteen seconds requests to the company time out, and then all is well again. What happened? *Answer:* the change waited for a lock behind a slow query, and every other query waited behind the change. *Postmortem:* [GoCardless](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/).
 - **Diagram:** adds the table of orders, which the old and the new version both use.
 - **Notes:** N48
 
