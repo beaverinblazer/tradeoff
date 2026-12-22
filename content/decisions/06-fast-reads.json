@@ -129,6 +129,14 @@
   ],
   "confusedWith": [
     {
+      "decision": 7,
+      "why": "That one asks where a copy should lie. First decide if a copy is the right cure."
+    },
+    {
+      "decision": 8,
+      "why": "That one asks how a copy is put right when the data changes. Deleting it at each change is a near relative of the write-through cache: it is simpler, and the next reader waits."
+    },
+    {
       "decision": 10,
       "why": "A slow page is not yet a reason for another kind of database."
     },

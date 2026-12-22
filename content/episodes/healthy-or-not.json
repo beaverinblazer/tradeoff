@@ -1,0 +1,43 @@
+{
+  "id": "healthy-or-not",
+  "unit": 3,
+  "place": 2,
+  "title": "Healthy or not?",
+  "story": "Not all requests are alike any more. A menu takes a moment, and the monthly bill of a restaurant takes fifty times as long.\n\nAnd on Tuesday one server broke. It answered every request with “error”, in two milliseconds, faster than all the others. “Then each server should tell us itself how it feels,” says Marek. “It knows best.” Liis thinks for a while. “On Tuesday,” says Liis, “it thought it was having the best day of its life.”",
+  "diagram": {
+    "id": "one-lunch",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "outage",
+    "symptoms": "Facebook, October 2021. During routine maintenance, the company disappears from the internet. Its address book, the machines that tell the world where to find it, no longer answers anybody. These machines are running, and nothing in them is broken. Many of the company’s own tools don’t work either, and engineers have to drive to the data centres.",
+    "choices": [
+      {
+        "id": "flood",
+        "text": "Somebody sent a flood of false questions to the address book, until it couldn’t answer the real ones"
+      },
+      {
+        "id": "cut-off",
+        "text": "The links to the data centres were cut, so the address book took itself for ill and signed off"
+      },
+      {
+        "id": "bad-update",
+        "text": "An update with a mistake in it was sent to all the machines of the address book at the same time"
+      },
+      {
+        "id": "no-power",
+        "text": "One data centre lost its power, and the others were too small for all the people who came to them"
+      }
+    ],
+    "key": {
+      "answer": "cut-off",
+      "why": "A command that was only meant to look at the network took down all its links. The machines of the address book followed a sensible rule: whoever can’t reach a data centre must be ill, so take yourself out. As a rule for one machine it is good. That day it was true for all of them at once, and all of them signed off, healthy as they were. So before a server is sent home, ask how many others are leaving in the same minute. If it is all of them, the servers are probably not the problem."
+    },
+    "postmortem": "facebook-2021"
+  },
+  "ladder": {
+    "decision": 9,
+    "steps": [3, 4, 5]
+  },
+  "notes": ["what-a-health-check-asks", "finding-a-healthy-region"]
+}

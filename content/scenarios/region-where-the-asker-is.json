@@ -1,0 +1,32 @@
+{
+  "id": "region-where-the-asker-is",
+  "card": "note",
+  "note": "finding-a-healthy-region",
+  "domain": "stays",
+  "text": "A site for holiday homes sends guests to the nearest region. For that, its address book looks at who is asking. In one country, a single phone company asks for all its customers, from a building in the far north. Most of the customers live in the south.",
+  "choices": [
+    {
+      "id": "nearest-to-building",
+      "text": "Guests in the south are sent to the region nearest to that building"
+    },
+    {
+      "id": "nearest-to-guest",
+      "text": "Guests in the south are sent to the region nearest to them, as intended"
+    },
+    {
+      "id": "told-by-phone",
+      "text": "Guests are sent to the wrong region only while they travel"
+    }
+  ],
+  "key": {
+    "answer": "nearest-to-building",
+    "why": "The address book never meets the guest. It meets the machine that asks on the guest’s behalf, and that one is in the north. For some of these askers there is a way to pass on roughly where the person is, but not all of them use it. If one region is much slower for the south, this is the first place to look.",
+    "runs": ["nearest-to-building", "nearest-to-building", "nearest-to-building"],
+    "sources": [
+      {
+        "source": "sre-balancing-frontend",
+        "for": "Answers of the address book are kept on the way, reach one person or thousands, and can’t be called back"
+      }
+    ]
+  }
+}

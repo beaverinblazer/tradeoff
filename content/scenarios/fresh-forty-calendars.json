@@ -1,0 +1,43 @@
+{
+  "id": "fresh-forty-calendars",
+  "card": "fork",
+  "decision": 8,
+  "domain": "stays",
+  "text": "A site for holiday homes shows on each page which nights are still free. Forty outside systems write the hosts’ calendars straight into its database, day and night. Other hosts change their nights on the site itself, and that is about half of all changes. A guest who books is told in the same moment if the night is really free. The team plans to delete a page’s copy whenever its calendar changes.",
+  "reasons": [
+    {
+      "id": "half-unseen",
+      "text": "Half of the changes don’t pass through the site, so it can’t react to them"
+    },
+    {
+      "id": "knows-the-moment",
+      "text": "For each change on its own pages, the site knows the exact moment"
+    },
+    {
+      "id": "all-at-once",
+      "text": "Too many guests would ask in the moment when a copy is missing"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Deleting works for the changes that the site sees. The other half would leave old copies standing, for as long as nobody happens to change that home on the site. So a copy needs a time after which it goes, whoever has written. How long? Long enough to spare the database, and short enough that guests don’t click in vain too often. Whoever books learns the truth anyway.",
+    "cost": "For some minutes a night looks free although it has gone, and now and then a guest is disappointed.",
+    "whatFlips": "If the forty systems sent each change through the site’s own program, it could delete the copy at that moment.",
+    "reason": "half-unseen",
+    "decidedBy": [
+      "write the hosts’ calendars straight into its database",
+      "told in the same moment if the night is really free"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "A copy that expires may be old, but never older than the time that was set"
+      },
+      {
+        "source": "memcache-at-facebook",
+        "for": "Deleting the copy after each write, and not updating it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "healthy-blank-pages",
+  "card": "note",
+  "note": "what-a-health-check-asks",
+  "domain": "events",
+  "text": "One of a ticket seller’s ten servers has a fault, and all its pages are blank. Every five seconds the balancer checks if each server accepts a connection. This one does. Buyers are sent to the ten servers in turn.",
+  "choices": [
+    {
+      "id": "stays-in",
+      "text": "It stays in, and one buyer in ten sees a blank page until a person notices"
+    },
+    {
+      "id": "taken-out",
+      "text": "It is taken out within a few seconds, since what it sends is of no use to a buyer"
+    },
+    {
+      "id": "tried-again",
+      "text": "It stays in, but the balancer tries another server when a page comes back blank"
+    }
+  ],
+  "key": {
+    "answer": "stays-in",
+    "why": "The check asked if anybody is at home, and somebody is. It never looked at a page. So a check should do what a buyer does: open a real page and see if there is something on it. A server that is dead is easy to find. One that is polite and useless is the hard case.",
+    "runs": ["stays-in", "stays-in", "stays-in"],
+    "sources": [
+      {
+        "source": "aws-health-checks",
+        "for": "Checks of the server alone, checks of what it depends on, and why the second kind can take out every server at once"
+      },
+      {
+        "source": "aws-health-checks",
+        "for": "A broken server can fail very quickly and so attract more requests than the healthy ones"
+      }
+    ]
+  }
+}

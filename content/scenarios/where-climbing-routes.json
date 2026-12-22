@@ -1,0 +1,40 @@
+{
+  "id": "where-climbing-routes",
+  "card": "fork",
+  "decision": 7,
+  "domain": "community",
+  "text": "A climbing club has 600 drawings of routes, two megabytes each, made by members and only for members. A climber opens the same three or four at home, again in the car park, and again below the rock, where a phone has hardly any signal. A drawing with a mistake is replaced by a new one with a new name. Whoever leaves the club gets no more drawings from the servers.",
+  "reasons": [
+    {
+      "id": "same-person-again",
+      "text": "The same person opens the same few drawings again, where the network is poor"
+    },
+    {
+      "id": "members-only",
+      "text": "Only members may see them, so the servers have to be asked every single time"
+    },
+    {
+      "id": "same-for-members",
+      "text": "All members get the same drawings, so one copy next to the servers will do for everybody"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Below the rock, only what is already on the phone is of any use. “Only for members” sounds as if that were forbidden. But it rules out copies on the way that strangers could get. A member’s own phone is no stranger: it got the drawing because its owner was allowed to have it. And since a new drawing has a new name, the old copy never pretends to be the new one.",
+    "cost": "Whoever leaves the club keeps the drawings that are on the phone. And a wrong one stays there until the climber sees the new list.",
+    "whatFlips": "If a member who leaves mustn’t see another drawing from that hour on, the servers would have to be asked every time.",
+    "reason": "same-person-again",
+    "decidedBy": ["opens the same three or four", "a phone has hardly any signal"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "mdn-http-caching",
+        "for": "Private copies in one person’s browser, shared copies on the way, and which may hold personal content"
+      },
+      {
+        "source": "mdn-http-caching",
+        "for": "Files that get a new address with each version can be kept for very long"
+      }
+    ]
+  }
+}

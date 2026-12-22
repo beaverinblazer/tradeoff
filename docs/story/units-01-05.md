@@ -157,13 +157,13 @@ In a busy kitchen someone reads down the list of today's orders and turns the pa
 **When:** year 3. Riga and Vilnius open, and lunch becomes a rush.
 **Diagram:** *One lunch, many servers*. It starts with the phones, the balancer, three of the servers and the database.
 
-### 3.1 One tired server
+### 3.1 Three tired servers
 
 The application runs on fifteen servers. Two small programs of ours, one for the couriers and one for messages to customers, call it all day over a few connections that they never close. Three servers sweat, and twelve have hardly anything to do.
 
 - **Ladder:** 9, steps 1–2
 - **Exercise (fork):** What should the balancer share out: new connections, single requests in turn, or everything about one restaurant to one server? *Answer:* single requests in turn. *Reason:* a few connections that stay open all day carry all of the calls.
-- **Diagram:** adds the two small programs, with their arrows to the balancer.
+- **Diagram:** adds the two small programs, with their arrows to the balancer. They leave again after 3.2, to make room.
 - **Notes:** none
 
 ### 3.2 Healthy or not?
@@ -172,7 +172,7 @@ Some requests now take fifty times as long as others, and one broken server answ
 
 - **Ladder:** 9, steps 3–5
 - **Exercise (outage):** Facebook, October 2021. Suddenly nobody in the world can find the company's addresses. Its machines are still running, but many of its own tools don't work either. What happened? *Answer:* a maintenance command cut the links between the data centres, and the name servers, which could no longer reach them, judged themselves ill and took themselves off the internet. *Postmortem:* [Facebook, 2021](https://engineering.fb.com/2021/10/05/networking-traffic/outage-details/).
-- **Diagram:** adds the check that the balancer makes on each server.
+- **Diagram:** adds the check on each server, for this episode only.
 - **Notes:** N18, N19
 
 ### 3.3 Slow at three in the morning
@@ -199,7 +199,7 @@ Each of our fifteen servers keeps three things to itself: all the photos of dish
 
 - **Ladder:** 7, steps 1–4
 - **Exercise (flaw):** Tap the one of the three that will go wrong for somebody today. *Answer:* the baskets: the next server has never seen this one.
-- **Diagram:** adds the photos, the baskets and the zones inside each server.
+- **Diagram:** adds the photos, the baskets and the zones, drawn for one of the servers.
 - **Notes:** none
 
 ### 3.6 The soup that was gone
@@ -208,7 +208,7 @@ Menus are kept ready for five minutes. At 11:58 a restaurant in Riga crosses out
 
 - **Ladder:** 8, steps 1–2
 - **Exercise (fork):** The restaurant wants the soup gone at once. Do we keep menus for a shorter time, give each menu a new name, or take away the copy at the moment of the change? *Answer:* take away the copy at the moment of the change. *Reason:* we see every change, so nobody has to guess when.
-- **Diagram:** adds the copies of menus that all servers use.
+- **Diagram:** the fifteen servers become one box. Adds the menus and baskets that all servers use, the photos near people, and the back office.
 - **Notes:** none
 
 ### 3.7 Twelve o'clock

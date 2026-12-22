@@ -1,0 +1,40 @@
+{
+  "id": "fresh-four-thousand-prices",
+  "card": "fork",
+  "decision": 8,
+  "domain": "assistant",
+  "text": "An assistant answers from the price lists of 4,000 shops and keeps a copy of each list for an hour. All day long it needs nearly all of them. Shops change their prices on the assistant’s own page, about 200 lists a day. Then they ask it at once for the new price, get the old one, and call. A few seconds would be fine, they say. The database can hand out 100 lists a second.",
+  "reasons": [
+    {
+      "id": "own-page",
+      "text": "All changes are made on one page, so there the old list can go at once"
+    },
+    {
+      "id": "few-seconds",
+      "text": "An hour is too long, and if a list were kept for five seconds, no shop would notice"
+    },
+    {
+      "id": "never-wait",
+      "text": "An assistant mustn’t make people wait, so an old list is better than none"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Five seconds sounds like the easy way. But 4,000 lists, each read anew every five seconds, are 800 reads a second, and the database manages 100. It would read all lists all day, because 200 of them change. The page where prices are changed knows which list is old, and when. If it deletes that copy, it costs 200 reads a day more.",
+    "cost": "The first question after a change waits until the list has been read. And if a delete gets lost, a shop sees the old price until the hour is over.",
+    "whatFlips": "If the shops’ tills wrote prices into the database too, the page would no longer know of every change.",
+    "reason": "own-page",
+    "decidedBy": ["on the assistant’s own page", "can hand out 100 lists a second"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "memcache-at-facebook",
+        "for": "Deleting the copy after each write, and not updating it"
+      },
+      {
+        "source": "aws-caching-strategies",
+        "for": "A copy that expires may be old, but never older than the time that was set"
+      }
+    ]
+  }
+}

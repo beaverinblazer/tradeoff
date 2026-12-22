@@ -1,0 +1,32 @@
+{
+  "id": "healthy-busy-evening",
+  "card": "note",
+  "note": "what-a-health-check-asks",
+  "domain": "video",
+  "text": "It is Sunday evening, and everybody wants to see how the series ends. Eight servers of a video site share 3,600 requests a second, and each of them can manage 500. Whoever answers the balancer’s check too late is taken out for five minutes. One server has just been taken out.",
+  "choices": [
+    {
+      "id": "fewer-carry-more",
+      "text": "The other seven get more than they can manage, and they will be late as well"
+    },
+    {
+      "id": "room-for-its-share",
+      "text": "The other seven have room for its share, until it comes back after five minutes"
+    },
+    {
+      "id": "balances-out",
+      "text": "The load drops by an eighth, because the viewers at the missing server simply wait"
+    }
+  ],
+  "key": {
+    "answer": "fewer-carry-more",
+    "why": "With eight, each has 450 and all is well. With seven it is 514, and 500 is the limit. So the next one is late, and then six have 600 each. One server out was a small thing, and the rule makes it a large one. A server should answer the check before all its other work. And if many are late at once, sending them away is the wrong cure.",
+    "runs": ["fewer-carry-more", "fewer-carry-more", "fewer-carry-more"],
+    "sources": [
+      {
+        "source": "aws-health-checks",
+        "for": "Taking slow servers out during an overload leaves more work for the others"
+      }
+    ]
+  }
+}

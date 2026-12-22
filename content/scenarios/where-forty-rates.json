@@ -1,0 +1,40 @@
+{
+  "id": "where-forty-rates",
+  "card": "fork",
+  "decision": 7,
+  "domain": "stays",
+  "text": "A site for holiday homes shows every price in the guest’s own money. Nearly every page needs the 40 exchange rates, which a bank sells. One answer from the bank has all 40 in it. The bank takes one question a second, not more, and a rate may be 30 seconds old at most. The site runs on 90 servers. “Forty numbers,” say the programmers, “fit anywhere.”",
+  "reasons": [
+    {
+      "id": "ninety-ask",
+      "text": "Ninety servers that each ask for themselves put far too many questions to the bank"
+    },
+    {
+      "id": "tiny-and-needed",
+      "text": "Forty numbers that every page needs belong as close to the program as possible"
+    },
+    {
+      "id": "same-for-guests",
+      "text": "The rates are the same for every guest, so the guests’ browsers can keep them"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The numbers would fit anywhere, but the questions wouldn’t. If each server keeps its own rates for 25 seconds, 90 servers ask more than three times a second, and the bank answers once. One copy for all of them needs one question in 25 seconds, however many servers there are. Browsers would be worse still: there are far more of them than servers.",
+    "cost": "A short trip for each page. And if the common copy is gone, no server knows the rates.",
+    "whatFlips": "With 20 servers there would be fewer than one question a second, and each could have its own rates.",
+    "reason": "ninety-ask",
+    "decidedBy": ["takes one question a second", "The site runs on 90 servers"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-caching-challenges",
+        "for": "Copies inside each server: quick and simple, but they differ, start empty, and ask the source more often the more servers there are"
+      },
+      {
+        "source": "aws-caching-challenges",
+        "for": "A cache outside the servers: one value for all, more room, and one more system that can fail"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "spread-after-half-time",
+  "card": "compare",
+  "decision": 9,
+  "cases": [
+    {
+      "domain": "video",
+      "text": "A site shows a football match. Every viewer’s player stays connected from the first minute to the last. At half-time the old servers are sweating, so the team adds four new ones. When the match is over, the four have had almost nothing to do."
+    },
+    {
+      "domain": "events",
+      "text": "At a festival, 200 scanners connect in the morning and stay connected until night. At noon one server crashes. It is well again after a minute, and then it stands there all afternoon and watches the others work."
+    }
+  ],
+  "choices": [
+    {
+      "id": "chosen-once",
+      "text": "The server is chosen when somebody arrives, and never again after that"
+    },
+    {
+      "id": "cold-memory",
+      "text": "A server that has just started is slow until its memory has filled up"
+    },
+    {
+      "id": "all-together",
+      "text": "Everybody comes within the same few minutes, and that is too fast for the balancer"
+    },
+    {
+      "id": "uneven-guests",
+      "text": "A few of the connections make most of the work, and they are on the old servers"
+    }
+  ],
+  "key": {
+    "answer": "chosen-once",
+    "why": "A viewer and a scanner both choose their server once and stay. After that there is nothing left to balance, so a new server waits for new arrivals, and in the second half there are none. Either somebody has to close connections now and then, or the balancer must look at what goes through them.",
+    "runs": ["chosen-once", "chosen-once", "chosen-once"],
+    "sources": [
+      {
+        "source": "kubernetes-grpc-balancing",
+        "for": "With one long connection, balancing by connection does nothing more once it is open, so the requests must be balanced"
+      }
+    ]
+  }
+}

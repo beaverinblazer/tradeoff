@@ -1,0 +1,40 @@
+{
+  "id": "where-forbidden-names",
+  "card": "fork",
+  "decision": 7,
+  "domain": "assistant",
+  "text": "Before anybody reads an answer from an assistant, a program checks it against 200,000 names that mustn’t appear. The list has 20 megabytes. One answer needs about 400 look-ups, each after the one before. From a server to any other machine and back takes a millisecond, and the whole check may take a tenth of a second. New names are added on Fridays, for the week after. The assistant runs on 50 servers.",
+  "reasons": [
+    {
+      "id": "four-hundred-trips",
+      "text": "Each look-up that leaves the server costs a trip, and an answer needs hundreds"
+    },
+    {
+      "id": "same-names",
+      "text": "All 50 servers must know the same names, or two people get two different answers"
+    },
+    {
+      "id": "large-list",
+      "text": "Twenty megabytes, 50 times over, would be a waste of memory"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "400 trips of a millisecond are 0.4 seconds, four times what is allowed. So the list has to be where the check runs. Twenty megabytes are little for a server, even if they lie there 50 times. For some minutes on Friday the servers will know different names. But the new ones are meant for the week after, so nobody will find out.",
+    "cost": "Fifty copies that differ for a while on Fridays. And every new server has to load the list before it can help.",
+    "whatFlips": "If a name had to disappear everywhere within a second, 50 separate copies would be hard to keep in step.",
+    "reason": "four-hundred-trips",
+    "decidedBy": ["One answer needs about 400 look-ups", "may take a tenth of a second"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-caching-challenges",
+        "for": "Copies inside each server: quick and simple, but they differ, start empty, and ask the source more often the more servers there are"
+      },
+      {
+        "source": "aws-caching-challenges",
+        "for": "A cache outside the servers: one value for all, more room, and one more system that can fail"
+      }
+    ]
+  }
+}

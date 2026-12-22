@@ -1,0 +1,40 @@
+{
+  "decision": 7,
+  "setting": "Things that are read far more often than they change, one kind after the other. Each step is a new case.",
+  "steps": [
+    {
+      "change": "Photos of dishes. They are the same for everybody and are opened on phones far away. A new photo gets a new name.",
+      "best": "A",
+      "why": "The same bytes travel the same long way for everybody. Leave them close to people, or on the phone itself, and most of them never set out from us again. Since a new photo has a new name, an old copy is never wrong.",
+      "youPay": "A copy on somebody’s phone can’t be called back. A change always needs a new name."
+    },
+    {
+      "change": "The basket a customer has begun. It belongs to one person, and whichever server answers must show the same one.",
+      "best": "B",
+      "why": "The next tap may reach any server, so the basket can’t live inside one of them. All of them look in the same place. Nobody else may see it, so it has no business lying about on the way either.",
+      "youPay": "A trip over the network each time, and one more system that can fail."
+    },
+    {
+      "change": "The list of 40 delivery zones. Every request needs it, and for a minute the servers may have different ones.",
+      "best": "C",
+      "why": "It is tiny, and it is needed all the time. In the server’s own memory it costs nothing to look at. After a change some servers know it a little sooner than others, and here that does no harm.",
+      "youPay": "Copies that differ for a while, and an empty memory in every new server."
+    },
+    {
+      "change": "The list now holds rules for every single street, and is too large for the memory of one server.",
+      "best": "B",
+      "why": "What doesn’t fit can’t stay, however handy it was. One cache outside the servers has room for all of it, and each server fetches the few streets it needs.",
+      "youPay": "The trip over the network again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mdn-http-caching",
+      "for": "Copies in browsers and close to people, and new names for new versions"
+    },
+    {
+      "source": "aws-caching-challenges",
+      "for": "Copies in each server that differ and start empty, and a shared cache with more room"
+    }
+  ]
+}

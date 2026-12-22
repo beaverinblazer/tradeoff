@@ -1,0 +1,20 @@
+{
+  "id": "where-more-towns",
+  "card": "shift",
+  "decision": 7,
+  "domain": "public",
+  "text": "Nearly every form of an agency needs the list of towns with their postcodes. It has 400 lines and changes once a year. Each of the agency’s servers has the whole list in its own memory.",
+  "option": "C",
+  "newFact": "The list now covers a second country as well, and has 4,000 lines.",
+  "key": {
+    "answer": "same",
+    "why": "Ten times as long sounds like a turning point. But 4,000 short lines are a few hundred kilobytes, about as much as one photo. The list is still tiny, still needed all the time, and it still changes once a year. What would count is how much of the memory it takes, and not how many times longer it has become.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "aws-caching-challenges",
+        "for": "Copies inside each server: quick and simple, but they differ, start empty, and ask the source more often the more servers there are"
+      }
+    ]
+  }
+}

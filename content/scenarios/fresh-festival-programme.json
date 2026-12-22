@@ -1,0 +1,48 @@
+{
+  "id": "fresh-festival-programme",
+  "card": "fork",
+  "decision": 8,
+  "domain": "events",
+  "text": "All weekend, the programme of a festival is opened 500 times a second. To put it together, the database works hard for four seconds, and when more than 50 requests want that at the same time, it breaks down. About ten times a day a band is late, and the office changes the programme. All changes are made there. A new time is also called out from the stages.",
+  "reasons": [
+    {
+      "id": "four-seconds-without",
+      "text": "While there is no copy, more requests arrive than the database can bear"
+    },
+    {
+      "id": "one-office",
+      "text": "All changes come from one office, so it can delete the copy when it makes one"
+    },
+    {
+      "id": "ten-a-day",
+      "text": "Ten changes a day are few, so a copy may well be kept for an hour"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "The office knows when the programme changes, so deleting the copy looks right. But then there is none for four seconds, and in that time 2,000 requests arrive. The database bears 50. It is the same if the copy runs out by itself. So the copy must never be missing: the old programme goes on while one single request puts the new one together.",
+    "cost": "For some seconds after a change, people read the old time. And something has to make sure that really only one request does the work.",
+    "whatFlips": "With five visitors a second, about 20 would arrive in the four seconds, and deleting the copy would do.",
+    "reason": "four-seconds-without",
+    "decidedBy": [
+      "opened 500 times a second",
+      "works hard for four seconds",
+      "more than 50 requests"
+    ],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "rfc-5861",
+        "for": "Handing out an old answer while a new one is fetched, for a set time"
+      },
+      {
+        "source": "memcache-at-facebook",
+        "for": "Leases: only one request fetches a missing item, and an old value can’t be put back after a delete"
+      },
+      {
+        "source": "aws-caching-challenges",
+        "for": "Many requests for the same missing item at once, and letting only one of them fetch it"
+      }
+    ]
+  }
+}

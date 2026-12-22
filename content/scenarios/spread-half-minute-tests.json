@@ -1,0 +1,20 @@
+{
+  "id": "spread-half-minute-tests",
+  "card": "shift",
+  "decision": 9,
+  "domain": "platform",
+  "text": "A company tests its programs on forty equal machines. Some tests take ten seconds, others forty minutes, and nobody can say which. Each new test goes to the machine with the least to do.",
+  "option": "C",
+  "newFact": "The team has cut all tests into pieces. Each piece takes about half a minute.",
+  "key": {
+    "answer": "less",
+    "why": "To look for the machine with the least to do pays when the work differs and nobody knows how much. Now all pieces are alike, and handing them out in turn would do nearly as well, without anybody keeping count. It still does no harm, and it helps on the day when one machine is slow.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "sre-balancing-datacenter",
+        "for": "Taking turns can load servers unevenly when requests differ in cost or machines differ in speed"
+      }
+    ]
+  }
+}

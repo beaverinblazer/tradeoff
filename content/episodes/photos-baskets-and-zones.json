@@ -1,0 +1,30 @@
+{
+  "id": "photos-baskets-and-zones",
+  "unit": 3,
+  "place": 5,
+  "title": "Photos, baskets and forty zones",
+  "story": "Each request goes to whichever of our fifteen servers has the least to do, and lunch has still been slow all week. So Marek has given each server a little cupboard of its own. What is in it needn’t be fetched. There are three things in each cupboard: all the photos of dishes, the baskets that customers have begun on that server, and the list of our 40 delivery zones.\n\n“Look at Server 2,” says Marek proudly. “It has everything it needs.” It does, and it has never been so quick.",
+  "diagram": {
+    "id": "one-lunch",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the one of the three that will go wrong for somebody today.",
+    "key": {
+      "answer": "baskets",
+      "why": "The photos and the zones are the same on every server, so it doesn’t matter which one answers. A basket exists only once, on the server where it was begun. The next tap lands on another server, and that one has never heard of the two pizzas. The baskets must lie where all fifteen can see them. The photos aren’t in the best place either: fifteen copies of each, and all of them far away from the phones. But nobody gets a wrong one.",
+      "accepted": [
+        {
+          "answer": "keeps-baskets",
+          "why": "This arrow is where it goes wrong: only Server 2 can see these baskets. What has to move is the basket at the end of it, to a place that all servers can reach."
+        }
+      ],
+      "runs": ["baskets", "baskets", "baskets"]
+    }
+  },
+  "ladder": {
+    "decision": 7,
+    "steps": [1, 2, 3, 4]
+  }
+}

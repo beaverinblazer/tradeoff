@@ -1,0 +1,20 @@
+{
+  "id": "fresh-rights-that-end",
+  "card": "shift",
+  "decision": 8,
+  "domain": "video",
+  "text": "The page of a popular film is opened 3,000 times a second. To make it takes two seconds. A copy is used for five seconds. After that the old one is still handed out, until a single request has made the next.",
+  "option": "D",
+  "newFact": "By a new contract, the page of this film must not be handed out any more 15 seconds after the rights to it have ended.",
+  "key": {
+    "answer": "same",
+    "why": "Add up the worst case. The rights end just after a copy has begun to be made. Two seconds until it is ready, five in use, two more until the next one is there: after nine seconds the page is gone. 15 are allowed. That holds because somebody asks at every moment. On a film that nobody opens, the old copy could wait for the next visitor for hours, so there it needs an end.",
+    "runs": ["same", "same", "same"],
+    "sources": [
+      {
+        "source": "rfc-5861",
+        "for": "Handing out an old answer while a new one is fetched, for a set time"
+      }
+    ]
+  }
+}

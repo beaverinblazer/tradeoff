@@ -1,0 +1,168 @@
+{
+  "number": 9,
+  "unit": 3,
+  "area": "traffic-and-caching",
+  "question": "How are requests spread over our servers?",
+  "options": [
+    {
+      "id": "A",
+      "name": "By connection, without looking inside",
+      "winsWhen": "The balancer can’t or needn’t read each request, and there are many connections that are short or alike.",
+      "costs": "It never learns how much work a connection brings, and an open one stays where it is.",
+      "givenAwayBy": [
+        "by connection",
+        "connection-level",
+        "layer 4",
+        "L4",
+        "TCP load balancer",
+        "network load balancer"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "By request, each server in turn (round robin)",
+      "winsWhen": "Requests cost about the same, and the servers are alike.",
+      "costs": "The balancer must read every request. A slow or broken server still gets its full share.",
+      "givenAwayBy": [
+        "round robin",
+        "round-robin",
+        "in turn",
+        "taking turns",
+        "one after the other"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "By request, to the server with the least in progress (least requests)",
+      "winsWhen": "Requests differ a lot in cost, or servers in speed, and a broken server is taken out quickly.",
+      "costs": "The balancer must keep count, and a server that fails fast looks free.",
+      "givenAwayBy": [
+        "least requests",
+        "least in progress",
+        "least busy",
+        "least loaded",
+        "least connections",
+        "fewest requests",
+        "least outstanding"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "By key, so the same thing goes to the same server (consistent hashing)",
+      "winsWhen": "Each server keeps something useful for its keys, losing it only costs time, and no single key is a large part of all requests.",
+      "costs": "The load is only as even as the keys are, and a lost server has to be warmed up again somewhere else.",
+      "givenAwayBy": [
+        "by key",
+        "consistent hashing",
+        "hash",
+        "sticky session",
+        "session affinity",
+        "affinity"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What is shared out",
+      "values": {
+        "A": "Connections",
+        "B": "Requests",
+        "C": "Requests",
+        "D": "Keys: a customer, a film, a document"
+      }
+    },
+    {
+      "name": "What the balancer must do",
+      "values": {
+        "A": "Pass on what it can’t read",
+        "B": "Read each request",
+        "C": "Read each request and count what is in progress",
+        "D": "Read each request and find its key"
+      }
+    },
+    {
+      "name": "When requests differ in cost",
+      "values": {
+        "A": "It doesn’t notice",
+        "B": "The unlucky servers fall behind",
+        "C": "It evens them out",
+        "D": "It doesn’t notice"
+      }
+    },
+    {
+      "name": "When a server is added",
+      "values": {
+        "A": "Only new connections reach it",
+        "B": "It gets its share at once",
+        "C": "It gets its share at once, or more",
+        "D": "It takes over some keys, and starts with nothing in memory"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "A few connections carry nearly everything",
+        "B": "A slow server gets as much as a quick one",
+        "C": "A broken server answers fastest of all",
+        "D": "One key becomes famous"
+      }
+    }
+  ],
+  "whatDecides": [
+    "May the balancer read a request, or must it stay locked until it reaches the server?",
+    "How long a connection stays open, and how many there are.",
+    "How far the cheapest request and the dearest one lie apart.",
+    "Does a server keep something that makes the next request quicker, and how large a part of all requests is the biggest key?"
+  ],
+  "whatFlips": [
+    "A few connections that stay open all day move sharing by connection to sharing by request.",
+    "Requests that take fifty times as long as others move taking turns to the server with the least in progress.",
+    "Something slow to load that each server keeps in memory moves it to sharing by key.",
+    "One key with a third of all requests moves it away from the key again, or needs a limit for each server, with the rest going to the next one."
+  ],
+  "confusedWith": [
+    {
+      "decision": 7,
+      "why": "That one asks where a copy lies. With a cache that all servers share, it no longer matters which server a request reaches, and the rule by key has lost its reason."
+    }
+  ],
+  "keepInMind": [
+    "Whichever way you choose, somebody must decide that a server is ill and take it out. The faster it fails, the more urgent that is.",
+    "Even a balancer that counts knows only what is in progress, not how hard it is. Google found that this can still leave one server with twice the work of another.",
+    "What a server keeps in memory for a key may only save time. If something would be lost with the server, it is in the wrong place."
+  ],
+  "lens": {
+    "questions": [
+      "What exactly does the balancer share out: connections, requests or keys?",
+      "How long does the slowest request take, and how long a normal one?",
+      "What happens in the first minutes after a server has been added or restarted?",
+      "Which customer or item is the largest, and what share of the requests is that?"
+    ],
+    "warningSigns": [
+      "Some servers sweat while others are bored, and the plan is to buy more of them.",
+      "Services that call each other over connections nobody ever closes.",
+      "Baskets or logins that exist in the memory of one server only.",
+      "A server that answers with errors in a millisecond, and nothing that takes it out."
+    ],
+    "strongAnswer": "“Most requests take 20 milliseconds and a few take a whole second. Nobody can tell which before they are done. So each one goes to the server with the least in progress. And errors count as work, or a broken server would look like the best one we have.”"
+  },
+  "sources": [
+    {
+      "source": "microsoft-grpc-performance",
+      "for": "Balancing by connection works for calls on separate connections, and not for many calls on one"
+    },
+    {
+      "source": "kubernetes-grpc-balancing",
+      "for": "Long connections must be balanced by request, and the balancer has to understand them for that"
+    },
+    {
+      "source": "sre-balancing-datacenter",
+      "for": "What taking turns and choosing the least busy server do when requests or machines differ, and the broken server that attracts everything"
+    },
+    {
+      "source": "consistent-hashing-bounded-loads",
+      "for": "Keys can stay with their server while none is allowed to go far above the average"
+    }
+  ],
+  "ddia": [5]
+}

@@ -1,0 +1,54 @@
+{
+  "decision": 9,
+  "setting": "Several equal servers stand behind a balancer. Those who call them are other services of our own.",
+  "steps": [
+    {
+      "change": "The callers open a short connection for each call. All calls are much alike.",
+      "best": "A",
+      "why": "One connection is one call, so whoever shares out connections shares out the work as well. The balancer doesn’t have to understand a word of it. That keeps it simple and quick, and nobody on the way can read along.",
+      "youPay": "The balancer can’t see how much work a connection brings."
+    },
+    {
+      "change": "Now they keep a few connections open all day and send every call through them. The calls still cost about the same.",
+      "best": "B",
+      "why": "A connection is given to a server once, in the morning, and all its calls go there until the evening. With three connections, three servers do everything. So the balancer has to look inside and hand out the calls one by one. As they are alike, taking turns is enough.",
+      "youPay": "The balancer must read every request, so the encryption ends there, or starts anew."
+    },
+    {
+      "change": "Some requests now take fifty times as long as others.",
+      "best": "C",
+      "why": "In turn, each server gets the same number of requests, but not the same work. Some are unlucky and get two slow ones. A balancer that counts what is still in progress sends the next one to a server that has room.",
+      "youPay": "Keeping count. And a broken server that fails at once looks free, so errors must count as work, or it must be taken out."
+    },
+    {
+      "change": "It turns out that the slow part is putting a restaurant’s menu together. Each server now keeps the menus it has made in memory.",
+      "best": "D",
+      "why": "If any server may get any restaurant, each of them has to make every menu. If a restaurant always goes to the same server, its menu is made once. The slow requests nearly disappear, and with them the reason to count.",
+      "youPay": "When a server is lost, its menus have to be made again by the others."
+    },
+    {
+      "change": "One chain’s menu has grown to a third of all requests.",
+      "best": "C",
+      "why": "With this rule, a third of the work goes to one server, however many there are. That chain has to be spread out. The least busy server is the simplest way, and each server makes that one menu for itself. There is a second good way: stay with the key, but set a limit for each server, and what is too much goes to the next one.",
+      "youPay": "Every server makes the famous menu once, and the smaller ones again and again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "microsoft-grpc-performance",
+      "for": "Sharing out connections works when calls come on separate ones"
+    },
+    {
+      "source": "kubernetes-grpc-balancing",
+      "for": "Many calls on one long connection all reach the same server, unless requests are balanced"
+    },
+    {
+      "source": "sre-balancing-datacenter",
+      "for": "Requests of very different cost, the least busy server, and the broken one that looks free"
+    },
+    {
+      "source": "consistent-hashing-bounded-loads",
+      "for": "Keeping keys with their server, and a limit that sends the rest to the next one"
+    }
+  ]
+}

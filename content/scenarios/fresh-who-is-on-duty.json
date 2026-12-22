@@ -1,0 +1,24 @@
+{
+  "id": "fresh-who-is-on-duty",
+  "card": "shift",
+  "decision": 8,
+  "domain": "platform",
+  "text": "A company’s internal page shows who is on duty tonight. People swap their shifts on this very page. With each swap, it deletes the copy that all servers use. Whoever is rung by mistake passes the call on.",
+  "option": "B",
+  "newFact": "From Monday, the door to the machine room opens only for the person whose name is on this page.",
+  "key": {
+    "answer": "more",
+    "why": "Until now an old name led to a call that had to be passed on. Now it locks out whoever has just taken over the shift. The page itself makes the change, so it knows the second at which the copy has to go. No set time is as quick as that. But look again at what happens when a delete gets lost: that, too, now costs more.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "memcache-at-facebook",
+        "for": "Deleting the copy after each write, and not updating it"
+      },
+      {
+        "source": "aws-caching-strategies",
+        "for": "A copy that expires may be old for as long as the time that was set"
+      }
+    ]
+  }
+}
