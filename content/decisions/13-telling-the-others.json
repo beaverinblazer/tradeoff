@@ -140,6 +140,10 @@
       "why": "That one asks whether to split at all. Only parts that run apart have to send each other anything."
     },
     {
+      "decision": 24,
+      "why": "There the call is the right way, and once in a while no answer comes. This one asks whether it should be a call at all."
+    },
+    {
       "decision": 79,
       "why": "A broker is one more system. A table in the database you run may be queue enough."
     }
