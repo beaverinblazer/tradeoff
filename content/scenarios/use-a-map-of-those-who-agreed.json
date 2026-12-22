@@ -1,0 +1,37 @@
+{
+  "id": "use-a-map-of-those-who-agreed",
+  "decision": 65,
+  "domain": "energy",
+  "card": "price",
+  "text": "A power company wanted to look at single houses, to learn who heats with what. It wrote to all 90,000 customers and asked. 11 in 100 agreed, most of them with a new house and a new heating. From their readings, the company drew the map for the winter, and it was ready in October. In January it is minus fifteen, and three old quarters go dark. On the map there had been hardly anything there.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "speaks-for-all",
+      "text": "That the answer is true for all, and not only for those who agreed"
+    },
+    {
+      "id": "single-houses",
+      "text": "That it can see what a single house uses"
+    },
+    {
+      "id": "in-time",
+      "text": "That the map is ready before the winter"
+    },
+    {
+      "id": "in-peace",
+      "text": "That nobody’s house is looked at who doesn’t want it"
+    }
+  ],
+  "key": {
+    "answer": "speaks-for-all",
+    "why": "9,900 houses are many, and they are not a small picture of 90,000. Those who agree have something to show. The old quarters had said nothing, and on the map that looked like “uses nothing”. It is the usual price of asking, and a larger number doesn’t cure it. Totals for each street would have shown the old quarters, without looking into a single house. And whoever asks should put beside each answer how many said nothing.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "edpb-consent",
+        "for": "A yes is free only if a no has no bad consequences; for staff that is rarely so"
+      }
+    ]
+  }
+}

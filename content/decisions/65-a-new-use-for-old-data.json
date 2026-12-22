@@ -1,0 +1,184 @@
+{
+  "number": 65,
+  "unit": 16,
+  "area": "security-and-privacy",
+  "question": "We want to use data for something it was not collected for. May we?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Use it, and tell the people: the new use fits the old one",
+      "winsWhen": "It is close to what the data was given for, people would expect it, and little can happen to them.",
+      "costs": "Saying so openly, writing down why it fits, and stopping if somebody has a good reason against it.",
+      "givenAwayBy": [
+        "compatible purpose",
+        "fits the old use",
+        "compatible use",
+        "privacy notice"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Ask the people first, and take no for an answer",
+      "winsWhen": "It is about single persons or goes further than they expect, and they can really say no.",
+      "costs": "Many say no or nothing, and those who say yes are not like the rest.",
+      "givenAwayBy": [
+        "consent",
+        "opt in",
+        "opt-in",
+        "ask first",
+        "permission",
+        "ask the people"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Use only totals",
+      "winsWhen": "The question is about groups, and nobody can be picked out of the answer.",
+      "costs": "Less detail, and small numbers have to be hidden.",
+      "givenAwayBy": [
+        "only totals",
+        "totals",
+        "aggregated",
+        "aggregates",
+        "statistics",
+        "anonymised",
+        "anonymous"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Don’t use the data for this",
+      "winsWhen": "People wouldn’t expect it and would be harmed or upset, and a yes wouldn’t count or can’t be had.",
+      "costs": "We don’t learn it, and have to find another way.",
+      "givenAwayBy": [
+        "not use the data",
+        "leave it alone",
+        "refrain",
+        "keep our hands off"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What we learn",
+      "values": {
+        "A": "Everything the data holds",
+        "B": "Something about those who said yes",
+        "C": "How many, and not who",
+        "D": "Nothing"
+      }
+    },
+    {
+      "name": "What people notice",
+      "values": {
+        "A": "A line in the text that tells them what is done",
+        "B": "A question that they can answer with no",
+        "C": "Nothing changes for them",
+        "D": "Nothing changes for them"
+      }
+    },
+    {
+      "name": "Until it can start",
+      "values": {
+        "A": "Days, for writing down why it fits",
+        "B": "Weeks, for asking and waiting",
+        "C": "Days, for the totals and a look at the small numbers",
+        "D": "It doesn’t"
+      }
+    },
+    {
+      "name": "Somebody objects",
+      "values": {
+        "A": "Look at the case, and be ready to stop",
+        "B": "Take them out, as easily as they came in",
+        "C": "There is nobody to take out",
+        "D": "There is no reason to"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "It is in the newspaper, and people hadn’t expected it",
+        "B": "Eleven in a hundred say yes",
+        "C": "Somebody subtracts, and has found one person",
+        "D": "Another firm does it"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What were people told when they gave it to us?",
+    "Would they be surprised? Tell it to one of them and look at their face.",
+    "Is the question about persons, or about a group?",
+    "What can happen to one person because of it?",
+    "Can they say no, and lose nothing by it?"
+  ],
+  "whatFlips": [
+    "If the group is so small that one person stands out, a total is no longer a total.",
+    "If people depend on us, as those do whom we pay, their yes doesn’t count, and asking falls away.",
+    "If the data says something about health or belief, or about children, what seemed close is no longer close enough.",
+    "If it helps the very people whose data it is, and quickly, a new use can fit that at first looks far away."
+  ],
+  "confusedWith": [
+    {
+      "decision": 33,
+      "why": "That one asks how long, for the use that was agreed. A new use begins here, also on the first day."
+    },
+    {
+      "decision": 66,
+      "why": "That one asks who decides something about a person. This one comes earlier: may the data be used for it at all?"
+    }
+  ],
+  "keepInMind": [
+    "Write down the new use, why it fits and who said so, before the first query and not after.",
+    "To take out the names is not enough. A route from home to work has a name, also without one.",
+    "Making totals out of personal data is a use too. It usually fits, and it still belongs on the list.",
+    "In the EU this rests on the data protection regulation, the GDPR, Article 6. It is in force, and in December 2026 Parliament had not yet decided on a reform of it. Elsewhere other laws hold, and for health data there are stricter ones.",
+    "This page is about the design. Whether a use is allowed in your case is a question for somebody who knows that law."
+  ],
+  "lens": {
+    "questions": [
+      "What did the page say on the day when people gave us this?",
+      "Who could be worse off afterwards, and how would they find out?",
+      "What is the smallest number in this table?",
+      "What happens to somebody who says no?"
+    ],
+    "warningSigns": [
+      "“We have the data anyway.”",
+      "A yes that people had to give in order to go on.",
+      "A total for a street with two houses.",
+      "A new use that nobody would like to explain to the people in the data."
+    ],
+    "strongAnswer": "“We have the addresses for deliveries. To plan next week’s routes with them fits, and we say so. For offers built on what one person ordered, we ask, and whoever says no loses nothing. The city gets totals for each district, and nothing under twenty. And with the couriers’ routes we don’t judge couriers: we told them it was for complaints.”"
+  },
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "gdpr",
+      "for": "Article 6(4): what to look at before a new use: how close it is to the first one, the context, the kind of data, what it can do to people, and what protects them"
+    },
+    {
+      "source": "anonymisation-opinion",
+      "for": "Totals can be anonymous if nobody can be picked out, linked or worked out from them; making them is itself a use of personal data"
+    },
+    {
+      "source": "nist-de-identifying",
+      "for": "Small numbers in a table can point at a person and are hidden; two tables compared, or a total minus the rest, can bring them back"
+    },
+    {
+      "source": "edpb-consent",
+      "for": "A yes is free only if a no has no bad consequences; for staff that is rarely so"
+    },
+    {
+      "source": "platform-work-directive",
+      "for": "Recital 39 and Articles 7 to 10: a yes from people who work through a platform can’t be taken as free, and what such programs may record and decide about them has limits; to be national law by 2 December 2026"
+    },
+    {
+      "source": "eu-platform-ranking-parliament",
+      "for": "In December 2026, the reform that would change the GDPR too was still waiting for a decision of Parliament’s committees"
+    }
+  ],
+  "ddia": [
+    1,
+    14
+  ]
+}

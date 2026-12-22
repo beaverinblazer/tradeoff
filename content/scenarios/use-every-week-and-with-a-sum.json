@@ -1,0 +1,24 @@
+{
+  "id": "use-every-week-and-with-a-sum",
+  "decision": 65,
+  "domain": "public",
+  "card": "shift",
+  "text": "Once a year, a health office shows on its page how many people in each village have had a certain illness. Numbers under ten are left out, and beside them stands “fewer than ten”.",
+  "option": "C",
+  "newFact": "From now on the table comes every week. At the bottom stands the sum for all villages together, because a newspaper has asked for it.",
+  "key": {
+    "answer": "less",
+    "why": "Last week there were 14 in a village, and this week there are 15. Whoever lives there and has missed a neighbour since Tuesday now knows more than the office wanted to say. And if only one village is hidden, one takes the others from the sum and has its number. Totals are still the right kind of answer. But now it takes more: larger areas, rounded numbers, or a second village that is hidden too.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-de-identifying",
+        "for": "Small numbers in a table can point at a person and are hidden; two tables compared, or a total minus the rest, can bring them back"
+      },
+      {
+        "source": "anonymisation-opinion",
+        "for": "Totals can be anonymous if nobody can be picked out, linked or worked out from them; making them is itself a use of personal data"
+      }
+    ]
+  }
+}

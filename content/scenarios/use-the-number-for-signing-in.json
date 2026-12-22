@@ -1,0 +1,44 @@
+{
+  "id": "use-the-number-for-signing-in",
+  "decision": 65,
+  "domain": "documents",
+  "card": "fork",
+  "text": "Two million people write documents with a free program. They have given it their phone numbers, for a second step when they sign in. The company could use the numbers to show these people advertising on other sites as well. That would bring €400,000 a year. When it came out that another company did so, one user in five took the number away again. Without the second step, 3 accounts in 1,000 are stolen each year, and each costs the company €500. One could also put the question on a page of its own. In a test, 6 in 100 agreed, and nobody took a number away.",
+  "reasons": [
+    {
+      "id": "theirs-to-give",
+      "text": "The number was given for safety, and whoever wants to can give it for more"
+    },
+    {
+      "id": "numbers-are-there",
+      "text": "The numbers are there already, and they bring €400,000 a year"
+    },
+    {
+      "id": "only-for-safety",
+      "text": "What was given for safety has to stay with safety, whatever people say"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "theirs-to-give",
+    "why": "If one in five takes the number away, 400,000 accounts stand without the second step. 1,200 of them are stolen each year, at €500: €600,000, for €400,000 of advertising. With the question, 6 in 100 agree, and that is €24,000. It isn’t much, but nobody loses anything, neither those who agree nor those who don’t. To leave it altogether would be all right too, only then those who don’t mind aren’t asked. People can give more than they gave at first. They only want to be the ones who do it.",
+    "cost": "94 in 100 of the numbers bring nothing.",
+    "whatFlips": "If whoever says no could no longer sign in safely, no one could freely say yes, and it would be better to leave it.",
+    "decidedBy": [
+      "for a second step when they sign in",
+      "one user in five took the number away again",
+      "nobody took a number away"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr",
+        "for": "Article 6(4): what to look at before a new use: how close it is to the first one, the context, the kind of data, what it can do to people, and what protects them"
+      },
+      {
+        "source": "edpb-consent",
+        "for": "A yes is free only if a no has no bad consequences; for staff that is rarely so"
+      }
+    ]
+  }
+}

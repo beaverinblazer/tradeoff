@@ -1,0 +1,44 @@
+{
+  "id": "use-the-houses-by-the-lake",
+  "decision": 65,
+  "domain": "energy",
+  "card": "fork",
+  "text": "A power company reads 300,000 meters every quarter of an hour, for the bills. The region is planning new cables. It would like to know how much each street uses in each hour, and will put the table on its page for everybody. There are 6,000 streets. In 240 of them stand fewer than five houses, down by the lake for example. There the table would show when a family goes on holiday. When the company last asked its customers something, 35 in 100 answered. A cable has to be thick enough for all who hang on it.",
+  "reasons": [
+    {
+      "id": "cable-serves-a-street",
+      "text": "A cable serves a street, so nobody has to know about one house"
+    },
+    {
+      "id": "both-electricity",
+      "text": "The readings are about electricity, and so are the cables"
+    },
+    {
+      "id": "peoples-homes",
+      "text": "It is about people’s homes, so nothing may happen before they have agreed"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "cable-serves-a-street",
+    "why": "The region asks about streets, and the answer can be about streets. In 5,760 of them it says nothing about any one house. The other 240 are put together with the next street, or left out. Out of 6,000 that hardly changes a plan. To ask everybody would be polite, but with 35 in 100 one can’t build a cable for all. And to hand over the readings as they are would put the holiday plans of a family on a public page.",
+    "cost": "The 240 small streets are missing, or are lumped together with a neighbour.",
+    "whatFlips": "If the region wanted to know which houses should get a new heating, it would be about houses, and each would have to be asked.",
+    "decidedBy": [
+      "how much each street uses in each hour",
+      "In 240 of them stand fewer than five houses",
+      "35 in 100 answered"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "anonymisation-opinion",
+        "for": "Totals can be anonymous if nobody can be picked out, linked or worked out from them; making them is itself a use of personal data"
+      },
+      {
+        "source": "nist-de-identifying",
+        "for": "Small numbers in a table can point at a person and are hidden; two tables compared, or a total minus the rest, can bring them back"
+      }
+    ]
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "id": "use-who-will-not-come",
+  "decision": 65,
+  "domain": "clinics",
+  "card": "messy",
+  "text": "A clinic has 1,000 appointments a week, and each brings €40. 120 of them stay empty because somebody doesn’t come. So it wants to give some hours to two people. If it goes by weekday, hour and weather, 50 stay empty. If it goes by the patients’ files and picks those who have often stayed away, 30 do. It tried the files for a month. Those picked had to wait more often, and found out why. 25 of them, most with a long illness, went to another clinic. A patient brings €400 a year. The clinic also asked who would agree to be picked. Those who did are the ones who always come.",
+  "constraints": [
+    "1,000 appointments a week, and each brings €40",
+    "If it goes by weekday, hour and weather, 50 stay empty",
+    "25 of them, most with a long illness, went to another clinic",
+    "Those who did are the ones who always come"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The files fill 20 hours more a week: €800, or about €3,500 a month. In the same month 25 patients leave, and with them €10,000 a year. So the clinic pays more than it gets, and those who pay with their time are the ones who are ill the longest. For the hours, it is enough to know how many won’t come, and not who. With weekday, hour and weather, 70 of the 120 are filled. To ask doesn’t help, since those who stay away also stay away from the question.",
+    "cost": "20 empty hours a week more than with the files, €800.",
+    "whatFlips": "If nobody left and nobody waited longer, for example because the clinic only sent those patients a second reminder, looking into the files could fit.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anonymisation-opinion",
+        "for": "Totals can be anonymous if nobody can be picked out, linked or worked out from them; making them is itself a use of personal data"
+      },
+      {
+        "source": "gdpr",
+        "for": "Article 6(4): what to look at before a new use: how close it is to the first one, the context, the kind of data, what it can do to people, and what protects them"
+      }
+    ]
+  }
+}
