@@ -48,15 +48,29 @@ function verdict(first: Sides, final: Sides): string {
   // Shares are fractions, so a difference of just two answers may come out a hair less.
   const reaches = (answers: number) => answers >= tells(questions) - 1e-9;
   if (reaches(inAnswers)) {
+    // Controls that were nearly all right could not gain, so they are no measure of the course.
+    if (share(first.controls) >= NEARLY_ALL) {
+      return gain > 0
+        ? 'You gained more on what the course taught. But you had nearly all of the others right before the course, so they can’t show what you would have gained without it.'
+        : 'You held what the course taught better than the others. But you had nearly all of the others right before the course, and from so high a score chance alone can take you down.';
+    }
+    // Controls that ended nearly all right have gained, but had little room to gain as much.
+    if (share(final.controls) >= NEARLY_ALL) {
+      return 'You gained more on what the course taught. But at the end you had nearly all of the others right too, so they had little room to gain as much.';
+    }
     return gain > 0
       ? `You gained more on what the course taught, and that difference points to the course. ${HINT}`
       : `What the course taught you held better than the rest, which points to the course. ${HINT}`;
   }
+  const LITTLE_LEFT =
+    'You had nearly all of the taught ones right before the course, so there was little left for these tests to show.';
   if (reaches(-inAnswers)) {
+    // From nearly all right one can hardly gain more, so only a fall says anything.
+    if (share(first.taught) >= NEARLY_ALL && gain >= 0) return LITTLE_LEFT;
     return `You did not gain more on what the course taught, so these tests do not show that it helped. ${HINT}`;
   }
   return share(first.taught) >= NEARLY_ALL
-    ? 'You had nearly all of the taught ones right before the course, so there was little left for these tests to show.'
+    ? LITTLE_LEFT
     : 'The difference between the two is too small to tell from chance.';
 }
 

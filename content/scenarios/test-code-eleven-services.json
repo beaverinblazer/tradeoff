@@ -1,0 +1,44 @@
+{
+  "id": "test-code-eleven-services",
+  "card": "fork",
+  "decision": 95,
+  "domain": "logistics",
+  "text": "A warehouse company has eleven services and eight teams. Last year 400 changes were made, and nine of them touched more than one service. Two of the services are written by outside firms, which may not see anything else. Each team has its own tools, and its tests take three minutes. All eleven use a small library for addresses. In spring a mistake in it sent 900 parcels to the wrong town. It took seven weeks until the last service had the corrected version. Since then, six of the eight teams want all the code in one place.",
+  "reasons": [
+    {
+      "id": "hardly-together",
+      "text": "Hardly any change touches two services, and two firms may see only their own"
+    },
+    {
+      "id": "seven-weeks",
+      "text": "A correction to the shared library must reach all eleven at once, and not after seven weeks"
+    },
+    {
+      "id": "same-tools",
+      "text": "Eight teams with eight sets of tools can’t help each other"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Nine changes of 400 touched more than one service, so there is hardly anything to gain by putting them together. The two firms are a hard limit: they may see their own part and nothing else. The 900 parcels came from the mistake, and the seven weeks from nobody seeing to it. It is one small library, and a program can open the correction in each of the eleven on the same day.",
+    "cost": "Shared code must be published and taken up eleven times, and somebody has to see to the last one.",
+    "whatFlips": "If the firms left, and every third change touched several services, one place for all would be worth the move.",
+    "reason": "hardly-together",
+    "decidedBy": ["nine of them touched more than one service", "which may not see anything else"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "google-monolithic-codebase",
+        "for": "What engineers value in many repositories: own tools, control over access, stability"
+      },
+      {
+        "source": "swe-book-version-control",
+        "for": "Separate ones can work where the work hangs together little"
+      },
+      {
+        "source": "github-dependabot",
+        "for": "A program can open the change to a new version in each place that uses it"
+      }
+    ]
+  }
+}

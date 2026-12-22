@@ -1,0 +1,53 @@
+{
+  "id": "where-did-my-desserts-go",
+  "unit": 20,
+  "place": 3,
+  "title": "Where did my desserts go?",
+  "story": "“Where did my desserts go?” asks a café in Porto. It wanted to delete one pudding, and deleted the page with all 23 desserts. There was a question, “Are you sure?”, and it was sure. It is the fourth restaurant this week, and all four called within a day.\n\nEach time, somebody in support types everything in again, from a photo of the printed menu. On Tuesday the photo had a coffee stain on it, and since then a rice pudding costs €45.\n\n“Has anybody ordered it?” asks Marek. Liis looks it up. Two people have.",
+  "diagram": {
+    "id": "where-did-my-desserts-go",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What should the button do from now on?",
+    "choices": [
+      {
+        "id": "ask-twice",
+        "text": "Ask a second time, and name what will be deleted"
+      },
+      {
+        "id": "thirty-days",
+        "text": "Hide the dishes for thirty days, and then erase them"
+      },
+      {
+        "id": "separate-place",
+        "text": "Move the dishes into a separate place, where support can look them up"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "notice-soon",
+        "text": "People do this by mistake, and they notice it soon"
+      },
+      {
+        "id": "stop-before",
+        "text": "A mistake that never happens needs no way back"
+      },
+      {
+        "id": "menu-stays-clean",
+        "text": "What is deleted has no business among the live dishes"
+      }
+    ],
+    "key": {
+      "answer": "thirty-days",
+      "reason": "notice-soon",
+      "why": "The café was asked if it was sure, and it was. People click such a question away without reading, and a second one too. What helps is a way back: the desserts disappear from every screen, and for thirty days one click brings them back. All four called within a day, so thirty is plenty. Then a job really erases them. The price is that every query must remember to skip what is hidden. That is why some engineers prefer the separate place: the menu stays clean, and they say that hardly anything is ever wanted back. With four calls a week, here it is. But if it were one a year, they would be right.",
+      "runs": ["thirty-days", "thirty-days", "thirty-days"]
+    }
+  },
+  "ladder": {
+    "decision": 96,
+    "steps": [1, 2, 3, 4]
+  }
+}

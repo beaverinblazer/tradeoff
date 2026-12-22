@@ -229,6 +229,17 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
 59. `accepted` and `contested` are two things: three equal runs may leave an accepted answer, never `contested`.
 60. When a session that is online changes, open its result page as somebody who did the old version.
 
+**And from the reviews of units 19, 20 and the tests**
+
+61. Compare a test question with the episodes too, and with every card of the course. The same wrong reason in two
+    items is the surest sign of a twin.
+62. A control is as hard as the questions on taught decisions. One that everybody gets right at the start can't show
+    anything, and neither can one that everybody gets right at the end.
+63. An id shows in reports and addresses, so it names the topic, never the answer.
+64. When a session's scoring guide gets more generous, play a weak learner against it, not only a good one.
+65. The cheapest forms people forget to rule out: a later end date, one view that hides what is marked, a program that
+    offers each update to everybody.
+
 **The blind runs** make the answer keys: three fresh agents answer every card and exercise without seeing
 a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and git ignores its folder, `blind/`.
 
@@ -249,9 +260,11 @@ a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and 
    stands, the directions of the shifts, the domains of each decision.
 
 A sheet mixes about twenty items of different decisions, never two cards of one note, and each run has them,
-their choices and their reasons in another order. An item is contested only if the runs differ. The second-best
-answers and the weighing show weak and easy cards even where all three agree. Estimates and outages have
-no place for their runs: say on the issue what they answered. Ladder steps are not on the sheets.
+their choices and their reasons in another order. An item is contested only if the runs differ. It is run
+again only after its text has changed, and the first three runs on the final text count, also when they
+split: runs that are drawn again until they agree say nothing. The second-best answers and the weighing show
+weak and easy cards even where all three agree. Estimates and outages have no place for their runs: say on
+the issue what they answered. Ladder steps are not on the sheets.
 
 ## Checking a diagram
 

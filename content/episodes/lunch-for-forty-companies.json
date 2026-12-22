@@ -1,0 +1,21 @@
+{
+  "id": "lunch-for-forty-companies",
+  "unit": 19,
+  "place": 2,
+  "title": "Lunch for forty companies",
+  "story": "The second team sells lunch to whole companies. Their people choose between ten and eleven in the morning, and each company pays one bill a month. Forty companies have signed. The team is proud, and its drawing shows it: a database for each company, a queue for the orders, and a stream that keeps the bill up to date by the second.\n\n“What for?” asks Marek. “For the load,” says the team. “They all order in the same hour!”\n\nLiis turns the drawing over. The back is empty, and there is room for a sum.",
+  "diagram": {
+    "id": "lunch-for-forty-companies",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "Forty companies have 250 people each, and three in five of them order. How many orders a second is that in this one hour, on average?",
+    "unit": "orders a second",
+    "key": {
+      "low": 1.5,
+      "high": 2,
+      "why": "Forty times 250 is 10,000 people, and three in five of them make 6,000 orders. An hour has 3,600 seconds, so that is about 1.7 a second. Even if half of them only wake up in the last five minutes, it is 3,000 in 300 seconds: ten a second. At lunch we take 475. The orders we have now wouldn’t notice these at all. And the bill is about 120,000 orders a month, which a plain query adds up in a moment, on the last evening. So load is no reason for the queue, nor for the stream. The forty databases may still be right, if a contract asks for them. But then the contract is the reason, and somebody should have read it."
+    }
+  }
+}

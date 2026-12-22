@@ -1,0 +1,43 @@
+{
+  "id": "test-drops-for-a-child",
+  "card": "fork",
+  "decision": 98,
+  "domain": "assistant",
+  "text": "An assistant for a chain of chemists finds its answers with a search engine on the chain’s own computers. It has 400 tests, which run eighty times a day. In them, a small program takes the engine’s place and looks for the same words. That takes three seconds. The engine starts within twenty seconds on any laptop, always finds the same, and would need four minutes for the 400. What is green goes live at once. Last year six mistakes reached customers. “Drops for a child” didn’t find “children’s drops”. A text that had just been corrected was found in its old form. The engine’s makers have thousands of customers.",
+  "reasons": [
+    {
+      "id": "how-it-finds",
+      "text": "The mistakes came from how the engine really finds things, and tests can wait for that"
+    },
+    {
+      "id": "must-stay-quick",
+      "text": "Eighty times a day somebody waits for these tests, so they have to stay quick"
+    },
+    {
+      "id": "both-agree",
+      "text": "What the assistant needs from the engine should be written down, and both sides should test it"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The small program knows words. The engine knows more: endings, and when a changed text can be found. A mistake that lives in this difference stays green. One could teach the small program each of the six, but only after a customer has met it, and in the end it would be a second search engine. The real one starts everywhere, always finds the same and costs four minutes. So the tests that search should use it, and the others can stay quick. To write down an agreement takes somebody on the other side who tests against it, and its makers won’t do that for one customer of thousands.",
+    "cost": "Programmers wait four minutes instead of three seconds, and a new version of the engine can turn tests red.",
+    "whatFlips": "If each question to the engine cost money, or it needed an hour to start, something small would have to take its place, and be compared with it every night.",
+    "reason": "how-it-finds",
+    "decidedBy": [
+      "starts within twenty seconds on any laptop",
+      "“Drops for a child” didn’t find “children’s drops”"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "swe-book-test-doubles",
+        "for": "Prefer what is really used if it is fast, predictable and easy to set up"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Whatever takes its place can differ from it"
+      }
+    ]
+  }
+}

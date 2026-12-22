@@ -212,7 +212,7 @@ What is saved is a log of what the learner did, with the learner's own calendar 
 - **Export** gives a JSON file with the log and its version, and nothing that names the learner. **Import** checks the file, says what it will add, then puts both logs together with equal entries once, so the order of imports doesn't matter and a second one changes nothing.
 - **The browser may still clear it.** The app asks the browser to keep the data, at most once a week. It reminds the learner to export when something is new and the last copy is 14 days old, or 30 if the browser agreed; “Not now” is quiet for a week.
 
-**Answer keys:** each is generated three times independently, and every scenario is checked for wording that names the answer. An answer told in other words passes that check and the three runs; a separate AI reader who knows the answer looks for it in forks, messy cases, price and compare cards and notes. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; the Flag button is the check (see Content correctness).
+**Answer keys:** each is generated three times independently, and every scenario is checked for wording that names the answer. An answer told in other words passes that check and the three runs; a separate AI reader who knows the answer looks for it in forks, messy cases, price and compare cards and notes. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; learners' reports are the check (see Content correctness).
 
 **Exercises in episodes:**
 
@@ -319,14 +319,14 @@ Checks that tell judgment from memorisation:
 
 **How the two tests run** (`app/src/measuring/`, `app/src/schedule/first-test.ts` and `final-test.ts`):
 
-- **What they ask.** Both ask the same scenarios: one or more on each of the 5 controls, and some on decisions the course teaches. They are kept for the tests and never come up in the course. Two sets of questions can't be known to be equally hard, for the app collects no answers. Meeting a question twice lifts a score by itself ([Hausknecht et al. 2007](https://ecommons.cornell.edu/handle/1813/76037), its abstract), but it does so on the controls too, and only the difference is read as the course's.
+- **What they ask.** Both ask the same 20 scenarios: two on each of the 5 controls, and ten on decisions the course teaches. They are kept for the tests and never come up in the course. Two sets of questions can't be known to be equally hard, for the app collects no answers. Meeting a question twice lifts a score by itself ([Hausknecht et al. 2007](https://ecommons.cornell.edu/handle/1813/76037), its abstract), but it does so on the controls too, and only the difference is read as the course's.
 - **The first test** is offered on Today before the first episode, with what it is for and how long it takes: a minute a question. “Not now” leaves one line with a way in; “Skip it for good”, there or on the line, leaves nothing, and can be taken back on the same screen. The choice is kept in this browser. Once the course has begun, there is only the line.
 - **It closes** a week after the first episode. Until then it no longer asks about a decision that an episode has taught, and it closes early when only questions on controls would be left.
 - **The final test** is offered once everything before the last unit is done, and opens that unit. It waits for an AI session that is due.
 - **Nothing is given away.** A card in a test says only that the answer is in. The first test's result stays closed until the final test is done, and the learner is told so. Both tests ask in one order, which is not the content's: a taught decision and a control in each pair of questions, in either order, so a test left halfway still has both sides. A card names its domain, but not its kind, for a first-time learner has not met the kinds. That some questions are on decisions the course leaves out is said only with the results.
 - **Leaving halfway** keeps the answers: each is in the log at once.
 - **What is compared** are the questions with an answer in both tests, and in the first one only answers from before the decision was taught. Without a first test, or with one side of it missing, the results say what can't be compared.
-- **What is claimed.** The course gets credit only when the taught decisions gained clearly more than the controls, and then as a hint, not as proof: at least two answers with 5 questions a side, three with 10, growing with the square root, as chance does. With 5 a side, chance alone gives such a difference about one time in four or five; with 10, somewhat less often, and a real effect shows a little more easily.
+- **What is claimed.** The course gets credit only when the taught decisions gained clearly more than the controls, and then as a hint, not as proof: at least two answers with 5 questions a side, three with 10, growing with the square root, as chance does. With 5 a side, chance alone gives such a difference about one time in four or five; with 10, somewhat less often, and a real effect shows a little more easily. Whoever had nearly all of the controls right, nine in ten or more, in the first test or at the end, had little room to gain there. Then the course gets no credit, and the results say why.
 
 **Rules for changing course,** fixed in advance because four mocks for one person are noisy:
 
@@ -345,9 +345,9 @@ Nothing checks system design content the way Vabamorf checked Redel's Estonian, 
 - **“It depends” is written as its conditions**, never as an absolute.
 - **Numbers are marked approximate**, with the year.
 - **No copied book text or figures:** DDIA is summarised in our own words.
-- **A Flag button** on every card and page, as in Redel.
+- **“Report a problem”** on every answered card, episode, decision page, concept note and AI session, and one about the app on the back-up page.
 
-**No human review before release.** The course ships, and learners' reports do the checking. With no server, a flag cannot reach you by itself, so the Flag button opens a pre-filled GitHub issue (or an email) holding the card's id and the learner's note. Fixes go out as a new version of the site, which the app picks up on its next opening.
+**No human review before release.** The course ships, and learners' reports do the checking. With no server, a report cannot reach you by itself, so “Report a problem” opens an email in the learner's own mail program, with the item's id, the kind of screen and the app's version in it; a question of a test goes by its opening words, since its id could name the answer. The learner writes what is wrong and sends it, or copies the address and the text; nothing about their answers or progress is in it, and they are told that their mail address is seen. The address is made for this alone and stands in one setting; until it is there, the app offers no reports. Fixes go out as a new version of the site, which the app picks up on its next opening.
 
 ## How AI works without a server
 
@@ -413,7 +413,7 @@ The whole course is built before daily use, with one short sample in between. Th
 | Back to the app: does each app print the result code in a copyable block, and does pasting it work on laptop and phone? | Laptop done: the code came back intact from both apps. Phone to do | The result code works on the laptop; the self-report fallback stays |
 | A free-plan session: voice and a sketch photo, in each app | To do: you, about 15 minutes | Where free-plan limits cut a session short |
 
-One caution on the two tests that ran: the same model family wrote the material, answered it and graded it, so agreement can hide a shared blind spot. With no human review, learners' flags are what catch it.
+One caution on the two tests that ran: the same model family wrote the material, answered it and graded it, so agreement can hide a shared blind spot. With no human review, learners' reports are what catch it.
 
 **Then:**
 
@@ -423,7 +423,7 @@ One caution on the two tests that ran: the same model family wrote the material,
 4. **Week-0 mock review** during the sample week, to set your baseline.
 5. **All the content,** in batches, each checked against its sources, with answer keys from three independent runs, the give-away check, and a reader who looks for answers told in other words.
 6. **Public release** on Cloudflare, on one domain.
-7. **Feedback:** flags arrive as GitHub issues or emails, and fixes ship as new versions.
+7. **Feedback:** learners' reports arrive as emails, and fixes ship as new versions.
 
 ## Risks and open questions
 
@@ -432,7 +432,7 @@ The biggest risk is an app that makes you good at cards but not at design review
 | Risk | What limits it |
 | --- | --- |
 | Memorising card answers instead of reasoning | The decision is scheduled, never the card; fresh scenarios; the weekly memorisation check |
-| Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check, and a reader who knows the answer; sources opened and checked; flags as GitHub issues or emails, and quick fixes |
+| Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check, and a reader who knows the answer; sources opened and checked; learners' reports by email, and quick fixes |
 | Teaching AI advice that is out of date | The lasting choice is taught, not the product; the date of the last check is shown; checked again after six months |
 | A course so long that people stop | The basics come first and are useful on their own; the day stays at 15–20 minutes |
 | Strong card scores, weak judgment | Ask cards, messy cases, AI sessions; held-out mocks and untrained decisions |
@@ -441,9 +441,9 @@ The biggest risk is an app that makes you good at cards but not at design review
 | Free-plan limits cutting sessions short | Sessions kept to about 15 minutes; either app can be used |
 | Progress lost: browser data cleared, or a week without a visit in Safari, which then [deletes it](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) | The app asks the browser to keep it; export reminders; the back-up page says what can happen |
 | The day stretching past 20 minutes | Time budgeted per card type; at most 3 slow cards a day |
-| Releasing to the public with no trial group | The 5-day sample with you; flags and quick fixes after release |
+| Releasing to the public with no trial group | The 5-day sample with you; reports and quick fixes after release |
 
 **Open questions**
 
 - [ ] Which domain name will it use?
-- [ ] Where do flags go: issues on a public GitHub repository, or an email address? A public repository also means the content and code are public.
+- [ ] Which email address do reports go to? By email is decided; the address is still to be made (README, "Reports from learners").

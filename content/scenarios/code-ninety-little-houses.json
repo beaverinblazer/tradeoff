@@ -1,0 +1,51 @@
+{
+  "id": "code-ninety-little-houses",
+  "card": "fork",
+  "decision": 95,
+  "domain": "documents",
+  "text": "A firm for shared documents has 90 services, each with its code apart. About 30 changes a month touch more than one, and each of these costs four hours more, to fit the parts together. In a trial everything lay in one place. Then each change waited 50 minutes, because all tests ran, and 1,500 changes are made a month. Tools that run only the tests that matter would put an end to that. Two people would have to look after them for good. Nobody has to be kept out of anything.",
+  "reasons": [
+    {
+      "id": "tools-cost-more",
+      "text": "To fit 30 changes together costs less than two people for the tools"
+    },
+    {
+      "id": "made-as-one",
+      "text": "A change that touches several services should be made and tested as one"
+    },
+    {
+      "id": "nobody-kept-out",
+      "text": "Nobody has to be kept out, so nothing speaks for walls"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Thirty changes at four hours are 120 hours a month. That is less than one person. The tools would need two, for good, and without them everybody waits 50 minutes, 1,500 times a month. So today the walls are the cheaper trouble. It is a matter of numbers and not of taste: the 120 hours can grow, and somebody should count them again next year. The four hours can also be made shorter, with a program that opens a change in all the places that need it.",
+    "cost": "Thirty times a month, parts that belong together are changed apart, and somebody has to watch the order.",
+    "whatFlips": "With a hundred such changes a month it would be 400 hours, and two people for the tools would be cheap.",
+    "reason": "tools-cost-more",
+    "decidedBy": [
+      "each of these costs four hours more",
+      "Two people would have to look after them for good"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "swe-book-version-control",
+        "for": "It isn’t the right answer for everybody, and it needs tools"
+      },
+      {
+        "source": "google-monolithic-codebase",
+        "for": "What one place gives, and that the tools matter"
+      },
+      {
+        "source": "swe-book-continuous-integration",
+        "for": "Tools that find out which tests a change can reach"
+      },
+      {
+        "source": "github-dependabot",
+        "for": "A program can open the change to a new version in each place that uses it"
+      }
+    ]
+  }
+}

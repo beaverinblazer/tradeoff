@@ -32,7 +32,7 @@
   ],
   "key": {
     "answer": "made-here-felt-there",
-    "why": "Only the first case has forty million messages, and only the second an old reader and a comma. In both, everything looks fine to the people who made the change, and somebody else pays days later. That is why asking for more care changes little. A check has to tell the one who writes, before the release, what it will do to those who read.",
+    "why": "Only the first case has forty million messages, and only the second an old reader and a comma. In both, everything looks fine to the people who made the change, and somebody else pays days later. So more care on the first side changes little: those who make the mistake have nothing in front of them that looks wrong.",
     "runs": ["made-here-felt-there", "made-here-felt-there", "made-here-felt-there"],
     "sources": [
       {

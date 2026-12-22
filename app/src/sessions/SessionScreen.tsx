@@ -4,8 +4,10 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { dayInWords } from '../progress/words.ts';
+import { ReportProblem } from '../report/ReportProblem.tsx';
 import { deckOf } from '../schedule/deck.ts';
 import { localDay } from '../schedule/days.ts';
+import { isFinalTestOver } from '../schedule/final-test.ts';
 import {
   type ChatApp,
   type SessionDone,
@@ -53,11 +55,13 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
   const { ready, history: saved } = useProgress(store);
   const deck = useMemo(() => deckOf(course), [course]);
   const session = course.sessions.find((one) => one.number === number);
-  if (!session) return <Elsewhere says="There is no such session." />;
+  const unknown = <Elsewhere says="There is no such session." />;
+  if (!session) return unknown;
+  const isClosing = deck.episodes.some(({ id, closing }) => closing && id === session.after);
   if (!ready) {
     return (
       <>
-        <h1>{session.title}</h1>
+        <h1>{isClosing ? 'AI session' : session.title}</h1>
         <p class="empty">One moment…</p>
       </>
     );
@@ -68,6 +72,8 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
   const done = sessionsOnce(history.sessions).filter((one) => one.session === number);
   const isWaiting = waitingSessions(deck, history).some((one) => one.number === number);
   if (done.length === 0 && !isWaiting) {
+    // Before the final test, not even a title tells what the closing unit is about.
+    if (isClosing && !isFinalTestOver(deck, saved, today)) return unknown;
     const after = course.episodes.find(({ id }) => id === session.after);
     return <Elsewhere says={`This session comes after the episode “${after?.title ?? ''}”.`} />;
   }
@@ -125,6 +131,9 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
     return true;
   };
 
+  const report = (
+    <ReportProblem about={{ kind: 'AI session', id: session.number, title: session.title }} />
+  );
   const about = `${name} · about ${minutesOf(session)} minutes`;
   if (last && !isAgain) {
     return (
@@ -149,6 +158,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
             Do it again
           </button>
         </p>
+        {report}
       </div>
     );
   }
@@ -225,6 +235,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
           </p>
         </section>
       )}
+      {report}
     </div>
   );
 }

@@ -1,0 +1,43 @@
+{
+  "id": "share-a-broken-vase",
+  "card": "fork",
+  "decision": 97,
+  "domain": "logistics",
+  "text": "When something breaks in a truck, the freight company sends the insurer a page with photos, the value and the customer’s address. It opens with a long random address, sent by email. The insurer’s forty clerks share one mailbox, and nobody there wants to say who has looked. They copy what they need into their own system. Of the last 5,000 such pages, 96 in 100 were opened within three days, and the others within twelve. One was opened again after fourteen months, from another country. The customer’s house had just been burgled.",
+  "reasons": [
+    {
+      "id": "twelve-days",
+      "text": "It is needed for twelve days, and private for much longer"
+    },
+    {
+      "id": "nobody-can-guess",
+      "text": "Nobody can guess the address, so only the insurer has it"
+    },
+    {
+      "id": "who-was-it",
+      "text": "After a burglary, somebody has to be able to say who looked"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "After twelve days nobody at the insurer needs the page any more, and it still says what is in the house. An address in a shared mailbox lives as long as the mailbox. Whether anybody could guess it doesn’t matter: it was found, or passed on. So it should be dead after, say, three weeks, by itself, for nobody will think of switching off 5,000. To ask each clerk who they are would tell us more. But forty people with one mailbox would pass that on too.",
+    "cost": "Now and then the insurer opens one too late and has to ask again. And for three weeks, whoever has the address gets in.",
+    "whatFlips": "If the insurer had to prove who had looked at a page, each clerk would need a way in of their own.",
+    "reason": "twelve-days",
+    "decidedBy": [
+      "the others within twelve",
+      "opened again after fourteen months, from another country"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "w3c-capability-urls",
+        "for": "Such addresses should end, since they stay in browser histories and are easily passed on"
+      },
+      {
+        "source": "aws-presigned-urls",
+        "for": "It works as often as one likes until its time is over"
+      }
+    ]
+  }
+}

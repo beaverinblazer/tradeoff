@@ -301,19 +301,19 @@ Every morning an owner in Porto tells the helper for restaurants the same things
 
 ### 19.1 Groceries in fifteen minutes
 
-The first team wants to bring milk and bread from forty small stores of our own, within fifteen minutes. The app shows “12 left”, the order takes one off, and a courier leaves. The design reads the stock from a copy that is some seconds behind.
+The first team wants to bring milk and bread from forty small stores of our own, within fifteen minutes. The app shows “12 left”, whoever orders gets a yes at once, the stock goes down by one, and a courier leaves. The yes comes from a copy of the stock that is some seconds behind.
 
 - **Ladder:** none. It mixes 18, 21, 37, 49 and 58.
-- **Exercise (flaw):** Tap the arrow that will cost us the most apologies on a Saturday. *Answer:* the arrow from the copy to the confirmation of the order.
+- **Exercise (flaw):** Tap the arrow that will cost us the most apologies on a Saturday. *Answer:* the arrow on which the order asks the copy. Accepted too: the one that takes one off the stock without asking if one is left.
 - **Diagram:** the team's drawing: the app, the stock, its copy, the store and the courier.
 - **Notes:** none
 
 ### 19.2 Lunch for forty companies
 
-The second team sells lunch to companies. Each company pays one bill a month, and forty companies have signed. The design has a database for each company, a queue for the orders and a stream for the bill. The companies all order between ten and eleven in the morning.
+The second team sells lunch to companies. Each company pays one bill a month, and forty companies have signed. The design has a database for each company, a queue for the orders and a stream for the bill, “for the load”: all of them order between ten and eleven in the morning.
 
 - **Ladder:** none. It mixes 1, 13, 31, 60 and 62.
-- **Exercise (estimate):** Forty companies with 250 people each, and three out of five people order: how many orders a second is that, in this hour? *Answer:* about 1.7 (1.5 to 2). At lunch we take 475.
+- **Exercise (estimate):** Forty companies with 250 people each, and three out of five people order: how many orders a second is that, in this hour? *Answer:* about 1.7 (1.5 to 2). At lunch we take 475, so load is no reason for any of the three.
 - **Diagram:** the team's drawing: the companies, their databases, the queue, the stream and the bill.
 - **Notes:** none
 
@@ -328,9 +328,9 @@ The third team has built an assistant that orders for you when you say “the us
 
 ### AI sessions of unit 19
 
-- After 19.1, **your design**: draw your own version of the groceries, for forty stores and one busy Saturday. Decisions 21, 37 and 49.
-- After 19.3, **boss fight**: *The usual, please*, the whole design. Hidden flaws: a repeated call orders twice (23), past orders are used for something people were never told (65), and the only limit on spending is a sentence in the prompt (75).
-- Then **mock review 3**, see the [README](README.md#ai-sessions), and after it the final test.
+- After 19.1, **your design**: *Milk on Saturday*, your own version of the groceries, for forty stores and one busy Saturday. Decisions 21, 37 and 49.
+- After 19.3, **boss fight**: *The usual, before the trial*, the whole design. Hidden flaws: a repeated call orders twice (23), past orders are used for something people were never told (65), and the only limit on spending is a sentence in the prompt (75).
+- Then **mock review 3**, *Seven hundred greenhouses*, see the [README](README.md#ai-sessions), and after it the final test.
 
 ## Unit 20: Closing unit
 
@@ -341,7 +341,7 @@ These five episodes teach the controls. Nothing before this unit may show them, 
 
 ### 20.1 A table for next June
 
-Someone books a table in Lisbon for 19:00 on a day next June. We store the moment, worked out with today's rules for the clocks in Portugal. In spring there is talk of changing these rules.
+Someone books a table in Lisbon for 19:00 on a Saturday next June, for a grandmother who will be ninety. We store the moment, worked out with today's rules for the clocks in Portugal. In Lisbon there is talk of leaving the clocks alone from next spring on.
 
 - **Ladder:** 93, steps 1–4
 - **Exercise (fork):** What do we store for this table: 19:00 with the name of the place's time zone, the exact moment, or 19:00 alone? *Answer:* 19:00 with the name of the time zone. *Reason:* the guests come by the clock on the wall there, whatever the rules are by then.
@@ -350,10 +350,10 @@ Someone books a table in Lisbon for 19:00 on a day next June. We store the momen
 
 ### 20.2 One rule, four services
 
-A new rule for prices means a change in four of our six pricing services, every time. Each one's code is kept apart from the others, and the four changes have to fit together. Last month the third was forgotten.
+A new rule for prices means a change in four of our six pricing services, every time. Each one's code is kept apart from the others, and the four changes have to fit together. Last month the third was forgotten, and for two days receipts were eleven cents too high.
 
 - **Ladder:** 95, steps 1–3
-- **Exercise (fork):** What do we change about where the code lives: nothing, one shared library with a version for each, or one place for all six? *Answer:* one place for all six. *Reason:* one change so often touches several of them, and then it can be made and checked as one.
+- **Exercise (fork):** What do we change about where the code lives: nothing but a list of the four, one shared library with a version for each, or one place for all six? *Answer:* one place for all six. *Reason:* one change so often touches several of them, and then it can be made and checked as one.
 - **Diagram:** the six services, each with its own store of code.
 - **Notes:** none
 
@@ -362,29 +362,30 @@ A new rule for prices means a change in four of our six pricing services, every 
 A restaurant wanted to remove one pudding and removed all its desserts. It is the fourth one this week that calls us, and each time somebody types the dishes in again.
 
 - **Ladder:** 96, steps 1–4
-- **Exercise (fork):** What should the button do: ask “Are you sure?” twice, hide the dishes for thirty days and then erase them, or move them into an archive that nobody opens? *Answer:* hide them for thirty days. *Reason:* people do this by mistake, and they notice soon. Experts split: some say that nearly nothing is ever brought back.
+- **Exercise (fork):** What should the button do: ask a second time, hide the dishes for thirty days and then erase them, or move them into a separate place where support can look them up? *Answer:* hide them for thirty days. *Reason:* people do this by mistake, and they notice soon. Experts split: some say that nearly nothing is ever brought back.
 - **Diagram:** the restaurant, the button and the menu.
 - **Notes:** none
 
 ### 20.4 Where is my courier?
 
-A customer wants to send the courier's live position to a friend who will open the door. The friend has no account with us. The map shows the way to a home, and it matters for the next half hour.
+A customer wants to show the courier's live position to a sister who will open the door. The sister has no account with us. The map shows the way to a home, and it matters for the next half hour.
 
 - **Ladder:** 97, steps 1–4
-- **Exercise (fork):** What does the friend get: a link that nobody can guess, a page that first asks who they are, or a link that stops working tonight? *Answer:* a link that stops working tonight. *Reason:* it shows the way to a home, but only for now.
-- **Diagram:** the customer, the friend and the map.
+- **Exercise (fork):** What does the sister get: a link that nobody can guess, a page that asks for a code from an email, or a link that is dead once the food is there? *Answer:* a link that ends when the food is there. *Reason:* it shows the way to a home, but only for now.
+- **Diagram:** the customer, the sister and the map.
 - **Notes:** none
 
 ### 20.5 Green on Friday, red on Monday
 
-On Friday every test of the order service passed. On Monday nobody could pay. Our tests don't talk to the payment provider: a small program of ours answers in its place.
+On Friday every test of the order service passed. On Monday nobody could pay: the provider wants one more field since the weekend. Our tests don't talk to it. A small program of ours answers in its place.
 
 - **Ladder:** 98, steps 1–4
 - **Exercise (flaw):** Tap the part that told us on Friday that all was well. *Answer:* our program that answers in the provider's place.
+- **The end:** its answer closes the story as it began: somebody new puts a drawing with three boxes on the table, “Can we go live with this?”, and now everybody looks at you.
 - **Diagram:** the tests, the order service, the program that stands in and the real provider.
 - **Notes:** none
 
 ### AI sessions of unit 20
 
-- After 20.3, **teach-back**: explain in two minutes what should happen when somebody presses “Delete”. Decision 96.
+- After 20.3, **teach-back**: *What “Delete” means*. Explain in two minutes what should happen when somebody presses “Delete”. Decision 96.
 - After 20.5, **boss fight**: *Table for eight*, group bookings in twelve cities. Hidden flaws: every time is stored as an exact moment (93), whoever has the link to a booking can change it for ever (97), and all tests use an answer from the provider that somebody wrote down two years ago (98).

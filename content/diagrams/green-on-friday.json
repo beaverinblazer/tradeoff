@@ -1,0 +1,86 @@
+{
+  "id": "green-on-friday",
+  "title": "Green on Friday, red on Monday",
+  "boxes": [
+    {
+      "id": "tests",
+      "label": "1,340 tests on Friday",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "service-friday",
+      "label": "Order service, new",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "player",
+      "label": "Program that plays the provider",
+      "kind": "service",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "customers",
+      "label": "Customers on Monday",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "service-monday",
+      "label": "The same service, live",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "provider",
+      "label": "Payment provider",
+      "kind": "external",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "tests-order",
+      "start": "tests",
+      "end": "service-friday",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "friday-pays",
+      "start": "service-friday",
+      "end": "player",
+      "label": "pay",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "customers-order",
+      "start": "customers",
+      "end": "service-monday",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "monday-pays",
+      "start": "service-monday",
+      "end": "provider",
+      "label": "pay",
+      "kind": "waits",
+      "from": 1
+    }
+  ]
+}

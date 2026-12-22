@@ -1,0 +1,40 @@
+{
+  "id": "test-wake-door-locks",
+  "card": "fork",
+  "decision": 38,
+  "domain": "stays",
+  "text": "14,000 holiday homes have a lock that opens with a code. The locks use a certificate, and once a year somebody has to renew it, which takes twenty minutes. At ten past two in the night, a program finds out that it ends in nine days. After that, no code opens any door. The office is open every day from eight on. Two years ago, the same news stood in a list that nobody read, and one Saturday 300 guests stood in front of their doors. “This time the phone has to ring,” says somebody.",
+  "reasons": [
+    {
+      "id": "nine-days",
+      "text": "There are nine days, and it takes twenty minutes on any of them"
+    },
+    {
+      "id": "list-unread",
+      "text": "It will surely go wrong, and last time a list was not enough to stop it"
+    },
+    {
+      "id": "guests-notice",
+      "text": "The phone should ring when guests can’t open their doors, and for nothing else"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "It is certain, and it is bad. But it isn’t soon: on nine mornings somebody will be there who has twenty minutes. Whoever is woken at ten past two does the same thing as at ten past eight, only worse. What went wrong two years ago was not the hour. It was a list without a name on it. So the note needs somebody it belongs to and a day by which it is done. If it is still open two days before the end, then the phone may ring.",
+    "cost": "A note can be forgotten, so something must look whether it has been done.",
+    "whatFlips": "If the program noticed it only at midnight, and the certificate ended at seven in the morning, somebody would have to get up.",
+    "reason": "nine-days",
+    "decidedBy": ["it ends in nine days", "The office is open every day from eight on"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Wake people only for what is urgent and needs them now"
+      },
+      {
+        "source": "sre-alerting-on-slos",
+        "for": "What should wake somebody, and what is a ticket for the day"
+      }
+    ]
+  }
+}

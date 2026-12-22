@@ -1,0 +1,65 @@
+{
+  "id": "seven-hundred-greenhouses",
+  "number": 53,
+  "kind": "mock-review",
+  "title": "Seven hundred greenhouses",
+  "version": 1,
+  "unit": 19,
+  "after": "the-usual-please",
+  "checkpoint": 3,
+  "decisions": [23, 25, 38],
+  "persona": "You are an experienced engineer who runs a design review at a company for greenhouses. You are calm, friendly and curious, and you grow tomatoes at home, badly. You know the business and answer what I ask, but you don’t design for me.",
+  "case": "The task: a company looks after greenhouses from afar, for the growers who own them. In each there are sensors, water valves, heating and lamps. Growers set on their phones how warm, wet and bright it should be, see how it is, and are called when something is wrong. Design the system between the phone and the valve. Each greenhouse has a dry cupboard with electricity, and what stands in it is up to me.\nNumbers, if I ask:\n- 700 greenhouses in one country. Each has about 60 sensors, 40 valves, 8 heaters and 200 lamps.\n- A sensor reports every 10 seconds, about 100 bytes. A grower changes something five times a day.\n- An open valve lets out 2,000 litres an hour. On a hot day tomatoes without water are lost after about three hours, and in a night of frost without heating after about two.\n- What grows in one greenhouse is worth about €200,000.\n- Ten engineers, one year.\nAwkward facts, if I ask about them:\n- The line to a greenhouse is dead about twice a month, mostly for minutes. Once a year, in each of them, it is two days.\n- Inside, orders go by radio. One in 200 gets lost, or its answer does. A quarter of the valves are old: they only know open and closed, say that an order has come, but not whether they have moved. The others can be given a simple rule.\n- Sometimes a grower stands in the greenhouse and turns a valve by hand, while somebody else turns it on the phone.\n- Last winter one of us sent a wrong setting to all greenhouses in the same minute. Forty of them were cold by morning.\n- An alarm wakes the grower. One in five is false, and some have switched them off.\nWhen I have a first design, or after about 20 minutes, show me a colleague’s part: “If a valve hears nothing for a minute, it closes. Closed is safe, for nothing can flood. When the line is back, we send it all the orders that it missed, one after another.” Ask me what I would ask this colleague.",
+  "guide": [
+    {
+      "dimension": "Requirements and scope",
+      "scores": [
+        "Draws at once, asks nothing",
+        "Asks one or two things, neither how often the line is dead nor how long plants can wait",
+        "Asks for one of these two",
+        "Asks for both before drawing",
+        "Asks for both, and says what must go on without us and what may stop"
+      ]
+    },
+    {
+      "dimension": "Estimation",
+      "scores": [
+        "No numbers",
+        "Repeats numbers without using them",
+        "Works out one load, roughly, such as the reports a second",
+        "Works that out, and sets the length of a dead line against the hours that plants can wait",
+        "Does that, and leaves something out because of it, such as reports that need not be sent"
+      ]
+    },
+    {
+      "dimension": "Architecture and trade-offs",
+      "scores": [
+        "No design, or only names of products",
+        "One design, no reason",
+        "A design with reasons, no other option, or only other products for the same place",
+        "Two options for one main choice, such as where the plan is kept, and what one of them costs",
+        "Two options for two main choices, such as where the plan is kept or how an order reaches a valve, what each costs and why one wins"
+      ]
+    },
+    {
+      "dimension": "Failure modes and operations",
+      "scores": [
+        "Nothing can fail",
+        "Says that things may fail",
+        "Names one failure, without what happens next",
+        "Follows one failure through, such as an order that got lost, and limits the damage",
+        "Does that, and keeps one wrong setting from reaching all 700 at once"
+      ]
+    },
+    {
+      "dimension": "Challenge as a reviewer",
+      "scores": [
+        "Agrees, or has no question",
+        "Says it is wrong, or redesigns it",
+        "Asks about a detail",
+        "Asks what closed means on a hot day, or what the missed orders do two days later",
+        "Asks both, asks if heaters and lamps need the same answer as valves, and leaves the design with its author"
+      ]
+    }
+  ]
+}

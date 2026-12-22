@@ -1,0 +1,40 @@
+{
+  "id": "test-time-last-episode",
+  "card": "fork",
+  "decision": 93,
+  "domain": "video",
+  "text": "The last episode of a series comes out next March, in fourteen countries. In each country, posters give the hour by the clock there. In one of them, parliament is about to vote on the clocks. When the season began, another country had just changed its own. There, people saw the first episode an hour before everybody else, and by lunchtime the whole world knew who had died. “People sit down when the clock in their kitchen says so,” says somebody who makes the posters.",
+  "reasons": [
+    {
+      "id": "same-instant",
+      "text": "It has to begin at the same instant for all fourteen, whatever the posters say"
+    },
+    {
+      "id": "clock-in-the-kitchen",
+      "text": "People sit down when the clock in their own country says so"
+    },
+    {
+      "id": "hour-on-a-poster",
+      "text": "An hour on a poster means the same to everybody who reads it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Nobody may see it before the others, so there is only one start. Keep that one, and let each country’s poster be worked out from it. If a parliament changes the clocks, its poster has to change, and not the start. Last time it was the other way round.",
+    "cost": "Each poster and each page must turn it into the hour of its own country, and must do so again if a country changes its rules.",
+    "whatFlips": "If each country could begin at eight in the evening by its own clock, the hour and the country would count.",
+    "reason": "same-instant",
+    "decidedBy": ["an hour before everybody else", "the whole world knew who had died"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "w3c-time-zones",
+        "for": "Some events are one instant for everybody, others follow the clock of a place"
+      },
+      {
+        "source": "rfc-5545",
+        "for": "One form for an instant that is the same everywhere"
+      }
+    ]
+  }
+}

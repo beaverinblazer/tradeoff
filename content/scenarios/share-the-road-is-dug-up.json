@@ -1,0 +1,41 @@
+{
+  "id": "share-the-road-is-dug-up",
+  "card": "price",
+  "decision": 97,
+  "domain": "public",
+  "text": "A town writes to people when their road is to be dug up. Since January, one has to type in a code that comes by email before the page opens. The town now knows for each house who has read it and when, and the quarrels about that have stopped. In March the diggers come. Eleven cars stand in the road, and a removal van. “Nobody told us anything,” says the street.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "many-give-up",
+      "text": "That people read it at all, for one more step loses many"
+    },
+    {
+      "id": "who-read-it",
+      "text": "That the town can say who has read it"
+    },
+    {
+      "id": "address-goes-astray",
+      "text": "That a stranger with the address can’t read it"
+    },
+    {
+      "id": "old-page",
+      "text": "That a page from last year no longer opens"
+    }
+  ],
+  "key": {
+    "answer": "many-give-up",
+    "why": "The code answers a question that the town asks: who has read it? The street had another one: what is going on? For somebody who stands in the kitchen with a phone, a code by email is a reason to do it later, and later is never. The digging of a road is no secret, so a simple address in the letter would have told more people. If the town has to prove something to a few, it can ask those few.",
+    "runs": ["many-give-up", "many-give-up", "many-give-up"],
+    "sources": [
+      {
+        "source": "w3c-capability-urls",
+        "for": "Such addresses spare people the trouble of an account"
+      },
+      {
+        "source": "azure-shared-access",
+        "for": "What one gives up without a proof: to know who looked"
+      }
+    ]
+  }
+}

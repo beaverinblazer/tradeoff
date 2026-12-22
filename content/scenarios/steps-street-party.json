@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 73,
   "domain": "public",
-  "text": "Whoever wants to close a street for a party writes to the city, in their own words. The letters are about birthdays, brass bands and the neighbour’s dog. For each one the office finds the street, looks for roadworks on that day, goes through six rules and answers. There are 2,000 letters each spring. In a test, a model got the letter, the six rules and the list of roadworks all at once. It was right 97 times in 100.",
+  "text": "Whoever wants to close a street for a party fills in a form: the street, the day, and some lines about what is planned. The city holds it against six rules, for example that a fire engine must get through. There are 2,000 forms each spring. In a test with last year’s forms, a model got the form, the rules and all that is known about the street on that day. It had to say for each rule if it was kept. In 1,940 forms all six answers were right. When it was given only two of the rules, whichever they were, it went wrong on about four forms.",
   "reasons": [
     {
       "id": "looked-up",
-      "text": "The way is known, and code looks up streets and days without mistakes"
+      "text": "The rules are always the same six, and the model does better with fewer at once"
     },
     {
       "id": "good-enough",
@@ -15,19 +15,16 @@
     },
     {
       "id": "own-words",
-      "text": "People write in their own words, so only something that decides freely can cope"
+      "text": "Every party is a little different, so only something that decides freely can cope"
     }
   ],
   "key": {
     "answer": "B",
-    "why": "3 in 100 sounds like little, and it is sixty wrong answers each spring: a party in the middle of the roadworks, or no party without a reason. They needn’t happen. Which street, which day, which roadworks and which rule can be looked up one after the other, and code makes no mistakes there. A model still reads the letter and writes the answer. Three steps are not much to build for that.",
-    "cost": "If the city adds a seventh rule or a new kind of party, the code must be changed.",
+    "why": "3 in 100 sounds like little, and it is sixty wrong answers each spring, perhaps with a party where no fire engine gets through. One question for everything has had its chance: all the facts lay before it, and each rule had to be answered. But with fewer rules it does better. The six are the same for each form, so code can ask about them two at a time, and a model reads what is planned. Three rounds with about four mistakes each leave a dozen wrong answers instead of sixty. Something that chooses its own way has nothing to choose here, and it might leave a rule out.",
+    "cost": "Three questions for each form in place of one. And if the city adds a seventh rule, the code must be changed.",
     "whatFlips": "If a wrong answer could be put right in a minute, and harmed nobody until then, one question to a model would do.",
     "reason": "looked-up",
-    "decidedBy": [
-      "finds the street, looks for roadworks on that day, goes through six rules and answers",
-      "It was right 97 times in 100"
-    ],
+    "decidedBy": ["In 1,940 forms all six answers were right", "it went wrong on about four forms"],
     "runs": ["B", "B", "B"],
     "sources": [
       {

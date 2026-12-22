@@ -1,0 +1,41 @@
+{
+  "id": "tests-table-tennis-on-thursday",
+  "card": "price",
+  "decision": 98,
+  "domain": "energy",
+  "text": "A program plans when batteries are charged, and for that it asks a weather service. Since May the tests ask the weather service too, and no longer a list that somebody wrote once. No new version has had a surprise since then. On Thursday at two, eleven programmers are playing table tennis. Nobody can bring out anything today, though nobody has made a mistake.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "others-day-off",
+      "text": "That the tests can run when the other side is down"
+    },
+    {
+      "id": "surprise-later",
+      "text": "That a surprise shows before the release and not after it"
+    },
+    {
+      "id": "never-old",
+      "text": "That the answers in the tests are never out of date"
+    },
+    {
+      "id": "both-agree",
+      "text": "That both sides have written down what an answer contains"
+    }
+  ],
+  "key": {
+    "answer": "others-day-off",
+    "why": "The weather service has a bad day, and so all tests are red. It is the same thread as in May, seen from the other end: the tests now notice whatever happens there, the good and the bad. With the old list they would have been green on Thursday, and also on a day when the service had changed its answers. A way between: the many tests use the list, and a few ask the weather service, but don’t hold up a release.",
+    "runs": ["others-day-off", "others-day-off", "others-day-off"],
+    "sources": [
+      {
+        "source": "swe-book-test-doubles",
+        "for": "If what is really used is slow or down, the tests are too"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "The larger the test, the more there is that can fail without a mistake of one’s own"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "milk-on-saturday",
+  "number": 39,
+  "kind": "your-design",
+  "title": "Milk on Saturday",
+  "version": 1,
+  "unit": 19,
+  "after": "groceries-in-fifteen-minutes",
+  "decisions": [21, 37, 49],
+  "persona": "You are an experienced engineer who reviews a colleague’s sketch. You worked in a corner shop as a student and know what a shelf looks like on a Saturday at noon. You are friendly and exact, and you like to ask: “And who gets the last one?” You never design it for me.",
+  "case": "Milk and bread at the door within fifteen minutes: sketch your own version, from “12 left” on the screen to the bag at the door, for one busy Saturday. One page: boxes, arrows, a few words. Take about ten minutes.\nWhat we know:\n- Forty small stores of our own, each with about 1,800 things on its shelves. Only our packers go in, no customers. Each address belongs to one store.\n- On a Saturday a store gets 1,500 orders, a third of them between 10:00 and 12:00. An order has eight things in it, on average.\n- To pack takes three minutes, to ride eight. We promise fifteen.\n- In each store about forty things are sold out on a Saturday before the van comes at 14:00.\n- People fill a basket for about four minutes. Half of all baskets are never ordered.\n- If something is missing from the bag, we pay it back and add €5. One in four of these customers doesn’t come back.\n- Of 100 things that are ordered, one isn’t on the shelf although the computer says so: broken, lost or eaten.\n- A server carries 10 orders a second and costs 50 cents an hour. A new one works after two minutes.\nShow when we promise that a thing is there and what checks it, who gets the last one, and how many servers run when. Write down one number that you worked out, and one thing that you decided against.",
+  "guide": [
+    {
+      "dimension": "When we promise",
+      "scores": [
+        "Doesn’t say when something is promised",
+        "Promises with “12 left”, or never",
+        "Says at which moment the yes is given",
+        "Says that, and why not earlier, in the basket, or why not later, at the shelf",
+        "Does that, and says what happens to the few promises that the shelf breaks"
+      ]
+    },
+    {
+      "dimension": "Who gets the last one",
+      "scores": [
+        "Two people can both get it, and it isn’t noticed",
+        "Says that it must not happen, but not how",
+        "Names a check, but somebody else can come in between",
+        "Looks and takes at the stock itself, in one step or behind a lock",
+        "Does that, and follows an order of eight things of which one has just gone"
+      ]
+    },
+    {
+      "dimension": "Enough servers for Saturday",
+      "scores": [
+        "No number, or “it grows by itself”",
+        "A number without a sum",
+        "Works out the orders of one store, or of the whole day",
+        "Works out the orders a second of all forty stores in the two busy hours, and what they need",
+        "Does that, sees how small it is, and leaves out what it doesn’t need"
+      ]
+    },
+    {
+      "dimension": "Answering the review",
+      "scores": [
+        "Gives in, or repeats the sketch",
+        "Answers another question",
+        "Answers with an opinion",
+        "Answers with a fact or a number from the case",
+        "Does that, and says what would change the choice"
+      ]
+    }
+  ]
+}

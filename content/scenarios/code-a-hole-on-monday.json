@@ -1,0 +1,55 @@
+{
+  "id": "code-a-hole-on-monday",
+  "card": "fork",
+  "decision": 95,
+  "domain": "payments",
+  "text": "Forty people build nine services for payments. All nine use the same shared code that checks amounts, and it gets better nearly every week. A program offers each new version to all nine at once, and each team takes it when it suits. Today five versions are in use. Last year a new one broke two of the services, and since then people have been careful. On a Monday, a hole in the shared code was found and closed. The last of the nine services had the closed version after five weeks. Anybody in the house may see everything.",
+  "reasons": [
+    {
+      "id": "one-version",
+      "text": "All nine should have the same shared code on the day when it changes"
+    },
+    {
+      "id": "when-it-suits",
+      "text": "Each team should choose the day on which something new can break its service"
+    },
+    {
+      "id": "nine-teams",
+      "text": "Nine services that go live apart need nine places"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "What nobody can say today is which service has which hole. If all the code lies together, there is one version of the shared part. Whoever closes the hole sees at once which of the nine that breaks, and puts it right in the same change. The program that offers it can’t make anybody take it. To choose the day is pleasant, and that is just how five weeks came about. The two that broke last year would have been red before the change went in. And the nine can still go live apart, on nine different days.",
+    "cost": "A change to the shared code has to fit all nine at once, and the tests must be quick enough for that.",
+    "whatFlips": "If the shared code changed once a year, it wouldn’t be worth the move.",
+    "reason": "one-version",
+    "decidedBy": [
+      "Today five versions are in use",
+      "The last of the nine services had the closed version after five weeks"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "swe-book-version-control",
+        "for": "Nobody should have to choose which version of a part to depend on"
+      },
+      {
+        "source": "google-monolithic-codebase",
+        "for": "Dependencies kept in one place"
+      },
+      {
+        "source": "swe-book-continuous-integration",
+        "for": "How the tests that a change can reach are found"
+      },
+      {
+        "source": "github-dependabot",
+        "for": "A program can open the change to a new version in each place that uses it"
+      },
+      {
+        "source": "azure-microservices-ci-cd",
+        "for": "Services in one repository can still be built and brought out one by one"
+      }
+    ]
+  }
+}

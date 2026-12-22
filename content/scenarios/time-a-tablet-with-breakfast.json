@@ -1,0 +1,30 @@
+{
+  "id": "time-a-tablet-with-breakfast",
+  "card": "messy",
+  "decision": 93,
+  "domain": "clinics",
+  "text": "A clinic gives its patients an app that says when to take their tablets, up to a year ahead. “Eight o’clock, with breakfast,” writes the doctor. If one is taken some hours early or late, it does no harm. But whoever takes it on an empty stomach feels ill. In summer a patient flew to Canada, and the phone rang at two in the morning, every night for three weeks. A nurse wants to see at noon who has taken the morning’s tablet, and most patients never travel.",
+  "constraints": [
+    "Eight o’clock, with breakfast",
+    "If one is taken some hours early or late, it does no harm",
+    "the phone rang at two in the morning",
+    "whoever takes it on an empty stomach feels ill"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The tablet belongs to breakfast, and breakfast travels with the patient. So the plan should say eight o’clock and nothing more, and the phone rings when its own clock says eight, in Graz or in Canada. With one fixed moment, or with the clock at home, it rings at two at night, as it did in summer. That the gap between two tablets gets some hours longer on the day of the flight does no harm, says the doctor. The nurse sees when it was really taken, for that lies in the past and has a moment of its own.",
+    "cost": "A server can’t tell when the phone will ring, and can’t put the plan in order with other moments.",
+    "whatFlips": "If the medicine had to be taken every twelve hours exactly, the moments would count, and breakfast wouldn’t.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "w3c-time-zones",
+        "for": "Some times should float: the clock where the person is counts"
+      },
+      {
+        "source": "rfc-5545",
+        "for": "A form that means the same hour, whoever looks and wherever"
+      }
+    ]
+  }
+}

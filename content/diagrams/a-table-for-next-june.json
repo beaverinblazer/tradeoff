@@ -1,0 +1,86 @@
+{
+  "id": "a-table-for-next-june",
+  "title": "A table for next June",
+  "boxes": [
+    {
+      "id": "guest",
+      "label": "Guest",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "app",
+      "label": "Booking service",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "booking",
+      "label": "Booking",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "reminder",
+      "label": "Reminders",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "screen",
+      "label": "Screen by the clock in Lisbon",
+      "kind": "client",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "guest-books",
+      "start": "guest",
+      "end": "app",
+      "label": "19:00",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "saves",
+      "start": "app",
+      "end": "booking",
+      "label": "what?",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "when",
+      "start": "reminder",
+      "end": "booking",
+      "label": "when?",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "remind",
+      "start": "reminder",
+      "end": "guest",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "screen-reads",
+      "start": "screen",
+      "end": "booking",
+      "kind": "waits",
+      "from": 1
+    }
+  ]
+}

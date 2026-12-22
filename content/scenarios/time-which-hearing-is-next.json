@@ -1,0 +1,41 @@
+{
+  "id": "time-which-hearing-is-next",
+  "card": "price",
+  "decision": 93,
+  "domain": "public",
+  "text": "All courts of a country keep their hearings in one system: the hour, and the town whose clock counts. Judges and witnesses have been on time ever since. The islands are one hour behind the mainland. On Monday a television crew wants to film the first hearing of the day, wherever it is. The list says: 09:00 on the islands, then 09:30 in the capital. The crew takes the plane to the islands.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "simple-order",
+      "text": "That a list can simply be sorted by the hour"
+    },
+    {
+      "id": "on-time",
+      "text": "That witnesses come at the right hour"
+    },
+    {
+      "id": "rules-change",
+      "text": "That a hearing still fits if the clocks get new rules"
+    },
+    {
+      "id": "readable",
+      "text": "That a person can read the hour without a calculation"
+    }
+  ],
+  "key": {
+    "answer": "simple-order",
+    "why": "Nine o’clock on the islands is ten o’clock in the capital, so the hearing at 09:30 comes first. The hours in the list are right, each for its own town, but they don’t stand on one line. Whoever wants to know what comes first must work out the moment of each and compare those. If the system had kept moments, sorting would be easy. But then every new rule for the clocks would send witnesses to closed doors.",
+    "runs": ["simple-order", "simple-order", "simple-order"],
+    "sources": [
+      {
+        "source": "rfc-5545",
+        "for": "Clock time with a zone, and moments on one line"
+      },
+      {
+        "source": "w3c-time-zones",
+        "for": "To compare events in different zones, their moments must be worked out"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "code-only-four-may-look",
+  "card": "shift",
+  "decision": 95,
+  "domain": "logistics",
+  "option": "A",
+  "text": "A freight company keeps the code of its thirty services in one place. All sixty programmers can read everything. Changes often touch several services, and the tests take six minutes.",
+  "newFact": "The customs office now lets the company clear goods by itself, with one of the services. Only four people, whom it has checked, may see the code of that one.",
+  "key": {
+    "answer": "less",
+    "why": "Within one place it is hard to hide a part from 56 people. So that one service gets a place of its own, and what it shares with the others has to be published for it. For the other 29 nothing has changed: their changes still touch several of them, and nobody has to be kept out. One place is right for them as before.",
+    "runs": ["much-less", "less", "much-less"],
+    "sources": [
+      {
+        "source": "google-monolithic-codebase",
+        "for": "Control over who may see what is a strength of separate places"
+      },
+      {
+        "source": "swe-book-version-control",
+        "for": "Mixed forms are possible, and a secret part can be kept apart"
+      }
+    ]
+  }
+}

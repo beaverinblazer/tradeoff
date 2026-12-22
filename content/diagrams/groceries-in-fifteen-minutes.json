@@ -1,0 +1,126 @@
+{
+  "id": "groceries-in-fifteen-minutes",
+  "title": "Groceries in fifteen minutes",
+  "boxes": [
+    {
+      "id": "app",
+      "label": "Grocery app",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "page",
+      "label": "Shop page",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "copy",
+      "label": "Copy of the stock",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "orders",
+      "label": "Order service",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "stock",
+      "label": "Stock",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "courier",
+      "label": "Courier",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "store",
+      "label": "Small store",
+      "kind": "client",
+      "column": 1,
+      "row": 2,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "app-opens-page",
+      "start": "app",
+      "end": "page",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "app-orders",
+      "start": "app",
+      "end": "orders",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "page-reads-copy",
+      "start": "page",
+      "end": "copy",
+      "label": "12 left",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "order-asks-copy",
+      "start": "orders",
+      "end": "copy",
+      "label": "any left?",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "one-less",
+      "start": "orders",
+      "end": "stock",
+      "label": "one less",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "copy-follows",
+      "start": "stock",
+      "end": "copy",
+      "label": "seconds later",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "pack-it",
+      "start": "orders",
+      "end": "store",
+      "label": "pack it",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "ride",
+      "start": "orders",
+      "end": "courier",
+      "label": "ride",
+      "kind": "does-not-wait",
+      "from": 1
+    }
+  ]
+}

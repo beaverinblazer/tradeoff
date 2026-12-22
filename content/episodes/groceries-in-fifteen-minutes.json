@@ -1,0 +1,26 @@
+{
+  "id": "groceries-in-fifteen-minutes",
+  "unit": 19,
+  "place": 1,
+  "title": "Groceries in fifteen minutes",
+  "story": "Three teams have something new, and you lead all three reviews. The first one wants to bring milk and bread to people’s doors within fifteen minutes, from forty small stores of our own. Its drawing hangs on the wall, and it has been coloured in.\n\nThe app shows “12 left”. Whoever presses “Order” gets a yes at once. The stock goes down by one, somebody in the store packs the bag, and a courier leaves. “We do 3.8 million meals a day,” says the team. “We’ll manage a banana.”\n\n“A kitchen can cook one more soup,” says Marek. “I have never seen anybody cook one more banana.” Liis is looking at the arrows, one by one.",
+  "diagram": {
+    "id": "groceries-in-fifteen-minutes",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the arrow that will cost us the most apologies on a Saturday.",
+    "key": {
+      "answer": "order-asks-copy",
+      "why": "“12 left” on the page may be some seconds old, for nobody has promised anything yet. The yes is a promise. On Saturday two people press “Order” for the last milk within the same few seconds. The copy tells both of them that there is one, and both get a yes. Then a courier rides through the rain with a bag and no milk in it. The yes has to come from the stock itself, in one step: one less, if there is one left. Forty stores will hardly tire it. A few apologies remain, for the milk that fell on the floor. No database knows about that one.",
+      "accepted": [
+        {
+          "answer": "one-less",
+          "why": "This is the other half of the same fault. If this arrow asked “is there one left?” and the order waited for the answer, the copy wouldn’t be needed for the yes at all. As it is drawn, it only writes down what has already been promised."
+        }
+      ],
+      "runs": ["order-asks-copy", "order-asks-copy", "order-asks-copy"]
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "time-four-hours-for-an-exam",
+  "card": "fork",
+  "decision": 93,
+  "domain": "public",
+  "text": "A university in Lisbon holds an exam that people write at home, in forty countries. On a Saturday in March it can be opened from 09:00 to 23:00, by the clock in Lisbon. Whoever opens it has four hours. In the night to Sunday, the clocks in Portugal are set forward. For the exam itself, the program has saved the hours and the city. Now somebody opens it at 22:50, and the program must save when the paper is taken away.",
+  "reasons": [
+    {
+      "id": "a-length",
+      "text": "Four hours are a length, and no clock on a wall changes that"
+    },
+    {
+      "id": "lisbon-counts",
+      "text": "The exam belongs to Lisbon, so its end has to be told by the clock there too"
+    },
+    {
+      "id": "same-for-all",
+      "text": "Everybody should see the same hour as the end, wherever they are"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "When the exam opens is an hour on a wall in Lisbon, and the program has saved that rightly. The end is something else: it hangs on the moment when this person began. Whoever adds four to the hour on the wall gets ten to three, and in this night that comes after only three hours. So take the moment of opening, add four hours and save that. Each screen can show it by its own clock.",
+    "cost": "Two kinds of time in one program, and somebody has to know which is which.",
+    "whatFlips": "If all papers were taken away at three in the morning in Lisbon, the clock there would count again.",
+    "reason": "a-length",
+    "decidedBy": ["Whoever opens it has four hours", "the clocks in Portugal are set forward"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "rfc-5545",
+        "for": "The difference between an hour on a clock and a point on a common line"
+      },
+      {
+        "source": "w3c-time-zones",
+        "for": "A common line counts in equal steps, and the clock on a wall can jump"
+      }
+    ]
+  }
+}

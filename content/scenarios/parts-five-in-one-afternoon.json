@@ -32,7 +32,7 @@
   ],
   "key": {
     "answer": "same-hands",
-    "why": "One service with a hundred times the work is a good reason for a border, and only the first case has it. That people have left explains only the second. In both, one change by one pair of hands turns into five or seven releases. Separate services spare teams from waiting for each other, and here there is no other team. So put together what changes together. The busy one with its eight machines may stay on its own.",
+    "why": "One service with a hundred times the work is a good reason for a border, and only the first case has it. That people have left explains only the second. In both, one change by one pair of hands turns into five or seven releases. Separate services spare teams from waiting for each other, and here there is no other team. So the five can be one service, and the seven too. The busy one with its eight machines may stay on its own.",
     "runs": ["same-hands", "same-hands", "same-hands"],
     "sources": [
       {
