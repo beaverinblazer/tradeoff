@@ -1,0 +1,40 @@
+{
+  "id": "both-grid-company-on-a-windy-day",
+  "card": "fork",
+  "decision": 21,
+  "domain": "energy",
+  "text": "When a car starts charging, a program reads the customer’s account, asks the grid company how much power the car may have, which also depends on the account, and saves both. It keeps the account for itself until it is done. 200 cars start each second. The grid company answers in 100 milliseconds, on windy days in three seconds. The database takes 200 connections, and each program needs one as long as it keeps an account. About three times a day a family starts two cars on one account at the same moment.",
+  "reasons": [
+    {
+      "id": "waits-for-outsider",
+      "text": "The account is kept while another company thinks, and that can take seconds"
+    },
+    {
+      "id": "about-money",
+      "text": "An account is about money, so nobody else may touch it before the program is done"
+    },
+    {
+      "id": "one-account-only",
+      "text": "Each program changes only one account, so it fits into one statement"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "waits-for-outsider",
+    "decidedBy": ["on windy days in three seconds", "The database takes 200 connections"],
+    "why": "On a calm day 200 cars of 100 milliseconds each need 20 connections. On a windy day, at three seconds each, they need 600, and there are 200. Then nothing works any more, for anybody. So read the account, let it go, ask the grid company, and look when saving if it is still the same. One statement can’t do it, for the answer from outside comes in between.",
+    "cost": "Three times a day a program has to ask the grid company again.",
+    "whatFlips": "If the grid company’s answer didn’t depend on the account, it could be asked first. Then nothing would lie between reading and saving, and one step would do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-explicit-locking",
+        "for": "Whoever holds a row makes others wait until the end; don’t hold one while waiting for somebody outside"
+      },
+      {
+        "source": "rfc-9110",
+        "for": "A change that is made only if nothing has changed since it was read"
+      }
+    ]
+  }
+}

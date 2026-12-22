@@ -1,0 +1,54 @@
+{
+  "decision": 22,
+  "setting": "What must happen when an order is placed, or changed.",
+  "steps": [
+    {
+      "change": "The order is kept by one service and its dishes by another, each with a database of its own. Both must be saved, or neither. One team looks after both, and nobody else needs them apart.",
+      "best": "A",
+      "why": "An order without its dishes is of no use to anybody, and there is one team. So there is no reason to keep the two apart. In one database, both are saved in one transaction, and the whole question is gone.",
+      "youPay": "The two can no longer go separate ways."
+    },
+    {
+      "change": "The order must now also be paid, through a company outside, and then go to the kitchen, which belongs to another team. Either can say no, and either can be undone. The teams want to stay independent.",
+      "best": "D",
+      "why": "The payment company won’t put its data into our database, and it won’t hold anything open for us either. So each step is finished by itself and starts the next: ordered, paid, sent to the kitchen. If the kitchen says no, the payment service hears of it and gives the money back. Three steps can still be kept in one’s head.",
+      "youPay": "Nobody sees the whole, and each step needs a way to undo it."
+    },
+    {
+      "change": "There are six steps by now. What has to be undone depends on how far the order got, and support must be able to see that.",
+      "best": "C",
+      "why": "With six steps, nobody can say where an order is without asking six services. And every new step has to be told to all the others that may have to undo something. One part that knows the plan calls each step, writes down what was done, and undoes it in the right order.",
+      "youPay": "One more part to build and keep running, and customers may still see things that are taken back."
+    },
+    {
+      "change": "Another task: a voucher is turned into money on an account. Vouchers and accounts are in two of our own databases, looked after by two teams, on the same kind of database and in the same building. Either can say no. By our rules for bookkeeping, neither may take an entry back. A short wait is fine.",
+      "best": "B",
+      "why": "Whichever goes first, the other can still say no, and then the first can’t be undone. So no order of steps is safe. Both must first say yes and promise to stand by it, and only then do both finish. Here that is possible: both databases are ours, both can do it, and they are close together.",
+      "youPay": "They wait for each other, and rows stay held if the part that asks dies in between."
+    },
+    {
+      "change": "One team takes over both databases, and there is no reason left to keep them apart.",
+      "best": "A",
+      "why": "What made it hard was the border between two databases. Without it, one transaction takes the voucher and pays in the money, and there is nobody left to wait for.",
+      "youPay": "Vouchers and accounts can no longer go separate ways."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-microservice-boundaries",
+      "for": "Services that belong together may be better off as one"
+    },
+    {
+      "source": "azure-saga",
+      "for": "Steps that start each other and can be undone, and one part that leads them when there are more"
+    },
+    {
+      "source": "postgres-atomic-commit",
+      "for": "Two-phase commit: all of the databases finish, or none"
+    },
+    {
+      "source": "postgres-prepare-transaction",
+      "for": "What was promised stays held until somebody finishes it"
+    }
+  ]
+}

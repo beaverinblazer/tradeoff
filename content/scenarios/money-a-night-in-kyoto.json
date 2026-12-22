@@ -1,0 +1,36 @@
+{
+  "id": "money-a-night-in-kyoto",
+  "card": "note",
+  "note": "money-in-a-database",
+  "domain": "stays",
+  "text": "A site for holiday homes stores every price in the smallest unit, as its payment company wants it. To show a price, it divides by 100. That has been right for euros and pounds for years. Now the first home in Kyoto is online. The price in the database is 18000, in yen.",
+  "choices": [
+    {
+      "id": "hundredth",
+      "text": "The page shows 180 yen, a hundredth of what the guest will pay"
+    },
+    {
+      "id": "hundred-times",
+      "text": "The page shows 1,800,000 yen, a hundred times too much"
+    },
+    {
+      "id": "right-as-it-is",
+      "text": "The page is right, for the database has the smallest unit"
+    },
+    {
+      "id": "only-the-sign",
+      "text": "The page is right but for the sign, which must be changed to yen"
+    }
+  ],
+  "key": {
+    "answer": "hundredth",
+    "why": "The smallest unit of the yen is the yen itself. So 18000 is 18,000 yen, about a hundred euros, and nothing has to be divided. The guest reads 180, which is about one euro, and presses “Book” very quickly. How many places a currency has belongs to the currency, and not into the code as a 100.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "stripe-currencies",
+        "for": "For currencies without a smaller unit, the amount is what is charged"
+      }
+    ]
+  }
+}

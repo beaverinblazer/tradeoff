@@ -1,0 +1,53 @@
+{
+  "id": "only-one-of-three-copies",
+  "card": "ask",
+  "decision": 29,
+  "domain": "public",
+  "text": "“Three copies of our program run at night, and only one of them may work at a time,” says a team at an agency. “So we need a system for locks. Which one do you recommend?” You have two questions.",
+  "questions": [
+    {
+      "id": "two-at-once",
+      "text": "What happens if two of them do the same work?",
+      "worth": 3,
+      "why": "If it costs only a little time, almost any lock will do. If it does harm, no lock alone is enough."
+    },
+    {
+      "id": "where-it-goes",
+      "text": "Where does the result go, and can that place refuse a second one?",
+      "worth": 3,
+      "why": "If it is one record in a database, there may be no need for locks at all. If it is a file or a bank, that decides what has to be built."
+    },
+    {
+      "id": "how-long",
+      "text": "How long does the work take on an ordinary night?",
+      "worth": 1,
+      "why": "It helps to set the time limit. The night that isn’t ordinary is the one that counts."
+    },
+    {
+      "id": "how-many-locks",
+      "text": "How many locks would there be?",
+      "worth": 0,
+      "why": "For three copies at night, every system can hold enough of them."
+    },
+    {
+      "id": "which-language",
+      "text": "In which language is the program written?",
+      "worth": 0,
+      "why": "There is something for every language."
+    }
+  ],
+  "key": {
+    "why": "The team asks for a product, and has already chosen the kind of solution. Whether a lock is needed at all depends on two things: what two at once would do, and whether the place where the result goes can look after itself.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "Locks that only save work, locks for correctness, and what a pause does to both"
+      },
+      {
+        "source": "postgres-constraints",
+        "for": "The database itself refuses what may be there only once"
+      }
+    ]
+  }
+}

@@ -1,0 +1,155 @@
+{
+  "number": 49,
+  "unit": 9,
+  "area": "correctness-and-agreement",
+  "question": "Must this rule never be broken, or may we break it and repair it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Check it in one place before saying yes",
+      "winsWhen": "A broken promise can’t be made good at a price we accept.",
+      "costs": "Everybody waits for the check, and nobody gets a yes while that place is down.",
+      "givenAwayBy": [
+        "check first",
+        "check before",
+        "check before confirming",
+        "strong consistency",
+        "strongly consistent",
+        "coordination"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Set it aside for some minutes, then confirm it or let it go",
+      "winsWhen": "The person needs some time to finish, and only one can have it.",
+      "costs": "Things stand aside for people who never come back.",
+      "givenAwayBy": [
+        "reserve",
+        "reservation",
+        "on hold",
+        "hold it",
+        "set aside",
+        "cart hold",
+        "purchase pending"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Say yes at once, and make good the few that break",
+      "winsWhen": "Breaks are rare, we notice them, we can make them good, and waiting would lose more.",
+      "costs": "Refunds, apologies, and somebody who deals with them.",
+      "givenAwayBy": [
+        "confirm and repair",
+        "overbook",
+        "overbooking",
+        "oversell",
+        "apologise",
+        "apology",
+        "compensate",
+        "eventual consistency"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What the person hears",
+      "values": {
+        "A": "Yes or no, after the check",
+        "B": "“It’s yours for ten minutes”",
+        "C": "Yes, at once"
+      }
+    },
+    {
+      "name": "When the promise breaks",
+      "values": {
+        "A": "Only if the real world breaks it",
+        "B": "Only if the time runs out",
+        "C": "Now and then, and we make it good"
+      }
+    },
+    {
+      "name": "When the checking place is down",
+      "values": {
+        "A": "No yes for anybody",
+        "B": "Nothing new can be set aside",
+        "C": "Yes goes on"
+      }
+    },
+    {
+      "name": "Who carries the cost",
+      "values": {
+        "A": "Everybody, a little",
+        "B": "Those who find it taken though nobody buys",
+        "C": "The few who get an apology"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The one place is slow at the peak",
+        "B": "Somebody sets everything aside and buys nothing",
+        "C": "A break that no money makes good"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does it cost to make one break good, and can it be done at all?",
+    "How often would it break?",
+    "How many do we lose by letting everybody wait?",
+    "Can the real world break it anyway?"
+  ],
+  "whatFlips": [
+    "A break that hurts somebody or breaks a law moves “yes at once” to a check before.",
+    "A check that takes two seconds and loses nobody moves “yes at once” to a check before, even if a break is cheap.",
+    "Stock that is miscounted or damaged anyway makes “yes at once” easier to accept: apologies are needed in any case."
+  ],
+  "confusedWith": [
+    {
+      "decision": 21,
+      "why": "That one is about how to check. This one asks first if the check has to come before the yes."
+    },
+    {
+      "decision": 22,
+      "why": "There, a step is undone because a later one failed. Here, a promise was made that can’t be kept."
+    }
+  ],
+  "keepInMind": [
+    "To set something aside is checked in one place as well. It is the check, with a time limit.",
+    "It needn’t be one answer for everything. Checking the large ones and repairing the small ones is common.",
+    "It is a business question. The numbers come from those who write the apologies."
+  ],
+  "lens": {
+    "questions": [
+      "What do we do when it happens, and what does that cost?",
+      "How often does it happen today?",
+      "How many people leave while we check?",
+      "What happens to the things that were set aside and never bought?"
+    ],
+    "warningSigns": [
+      "“This must never happen,” and nobody can say what it would cost.",
+      "“We’ll sort it out later,” and nobody has the job of finding the breaks.",
+      "Things are set aside with no limit in time or number.",
+      "The check is perfect, and the shelf is counted twice a year."
+    ],
+    "strongAnswer": "“One order in five hundred can’t be cooked, and it costs us €9 to make good. If we asked the kitchen first, one customer in twenty would leave. So we say yes at once. For allergies we ask first, because no refund makes that good.”"
+  },
+  "sources": [
+    {
+      "source": "building-on-quicksand",
+      "for": "Either wait and check, or say yes at once and be ready to apologise; the seat that is held for some minutes; and that the business decides"
+    },
+    {
+      "source": "coordination-avoidance",
+      "for": "Which rules can be kept without asking each other, and which can’t"
+    },
+    {
+      "source": "stripe-limited-inventory",
+      "for": "Giving a buyer some minutes, and taking the ticket back when they are over"
+    },
+    {
+      "source": "us-oversold-flights",
+      "for": "A law that counts on oversold flights, and says what passengers are paid"
+    }
+  ],
+  "ddia": [10, 13]
+}

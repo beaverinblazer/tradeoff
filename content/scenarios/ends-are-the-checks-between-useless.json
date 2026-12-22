@@ -1,0 +1,36 @@
+{
+  "id": "ends-are-the-checks-between-useless",
+  "card": "note",
+  "note": "from-end-to-end",
+  "domain": "platform",
+  "text": "A build of 60 GB goes through four machines and takes four hours. At the end it is compared as a whole. The four checks on the way take six minutes together. “They are useless,” says a colleague, “for only the one at the end counts.” About one build in ten is damaged on some stretch.",
+  "choices": [
+    {
+      "id": "they-save-time",
+      "text": "They should stay, for without them one build in ten is sent for four hours again"
+    },
+    {
+      "id": "take-them-out",
+      "text": "They can go, for the comparison at the end finds everything they find"
+    },
+    {
+      "id": "they-are-the-promise",
+      "text": "They should stay, for without them a damaged build could be used"
+    },
+    {
+      "id": "only-the-last",
+      "text": "Only the last one should stay, for it is nearest to the end"
+    }
+  ],
+  "key": {
+    "answer": "they-save-time",
+    "why": "The colleague is right that the promise comes from the end alone. But one build in ten times four hours is 24 minutes on average, and the checks cost six. With them a damaged stretch is sent again at once, and not the whole way. So they aren’t there to be sure. They are there to be quicker.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "end-to-end-arguments",
+        "for": "A check on the way can be worth it for speed, though not for correctness"
+      }
+    ]
+  }
+}

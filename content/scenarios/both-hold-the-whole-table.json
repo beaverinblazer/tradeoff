@@ -1,0 +1,53 @@
+{
+  "id": "both-hold-the-whole-table",
+  "card": "ask",
+  "decision": 21,
+  "domain": "payments",
+  "text": "“Now and then a shop is paid more than we owe it,” says a team at a payment company. “We’d like to hold the whole table while we pay. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "which-rows",
+      "text": "What must always be true, and which rows does that look at?",
+      "worth": 3,
+      "why": "If it is one sum in one row, one step in the database is enough. If it is about several rows, more is needed. The whole table is hardly ever the answer."
+    },
+    {
+      "id": "how-often-how-long",
+      "text": "How often do two want the same shop at once, and for how long?",
+      "worth": 3,
+      "why": "Seldom and long, or often and short: that is what decides between looking again and waiting in line."
+    },
+    {
+      "id": "since-when",
+      "text": "Since when has this been happening?",
+      "worth": 1,
+      "why": "It helps to find the mistake, but not to choose the cure."
+    },
+    {
+      "id": "which-database",
+      "text": "Which database is it?",
+      "worth": 1,
+      "why": "It says which tools there are, and not which one fits."
+    },
+    {
+      "id": "how-large",
+      "text": "How many shops are in the table?",
+      "worth": 0,
+      "why": "The trouble is two at the same time on one shop. That doesn’t depend on how many others there are."
+    }
+  ],
+  "key": {
+    "why": "The team brings a cure that stops all shops because of one. Which rows the rule looks at says how much has to be protected. How often two meet and how long the work takes says how.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-explicit-locking",
+        "for": "What a lock on a table or a row keeps away, and until when"
+      },
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "A second change to the same row waits for the first, looks at the new row, and works with that"
+      }
+    ]
+  }
+}

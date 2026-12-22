@@ -1,0 +1,40 @@
+{
+  "id": "only-one-small-preview",
+  "card": "fork",
+  "decision": 29,
+  "domain": "video",
+  "text": "A video site makes a small preview of each new film. Twelve machines take films from a list, 9,000 a day. So far nothing keeps them apart, and 300 times a day two make the same preview. The files are equal, and the later one takes the place of the earlier. One preview costs 4 cents of machine time. Twice a week a machine dies in the middle, and another must make the preview. A colleague would like the file store to check who may write, for two weeks of work and €700 a month.",
+  "reasons": [
+    {
+      "id": "only-the-work",
+      "text": "The second file is the same as the first, so it costs work and nothing else"
+    },
+    {
+      "id": "one-for-each",
+      "text": "There is one preview for each film, so a second one must be refused"
+    },
+    {
+      "id": "late-machine",
+      "text": "A machine that is late could put an old file over a new one"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "only-the-work",
+    "decidedBy": ["The files are equal", "One preview costs 4 cents of machine time"],
+    "why": "300 times 4 cents is €12 a day, or €360 a month. So it is worth keeping the machines apart, but not at any price. A lock for each film stops nearly all of it. When a machine dies, its lock runs out, and another one takes the film. If two still meet now and then, it’s 4 cents and an equal file. To make it certain would cost €700 a month and save a few cents more. And refusing the second file would come too late: the work is done by then.",
+    "cost": "Now and then two machines still make the same preview.",
+    "whatFlips": "If a film could be replaced by its owner, a late machine could bring back the old preview, and the store would have to know which is newer.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-distributed-locks",
+        "for": "A lock that runs out keeps others away only if the work ends in time, and is fine where two at once now and then are acceptable"
+      },
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "Locks that only save work, locks for correctness, and what a pause does to both"
+      }
+    ]
+  }
+}

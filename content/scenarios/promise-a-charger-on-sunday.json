@@ -1,0 +1,41 @@
+{
+  "id": "promise-a-charger-on-sunday",
+  "card": "price",
+  "decision": 49,
+  "domain": "energy",
+  "option": "A",
+  "text": "Drivers can book one of 3,000 car chargers for the evening. Before every yes, the site looks into one list that is kept in one place. Since it does so, no charger has been promised to two drivers. On Sunday afternoon the machine with the list was repaired, which took fifty minutes. The chargers were all in order, and half of them were free.",
+  "choices": [
+    {
+      "id": "goes-on-without",
+      "text": "That booking goes on when one part is down"
+    },
+    {
+      "id": "two-at-one-charger",
+      "text": "That two drivers never stand at the same charger"
+    },
+    {
+      "id": "see-the-evening",
+      "text": "That the firm can see all bookings of an evening"
+    },
+    {
+      "id": "give-it-back",
+      "text": "That a booking can be given back"
+    }
+  ],
+  "key": {
+    "answer": "goes-on-without",
+    "why": "If only one place may say yes, there is no yes without it. For fifty minutes nobody could book, although 1,500 chargers stood there free. That’s the other side of “never twice”. The firm could say: during such an hour we say yes all the same, and whoever finds the charger taken gets the next one and a free charge. It would then have to apologise now and then.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "coordination-avoidance",
+        "for": "Some rules can’t be kept without asking in one place before each change"
+      },
+      {
+        "source": "building-on-quicksand",
+        "for": "Say yes at once and be ready to apologise, or wait and check: the business decides by what each costs"
+      }
+    ]
+  }
+}

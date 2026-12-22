@@ -1,0 +1,40 @@
+{
+  "id": "whole-points-for-the-choir",
+  "card": "fork",
+  "decision": 22,
+  "domain": "events",
+  "text": "When a seat is sold, three things follow: an email, points on the buyer’s card, and a line in the organiser’s figures. Four teams look after the four. The sale can fail, for the seat may be gone. The other three can’t say no, but each of them is down for some minutes every week. If points come an hour late, nobody minds. If they never come, people write: last month it was a whole choir. A colleague wants to save all four together, or none.",
+  "reasons": [
+    {
+      "id": "only-the-sale",
+      "text": "Only the sale can say no, and the rest can be tried until it’s done"
+    },
+    {
+      "id": "points-must-come",
+      "text": "The points must come, so the sale has to wait until they are there"
+    },
+    {
+      "id": "four-to-lead",
+      "text": "Four parts take part, so one of them must know how to undo the others"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "only-the-sale",
+    "decidedBy": ["The other three can’t say no", "If points come an hour late, nobody minds"],
+    "why": "Once the seat is sold, nothing has to be undone any more, because nothing after it can say no. It can only be late. So the sale is finished by itself, and the other three hear of it and keep trying until they are done. If all four had to be saved together, no seat could be sold in the minutes when the points are down. And one part that leads would be there for a way back that nobody ever goes.",
+    "cost": "For a while there are seats without points. And somebody must notice if a service has stopped trying.",
+    "whatFlips": "If points could be refused, say because a card is blocked and the price depends on it, they would have to come before the sale.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-saga",
+        "for": "The step that can’t be undone: everything before it can still be taken back, everything after it is tried until it works"
+      },
+      {
+        "source": "azure-saga",
+        "for": "Letting each step start the next suits few services; with more steps, one part should lead"
+      }
+    ]
+  }
+}

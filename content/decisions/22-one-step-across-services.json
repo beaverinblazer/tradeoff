@@ -1,0 +1,172 @@
+{
+  "number": 22,
+  "unit": 9,
+  "area": "correctness-and-agreement",
+  "question": "How do we keep one business step correct across several services?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Put the data that belongs together into one database",
+      "winsWhen": "The services could have one owner, and it must be all or nothing.",
+      "costs": "The services can no longer go separate ways.",
+      "givenAwayBy": [
+        "one database",
+        "single database",
+        "same database",
+        "shared database",
+        "one transaction",
+        "merge the services",
+        "join the two"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Nobody finishes until everybody has said yes (two-phase commit)",
+      "winsWhen": "Two or more parts can still say no and can’t undo anything, all of them are ours, support it and are close together.",
+      "costs": "They wait for each other, and if the one that asks dies, rows stay held.",
+      "givenAwayBy": [
+        "two-phase commit",
+        "two-phase",
+        "2PC",
+        "XA",
+        "prepared transaction",
+        "distributed transaction"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "One part leads through the steps and undoes them if needed (saga with a conductor)",
+      "winsWhen": "There are many steps, or what to undo depends on how far it got, or people must see where it is stuck.",
+      "costs": "One more part to build and keep running, and states that are taken back later.",
+      "givenAwayBy": [
+        "saga",
+        "orchestrator",
+        "orchestration",
+        "conductor",
+        "workflow engine",
+        "Temporal",
+        "state machine"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Each step starts the next, and each can be undone (saga by events)",
+      "winsWhen": "There are two or three steps, and the teams want to stay independent.",
+      "costs": "Nobody sees the whole, and states that are taken back later.",
+      "givenAwayBy": ["saga", "choreography", "event-driven", "publishes an event", "domain event"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What others can see in between",
+      "values": {
+        "A": "Nothing",
+        "B": "One part a moment before the other",
+        "C": "Steps that may be taken back",
+        "D": "Steps that may be taken back"
+      }
+    },
+    {
+      "name": "When one part says no",
+      "values": {
+        "A": "Nothing has happened",
+        "B": "Nothing has happened",
+        "C": "The leading part undoes the earlier steps",
+        "D": "Each service hears of it and undoes its own"
+      }
+    },
+    {
+      "name": "Who can take part",
+      "values": {
+        "A": "Whatever fits into one database",
+        "B": "Databases that can promise first and finish later",
+        "C": "Anybody with an interface",
+        "D": "Anybody who can send and receive messages"
+      }
+    },
+    {
+      "name": "Who knows how far it is",
+      "values": {
+        "A": "The database",
+        "B": "The part that asks",
+        "C": "The leading part",
+        "D": "Nobody alone"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The two need to grow apart",
+        "B": "The part that asks dies after everybody said yes",
+        "C": "The leading part is down",
+        "D": "The fifth step is added"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Does somebody outside take part, such as a bank?",
+    "Can each step be undone, and which one can’t?",
+    "How many steps can still say no?",
+    "Who has to know where it is stuck?"
+  ],
+  "whatFlips": [
+    "An outside payment provider rules out one database, and two-phase commit too.",
+    "A second step that can say no and can’t be undone moves a saga, between our own services, to one database or two-phase commit.",
+    "A fourth and a fifth step move events to a conductor.",
+    "One team that takes over both services moves everything to one database."
+  ],
+  "confusedWith": [
+    {
+      "decision": 23,
+      "why": "That one is about a single step that is sent twice. Here there are many steps, and each of them needs that answer too."
+    },
+    {
+      "decision": 49,
+      "why": "That one is about a promise to a customer that may be broken. Here a step is undone because a later one failed."
+    },
+    {
+      "decision": 73,
+      "why": "That one asks if anybody can list the steps beforehand. Here the steps are known, and they must hold together."
+    }
+  ],
+  "keepInMind": [
+    "Look first for the step that can’t be undone. Everything that can still say no belongs before it, and after it only what can be tried again until it works.",
+    "A saga shows things that are taken back later. Say what people read in the meantime.",
+    "Two-phase commit makes all or none of it happen. For a moment a reader may still see one part and not yet the other.",
+    "Undoing is a step like the others. It can fail, and it can come twice."
+  ],
+  "lens": {
+    "questions": [
+      "What is left behind if the third step fails?",
+      "Which step can’t be undone, and what comes after it?",
+      "Who can say, right now, where one order is stuck?",
+      "Do these two services need two databases?"
+    ],
+    "warningSigns": [
+      "The drawing shows how it goes well, and nothing else.",
+      "The email goes out before the last step that can say no.",
+      "Every new step changes three other services.",
+      "Two services change together every week, and each has a database of its own."
+    ],
+    "strongAnswer": "“Paying is done by a company outside, so we can’t hold everything until all say yes. We hold the money first, then ask the kitchen, and only then take it. If the kitchen says no, we let the money go. It’s three steps, so each starts the next. With more, I’d want one part that leads.”"
+  },
+  "sources": [
+    {
+      "source": "azure-saga",
+      "for": "Steps that can be undone, the one that can’t, no isolation between them, and when to lead them and when to let each start the next"
+    },
+    {
+      "source": "azure-microservice-boundaries",
+      "for": "Two services that belong together may be better off as one"
+    },
+    {
+      "source": "postgres-atomic-commit",
+      "for": "Two-phase commit is the practical way to all or nothing across databases, and says nothing about what a reader sees"
+    },
+    {
+      "source": "postgres-prepare-transaction",
+      "for": "A change that has been promised keeps its rows held until somebody finishes it"
+    }
+  ],
+  "ddia": [5, 8]
+}

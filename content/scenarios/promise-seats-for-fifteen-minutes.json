@@ -1,0 +1,24 @@
+{
+  "id": "promise-seats-for-fifteen-minutes",
+  "card": "shift",
+  "decision": 49,
+  "domain": "events",
+  "option": "B",
+  "text": "On a site for concert tickets, a chosen seat waits for fifteen minutes for whoever has chosen it. After that it goes back on sale. Paying takes most people about four minutes. Of four seats that are chosen, three are bought.",
+  "newFact": "Since May, programs choose thousands of seats in the first minute of each sale, buy none, and choose them again when the time is over. Their owners offer the same concerts elsewhere, for more.",
+  "key": {
+    "answer": "less",
+    "why": "Fifteen minutes cost nothing to whoever only wants to block seats. So the price of this choice, seats that wait for nobody, has gone up a lot. People still need their four minutes, though, and without them they would lose their seat while typing. So the idea stays, but it needs limits: a shorter time, a few seats for each person, and something that a program can’t do a thousand times.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "What is kept for a buyer for some minutes, and how strangers can misuse that"
+      },
+      {
+        "source": "stripe-limited-inventory",
+        "for": "A buyer gets a certain time, and then the thing goes back on sale"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "really-asking-the-bank",
+  "card": "note",
+  "note": "really-one-at-a-time",
+  "domain": "payments",
+  "text": "In a payment company, one thread does all changes to balances, one after another, in 0.05 milliseconds each. It has never been busy for more than a tenth of the time. For large sums, one in a hundred, it is now to ask a bank before it saves. The bank answers in 80 milliseconds.",
+  "choices": [
+    {
+      "id": "most-of-the-second",
+      "text": "At a thousand changes a second it is busy only with waiting for the bank"
+    },
+    {
+      "id": "one-in-a-hundred",
+      "text": "Only one change in a hundred gets slower, and the others don’t notice"
+    },
+    {
+      "id": "nothing-changes",
+      "text": "Nothing changes, for the thread was idle nine tenths of the time"
+    },
+    {
+      "id": "balances-mixed-up",
+      "text": "Balances may get mixed up while the bank is thinking"
+    }
+  ],
+  "key": {
+    "answer": "most-of-the-second",
+    "why": "At 1,000 a second, ten changes ask the bank, for 80 milliseconds each: that alone is 800 milliseconds of each second, in which nothing else happens. And every change that comes meanwhile waits too. So the thread must never wait for somebody outside. It asks first, and does the change when the answer is there.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-scripts",
+        "for": "While one script runs, the server does nothing else"
+      }
+    ]
+  }
+}

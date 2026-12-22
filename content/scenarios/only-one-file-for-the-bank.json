@@ -1,0 +1,34 @@
+{
+  "id": "only-one-file-for-the-bank",
+  "card": "messy",
+  "decision": 29,
+  "domain": "payments",
+  "text": "Every evening at six, a payment company sends its bank one file with the money for all shops, about €3 million. The bank compares nothing and pays every file it gets. If two come, it takes weeks to get the money back. Three copies of the program run, so that one may fail. On about one evening in 200, a copy stands still for some minutes and then goes on. A file that comes after eight is paid a day later, and the shops ring all morning. Until eight, two people are in the office.",
+  "constraints": [
+    "pays every file it gets",
+    "stands still for some minutes and then goes on",
+    "A file that comes after eight is paid a day later",
+    "two people are in the office"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The bank can’t refuse anything, so a number that rises helps nobody there. And a lock that runs out is dangerous here: a copy that wakes up goes on and sends the second file. But “the file for 3 March” can be one row in the company’s own database. A copy may send only if it was the one that put the row in, and it does so before it sends. If it then dies, no other copy sends anything. That’s the price, and the evening has room for it: at half past six an alarm rings, one of the two people asks the bank, and decides.",
+    "cost": "Once in a long while no file goes out by itself, and a person has to look.",
+    "whatFlips": "If the bank refused a second file for the same day, every copy could simply try again until one gets through.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-constraints",
+        "for": "The database itself refuses what may be there only once"
+      },
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "Locks that only save work, locks for correctness, and what a pause does to both"
+      },
+      {
+        "source": "stripe-idempotent-requests",
+        "for": "Calling again is safe only if the other side recognises the repeat"
+      }
+    ]
+  }
+}

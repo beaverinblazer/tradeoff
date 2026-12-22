@@ -1,0 +1,40 @@
+{
+  "id": "everybody-after-the-yes",
+  "card": "note",
+  "note": "everybody-says-yes-first",
+  "domain": "logistics",
+  "text": "Two databases of a warehouse company are to change together. Both have said yes to the coordinator. Then the coordinator’s machine breaks. The database with the shelves has been holding 300 rows for ten minutes, and people are shouting.",
+  "choices": [
+    {
+      "id": "has-to-wait",
+      "text": "It has to wait, for the other may have been told to finish"
+    },
+    {
+      "id": "may-give-up",
+      "text": "It may give up by itself after ten minutes and let the rows go"
+    },
+    {
+      "id": "may-finish",
+      "text": "It may finish by itself, for both have said yes"
+    },
+    {
+      "id": "may-ask-the-other",
+      "text": "It may do what the two of them agree on, without the coordinator"
+    }
+  ],
+  "key": {
+    "answer": "has-to-wait",
+    "why": "The coordinator may have decided “yes” and told only the other one, just before it broke. Or it had decided “no”. From here both look the same. If this one gives up and the other has finished, the two disagree for good. Even if the other has heard nothing either, the decision may stand in the coordinator’s log. So: bring the coordinator back, or let a person decide who knows what is in that log.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "consensus-on-commit",
+        "for": "After all have said they are ready, they can’t know if it was decided, and must wait"
+      },
+      {
+        "source": "postgres-prepare-transaction",
+        "for": "The rows stay held"
+      }
+    ]
+  }
+}

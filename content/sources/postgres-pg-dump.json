@@ -1,0 +1,7 @@
+{
+  "id": "postgres-pg-dump",
+  "title": "PostgreSQL: pg_dump",
+  "url": "https://www.postgresql.org/docs/current/app-pgdump.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

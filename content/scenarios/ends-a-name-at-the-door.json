@@ -1,0 +1,40 @@
+{
+  "id": "ends-a-name-at-the-door",
+  "card": "note",
+  "note": "from-end-to-end",
+  "domain": "events",
+  "text": "To stop people from paying twice, a ticket site gives each purchase a unique name. Our server makes it when a purchase arrives, and saves it with the purchase. If a phone gets no answer, it sends the purchase again. Still, some people pay twice.",
+  "choices": [
+    {
+      "id": "made-too-late",
+      "text": "The second try gets a new name, for the name is made on arrival"
+    },
+    {
+      "id": "not-unique-enough",
+      "text": "Now and then two purchases get the same name"
+    },
+    {
+      "id": "saved-too-late",
+      "text": "The name has to be saved before the purchase"
+    },
+    {
+      "id": "network-repeats",
+      "text": "The network has doubled the purchase on its way"
+    }
+  ],
+  "key": {
+    "answer": "made-too-late",
+    "why": "The server sees two purchases arrive and gives each a fine name of its own. It can’t know that they are one wish. The phone knows. So the name must be made there, when the person presses, and go along with every try. The network has done nothing wrong: it was given two messages.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "The name comes from the caller and is the same at each try"
+      },
+      {
+        "source": "end-to-end-arguments",
+        "for": "A repeat that a program makes itself can only be recognised with that program’s help"
+      }
+    ]
+  }
+}

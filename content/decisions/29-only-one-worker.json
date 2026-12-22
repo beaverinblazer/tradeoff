@@ -1,0 +1,154 @@
+{
+  "number": 29,
+  "unit": 9,
+  "area": "correctness-and-agreement",
+  "question": "How do we make sure only one worker does this?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Let the database refuse the second one (unique record)",
+      "winsWhen": "What counts is one record, such as one van for each fault.",
+      "costs": "It protects the record only. Work done before saving may have been done twice.",
+      "givenAwayBy": [
+        "unique",
+        "unique record",
+        "unique row",
+        "constraint",
+        "primary key",
+        "insert if absent"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A lock that runs out by itself (lease)",
+      "winsWhen": "Doing it twice only wastes work.",
+      "costs": "Now and then two do it after all.",
+      "givenAwayBy": [
+        "lease",
+        "lock with a time limit",
+        "lock",
+        "expiring lock",
+        "SETNX",
+        "Redis",
+        "ZooKeeper",
+        "etcd"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Such a lock, and a rising number that the target checks (fencing token)",
+      "winsWhen": "Doing it twice does harm, and the place that is written to can refuse an old number.",
+      "costs": "Everything that is written to must check the number.",
+      "givenAwayBy": [
+        "fencing",
+        "fencing token",
+        "rising number",
+        "epoch",
+        "generation number",
+        "monotonic"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it protects",
+      "values": {
+        "A": "The record",
+        "B": "The work, most of the time",
+        "C": "The target, always"
+      }
+    },
+    {
+      "name": "A worker sleeps and wakes up",
+      "values": {
+        "A": "Its record is refused if another was first",
+        "B": "It goes on, beside the new one",
+        "C": "It goes on, and its writes are refused"
+      }
+    },
+    {
+      "name": "A worker dies",
+      "values": {
+        "A": "Another one can still save the record",
+        "B": "Another one starts when the time is up",
+        "C": "Another one starts when the time is up"
+      }
+    },
+    {
+      "name": "Who has to join in",
+      "values": {
+        "A": "One database",
+        "B": "A place that keeps the lock",
+        "C": "That place, and every target"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "The result is an email or a file",
+        "B": "The pause is longer than the time limit",
+        "C": "One target doesn’t look at the number"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does it cost if two do it at the same time?",
+    "Where does the result go: into one record, or somewhere else?",
+    "Can that place compare a number and refuse?",
+    "How long can a worker stand still without knowing it?"
+  ],
+  "whatFlips": [
+    "A pause that is longer than the time limit breaks a lock, whatever the limit is.",
+    "A target that takes everything rules the rising number out. Then the repeat itself must be made harmless.",
+    "A result that becomes one row moves a lock to a rule in the database."
+  ],
+  "confusedWith": [
+    {
+      "decision": 21,
+      "why": "There, two requests change rows in one database. Here, workers do something that may end outside it."
+    },
+    {
+      "decision": 23,
+      "why": "That one is about the same wish that comes twice. One worker at a time doesn’t stop that."
+    }
+  ],
+  "keepInMind": [
+    "A worker can’t feel that it has slept. To check the lock again just before writing makes the gap smaller and doesn’t close it.",
+    "The known quarrel is about Redlock, one way to build such a lock over several machines, and not about this choice. Redis’s own page now advises a rising number where correctness counts (2026).",
+    "A longer time limit has a price too: if the worker dies, nobody starts before it is over."
+  ],
+  "lens": {
+    "questions": [
+      "What happens if two of them do it at the same time?",
+      "How long can one stand still, and what does it do when it wakes up?",
+      "What does the target do with a write from the one who was first?",
+      "If the worker dies, how long does nobody do it?"
+    ],
+    "warningSigns": [
+      "“There is a lock, so it can’t happen twice.”",
+      "The time limit was chosen without knowing how long the work takes.",
+      "Money goes out behind a lock, and the bank takes everything it gets.",
+      "The lock is given back without looking whose it is."
+    ],
+    "strongAnswer": "“If two make this report, we lose a minute of one machine. So a lock that runs out after five minutes is enough. For the payout file it wouldn’t be: there each write carries the number of its lock, and the store refuses any number lower than the last.”"
+  },
+  "sources": [
+    {
+      "source": "redis-distributed-locks",
+      "for": "A lock with a time limit holds only if the work ends in time, and rising numbers are advised where correctness counts"
+    },
+    {
+      "source": "postgres-constraints",
+      "for": "A unique rule makes the second record impossible"
+    },
+    {
+      "source": "aws-dynamodb-2025",
+      "for": "A worker that had been slow wrote an old plan over a newer one, after a check that was no longer true"
+    },
+    {
+      "source": "kleppmann-distributed-locking",
+      "for": "Locks that save work and locks for correctness, and how a rising number helps after a pause"
+    }
+  ],
+  "ddia": [9, 10]
+}

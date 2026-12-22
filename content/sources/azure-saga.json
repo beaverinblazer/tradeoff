@@ -1,0 +1,7 @@
+{
+  "id": "azure-saga",
+  "title": "Azure: Saga distributed transactions pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

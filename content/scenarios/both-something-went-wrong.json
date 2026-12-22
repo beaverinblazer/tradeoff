@@ -1,0 +1,41 @@
+{
+  "id": "both-something-went-wrong",
+  "card": "price",
+  "decision": 21,
+  "domain": "stays",
+  "option": "D",
+  "text": "A site for holiday homes has many rules: no home twice in the same night, no host with more than five homes without a licence, a free night after every ten. Since Monday, the database sees to it that all of them hold, whatever happens at the same time. On Friday evening the site is busy. Forty guests an hour read “Something went wrong”, although their home was still free. They press again, and it works.",
+  "choices": [
+    {
+      "id": "right-first-time",
+      "text": "That a change which breaks no rule goes through the first time"
+    },
+    {
+      "id": "different-homes",
+      "text": "That two different homes can be booked at the same moment"
+    },
+    {
+      "id": "look-around",
+      "text": "That people can look around while others are booking"
+    },
+    {
+      "id": "rules-over-rows",
+      "text": "That one rule can count the homes and nights of a host"
+    }
+  ],
+  "key": {
+    "answer": "right-first-time",
+    "why": "The database can’t always tell a real clash from one that only looks like it. To be safe it throws one of the two out, and says so. That is part of the deal: whoever uses this setting must run such a change again. Here the program doesn’t, so the guests do it by hand. Booking and looking at other homes goes on as before.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "Serializable lets changes through only if they could have run one after another; the others must run again"
+      },
+      {
+        "source": "serializable-snapshot-isolation",
+        "for": "Some changes are thrown out although nothing would have gone wrong, and can be run again at once"
+      }
+    ]
+  }
+}

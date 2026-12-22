@@ -1,0 +1,173 @@
+{
+  "number": 23,
+  "unit": 9,
+  "area": "correctness-and-agreement",
+  "question": "How do we make sure a retry does not do it twice?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Say how it should be, not what to add (safe to repeat)",
+      "winsWhen": "The action can be written as “make it so”, and nobody else changes the same thing meanwhile.",
+      "costs": "Every message must carry the whole state, and an old one that comes late can bring back the past.",
+      "givenAwayBy": [
+        "idempotent",
+        "idempotence",
+        "safe to repeat",
+        "upsert",
+        "make it so",
+        "repeat it safely"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Keep the caller’s key together with the change (idempotency key)",
+      "winsWhen": "The action creates, charges or adds something, and callers try again.",
+      "costs": "Keys to keep for as long as a repeat can come, and callers who must send one.",
+      "givenAwayBy": [
+        "idempotency key",
+        "idempotency",
+        "request id",
+        "deduplication",
+        "deduplicate",
+        "client token",
+        "unique key"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Use the platform’s exactly-once mode",
+      "winsWhen": "Everything that is read and written stays inside one streaming platform.",
+      "costs": "It ends where the platform ends.",
+      "givenAwayBy": [
+        "exactly-once",
+        "exactly once",
+        "Kafka transactions",
+        "Kafka Streams",
+        "Flink",
+        "transactional producer"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Send it once, and accept that some get lost",
+      "winsWhen": "One lost message does no harm, because the next one is on its way.",
+      "costs": "Some are lost, and nobody knows which.",
+      "givenAwayBy": [
+        "at most once",
+        "at-most-once",
+        "fire and forget",
+        "UDP",
+        "accept the loss",
+        "never repeat"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What a repeat does",
+      "values": {
+        "A": "The same again, so nothing",
+        "B": "Gets the first answer again",
+        "C": "Nothing, inside the platform",
+        "D": "There is none"
+      }
+    },
+    {
+      "name": "What a lost one does",
+      "values": {
+        "A": "The next one puts it right",
+        "B": "Comes again until it is answered",
+        "C": "Comes again",
+        "D": "It is gone"
+      }
+    },
+    {
+      "name": "What must be stored",
+      "values": {
+        "A": "Nothing more",
+        "B": "A key for each action",
+        "C": "The platform keeps its place",
+        "D": "Nothing"
+      }
+    },
+    {
+      "name": "Who has to join in",
+      "values": {
+        "A": "Whoever writes the message",
+        "B": "Caller and receiver",
+        "C": "Nobody outside the platform",
+        "D": "Nobody"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "Two senders set the same thing",
+        "B": "The repeat comes after the key is gone",
+        "C": "The result starts something outside",
+        "D": "Somebody adds the numbers up"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What does a second time do, and what does never do?",
+    "Can it be said as a state, or does it add something?",
+    "Does something outside take part, such as a bank?",
+    "How late can a repeat come?"
+  ],
+  "whatFlips": [
+    "A call to a bank or an email takes the platform’s promise away.",
+    "A repeat that comes after three days breaks a key that is kept for one.",
+    "A second sender who changes the same number moves “make it 40” to a key with “take 3 off”.",
+    "Somebody who bills by the numbers moves “send it once” to a key."
+  ],
+  "confusedWith": [
+    {
+      "decision": 22,
+      "why": "That one is about many steps that must fit together. Here it is one step that may come twice."
+    },
+    {
+      "decision": 29,
+      "why": "One worker at a time doesn’t stop a repeat: the same worker can do it twice."
+    },
+    {
+      "decision": 90,
+      "why": "That one names the record. A key names the attempt: the same wish keeps its key however often it is sent."
+    }
+  ],
+  "keepInMind": [
+    "The key is made where the wish is made, and only once. A new key for every try helps nobody.",
+    "Key and change are saved in the same transaction. Otherwise one can be there without the other.",
+    "The same key with another amount is a mistake of the caller. Refuse it."
+  ],
+  "lens": {
+    "questions": [
+      "What happens if this message comes twice?",
+      "Where is the key made, and what happens to it when the app restarts?",
+      "How long do we keep it, and how late can a repeat come?",
+      "What outside the platform hears of the result?"
+    ],
+    "warningSigns": [
+      "“The queue delivers each message exactly once,” and at the end somebody is paid.",
+      "The key is made anew with each try.",
+      "Repeats are recognised by the same customer and the same amount.",
+      "The key is saved after the change, in a step of its own."
+    ],
+    "strongAnswer": "“The app makes a key when the customer presses, and sends it with every try. We save it in the same transaction as the order. If it comes again, the customer gets the first answer again. We keep keys for a week, because phones without a network try again for three days at most.”"
+  },
+  "sources": [
+    {
+      "source": "aws-safe-retries",
+      "for": "A name for the request from the caller, saved in one step with the change, and what to do with late ones and with other contents"
+    },
+    {
+      "source": "stripe-idempotent-requests",
+      "for": "The first answer is kept and given again, and keys may go after 24 hours (2026)"
+    },
+    {
+      "source": "kafka-design",
+      "for": "At most once, at least once and exactly once, and that the last ends where another system begins"
+    }
+  ],
+  "ddia": [8, 12, 13]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "again-a-sticker-for-the-neighbour",
+  "card": "fork",
+  "decision": 23,
+  "domain": "public",
+  "text": "In a town, people buy stickers for extra rubbish bags on their phones, €6 each. If the app hears nothing for eight seconds, it sends the purchase again. About 90 times a week, somebody pays for two and wanted one. A programmer has a rule ready: the same person and the same sticker within five minutes counts only once. The log shows that 140 people a week press “Buy” a second time within five minutes, because the neighbour has asked for one too.",
+  "reasons": [
+    {
+      "id": "looks-the-same",
+      "text": "From outside, a repeat looks just like a second purchase"
+    },
+    {
+      "id": "one-line-each",
+      "text": "A purchase is one line in a table, and writing it again changes nothing"
+    },
+    {
+      "id": "too-impatient",
+      "text": "Eight seconds are too short, so the app must learn to wait"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "looks-the-same",
+    "decidedBy": ["it sends the purchase again", "because the neighbour has asked for one too"],
+    "why": "Same person, same sticker, same minute: that can be a repeat, or the neighbour. Only the app knows, for it knows whether somebody has pressed again. So it makes a key at each press and sends the same one with each try. The programmer’s rule would put 90 people right and leave 140 without a sticker they need. And a longer wait makes repeats rarer, but the answer can still get lost.",
+    "cost": "The town has to keep the keys, and save each together with its purchase.",
+    "whatFlips": "If each person could have only one sticker a week, “this person has one for this week” could be written twice without harm.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "A name for each request, given by the caller, tells a repeat from a second wish that looks the same"
+      },
+      {
+        "source": "stripe-idempotent-requests",
+        "for": "The same key gets the first answer again, and keys may go after 24 hours (2026)"
+      }
+    ]
+  }
+}

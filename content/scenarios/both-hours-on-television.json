@@ -1,0 +1,20 @@
+{
+  "id": "both-hours-on-television",
+  "card": "shift",
+  "decision": 21,
+  "domain": "energy",
+  "option": "A",
+  "text": "An energy company gives away 50,000 free hours at its car chargers. How many are left is a number in one row. Whoever presses “Take one” gets an hour, as long as there is one: the database does that in one statement, which keeps the row busy for half a millisecond. So far about 40 people a second press.",
+  "newFact": "On Friday the offer will be on television. For some minutes, 600 people a second will press.",
+  "key": {
+    "answer": "same",
+    "why": "600 times half a millisecond is 300 milliseconds. So the row is busy for less than a third of each second, and hardly anybody has to wait. Fifteen times as many people sounds like a new design, but the rule is still one number in one row. At about 2,000 a second it would be time to think again.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "A second change to the same row waits for the first, looks at the new row, and works with that"
+      }
+    ]
+  }
+}

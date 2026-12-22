@@ -1,0 +1,36 @@
+{
+  "id": "again-half-a-minute-of-belgium",
+  "card": "fork",
+  "decision": 23,
+  "domain": "payments",
+  "text": "A payment company adds up the card payments of each country for each minute. Payments come in on its streaming platform, 5,000 a second. A program there writes the sums back to the platform, and the watch desk sees them from there as curves. When a machine restarts, the program reads the last half minute again and adds it again. In May the curve for Belgium jumped by half, and for ten minutes nobody there could pay by card. Each payment has a number. To remember those of one day would mean 430 million of them.",
+  "reasons": [
+    {
+      "id": "both-inside",
+      "text": "What is read and what is written lie in the same platform, which can save both at once"
+    },
+    {
+      "id": "has-a-number",
+      "text": "Each payment has a number, so the program can look if it has added it"
+    },
+    {
+      "id": "only-a-curve",
+      "text": "It is only a curve, and one minute more or less can’t matter"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "both-inside",
+    "decidedBy": ["reads the last half minute again", "writes the sums back to the platform"],
+    "why": "The mistake comes in between two steps: the sum is written, but not yet how far the program has read. As both lie in the platform, it can save them together, and after a restart the program goes on exactly where the sums end. To remember 430 million numbers would work too, and would build again what the platform can do. That it is only a curve didn’t help Belgium.",
+    "cost": "It holds only as far as the platform reaches. And the sums appear a little later, when a group of them is finished.",
+    "whatFlips": "If the program itself called the banks to stop the cards, that call would lie outside, and would need a key.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "Inside the platform, the result and the place in the input are saved together; beyond it, others must take part"
+      }
+    ]
+  }
+}

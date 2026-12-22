@@ -1,0 +1,36 @@
+{
+  "id": "waiting-a-report-that-only-reads",
+  "card": "note",
+  "note": "waiting-for-each-other",
+  "domain": "energy",
+  "text": "An old database works by holding everything that is read or written until the end, at its strictest setting. A new report reads all 300,000 contracts in one transaction, which takes four minutes. “It only reads,” says its author, “so it won’t disturb anybody.” On an ordinary morning, 50 contracts a minute are changed.",
+  "choices": [
+    {
+      "id": "changes-pile-up",
+      "text": "Changes stand and wait, about 200 of them by the end"
+    },
+    {
+      "id": "nobody-notices",
+      "text": "Nobody notices, for reading and writing don’t get in each other’s way"
+    },
+    {
+      "id": "report-is-wrong",
+      "text": "The report is wrong, for contracts change while it is reading"
+    },
+    {
+      "id": "report-waits",
+      "text": "Only the report is slower, for it lets each change go first"
+    }
+  ],
+  "key": {
+    "answer": "changes-pile-up",
+    "why": "Here a reader keeps others from changing what it has read, until it is done. In four minutes that’s nearly every contract. 50 a minute for four minutes: up to 200 changes stand in line. The sum will be right for it. In a database that keeps old versions, the author would have been right.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "serializable-snapshot-isolation",
+        "for": "With this way, reading holds rows too; users of databases that keep old versions would be surprised by the waiting"
+      }
+    ]
+  }
+}

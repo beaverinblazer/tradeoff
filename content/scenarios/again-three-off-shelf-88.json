@@ -1,0 +1,43 @@
+{
+  "id": "again-three-off-shelf-88",
+  "card": "fork",
+  "decision": 23,
+  "domain": "logistics",
+  "text": "In a warehouse, people take goods from a shelf and type in how many. The scanner sends “3 off shelf 88”. Behind the steel racks the answer often gets lost. Then the scanner tries again, for up to an hour, and the computer takes off six instead of three. A programmer has seen that the scanner also shows how many are there: “Let it send “37 on shelf 88”. That can come as often as it likes.” At the busiest shelves, five or six people are at work at the same time.",
+  "reasons": [
+    {
+      "id": "others-at-the-shelf",
+      "text": "Others take from the same shelf meanwhile, so nobody alone knows the new number"
+    },
+    {
+      "id": "set-number-is-safe",
+      "text": "A number that is set can come twice, and the shelf is still right"
+    },
+    {
+      "id": "hour-is-too-long",
+      "text": "A report that is an hour old says nothing about the shelf any more"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "others-at-the-shelf",
+    "decidedBy": [
+      "the computer takes off six instead of three",
+      "five or six people are at work at the same time"
+    ],
+    "why": "The programmer is right as long as one person is at the shelf. With six, two of them see 40, one sends 37 and the other 38, and the goods of one of them never leave the computer. So it must stay “3 off”, and that can’t come twice without harm. Each time somebody types, the scanner gives it a key and keeps it for every try. The computer saves the key together with the three. An hour later the three are still gone, so the report still counts.",
+    "cost": "Keys to keep for more than an hour, and a scanner that keeps them when its battery is changed.",
+    "whatFlips": "If somebody counted the whole shelf while nobody else was there, “37 on shelf 88” would be the better message.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "The name is saved together with the change, in one step"
+      },
+      {
+        "source": "aws-safe-retries",
+        "for": "A request that can come again without any further effect"
+      }
+    ]
+  }
+}

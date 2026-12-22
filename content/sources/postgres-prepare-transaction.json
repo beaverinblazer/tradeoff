@@ -1,0 +1,7 @@
+{
+  "id": "postgres-prepare-transaction",
+  "title": "PostgreSQL: PREPARE TRANSACTION",
+  "url": "https://www.postgresql.org/docs/current/sql-prepare-transaction.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

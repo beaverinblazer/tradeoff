@@ -1,0 +1,36 @@
+{
+  "id": "still-right-first-of-the-month",
+  "card": "note",
+  "note": "is-the-data-still-right",
+  "domain": "clinics",
+  "text": "On the first of each month, a program checks if all lab results still belong to an existing patient. Backups are kept for fourteen days. In a new version, a mistake cuts a few results loose from their patients every day. The version went out on 3 March.",
+  "choices": [
+    {
+      "id": "no-good-backup-left",
+      "text": "When it is found, there is no backup left from before the mistake"
+    },
+    {
+      "id": "found-in-time",
+      "text": "It is found on 1 April, and the backup of 2 March puts it right"
+    },
+    {
+      "id": "only-the-last-days",
+      "text": "Only the results of the last fourteen days are lost"
+    },
+    {
+      "id": "backup-would-notice",
+      "text": "The backups would have stopped, for they don’t copy broken data"
+    }
+  ],
+  "key": {
+    "answer": "no-good-backup-left",
+    "why": "From 3 March to 1 April are 29 days, and the oldest backup is from 18 March. It has the mistake in it too. A backup copies what is there, right or wrong. So look more often than the backups reach back: every day, or at least every week.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-data-integrity",
+        "for": "Find mistakes early, before they can no longer be put right"
+      }
+    ]
+  }
+}

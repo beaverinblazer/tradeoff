@@ -1,0 +1,7 @@
+{
+  "id": "postgres-vacuuming",
+  "title": "PostgreSQL: Routine vacuuming",
+  "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

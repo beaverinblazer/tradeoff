@@ -1,0 +1,7 @@
+{
+  "id": "redis-scripts",
+  "title": "Redis: Scripting with Lua",
+  "url": "https://redis.io/docs/latest/develop/programmability/eval-intro/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

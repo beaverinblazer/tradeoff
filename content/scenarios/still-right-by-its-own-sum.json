@@ -1,0 +1,36 @@
+{
+  "id": "still-right-by-its-own-sum",
+  "card": "note",
+  "note": "is-the-data-still-right",
+  "domain": "payments",
+  "text": "A payment company keeps for each shop the sum it owes it. To be on the safe side, a program goes through all shops each night. It works the sum out again from the payments, with the same piece of code that is used by day, and compares. For two years it hasn’t found a single difference.",
+  "choices": [
+    {
+      "id": "same-mistake-twice",
+      "text": "A mistake in that code makes both sums wrong in the same way"
+    },
+    {
+      "id": "proves-it-right",
+      "text": "After two years without a difference, the sums are proved to be right"
+    },
+    {
+      "id": "no-longer-needed",
+      "text": "The program can be switched off, for it never finds anything"
+    },
+    {
+      "id": "compare-more-often",
+      "text": "It should run every hour, and then it would find something"
+    }
+  ],
+  "key": {
+    "answer": "same-mistake-twice",
+    "why": "The program finds out if somebody has changed a sum by hand, or if a change got lost. It can’t find a mistake in the sums themselves, for it makes the same one. A check needs a second way: other code, or better, numbers from somebody else. The bank’s statement knows how much really went out.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-data-integrity",
+        "for": "Checks that stand apart from the system, since the program itself may be wrong"
+      }
+    ]
+  }
+}

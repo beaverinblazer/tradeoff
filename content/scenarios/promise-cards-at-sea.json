@@ -1,0 +1,40 @@
+{
+  "id": "promise-cards-at-sea",
+  "card": "fork",
+  "decision": 49,
+  "domain": "payments",
+  "text": "A ferry is at sea for three hours, without a line to any bank. Only the bank can say if a card is good. On trips when the bar took cards all the same and sent the payments from the port, one in 250 was refused afterwards. A trip has about 400 of them, €14 each. On trips when the bar took only cash, it sold for €3,300 instead of €5,600. Guests may leave the ship as soon as it is in port, and nobody can find them again.",
+  "reasons": [
+    {
+      "id": "small-loss",
+      "text": "What is lost on bad cards is far less than what cash alone loses"
+    },
+    {
+      "id": "only-bank-knows",
+      "text": "Only the bank knows if a card is good, so nobody should get a drink before"
+    },
+    {
+      "id": "pay-in-port",
+      "text": "The guests are on board for three hours, so all of it can wait until the port"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "small-loss",
+    "decidedBy": ["one in 250 was refused afterwards", "it sold for €3,300 instead of €5,600"],
+    "why": "Of 400 payments one or two are refused, at €14 each: about €22 a trip. To avoid that, the bar would give up €2,300. Nobody will bring back the €22, and nobody has to: here, to make it good means that the bar carries the loss itself. To wait for the port helps only as long as the guests are still there, and they leave at once.",
+    "cost": "About €22 a trip, and a rule for how much one card may buy.",
+    "whatFlips": "If the ship also sold watches for €2,000, one bad card would cost more than a whole evening of cash. Those should wait for the bank.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "Say yes at once and be ready to apologise, or wait and check: the business decides by what each costs"
+      },
+      {
+        "source": "building-on-quicksand",
+        "for": "Small sums are decided on the spot, large ones only after a check"
+      }
+    ]
+  }
+}

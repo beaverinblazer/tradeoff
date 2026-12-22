@@ -1,0 +1,7 @@
+{
+  "id": "postgres-mvcc",
+  "title": "PostgreSQL: Introduction to concurrency control",
+  "url": "https://www.postgresql.org/docs/current/mvcc-intro.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,44 @@
+{
+  "id": "only-one-hand-on-the-battery",
+  "card": "fork",
+  "decision": 29,
+  "domain": "energy",
+  "text": "A battery as large as a gym takes in cheap power and sells it when it is dear. One program tells it what to do, and a second one stands by. The first holds a lock that runs out after three seconds. About once a month a program stands still, for up to forty seconds. In March the other had long taken over when the first woke up and sent the order it had ready. That cost €6,000. If a program dies, the battery must have a new order within ten seconds. The battery has a small computer of its own.",
+  "reasons": [
+    {
+      "id": "battery-can-tell",
+      "text": "Whoever wakes up doesn’t know that it is late, but the battery can find out"
+    },
+    {
+      "id": "longer-than-the-sleep",
+      "text": "Forty seconds are the longest, so a limit of one minute is enough"
+    },
+    {
+      "id": "one-order-at-a-time",
+      "text": "The battery follows one order at a time, so there can’t be two"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "battery-can-tell",
+    "decidedBy": ["for up to forty seconds", "must have a new order within ten seconds"],
+    "why": "A limit of a minute would outlast the sleep. But if a program dies, the battery would wait a minute for its next order, and it may wait ten seconds. So the limit has to be shorter than the longest sleep, and one of them will wake up too late again. The battery can protect itself: each lock comes with a higher number, each order brings it along, and an order with a lower number than the last is refused.",
+    "cost": "The battery’s own program has to be changed, and every order must bring its number.",
+    "whatFlips": "If a wrong order cost a few cents, the lock alone would do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-distributed-locks",
+        "for": "Rising numbers are advised where correctness counts"
+      },
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "Locks that only save work, locks for correctness, and what a pause does to both"
+      },
+      {
+        "source": "aws-dynamodb-2025",
+        "for": "A slow worker wrote an old plan over a newer one"
+      }
+    ]
+  }
+}

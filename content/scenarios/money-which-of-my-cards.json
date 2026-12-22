@@ -1,0 +1,36 @@
+{
+  "id": "money-which-of-my-cards",
+  "card": "note",
+  "note": "money-in-a-database",
+  "domain": "events",
+  "text": "On a ticket site, buyers want to see which of their cards they have used. The team wants to keep the card numbers for that, encrypted. Payments go through a payment company, and so far no card number has touched the site’s own servers.",
+  "choices": [
+    {
+      "id": "last-four-are-enough",
+      "text": "The kind of card and its last four digits are enough, and they may be kept"
+    },
+    {
+      "id": "encrypted-is-fine",
+      "text": "Encrypted numbers don’t count as card numbers, so the rules don’t apply"
+    },
+    {
+      "id": "ask-each-time",
+      "text": "Nothing about a card may be kept, so buyers must type it in each time"
+    },
+    {
+      "id": "only-with-consent",
+      "text": "The numbers may be kept if the buyer has agreed to it"
+    }
+  ],
+  "key": {
+    "answer": "last-four-are-enough",
+    "why": "“Visa, ending in 4242” is all a person needs to know their card. The payment company sends these facts along with its answer, and they aren’t secret. A whole number, encrypted or not, brings the company under all of the rules, with perhaps more than 300 points to fulfil. All that for a line that nobody can read anyway.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "stripe-security",
+        "for": "Kind of card, last four digits and expiry date may be kept; storing whole numbers can mean more than 300 controls"
+      }
+    ]
+  }
+}

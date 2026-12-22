@@ -1,0 +1,36 @@
+{
+  "id": "checking-a-letter-too-early",
+  "card": "note",
+  "note": "checking-at-the-end",
+  "domain": "public",
+  "text": "At “serializable”, a program of the tax office reads all payments of a citizen, works out what is still owed, and sends an email with the sum. Then it saves that the email was sent. At that moment the database says: thrown out, please run again.",
+  "choices": [
+    {
+      "id": "may-never-have-been-true",
+      "text": "The sum in the email may never have been true"
+    },
+    {
+      "id": "true-when-read",
+      "text": "The sum was true when it was read, and only the note is missing"
+    },
+    {
+      "id": "only-sent-twice",
+      "text": "The sum is right, and the citizen only gets the email twice"
+    },
+    {
+      "id": "nothing-was-read",
+      "text": "The email was empty, for what is thrown out hasn’t read anything"
+    }
+  ],
+  "key": {
+    "answer": "may-never-have-been-true",
+    "why": "What a change has read counts only once the database has let it through. Before that it may have seen a mix that never existed in any order. An email can’t be thrown out with it. So first let the change through, with a note “to be sent”, and send afterwards. That it would also be sent twice is true, and the smaller harm.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "What was read isn’t valid until the transaction that read it has been let through"
+      }
+    ]
+  }
+}

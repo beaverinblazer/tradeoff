@@ -1,0 +1,7 @@
+{
+  "id": "serializable-snapshot-isolation",
+  "title": "Ports, Grittner: Serializable Snapshot Isolation in PostgreSQL (2012)",
+  "url": "https://arxiv.org/pdf/1208.4179",
+  "kind": "paper",
+  "opened": "2026-12-22"
+}

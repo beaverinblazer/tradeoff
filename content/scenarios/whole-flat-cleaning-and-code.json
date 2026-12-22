@@ -1,0 +1,40 @@
+{
+  "id": "whole-flat-cleaning-and-code",
+  "card": "fork",
+  "decision": 22,
+  "domain": "stays",
+  "text": "A firm lets 9,000 holiday flats. When a guest books, the flat goes onto the cleaning plan, and then a code for the door is made. Bookings, cleaning and doors are three services of three teams in three countries, each with its own releases. The cleaning plan is full about once a week, and then the booking has to be taken back. Each of the three can take back its part. The guest gets the code by email, and an hour later is fine. One proposal adds a fourth service that calls the other three.",
+  "reasons": [
+    {
+      "id": "few-and-apart",
+      "text": "The steps are few, each can be taken back, and the teams want to stay apart"
+    },
+    {
+      "id": "guest-without-code",
+      "text": "A guest in front of a locked door is the worst case, so all three must agree first"
+    },
+    {
+      "id": "somebody-leads",
+      "text": "Three teams never agree by themselves, so one part has to lead them"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "few-and-apart",
+    "decidedBy": ["three services of three teams", "Each of the three can take back its part"],
+    "why": "Booked, planned, code made: that is short enough for everybody to know it. Each service does its part and says so, and the next one begins. If the plan is full, the booking hears of it and is taken back. Nobody has to wait, for an hour is fine. A fourth service would work too, but somebody would have to look after it, for something that goes wrong once a week. And to get all three to agree first would tie three teams together at every booking.",
+    "cost": "To find out where a booking is stuck, one has to ask three teams.",
+    "whatFlips": "With a fourth and a fifth step, or a desk that has to say every day how far each booking is, one part that leads would be worth it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-saga",
+        "for": "Letting each step start the next suits few services; with more steps, one part should lead"
+      },
+      {
+        "source": "azure-saga",
+        "for": "Steps that are finished one by one, and undone by further steps if a later one fails"
+      }
+    ]
+  }
+}

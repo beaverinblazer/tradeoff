@@ -1,0 +1,18 @@
+{
+  "id": "waiting-for-each-other",
+  "area": "correctness-and-agreement",
+  "title": "As if one at a time, by waiting",
+  "text": "The oldest way to make many changes look as if they had run one after another: hold what you touch until you are done. Whoever reads a row keeps others from changing it. Whoever changes a row keeps the others away from it.\nIt can happen that two people each hold one thing and want the other’s. Both would wait for ever. The database notices that and throws one of them out, who then has to begin again. It is best to avoid it: if all take things in the same order, nobody can get stuck like that.",
+  "decisions": [21],
+  "sources": [
+    {
+      "source": "serializable-snapshot-isolation",
+      "for": "Holding everything that is read or written until the end is how nearly all other databases do serializable"
+    },
+    {
+      "source": "postgres-explicit-locking",
+      "for": "How two holders block each other, that one is thrown out, and that the same order for all prevents it"
+    }
+  ],
+  "ddia": [8]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "both-flea-market-saturday",
+  "card": "fork",
+  "decision": 21,
+  "domain": "payments",
+  "text": "A payment company has one row for each shop, with the sum it still has to pay out. At each sale a program reads the row, works out the fee and saves the new sum. The fee depends on the old sum, by rules that fill four pages of code and change every month. All of that takes 6 milliseconds. If the row has changed meanwhile, it begins again. That hardly ever happens. But on Saturdays a large flea market has 120 sales a second, and then every second sale begins again, some five times.",
+  "reasons": [
+    {
+      "id": "crowd-and-short",
+      "text": "On Saturdays they are in each other’s way all the time, and each needs only a moment"
+    },
+    {
+      "id": "most-days-calm",
+      "text": "On most days two sales of the same shop hardly ever meet"
+    },
+    {
+      "id": "many-rules",
+      "text": "The fee follows so many rules that only the database can keep them all"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "crowd-and-short",
+    "decidedBy": ["All of that takes 6 milliseconds", "every second sale begins again"],
+    "why": "120 sales of 6 milliseconds each make 720 milliseconds of work in every second. In a queue that fits, and each sale does its sum once. Beginning again does it twice or five times, and most of all when there is most to do. Four pages of rules don’t fit into one statement. And if the database watched over everything, it too would throw out one of two sales that meet, so they’d begin again as before.",
+    "cost": "On Saturdays a sale waits for those before it. And at about 160 sales a second the row is full.",
+    "whatFlips": "If the fee no longer depended on the old sum, the database could simply add each sale to the row in one step.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-explicit-locking",
+        "for": "Whoever holds a row makes others wait until the end; don’t hold one while waiting for somebody outside"
+      },
+      {
+        "source": "rfc-9110",
+        "for": "A change that is made only if nothing has changed since it was read"
+      }
+    ]
+  }
+}

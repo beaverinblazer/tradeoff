@@ -1,0 +1,36 @@
+{
+  "id": "really-a-second-look",
+  "card": "note",
+  "note": "really-one-at-a-time",
+  "domain": "energy",
+  "text": "One thread changes the limits of 5,000 car chargers, one after another. Each change reads the limits of a street, works out a new one and saves it. A new colleague has learnt that somebody else may change the rows in between. So each change now looks again before saving, and starts over if a row is different.",
+  "choices": [
+    {
+      "id": "never-happens",
+      "text": "The second look will never find anything, for nobody can come in between"
+    },
+    {
+      "id": "now-it-is-safe",
+      "text": "Only now are the limits safe, for before that two could overlap"
+    },
+    {
+      "id": "needed-when-busy",
+      "text": "It is of use only when many changes come at the same time"
+    },
+    {
+      "id": "must-hold-as-well",
+      "text": "It isn’t enough, and the rows of the street must be held too"
+    }
+  ],
+  "key": {
+    "answer": "never-happens",
+    "why": "“In between” doesn’t exist here: the next change begins when this one has ended. What the colleague has learnt is right for databases where many work at once. Here it costs a little time and frightens the next reader. But if a second program ever writes to the same rows, all of this is no longer true.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "redis-scripts",
+        "for": "A script can read, decide and write, and nothing happens in between"
+      }
+    ]
+  }
+}

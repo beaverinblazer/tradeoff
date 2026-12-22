@@ -1,0 +1,36 @@
+{
+  "id": "still-right-fifty-hours-a-night",
+  "card": "note",
+  "note": "is-the-data-still-right",
+  "domain": "video",
+  "text": "A video site wants to know every night if its data still agrees. A full check of everything takes fifty hours. Payments to creators take one of them, the rest is views, titles and subtitles. At night there are six hours in which the machines have time.",
+  "choices": [
+    {
+      "id": "payments-and-a-tenth",
+      "text": "Payments every night, and a tenth of all the rest"
+    },
+    {
+      "id": "everything-weekly",
+      "text": "Everything once a week, at the weekend, in one go"
+    },
+    {
+      "id": "payments-only",
+      "text": "Payments every night, and the rest not at all"
+    },
+    {
+      "id": "random-six-hours",
+      "text": "Six hours of whatever comes first, each night anew"
+    }
+  ],
+  "key": {
+    "answer": "payments-and-a-tenth",
+    "why": "One hour for the payments, and a tenth of the other 49 hours is about five: that fits into six. A mistake with money is found the next morning, one in a subtitle after ten days at most. A full check at the weekend would need more hours than a weekend’s nights have, and payments would be wrong for up to a week.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-data-integrity",
+        "for": "What matters most is checked daily, and very large checks are cut into parts, one a day"
+      }
+    ]
+  }
+}

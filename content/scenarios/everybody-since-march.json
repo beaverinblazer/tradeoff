@@ -1,0 +1,36 @@
+{
+  "id": "everybody-since-march",
+  "card": "note",
+  "note": "everybody-says-yes-first",
+  "domain": "platform",
+  "text": "Since March, some rows in a PostgreSQL database can’t be changed. A list shows why: a change is waiting there that was prepared for a two-phase commit, by a program that has been switched off since. “Let’s restart the database tonight,” says a colleague, “then it’s gone.”",
+  "choices": [
+    {
+      "id": "still-there",
+      "text": "It will still be there, for a promise must survive a restart"
+    },
+    {
+      "id": "gone-by-morning",
+      "text": "It will be gone, for a restart ends all open transactions"
+    },
+    {
+      "id": "finished-by-itself",
+      "text": "It will be finished, for the database had said yes to it"
+    },
+    {
+      "id": "gone-with-the-program",
+      "text": "It would have ended with its program, so it must be something else"
+    }
+  ],
+  "key": {
+    "answer": "still-there",
+    "why": "An ordinary open transaction would be gone after a restart. But this one has said “I can finish, even after a crash”, and so it is on disk. Nobody but the one who asked, or a person in its place, may end it. Somebody has to find out how it went in the other database, and then finish it here or roll it back by hand.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-prepare-transaction",
+        "for": "A prepared transaction is stored on disk, belongs to no session, and must be ended by a command"
+      }
+    ]
+  }
+}

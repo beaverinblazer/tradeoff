@@ -1,0 +1,36 @@
+{
+  "id": "waiting-more-patience",
+  "card": "note",
+  "note": "waiting-for-each-other",
+  "domain": "logistics",
+  "text": "In a freight program, about twelve changes a day are thrown out with the message “deadlock detected”. The user reads “Error”, and the change is gone. A colleague proposes that the database should wait a full minute before it throws anybody out. So far it waits for a second.",
+  "choices": [
+    {
+      "id": "a-minute-for-nothing",
+      "text": "The same changes are thrown out, only 59 seconds later"
+    },
+    {
+      "id": "most-will-pass",
+      "text": "Most of them get through, for a minute is long enough for the other"
+    },
+    {
+      "id": "fewer-but-some",
+      "text": "Fewer are thrown out, but whoever is waiting waits longer"
+    },
+    {
+      "id": "gone-for-good",
+      "text": "None is thrown out any more, for the two will sort it out"
+    }
+  ],
+  "key": {
+    "answer": "a-minute-for-nothing",
+    "why": "If two wait for each other, time doesn’t help. Neither can go on until the other lets go. With a minute’s patience, both stand for a minute, and everybody behind them too. The cure is to take the rows in the same order everywhere. And whoever is thrown out all the same must be run again by the program, not by the user.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-explicit-locking",
+        "for": "Neither can go on until one is ended; the other can then finish, and the one that was ended is run again"
+      }
+    ]
+  }
+}

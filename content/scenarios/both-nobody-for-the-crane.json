@@ -1,0 +1,40 @@
+{
+  "id": "both-nobody-for-the-crane",
+  "card": "fork",
+  "decision": 21,
+  "domain": "logistics",
+  "text": "In a warehouse, each night shift needs somebody who may drive the crane. Workers give shifts away on their phones, about 300 a day. The program counts who else on that night has the licence, and if there is somebody, it takes the worker off. On Friday Ada and Ben gave away the same night in the same second, and until morning the crane stood still. There are such rules for first aid, for the keys and for hours of rest too. They are checked in nine places of the code, and every spring new ones are added.",
+  "reasons": [
+    {
+      "id": "own-row-each",
+      "text": "Each of the two changed only a row of their own, and the rule is about all of the rows"
+    },
+    {
+      "id": "few-a-day",
+      "text": "With 300 a day two seldom meet, so it is enough to look at the row again when saving"
+    },
+    {
+      "id": "crane-is-dear",
+      "text": "A night without a crane is expensive, so the rows of that night must be held"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "own-row-each",
+    "decidedBy": ["counts who else on that night has the licence", "in nine places of the code"],
+    "why": "Ada’s row was unchanged when Ada saved, and so was Ben’s. So a second look at one’s own row finds nothing. Together they broke a rule that neither broke alone. To hold all rows of the night would help with the crane. But rest between shifts reaches into other nights, and nobody will find all nine places again each spring. If the database lets changes through only when they could have run one after another, the rules hold wherever they stand.",
+    "cost": "Now and then a worker’s tap is thrown out and has to run again, and every program that changes shifts must be able to do that.",
+    "whatFlips": "If the crane were the only rule, checked in one place, it would be enough to hold the rows of that night.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "serializable-snapshot-isolation",
+        "for": "Two people go off duty at the same time, each because the other is still there, and how the database can notice it"
+      },
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "Serializable lets changes through only if they could have run one after another; the others must run again"
+      }
+    ]
+  }
+}

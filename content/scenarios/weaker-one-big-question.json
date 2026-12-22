@@ -1,0 +1,36 @@
+{
+  "id": "weaker-one-big-question",
+  "card": "note",
+  "note": "what-weaker-isolation-lets-through",
+  "domain": "energy",
+  "text": "One single question adds up the use of 900,000 meters and takes two minutes. Readings come in all the while. The database is at its usual setting. A colleague wants a stricter one for this report, “or it mixes old numbers with new ones”.",
+  "choices": [
+    {
+      "id": "already-one-moment",
+      "text": "It can stay as it is, for all that it sees is from one moment"
+    },
+    {
+      "id": "mixes-indeed",
+      "text": "The colleague is right, for two minutes are long enough for a mix"
+    },
+    {
+      "id": "stop-the-readings",
+      "text": "New readings must wait until the two minutes are over"
+    },
+    {
+      "id": "run-it-twice",
+      "text": "It should run twice, and count only if both sums are equal"
+    }
+  ],
+  "key": {
+    "answer": "already-one-moment",
+    "why": "A single question sees the data as it was when it began, however long it takes. What comes in during the two minutes isn’t in it. The mix would only be possible if the report asked two questions, one after the other. So the colleague’s rule is right for many reports, and not for this one.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-transaction-isolation",
+        "for": "A question sees only what was finished before it began"
+      }
+    ]
+  }
+}

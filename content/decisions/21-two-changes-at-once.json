@@ -1,0 +1,176 @@
+{
+  "number": 21,
+  "unit": 9,
+  "area": "correctness-and-agreement",
+  "question": "How do we stop two requests from spoiling each other’s change?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Let the database do it in one step (atomic statement or constraint)",
+      "winsWhen": "The whole rule fits into one row or one unique value.",
+      "costs": "A rule that no longer fits into one statement needs another way.",
+      "givenAwayBy": [
+        "atomic",
+        "atomic statement",
+        "one statement",
+        "single statement",
+        "single step",
+        "in one step",
+        "constraint",
+        "unique index",
+        "conditional update",
+        "compare-and-set"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Hold the rows first, and let the others wait (lock)",
+      "winsWhen": "Two often want the same row, and the work in between is short.",
+      "costs": "Everybody queues for that row, and two who hold one thing each can block each other.",
+      "givenAwayBy": [
+        "lock",
+        "row lock",
+        "SELECT FOR UPDATE",
+        "FOR UPDATE",
+        "pessimistic",
+        "pessimistic locking"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Look when saving if anything has changed, and if so start again (version check)",
+      "winsWhen": "Two seldom want the same row, or a person works on it for minutes.",
+      "costs": "Whoever comes second does the work again.",
+      "givenAwayBy": [
+        "version check",
+        "version number",
+        "optimistic",
+        "optimistic locking",
+        "If-Match",
+        "ETag"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Let the database act as if all ran one after another (serializable)",
+      "winsWhen": "The rule looks at several rows, and nobody can list every place that may break it.",
+      "costs": "Some changes are thrown out and must run again, and every program must be able to do that.",
+      "givenAwayBy": [
+        "serializable",
+        "serialisable",
+        "serializable isolation",
+        "isolation level",
+        "SSI",
+        "one after another"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What the rule may look at",
+      "values": {
+        "A": "One row, or one unique value",
+        "B": "The rows you hold",
+        "C": "The rows whose version you check",
+        "D": "Any rows"
+      }
+    },
+    {
+      "name": "When two want the same",
+      "values": {
+        "A": "The second is refused, or counts from the new number",
+        "B": "The second waits",
+        "C": "The second starts again",
+        "D": "One of the two starts again"
+      }
+    },
+    {
+      "name": "How long the work may take",
+      "values": {
+        "A": "No time at all: it is one statement",
+        "B": "Milliseconds",
+        "C": "Minutes, also with a person at it",
+        "D": "Short"
+      }
+    },
+    {
+      "name": "What the code must do",
+      "values": {
+        "A": "Read if the step was done or refused",
+        "B": "Take rows always in the same order",
+        "C": "Start again, or ask the person",
+        "D": "Start again, in every program that writes"
+      }
+    },
+    {
+      "name": "The bad moment",
+      "values": {
+        "A": "A new rule needs a second row",
+        "B": "Everybody wants one row",
+        "C": "Everybody wants one row",
+        "D": "A long change in the middle of many short ones"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How many rows does the rule look at?",
+    "How often do two want the same row in the same moment?",
+    "How long is it from reading to saving, and does something outside take part?",
+    "Can the work be done again without harm?"
+  ],
+  "whatFlips": [
+    "A rule over several rows, such as “somebody must stay on duty”, moves one step to serializable.",
+    "Clashes at every second try move a version check to a lock.",
+    "A person, or a slow call to somebody else, between reading and saving moves a lock to a version check.",
+    "If the sum gets a row of its own, a rule over many rows fits into one step again."
+  ],
+  "confusedWith": [
+    {
+      "decision": 29,
+      "why": "That one keeps two workers apart who write somewhere else. Here both write rows in one database, and the database can help."
+    },
+    {
+      "decision": 49,
+      "why": "First ask if the rule must hold before you say yes. If it may be broken and repaired, you may not need any of this."
+    }
+  ],
+  "keepInMind": [
+    "Reading fresh data doesn’t help by itself. Between your read and your save, somebody else can save too.",
+    "“We use transactions” is not an answer yet. At their usual setting, many databases let two transactions read the same number and both save.",
+    "Whichever you choose, somebody will be refused, wait or start again. Decide what the person sees then."
+  ],
+  "lens": {
+    "questions": [
+      "What happens if two people press in the same second?",
+      "Which rows does the rule look at?",
+      "How long is it from the read to the save, and what happens in between?",
+      "Who starts again when the database says no?"
+    ],
+    "warningSigns": [
+      "The code reads a number, works with it and saves the result, and nobody mentions a second request.",
+      "A row is held while a person decides or another company answers.",
+      "“It’s in a transaction, so it’s safe”, and nobody knows at which setting.",
+      "The database throws changes out, and the program only writes that into the log."
+    ],
+    "strongAnswer": "“The rule is one number in one row, so the database takes one off if there is one left, in one statement. If no row was changed, the customer reads “sold out”. Should the rule ever look at two dishes, this no longer holds, and we decide again.”"
+  },
+  "sources": [
+    {
+      "source": "postgres-transaction-isolation",
+      "for": "What each level lets through, that an update waits and then works with the new row, and that serializable needs programs which can start again"
+    },
+    {
+      "source": "postgres-explicit-locking",
+      "for": "Rows that are held make others wait, two holders can block each other, and holding one while a person decides is a bad idea"
+    },
+    {
+      "source": "postgres-constraints",
+      "for": "A unique or a check rule that the database keeps by itself, and that a check rule sees only its own row"
+    },
+    {
+      "source": "rfc-9110",
+      "for": "A change that is made only if the version is still the one that was read"
+    }
+  ],
+  "ddia": [8]
+}

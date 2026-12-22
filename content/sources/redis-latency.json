@@ -1,0 +1,7 @@
+{
+  "id": "redis-latency",
+  "title": "Redis: Diagnosing latency issues",
+  "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,7 @@
+{
+  "id": "aws-dynamodb-2025",
+  "title": "AWS: Summary of the Amazon DynamoDB service disruption in Northern Virginia, October 2025",
+  "url": "https://aws.amazon.com/message/101925/",
+  "kind": "postmortem",
+  "opened": "2026-12-22"
+}

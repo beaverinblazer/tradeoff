@@ -1,0 +1,18 @@
+{
+  "id": "everybody-says-yes-first",
+  "area": "correctness-and-agreement",
+  "title": "Everybody says yes first: two-phase commit from the inside",
+  "text": "One part, the coordinator, asks all the others: can you do it? Whoever says yes has written everything down and promises to be able to finish, even after a crash. From then on it may no longer change its mind. If all have said yes, the coordinator decides, writes that down and tells them. If one says no, nobody does anything.\nThe weak moment lies between the yes and the decision. If the coordinator dies then, the others don’t know how it ended. They may neither finish nor give up, and they keep holding their rows until it is back.",
+  "decisions": [22],
+  "sources": [
+    {
+      "source": "consensus-on-commit",
+      "for": "How it goes, and that all are stuck if the one that asks fails after everybody has said yes"
+    },
+    {
+      "source": "postgres-prepare-transaction",
+      "for": "What was promised is kept on disk, survives a crash, and goes on holding its rows"
+    }
+  ],
+  "ddia": [8]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "promise-a-rate-for-two-minutes",
+  "card": "fork",
+  "decision": 49,
+  "domain": "payments",
+  "text": "On a site for changing money, a customer types in €5,000 and sees how many pounds that makes. Then comes a page for the name and account of the person who gets them, which takes two minutes. The rate moves every second. When the site showed the new rate at the end, three in ten customers left. When it kept to the first rate, that cost it €5 a customer on average. It earns €12 on each. A bank would sell the site a fixed rate for up to three minutes, for €1.",
+  "reasons": [
+    {
+      "id": "two-cheap-minutes",
+      "text": "The customer needs two minutes, and an agreed rate for that time costs little"
+    },
+    {
+      "id": "last-rate-is-true",
+      "text": "The rate moves every second, so only the one at the end is true"
+    },
+    {
+      "id": "hardly-moves",
+      "text": "In two minutes a rate hardly moves, so the site can carry the difference"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "two-cheap-minutes",
+    "decidedBy": ["which takes two minutes", "for up to three minutes, for €1"],
+    "why": "Work out what each way costs for a customer. Asking again at the end loses three of ten, and with each of them €12: that’s €3.60. Keeping to the old rate at one’s own risk costs €5. A rate from the bank that holds for three minutes costs €1. The customer needs some time and has to know what is agreed. After three minutes the rate is gone, and the page shows a new one.",
+    "cost": "€1 also for the customers who never finish.",
+    "whatFlips": "If the bank asked €10 for the three minutes, it would be cheaper to show the new rate at the end.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "What is kept for a buyer for some minutes, and how strangers can misuse that"
+      },
+      {
+        "source": "stripe-limited-inventory",
+        "for": "A buyer gets a certain time, and then the thing goes back on sale"
+      }
+    ]
+  }
+}

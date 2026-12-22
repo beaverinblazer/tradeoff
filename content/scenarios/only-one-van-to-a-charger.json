@@ -1,0 +1,40 @@
+{
+  "id": "only-one-van-to-a-charger",
+  "card": "fork",
+  "decision": 29,
+  "domain": "energy",
+  "text": "Four offices send vans to broken car chargers. A new fault shows up on the screens of all four. A clerk rings a driver, which takes two or three minutes, and then presses “Send”. Last month two vans met at the same charger 31 times. A trip costs €120. Each fault is one row in a table that all offices use, with an empty field for the van. One office would like a fault to belong for ten minutes to whoever has opened it first.",
+  "reasons": [
+    {
+      "id": "one-field-one-van",
+      "text": "What may be there only once is the van in the row of the fault"
+    },
+    {
+      "id": "two-calls",
+      "text": "Two clerks should not have to ring drivers about the same fault"
+    },
+    {
+      "id": "dear-trip",
+      "text": "Each second trip costs €120, so every driver must be able to check who was first"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "one-field-one-van",
+    "decidedBy": ["Each fault is one row in a table", "with an empty field for the van"],
+    "why": "“Send” writes the van into the row, but only if the field is still empty. The second clerk reads that a van is on its way, and that driver stays at home. No trip is made twice, and nobody has to look after a lock. The ten minutes would also save some phone calls. But they would let a fault lie there whenever somebody opens it and then goes for coffee.",
+    "cost": "Now and then a clerk has rung a driver for nothing.",
+    "whatFlips": "If the work before “Send” were long and dear, it would be worth keeping the others away from the beginning.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-constraints",
+        "for": "The database itself refuses what may be there only once"
+      },
+      {
+        "source": "redis-distributed-locks",
+        "for": "A lock that runs out keeps others away only if the work ends in time, and is fine where two at once now and then are acceptable"
+      }
+    ]
+  }
+}

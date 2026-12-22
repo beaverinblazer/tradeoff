@@ -1,0 +1,43 @@
+{
+  "id": "only-one-list-of-machines",
+  "card": "fork",
+  "decision": 29,
+  "domain": "platform",
+  "text": "A company’s programs find each other through a table. It has one row for each of 40 services, with the machines it runs on. Every minute a program works out all 40 anew and changes the rows. It runs twice, and a lock that ends after ten seconds keeps the two apart. On Tuesday one of them needed forty seconds, because its disk was slow. It wrote its rows after the other had written newer ones, and 900 programs called machines that had been switched off. “One row for each service,” says a colleague. “The database will sort that out.”",
+  "reasons": [
+    {
+      "id": "old-comes-last",
+      "text": "The same row is changed again and again, and the older change can come last"
+    },
+    {
+      "id": "one-row-already",
+      "text": "There is one row for each service, and a second one can’t come into being"
+    },
+    {
+      "id": "slow-disk",
+      "text": "The disk was slow, and with a quicker one the work ends in time"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "old-comes-last",
+    "decidedBy": [
+      "Every minute a program works out all 40 anew",
+      "after the other had written newer ones"
+    ],
+    "why": "The database can refuse a second row. But nobody wrote a second one: the row was there, and the older list was written over the newer. So each lock needs a number that goes up, and the row keeps the number it was last changed with. A change with a lower number finds nothing to change. A quicker disk makes it rarer. The next time it will be the network.",
+    "cost": "Every program that writes to this table must bring its number and compare it.",
+    "whatFlips": "If each list were written once and never changed, one row for each service and minute, the database could simply refuse the second.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-dynamodb-2025",
+        "for": "A slow worker wrote an old plan over a newer one"
+      },
+      {
+        "source": "redis-distributed-locks",
+        "for": "Rising numbers are advised where correctness counts"
+      }
+    ]
+  }
+}

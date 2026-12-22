@@ -1,0 +1,7 @@
+{
+  "id": "postgres-explicit-locking",
+  "title": "PostgreSQL: Explicit locking",
+  "url": "https://www.postgresql.org/docs/current/explicit-locking.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

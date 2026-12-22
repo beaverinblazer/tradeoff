@@ -1,0 +1,48 @@
+{
+  "id": "promise-a-room-and-blue-boxes",
+  "card": "compare",
+  "decision": 49,
+  "cases": [
+    {
+      "domain": "stays",
+      "text": "A hotel has 140 rooms that are all alike. In good weeks it takes a few bookings more than it has rooms, because some guests never come. If all of them do, there is nearly always a room in the house across the street, which has the same owner."
+    },
+    {
+      "domain": "logistics",
+      "text": "A warehouse has confirmed forty blue boxes to a customer for Tuesday. On Monday evening a forklift runs over one of them. On the next shelf stand 600 more, which nobody has asked for yet."
+    }
+  ],
+  "choices": [
+    {
+      "id": "as-good-as-another",
+      "text": "One is as good as another, so the promise can still be kept"
+    },
+    {
+      "id": "more-than-there-is",
+      "text": "More was promised than there was, because some never come"
+    },
+    {
+      "id": "nobody-could-know",
+      "text": "Something happened that no program could have known"
+    },
+    {
+      "id": "same-owner",
+      "text": "Somebody else helps out, and it stays in the family"
+    }
+  ],
+  "key": {
+    "answer": "as-good-as-another",
+    "why": "The guest was promised a room, not room 214, and the customer forty boxes, not these forty. So a broken promise costs a walk across the street, or a walk to the next shelf. That makes it easy to say yes at once. The hotel knew that it was promising more than it had, and the warehouse didn’t: the forklift came later. If somebody had booked the one room with the balcony, there would be nothing to swap it for.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "Where one thing is as good as another, promises are easier to keep"
+      },
+      {
+        "source": "building-on-quicksand",
+        "for": "However good the check, the real world can still break a promise"
+      }
+    ]
+  }
+}
