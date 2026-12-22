@@ -1,0 +1,36 @@
+{
+  "id": "partly-who-hears-whom",
+  "card": "note",
+  "note": "part-of-it-works",
+  "domain": "clinics",
+  "text": "Three servers in a hospital call each other every second. B has heard nothing from C for a minute and reports: “C is down.” C has heard nothing from B and reports: “B is down.” A hears both of them.",
+  "choices": [
+    {
+      "id": "both-down",
+      "text": "B and C are both down, because each has been reported"
+    },
+    {
+      "id": "c-is-down",
+      "text": "C is down, because B was the first to notice it"
+    },
+    {
+      "id": "both-alive",
+      "text": "B and C are both working, and only the way between them is broken"
+    }
+  ],
+  "key": {
+    "answer": "both-alive",
+    "why": "Whoever sends reports is not down. Each of the two says what it sees, and draws the wrong conclusion. If B now took over C’s work, two servers would do it at the same time. “I can’t hear C” is a fact, and “C is down” is a guess.",
+    "runs": ["both-alive", "both-alive", "both-alive"],
+    "sources": [
+      {
+        "source": "slack-cells",
+        "for": "A fault in which the parts of one system disagreed about what was working"
+      },
+      {
+        "source": "aws-distributed-challenges",
+        "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+      }
+    ]
+  }
+}

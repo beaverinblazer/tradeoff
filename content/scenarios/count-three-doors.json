@@ -1,0 +1,36 @@
+{
+  "id": "count-three-doors",
+  "card": "note",
+  "note": "ways-to-count-for-a-limit",
+  "domain": "documents",
+  "text": "A program for documents allows each customer 90 calls a minute. Calls come in through three equal gateways, which take turns. Each of them counts what it sees itself, up to 90, and knows nothing of the others.",
+  "choices": [
+    {
+      "id": "stopped-at-ninety",
+      "text": "A customer is stopped after 90 calls, because all three have the same rule"
+    },
+    {
+      "id": "two-hundred-seventy",
+      "text": "A customer can make 270 calls a minute, and no gateway sees anything wrong"
+    },
+    {
+      "id": "stopped-at-thirty",
+      "text": "A customer is stopped after 30 calls, because each gateway sees only a third"
+    }
+  ],
+  "key": {
+    "answer": "two-hundred-seventy",
+    "why": "Each gateway gets every third call, so it reaches its 90 only when 270 have come in. Either they keep one count together, which takes a moment on every call. Or each allows a third, and that is right only as long as the calls are evenly spread. And if a fourth gateway is added, somebody has to remember it.",
+    "runs": ["two-hundred-seventy", "two-hundred-seventy", "two-hundred-seventy"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "A bucket that fills at a steady rate and allows a short burst; a limit divided among several servers"
+      },
+      {
+        "source": "azure-throttling",
+        "for": "Counting per fixed minute lets a burst through where two minutes meet; moving windows and buckets; counters on several servers have to agree"
+      }
+    ]
+  }
+}

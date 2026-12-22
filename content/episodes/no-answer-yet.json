@@ -1,0 +1,26 @@
+{
+  "id": "no-answer-yet",
+  "unit": 7,
+  "place": 1,
+  "title": "No answer yet",
+  "story": "The first Friday in Prague. The payment provider is slow, and nobody knows why. When our phone app hears nothing for a few seconds, it tries again: three tries in all. The gateway does the same with every call that reaches it, three tries in all. And so does the order service. Everybody only wanted to be careful.\n\nThe provider has written to us. They are getting an unusual number of calls from our side, and is something wrong?\n\n“Strange,” says Marek. “We don’t have that many customers.”",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "One customer presses “Pay” once, and no answer ever comes. How many calls does the provider get?",
+    "unit": "calls",
+    "key": {
+      "low": 26,
+      "high": 28,
+      "why": "The app calls three times. The gateway makes three out of each, so nine. The order service again makes three out of each of those: 27, for one tap and one pizza. Each of the three is careful, and together they are a flood, just when the provider has too much to do already. So one of them should try again, and the best one is the one next to the trouble. The others pass on what they hear."
+    }
+  },
+  "ladder": {
+    "decision": 24,
+    "steps": [1, 2]
+  },
+  "notes": ["why-silence-tells-so-little"]
+}

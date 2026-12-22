@@ -1,0 +1,36 @@
+{
+  "id": "silent-hundred-and-twenty",
+  "card": "note",
+  "note": "why-silence-tells-so-little",
+  "domain": "events",
+  "text": "A ticket seller sold 40,000 tickets in one evening. In 120 cases the bank didn’t answer in time, and the program sent the payment once more. All second ones were confirmed. The bank treats each payment as a new one. The next day it says that 30 of the first 120 had never reached it.",
+  "choices": [
+    {
+      "id": "ninety-twice",
+      "text": "90 buyers have paid twice"
+    },
+    {
+      "id": "thirty-twice",
+      "text": "30 buyers have paid twice"
+    },
+    {
+      "id": "nobody-twice",
+      "text": "Nobody has paid twice, because each buyer has one confirmation"
+    }
+  ],
+  "key": {
+    "answer": "ninety-twice",
+    "why": "30 of the 120 never got there. The other 90 did, and only the answer was missing. So 90 buyers have paid with the first try and again with the second. One confirmation means one answer that arrived, not one payment. In three of four cases the silence meant “done”.",
+    "runs": ["ninety-twice", "ninety-twice", "ninety-twice"],
+    "sources": [
+      {
+        "source": "aws-distributed-challenges",
+        "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+      },
+      {
+        "source": "stripe-low-level-errors",
+        "for": "After a lost connection, or an error on the other side, it isn’t clear whether the work was done"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "count-meters-at-midnight",
+  "card": "note",
+  "note": "ways-to-count-for-a-limit",
+  "domain": "energy",
+  "text": "Electricity meters measure every quarter of an hour. They keep the 96 values of a day and send them at midnight, one call for each, within a minute. For each meter a bucket is planned, into which one coin drops every quarter of an hour. A broken meter that sends all day is to be stopped.",
+  "choices": [
+    {
+      "id": "four-is-enough",
+      "text": "A bucket for four coins is enough, because 96 a day are four an hour"
+    },
+    {
+      "id": "room-for-all",
+      "text": "The bucket needs room for nearly 100 coins, although only four an hour drop in"
+    },
+    {
+      "id": "faster-pace",
+      "text": "A coin has to drop in every second, or honest meters are refused at midnight"
+    }
+  ],
+  "key": {
+    "answer": "room-for-all",
+    "why": "The pace is right: 96 coins a day for 96 calls. But the meter is quiet all day and needs them all at midnight, so they must have been saved up until then. A bucket for four would refuse 92 honest values. A coin a second would let a broken meter send 86,400 times a day. How much, and how much at once, are two numbers.",
+    "runs": ["room-for-all", "room-for-all", "room-for-all"],
+    "sources": [
+      {
+        "source": "aws-fairness",
+        "for": "A bucket that fills at a steady rate and allows a short burst; a limit divided among several servers"
+      }
+    ]
+  }
+}

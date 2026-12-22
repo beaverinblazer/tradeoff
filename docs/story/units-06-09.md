@@ -115,7 +115,7 @@ The menu service is down for ten minutes. Restaurants change their menus once or
 
 - **Ladder:** 25, steps 1–3
 - **Exercise (fork):** What should people see: the last menu we have, marked as old; an error that says what is wrong; or the page without its menu? *Answer:* the last menu we have. *Reason:* it is nearly always still true. Experts split here: some don't trust a second path that is hardly ever used.
-- **Diagram:** adds the page with its three parts: the menu, “people also ordered” and the payment.
+- **Diagram:** adds the service behind “people also ordered”, so that all three parts of the page are there.
 - **Notes:** N44
 
 ### 7.4 The other contract
@@ -156,7 +156,7 @@ It is 12:00, and every machine we have is running. The page that picks dishes fo
 
 ### 7.8 Why did the menus stop?
 
-The payment provider took thirty seconds for each answer. After five minutes no menu opened either, though menus have nothing to do with paying.
+The payment provider took thirty seconds for each answer. Less than half a minute later no menu opened either, though menus have nothing to do with paying.
 
 - **Ladder:** 48, steps 1–4
 - **Exercise (flaw):** Tap the part through which the trouble reached the menus. *Answer:* the 400 workers that all kinds of work share.

@@ -1,0 +1,53 @@
+{
+  "id": "strangers-at-the-counter",
+  "unit": 7,
+  "place": 5,
+  "title": "Strangers at the counter",
+  "story": "The search has been slow since Monday, and you look at who is asking. 8,000 addresses that we have never seen before each ask for two pages a second. The pages are of restaurants that don’t exist: number 1, number 2, number 3. None of them signs in.\n\nThey get as far as the order system. It looks in the database, finds nothing and says so. Very politely, 16,000 times a second. Our real customers ask 25,000 times a second at lunch.\n\n“They must be very hungry,” says Marek.",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Where do we stop them?",
+    "choices": [
+      {
+        "id": "in-each-service",
+        "text": "Inside each service, which knows what a call costs"
+      },
+      {
+        "id": "at-the-gateway",
+        "text": "At the gateway, with a limit for each customer"
+      },
+      {
+        "id": "at-the-edge",
+        "text": "At the edge of our network, with a limit for each address"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "no-name",
+        "text": "They have no customer’s name, and each step further in costs us more"
+      },
+      {
+        "id": "only-it-knows",
+        "text": "Only the service can tell whether there is such a restaurant"
+      },
+      {
+        "id": "all-pass-here",
+        "text": "Every call has to pass the gateway, so nobody gets round it there"
+      }
+    ],
+    "key": {
+      "answer": "at-the-edge",
+      "reason": "no-name",
+      "why": "Two pages a second from one address, all day: nobody chooses a lunch like that. The address is all we know about them, and it is enough. At the gateway we would have to count by customer, and they aren’t any. Inside the service the work is already half done. The edge is made for this: it says no thousands of times, and nobody behind it notices. Now and then an office that shares one address will be stopped too, so leave some room above what an office needs.",
+      "runs": ["at-the-edge", "at-the-edge", "at-the-edge"]
+    }
+  },
+  "ladder": {
+    "decision": 26,
+    "steps": [1, 2]
+  }
+}
