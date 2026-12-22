@@ -36,8 +36,8 @@
     "runs": ["touches-little", "touches-little", "touches-little"],
     "sources": [
       {
-        "source": "google-monolithic-codebase",
-        "for": "One place needs tools that grow with it"
+        "source": "swe-book-continuous-integration",
+        "for": "The tests that a change can reach are worked out from what depends on it"
       },
       {
         "source": "swe-book-version-control",

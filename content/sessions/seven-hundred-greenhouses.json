@@ -28,7 +28,7 @@
         "Repeats numbers without using them",
         "Works out one load, roughly, such as the reports a second",
         "Works that out, and sets the length of a dead line against the hours that plants can wait",
-        "Does that, and says which reports need not be sent or kept"
+        "Does that, and leaves something out because of it, such as reports that need not be sent"
       ]
     },
     {
@@ -38,7 +38,7 @@
         "One design, no reason",
         "A design with reasons, no other option",
         "Two options for one main choice, such as where the plan is kept, and what one of them costs",
-        "Two options for where the plan is kept and for how an order reaches a valve, what each costs and why one wins"
+        "Two options for two main choices, such as where the plan is kept or how an order reaches a valve, what each costs and why one wins"
       ]
     },
     {

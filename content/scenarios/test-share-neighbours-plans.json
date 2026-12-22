@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 97,
   "domain": "public",
-  "text": "When somebody wants to build a house, the town sends the plans to the neighbours. For four weeks they may object, and after that the plans come off the page. Hardly any neighbour has an account. Until last year the plans simply hung in the town hall, for all to see. Twice this year, a neighbour said in court: “I have never seen these plans.” The judge asked the town who had opened them, and when.",
+  "text": "When somebody wants to build a house, the town sends the plans to the neighbours. For four weeks they may object, and after that the plans come off the page. Hardly any neighbour has an account. Until last year the plans hung in the town hall, for all to see. Twice this year a neighbour said in court: “Nobody told me about this house.” The town could show that its letter had been sent. That was not enough, and both times a wall had to come down. If the page first asks for an identity card, about one neighbour in six will ring the town hall instead.",
   "reasons": [
     {
       "id": "who-and-when",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "C",
-    "why": "The plans are no secret, and any neighbour may pass them on. But a judge wants to know who opened them, and an address on the web can’t tell. Whoever has it gets in, and all look alike. That it ends after four weeks doesn’t change this. So each neighbour gets in with something that only they have, such as a code by post, and the town writes down the day.",
-    "cost": "One more step for every neighbour. Some will give up and ring the town hall.",
+    "why": "The plans are no secret, and any neighbour may pass them on. But in court it counts who has opened them, and an address on the web can’t tell. An address of their own for each neighbour comes closer, but anybody who picks up the letter can open it, and all of them look alike. That it ends after four weeks doesn’t change this. So the neighbours show who they are first, and the town writes down the day.",
+    "cost": "One more step for every neighbour, and one in six rings the town hall.",
     "whatFlips": "If no court asked any more, a simple address in the letter would be enough.",
     "reason": "who-and-when",
-    "decidedBy": ["The judge asked the town who had opened them"],
+    "decidedBy": ["The town could show that its letter had been sent", "That was not enough"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

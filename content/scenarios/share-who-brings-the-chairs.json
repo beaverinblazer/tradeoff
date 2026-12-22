@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 97,
   "domain": "events",
-  "text": "Ninety helpers put up a village festival. A page shows who does what: “Chairs: Tomas and Ivo, Friday at four.” It has no telephone numbers on it. The page opens with a long random address, which goes round in chats, for new helpers join until the last day. Last year the address was dead on Sunday at midnight, when the festival was over. On Monday nine people came to take everything down, and none of them knew where to begin. Somebody from the town finds that helpers should first show who they are.",
+  "text": "Ninety helpers put up a village festival. A page shows who does what: “Chairs: Tomas and Ivo, Friday at four.” It has no telephone numbers on it. The page opens with a long random address, which goes round in chats, for new helpers join until the last day. Last year the address was dead on Sunday at midnight, when the festival was over. On Monday nine people came to take everything down, and none of them knew where to begin. In November somebody still asked who had the benches. Somebody from the town finds that helpers should first show who they are.",
   "reasons": [
     {
       "id": "go-round",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "A",
-    "why": "What would a stranger do with “Chairs: Tomas and Ivo”? Come and help, at worst. The page has to reach people whom nobody knows yet, on the last day, by chat. Each question at the door would cost helpers. That it ends by itself protects nothing here, and last year it cost a Monday. If the address does get into the wrong hands, the organiser can switch it off and send round a new one.",
+    "why": "What would a stranger do with “Chairs: Tomas and Ivo”? Come and help, at worst. The page has to reach people whom nobody knows yet, on the last day, by chat. Each question at the door would cost helpers. That it ends by itself protects nothing here, and last year it cost a Monday. An end one week later would have saved the Monday, but not the benches. If the address does get into the wrong hands, the organiser can switch it off and send round a new one.",
     "cost": "Whoever has the address can read it. Switching it off shuts out all ninety.",
     "whatFlips": "If telephone numbers stood beside the names, or children were among the helpers, it would need more than an address.",
     "reason": "go-round",

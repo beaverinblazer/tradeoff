@@ -1,0 +1,40 @@
+{
+  "id": "time-half-past-two-twice",
+  "card": "fork",
+  "decision": 93,
+  "domain": "energy",
+  "text": "In four countries, a company charges 90,000 cars at night. Every afternoon the power exchange says which hours of the coming night are the cheapest. The server then writes down for each car when it begins, for example at half past two. The next afternoon that plan is thrown away. No driver ever looks at it. One night last October, 22,000 cars began an hour too late. “Put the country beside the hour,” says a programmer, “then a change of the clocks can’t catch us.”",
+  "reasons": [
+    {
+      "id": "known-already",
+      "text": "The moment is known already, and on a clock on the wall that hour can come twice"
+    },
+    {
+      "id": "own-clock",
+      "text": "Each country has its own clock, and the rules for it may change"
+    },
+    {
+      "id": "nobody-looks",
+      "text": "Nobody looks at the plan, so a plain hour is enough for the machines"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "In that October night the clocks were set back, and half past two came twice, so the cars that were to begin then took the wrong one. With the country beside it, the plan still can’t say which of the two is meant. The exchange sells hours that follow each other, so each is one moment, and it is known when the plan is written. No parliament changes the clocks between the afternoon and the night. So nothing is lost if the moment is saved, and nothing is left to guess.",
+    "cost": "If somebody reads the plan after all, a page has to turn the moments into the hours of each country.",
+    "whatFlips": "If the plan were written for six years ahead and the law said “from ten in the evening”, the hour and the country would be right.",
+    "reason": "known-already",
+    "decidedBy": ["The next afternoon that plan is thrown away", "began an hour too late"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "rfc-5545",
+        "for": "An hour on a clock can come twice when the clocks go back, and a point on the common line can’t"
+      },
+      {
+        "source": "w3c-time-zones",
+        "for": "Things that happen in order need points on a common line"
+      }
+    ]
+  }
+}

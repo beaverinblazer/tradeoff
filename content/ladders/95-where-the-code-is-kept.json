@@ -5,7 +5,7 @@
     {
       "change": "All six are in one place now. Every change waits for forty minutes, because all of them are tested each time. A tool that tests only what a change can reach would take a week to set up.",
       "best": "A",
-      "why": "What is slow isn’t the one place. It is that a comma on the receipt sets off the tests of the delivery fee. Take the six apart, and the tests are quick, but a new rule for prices is four changes again. A week for the tool, and most changes wait only for what they touch. This work never quite ends: the more code there is, the better the tools must be.",
+      "why": "What is slow isn’t the one place. It is that a comma on the receipt sets off the tests of the delivery fee. Take the six apart, and the tests are quick, but a new rule for prices is four changes again. A week for the tool, and most changes wait only for what they touch.",
       "youPay": "Tools that find out what a change touches, and somebody who looks after them."
     },
     {
@@ -29,6 +29,10 @@
     {
       "source": "swe-book-version-control",
       "for": "One version for everybody, and when separate places work well"
+    },
+    {
+      "source": "swe-book-continuous-integration",
+      "for": "Which tests must run is worked out from what depends on the change"
     }
   ]
 }

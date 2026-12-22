@@ -1,32 +1,21 @@
 {
   "id": "delete-three-wrong-lists",
-  "card": "fork",
+  "card": "messy",
   "decision": 96,
   "domain": "documents",
-  "text": "In a program for contracts, clerks delete about 200 drafts a day. A deleted draft gets a mark and can be brought back with one click. That happens about once a week and saves an hour of writing. 140 queries read the drafts, and each has to leave out those with a mark. Last year three forgot. One of them showed a customer an old price, which cost €4,000. In a separate place, somebody in support would need twenty minutes to fetch a draft. If there is a quarrel, a draft must still be found for a year.",
-  "reasons": [
-    {
-      "id": "never-in-a-list",
-      "text": "What is deleted must never turn up in a list, and some query will always forget the mark"
-    },
-    {
-      "id": "once-a-week",
-      "text": "Clerks delete the wrong draft every week, and one click puts it right"
-    },
-    {
-      "id": "no-draft-no-harm",
-      "text": "A draft that no longer exists can’t turn up in any list"
-    }
-  ],
+  "text": "In a program for contracts, clerks delete about 200 drafts a day. A deleted draft gets a mark and can be brought back with one click. That happens about once a week. 140 queries read the drafts, and each has to leave out those with a mark. Last year three forgot, and one of them showed a customer an old price, which cost €4,000. To put all 140 behind one view that leaves the marked ones out would take a month. In a separate place, somebody in support would need twenty minutes to fetch a draft. If there is a quarrel, a draft must still be found for a year.",
   "key": {
     "answer": "C",
-    "why": "The sums lie close together. In a separate place a clerk can still get a draft back, only slower: fifty times twenty minutes are about seventeen hours a year. The mark costs more care than time, in 140 queries and in each new one, and last year three forgot it, once for €4,000. A draft that lies elsewhere can’t slip into any list, whoever writes the next query. To delete it for good would be cleanest, but for a year it must still be found.",
+    "why": "In a separate place a clerk can still get a draft back, only slower: fifty times twenty minutes are about seventeen hours a year, against a month of work for the view. And a draft that lies elsewhere can’t slip into any list, whoever writes the next query, while somebody can always go past a view. To delete it for good would be cleanest, but for a year it must still be found.",
     "cost": "Seventeen hours of support a year, clerks who wait, and a second place that must be emptied when the year is over.",
     "whatFlips": "If forty clerks a week wanted a draft back, support would do little else, and the one click would be worth the care.",
-    "reason": "never-in-a-list",
-    "decidedBy": [
-      "Last year three forgot",
-      "somebody in support would need twenty minutes to fetch a draft"
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "With one view, 140 places that have to remember become one, and that is what went wrong last year. The click stays, and a clerk who has deleted the wrong draft goes on after a second. The month is spent once; the calls to support would come every week, for as long as there are clerks.",
+        "cost": "A month of work, and a rule that nobody reads the table directly, which somebody has to check.",
+        "whatFlips": "If programs of other firms read the table directly, no view could hold them."
+      }
     ],
     "runs": ["C", "C", "C"],
     "sources": [
@@ -39,5 +28,11 @@
         "for": "The case for them: the main defence against deletion by mistake"
       }
     ]
-  }
+  },
+  "constraints": [
+    "about once a week",
+    "Last year three forgot",
+    "would take a month",
+    "would need twenty minutes to fetch a draft"
+  ]
 }

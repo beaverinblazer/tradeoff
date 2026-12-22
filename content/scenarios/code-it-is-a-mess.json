@@ -50,7 +50,11 @@
       },
       {
         "source": "google-monolithic-codebase",
-        "for": "What engineers gain and what the tools cost"
+        "for": "What engineers value in one place, and that the tools matter"
+      },
+      {
+        "source": "swe-book-continuous-integration",
+        "for": "Tools that find out which tests a change can reach"
       }
     ]
   }

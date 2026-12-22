@@ -104,6 +104,10 @@
     {
       "source": "swe-book-version-control",
       "for": "One version of everything, and when separate repositories can work well"
+    },
+    {
+      "source": "swe-book-continuous-integration",
+      "for": "In one large place, tools work out from what depends on a change which tests must run"
     }
   ]
 }

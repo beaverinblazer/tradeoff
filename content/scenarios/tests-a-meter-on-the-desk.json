@@ -3,27 +3,27 @@
   "card": "fork",
   "decision": 98,
   "domain": "energy",
-  "text": "A program reads electricity meters over a cable. For its 500 tests, a firm offers a program that behaves like such a meter, for €6,000 a year. It is brought up to date twice a year. A meter itself costs €60. It answers within ten milliseconds, always in the same way, and it lies on a desk beside the coffee machine. Once a cleaner unplugged it, and for a morning all tests were red. Meters of this kind have been made in the same way for nine years.",
+  "text": "A program reads electricity meters over a cable. For its 500 tests, the maker of the meters gives away a program that behaves like one. It runs on every laptop and is brought up to date twice a year. In March it took a command that no real meter takes, and a technician had to drive to 300 houses. A meter itself costs €60. It answers within ten milliseconds, always in the same way. One lies on a desk. Once a cleaner unplugged it, and for a morning all tests were red. Eleven programmers work on it, some of them at home.",
   "reasons": [
     {
-      "id": "quick-and-simple",
-      "text": "It is quick, always answers the same, and there is hardly anything to set up"
+      "id": "everybody-can",
+      "text": "It is quick, always answers the same, and everybody can have one"
     },
     {
       "id": "unplugged",
       "text": "Tests mustn’t hang on something that a cleaner can unplug"
     },
     {
-      "id": "nine-years",
-      "text": "Such meters haven’t changed for nine years, so a program that imitates one will stay right"
+      "id": "makers-know",
+      "text": "Whoever makes the meters knows best how one behaves, and gives it away"
     }
   ],
   "key": {
     "answer": "C",
-    "why": "One uses something else in place of the meter if the meter is slow, moody or dear. This one is none of these: 500 tests at ten milliseconds are five seconds, and it costs as much as two dinners. What imitates it could be wrong in one point, and then 500 tests would be wrong in the same point. Against the cleaner a second meter helps, or a piece of tape.",
-    "cost": "If the meter fails, the tests are red, although nobody has made a mistake.",
+    "why": "One uses something else in place of the meter if the meter is slow, moody or dear. This one is none of these: 500 tests at ten milliseconds are five seconds, and eleven meters cost €660, once. The maker’s program is good, but it is still a second thing that has to be kept like the first, and in March it wasn’t. Against the cleaner a meter for everybody helps, or a piece of tape.",
+    "cost": "Eleven meters on eleven desks. If one of them fails, its tests are red, although nobody has made a mistake.",
     "whatFlips": "If the meter needed ten seconds for each answer, 500 tests would take well over an hour, and something quicker would have to answer.",
-    "reason": "quick-and-simple",
+    "reason": "everybody-can",
     "decidedBy": [
       "It answers within ten milliseconds, always in the same way",
       "A meter itself costs €60"

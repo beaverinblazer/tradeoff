@@ -36,7 +36,11 @@
       },
       {
         "source": "google-monolithic-codebase",
-        "for": "What one place gives, and the tools that it takes"
+        "for": "What one place gives, and that the tools matter"
+      },
+      {
+        "source": "swe-book-continuous-integration",
+        "for": "Tools that find out which tests a change can reach"
       }
     ]
   }
