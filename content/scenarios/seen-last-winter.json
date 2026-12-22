@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 52,
   "domain": "energy",
-  "text": "A firm has chargers for cars in four countries, with two million charges a day. In October all of them got new software. The team wants to know if a charge starts as quickly as it did last winter, in the cold as well. Each charger writes a detailed line about every charge. That is 900 GB a day, and the lines are thrown away after 14 days. A trial that follows single charges through all the services has begun in one town.",
+  "text": "A firm has chargers for cars in four countries, with two million charges a day. Next October all of them get new software. The team wants to be able to say then if a charge starts as quickly as it did this winter, in the cold as well. Each charger writes a detailed line about every charge. That is 900 GB a day, and the lines are thrown away after 14 days. A trial that follows single charges through all the services has begun in one town.",
   "reasons": [
     {
       "id": "year",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "A",
-    "why": "To compare two winters, something must last for more than a year. Thirteen months of lines would be about 350,000 GB. The time from plug to power, once a minute and for each country, fits on a small disk and answers the question. It has to begin today, because nobody can count last winter afterwards.",
-    "cost": "If it is slower, these numbers won’t say which charger it is, or why. And last winter is lost.",
+    "why": "To compare two winters, something must last for more than a year. Thirteen months of lines would be about 350,000 GB. The time from plug to power, once a minute and for each country, fits on a small disk and answers the question. It has to begin now, because nobody can count a winter afterwards.",
+    "cost": "If it is slower, these numbers won’t say which charger it is, or why.",
     "whatFlips": "The question which chargers are slow, and what they have in common. That can be found in 14 days of lines.",
     "reason": "year",
-    "decidedBy": ["as it did last winter", "thrown away after 14 days"],
+    "decidedBy": ["as it did this winter", "thrown away after 14 days"],
     "runs": ["A", "A", "A"],
     "sources": [
       {

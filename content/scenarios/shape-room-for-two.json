@@ -3,12 +3,12 @@
   "card": "shift",
   "decision": 51,
   "domain": "logistics",
-  "text": "A freight firm wants to pack a table with every scan of the last ten years more tightly. The table is needed at all hours. The plan is a tool that fills a second table in the background and then swaps the two. The table takes 6 TB of a disk of 10 TB, so the firm would have to move everything to a larger disk first, and that is a night’s work of its own.",
+  "text": "A freight firm wants to pack a table with every scan of the last ten years more tightly, which saves about a tenth. The table is needed at all hours. The plan is a tool that fills a second table in the background and then swaps the two. The table takes 6 TB of a disk of 10 TB, so the firm would have to move everything to a larger disk first, and that is a night’s work of its own.",
   "option": "C",
   "newFact": "Scans older than three years were moved to a store of their own. The table now takes 2 TB.",
   "key": {
     "answer": "much-more",
-    "why": "The plan was right for a table that is never quiet, but there was no room for two of them: 6 and 6 are more than 10. Now it is 2 and 2, on the same disk, and the night with the larger disk is not needed. There is also less to copy.",
+    "why": "The plan was right for a table that is never quiet, but there was no room for two of them: 6 and more than 5 are more than 10. Now it is 2 and less than 2, on the same disk, and the night with the larger disk is not needed. There is also less to copy.",
     "runs": ["much-more", "much-more", "much-more"],
     "sources": [
       {

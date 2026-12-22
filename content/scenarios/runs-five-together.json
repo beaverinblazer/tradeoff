@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 50,
   "domain": "platform",
-  "text": "A firm tests other people’s programs, 30,000 test runs a day. Each run needs five small programs that talk to each other through one shared folder, so all five must be on the same machine, and the database must be up before the rest. Their hosting platform starts each program wherever there is room, and in no order. Four runs in ten fail because of it. A fresh machine for each run would take 90 seconds to start, and most runs take 40. Four engineers do nothing but keep this part going.",
+  "text": "A firm tests other people’s programs, 30,000 test runs a day, and at noon a hundred go on at once. Each run needs five small programs that share one folder, so all five must be on the same machine, and the database must be up before the rest. Their hosting platform starts each program wherever there is room, and in no order. Four runs in ten fail because of it. A fresh machine for each run takes 90 seconds to start; most runs take 40. Four engineers look after this part.",
   "reasons": [
     {
       "id": "side-by-side",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "What fails is not size but control: which programs share a machine, and which starts first. A cluster of their own lets them say both. A machine for each run would do that too, but it would make a run of 40 seconds take 130. And four engineers can carry the work that a cluster brings.",
+    "why": "What fails is not size but control: which programs share a machine, and which starts first. A cluster of their own lets them say both. A machine for each run would do that too, but it would make a run of 40 seconds take 130. On machines that stay, the four would have to write what places, starts and clears a hundred groups, and that is what a cluster is. And four engineers can carry the work that a cluster brings.",
     "cost": "The cluster has to be updated and repaired, and that is a good part of what the four will do.",
     "whatFlips": "A platform that lets them start a group of programs together and in order. Then they could give the cluster back.",
     "reason": "side-by-side",

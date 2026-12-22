@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 52,
   "domain": "documents",
-  "text": "A firm for team documents has 8,000 customers. One of them says that opening a file sometimes takes 40 seconds. It opens about five files a day; all customers together open nine million. Opening a file passes six services. The firm keeps the full path of one opening in a thousand, picked by chance; its tool can’t do it in any other way. To keep all paths would cost €6,000 a month. A line in each service for every opening, with one common number, would cost €300. The firm has €1,000.",
+  "text": "A firm for team documents has 8,000 customers. One of them says that opening a file sometimes takes 40 seconds. It opens about five files a day; all customers together open nine million. Opening a file passes six services. The firm keeps the full path of one opening in a thousand, picked by chance; its tool can’t do it in any other way. To keep all paths would cost €6,000 a month. A line in each service for every opening, with the customer and one common number, would cost €300. The firm has €1,000.",
   "constraints": [
     "It opens about five files a day",
     "one opening in a thousand, picked by chance",

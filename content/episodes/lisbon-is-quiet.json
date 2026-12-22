@@ -3,7 +3,7 @@
   "unit": 8,
   "place": 7,
   "title": "Lisbon is quiet",
-  "story": "Lisbon has been on our system for a week, and it was a bad week. On Monday orders failed for an hour, on Wednesday they were slow, on Friday they failed again. Each time we learned of it when the telephone rang. Senhor Duarte has the number by heart.\n\n“When it’s quiet here, we don’t know if all is well or if nothing works,” say the three in Lisbon. They want to know that something is wrong before the telephone rings, how bad it is, and since when. They have two days to build it.",
+  "story": "Lisbon has been on our system for a week, and it was a bad week. On Monday orders failed for an hour, on Wednesday they were slow, on Thursday there was nothing on the menu, and on Friday they failed again. Most of it we learned when the telephone rang. Senhor Duarte has the number by heart.\n\n“When it’s quiet here, we don’t know if all is well or if nothing works,” say the three in Lisbon. They want to know that something is wrong before the telephone rings, how bad it is, and since when. They have two days to build it.",
   "diagram": {
     "id": "road-to-live",
     "step": 7
@@ -14,7 +14,7 @@
     "choices": [
       {
         "id": "numbers",
-        "text": "A few numbers over time, such as orders and failures per minute"
+        "text": "A few numbers over time, such as requests per minute and how many fail"
       },
       {
         "id": "lines",
@@ -42,7 +42,7 @@
     "key": {
       "answer": "numbers",
       "reason": "how-bad",
-      "why": "If something is wrong, how much and since when: that is three times a question about all orders together. Orders per minute, failures per minute and how long an order takes answer it, and an alarm can hang on them. For the cause you will want more, and soon. Then a line for each order shows what happened to Senhor Duarte’s, and a path shows where time was lost. But that is the second question. There is another view, though: some experts would record each order in full detail from the first day, and work the numbers out from that. With a hundred orders a day it would even be cheap.",
+      "why": "If something is wrong, how much and since when: that is three times a question about all orders together. A hundred orders a day are too few for a chart by the minute. But each brings about 400 requests, nearly 30 a minute, and when those fail or stop, it shows at once. An alarm can hang on that. For the cause you will want more, and soon. Then a line for each order shows what happened to Senhor Duarte’s, and a path shows where time was lost. But that is the second question. There is another view, though: some experts would record each order in full detail from the first day, and work the numbers out from that. With a hundred orders a day it would even be cheap.",
       "accepted": [
         {
           "answer": "lines",

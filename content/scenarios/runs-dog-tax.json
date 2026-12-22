@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 50,
   "domain": "public",
-  "text": "A county office has 140 small programs. One works out the dog tax, one tells which streets are closed for a fair. Each is opened about 40 times a day, works for two seconds and keeps nothing. The two people who look after them also mend the printers. All 140 are at a hosting firm that keeps each one running, day and night, for €18 a month apiece. Clerks are used to an answer within half a second.",
+  "text": "A county office has 140 small programs. One works out the dog tax, one tells which streets are closed for a fair. Each is opened about 40 times a day, works for a tenth of a second and keeps nothing. The two people who look after them also mend the printers. All 140 are at a hosting firm that keeps each one running, day and night, for €18 a month apiece. Clerks are used to an answer within half a second; a program that has to be started first needs one second more.",
   "reasons": [
     {
       "id": "idle",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "D",
-    "why": "40 calls of two seconds are 80 seconds a day. Keeping 140 programs ready for that costs 140 × €18, about €2,500 a month. If each starts only when it is called, almost all of that is gone. On machines or a cluster of their own the 140 would share a few machines cheaply, but somebody would have to look after those, and the two have printers.",
-    "cost": "The first clerk in the morning waits a second or three, and half a second is what they are used to.",
+    "why": "40 calls of a tenth of a second are four seconds a day. Keeping 140 programs ready for that costs 140 × €18, about €2,500 a month. If each starts only when it is called, almost all of that is gone. On machines or a cluster of their own the 140 would share a few machines cheaply, but somebody would have to look after those, and the two have printers.",
+    "cost": "Nearly every call has to start its program first, so clerks wait for more than a second and not for half of one.",
     "whatFlips": "Programs that are opened all day long, by thousands of people. Then little of the time would be idle.",
     "reason": "idle",
-    "decidedBy": ["works for two seconds and keeps nothing", "for €18 a month apiece"],
+    "decidedBy": ["works for a tenth of a second and keeps nothing", "for €18 a month apiece"],
     "runs": ["D", "D", "D"],
     "sources": [
       {

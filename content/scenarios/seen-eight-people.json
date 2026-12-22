@@ -19,29 +19,32 @@
     }
   ],
   "key": {
-    "answer": "A",
-    "why": "They learn of trouble days later, and that is what hurts first. If one question in ten fails, a count per minute shows it within minutes, and an alarm can hang on it. That is done in a day or two, for €20. That leaves time to try it out before the season. The table and the old phone would have to wait for the next step.",
-    "cost": "The next trouble like the one with the old phone will come by mail again.",
-    "whatFlips": "Troubles that are mostly small and always new. Then counts would look fine, and only the details would help.",
-    "reason": "most",
+    "answer": "B",
+    "why": "There is time for one thing, so it should be the one that answers most. How many questions fail can be counted from the lines, also for an alarm, so the four large troubles would show there too. And the table and the old phone would have been found on the first day. No list of counts made beforehand would have had them.",
+    "cost": "€900 a month, nearly a third more than today, and somebody who keeps people’s tax affairs out of the lines.",
+    "whatFlips": "Lines that cost as much as the assistant itself.",
+    "reason": "unknown",
     "decidedBy": [
-      "they hear of trouble only by mail, days later",
-      "four made one question in ten fail"
+      "There is time to build one thing",
+      "The other two hit only questions with a table in them, and only one old phone"
     ],
     "accepted": [
       {
-        "answer": "B",
-        "why": "There is time for one thing, so it should be the one that answers most. How many questions fail can be counted from the lines, also for an alarm, so the four large troubles would show there too. And the table and the old phone would have been found on the first day. No list of counts made beforehand would have had them.",
-        "cost": "€900 a month, nearly a third more than today, and somebody who keeps people’s tax affairs out of the lines.",
-        "whatFlips": "Ten times as many questions. Then a line for each would cost three times as much as the assistant.",
-        "reason": "unknown",
+        "answer": "A",
+        "why": "They learn of trouble days later, and that is what hurts first. If one question in ten fails, a count per minute shows it within minutes, and an alarm can hang on it. That is done in a day or two, for €20. That leaves time to try it out before the season. The table and the old phone would have to wait for the next step.",
+        "cost": "The next trouble like the one with the old phone will come by mail again.",
+        "whatFlips": "Troubles that are mostly small and always new. Then counts would look fine, and only the details would help.",
+        "reason": "most",
         "decidedBy": [
-          "There is time to build one thing",
-          "The other two hit only questions with a table in them, and only one old phone"
+          "they hear of trouble only by mail, days later",
+          "four made one question in ten fail"
         ]
       }
     ],
-    "runs": ["A", "A", "A"],
+    "contested": {
+      "why": "Google’s book would begin with counts and an alarm, because they are quick to build and show the large troubles. Others would begin with the lines, because every count can be worked out from them, and the next trouble may be one that nobody thought to count. Here the price allows both, and there is time for only one."
+    },
+    "runs": ["B", "B", "A"],
     "sources": [
       {
         "source": "sre-monitoring",

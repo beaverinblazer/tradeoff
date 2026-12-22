@@ -10,7 +10,7 @@
   },
   "exercise": {
     "kind": "outage",
-    "symptoms": "Sentry, July 2015. The company collects reports of faults from other people’s programs, a great many, day and night. On a Monday its main database suddenly takes no more changes. What is stored can still be read. The disk isn’t full, and nobody has released anything. It lasts for most of the working day in the United States, although several people are at work on it. In the end they empty one large table, and five minutes later all is well. What happened?",
+    "symptoms": "Sentry, July 2015. The company collects reports of faults from other people’s programs, a great many, day and night. On a Monday its main database suddenly refuses every change, in every table. What is stored can still be read. They move it to new machines with much more memory at once, and it goes on refusing. It lasts for most of the working day in the United States. In the end they empty one very large table, and five minutes later all is well. What happened?",
     "choices": [
       {
         "id": "numbers",
@@ -25,13 +25,13 @@
         "text": "A part of the disk was damaged, and it stopped writing until the damaged table had been emptied"
       },
       {
-        "id": "lock",
-        "text": "One large table was locked by a slow query, and all changes had to wait until it was emptied"
+        "id": "row-numbers",
+        "text": "One very large table had given out its last row number, so no new row fitted in until it was emptied"
       }
     ],
     "key": {
       "answer": "numbers",
-      "why": "The database, Postgres, gives each change a number, and there are only about two billion of them in use at a time. A clean-up in the background makes old numbers free again. On very large tables that were written to all the time, it had been too slow for a long while. When the supply was nearly used up, the database refused every change, to protect what was stored, until the clean-up was done. That took hours, so they gave up one large table. How many numbers are left can be read at any time, days before. This is the rare alarm about a cause that may wake somebody: certain, serious, and with time to do something. If it isn’t lost among twenty others."
+      "why": "The database, Postgres, gives each change a number, and there are only about two billion of them in use at a time. A clean-up in the background makes old numbers free again. On very large tables that were written to all the time, it had been too slow for a long while. When the supply was nearly used up, the database refused every change, to protect what was stored, until the clean-up was done. That took hours, so they gave up one large table. At Basecamp one table had no numbers left for its rows. Here it was the numbers for changes, which all tables share. How many numbers are left can be read at any time, days before. This is the rare alarm about a cause that may wake somebody: certain, serious, and with time to do something. If it isn’t lost among twenty others."
     },
     "postmortem": "sentry-2015"
   },

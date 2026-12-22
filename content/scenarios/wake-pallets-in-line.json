@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 38,
   "domain": "logistics",
-  "text": "In a cold store, the doors report every pallet, 9,000 an hour. Since one o’clock the database hasn’t taken any reports, and they wait in a line that has room for 50,000. When it is full, the oldest are thrown away. It is now two, and 14,000 are waiting. Pallets come and go as usual, and nobody has noticed anything. The first engineer comes at half past six. To get the line moving again takes ten minutes.",
+  "text": "In a cold store, the doors report every pallet, 9,000 an hour. Since half past twelve the database hasn’t taken any reports, and they wait in a line that has room for 50,000. When it is full, the oldest are thrown away. It is now two, and 13,500 are waiting. Pallets come and go as usual, and nobody has noticed anything. The first engineer comes at half past six. To get the line moving again takes ten minutes.",
   "reasons": [
     {
       "id": "full",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "There is room for 36,000 more, and 9,000 come in an hour: at six the line is full. Half an hour later the first engineer comes, and 4,500 reports are gone. Nobody will feel it before that, so an alarm on what people notice would be silent. The cause is certain, there are four hours, and ten minutes are enough.",
+    "why": "There is room for 36,500 more, and 9,000 come in an hour: just after six the line is full. When the first engineer comes, about 4,000 reports are gone. Nobody will feel it before that, so an alarm on what people notice would be silent. The cause is certain, there are four hours, and ten minutes are enough.",
     "cost": "Somebody gets up although nobody has complained. And this alarm has to be looked after when the numbers change.",
     "whatFlips": "Room for 60,000. Then the line would last until after seven, and a ticket would do.",
     "reason": "full",

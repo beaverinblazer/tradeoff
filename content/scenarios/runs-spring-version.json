@@ -3,7 +3,7 @@
   "card": "price",
   "decision": 50,
   "domain": "platform",
-  "text": "A firm that hosts code for others runs its 70 services on a cluster of its own. In March the maker of the cluster’s software announced: no more fixes for your version after June. In April three of the nine engineers tried the new version on a copy. Eleven services didn’t start on it. In May the page for invoices, promised for spring, was moved to autumn.",
+  "text": "A firm that hosts code for others runs its 70 services on a cluster of its own. An hour of computing costs a third less there than on a platform; that is €3,000 a month. In March the maker of the cluster’s software announced: no more fixes for your version after June. In April three of the nine engineers tried the new version on a copy. Eleven services didn’t start on it. In May the page for invoices, promised for spring, was moved to autumn.",
   "option": "B",
   "choices": [
     {
@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "people",
-    "why": "Nobody had built anything new or made a mistake. The cluster had a new version, as it does several times a year, and somebody had to see to it. That is what a cluster costs, and it shows in things that come later, not on a bill. Control is what they get for it.",
+    "why": "The €3,000 a month are real, but three engineers for a month cost several times that. Nobody had built anything new or made a mistake. The cluster had a new version, as it does several times a year, and somebody had to see to it. That is what a cluster costs, and it shows in things that come later, not on a bill. Control is what they get for it.",
     "runs": ["people", "people", "people"],
     "sources": [
       {

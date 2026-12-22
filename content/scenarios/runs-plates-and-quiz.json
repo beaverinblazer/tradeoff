@@ -1,0 +1,48 @@
+{
+  "id": "runs-plates-and-quiz",
+  "card": "compare",
+  "decision": 50,
+  "cases": [
+    {
+      "domain": "logistics",
+      "text": "A parking firm reads number plates from photos. A function does it, in 0.2 seconds for each photo, and keeps nothing. Photos come at all hours, three million a day. The bill for the function is €900 a month."
+    },
+    {
+      "domain": "events",
+      "text": "A concert hall has a quiz for visitors in the foyer, on the eleven evenings of its winter festival, for two hours each. Everybody plays for about ten minutes. The program runs in a container that is always on, all year. The bill for the container is €35 a month."
+    }
+  ],
+  "choices": [
+    {
+      "id": "fit",
+      "text": "What it runs on doesn’t fit how the work is spread over time"
+    },
+    {
+      "id": "moment",
+      "text": "Each piece of work is over in a moment"
+    },
+    {
+      "id": "waiting",
+      "text": "Most of the money goes into hours in which nobody comes"
+    },
+    {
+      "id": "no-need",
+      "text": "The work has outgrown the way it runs"
+    }
+  ],
+  "key": {
+    "answer": "fit",
+    "why": "Three million photos of 0.2 seconds are 600,000 seconds of work a day, and a day has 86,400. So about seven processors are busy day and night, and a function that is never idle is the dear way to have them. A container that is always on would suit that. The quiz is the other way round: 22 hours of work in a year, and 8,760 hours paid. It should start when somebody comes. Money for waiting is only the hall’s trouble, and work that has grown only the parking firm’s.",
+    "runs": ["fit", "fit", "fit"],
+    "sources": [
+      {
+        "source": "aws-fargate-or-lambda",
+        "for": "Functions for short, irregular work; containers for long and steady work"
+      },
+      {
+        "source": "cloud-programming-simplified",
+        "for": "With functions you pay for the time that the work takes, not for time in between"
+      }
+    ]
+  }
+}

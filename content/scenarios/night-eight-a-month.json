@@ -25,7 +25,7 @@
     "sources": [
       {
         "source": "sre-postmortem-culture",
-        "for": "Changes that come from a report must be followed up, or the report was for nothing"
+        "for": "The changes that a report asks for must really be put in place"
       }
     ]
   }

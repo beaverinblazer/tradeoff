@@ -176,10 +176,10 @@ The payment provider took thirty seconds for each answer. After five minutes no 
 
 ### 8.1 Three people in Lisbon
 
-The firm we bought has a hundred orders a day, three engineers and an order service that runs on a computer under a desk. It is an ordinary web program, busy all day and never very busy. “Just put it where everything else runs,” says somebody. But the lawyers want the two firms kept apart until spring, so our people may not touch it, and the three look after it on their own.
+The firm we bought has a hundred orders a day, three engineers and an order service that runs on a computer under a desk. It is an ordinary web program. As functions it would cost €5 a month, on a platform €60, but for functions it would have to be cut up. “Just put it where everything else runs,” says somebody. But the lawyers want the two firms kept apart until spring, so our people may not touch it, and the three look after it on their own.
 
 - **Ladder:** 50, steps 1–4
-- **Exercise (fork):** Where does their order service run: on machines they look after, on a cluster they run themselves, on a platform that runs their container for them, or as functions? *Answer:* on the platform. *Reason:* it is steady and ordinary work, and three people have no time to look after machines.
+- **Exercise (fork):** Where does their order service run: on machines they look after, on a cluster they run themselves, on a platform that runs their container for them, or as functions? *Answer:* on the platform. *Reason:* it is an ordinary program that is replaced in spring, and three people have no time for machines or for a rebuild.
 - **Diagram:** adds the computer under the desk.
 - **Notes:** N46
 
@@ -213,10 +213,10 @@ Lisbon gets our order system in place of its own. With a hundred orders a day, a
 
 ### 8.5 A few hundred milliseconds
 
-We want to add one small rule to the table of orders. On a copy of the database it took a few hundred milliseconds. “So nobody will notice,” says somebody.
+We want to add one small rule to the table of orders, for new orders only. On a copy of the database it took a few hundred milliseconds. “So nobody will notice,” says somebody.
 
 - **Ladder:** 51, steps 1–4
-- **Exercise (outage):** GoCardless (its report gives no year). A change to two empty tables, which nobody expects to take any time, starts on the live database. For fifteen seconds requests to the company time out, and then all is well again. What happened? *Answer:* the change waited for a lock behind a slow query, and every other query waited behind the change. *Postmortem:* [GoCardless](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/).
+- **Exercise (outage):** GoCardless (its report gives no year). A change to some empty tables, which nobody expects to take any time, starts on the live database. For fifteen seconds requests to the company time out, and then all is well again. What happened? *Answer:* the change waited for a lock behind a slow query, and every other query waited behind the change. *Postmortem:* [GoCardless](https://gocardless.com/blog/zero-downtime-postgres-migrations-the-hard-parts/).
 - **Diagram:** adds the table of orders, which the old and the new version both use.
 - **Notes:** N48
 
@@ -234,7 +234,7 @@ At 23:00 somebody tired empties a table in the test system. It was the other win
 Lisbon has been on our system for a week, and it was a bad week. Each time, we learned of the trouble from customers who called. The team there wants to know, before the phone rings, that something is wrong, how bad it is and since when.
 
 - **Ladder:** 52, steps 1–2
-- **Exercise (fork):** What do we add first: a few numbers over time, a line of text for everything that happens, or the path of each order through all services? *Answer:* a few numbers over time. *Reason:* the question is whether, how much and since when, not which customer. Some experts would record every event and work the numbers out from that.
+- **Exercise (fork):** What do we add first: a few numbers over time, a line of text for everything that happens, or the path of each order through all services? *Answer:* a few numbers over time. Orders are too few to watch by the minute, but each brings about 400 requests. *Reason:* the question is whether, how much and since when, not which customer. Some experts would record every event and work the numbers out from that.
 - **Diagram:** adds the person on duty, who has only a telephone.
 - **Notes:** N49
 
@@ -243,7 +243,7 @@ Lisbon has been on our system for a week, and it was a bad week. Each time, we l
 Placing an order now crosses nine services, one after another. It has become slow, and nine teams have looked at their own graphs: “Only one call in a hundred is slow with us.”
 
 - **Ladder:** 52, steps 3–4
-- **Exercise (estimate):** How many orders in a hundred meet at least one slow call? *Answer:* about 9 (8 to 10).
+- **Exercise (estimate):** About nine orders in a hundred meet a slow call now. If at most one in a hundred may, and all nine services get the same limit, a service may be slow in one call of how many? *Answer:* about 900 (800 to 1,000).
 - **Diagram:** adds the nine services in a row.
 - **Notes:** none
 
@@ -252,14 +252,14 @@ Placing an order now crosses nine services, one after another. It has become slo
 Last night the phone rang twenty times for the person on duty. Twenty times a server was busy, and twenty times it didn't matter. The next night the phone is switched to silent.
 
 - **Ladder:** 38, steps 1–4
-- **Exercise (outage):** Sentry, July 2015. On a Monday the main database suddenly refuses every write, for most of the working day. It can still be read. What happened? *Answer:* the database had used up its supply of transaction numbers, because its clean-up had fallen behind for a long time, and it stopped to protect the data. *Postmortem:* [Sentry, 2015](https://blog.sentry.io/transaction-id-wraparound-in-postgres/).
+- **Exercise (outage):** Sentry, July 2015. On a Monday the main database suddenly refuses every write, in every table, for most of the working day, also on new machines with more memory. It can still be read. What happened? *Answer:* the database had used up its supply of transaction numbers, because its clean-up had fallen behind for a long time, and it stopped to protect the data. *Postmortem:* [Sentry, 2015](https://blog.sentry.io/transaction-id-wraparound-in-postgres/).
 - **Diagram:** adds the alarms, with an arrow to the person on duty.
 - **Notes:** none
 
 ### AI sessions of unit 8
 
-- After 8.4, **your design**: sketch how Lisbon's customers move to our system without a lost order. Decisions 36, 50 and, from unit 5, 39.
-- After 8.9, **boss fight**: *One evening for the big table*. Hidden flaws: a change that holds a lock on half a billion rows at dinner time (51), a small share of customers first in a country too small to compare (36), and backups that nobody has ever brought back (45).
+- After 8.4, **your design**: sketch how Lisbon's customers move to our system without a lost order. Decisions 36 and, from unit 5, 39.
+- After 8.9, **boss fight**: *One evening for the big table*. Hidden flaws: a change that holds a lock on 300 million rows at dinner time (51), a small share of customers first in a country too small to compare (36), and backups that nobody has ever brought back (45).
 
 ## Unit 9: Doing it exactly right
 

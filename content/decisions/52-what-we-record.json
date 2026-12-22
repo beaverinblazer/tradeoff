@@ -111,7 +111,7 @@
   ],
   "keepInMind": [
     "Most systems begin with numbers and add the others when a question needs them.",
-    "A kind of number for each customer is no longer a number. A hundred thousand of them bring most tools to their knees.",
+    "A number for each customer, each kind of failure and each machine is soon tens of millions of numbers, and that is too much for the usual tools.",
     "Give each request a number of its own, and write it in every line. That is cheap, and it is half the way to its path."
   ],
   "lens": {
@@ -130,7 +130,7 @@
     "strongAnswer": "“First we want to see that something is wrong, before customers call. For that we count orders, failures and how long they take, and keep it for two years. If one restaurant calls, we look at the lines, which we keep for two weeks, without names. We don’t need the path yet: an order passes only two services.”"
   },
   "contested": {
-    "why": "What is the base? Google’s book on running large systems describes numbers, with alarms and charts, as a system that stands on its own, with everything else beside it. Charity Majors, who founded a firm that sells the other way, says: write one detailed event for each request, and work out all numbers from that. Then you can ask questions that nobody thought of before. The first is cheap at any size. The second pays off while events are few, or if you keep a sample of them. The split is about the base, not about single questions: which record tells you about one order is clear to both. Our cards each have one answer, because they say what the question is and what a line for everything would cost. The split begins where both are open."
+    "why": "What is the base? Google’s book on running large systems describes numbers, with alarms and charts, as a system that stands on its own, with everything else beside it. Charity Majors, who founded a firm that sells the other way, says: write one detailed event for each request, and work out all numbers from that. Then you can ask questions that nobody thought of before. The first is cheap at any size. The second pays off while events are few, or if you keep a sample of them. The split is about the base, not about single questions: which record tells you about one order is clear to both. Most of our cards have one answer, because they say what the question is and what a line for everything would cost. In one of them both are open, and there the split shows."
   },
   "sources": [
     {

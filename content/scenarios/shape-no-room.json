@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 51,
   "domain": "video",
-  "text": "A video site counts every view, 700 million rows with the seconds watched as text. They are to become numbers. For that the database writes every row again, into a new place, before it gives the old one back. The table takes 5.5 TB of an 8 TB disk, and it is the largest disk that the provider has. Views come in day and night. The table can’t be read for five hours on Tuesdays anyway, when it is saved. One program writes it and one reads it, and one team has both.",
+  "text": "A video site counts every view, 55 billion rows with the seconds watched as text. They are to become numbers. For that the database writes every row again, into a new place, before it gives the old one back. The table takes 5.5 TB of an 8 TB disk, and it is the largest disk that the provider has. Views come in day and night. The table can’t be read for five hours on Tuesdays anyway, when it is saved. One program writes it and one reads it, and one team has both.",
   "reasons": [
     {
       "id": "room",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "2.5 TB are free, and a second copy of the rows takes 5.5. That rules out the direct change as well as the rebuilt copy, even with a quiet Tuesday. A new column of numbers beside the old one takes a few gigabytes. New views fill both, old rows are filled in small portions, then the reading program moves.",
+    "why": "2.5 TB are free, and a second copy of the rows takes 5.5. That rules out the direct change as well as the rebuilt copy, even with a quiet Tuesday. A new column of numbers beside the old one takes a few hundred gigabytes. New views fill both, old rows are filled in small portions, then the reading program moves.",
     "cost": "Two programs to change more than once, weeks of filling, and an old column to remove at the end.",
     "whatFlips": "A disk twice as large. Then a copy could be rebuilt with little work for anybody.",
     "reason": "room",

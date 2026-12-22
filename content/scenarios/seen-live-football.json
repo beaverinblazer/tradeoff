@@ -3,7 +3,7 @@
   "card": "shift",
   "decision": 52,
   "domain": "video",
-  "text": "A site with films for hikers writes a line for every film that is started: which film, which device, how often the picture stopped. That is two million lines a day, for €150 a month. The team counts from them how often the picture stops, and looks up the five complaints it gets a week.",
+  "text": "A site with films for hikers writes a long line for every film that is started, with everything the player knows: which film, which device, each time the picture stopped. That is two million lines a day, for €150 a month. The team counts from them how often the picture stops, and looks up the five complaints it gets a week.",
   "option": "B",
   "newFact": "The site now shows football live. There are 400 million lines a day, and the complaints are still about five a week.",
   "key": {

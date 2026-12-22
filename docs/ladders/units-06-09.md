@@ -157,7 +157,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | A new column that may stay empty. The table is large, but the database adds such a column without rewriting it | **A** one direct change | A short limit on waiting for the lock, and trying again | PostgreSQL: ALTER TABLE; GoCardless |
 | 2 | The address moves to a table of its own, while old and new code both run | **B** in steps | Weeks in which both places are written | Stripe: Online migrations at scale; [GitLab: avoiding downtime in migrations](https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/) |
-| 3 | A number column must become larger, which locks half a billion rows for hours. Both versions of the code can live with it, and the disk is less than half full | **C** rebuild a copy and swap | Twice the space for a while, and a tool with limits of its own | PostgreSQL: ALTER TABLE; gh-ost |
+| 3 | A number column must become larger, which locks 300 million rows for more than an hour. Both versions of the code can live with it, and the disk is less than half full | **C** rebuild a copy and swap | Twice the space for a while, and a tool with limits of its own | PostgreSQL: ALTER TABLE; gh-ost |
 | 4 | The same change, on the table of 5,000 delivery zones | ↩ **A** one direct change | A lock for a moment | PostgreSQL: ALTER TABLE |
 
 ### 45. How do we get data back after someone destroys it?

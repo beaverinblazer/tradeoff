@@ -10,7 +10,7 @@
   },
   "exercise": {
     "kind": "outage",
-    "symptoms": "Cloudflare, July 2019. The company stands in front of a large part of the web and looks at each request before it passes it on. At 13:42 one small new rule is sent out, meant to spot attacks. For now it is only to count, and to block nobody. A few minutes later, processors all over the world are fully busy, and visitors see an error page in place of millions of sites. An attack is suspected, but there is none. At 14:07 the rules are switched off everywhere, and the web comes back. What happened?",
+    "symptoms": "Cloudflare, July 2019. The company stands in front of a large part of the web and looks at each request before it passes it on. At 13:42 one small new rule is sent out, meant to spot attacks. For now it is only to count, and to block nobody. A few minutes later, processors all over the world are fully busy, and visitors see an error page in place of every site that stands behind it. An attack is suspected, but there is none. At 14:07 the rules are switched off everywhere, and the web comes back. What happened?",
     "choices": [
       {
         "id": "enormous",

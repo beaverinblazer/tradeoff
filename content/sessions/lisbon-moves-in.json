@@ -6,7 +6,7 @@
   "version": 1,
   "unit": 8,
   "after": "a-hundred-orders-a-day",
-  "decisions": [36, 50],
+  "decisions": [36],
   "persona": "You are an experienced engineer who reviews a colleague’s sketch. You have moved many systems, and you remember best the ones that went wrong on the second day. You are calm and curious, and you like to ask “and where is that order now?”. You never design it for me.",
   "case": "Sketch how Lisbon’s customers move from their old system to ours without losing a single order.\nWhat we know:\n- 100 orders a day, most of them between 19:00 and 22:00, and about one an hour in the afternoon. An order is open for about 40 minutes.\n- Our system will run beside the old one for some weeks, with a switch between them.\n- The old system is one program on a platform that runs its container. Three people look after it, and one of them is away in the first week.\n- It has 9,000 customers with their addresses, and 700 vouchers that are not used up yet.\n- Lisbon’s app asks one address for everything. About a fifth of the phones have an app that is a year old.\n- Lisbon wants to be able to go back within a minute, also on the third day.\nDraw both systems, the switch, and what is written where, before, during and after the move. Follow one order that is open at the moment of the switch. Write down one number that you worked out, and one way that you decided against.",
   "guide": [
