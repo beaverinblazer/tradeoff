@@ -62,7 +62,7 @@
       "values": {
         "A": "No",
         "B": "No",
-        "C": "Yes"
+        "C": "Yes, as far as only they can open that mailbox"
       }
     },
     {
@@ -121,7 +121,11 @@
     },
     {
       "source": "aws-presigned-urls",
-      "for": "A link with an end works again and again until then"
+      "for": "A link with an end works again and again until then, and the logs show who made it, not who used it"
+    },
+    {
+      "source": "nist-authentication",
+      "for": "Codes sent by email are a way to confirm an address, but no strong proof of who somebody is"
     }
   ]
 }

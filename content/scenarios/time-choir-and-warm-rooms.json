@@ -37,7 +37,7 @@
     "sources": [
       {
         "source": "w3c-time-zones",
-        "for": "An offset holds for one day; a zone knows the changes"
+        "for": "For what lies ahead an offset isn’t enough; a zone knows the changes"
       },
       {
         "source": "rfc-5545",

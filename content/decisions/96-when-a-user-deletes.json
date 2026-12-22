@@ -83,7 +83,7 @@
   "whatFlips": [
     "If people call to have things brought back, at once becomes after a set time.",
     "If a law says that it must be kept, it goes to an archive.",
-    "If somebody asks for their personal data to be erased and no duty says keep it, waiting is no longer an option."
+    "If somebody asks for their personal data to be erased and no duty says keep it, a long wait is no longer an option."
   ],
   "keepInMind": [
     "Tell people what will happen, in the moment when they delete: “You can bring it back for 30 days.”",
@@ -103,7 +103,7 @@
     "strongAnswer": "“Eighty people a month delete a folder by mistake, so it can come back for 30 days. Then a job erases it. If somebody asks us to erase their data, that job runs the same day.”"
   },
   "contested": {
-    "why": "Is a mark worth its trouble? Google’s book on running large systems calls marking first and erasing later the main defence against mistakes, by users and by programs. Brandur Leach, who has worked with such marks for years, says that sooner or later a query forgets them, that the database can no longer guard the links between rows, and that hardly anything was ever brought back. Leach would move deleted rows into a table of their own. A colleague remembers it otherwise, and Leach says so too. What settles it is a number that you can look up: how many people a month ask for something back. Our cards say it, together with what a forgotten mark has cost, so each of them has one answer."
+    "why": "Is a mark worth its trouble? Google’s book on running large systems calls a way back for a limited time the main defence against deletion by mistake, by users and by programs. Brandur Leach, who has worked with such marks for years, says that a query can easily forget them, that the database can no longer guard the links between rows, and that hardly anything was ever brought back. Leach would move deleted rows into a table of their own. A colleague remembers it otherwise, and Leach says so too. What settles it is a number that you can look up: how many people a month ask for something back. Our cards say it, together with what a forgotten mark has cost, so each of them has one answer."
   },
   "sources": [
     {

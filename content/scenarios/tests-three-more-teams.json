@@ -17,7 +17,7 @@
       },
       {
         "source": "swe-book-larger-testing",
-        "for": "Without it there is no signal when the other side changes"
+        "for": "With only a stand-in, there is no signal when the other side changes"
       }
     ]
   }

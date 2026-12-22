@@ -32,7 +32,7 @@
     "sources": [
       {
         "source": "w3c-capability-urls",
-        "for": "Such addresses should end, since they stay in mails and histories"
+        "for": "Such addresses should end, since they stay in browser histories and are easily passed on"
       },
       {
         "source": "aws-presigned-urls",

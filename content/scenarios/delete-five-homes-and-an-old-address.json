@@ -37,11 +37,11 @@
     "sources": [
       {
         "source": "brandur-soft-deletion",
-        "for": "A forgotten mark shows deleted rows in some query sooner or later"
+        "for": "A query that forgets the mark shows rows that were deleted"
       },
       {
         "source": "google-aip-164",
-        "for": "What is marked should have a day on which it really goes"
+        "for": "Whoever only marks things as deleted should say when they really go"
       }
     ]
   }

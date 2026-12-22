@@ -72,7 +72,7 @@
   ],
   "keepInMind": [
     "“+02:00” is not a time zone. It says how far the clock was from UTC on one day, and not what it will be next March.",
-    "Times that lie in the past are easier: there, the exact moment is nearly always enough."
+    "Times that lie in the past are easier: there, the exact moment no longer changes. Keep the zone too if the local hour matters."
   ],
   "lens": {
     "questions": [

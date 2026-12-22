@@ -3,31 +3,28 @@
   "card": "fork",
   "decision": 1,
   "domain": "logistics",
-  "text": "A company stores goods for sixty shops. Trucks book their loading bay in its system, about 900 a day. For two years that number has risen by a quarter every three months. The system can take about 1,300. The last time the team replaced it, that took eight months. The two largest shops bring a third of the trucks. Their contracts end in spring, and nobody knows if they will stay.",
+  "text": "A company stores goods. Trucks book their loading bay in its system, about 1,650 a day, and that number has hardly moved in two years. The system can take about 1,800. The last time the team replaced it, that took eight months. Two years ago, one large customer sent 1,500 of the trucks, and all the small ones together 150. A year ago it was 1,350 and 300, and today it is 1,050 and 600. The large customer says that it may be back at 1,500 one day.",
   "reasons": [
     {
       "id": "growth-outweighs",
-      "text": "The growth soon makes up for the two shops, and a new design is slow to build"
+      "text": "What grows will soon outweigh what shrinks, and a new design is slow to build"
     },
     {
-      "id": "two-may-leave",
-      "text": "A third of the trucks may be gone in spring, so nobody can say yet what to build for"
+      "id": "level-for-two-years",
+      "text": "The number of trucks has hardly moved in two years, so there is no growth to build for"
     },
     {
-      "id": "sixty-are-known",
-      "text": "All sixty shops are known, so the largest size they can ever need can be worked out"
+      "id": "large-one-back",
+      "text": "The large customer may come back, so there must be room for all that it ever sent"
     }
   ],
   "key": {
     "answer": "B",
-    "why": "If the two shops stay, the system is full in five months. If they leave, a third of the trucks is gone, but at a quarter more every three months it is back after half a year, and the system is full in about ten. So their answer changes when it is full, not whether. A new design takes eight months, which is too long to wait and see. Ten times today lasts for two and a half years or more.",
-    "cost": "If the two shops leave, much of the new room stands empty for half a year longer. And one day the system must be replaced all the same.",
-    "whatFlips": "If the two shops brought nearly all of the trucks, or a new design took two weeks, their answer in spring would be worth waiting for.",
+    "why": "The total stands still only because two movements hide each other. The small ones double each year, so in a year they send 1,200 trucks. Even if the large one is down to 600 by then, the system is full. If it stays at 1,050, that takes only four months. A new design takes eight, so it is time to begin. Ten times today lasts for more than four years. That the large one may come back is a hope without a date.",
+    "cost": "Room that stands empty at first. And one day the system must be replaced all the same.",
+    "whatFlips": "If the small ones had stopped growing, or a new design took two weeks, today’s size with its limit written down would do.",
     "reason": "growth-outweighs",
-    "decidedBy": [
-      "For two years that number has risen by a quarter every three months",
-      "that took eight months"
-    ],
+    "decidedBy": ["1,350 and 300", "1,050 and 600", "that took eight months"],
     "runs": ["B", "B", "B"],
     "sources": [
       {

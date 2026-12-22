@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "w3c-capability-urls",
-        "for": "Such addresses should end when what they show is no longer needed"
+        "for": "Such addresses should end by themselves, for example after a week"
       },
       {
         "source": "aws-presigned-urls",

@@ -30,7 +30,7 @@
   "sources": [
     {
       "source": "w3c-capability-urls",
-      "for": "Secret links are easily passed on, should be the exception, should end, and can be withdrawn only for everybody"
+      "for": "Secret links are easily passed on, should be the exception and should end; if everybody has the same one, it can be withdrawn only for all"
     },
     {
       "source": "azure-shared-access",

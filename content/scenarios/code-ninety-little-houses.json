@@ -41,6 +41,10 @@
       {
         "source": "swe-book-continuous-integration",
         "for": "Tools that find out which tests a change can reach"
+      },
+      {
+        "source": "github-dependabot",
+        "for": "A program can open the change to a new version in each place that uses it"
       }
     ]
   }

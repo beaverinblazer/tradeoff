@@ -18,6 +18,10 @@
       {
         "source": "azure-shared-access",
         "for": "It isn’t possible to say directly who has used it"
+      },
+      {
+        "source": "nist-authentication",
+        "for": "Codes sent by email are a way to confirm an address, but no strong proof of who somebody is"
       }
     ]
   }

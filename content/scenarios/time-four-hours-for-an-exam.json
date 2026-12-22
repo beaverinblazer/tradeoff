@@ -33,7 +33,7 @@
       },
       {
         "source": "w3c-time-zones",
-        "for": "Working out lengths needs points on a common line"
+        "for": "A common line counts in equal steps, and the clock on a wall can jump"
       }
     ]
   }

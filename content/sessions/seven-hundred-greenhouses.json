@@ -36,7 +36,7 @@
       "scores": [
         "No design, or only names of products",
         "One design, no reason",
-        "A design with reasons, no other option",
+        "A design with reasons, no other option, or only other products for the same place",
         "Two options for one main choice, such as where the plan is kept, and what one of them costs",
         "Two options for two main choices, such as where the plan is kept or how an order reaches a valve, what each costs and why one wins"
       ]

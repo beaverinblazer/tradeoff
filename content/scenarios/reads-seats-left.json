@@ -22,7 +22,7 @@
     "answer": "A",
     "why": "Keep each number for five seconds after somebody has asked for it. The 500 that nearly everybody wants then cost the database at most 100 reads a second. The other tenth of the visitors are 800 a second, and even if none of them finds a copy, 900 are less than half of what it can bear. Some seconds late does no harm, since the buyer learns the truth at the moment of buying. More databases would do it too, for the price of three or four machines that mostly give the same answers again. And to bring the copies up to date with each sale buys an exactness that no buyer needs.",
     "cost": "Now and then a page says “4 left” when the last seat has just gone.",
-    "whatFlips": "If the visitors spread evenly over all 40,000 concerts, about half of them would find no copy. Those 4,000 reads a second are too many, and more databases would be the way.",
+    "whatFlips": "If the visitors spread evenly over all 40,000 concerts, about half of them would find no copy. Those 4,000 reads a second are too many, so the numbers would have to be older, or there must be more databases.",
     "reason": "same-few-hundred",
     "decidedBy": [
       "Nine of ten visitors look at the same 500 concerts",
@@ -33,6 +33,10 @@
       {
         "source": "aws-caching-strategies",
         "for": "What a cache that expires saves, and what it costs"
+      },
+      {
+        "source": "aws-read-replicas",
+        "for": "Reads can go to copies of the database, beyond what one can bear"
       }
     ]
   }

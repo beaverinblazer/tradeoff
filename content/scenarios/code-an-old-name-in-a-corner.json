@@ -30,11 +30,15 @@
     "sources": [
       {
         "source": "swe-book-version-control",
-        "for": "Without one common version, each part has the one that it last took"
+        "for": "One version for everybody, and what it can cost to have several"
       },
       {
         "source": "google-monolithic-codebase",
-        "for": "Dependencies are easier to keep up to date in one place"
+        "for": "In many places, what a service depends on stays as it is until its own team takes a new version"
+      },
+      {
+        "source": "github-dependabot",
+        "for": "A program can open the change to a new version in each place that uses it"
       }
     ]
   }

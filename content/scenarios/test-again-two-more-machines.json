@@ -32,7 +32,11 @@
     "sources": [
       {
         "source": "aws-safe-retries",
-        "for": "Requests that do no harm if they come twice, and a name for each request where that isn’t possible"
+        "for": "Requests that do no harm if they come twice, and how a name for each request makes that possible"
+      },
+      {
+        "source": "rfc-9110",
+        "for": "To say how something should be has the same effect once or many times"
       }
     ]
   }

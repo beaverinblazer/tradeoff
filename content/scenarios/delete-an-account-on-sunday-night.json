@@ -23,11 +23,11 @@
       },
       {
         "source": "gdpr-17",
-        "for": "If somebody asks for it, it has to go without undue delay"
+        "for": "If somebody asks for it and no reason to keep it remains, it has to go without undue delay"
       },
       {
         "source": "sre-data-integrity",
-        "for": "Accounts are also deleted by thieves"
+        "for": "Thieves who take over an account often delete what is in it"
       }
     ]
   }

@@ -34,6 +34,10 @@
       {
         "source": "swe-book-version-control",
         "for": "Separate ones can work where the work hangs together little"
+      },
+      {
+        "source": "github-dependabot",
+        "for": "A program can open the change to a new version in each place that uses it"
       }
     ]
   }

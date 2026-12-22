@@ -41,6 +41,14 @@
       {
         "source": "swe-book-continuous-integration",
         "for": "How the tests that a change can reach are found"
+      },
+      {
+        "source": "github-dependabot",
+        "for": "A program can open the change to a new version in each place that uses it"
+      },
+      {
+        "source": "azure-microservices-ci-cd",
+        "for": "Services in one repository can still be built and brought out one by one"
       }
     ]
   }

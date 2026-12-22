@@ -33,6 +33,10 @@
       {
         "source": "aws-caching-strategies",
         "for": "A copy with a time limit may be old, but not older than that"
+      },
+      {
+        "source": "azure-cache-aside",
+        "for": "The other way: with each change, the program removes the copy, and the next reader fetches a new one"
       }
     ]
   }

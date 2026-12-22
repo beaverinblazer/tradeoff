@@ -19,11 +19,15 @@
     "sources": [
       {
         "source": "google-monolithic-codebase",
-        "for": "A change across several parts can be made at once"
+        "for": "A shared part and those that use it can be changed at the same time"
       },
       {
         "source": "swe-book-version-control",
-        "for": "One version of everything, whatever is released when"
+        "for": "One version of everything, for all who work on it"
+      },
+      {
+        "source": "azure-microservices-ci-cd",
+        "for": "Services in one repository can still be built and brought out one by one"
       }
     ]
   }
