@@ -1,0 +1,122 @@
+{
+  "id": "lunch-for-forty-companies",
+  "title": "Lunch for forty companies",
+  "boxes": [
+    {
+      "id": "people",
+      "label": "People at work",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "lunch",
+      "label": "Lunch service",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "queue",
+      "label": "Queue of orders",
+      "kind": "queue",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "databases",
+      "label": "40 databases",
+      "kind": "store",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "kitchens",
+      "label": "Kitchens",
+      "kind": "client",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "stream",
+      "label": "Stream of changes",
+      "kind": "queue",
+      "column": 1,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "billing",
+      "label": "Billing",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "office",
+      "label": "Company’s office",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "people-order",
+      "start": "people",
+      "end": "lunch",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "lunch-saves",
+      "start": "lunch",
+      "end": "databases",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "lunch-queues",
+      "start": "lunch",
+      "end": "queue",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "queue-to-kitchens",
+      "start": "queue",
+      "end": "kitchens",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "changes-flow",
+      "start": "databases",
+      "end": "stream",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "stream-to-billing",
+      "start": "stream",
+      "end": "billing",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "monthly-bill",
+      "start": "billing",
+      "end": "office",
+      "label": "one bill a month",
+      "kind": "does-not-wait",
+      "from": 1
+    }
+  ]
+}
