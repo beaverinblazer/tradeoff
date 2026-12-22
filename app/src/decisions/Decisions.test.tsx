@@ -1,5 +1,5 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/preact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type { Learner } from '../schedule/fixture.ts';
 import { DecisionsView } from './Decisions.tsx';
 import {
@@ -12,8 +12,6 @@ import {
   testCard,
   upToFinalTest,
 } from './fixture.ts';
-
-afterEach(cleanup);
 
 const show = ({ history, day }: Learner, detail?: string, content = course) => {
   const { container } = render(

@@ -1,6 +1,6 @@
 import type { Session } from '@tradeoff/content/schema';
 import { cleanup, render, screen, waitFor } from '@testing-library/preact';
-import { afterEach, describe, expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { after, course, testCard, upToFinalTest } from '../decisions/fixture.ts';
 import { ProgressStore } from '../progress/store.ts';
 import type { Learner } from '../schedule/fixture.ts';
@@ -8,8 +8,6 @@ import { type History, emptyHistory, recordSession } from '../schedule/history.t
 import { course as sessionCourse } from '../sessions/fixture.ts';
 import { COACHING } from '../sessions/words.ts';
 import { Growth, GrowthView } from './Growth.tsx';
-
-afterEach(cleanup);
 
 const show = ({ history, day }: Learner, content = course) =>
   render(<GrowthView content={content} history={history} today={day} />).container.textContent;
