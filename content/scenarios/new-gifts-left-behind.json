@@ -1,0 +1,48 @@
+{
+  "id": "new-gifts-left-behind",
+  "card": "compare",
+  "decision": 79,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "A student set up a new store for the alarms of car chargers, and it worked well. In October the student went back to university. Since then an important update has been waiting, and two alarms have got lost."
+    },
+    {
+      "domain": "stays",
+      "text": "An outside firm gave a site for holiday homes a new search engine. Guests loved it. The firm’s contract ended in June. In August the disk was full, and for a whole day no guest could find a home."
+    }
+  ],
+  "choices": [
+    {
+      "id": "no-one-named",
+      "text": "Nobody had been named to look after it for good"
+    },
+    {
+      "id": "update-waits",
+      "text": "It was running without an important update"
+    },
+    {
+      "id": "outsiders",
+      "text": "People from another company had set it up"
+    },
+    {
+      "id": "too-slow",
+      "text": "It was not made for so much work"
+    }
+  ],
+  "key": {
+    "answer": "no-one-named",
+    "why": "Both systems were good, and both were a present. An update was missing here, and room on a disk there. But these are only the ways in which it showed. What was missing in both was a name on a list, before the first day.",
+    "runs": ["no-one-named", "no-one-named", "no-one-named"],
+    "sources": [
+      {
+        "source": "operations-friendly-services",
+        "for": "Unneeded parts and dependencies make a service harder to run"
+      },
+      {
+        "source": "swe-book-deprecation",
+        "for": "Two systems for the same job cost more and more over time, and a move needs people who own it and a date"
+      }
+    ]
+  }
+}

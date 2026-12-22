@@ -112,6 +112,12 @@
     "When the people who can run it leave, running it yourself moves back to renting.",
     "When several firms sell what only you could do, building moves to renting."
   ],
+  "confusedWith": [
+    {
+      "decision": 79,
+      "why": "That one comes first: do we need another system at all? This one asks who builds and looks after it."
+    }
+  ],
   "keepInMind": [
     "Free software costs nothing to download. Backups, updates and nights are where the money goes.",
     "Whoever builds it looks after it for as long as it lives, and the first version is the small part.",
