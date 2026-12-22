@@ -1,0 +1,40 @@
+{
+  "id": "watch-the-log-of-a-build",
+  "card": "fork",
+  "decision": 55,
+  "domain": "platform",
+  "text": "When a program is built, the machine writes down what it is doing, up to 3,000 lines a second. On release days, 200 programmers have the page open and watch. Any line may be the one that explains a fault, so none may be missing. When the page was three seconds behind in a test, people stopped broken builds too late. Half a second didn’t bother anybody. The server that feeds the pages can send 50,000 messages a second, long or short. The network company that hands out the firm’s other pages keeps each copy for at least three seconds.",
+  "reasons": [
+    {
+      "id": "packed-together",
+      "text": "Many lines can travel in one message, and none is left out"
+    },
+    {
+      "id": "each-line-counts",
+      "text": "Any line may matter, so each has to be sent as soon as it is written"
+    },
+    {
+      "id": "same-for-all",
+      "text": "All 200 read the same lines, so one copy is enough for them"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "200 programmers times 3,000 lines is 600,000 messages a second, twelve times what the server can send. That no line may be missing sounds like a reason to send each by itself. It isn’t. If all lines of half a second go into one message, that makes 400 messages a second, and every line is in it. The copies of the network company would be complete too, but at least three seconds old, and that was too late to stop a build.",
+    "cost": "Every line comes up to half a second later.",
+    "whatFlips": "If a build wrote twenty lines a second, each could go out by itself.",
+    "reason": "packed-together",
+    "decidedBy": ["up to 3,000 lines a second", "Half a second didn’t bother anybody"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "lightstreamer-concepts",
+        "for": "Updates can be queued and delivered at a slower rate, dropped, or merged; which of them is allowed depends on the data"
+      },
+      {
+        "source": "azure-signalr-performance",
+        "for": "What goes out is what comes in, times the number of connections that get it"
+      }
+    ]
+  }
+}

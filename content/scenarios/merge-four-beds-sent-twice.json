@@ -1,0 +1,32 @@
+{
+  "id": "merge-four-beds-sent-twice",
+  "card": "note",
+  "note": "merging-edits",
+  "domain": "stays",
+  "text": "In the garden house of a hostel, a tablet counts the beds given out today, and the front desk sees the number on its screen. Both use a counter that is made for merging, and both show 20. Then the network fails, and the garden house gives out four more. Later the tablet sends its changes, gets no answer, and sends them again. Both messages have arrived.",
+  "choices": [
+    {
+      "id": "twenty-four",
+      "text": "The front desk sees 24"
+    },
+    {
+      "id": "twenty-eight",
+      "text": "The front desk sees 28, until somebody corrects it"
+    },
+    {
+      "id": "still-twenty",
+      "text": "The front desk sees 20, until the tablet gets an answer"
+    }
+  ],
+  "key": {
+    "answer": "twenty-four",
+    "why": "The front desk has seen the same changes as the tablet, so it shows the same: 24. Such a counter knows which changes it has already seen, so the second message adds nothing. A plain “add four” would make 28. And nobody has to wait for the answer, for it changes nothing about the number. On a bad network much is sent twice, so a counter without this would soon be wrong.",
+    "runs": ["twenty-four", "twenty-four", "twenty-four"],
+    "sources": [
+      {
+        "source": "crdt-overview",
+        "for": "Copies that have seen the same changes end in the same state; counters add up, and “the last one wins” goes by the clock"
+      }
+    ]
+  }
+}

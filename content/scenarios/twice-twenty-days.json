@@ -1,0 +1,36 @@
+{
+  "id": "twice-twenty-days",
+  "card": "note",
+  "note": "one-app-or-two",
+  "domain": "community",
+  "text": "A choir app is built twice, for two kinds of phone. A new screen takes ten days for each. With shared code, a trial showed, it’s twelve days for both together, and then a day and a half on each kind until it feels right.",
+  "choices": [
+    {
+      "id": "a-quarter",
+      "text": "A new screen then costs a quarter less than today"
+    },
+    {
+      "id": "half",
+      "text": "A new screen then costs half of what it costs today"
+    },
+    {
+      "id": "nothing-saved",
+      "text": "A new screen then costs as much as today, or more"
+    }
+  ],
+  "key": {
+    "answer": "a-quarter",
+    "why": "Today it’s twenty days. Shared, it’s twelve and twice one and a half, so fifteen. That saves five of twenty. “Written once” sounds like half, but the shared screen takes longer than one of the two, and it still has to be fitted to each phone. A quarter can be well worth it all the same.",
+    "runs": ["a-quarter", "a-quarter", "a-quarter"],
+    "sources": [
+      {
+        "source": "react-native-platform-code",
+        "for": "In a shared app, parts can be written separately for each kind of phone"
+      },
+      {
+        "source": "shopify-react-native",
+        "for": "Shopify’s account: most features are built only once, but people who know each kind of phone are still needed"
+      }
+    ]
+  }
+}

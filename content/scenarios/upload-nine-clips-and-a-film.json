@@ -1,0 +1,31 @@
+{
+  "id": "upload-nine-clips-and-a-film",
+  "card": "messy",
+  "decision": 94,
+  "domain": "video",
+  "text": "On a site for people who make films, nine of ten files are clips of about 20 MB. The tenth is a whole film of 4 GB, and it often takes an hour. Of the films, three in ten break off, and support hears about it every day. Those who send films pay for the site, and those who send clips use it for nothing. The two programmers want only one way for everything. Files are looked at after they have been stored. A programmer reckons with five weeks for a way that can go on after a break, and with two weeks without that.",
+  "constraints": [
+    "nine of ten files are clips of about 20 MB",
+    "three in ten break off",
+    "Those who send films pay for the site",
+    "want only one way for everything",
+    "five weeks"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "By number, the clips would decide, and for them the simple way would do. But the films are where it hurts, and they pay for the site. An hour is lost with each break, for three films in ten. A clip can take the same way: it is then just a file with one part or a few. So three weeks more buy something for the people who live from it.",
+    "cost": "Three weeks more of work, and half-sent films that cost money until they are cleared away.",
+    "whatFlips": "If films were sent only from offices with a line that holds, two weeks of work would be enough.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "s3-multipart-upload",
+        "for": "AWS advises sending in parts from about 100 MB (2026); after a break, only the missing parts are sent again"
+      },
+      {
+        "source": "s3-abort-incomplete-uploads",
+        "for": "Parts of an upload that nobody finished are kept, and paid for, until somebody clears them away"
+      }
+    ]
+  }
+}

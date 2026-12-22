@@ -1,0 +1,36 @@
+{
+  "id": "offline-ninety-metres-up",
+  "card": "fork",
+  "decision": 54,
+  "domain": "energy",
+  "text": "A technician climbs up a wind turbine and works through a list of 140 checks: oil, bolts, brake. Between all that steel a phone has no signal, and the technician is up there for five hours. Each turbine has one technician. In the evening the office wants to see what was found, and orders the parts for the next week. Two years ago all of it was written on paper, and typing it in took until nine at night.",
+  "reasons": [
+    {
+      "id": "work-goes-on",
+      "text": "The work is done where there is no signal, and nobody else touches the same list"
+    },
+    {
+      "id": "list-to-read",
+      "text": "What the technician needs up there is above all the list of the checks"
+    },
+    {
+      "id": "office-says-yes",
+      "text": "A brake is a serious matter, so the office must see each check at once"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "For five hours there is no signal, and that is just when the work is done. One technician, one turbine: nobody can tick off the same bolt meanwhile, so nothing clashes. If the list could only be read, the ticks would go onto paper again. The office wants to see them in the evening, and in the evening the phone has a signal.",
+    "cost": "For five hours the ticks exist on one phone only. If it falls down the tower, they are gone.",
+    "whatFlips": "If two technicians shared a turbine and a list, they would tick off, or forget, the same things.",
+    "reason": "work-goes-on",
+    "decidedBy": ["a phone has no signal", "Each turbine has one technician"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "What is critical to the work is saved on the device first and sent later, and that brings conflicts to settle"
+      }
+    ]
+  }
+}

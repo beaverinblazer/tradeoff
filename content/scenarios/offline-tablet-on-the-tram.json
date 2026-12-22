@@ -1,0 +1,41 @@
+{
+  "id": "offline-tablet-on-the-tram",
+  "card": "price",
+  "decision": 54,
+  "domain": "public",
+  "text": "The people who visit families for the youth office read the files on a tablet. In many houses there was no signal. Since spring, the tablet has kept the files of all visits of the next thirty days, and there have been no more complaints. On Tuesday evening a tablet is left on the tram.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "only-a-tablet",
+      "text": "That a lost tablet is no more than a lost tablet"
+    },
+    {
+      "id": "read-anywhere",
+      "text": "That a file can be read in every house"
+    },
+    {
+      "id": "two-readers",
+      "text": "That two people can read the same file at the same time"
+    },
+    {
+      "id": "quick-to-open",
+      "text": "That a file opens at once"
+    }
+  ],
+  "key": {
+    "answer": "only-a-tablet",
+    "why": "Before spring, the tablet was a window, and there was nothing behind the glass. Now the files of thirty days are on it. Whatever can be read without a connection can be lost without one too. The price gets smaller if only tomorrow’s visits are saved, locked with a key that the office can take away. It doesn’t get to zero.",
+    "runs": ["only-a-tablet", "only-a-tablet", "only-a-tablet"],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "An app that can be used offline must at least be able to read without the network"
+      },
+      {
+        "source": "mdn-storage-quotas",
+        "for": "What an app saves lies on the device itself until it is deleted"
+      }
+    ]
+  }
+}

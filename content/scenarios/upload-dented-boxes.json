@@ -1,0 +1,40 @@
+{
+  "id": "upload-dented-boxes",
+  "card": "fork",
+  "decision": 94,
+  "domain": "logistics",
+  "text": "When a box is dented, the driver takes a photo of it, and that’s 6,000 photos of 3 MB a day. Nearly all are sent between four and six in the afternoon, when the lorries are back. The firm’s two servers can each pass on 100 MB a second, and they are busy to a fifth. They read the number on the box and put the photo with its delivery. The firm that rents out the storage recommends sending photos there directly. Two programmers would need two weeks for that, about €8,000.",
+  "reasons": [
+    {
+      "id": "hardly-any-load",
+      "text": "Even in the busiest hours, the photos are a small load for the servers"
+    },
+    {
+      "id": "eighteen-gigabytes",
+      "text": "18 GB in two hours is too much for servers that have other work as well"
+    },
+    {
+      "id": "in-the-yard",
+      "text": "In the yard the network may break, and then a driver has to begin again"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "6,000 times 3 MB is 18 GB, and that sounds like a lot. In two hours it makes 2.5 MB a second, on servers that can each take 100. So €8,000 would be spent to relieve machines that have nothing to be relieved of. And they have to look at each photo anyway, because of the number on the box. If one photo of 3 MB breaks off, it is sent again within seconds.",
+    "cost": "The servers carry photos that they could do without, and that grows with every new depot.",
+    "whatFlips": "With seventy times as many photos, the servers would be full in the afternoon.",
+    "reason": "hardly-any-load",
+    "decidedBy": ["6,000 photos of 3 MB a day", "each pass on 100 MB a second"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-valet-key",
+        "for": "Letting clients use the storage directly takes the transfer off the application; it fits badly where data must be checked first"
+      },
+      {
+        "source": "s3-presigned-upload",
+        "for": "Sending straight to the storage is there for clients that should not go through our servers"
+      }
+    ]
+  }
+}

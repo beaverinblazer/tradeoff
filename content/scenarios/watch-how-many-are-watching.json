@@ -1,0 +1,57 @@
+{
+  "id": "watch-how-many-are-watching",
+  "card": "ask",
+  "decision": 55,
+  "domain": "community",
+  "text": "“Under every live evening of a club we want to show how many people are watching,” says the team behind an app for clubs. “Live, of course.” Nothing more is said. You have time for two questions.",
+  "questions": [
+    {
+      "id": "people-and-changes",
+      "text": "How many people watch the same evening, and how often does the number change?",
+      "worth": 3,
+      "why": "The product of the two is the work. With thirty people anything will do, and with 50,000 hardly anything."
+    },
+    {
+      "id": "how-late",
+      "text": "How late may the number be, before somebody notices?",
+      "worth": 3,
+      "why": "If ten seconds are fine, one copy for all is enough. The word “live” doesn’t say that."
+    },
+    {
+      "id": "how-counted",
+      "text": "Does somebody with two devices count once or twice?",
+      "worth": 1,
+      "why": "That has to be settled as well, but it doesn’t change how the number gets to the phones."
+    },
+    {
+      "id": "how-many-evenings",
+      "text": "How many such evenings are there a year?",
+      "worth": 1,
+      "why": "It says how much this is worth, but not how heavy one evening is."
+    },
+    {
+      "id": "which-library",
+      "text": "Which library do you want to use for the connection?",
+      "worth": 0,
+      "why": "So far nobody knows if there should be connections at all."
+    }
+  ],
+  "key": {
+    "why": "People come and go, so the number changes the more often, the more people there are. A thousand people make more than ten times the work of a hundred. So the first question is about the size of both, and the second about patience. “Live” means a tenth of a second to one person and half a minute to another.",
+    "runs": [
+      ["how-late", "people-and-changes"],
+      ["how-late", "people-and-changes"],
+      ["how-late", "people-and-changes"]
+    ],
+    "sources": [
+      {
+        "source": "azure-signalr-performance",
+        "for": "What goes out is what comes in, times the number of connections that get it"
+      },
+      {
+        "source": "discord-maxjourney",
+        "for": "With 1,000 people online, one message from each is a million deliveries; with 10,000 it is a hundred million"
+      }
+    ]
+  }
+}

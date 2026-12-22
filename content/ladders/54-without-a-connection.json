@@ -1,0 +1,40 @@
+{
+  "decision": 54,
+  "setting": "The couriers’ app and the customers’ app, one action at a time.",
+  "steps": [
+    {
+      "change": "A customer wants to pay for an order.",
+      "best": "A",
+      "why": "Whether there is money on the card, only the bank knows, and only now. A “paid” that turns into “not paid” an hour later is worse than waiting: the dinner is cooked by then. So the app says that there is no connection, and keeps the basket.",
+      "youPay": "The customer must wait for a connection."
+    },
+    {
+      "change": "A courier in a lift looks up the address and the floor.",
+      "best": "B",
+      "why": "An address hardly changes while the courier is in the lift. So the app saves the orders of this trip and shows them, with or without a signal. The courier only reads, so there is nothing that could clash.",
+      "youPay": "It may be old, and it lies on a phone that can be lost."
+    },
+    {
+      "change": "A courier in a cellar must confirm that the dinner has been handed over, and go on to the next one.",
+      "best": "C",
+      "why": "The dinner has changed hands, whatever the server knows of it. And nobody else hands over the same dinner, so clashes are rare. The phone notes it down with the time, lets the courier go, and sends it as soon as there is a signal.",
+      "youPay": "The server may refuse it later, and then the courier must be told."
+    },
+    {
+      "change": "The same courier, still in the cellar, wants to take the next order. It is offered to several couriers, and somebody else may have it already.",
+      "best": "A",
+      "why": "What is handed over, one courier alone knows. Who gets an order, only the server knows. If the phone said yes by itself, two couriers would stand in front of one restaurant. That is the first step again: no answer, no yes.",
+      "youPay": "The courier must go upstairs first."
+    }
+  ],
+  "sources": [
+    {
+      "source": "android-offline-first",
+      "for": "Three ways to write, and when each is right; reading must work without the network"
+    },
+    {
+      "source": "local-first-software",
+      "for": "Services such as shops and ride-sharing are well served by a central system"
+    }
+  ]
+}

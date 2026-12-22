@@ -1,0 +1,36 @@
+{
+  "id": "twice-the-two-specialists",
+  "card": "note",
+  "note": "one-app-or-two",
+  "domain": "stays",
+  "text": "A company for holiday homes now has one shared app instead of two. “So we no longer need Kim and Noor,” says somebody. The two know the inside of the two kinds of phone. The app also opens the doors of the houses, by radio, while the phone is in a pocket.",
+  "choices": [
+    {
+      "id": "still-needed",
+      "text": "What they know is still needed, for the radio and for whatever changes"
+    },
+    {
+      "id": "no-longer",
+      "text": "Their knowledge has gone into the shared part, which now does this"
+    },
+    {
+      "id": "only-one-of-them",
+      "text": "One of them is enough, because there is only one app now"
+    }
+  ],
+  "key": {
+    "answer": "still-needed",
+    "why": "The door is just the kind of work that sits close to the device, and it’s different on each of the two. Each new phone system also brings something that doesn’t fit at first. Shopify, which shares most of its code, says that it couldn’t build a good product without such people.",
+    "runs": ["still-needed", "still-needed", "still-needed"],
+    "sources": [
+      {
+        "source": "react-native-platform-code",
+        "for": "In a shared app, parts can be written separately for each kind of phone"
+      },
+      {
+        "source": "shopify-react-native",
+        "for": "Shopify’s account: most features are built only once, but people who know each kind of phone are still needed"
+      }
+    ]
+  }
+}

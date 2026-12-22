@@ -1,0 +1,20 @@
+{
+  "id": "screen-a-fresh-start-each-time",
+  "card": "shift",
+  "decision": 53,
+  "domain": "clinics",
+  "text": "At the front desk of a clinic, staff work with an app in the browser. It is opened in the morning and stays open. That takes eight seconds, and from then on each click answers at once. When each click still brought a new page from the server, it took 0.6 seconds. A patient at the desk means about five clicks.",
+  "option": "B",
+  "newFact": "Because of the patients’ data, the computers now forget everything after each patient, and the app has to be opened again. For that the clinic has bought faster computers, on which it opens in four seconds.",
+  "key": {
+    "answer": "much-less",
+    "why": "Before, eight seconds a day bought hundreds of quick clicks. Now each patient costs four seconds, twice as quick as before but every single time, and saves five times 0.6 seconds, which is three. So at the desk the app has become the slower way. One second for each patient is bearable. But quick clicks were the reason for the app, and that reason is gone.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "webdev-rendering",
+        "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and is then quick, also on later visits"
+      }
+    ]
+  }
+}

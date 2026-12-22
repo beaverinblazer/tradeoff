@@ -1,0 +1,32 @@
+{
+  "id": "sizes-any-width-you-like",
+  "card": "note",
+  "note": "one-picture-many-sizes",
+  "domain": "stays",
+  "text": "A site for holiday homes makes a photo in any width that stands in the address, such as “/lake.jpg?width=640”, and then keeps it. One night somebody runs a small program that asks for the widths from 1 to 5,000, for photo after photo.",
+  "choices": [
+    {
+      "id": "work-for-strangers",
+      "text": "The site makes and keeps 5,000 versions of each photo, for a stranger"
+    },
+    {
+      "id": "only-the-first",
+      "text": "The site makes the first few, and then the kept ones are used again"
+    },
+    {
+      "id": "no-harm",
+      "text": "The site has no harm from it, because a small picture is quickly made"
+    }
+  ],
+  "key": {
+    "answer": "work-for-strangers",
+    "why": "Each width is a new picture, so nothing that has been kept is of any use for the next question. One small program keeps the machines busy, and fills the storage. So a site allows a short list of widths, or takes only addresses that it has signed itself.",
+    "runs": ["work-for-strangers", "work-for-strangers", "work-for-strangers"],
+    "sources": [
+      {
+        "source": "webdev-image-cdns",
+        "for": "A service for images makes new versions when they are asked for, by the size in the address; a key keeps strangers from making their own"
+      }
+    ]
+  }
+}

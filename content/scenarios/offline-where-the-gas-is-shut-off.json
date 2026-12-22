@@ -1,0 +1,39 @@
+{
+  "id": "offline-where-the-gas-is-shut-off",
+  "card": "fork",
+  "decision": 54,
+  "domain": "public",
+  "text": "When a house is on fire, the fire brigade wants to know where the gas is shut off, and if the cellar has a second door. For 3,000 houses there are plans, and an app shows them. Behind thick walls it often has no signal. One office looks after the plans, and about ten of them change in a month. Twice a month a crew finds a mistake. In spring two crews corrected the same plan, each in its own way, and both were wrong. Now somebody from the office goes there and looks.",
+  "reasons": [
+    {
+      "id": "look-up-now",
+      "text": "They must be able to look something up there, and corrections can wait"
+    },
+    {
+      "id": "note-it-there",
+      "text": "Whoever finds a mistake must be able to correct it there, or it is forgotten"
+    },
+    {
+      "id": "only-the-newest",
+      "text": "An old plan can cost a life, so only the newest one may be shown"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Ten changes a month in 3,000 plans: one that was fetched last week is still right for more than 99 houses in 100. And without a signal the choice is not between an old plan and a new one, but between a plan and none. Corrections are rare, and the office checks each on the spot anyway. So a phone call after the fire is enough.",
+    "cost": "Now and then a crew sees a plan that changed yesterday. So the day it was fetched has to be on it.",
+    "whatFlips": "If crews changed something in every second plan, they should be able to write as well.",
+    "reason": "look-up-now",
+    "decidedBy": [
+      "about ten of them change in a month",
+      "somebody from the office goes there and looks"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "An app that can be used offline must at least be able to read without the network"
+      }
+    ]
+  }
+}

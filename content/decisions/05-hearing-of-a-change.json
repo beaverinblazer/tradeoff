@@ -97,6 +97,10 @@
     {
       "decision": 13,
       "why": "That one is about news between our own parts, which can all read from one queue. An outsider or a screen can’t."
+    },
+    {
+      "decision": 55,
+      "why": "This is about a single receiver and who speaks first. That one is about the same news for very many at once."
     }
   ],
   "keepInMind": [

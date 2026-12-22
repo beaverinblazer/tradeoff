@@ -1,0 +1,37 @@
+{
+  "id": "upload-the-bill-in-march",
+  "card": "price",
+  "decision": 94,
+  "domain": "community",
+  "text": "In an app for gardeners, photos go straight from the phone to the storage, and the post is written afterwards. In March the app has 210,000 photos in its posts. The bill of the storage company is for 340,000. “Do we have a second garden somewhere?” asks the one who pays it.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "tidy-storage",
+      "text": "That there is only what belongs to a post"
+    },
+    {
+      "id": "free-servers",
+      "text": "That the servers have time for other things"
+    },
+    {
+      "id": "fast-sending",
+      "text": "That a photo gets there quickly"
+    },
+    {
+      "id": "room-to-grow",
+      "text": "That there is room for more gardeners"
+    }
+  ],
+  "key": {
+    "answer": "tidy-storage",
+    "why": "Some people choose a photo, see it go up, and then never finish the post. The storage doesn’t know about posts, so it keeps the photo and charges for it. If photos came through the server together with the post, that would hardly happen. The remedy is a job that throws away, after a day or two, whatever no post has asked for.",
+    "runs": ["tidy-storage", "tidy-storage", "tidy-storage"],
+    "sources": [
+      {
+        "source": "s3-presigned-upload",
+        "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
+      }
+    ]
+  }
+}

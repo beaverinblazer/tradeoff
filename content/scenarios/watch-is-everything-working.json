@@ -1,0 +1,20 @@
+{
+  "id": "watch-is-everything-working",
+  "card": "shift",
+  "decision": 55,
+  "domain": "platform",
+  "text": "A company runs computers for others, and it has a page that says if everything is working. On a normal day 2,000 people have it open. Their browsers fetch it every ten seconds from a network company, which keeps a copy of it and asks the company’s own servers for a new one.",
+  "option": "C",
+  "newFact": "During the last breakdown, 150,000 people opened the page within five minutes. For the first half hour the company’s own servers couldn’t be reached at all, and the page showed a state that was twenty minutes old.",
+  "key": {
+    "answer": "more",
+    "why": "150,000 people asking every ten seconds are 15,000 questions a second, and the company’s own servers would have to hold them just when they are down. The copies stand elsewhere, and there the crowd is no trouble. That the copy was old shows a gap: somebody must be able to change it without those servers. But with open connections to servers that are down, nobody would have seen anything.",
+    "runs": ["much-more", "more", "more"],
+    "sources": [
+      {
+        "source": "fastly-request-collapsing",
+        "for": "The edge can turn many requests for the same thing into one, and answer all of them with the copy"
+      }
+    ]
+  }
+}

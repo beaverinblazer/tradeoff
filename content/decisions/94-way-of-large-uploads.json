@@ -1,0 +1,136 @@
+{
+  "number": 94,
+  "unit": 10,
+  "area": "apps-and-real-time",
+  "question": "Which way do large uploads travel?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Through our servers",
+      "winsWhen": "Files are small and not too many, or they must be checked before they are stored.",
+      "costs": "Our servers carry every byte, and are kept busy by slow senders.",
+      "givenAwayBy": ["through our servers", "via the backend", "proxy the upload", "server upload"]
+    },
+    {
+      "id": "B",
+      "name": "Straight to file storage",
+      "winsWhen": "Files are large or many, and it is fine to check them afterwards.",
+      "costs": "What is stored is unchecked at first, and files are left behind that belong to nothing.",
+      "givenAwayBy": [
+        "presigned URL",
+        "pre-signed",
+        "signed link",
+        "signed URL",
+        "direct upload",
+        "client upload",
+        "valet key",
+        "straight to storage"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Straight to storage, in parts",
+      "winsWhen": "Files are so large, or connections so shaky, that one try often fails.",
+      "costs": "More code in the app, and half-sent files that somebody has to clear away.",
+      "givenAwayBy": ["multipart", "resumable", "chunked", "in parts", "in chunks", "resume"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who carries the bytes",
+      "values": {
+        "A": "Our servers, twice: in and out again",
+        "B": "The storage",
+        "C": "The storage"
+      }
+    },
+    {
+      "name": "When a file is checked",
+      "values": {
+        "A": "Before it is stored",
+        "B": "Afterwards",
+        "C": "Afterwards, once all parts are there"
+      }
+    },
+    {
+      "name": "When the connection breaks",
+      "values": {
+        "A": "From the beginning",
+        "B": "From the beginning",
+        "C": "Only the missing part"
+      }
+    },
+    {
+      "name": "What is left behind",
+      "values": {
+        "A": "Nothing, if we clean up after ourselves",
+        "B": "Files that no order and no post knows of",
+        "C": "Those too, and half-sent ones"
+      }
+    },
+    {
+      "name": "Work in the app",
+      "values": {
+        "A": "Little",
+        "B": "A permission first, then the file",
+        "C": "A list of parts, and a way to go on"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How many bytes come in the busiest hour, and what else do the servers have to do then?",
+    "May a file be stored before anybody has looked at it?",
+    "How long does one file take on people’s own connection, and how often does that connection break?",
+    "What does somebody lose who has to begin again?"
+  ],
+  "whatFlips": [
+    "Uploads that keep our servers busy move them out of the way, straight to the storage.",
+    "A rule that nothing unchecked may be stored brings them back.",
+    "A film sent over a phone connection that drops needs parts.",
+    "Files that take a few seconds don’t need parts, however large they sound."
+  ],
+  "confusedWith": [
+    {
+      "decision": 56,
+      "why": "That is the way out, from us to many viewers. This is the way in, from one sender to us."
+    }
+  ],
+  "keepInMind": [
+    "A server that hands on a file is busy for as long as the slowest phone needs to send it.",
+    "Checking afterwards needs a place to wait: until a file has been looked at, nobody else should get to see it.",
+    "Look at the time, not at the megabytes: 4 GB in an office are half a minute, and in a village an evening."
+  ],
+  "lens": {
+    "questions": [
+      "How much comes in during the busiest hour, and through which machines?",
+      "What happens to a file between its arrival and the first time somebody looks at it?",
+      "What does a person see when the connection breaks at 90 percent?",
+      "Who clears away what was never finished?"
+    ],
+    "warningSigns": [
+      "Orders get slow whenever people send photos.",
+      "Files are checked “later”, and nobody can say when that is.",
+      "The upload has only been tried in the office.",
+      "The storage grows faster than the number of posts."
+    ],
+    "strongAnswer": "“The logos are small, and we want to look at them before we keep them, so they go through our servers. The dish photos are far too many for that. They go straight to the storage, and nobody sees one until it has been checked. Films go in parts, because a phone never holds a connection for an hour.”"
+  },
+  "sources": [
+    {
+      "source": "s3-presigned-upload",
+      "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
+    },
+    {
+      "source": "s3-multipart-upload",
+      "for": "AWS advises sending in parts from about 100 MB (2026); after a break, only the missing parts are sent again"
+    },
+    {
+      "source": "vercel-client-uploads",
+      "for": "Vercel’s page: if the server has to look at the file first, send it through the server"
+    },
+    {
+      "source": "azure-valet-key",
+      "for": "Letting clients use the storage directly takes the transfer off the application; it fits badly where data must be checked first"
+    }
+  ]
+}

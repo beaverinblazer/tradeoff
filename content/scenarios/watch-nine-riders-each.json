@@ -1,0 +1,40 @@
+{
+  "id": "watch-nine-riders-each",
+  "card": "fork",
+  "decision": 55,
+  "domain": "events",
+  "text": "At a cycling race, 8,000 people follow the riders on a map on their phones. There are 180 riders, and each sends a position five times a second. Everybody picks nine riders to follow, and hardly two people pick the same nine. In a second a rider gets twelve metres further. The commentary runs beside the map, and in a test people complained as soon as the two were more than a second apart. The servers can send 60,000 messages a second.",
+  "reasons": [
+    {
+      "id": "newest-will-do",
+      "text": "Only the newest place of a rider counts, and one message can hold all nine"
+    },
+    {
+      "id": "list-for-all",
+      "text": "All 180 places fit in one short list, and everybody can fetch the same one"
+    },
+    {
+      "id": "smooth-map",
+      "text": "Every position should arrive, or the riders will jump on the map"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Nine riders, five times a second, for 8,000 people: that is 360,000 messages, six times too many. If each phone gets one message twice a second, with the newest place of its nine, it is 16,000. A list of all riders to fetch would be the same for everybody. But its age, the wait until the next question and the way there and back soon make more than a second.",
+    "cost": "The riders move in small jumps, twice a second.",
+    "whatFlips": "If the map might be ten seconds behind, a list with all 180 riders at the edge would be cheaper.",
+    "reason": "newest-will-do",
+    "decidedBy": ["five times a second", "more than a second apart"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "lightstreamer-concepts",
+        "for": "Where a new value replaces the old one, updates can be merged and only the latest sent; news and chat messages must all arrive"
+      },
+      {
+        "source": "azure-signalr-performance",
+        "for": "What goes out is what comes in, times the number of connections that get it"
+      }
+    ]
+  }
+}

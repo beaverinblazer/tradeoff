@@ -1,0 +1,32 @@
+{
+  "id": "sizes-two-million-photos",
+  "card": "note",
+  "note": "one-picture-many-sizes",
+  "domain": "community",
+  "text": "In an app for bird lovers there are 2 million photos. Six sizes of each are made as soon as it arrives. A count shows that 3 photos in 100 are ever opened by anybody.",
+  "choices": [
+    {
+      "id": "for-nothing",
+      "text": "More than 11 million of the pictures made were made for nothing"
+    },
+    {
+      "id": "sixty-thousand",
+      "text": "About 60,000 of the pictures made were made for nothing"
+    },
+    {
+      "id": "worth-it",
+      "text": "Hardly any were for nothing, since nobody knows beforehand which will be opened"
+    }
+  ],
+  "key": {
+    "answer": "for-nothing",
+    "why": "2 million times six are 12 million. 3 in 100 photos are 60,000, and with all six sizes that is 360,000. The rest, more than 11.6 million, were worked out and stored for nobody. It’s true that nobody knows beforehand which will be opened. That is just why one can wait until somebody does.",
+    "runs": ["for-nothing", "for-nothing", "for-nothing"],
+    "sources": [
+      {
+        "source": "webdev-image-cdns",
+        "for": "A service for images makes new versions when they are asked for, by the size in the address; a key keeps strangers from making their own"
+      }
+    ]
+  }
+}

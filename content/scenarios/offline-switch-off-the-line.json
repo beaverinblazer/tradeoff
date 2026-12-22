@@ -1,0 +1,36 @@
+{
+  "id": "offline-switch-off-the-line",
+  "card": "fork",
+  "decision": 54,
+  "domain": "energy",
+  "text": "Before anybody may work on a power line in the hills, it must be switched off, and afterwards on again. Technicians do both in an app. Half of the hills have no signal. Then somebody drives to the next village and back, which takes 25 minutes, about three times a week. An order kept in the phone would go out by itself on the way home. Several crews can be on one line, and the control room is the only one that knows where all of them are.",
+  "reasons": [
+    {
+      "id": "others-on-the-line",
+      "text": "Whether it is safe at this moment, only the control room can say"
+    },
+    {
+      "id": "drives-cost-hours",
+      "text": "Driving for an hour and more each week is too much for one tap"
+    },
+    {
+      "id": "last-state-helps",
+      "text": "If the app shows how the line was last switched, a technician can judge it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "“On again” is safe only if no other crew has its hands on the line, and that can change in a minute. An order that waits in the phone goes out at a moment that nobody has looked at. The last known state doesn’t help either: it says what was true before the signal went. So the app must say plainly that nothing has been switched. The 75 minutes of driving a week are the price.",
+    "cost": "About three drives a week, 25 minutes each.",
+    "whatFlips": "If the order were only a note, such as “bolts checked”, it could wait in the phone and go out later.",
+    "reason": "others-on-the-line",
+    "decidedBy": ["the control room is the only one that knows where all of them are"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "Some writes have to happen online, a bank transfer for example, and then the app should say so"
+      }
+    ]
+  }
+}

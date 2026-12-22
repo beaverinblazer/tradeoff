@@ -1,0 +1,40 @@
+{
+  "id": "offline-three-counters-by-the-lake",
+  "card": "fork",
+  "decision": 54,
+  "domain": "events",
+  "text": "At an open-air stage by a lake, three counters sell the last seats of the evening. Buyers choose them on a plan, and the website sells the same seats at the same time. For about ten minutes each evening the line fails. In that time the counters could sell 25 tickets at €40. Most people wait, and about three walk away. On one evening the counters went on selling from the last plan they had. Four seats were sold twice, and to put that right cost €70 each. On another, some seats were kept back for the counters, and eleven of them stayed empty.",
+  "reasons": [
+    {
+      "id": "waiting-costs-least",
+      "text": "Three people who walk away cost less than four seats sold twice"
+    },
+    {
+      "id": "sales-go-on",
+      "text": "25 tickets are €1,000, and for that much the selling has to go on"
+    },
+    {
+      "id": "plan-is-there",
+      "text": "With the last plan on the screen, the counters can at least show people what is free"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "What is lost by waiting? Not 25 tickets, for most people wait. Three walk away, and that’s €120. Selling from an old plan saves those three and costs four times €70, which is €280. Seats kept back cost eleven times €40. So for ten minutes the counters say how it is: there is no connection, and it will be back soon. To let people choose on the old plan in the meantime doesn’t help either: on that one evening, four of the seats chosen on it were gone already.",
+    "cost": "About €120 each evening, and ten minutes of long faces.",
+    "whatFlips": "If the line failed for an hour, most people would walk away, and seats sold twice would be the cheaper trouble.",
+    "reason": "waiting-costs-least",
+    "decidedBy": ["about three walk away", "Four seats were sold twice"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "Some writes have to happen online, a bank transfer for example, and then the app should say so"
+      },
+      {
+        "source": "local-first-software",
+        "for": "Services such as shops are well served by a central system"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "upload-forty-megabytes-of-knee",
+  "card": "fork",
+  "decision": 94,
+  "domain": "clinics",
+  "text": "Four hundred practices send pictures of knees and backs to a group of hospitals: 50,000 each working day, in ten hours, with 40 MB each. The hospitals’ servers can take 20 MB a second in all, and a program sorts the pictures at night. The practices have good lines. A picture takes eight seconds, and one in 500 breaks off. Then the front desk has to send it again, which takes two minutes. An hour there costs €30. With a supplier’s program it would go on by itself, for €4,000 a month.",
+  "reasons": [
+    {
+      "id": "cheap-to-repeat",
+      "text": "To send the few broken ones again costs less than the program"
+    },
+    {
+      "id": "none-may-be-lost",
+      "text": "No picture may be lost, so a break must never mean beginning again"
+    },
+    {
+      "id": "sorted-first",
+      "text": "The program has to sort the pictures, so they must go through the servers"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "50,000 pictures of 40 MB in ten hours are about 55 MB a second, and the servers can take 20. So the pictures must go past them, and since they are sorted at night, they may. A hundred breaks a day sound like a lot. At two minutes each they are 200 minutes, or €100 a day, about €2,100 a month. The program costs €4,000. No picture is lost either way, because the front desk sends it again.",
+    "cost": "A hundred times a day somebody at a front desk has to notice a break and begin again.",
+    "whatFlips": "If one in 200 broke off, the front desks would spend about €5,250 a month on it, and the program would be cheaper.",
+    "reason": "cheap-to-repeat",
+    "decidedBy": ["20 MB a second in all", "one in 500 breaks off"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "s3-presigned-upload",
+        "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
+      },
+      {
+        "source": "s3-multipart-upload",
+        "for": "AWS advises sending in parts from about 100 MB (2026); after a break, only the missing parts are sent again"
+      }
+    ]
+  }
+}

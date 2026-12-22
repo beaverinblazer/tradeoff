@@ -1,0 +1,44 @@
+{
+  "id": "screen-summer-party-and-line-four",
+  "card": "compare",
+  "decision": 53,
+  "cases": [
+    {
+      "domain": "community",
+      "text": "A rowing club invites its members to the summer party, with a link in the chat. 140 people tap on it and look when it begins. They write down which salad they will bring. Most of them never open the page again."
+    },
+    {
+      "domain": "public",
+      "text": "Line 4 is being repaired. At each stop hangs a square code that leads to the timetable of the bus that runs instead. Between seven and eight, 6,000 people point their phones at it. On Monday the line runs again."
+    }
+  ],
+  "choices": [
+    {
+      "id": "for-one-thing",
+      "text": "People come for one thing, and tomorrow they won’t need it any more"
+    },
+    {
+      "id": "all-in-one-hour",
+      "text": "So many people come in one hour that every page costs the server dear"
+    },
+    {
+      "id": "people-write",
+      "text": "People don’t only read there, they also leave something behind"
+    },
+    {
+      "id": "no-one-looks-after",
+      "text": "Nobody has the time to look after something larger"
+    }
+  ],
+  "key": {
+    "answer": "for-one-thing",
+    "why": "One look or one line of text, and then it’s over. For that, nobody waits while a program loads, and nobody installs anything. 6,000 people in an hour are fewer than two a second, so they are no crowd. And a page with a small form can take in a salad.",
+    "runs": ["for-one-thing", "for-one-thing", "for-one-thing"],
+    "sources": [
+      {
+        "source": "webdev-rendering",
+        "for": "For pages with little to do on them, building them on the server is enough, and the content is there early"
+      }
+    ]
+  }
+}

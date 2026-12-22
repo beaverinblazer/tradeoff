@@ -1,0 +1,48 @@
+{
+  "decision": 55,
+  "setting": "One counter of free pizzas, on a match night.",
+  "steps": [
+    {
+      "change": "Thirty people in the office watch it, and it changes a few times a minute.",
+      "best": "A",
+      "why": "Thirty times a few is nothing. Each change goes to each of the thirty, and everybody sees it at once. Anything cleverer would be more to build and would show less.",
+      "youPay": "Work that grows with the watchers times the changes."
+    },
+    {
+      "change": "The match begins, and the number changes a hundred times a second.",
+      "best": "B",
+      "why": "Nobody can read a number that changes a hundred times a second. The newest one is all that people want. Send it once a second, and the thirty screens get thirty messages a second instead of three thousand.",
+      "youPay": "The numbers in between are never shown."
+    },
+    {
+      "change": "It is now on people’s phones. A million of them watch, and some seconds late is fine.",
+      "best": "C",
+      "why": "Even one summary a second would be a million messages a second from our servers. But all of them see the same number. So it’s made once every few seconds and left at the edge, and the phones fetch it there. Our servers hardly notice how many are watching.",
+      "youPay": "It is always some seconds old, and the same for all."
+    },
+    {
+      "change": "The match is over. Only the thirty in the office still watch, and it changes a few times a minute.",
+      "best": "A",
+      "why": "It is the first step again. Thirty people need no edge, and there is nothing left to sum up.",
+      "youPay": "Work that grows with the watchers times the changes."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-signalr-performance",
+      "for": "What goes out is what comes in, times the number of connections that get it"
+    },
+    {
+      "source": "lightstreamer-concepts",
+      "for": "When values change faster than needed, a server can drop older ones and send only the latest"
+    },
+    {
+      "source": "fastly-request-collapsing",
+      "for": "The edge can turn many requests for the same thing into one, and answer all of them with the copy"
+    },
+    {
+      "source": "discord-maxjourney",
+      "for": "With 1,000 people online, one message from each is a million deliveries; with 10,000 it is a hundred million"
+    }
+  ]
+}

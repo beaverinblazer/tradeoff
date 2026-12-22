@@ -1,0 +1,32 @@
+{
+  "id": "merge-one-sentence-two-pens",
+  "card": "note",
+  "note": "merging-edits",
+  "domain": "documents",
+  "text": "A note says: “Shop closed on Monday.” Offline, one person makes it “Shop closed on Tuesday”, and the other “Shop open on Monday”. The program merges texts word by word, and each change is kept.",
+  "choices": [
+    {
+      "id": "nobody-meant-it",
+      "text": "Both see a new sentence, which neither of them wrote"
+    },
+    {
+      "id": "each-their-own",
+      "text": "Each goes on seeing their own sentence until one gives in"
+    },
+    {
+      "id": "back-to-the-start",
+      "text": "Both see the old sentence, because the two changes don’t fit"
+    }
+  ],
+  "key": {
+    "answer": "nobody-meant-it",
+    "why": "One changed one word, and one the other. For the program these are two changes that don’t get in each other’s way, so it takes both: “Shop open on Tuesday”. Both screens show the same, and it’s wrong. That’s why good programs show who changed what. Whether it makes sense, only people can tell.",
+    "runs": ["nobody-meant-it", "nobody-meant-it", "nobody-meant-it"],
+    "sources": [
+      {
+        "source": "crdt-overview",
+        "for": "Copies that have seen the same changes end in the same state; counters add up, and “the last one wins” goes by the clock"
+      }
+    ]
+  }
+}

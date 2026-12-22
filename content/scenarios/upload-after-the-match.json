@@ -1,0 +1,40 @@
+{
+  "id": "upload-after-the-match",
+  "card": "fork",
+  "decision": 94,
+  "domain": "community",
+  "text": "In an app for sports clubs, parents post clips of their children’s matches. Every evening 24,000 clips of 60 MB come in within four hours, and hardly any by day. The servers that also show the match results have no room left for that. Four more, rented for the evenings, would cost €1,100 a month. Another way would take three weeks of work, €10,000 in all. One clip in a hundred breaks off, and the second try nearly always works, within a minute. If somebody reports a clip, a volunteer looks at it the same day.",
+  "reasons": [
+    {
+      "id": "pays-for-itself",
+      "text": "The servers do nothing for the clips but pass them on, and that costs €1,100 every month"
+    },
+    {
+      "id": "children-in-them",
+      "text": "There are children in the clips, so each must be looked at before it is stored"
+    },
+    {
+      "id": "sixty-megabytes",
+      "text": "60 MB from a phone is so much that it should be possible to go on after a break"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "24,000 clips of 60 MB in four hours are 100 MB a second, all of it only passed on. Renting servers for it costs €13,200 a year, and the work for the other way €10,000 once. After about nine months it has paid for itself. Clips are looked at only when somebody reports them, so nothing has to happen before they are stored. And for one in a hundred, a second try is good enough.",
+    "cost": "Three weeks of work, and clips in the storage that were sent but never posted.",
+    "whatFlips": "If the app were to close in half a year, renting would be cheaper.",
+    "reason": "pays-for-itself",
+    "decidedBy": ["€1,100 a month", "the second try nearly always works"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "s3-presigned-upload",
+        "for": "A client can send a file to the storage itself, with a permission that our server hands out for this one upload"
+      },
+      {
+        "source": "azure-valet-key",
+        "for": "Letting clients use the storage directly takes the transfer off the application; it fits badly where data must be checked first"
+      }
+    ]
+  }
+}

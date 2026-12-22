@@ -1,0 +1,44 @@
+{
+  "id": "film-press-harder",
+  "card": "compare",
+  "decision": 56,
+  "cases": [
+    {
+      "domain": "clinics",
+      "text": "In an ambulance, a camera shows the wound to a doctor in the hospital. “Press harder,” the doctor says, “and further to the left.”"
+    },
+    {
+      "domain": "logistics",
+      "text": "In a harbour, a crane lifts containers off a ship. Its driver sits in an office two kilometres away, looks at four screens and moves two levers."
+    }
+  ],
+  "choices": [
+    {
+      "id": "acts-on-it",
+      "text": "What is done next depends on the picture of this very moment"
+    },
+    {
+      "id": "one-talks",
+      "text": "Two people have to hear each other well"
+    },
+    {
+      "id": "few-watch",
+      "text": "There are so few viewers that the cost hardly counts"
+    },
+    {
+      "id": "fine-detail",
+      "text": "The picture has to show the smallest details, whatever happens"
+    }
+  ],
+  "key": {
+    "answer": "acts-on-it",
+    "why": "The hand presses and the crane swings while somebody far away is looking. If they saw what was the case five seconds ago, the doctor would correct a hand that has long moved, and the driver would set the container down beside the lorry. That there are only one or two viewers makes it easier to pay for. It isn’t the reason.",
+    "runs": ["acts-on-it", "acts-on-it", "acts-on-it"],
+    "sources": [
+      {
+        "source": "cloudflare-stream-webrtc",
+        "for": "Cloudflare gives less than half a second from camera to viewer for its live connections (read in December 2026)"
+      }
+    ]
+  }
+}

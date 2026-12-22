@@ -1,0 +1,44 @@
+{
+  "decision": 56,
+  "setting": "A chef who cooks for the company’s app.",
+  "steps": [
+    {
+      "change": "A ten-second clip of a pan, which looks good enough in one quality on every phone.",
+      "best": "A",
+      "why": "After ten seconds it is over, before the connection has had time to change. One quality looks good to all, so making four of them would be work that nobody sees.",
+      "youPay": "One quality for every connection."
+    },
+    {
+      "change": "The whole forty minutes, recorded, and watched on the tram.",
+      "best": "B",
+      "why": "In forty minutes the tram passes good and bad places. If the film is cut into pieces, each in several qualities, the next piece can be a smaller one. The picture gets a little worse for a moment, but it doesn’t stop.",
+      "youPay": "Every quality must be made and stored."
+    },
+    {
+      "change": "The chef now cooks live for a small group, and they talk to each other.",
+      "best": "C",
+      "why": "“Is that brown enough?” An answer that comes ten seconds later is about another pan. When people talk, less than a second may pass, and pieces that are first filled and then sent take longer.",
+      "youPay": "Servers that hold each connection, and nothing to watch later unless it is recorded."
+    },
+    {
+      "change": "There are now 20,000 viewers, who only watch. Ten seconds behind is fine.",
+      "best": "B",
+      "why": "Nobody answers any more, so nobody is waiting. Pieces can be kept at the edge like any other file, and 20,000 people fetch the same ones there. With live connections, our servers would hold every one of the 20,000.",
+      "youPay": "Some seconds of delay."
+    }
+  ],
+  "sources": [
+    {
+      "source": "apple-using-hls",
+      "for": "For short clips, a file that plays while it loads is good enough"
+    },
+    {
+      "source": "rfc-8216",
+      "for": "The video is cut into pieces in several qualities, and the player changes between them with the connection"
+    },
+    {
+      "source": "cloudflare-stream-webrtc",
+      "for": "Cloudflare gives less than half a second from camera to viewer for its live connections (read in December 2026)"
+    }
+  ]
+}

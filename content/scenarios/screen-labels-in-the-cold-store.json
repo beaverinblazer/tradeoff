@@ -1,0 +1,40 @@
+{
+  "id": "screen-labels-in-the-cold-store",
+  "card": "fork",
+  "decision": 53,
+  "domain": "logistics",
+  "text": "In a cold store, 200 people read the labels on boxes, about 900 each a day. Their devices belong to the firm and lie in their cradles at night. Each has a laser in its handle, but the maker lets no web page use it. The screens that people have today read a label through the camera, and that takes 1.5 seconds. With the laser it takes half a second. An hour of work costs €24. For a program that uses the laser, two programmers would have to be hired, for €15,000 a month. A month has 21 working days.",
+  "reasons": [
+    {
+      "id": "seconds-add-up",
+      "text": "The seconds saved are worth more than the two programmers cost"
+    },
+    {
+      "id": "all-day-tool",
+      "text": "Whoever uses a tool all day needs one that is made for the device"
+    },
+    {
+      "id": "screens-are-there",
+      "text": "The screens are there already, and one second more is hardly noticed"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "One second less, 900 times a day, is a quarter of an hour for each person. For 200 people that’s 50 hours a day, or €1,200, and about €25,000 a month. The two programmers cost €15,000. That new versions reach phones late doesn’t matter here: the devices belong to the firm and lie in their cradles every night.",
+    "cost": "€15,000 a month, and two people without whom nothing on the devices gets changed.",
+    "whatFlips": "With 100 people it would save about €12,600 a month, less than it costs. Then the camera would do.",
+    "reason": "seconds-add-up",
+    "decidedBy": ["about 900 each a day", "the maker lets no web page use it"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "webdev-rendering",
+        "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and is then quick, also on later visits"
+      },
+      {
+        "source": "mdn-installable-web-apps",
+        "for": "Also what is put on the home screen from the browser stays a web app"
+      }
+    ]
+  }
+}

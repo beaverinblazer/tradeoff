@@ -1,0 +1,54 @@
+{
+  "id": "a-million-fans",
+  "unit": 10,
+  "place": 4,
+  "title": "A million fans",
+  "story": "Tomorrow has come. A million people have the app open, because our pizzas have been on the news. All of them want to know the same thing: how many are left?\n\nThe office wall is fine again. It gets the newest number once a second, and one can read it. For the app there are three proposals on the table. We asked a few fans what they would say if the number was five seconds old. “Old?” said one of them. “I’m still waiting for my pizza from the first goal.” Each goal puts another 40,000 pizzas into the pot, and whether you get one is decided when you order, not on the counter.",
+  "diagram": {
+    "id": "in-the-hand",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "How does the number reach the million?",
+    "choices": [
+      {
+        "id": "fetch-one-copy",
+        "text": "The phones fetch it every few seconds, and all get the same copy"
+      },
+      {
+        "id": "once-a-second",
+        "text": "We send the newest number to each phone, once a second"
+      },
+      {
+        "id": "each-change",
+        "text": "We send each change to each phone, as we did for the thirty"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "same-for-all",
+        "text": "The number is the same for all, and a little age does no harm"
+      },
+      {
+        "id": "newest-only",
+        "text": "Only the newest number counts, so the others can be left out"
+      },
+      {
+        "id": "fair-for-all",
+        "text": "Free pizzas must be fair, so all must see each change at once"
+      }
+    ],
+    "key": {
+      "answer": "fetch-one-copy",
+      "reason": "same-for-all",
+      "why": "For the wall, once a second was right, and that only the newest number counts is still true. But a million phones once a second are a million messages from our servers, each second, and a million lines to hold open. What is different here is that all of them get the same thing. So it needs to be made only once every few seconds, and can then lie at the edge, near the people. There a million phones are nothing special. And nobody loses a pizza by it, because the counter only shows. The order decides.",
+      "runs": ["fetch-one-copy", "fetch-one-copy", "fetch-one-copy"]
+    }
+  },
+  "ladder": {
+    "decision": 55,
+    "steps": [3, 4]
+  },
+  "notes": ["reaching-a-person"]
+}

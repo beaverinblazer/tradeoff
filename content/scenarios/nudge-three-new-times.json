@@ -1,0 +1,40 @@
+{
+  "id": "nudge-three-new-times",
+  "card": "note",
+  "note": "reaching-a-person",
+  "domain": "clinics",
+  "text": "A patient sits in a plane, with the iPhone switched off. Meanwhile the clinic moves the appointment three times and sends a push for each: first to ten o’clock, then to another building, then “please bring your papers”. After landing, the phone goes on.",
+  "choices": [
+    {
+      "id": "one-of-three",
+      "text": "The phone shows one of the three at most, so the app must ask for the rest"
+    },
+    {
+      "id": "all-three",
+      "text": "The phone shows all three in their order, as soon as it has a network"
+    },
+    {
+      "id": "none-ever",
+      "text": "The phone shows none, since a push is lost if the phone is off"
+    }
+  ],
+  "key": {
+    "answer": "one-of-three",
+    "why": "For a phone that is off, Apple keeps a single message for each app, usually the newest. Then the patient learns about the papers, and nothing about the time or the building. If the push says “Your appointment has changed” and the app then fetches all of it, it doesn’t matter which one got through.",
+    "runs": ["one-of-three", "one-of-three", "one-of-three"],
+    "sources": [
+      {
+        "source": "apple-apns-requests",
+        "for": "Apple does its best to deliver, but promises nothing; for a phone that is off, it keeps one message for each app, until the time given"
+      },
+      {
+        "source": "firebase-message-lifespan",
+        "for": "Without a time limit, a message can wait up to four weeks; with 0 it is delivered now or not at all"
+      },
+      {
+        "source": "android-notification-permission",
+        "for": "From Android 13 on, notifications are off until the person allows them"
+      }
+    ]
+  }
+}

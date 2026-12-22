@@ -1,0 +1,37 @@
+{
+  "id": "screen-last-years-limit",
+  "card": "price",
+  "decision": 53,
+  "domain": "public",
+  "text": "Whoever needs help with the rent applies through the agency’s app on their phone. On 1 January the highest rent that counts went up. The team had put the new number into the app before Christmas. It is 12 January now. Of the 9,000 applications since New Year, 1,100 go by last year’s number, and each of them has to be sent back.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "same-version",
+      "text": "That all people use the same version"
+    },
+    {
+      "id": "without-signal",
+      "text": "That people can go on filling in a form where there is no signal"
+    },
+    {
+      "id": "quick-screens",
+      "text": "That the next screen is there at once"
+    },
+    {
+      "id": "ring-the-phone",
+      "text": "That the agency can tell people when something is missing"
+    }
+  ],
+  "key": {
+    "answer": "same-version",
+    "why": "The number was right in the new version. But each phone updates when it likes, and some people never let it. Before that comes the store’s own review, which at Apple took less than two days for nine in ten (December 2026). A number that changes on a certain day doesn’t belong in the app. If the app asks the server for it, old versions are right too.",
+    "runs": ["same-version", "same-version", "same-version"],
+    "sources": [
+      {
+        "source": "apple-app-review",
+        "for": "Every update is reviewed; 90% of reviews take less than 48 hours (December 2026)"
+      }
+    ]
+  }
+}

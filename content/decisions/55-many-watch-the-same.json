@@ -1,0 +1,158 @@
+{
+  "number": 55,
+  "unit": 10,
+  "area": "apps-and-real-time",
+  "question": "Many people watch the same thing live. How does each change reach them?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Every change to everyone",
+      "winsWhen": "Watchers are few, or changes are rare, and each one must be there soon: a chat, a shared document.",
+      "costs": "Work that grows with the watchers times the changes.",
+      "givenAwayBy": [
+        "broadcast",
+        "fan-out",
+        "fan out",
+        "WebSocket",
+        "push every change",
+        "pushed to all"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A summary every moment",
+      "winsWhen": "Changes come faster than people can follow, so that many can travel as one, or only the newest counts.",
+      "costs": "The moments in between are not shown, or all of it comes a moment later.",
+      "givenAwayBy": [
+        "batch",
+        "batched",
+        "batching",
+        "conflation",
+        "conflated",
+        "throttle",
+        "throttled",
+        "digest",
+        "once a second",
+        "every second"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Watchers fetch a shared copy",
+      "winsWhen": "Very many watch, all of them see the same, and some seconds late is fine.",
+      "costs": "It is always some seconds old, and people ask even if nothing has changed.",
+      "givenAwayBy": [
+        "polling",
+        "edge cache",
+        "cached copy",
+        "CDN",
+        "common copy",
+        "fetch a copy",
+        "snapshot"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Messages a second",
+      "values": {
+        "A": "Watchers × changes",
+        "B": "Watchers × one or two",
+        "C": "Watchers ÷ the seconds between two questions, nearly all of them answered at the edge"
+      }
+    },
+    {
+      "name": "How late",
+      "values": {
+        "A": "Hardly at all",
+        "B": "About one interval",
+        "C": "The age of the copy, and the wait until the next question"
+      }
+    },
+    {
+      "name": "What people may miss",
+      "values": {
+        "A": "Nothing",
+        "B": "Values in between, unless all are packed in",
+        "C": "Values in between"
+      }
+    },
+    {
+      "name": "Can each see something else?",
+      "values": {
+        "A": "Yes",
+        "B": "Yes",
+        "C": "No, or there is nothing to share"
+      }
+    },
+    {
+      "name": "What we have to run",
+      "values": {
+        "A": "Connections, and the work of sending",
+        "B": "Connections, and a little less work",
+        "C": "An address that answers, behind an edge"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Watchers times changes a second. Work it out before anything else.",
+    "How late may it be, and does somebody lose by it?",
+    "Once there is a newer value, does anybody still want the old one?",
+    "Do all of them see the same?"
+  ],
+  "whatFlips": [
+    "Changes that come a hundred times a second move “every change” to a summary.",
+    "A million watchers who all see the same, and can wait some seconds, move either of the others to a shared copy.",
+    "If each of them sees something of their own, a shared copy is no longer an answer.",
+    "If every message must be read, a summary may pack them together, but it may not leave one out."
+  ],
+  "confusedWith": [
+    {
+      "decision": 5,
+      "why": "That one is about a single receiver: who speaks first, they or we. This one is about the same news for very many."
+    },
+    {
+      "decision": 56,
+      "why": "Sound and picture are a stream that must not stop. Here it’s small changes in data."
+    }
+  ],
+  "keepInMind": [
+    "Few changes make even a large audience cheap: a goal every half hour is one message for each fan. It’s the product that counts.",
+    "Two groups may watch the same thing in two ways: the thirty at work get every change, and the million outside fetch a copy.",
+    "Add the delays: the time a copy is kept, plus the time until the next question, plus the way."
+  ],
+  "lens": {
+    "questions": [
+      "How many watch the same thing at the busiest moment, and how often does it change then?",
+      "What does somebody lose who sees it five seconds late?",
+      "If ten changes come at once, does anybody need all ten?",
+      "What happens when twice as many come?"
+    ],
+    "warningSigns": [
+      "“In real time for everyone”, without the product of the two numbers.",
+      "It was tested with thirty people in the office.",
+      "A number that changes faster than anybody can read it.",
+      "Summaries for something of which every single line counts."
+    ],
+    "strongAnswer": "“80,000 people see the same score, and it changes ten times in a match. So we send each change to each of them: that is 80,000 messages, ten times. For the counter of cheers, which changes a thousand times a second, we don’t. There the phones fetch one copy every five seconds.”"
+  },
+  "sources": [
+    {
+      "source": "azure-signalr-performance",
+      "for": "What goes out is what comes in, times the number of connections that get it"
+    },
+    {
+      "source": "lightstreamer-concepts",
+      "for": "Where a new value replaces the old one, updates can be merged and only the latest sent; news and chat messages must all arrive"
+    },
+    {
+      "source": "fastly-request-collapsing",
+      "for": "The edge can turn many requests for the same thing into one, and answer all of them with the copy"
+    },
+    {
+      "source": "discord-maxjourney",
+      "for": "With 1,000 people online, one message from each is a million deliveries; with 10,000 it is a hundred million"
+    }
+  ],
+  "ddia": [13]
+}

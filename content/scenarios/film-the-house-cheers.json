@@ -1,0 +1,41 @@
+{
+  "id": "film-the-house-cheers",
+  "card": "price",
+  "decision": 56,
+  "domain": "video",
+  "text": "A football match is shown in an app, for two million people. It comes in short pieces, in five sizes, and even on the train the picture hardly ever stops. At 21:14 the whole house cheers, on every floor. On the phone in the kitchen, the ball is still in the other half.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "right-now",
+      "text": "That people see it at the moment it happens"
+    },
+    {
+      "id": "sharp",
+      "text": "That the picture is as sharp as on a television"
+    },
+    {
+      "id": "any-number",
+      "text": "That more people can come without warning"
+    },
+    {
+      "id": "goes-on",
+      "text": "That it goes on when the network gets poor"
+    }
+  ],
+  "key": {
+    "answer": "right-now",
+    "why": "Each piece has to be filled before it can be sent, and the player keeps some in hand, so that it doesn’t stop. With pieces of six seconds and three of them in hand, that is about twenty. For a match that nobody else in the house is watching, it wouldn’t matter. Shorter pieces bring it down to about the delay of television, with more work for everybody on the way.",
+    "runs": ["right-now", "right-now", "right-now"],
+    "sources": [
+      {
+        "source": "rfc-8216",
+        "for": "A player should start a live video at least three pieces before its end, and ordinary web caches can hold the pieces"
+      },
+      {
+        "source": "apple-low-latency-hls",
+        "for": "With very short pieces, Apple’s way of streaming comes down to about the delay of ordinary television"
+      }
+    ]
+  }
+}

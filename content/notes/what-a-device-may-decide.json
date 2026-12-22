@@ -1,0 +1,13 @@
+{
+  "id": "what-a-device-may-decide",
+  "area": "apps-and-real-time",
+  "title": "What a device may decide",
+  "text": "The app says: this customer gets 90 percent off. Is that true? Our server can’t know, for the phone belongs to someone else. Its owner can change what the app sends, or send something without any app. An old version may also still be in use, with old rules.\nSo whatever costs money, or touches other people, is worked out or checked again on the server. The app may check as well, because then a mistake shows up while you type. And some things it can decide quite alone: how large the letters are, or what was typed but not yet sent.",
+  "decisions": [53, 54],
+  "sources": [
+    {
+      "source": "owasp-input-validation",
+      "for": "A check on the device can be got around, so the server checks again; the one on the device is for a quick answer"
+    }
+  ]
+}

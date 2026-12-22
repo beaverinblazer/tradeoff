@@ -1,0 +1,36 @@
+{
+  "id": "offline-between-the-racks",
+  "card": "fork",
+  "decision": 54,
+  "domain": "logistics",
+  "text": "In a warehouse with high steel racks, the hand devices often lose their signal. In one shift a person picks and confirms 300 boxes, and for 60 of them there is no signal. It is back after about 40 seconds. Going to the end of the row, where there always is one, takes 25 seconds there and back, and hardly ever do two of the 60 lie in the same row. In a trial, the devices accepted those 60 boxes anyway and reported them afterwards. One in twenty was refused then, because the box had been meant for another order, and to carry it back took four minutes.",
+  "reasons": [
+    {
+      "id": "few-go-back",
+      "text": "To carry a few boxes back takes less time than all the waiting or walking"
+    },
+    {
+      "id": "never-the-wrong-box",
+      "text": "A box must not go to the wrong order, so the system has to agree first"
+    },
+    {
+      "id": "list-will-do",
+      "text": "If the list is on the device, people can pick at once and confirm at the end of the row"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Waiting takes 60 times 40 seconds, which is 40 minutes a shift. With the list on the device and a walk for each yes, it’s 25 minutes, and since the boxes lie in different rows, one walk can’t do for several. If the device says yes by itself, three of the 60 boxes have to go back, at four minutes each: 12 minutes. None of the three is free. But a wrong box is no disaster here, it’s a walk.",
+    "cost": "Three times a shift somebody carries a box back, and the device must say so clearly.",
+    "whatFlips": "If a refused box took a quarter of an hour, that would be 45 minutes a shift, and walking would win.",
+    "reason": "few-go-back",
+    "decidedBy": ["for 60 of them there is no signal", "One in twenty was refused then"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "What is critical to the work is saved on the device first and sent later, and that brings conflicts to settle"
+      }
+    ]
+  }
+}

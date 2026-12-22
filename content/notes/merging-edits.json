@@ -1,0 +1,14 @@
+{
+  "id": "merging-edits",
+  "area": "apps-and-real-time",
+  "title": "Merging edits by several people",
+  "text": "Two people change the same list, both without a network. Later the two phones meet. Some kinds of data are made so that they can always be merged: whoever has seen the same changes, in whatever order, has the same result in the end. For a counter you add up what each has added. For a list you need a rule, such as: if one adds and one deletes, the added one stays. For a single value, often the last one wins, and the other is gone.\nThis promises that all of them see the same. It doesn’t promise that it makes sense.",
+  "decisions": [54],
+  "sources": [
+    {
+      "source": "crdt-overview",
+      "for": "Copies that have seen the same changes end in the same state; counters add up, and “the last one wins” goes by the clock"
+    }
+  ],
+  "ddia": [6, 13]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "film-fifteen-seconds-of-balcony",
+  "card": "fork",
+  "decision": 56,
+  "domain": "stays",
+  "text": "On a site for holiday homes, owners can show the view from the balcony, in a clip of at most fifteen seconds. Guests see it on their phones, often on the way to work. At first the clips were shown just as they had been filmed, with 40 MB each, and on trains they stopped. Since they are made smaller on arrival, to 3 MB, 98 of 100 play without a stop, and nobody has asked for a sharper picture. For €700 a month, a company offers to look after the clips and fit them to every network.",
+  "reasons": [
+    {
+      "id": "over-soon",
+      "text": "The clip is over before the network changes, and one size suits nearly everybody"
+    },
+    {
+      "id": "on-trains",
+      "text": "People watch on trains, where the network is good at one moment and bad at the next"
+    },
+    {
+      "id": "two-in-a-hundred",
+      "text": "For two in a hundred it still stops, and they may be the ones who would have booked"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The trains speak for several qualities. But the clip has 3 MB and lasts fifteen seconds, so mostly it is there before the next tunnel. What was wrong was the size, and that has been put right with one step on arrival. €8,400 a year would be a lot for the last two in a hundred.",
+    "cost": "Everybody gets the same picture, also those with a large screen and a fast line.",
+    "whatFlips": "If owners could show the whole house in ten minutes, the network would change on the way.",
+    "reason": "over-soon",
+    "decidedBy": ["at most fifteen seconds", "98 of 100 play without a stop"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "apple-using-hls",
+        "for": "For short clips, a file that plays while it loads is good enough"
+      }
+    ]
+  }
+}

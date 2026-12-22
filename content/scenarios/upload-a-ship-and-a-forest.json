@@ -1,0 +1,44 @@
+{
+  "id": "upload-a-ship-and-a-forest",
+  "card": "compare",
+  "decision": 94,
+  "cases": [
+    {
+      "domain": "logistics",
+      "text": "A ship sends the pictures of its cameras to land, 90 GB a week. The connection by satellite is fast, but it breaks whenever the ship turns."
+    },
+    {
+      "domain": "public",
+      "text": "A forester sends 30 MB of birdsong to the nature office. From the valley that takes two minutes. The phone finds a network there for half a minute, then for ten minutes none."
+    }
+  ],
+  "choices": [
+    {
+      "id": "never-whole",
+      "text": "The connection never lasts as long as the whole file needs"
+    },
+    {
+      "id": "so-large",
+      "text": "The file is far larger than what people usually send"
+    },
+    {
+      "id": "so-slow",
+      "text": "The connection is so slow that every byte counts"
+    },
+    {
+      "id": "nobody-waits",
+      "text": "It doesn’t matter if the file arrives a day later"
+    }
+  ],
+  "key": {
+    "answer": "never-whole",
+    "why": "One file is three thousand times as large as the other, and still both have the same trouble: before they are through, the connection is gone. So what counts isn’t the size but whether one try can get to the end. If what has arrived is kept, the ship and the forester both get there, a part at a time.",
+    "runs": ["never-whole", "never-whole", "never-whole"],
+    "sources": [
+      {
+        "source": "s3-multipart-upload",
+        "for": "AWS advises sending in parts from about 100 MB (2026); after a break, only the missing parts are sent again"
+      }
+    ]
+  }
+}

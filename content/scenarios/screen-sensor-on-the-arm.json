@@ -1,0 +1,40 @@
+{
+  "id": "screen-sensor-on-the-arm",
+  "card": "fork",
+  "decision": 53,
+  "domain": "clinics",
+  "text": "People with diabetes wear a small sensor on the arm. Every five minutes it tells their phone how much sugar is in the blood. If it gets too low, the phone must ring, also at three in the morning on the bedside table. The limits are set by the clinic. Four times a year they change, and the new ones must count the same evening. When the clinic last changed a program on people’s phones, it took three weeks until nine in ten had the new one. The limits are fetched from the clinic’s server every hour.",
+  "reasons": [
+    {
+      "id": "while-asleep",
+      "text": "It has to work while nobody is looking at the phone"
+    },
+    {
+      "id": "same-evening",
+      "text": "New limits must count on every phone the same evening"
+    },
+    {
+      "id": "good-hands",
+      "text": "People trust a program with a name and an icon more than a page"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "At three in the morning the screen is dark, and just then it has to listen to the sensor and ring. A page that nobody has open doesn’t do that. The three weeks sound like a reason against it. But the limits are not part of the program: they are fetched every hour, so new ones count the same evening on old versions too.",
+    "cost": "A program for each kind of phone, and a mistake in the program itself stays on some phones for weeks.",
+    "whatFlips": "If people only wanted to look at yesterday’s curve, it could be a page.",
+    "reason": "while-asleep",
+    "decidedBy": ["also at three in the morning on the bedside table"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "apple-core-bluetooth-background",
+        "for": "On an iPhone, an app that asks for it is woken for a Bluetooth device while it is in the background"
+      },
+      {
+        "source": "apple-app-review",
+        "for": "Every update of an app is reviewed before it reaches people"
+      }
+    ]
+  }
+}

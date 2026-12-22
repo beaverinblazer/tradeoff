@@ -1,0 +1,54 @@
+{
+  "id": "a-cellar-in-prague",
+  "unit": 10,
+  "place": 2,
+  "title": "A cellar in Prague",
+  "story": "In Prague a courier carries a dinner down two flights of stairs, into a cellar where a band is rehearsing. The drummer takes the bag. The courier presses “Delivered”, and the button turns grey, because there is no signal down here. The app wants one.\n\nThe next dinner is upstairs on the bicycle, getting cold. So the courier climbs the stairs, holds the phone up to the sky, waits, and presses again. In Prague alone, that happens about 900 times a day, in cellars, lifts and car parks. “We could put up a sign,” says Marek, “please order dinner on higher ground.”",
+  "diagram": {
+    "id": "in-the-hand",
+    "step": 2
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What should the button do down there?",
+    "choices": [
+      {
+        "id": "wait-for-signal",
+        "text": "Wait for a signal, and say clearly that it is waiting"
+      },
+      {
+        "id": "show-only",
+        "text": "Show the saved order and the next address, but confirm nothing"
+      },
+      {
+        "id": "take-and-pass-on",
+        "text": "Take the confirmation, and pass it on when there is a signal"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "already-true",
+        "text": "The dinner has been handed over, whatever our server says"
+      },
+      {
+        "id": "server-knows",
+        "text": "Only the server knows whether the order is still valid"
+      },
+      {
+        "id": "needs-the-address",
+        "text": "What the courier needs most down there is the next address"
+      }
+    ],
+    "key": {
+      "answer": "take-and-pass-on",
+      "reason": "already-true",
+      "why": "The drummer has the dinner. Our server can’t say no to that any more, it can only hear of it late. So the phone may write it down, with the time, and pass it on upstairs. If the order was cancelled in the meantime, that is annoying, but the dinner is still gone, and somebody has to be told. It would be different if the courier wanted something that others want as well, such as the next order. The saved address is useful too, and we should show it. It just doesn’t get anybody out of the cellar.",
+      "runs": ["take-and-pass-on", "take-and-pass-on", "take-and-pass-on"]
+    }
+  },
+  "ladder": {
+    "decision": 54,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["merging-edits"]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "nudge-a-text-for-each",
+  "card": "note",
+  "note": "reaching-a-person",
+  "domain": "logistics",
+  "text": "A parcel service tells 50,000 people a day that the driver is half an hour away. An SMS costs 6 cents, and a push next to nothing. In 92 of 100 cases, the app reports within two minutes that it has got the push. The service sends an SMS only if no such report comes.",
+  "choices": [
+    {
+      "id": "two-forty",
+      "text": "It pays about €240 a day, instead of €3,000 with an SMS for all"
+    },
+    {
+      "id": "three-thousand",
+      "text": "It still pays about €3,000 a day, since an SMS must be there for all"
+    },
+    {
+      "id": "no-sms",
+      "text": "It pays nothing for SMS, since a push gets to everybody who has the app"
+    }
+  ],
+  "key": {
+    "answer": "two-forty",
+    "why": "8 in 100 of 50,000 are 4,000 people, and 4,000 times 6 cents are €240. It works because the app reports back, and the service doesn’t just hope. And because two minutes are still in time: the driver is half an hour away. With “the driver is at the door”, one would have to begin with the SMS.",
+    "runs": ["two-forty", "two-forty", "two-forty"],
+    "sources": [
+      {
+        "source": "apple-apns-requests",
+        "for": "Apple does its best to deliver, but promises nothing; for a phone that is off, it keeps one message for each app, until the time given"
+      },
+      {
+        "source": "firebase-message-lifespan",
+        "for": "Without a time limit, a message can wait up to four weeks; with 0 it is delivered now or not at all"
+      },
+      {
+        "source": "android-notification-permission",
+        "for": "From Android 13 on, notifications are off until the person allows them"
+      }
+    ]
+  }
+}

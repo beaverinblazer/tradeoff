@@ -1,0 +1,7 @@
+{
+  "id": "s3-presigned-upload",
+  "title": "AWS S3: Uploading objects with presigned URLs",
+  "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/PresignedUrlUploadObject.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

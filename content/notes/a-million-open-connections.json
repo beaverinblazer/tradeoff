@@ -1,0 +1,17 @@
+{
+  "id": "a-million-open-connections",
+  "area": "apps-and-real-time",
+  "title": "Holding a million open connections",
+  "text": "With ordinary requests, any server can answer. An open connection is different: it ends at one server, and only this one can send something down that line. So for a message to Ana, somebody must know which server holds Ana. Slack, for one, has servers of one kind for holding people, and another kind that knows which holders want a message.\nAnd when such a server goes away, its people all lose their line at once. They come back by themselves. If they all do it at the same moment, they knock over the next server too. So each app waits a little first, and each a different time.",
+  "decisions": [5, 55],
+  "sources": [
+    {
+      "source": "rfc-6455",
+      "for": "After a break, a client should wait a random time before it connects again, or all of them together act like an attack"
+    },
+    {
+      "source": "slack-real-time-messaging",
+      "for": "Slack’s account: some servers hold the connections, and others know the channels and pass each message on to the right ones"
+    }
+  ]
+}

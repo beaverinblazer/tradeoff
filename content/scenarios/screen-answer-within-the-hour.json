@@ -1,0 +1,40 @@
+{
+  "id": "screen-answer-within-the-hour",
+  "card": "fork",
+  "decision": 53,
+  "domain": "stays",
+  "text": "On a site for holiday homes, a host who doesn’t answer a guest within the hour loses the request. Today an email leads to a page of the site, and 70 in 100 requests are answered in time. If the phone rings, it is 90. In a trial, 60 of 100 hosts put a version that runs in the browser on the home screen and let it ring. An app from the store was put on the phone by 75 of 100. There are 20,000 requests a month, and each one answered in time is worth €8. The browser version would cost €3,000 a month, and the apps, one for each kind of phone, €9,000.",
+  "reasons": [
+    {
+      "id": "few-more-ring",
+      "text": "For a few more hosts it would ring, and that brings in less than it costs"
+    },
+    {
+      "id": "must-ring",
+      "text": "Only something from the store can make a phone ring when it lies on the table"
+    },
+    {
+      "id": "every-request",
+      "text": "Each lost request is lost for good, so the way that reaches most hosts is right"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Where it rings, 20 more in 100 requests are answered in time. The browser version rings for 60 hosts in 100. That saves 2,400 requests a month, worth €19,200, for €3,000. So the email of today is the dearest way of all. The apps would ring for 15 hosts more in 100. That is another 600 requests, or €4,800, and it costs €6,000 more. What sounds like the one good reason for an installed app, that the phone rings, a website can do too by now, if the host lets it (on iPhones only from the home screen, December 2026).",
+    "cost": "For 40 of 100 hosts it doesn’t ring, and they answer fewer requests in time.",
+    "whatFlips": "With 30,000 requests a month the apps would bring in €7,200 more, for €6,000.",
+    "reason": "few-more-ring",
+    "decidedBy": ["60 of 100 hosts", "by 75 of 100", "€9,000"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "apple-web-push",
+        "for": "On an iPhone, websites on the home screen can send push messages from iOS 16.4 on"
+      },
+      {
+        "source": "mdn-installable-web-apps",
+        "for": "How a web app gets onto the home screen"
+      }
+    ]
+  }
+}

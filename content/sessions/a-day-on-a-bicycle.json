@@ -1,0 +1,54 @@
+{
+  "id": "a-day-on-a-bicycle",
+  "number": 22,
+  "kind": "your-design",
+  "title": "A day on a bicycle",
+  "version": 1,
+  "unit": 10,
+  "after": "a-hundred-changes-a-second",
+  "decisions": [53, 54],
+  "persona": "You are an experienced engineer who reviews a colleague’s sketch. You once rode as a courier for a summer, so you know lifts, cellars and cold hands. You are friendly, and you like to ask “and what does the courier see at that moment?”. You never design it for me.",
+  "case": "Sketch a courier’s working day in our new app, from the first order to the last.\nWhat we know:\n- A day has about 20 deliveries in 8 hours. For two of these hours, spread over the day, reception is bad or there is none: cellars, lifts, car parks.\n- For each delivery the courier takes an order that others can take too, rides to the restaurant, finds the address, the floor and the door code, hands over the dinner and confirms it.\n- Customers see on a map where the courier is. The phone is in a pocket then, with the screen off.\n- About 2 percent of orders are cancelled or get another address while a courier is on the way.\n- The phones are the couriers’ own. Some are five years old, and each month a few are lost or stolen.\n- At the end of the day, couriers see what they have earned.\n- Two teams could build it, with 9 people in all. It has to be there in five months.\nSay what the couriers run: a page, an app in the browser or an installed app. Then go through the day, and write for each thing they do what happens without reception. Write down one number that you worked out, and one way that you decided against.",
+  "guide": [
+    {
+      "dimension": "What the couriers run",
+      "scores": [
+        "Isn’t said, or only “an app”",
+        "Names one kind, without a reason",
+        "Gives a reason that would fit any app",
+        "Gives a reason from the day, such as the phone in the pocket",
+        "Does that, and says what it costs, such as old versions that stay in use"
+      ]
+    },
+    {
+      "dimension": "Each thing without reception",
+      "scores": [
+        "Doesn’t say what happens then",
+        "Treats everything alike: all works, or nothing does",
+        "Tells what can be read from what can be changed",
+        "Decides one by one: what is saved, what is sent later, what must wait",
+        "Does that, and says why taking a new order is not like confirming a delivery"
+      ]
+    },
+    {
+      "dimension": "When the network is back",
+      "scores": [
+        "Isn’t mentioned",
+        "Says that “it is synchronised”",
+        "Says what is sent, and that it may arrive late or twice",
+        "Says what happens if the order was cancelled in the meantime, and what the courier is told",
+        "Does that, and says what the phone forgets, for the day it is stolen"
+      ]
+    },
+    {
+      "dimension": "Answering the review",
+      "scores": [
+        "Gives in, or repeats the sketch",
+        "Answers another question",
+        "Answers with an opinion",
+        "Answers with a fact or a number from the case",
+        "Does that, and says what would change the choice"
+      ]
+    }
+  ]
+}
