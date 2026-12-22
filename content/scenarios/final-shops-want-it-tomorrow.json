@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 62,
   "domain": "payments",
-  "text": "A payment company pays shops what their customers have paid. Some payments are taken back by the customer’s bank, because the card was stolen or the shoes never came. That can take up to 120 days. It is three in a thousand: €90,000 of €30 million a month. When a payment has already gone to the shop, the company takes the sum off its next one. For one euro in twenty-five of these that fails, since the shop is gone by then. In a trial, shops got their money after two weeks. By then half of what is taken back had shown up. In that month, 300 shops went to another firm, and they had brought €45,000 a month.",
+  "text": "Each day a payment company pays shops what their customers have paid. Some payments are taken back by the customer’s bank, because the card was stolen or the shoes never came. That can take up to 120 days. It is three in a thousand: €90,000 of €30 million a month. When a payment has already gone to the shop, the company has to get it back. For one euro in twenty-five of these that fails, since the shop is gone by then. In a trial, shops got their money after two weeks. By then half of what is taken back had shown up. In that month, 300 shops went to another firm, and they had brought €45,000 a month.",
   "reasons": [
     {
       "id": "money-does-not-come-back",
@@ -24,7 +24,10 @@
     "why": "That sounds like money that must be right the first time. But the shop will get another payment tomorrow, and almost everything can be settled there. What is lost is a twenty-fifth of €90,000: €3,600 a month. With two weeks of waiting it would be about half of that, for €45,000 a month in shops that have left. And not to follow it up at all would cost the whole €90,000. What decides isn’t that it is money. It is whether there is a next time.",
     "cost": "€3,600 a month from shops that are gone, and shops that are surprised by a smaller payment.",
     "whatFlips": "If a shop sells only once, such as at a Christmas market, there is no next payment. For these one would wait.",
-    "decidedBy": ["the company takes the sum off its next one", "300 shops went to another firm"],
+    "decidedBy": [
+      "For one euro in twenty-five of these that fails",
+      "300 shops went to another firm"
+    ],
     "runs": ["B", "B", "B"],
     "sources": [
       {

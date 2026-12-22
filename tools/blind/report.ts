@@ -48,7 +48,8 @@ function reasonOf({ source }: BlindItem): string | undefined {
   return exercise.kind === 'fork' ? exercise.key.reason : undefined;
 }
 
-function keyOf({ source }: BlindItem): string {
+/** The right answer; for an ask card what each question is worth, for an estimate its range. */
+export function keyOf({ source }: BlindItem): string {
   if ('card' in source) {
     const { card } = source;
     return card.card === 'ask'

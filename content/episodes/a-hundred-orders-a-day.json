@@ -3,7 +3,7 @@
   "unit": 8,
   "place": 4,
   "title": "A hundred orders a day",
-  "story": "It is spring, and Lisbon gets our order system in place of its own. The data has been moved, and for the first weeks both systems can read and write it.\n\nLiis has done a sum. With a hundred orders a day, a fault that hits one order in fifty would show twice before evening. “And one of the two will be Senhor Duarte,” say the three in Lisbon, “who always complains.” They want one thing: if something is wrong, Lisbon must be back where it was within a minute. A second set of servers for a few weeks would cost €300.",
+  "story": "It is spring, and Lisbon gets our order system in place of its own. The data has been moved, and for the first weeks both systems can read and write it.\n\nLiis has done a sum. With a hundred orders a day, a fault that hits one order in fifty would show twice before evening. “And one of the two will be Senhor Duarte,” say the three in Lisbon, “who always complains.” They still talk about a Friday on which a change of theirs went wrong: for forty minutes, until the old version was back, nobody could order. A second set of servers for a few weeks would cost €300.",
   "diagram": {
     "id": "road-to-live",
     "step": 4

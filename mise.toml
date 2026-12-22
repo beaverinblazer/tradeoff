@@ -103,7 +103,7 @@ description = "Lists the ids that are about to go online, which must stay from t
 run = "node tools/live-ids.ts"
 
 [tasks.blind]
-description = "Sheets for the blind runs of cards; then: blind report, blind count (content/README.md)"
+description = "Sheets for the blind runs of cards; then: blind report, blind direct, blind count (content/README.md)"
 quiet = true
 run = "node tools/blind.ts"
 

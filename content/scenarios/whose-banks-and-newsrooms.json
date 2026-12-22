@@ -5,11 +5,11 @@
   "cases": [
     {
       "domain": "payments",
-      "text": "A payment firm has a program of its own that picks the bank for each payment. Others sell such programs. But with this one, two more payments in a hundred go through, and that is what shops talk about when they sign."
+      "text": "A payment firm has a program of its own that picks the bank for each payment. Others sell such programs. But with this one, two more payments in a hundred go through. In nine of the last ten talks with new shops, the first question was about that."
     },
     {
       "domain": "documents",
-      "text": "A company for shared documents has made its own editor. No editor on the market lets three hundred people type on one page. Newsrooms do just that on election night, and they pay for little else."
+      "text": "A company for shared documents has made its own editor. No editor on the market lets three hundred people type on one page. Newsrooms do just that on election night, and forty of its fifty customers are newsrooms."
     }
   ],
   "choices": [

@@ -204,7 +204,7 @@ On Tuesday a new version took the discounts away in all six countries where our 
 
 ### 8.4 A hundred orders a day
 
-Lisbon gets our order system in place of its own. With a hundred orders a day, a fault that hits one order in fifty would show only twice before evening. If something is wrong, Lisbon wants to be back where it was within a minute.
+Lisbon gets our order system in place of its own. With a hundred orders a day, a fault that hits one order in fifty would show only twice before evening. Lisbon still talks about a Friday on which it took forty minutes until an old version was back.
 
 - **Ladder:** 36, steps 4–5
 - **Exercise (fork):** How does the new version reach Lisbon: as a second full system with a switch, one machine after another, or to a few customers first? *Answer:* as a second full system with a switch. *Reason:* there are too few orders to compare, and the way back must be instant.
@@ -231,7 +231,7 @@ At 23:00 somebody tired empties a table in the test system. It was the other win
 
 ### 8.7 Lisbon is quiet
 
-Lisbon has been on our system for a week, and it was a bad week. Each time, we learned of the trouble from customers who called. The team there wants to know, before the phone rings, that something is wrong, how bad it is and since when.
+Lisbon has been on our system for a week, and it was a bad week. Each time, we learned of the trouble from customers who called. “Is it only me? And since when?” asked one of them, and nobody could say.
 
 - **Ladder:** 52, steps 1–2
 - **Exercise (fork):** What do we add first: a few numbers over time, a line of text for everything that happens, or the path of each order through all services? *Answer:* a few numbers over time. Orders are too few to watch by the minute, but each brings about 400 requests. *Reason:* the question is whether, how much and since when, not which customer. Some experts would record every event and work the numbers out from that.

@@ -5,11 +5,11 @@
   "cases": [
     {
       "domain": "documents",
-      "text": "An administrator wants to know who let a guest read the price list. It must have happened months ago, and only came out today. When the guest opens the list, the program needs to know one thing: may this person read it?"
+      "text": "An administrator wants to know who let a guest read the price list. It must have happened months ago, and only came out today. Each time somebody opens a list, the program looks up whether this person may read it."
     },
     {
       "domain": "logistics",
-      "text": "A customer’s piano has been moved four times today, and the customer wants to know by whom. The forklift only needs to know where it stands."
+      "text": "A customer’s piano has been moved four times today, and the customer wants to know by whom. The next forklift is on its way to it."
     }
   ],
   "choices": [

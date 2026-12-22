@@ -3,7 +3,7 @@
   "unit": 4,
   "place": 9,
   "title": "What the bag says",
-  "story": "Phones now make their reports themselves, signal or no signal. And there is something new: the courier has a small printer. If a bag is damaged, a label goes on it with the id of the report. With that id, the customer can ask us what happened, and we find the report.\n\nUntil then the bag stands in the hallway, and neighbours read what stands in hallways. Last week one of them asked a customer about a curry for two, at 14:10 on a Tuesday. It was printed on the delivery slip. The slip has had no time on it since.",
+  "story": "Phones now make their reports themselves, signal or no signal. And there is something new: the courier has a small printer. If a bag is damaged, a label goes on it with the id of the report. With that id, the customer can ask us what happened, and we find the report.\n\nUntil then the bag stands in the hallway, and neighbours read what stands in hallways. Last week one of them asked a customer about a curry for two, at 14:10 on a Tuesday. It was printed on the delivery slip.",
   "diagram": {
     "id": "what-we-store",
     "step": 9

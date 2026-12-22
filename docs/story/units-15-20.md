@@ -100,7 +100,7 @@ A new form for customers asks for their name, address, phone number and birth da
 
 ### 16.2 A question from the city
 
-The city of Brno plans where to build public kitchens. It asks us how many meals we bring to each part of the city, and offers to take “just the whole list of addresses”.
+The city of Brno plans where to build public kitchens. It wants to begin where people order most, and offers to take “just the whole list of addresses”.
 
 - **Ladder:** 65, steps 1–3
 - **Exercise (fork):** What do we send: the whole list, a number for each large district, or nothing at all? *Answer:* a number for each large district, with very small numbers left out. *Reason:* it answers the city's question and says nothing about any one person.
