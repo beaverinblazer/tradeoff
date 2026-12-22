@@ -10,7 +10,7 @@
   },
   "exercise": {
     "kind": "outage",
-    "symptoms": "Slack, February 2022. In the morning many people can’t open the app. One part of the database gets far more questions than usual. A small helper program is being upgraded, on a quarter of the machines at a time. The first two quarters, the week before, went well. What happened?",
+    "symptoms": "Slack, February 2022. In the morning many people can’t open the app. One part of the database gets far more questions than usual. A small helper program is being upgraded, on a quarter of the machines at a time. The first two quarters, the week before, went well.",
     "choices": [
       {
         "id": "long-weekend",
@@ -22,7 +22,7 @@
       },
       {
         "id": "empty-caches",
-        "text": "The upgrade kept replacing full cache servers with empty ones, and what was missing had to come from the database"
+        "text": "The upgrade kept swapping full cache servers for empty ones, and the database had to answer instead"
       },
       {
         "id": "dead-machine",

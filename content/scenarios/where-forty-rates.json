@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The numbers would fit anywhere, but the questions wouldn’t. If each server keeps its own rates for 30 seconds, 90 servers ask three times a second, and the bank answers once. One copy for all of them needs one question in 30 seconds, however many servers there are. Browsers would be worse still: there are far more of them than servers.",
+    "why": "The numbers would fit anywhere, but the questions wouldn’t. If each server keeps its own rates for 25 seconds, 90 servers ask more than three times a second, and the bank answers once. One copy for all of them needs one question in 25 seconds, however many servers there are. Browsers would be worse still: there are far more of them than servers.",
     "cost": "A short trip for each page. And if the common copy is gone, no server knows the rates.",
     "whatFlips": "With 20 servers there would be fewer than one question a second, and each could have its own rates.",
     "reason": "ninety-ask",

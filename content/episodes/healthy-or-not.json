@@ -10,7 +10,7 @@
   },
   "exercise": {
     "kind": "outage",
-    "symptoms": "Facebook, October 2021. During routine maintenance, the company disappears from the internet. Its address book, the machines that tell the world where to find it, no longer answers anybody. These machines are running, and nothing in them is broken. Many of the company’s own tools don’t work either, and engineers have to drive to the data centres. What happened?",
+    "symptoms": "Facebook, October 2021. During routine maintenance, the company disappears from the internet. Its address book, the machines that tell the world where to find it, no longer answers anybody. These machines are running, and nothing in them is broken. Many of the company’s own tools don’t work either, and engineers have to drive to the data centres.",
     "choices": [
       {
         "id": "flood",
@@ -18,7 +18,7 @@
       },
       {
         "id": "cut-off",
-        "text": "A command cut the links to the data centres. The address book could no longer reach them, took itself for ill and signed off"
+        "text": "The links to the data centres were cut, so the address book took itself for ill and signed off"
       },
       {
         "id": "bad-update",

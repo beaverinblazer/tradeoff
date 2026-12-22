@@ -2,7 +2,7 @@
   "id": "finding-a-healthy-region",
   "area": "traffic-and-caching",
   "title": "How a request finds a healthy region",
-  "text": "Before a phone can call us, it needs our address. It asks the internet’s address book, DNS. If we run in several regions, the address book can name one that is near and well.\nBut its answers are kept on the way, usually by the phone company’s machines, for as long as we allow, and by some for longer. So for a while people are still sent to a region that has died. The book also sees only the machine that asks, and not the person behind it, and one answer may serve one phone or many thousands. Inside a region it is easier: one address, and a balancer behind it that can leave a dead server out at once.",
+  "text": "Before a phone can call us, it needs our address. It asks the internet’s address book, DNS. If we run in several regions, the address book can name one that is near and well.\nBut its answers are kept on the way, usually by the phone company’s machines, for as long as we allow, and by some for longer. So for a while people are still sent to a region that has died. The book also sees only the machine that asks, and not the person behind it, and one answer may serve one phone or many thousands. Inside a region it is easier: one address, and a balancer behind it that leaves a dead server out within seconds.",
   "decisions": [9],
   "sources": [
     {

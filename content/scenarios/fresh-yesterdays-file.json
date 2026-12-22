@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "out-of-reach",
-      "text": "The old file lies in the browsers, and nobody in the team can get at it there"
+      "text": "The old file lies in the browsers, where the team’s click doesn’t reach it"
     },
     {
       "id": "own-release",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "The click empties the wrong place. If the file is kept for a minute only, the page is still broken for that minute, and 3,000 browsers load four megabytes again and again. But the page knows which file it belongs to. If every version of the file has its own name, the new page asks for the new file and an old page for the old one. Then browsers may keep both for as long as they like.",
+    "why": "The click empties the wrong place. The site could tell each browser to throw away all it has kept, but then everything is loaded again after every release. If the file is kept for a minute only, the page is still broken for that minute, and 3,000 browsers load four megabytes again and again. But the page knows which file it belongs to. If every version of the file has its own name, the new page asks for the new file and an old page for the old one. Then browsers may keep both for as long as they like.",
     "cost": "The page itself mustn’t be kept for long, since it carries the name. And the last few versions of the file have to stay where they are.",
     "whatFlips": "If other programs had the file’s address built in, it couldn’t get a new one with each release.",
     "reason": "out-of-reach",
@@ -33,7 +33,7 @@
       },
       {
         "source": "mdn-http-caching",
-        "for": "A copy that is out can’t be deleted from here, except in a cache we run ourselves"
+        "for": "A copy in a browser stays until its time is up, unless the browser comes back and is told to clear everything"
       }
     ]
   }

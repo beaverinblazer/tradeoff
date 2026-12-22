@@ -6,8 +6,8 @@
   "text": "An agency has one region with twenty servers. One of them has died. “We take its address out of the address book,” says a colleague. The other way: the book has a single address, and a balancer stands behind it.",
   "choices": [
     {
-      "id": "balancer-at-once",
-      "text": "With the balancer, nobody who comes next is sent to the dead server"
+      "id": "balancer-in-seconds",
+      "text": "With the balancer, the dead server gets nobody new after a few seconds"
     },
     {
       "id": "same-speed",
@@ -19,9 +19,9 @@
     }
   ],
   "key": {
-    "answer": "balancer-at-once",
-    "why": "An address that is out in the world stays there until the last copy has run out, and nobody can call it back. The address of the balancer never changes. Which server stands behind it is decided anew for each connection, here in the house.",
-    "runs": ["balancer-at-once", "balancer-at-once", "balancer-at-once"],
+    "answer": "balancer-in-seconds",
+    "why": "An address that is out in the world stays there until the last copy has run out, and nobody can call it back. The address of the balancer never changes. The balancer asks its servers every few seconds, and whoever is silent gets no new connection.",
+    "runs": ["balancer-in-seconds", "balancer-in-seconds", "balancer-in-seconds"],
     "sources": [
       {
         "source": "sre-balancing-frontend",

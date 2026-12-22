@@ -119,7 +119,7 @@
     },
     {
       "decision": 8,
-      "why": "That one asks how a copy is put right after a change. The place decides which ways you have: nobody can delete a file in a stranger’s browser."
+      "why": "That one asks how a copy is put right after a change. The place decides which ways you have: nobody can delete a single file in a stranger’s browser."
     },
     {
       "decision": 9,

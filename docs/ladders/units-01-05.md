@@ -144,7 +144,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 8. How does a cached copy get corrected when the data changes?
 
-**Setting:** menus in a shared cache. The sooner a sold-out dish disappears the better, but five minutes late does no harm.
+**Setting:** menus in a shared cache. The sooner a sold-out dish disappears the better: each minute costs an angry call or two, and nothing worse.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |

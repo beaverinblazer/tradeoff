@@ -1,6 +1,6 @@
 {
   "decision": 8,
-  "setting": "Copies of menus in a cache that all servers share. The sooner a dish that has sold out is gone, the better, but five minutes do no harm.",
+  "setting": "Copies of menus in a cache that all servers share. The sooner a dish that has sold out is gone, the better. Each minute costs an angry call or two, and nothing worse.",
   "steps": [
     {
       "change": "Restaurant chains write their menus straight into our database, with programs of their own.",
@@ -23,7 +23,7 @@
     {
       "change": "Now it is about photos of dishes. Now and then a restaurant uploads a new one.",
       "best": "C",
-      "why": "Photos lie in browsers too, where no delete will ever reach them. If each new photo gets a new name, no copy can be wrong. The old name shows the old photo, and nobody asks for it any more.",
+      "why": "Photos lie in browsers too, where no delete of ours reaches them. If each new photo gets a new name, no copy can be wrong. The old name shows the old photo, and nobody asks for it any more.",
       "youPay": "Every page must learn the new name, and the old files pile up."
     },
     {
@@ -48,7 +48,7 @@
     },
     {
       "source": "mdn-http-caching",
-      "for": "A new name for each version of a picture, and copies in browsers that can’t be deleted"
+      "for": "A new name for each version of a picture, and copies in browsers that no delete of ours reaches"
     }
   ]
 }
