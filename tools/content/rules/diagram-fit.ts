@@ -36,7 +36,7 @@ function tooWide(drawing: Layout): string {
     `${columns.map((box) => `"${box.part.label}" ${box.width}px`).join(', ')};`,
     `arrows and gaps take ${Math.ceil(rest)}px more.`,
     ...(round.length > 0 ? [`Going round the outside: ${round.join(', ')}.`] : []),
-    `Shorten or hyphenate a long word named here, use fewer different "${field}" values,`,
+    `Shorten a long word named here, use fewer different "${field}" values,`,
     'or draw fewer arrows',
   ].join(' ');
 }

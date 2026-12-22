@@ -15,8 +15,16 @@ const ASCII = [
   63, 63, 42, 55, 39, 61, 57, 82, 56, 58, 56, 41, 28, 41, 66, // pqrstuvwxyz{|}~
 ];
 
+/** The same, for the marks and accented letters that writing in English brings along. */
+// prettier-ignore
+const OTHERS: Readonly<Record<string, number>> = {
+  '‘': 33, '’': 33, '“': 52, '”': 52, '–': 64, '—': 90, '…': 90, '→': 100, '←': 100, '×': 66,
+  '€': 68, '−': 66, '≈': 66, '≤': 66, '≥': 66, é: 59, ó: 61, õ: 61, ä: 58, ö: 61, ü: 61,
+};
+
 /** A character's width as a share of the font size; one not measured counts as a whole one. */
-const share = (char: string): number => (ASCII[char.charCodeAt(0) - 32] ?? 100) / 100;
+const share = (char: string): number =>
+  (ASCII[char.charCodeAt(0) - 32] ?? OTHERS[char] ?? 100) / 100;
 
 export const widthOf = (text: string, size: number): number =>
   Array.from(text).reduce((sum, char) => sum + share(char) * size, 0);

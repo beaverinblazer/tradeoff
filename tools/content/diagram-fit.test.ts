@@ -45,17 +45,25 @@ test('a diagram that would scroll sideways on a phone is refused: file, step and
         'is 94px too wide for a 360px phone, so it would scroll sideways. ' +
         'Side by side: "Recommendations 00" 127px, "Personalisation 10" 107px, ' +
         '"Internationalisation 20" 132px; arrows and gaps take 56px more. ' +
-        'Shorten or hyphenate a long word named here, use fewer different "column" values, ' +
+        'Shorten a long word named here, use fewer different "column" values, ' +
         'or draw fewer arrows',
     },
   ]);
 });
 
 test('the phone has 328px for a diagram: its 360 less the screen’s sides', () => {
-  // These three columns take 328px exactly; a longer word in one of them is too much.
-  assert.deepEqual(problems(grid(['Notifications', 'Notifications', 'Notifications'])), []);
-  const [one] = problems(grid(['Notifications', 'Notifications', 'Notificationsm']));
-  assert.match(one?.reason ?? '', /^is 10px too wide/);
+  // The three columns and what lies between them take 328px, then 329.
+  assert.deepEqual(problems(grid(['Notificationst', 'Notificationsi', 'Notification'])), []);
+  const [one] = problems(grid(['Notifications', 'Notifications', 'Notificationtt']));
+  assert.match(one?.reason ?? '', /^is 1px too wide/);
+});
+
+test('the box named for a column is the one with its longest word', () => {
+  const mixed = grid(LONG).map((one) =>
+    one.column === 0 ? { ...one, label: ['Tills', 'Recommendations', 'Menu'][one.row] ?? '' } : one,
+  );
+  const [one] = problems(mixed);
+  assert.match(one?.reason ?? '', /Side by side: "Recommendations" \d+px, /);
 });
 
 test('a diagram that fits once turned on its side passes', () => {
@@ -80,6 +88,17 @@ test('every step is checked, and steps with the same trouble are told once', () 
   assert.deepEqual(
     twice.map(({ at }) => at),
     ['step 2', 'step 4'],
+  );
+});
+
+test('steps in a row with different trouble are told apart', () => {
+  const [first, ...rest] = grid(LONG);
+  assert.ok(first);
+  const longer = { ...first, id: 'longer', label: `${first.label}s`.repeat(2), from: 2 };
+  const found = problems([{ ...first, until: 1 }, ...rest, longer]);
+  assert.deepEqual(
+    found.map(({ at }) => at),
+    ['step 1', 'step 2'],
   );
 });
 

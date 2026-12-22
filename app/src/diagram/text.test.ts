@@ -18,7 +18,7 @@ describe('text in lines', () => {
   });
 
   it('a character it does not know counts as a wide one', () => {
-    for (const char of ['→', '—', '注']) expect(widthOf(char, 13)).toBe(13);
+    for (const char of ['⇒', '★', '注']) expect(widthOf(char, 13)).toBe(13);
   });
 });
 
@@ -26,7 +26,7 @@ describe('text in lines', () => {
  * What browsers drew at 13px with kerning off: Chrome with iPhone's font (SF, semi-bold) and with
  * Android's (Roboto, semi-bold and bold). WebKit, Safari's engine, drew SF narrower than Chrome.
  */
-const DRAWN: readonly (readonly [string, ...number[]])[] = [
+const WORDS: readonly (readonly [string, ...number[]])[] = [
   ['Orders database', 105.62, 96.18, 96.36],
   ['Menu cache', 76.2, 70.92, 71.03],
   ['Payment provider', 112.48, 103.17, 103.63],
@@ -43,22 +43,31 @@ const DRAWN: readonly (readonly [string, ...number[]])[] = [
   ['ABCDEFGHIJKLMNOPQRSTUVWXYZ', 234.04, 216.18, 216.73],
   ['abcdefghijklmnopqrstuvwxyz', 187.18, 170.89, 171.53],
   ['0123456789', 82.08, 74.26, 74.62],
+  ['Restaurants’ tills', 107.12, 97.83, 98.38],
+  ['Subscribers’ cards', 119.47, 108.28, 108.74],
+  ['Customers’ page', 108.17, 98.63, 98.87],
+  ['“Order now” — €5', 115.18, 101.59, 102.06],
+];
+/** Signs no label is full of, and characters that were not measured. */
+const SIGNS: readonly (readonly [string, ...number[]])[] = [
   ['!"#$%&\'()*+,-./:;<=>?', 139.65, 115.47, 116.43],
   ['@[\\]^_`{|}~', 72.16, 60.29, 60.36],
   ['user_jobs _j_j //// AVATAR', 165.79, 154.54, 154.66],
+  ['Menu → café, 3×…', 117.42, 107.77, 108.28],
+  ['‘Õhtu’ – ≈ −2 ≤ ≥ ←', 121.63, 109.84, 110.07],
   ['a → b — é ≤ 🚀 注', 104.43, 99.75, 99.72],
 ];
 
 describe('how wide text is', () => {
   it('is never less than a phone draws it', () => {
-    for (const [text, ...drawn] of DRAWN) {
+    for (const [text, ...drawn] of [...WORDS, ...SIGNS]) {
       // A twentieth of a pixel is how finely a browser places letters.
       expect(widthOf(text, 13), text).toBeGreaterThan(Math.max(...drawn) - 0.05);
     }
   });
 
   it('is within a few parts in a hundred of the widest, for words in Latin letters', () => {
-    for (const [text, ...drawn] of DRAWN.slice(0, 16)) {
+    for (const [text, ...drawn] of WORDS) {
       expect(widthOf(text, 13), text).toBeLessThan(Math.max(...drawn) * 1.03);
     }
   });
