@@ -167,6 +167,14 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 
 What is saved is a log of what the learner did, with the learner's own calendar day; when each topic is due is worked out from it. An entry dated more than a day ahead comes from a wrong clock, and is left out until that day.
 
+**How progress is kept** (`app/src/progress/`):
+
+- **In the browser's IndexedDB,** each entry a record of its own, written to disk at once. Entries are only added, never changed or deleted, so two open tabs can't overwrite each other.
+- **What can't be read stays.** A damaged entry is counted, told and exported as it is, and the rest works. A log that a newer version saved, or that the browser can't open, is not written to.
+- **What can't be saved is said,** with what to do: storage is full, or a private window or a setting blocks it. Those answers stay in the tab, go into an export and are tried again, and the browser asks before the tab closes.
+- **Export** gives a JSON file with the log and its version, and nothing that names the learner. **Import** checks the file, says what it will add, then puts both logs together with equal entries once, so the order of imports doesn't matter and a second one changes nothing.
+- **The browser may still clear it.** The app asks the browser to keep the data, at most once a week. It reminds the learner to export when something is new and the last copy is 14 days old, or 30 if the browser agreed; “Not now” is quiet for a week.
+
 **Answer keys:** each is generated three times independently, and every scenario is checked for wording that gives the answer away. Where the three runs disagree, the item is taught as contested, not as one right answer. There is no human review before release; the Flag button is the check (see Content correctness).
 
 **Exercises in episodes:**
@@ -344,7 +352,7 @@ The biggest risk is an app that makes you good at cards but not at design review
 | AI too kind, as persona or grader | Personas told to hold their ground; a fixed scoring guide that asks for quoted evidence; scores labelled as coaching notes |
 | A chat app changes or breaks its links | The prompt is always on the clipboard, so a paste still works; nothing depends on one vendor |
 | Free-plan limits cutting sessions short | Sessions kept to about 15 minutes; either app can be used |
-| Progress lost when browser data is cleared | Export reminders, as in Redel |
+| Progress lost: browser data cleared, or a week without a visit in Safari, which then [deletes it](https://webkit.org/blog/10218/full-third-party-cookie-blocking-and-more/) | The app asks the browser to keep it; export reminders; the back-up page says what can happen |
 | The day stretching past 20 minutes | Time budgeted per card type; at most 3 slow cards a day |
 | Releasing to the public with no trial group | The 5-day sample with you; flags and quick fixes after release |
 

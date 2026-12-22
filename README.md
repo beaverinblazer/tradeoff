@@ -8,8 +8,8 @@ about a company that grows from one server to millions of users, and AI sessions
 design reviews, teach-backs) that run in the chat app you already have: Claude or ChatGPT.
 No account, no API key; your progress stays in your browser.
 
-Planned home: <https://tradeoffapp.pages.dev>. Status: the app shell is built (a name and a placeholder
-Today screen); the content and features follow. The live site is the
+Planned home: <https://tradeoffapp.pages.dev>. Status: the app shell is built (a name, a placeholder
+Today screen and the back-up page); the content and features follow. The live site is the
 [device test](docs/proofs/README.md#device-test) at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
@@ -46,6 +46,13 @@ The app is `app/`, a pnpm workspace package: Preact, TypeScript (strict), Vite a
 screens are in `app/src/`, its design tokens (light and dark) in `app/src/tokens.css`, and the
 scheduler, pure functions with no screen or storage, in `app/src/schedule/`. Everything in
 `app/public/` is copied into the build as it is.
+
+`app/src/progress/` keeps the learner's progress: the scheduler's log, in the browser's IndexedDB,
+with its export, import and messages. A screen reads it with `useProgress(store)`, plans a day only
+when `ready` is true, and records with `store.record(recordAnswer(emptyHistory(), answer, now))`.
+Entries are only ever added; nothing changes or deletes one. With `./tradeoff dev` running,
+<http://localhost:5173/preview/progress.html> has buttons that record made-up answers, damage an
+entry or pretend a newer version saved the log.
 
 `app/src/diagram/` draws a diagram from its content at a step. With `./tradeoff dev` running,
 <http://localhost:5173/preview/diagram.html> shows made-up ones to try; `app/preview/` is not in the
