@@ -78,6 +78,8 @@ in one go, so everything ships finished: content, tests, docs.
   again; never force), comments and closes the issue. No pull requests unless the owner asks.
 - **Deploying**: the site changes only when the coordinator runs `./tradeoff deploy` in the clone,
   on the owner's word.
+- **Cleaning up**: once an issue is on `main`, the coordinator archives its sessions and deletes
+  their merged branches, after checking that nothing in them is uncommitted or missing from `main`.
 - Commits: small, Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`) with the issue
   number.
 - A session writes only in its own worktree and stops only processes it started.
