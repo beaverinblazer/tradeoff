@@ -14,6 +14,7 @@ page fixes the list: ladders, scenarios and the story build on it.
 - **Notes** are named N1, N2 and so on, for this page only: the result code never carries them. Each
   comes back in reviews with its own practice; the table shows one example. A note with no source here
   has only the book as its pointer, or none: it must find a source of its own before it is written.
+  “Only for” marks a source that covers one part of its note: the rest needs another.
 - **What moves fast,** all of units 17 and 18, carries the date it was last checked, and is checked
   again after six months. So do 33, 65 and 66, which rest on laws.
 
@@ -30,8 +31,8 @@ page fixes the list: ladders, scenarios and the story build on it.
 
 | Note | Concept note with practice | Practice, for example |
 | --- | --- | --- |
-| N1 | What to ask before drawing anything ([Google SRE book, ch. 4](https://sre.google/sre-book/service-level-objectives/)) | “Build us a booking system”: which three answers would change the design most? |
-| N2 | Challenging a design, and writing down why it was chosen ([Microsoft](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record)) | Which one assumption, if wrong, ruins this design, and how could we test it this week? |
+| N1 | What to ask before drawing anything ([Google SRE book, ch. 4](https://sre.google/sre-book/service-level-objectives/), only for what users need) | “Build us a booking system”: which three answers would change the design most? |
+| N2 | Challenging a design, and writing down why it was chosen ([Microsoft](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record), only for writing the decision down) | Which one assumption, if wrong, ruins this design, and how could we test it this week? |
 | N3 | What an average hides | A page makes 20 calls and 1 in 100 is slow: how many page views are slow? |
 | N4 | Estimating with round numbers | Orders a day to requests per second at the peak, and to a year of storage |
 | N5 | A fault is not yet a failure: disks, software, people | Two copies on machines bought and updated together: what can still stop both? |
@@ -128,7 +129,7 @@ page fixes the list: ladders, scenarios and the story build on it.
 | N33 | Where secrets live and how they are replaced ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html)) | A key leaked an hour ago: what must be true for replacing it to take minutes? |
 | N34 | Thinking like an attacker before building ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html)) | For one new form field: what could someone type that we did not plan for? |
 | N35 | Input that turns into a command ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Injection_Prevention_Cheat_Sheet.html)) | A search box takes any text: what keeps that text from being run by the database, or by the next reader's browser? |
-| N36 | Bots and abuse ([OWASP, on stolen passwords](https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html)) | A thousand sign-ins a minute, each with another name and a right password from somewhere else: what is happening? |
+| N36 | Bots and abuse ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html), only for stolen passwords) | A thousand sign-ins a minute, each with another name and a right password from somewhere else: what is happening? |
 | N37 | Code we did not write ([SLSA](https://slsa.dev/spec/v1.2/threats-overview)) | A small library we use is taken over: which of our systems run it? |
 | N38 | Proof of who did what ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html)) | An administrator can edit the log of what administrators did: what is it worth? |
 | N39 | Noticing a break-in, and the first day after it ([NIST SP 800-61, 2025](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf)) | A key was used from an unknown place last night: what do we shut, what do we keep as proof, and who must be told? |
@@ -190,7 +191,7 @@ page fixes the list: ladders, scenarios and the story build on it.
 | N55 | Acting as if one at a time, by checking at the end | Nobody waits, but some must start again: when does that get slower than waiting? |
 | N56 | Two-phase commit from the inside | The coordinator dies after everyone said yes: who may do what? |
 | N57 | A guarantee must reach from end to end | The network never sends twice, but the person presses twice: who catches it? |
-| N58 | Money: amounts, currencies and card numbers ([Stripe](https://docs.stripe.com/currencies)) | A price of 1000 arrives: which currency is it, and is it ten or a thousand? |
+| N58 | Money: amounts, currencies and card numbers ([Stripe, on currencies](https://docs.stripe.com/currencies); [Stripe, on card numbers](https://docs.stripe.com/security/guide)) | A price of 1000 arrives: which currency is it, and is it ten or a thousand? |
 | N59 | Checking that the data is still right | Payments and orders should add up: how soon would we know that they don't? |
 
 ### Unit 10: Apps and real time
@@ -206,7 +207,7 @@ page fixes the list: ladders, scenarios and the story build on it.
 | Note | Concept note with practice | Practice, for example |
 | --- | --- | --- |
 | N60 | What a device may decide ([OWASP](https://cheatsheetseries.owasp.org/cheatsheets/Input_Validation_Cheat_Sheet.html)) | The app says the discount is 90%: what does the server check, and what can it leave to the app? |
-| N61 | Holding a million open connections ([Slack, a first-hand account](https://slack.engineering/real-time-messaging/)) | One of twenty servers restarts: where do its 50,000 people go, and all in the same second? |
+| N61 | Holding a million open connections ([Slack, a first-hand account](https://slack.engineering/real-time-messaging/), only for which server holds whom) | One of twenty servers restarts: where do its 50,000 people go, and all in the same second? |
 | N62 | One picture in many sizes ([web.dev](https://web.dev/articles/image-cdns)) | Four sizes for each picture, and most pictures are never opened: make them all now, or when asked? |
 | N63 | Merging edits by several people ([Conflict-free replicated data types, 2018](https://arxiv.org/abs/1805.06358)) | Two people type in the same sentence offline: what must both screens show later? |
 | N64 | One app for each kind of phone, or one shared code base ([Shopify, 2025, a first-hand account](https://shopify.engineering/five-years-of-react-native-at-shopify)) | Two small teams keep building the same screen twice: what would sharing gain, and what would it cost? |
@@ -339,7 +340,7 @@ page fixes the list: ladders, scenarios and the story build on it.
 | Note | Concept note with practice | Practice, for example |
 | --- | --- | --- |
 | N108 | How a language model works, as far as a design needs ([Anthropic](https://platform.claude.com/docs/en/about-claude/glossary)) | The same question gives two answers: which parts of the design must allow for that? |
-| N109 | Why looking things up fails ([Ragas, 2023](https://arxiv.org/abs/2309.15217)) | The answer is wrong: did we fail to find the page, cut it in the wrong place, or misread it? |
+| N109 | Why looking things up fails ([Ragas, 2023](https://arxiv.org/abs/2309.15217); [Anthropic, on cutting documents](https://www.anthropic.com/news/contextual-retrieval)) | The answer is wrong: did we fail to find the page, cut it in the wrong place, or misread it? |
 | N110 | Predictions made ahead, or on request ([Google](https://developers.google.com/machine-learning/crash-course/production-ml-systems/static-vs-dynamic-inference)) | Which can be computed last night, and which needs what happened a second ago? |
 | N111 | Watching AI in use ([NIST AI 600-1, 2024](https://nvlpubs.nist.gov/nistpubs/ai/NIST.AI.600-1.pdf)) | Nobody complained this week: how many answers did we read ourselves, and what happens when the provider is down? |
 | N112 | Models grow old ([Google](https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring)) | Nothing in the code changed, but results got worse: what did? |
@@ -2075,16 +2076,16 @@ and answer keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** Use what we run, even if it is a little clumsy here | It can do the job at the size we can see, and nobody has time to learn, watch and repair one more system |
+| **A.** Use what we run, even if it is a little clumsy here | It can do the job at the size we can see |
 | **B.** Add the new one beside it | What we run can't do this job, or only at many times the cost, and a named team will look after the new one for years |
-| **C.** Replace the old one with it | The new one does the old one's work as well, and we will finish the move, so that we don't run two for the same job |
+| **C.** Replace the old one with it | What we run falls short, the new one can take over all of its work, and we will finish the move, so that we don't run two for the same job |
 
-- **What decides:** can what we run do it at all, shown by a test; how much worse; how many systems the team looks after already; who is woken when it breaks; will the old one really go.
+- **What decides:** can what we run do it at all, shown by a test; how much worse; who will learn, watch and repair one more system; how many the team looks after already; who is woken when it breaks; will the old one really go.
 - **What flips it:** a test in which what we run is ten times too slow moves A to B; two systems that do the same job move B to C, or back to A.
 - **Easily confused with:** 2 (who runs it, once we have chosen it); 10 (which kind of store suits the data, if we were starting fresh); 13 (which way to send, not whether to add a system for it); 39 (how to move, once we decide to replace); 57 (what kind of search people need).
 - **Keep in mind:** first ask how we would solve this without adding anything. Often it turns out to be possible.
 - **Sources:**
-  - [“One Size Fits All”: An Idea Whose Time Has Come and Gone, 2005](https://cs.brown.edu/~ugur/fits_all.pdf) (paper): for some jobs a general database is far slower than an engine made for them: about ten times on one stream benchmark.
+  - [“One Size Fits All”: An Idea Whose Time Has Come and Gone, 2005](https://cs.brown.edu/~ugur/fits_all.pdf) (paper): for some jobs a general database is far slower than an engine made for them: about ten times on one stream benchmark (tested by engineers of a company that sold the faster engine).
   - [Azure: data store models](https://learn.microsoft.com/en-us/azure/architecture/data-guide/technology-choices/understand-data-store-models) (docs): one kind of store rarely suits every job in a system.
   - [Choose Boring Technology, 2015](https://mcfunley.com/choose-boring-technology) (essay): the cost of keeping a system running for years is far greater than the trouble of building with what you have; if the new one replaces something, commit to the move.
 
@@ -2176,7 +2177,7 @@ Taught only in the closing unit. They are here so that nothing before it teaches
 | **B.** One repository for each service | Services rarely share code, each needs its own tools or releases, or some people may see only a part |
 
 - **What decides:** how much code is shared; how often one change crosses services; who may see what; who looks after the tools; must everything use the same version of a library.
-- **Watch for:** 14, 15, 36 and the note on infrastructure as files (N46) must not say where code is kept, or how many repositories there are.
+- **Watch for:** 14, 15, 36 and the note on infrastructure as files (N46) must not say where code is kept, or how many repositories there are. The note on one shared code base stays about phones (N64), and the one on retries between services about where the code runs (N29): neither may weigh sharing code between services.
 - **Sources:**
   - [Advantages and Disadvantages of a Monolithic Codebase](https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/) (paper): engineers value one repository for seeing and reusing code and for dependencies kept in one place; many repositories give freedom of tools, control of access and stability (read as its summary).
   - [Software Engineering at Google, ch. 16](https://abseil.io/resources/swe-book/html/ch16.html) (docs): one repository makes it easy to keep one version of everything, but is not the right answer for everyone; separate ones can work when the work is disconnected enough.
@@ -2191,7 +2192,7 @@ Taught only in the closing unit. They are here so that nothing before it teaches
 
 - **What decides:** do people want it back; what points to it; duty to erase or to keep; can every query remember to skip it.
 - **Contested:** Google's SRE book calls marking as deleted, then erasing after a delay, the main defence against mistakes. Brandur Leach says bringing things back was never used where they worked, and prefers moving them to a separate table. In a footnote, Leach adds that a former colleague remembers customer records being brought back now and then.
-- **Watch for:** 12, 33 and 45 come close. None of them may mention marking a record as deleted, a bin, or bringing one record back. GitLab's report, cited in 45, touches on it in one follow-up, so quote only its part on backups.
+- **Watch for:** 12, 33, 45 and the notes on files (N23) and on tables that only grow (N24) come close. None of them may mention marking a record as deleted, a bin, or bringing one record back. GitLab's report, cited in 45, touches on it in one follow-up, so quote only its part on backups.
 - **Sources:**
   - [Google SRE book: data integrity](https://sre.google/sre-book/data-integrity/) (docs): marking as deleted, then destroying after a delay, protects against user and programmer mistakes.
   - [Brandur Leach: soft deletion probably isn't worth it](https://brandur.org/soft-deletion) (essay): marked rows are easy to forget to filter out, and the database can no longer guard links between records.
