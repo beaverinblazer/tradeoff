@@ -1,0 +1,52 @@
+{
+  "decision": 3,
+  "setting": "The way to read and place orders in a food delivery company.",
+  "steps": [
+    {
+      "change": "Restaurants’ own programmers will call it. Each works with whatever tools the restaurant happens to have.",
+      "best": "A",
+      "why": "You don’t choose the callers’ tools, so choose what every tool can do: open a web address and read the answer. A programmer can try it in a browser before writing a single line.",
+      "youPay": "Some screens will need several calls, and the contract is looser."
+    },
+    {
+      "change": "Now it is about our own services. They call each other all day long and pass on the couriers’ positions without a pause.",
+      "best": "B",
+      "why": "Both ends are yours, so you can give both of them the same description and have the clients made from it. The messages are small, and they can flow in a stream. That browsers can’t join in directly troubles no one here.",
+      "youPay": "People can’t read a message as it is, and browsers can’t call it directly."
+    },
+    {
+      "change": "Now the callers are eight different screens, and each wants its own mix of dishes, orders and couriers. One team can look after the whole interface.",
+      "best": "C",
+      "why": "With fixed answers, each screen would make many calls, or wait until somebody builds an answer for it. Here each screen says which fields it wants and gets them in one go. It works because one team keeps the whole in order.",
+      "youPay": "Ordinary web caches no longer help, and somebody must limit what one query may cost."
+    },
+    {
+      "change": "It is to be opened to partners as well. We don’t know them, and we don’t know what they will build.",
+      "best": "A",
+      "why": "It is the first step again: strangers, with tools you don’t choose. A stranger’s query can also be very dear, and you can’t look at each one beforehand. Some companies offer strangers a query language all the same, and pay for the limits. Our eight screens can keep theirs.",
+      "youPay": "Fixed answers again, which fit no screen perfectly."
+    }
+  ],
+  "sources": [
+    {
+      "source": "microsoft-grpc-comparison",
+      "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+    },
+    {
+      "source": "azure-service-api-design",
+      "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+    },
+    {
+      "source": "azure-service-api-design",
+      "for": "Letting the caller choose the fields fits callers with very different needs; simple, fixed questions don’t need it"
+    },
+    {
+      "source": "graphql-caching",
+      "for": "HTTP caches know an answer by its URL, and GraphQL has no such address for each thing"
+    },
+    {
+      "source": "graphql-security",
+      "for": "One query can ask for very much, so it needs limits; a list of allowed queries doesn’t work for callers you don’t know"
+    }
+  ]
+}

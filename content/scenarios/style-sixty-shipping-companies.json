@@ -1,0 +1,42 @@
+{
+  "id": "style-sixty-shipping-companies",
+  "card": "messy",
+  "decision": 3,
+  "domain": "logistics",
+  "text": "Everything about a container is asked through one interface. Sixty shipping companies call it, and half of them do it with old programs that can open a web address and no more. The port’s own programs call it 9,000 times a second. A third of their machines, €700 a month, only pack and unpack text. The largest customer wants to choose the fields itself and says it is “also talking to other ports”. Five people look after the interface, and two of them leave in June.",
+  "constraints": [
+    "can open a web address and no more",
+    "A third of their machines, €700 a month",
+    "wants to choose the fields itself",
+    "two of them leave in June"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Thirty companies can use nothing else, so this style stays, whatever is decided. Anything new would come on top of it, and in June three people are left to carry it. The packing looks wasteful, but €700 a month is far less than a second interface costs. And the largest customer can have most of its wish for little money: a parameter that lists the fields it wants.",
+    "cost": "A third of the machines go on packing and unpacking text. The largest customer gets less than it asked for.",
+    "whatFlips": "If the packing cost €20,000 a month and not €700, a second way for the port’s own programs would be worth two people’s time.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "The port’s own programs make by far the most calls, and both ends of those are its own. A layer that translates can go on offering the same service as plain text to the sixty companies, so there needn’t be two interfaces to write.",
+        "cost": "The translating layer is one more part to run, for three people. And the largest customer still can’t choose its fields.",
+        "whatFlips": "If the translating layer couldn’t do exactly what the thirty old programs expect, there would be two interfaces after all."
+      }
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+      },
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "A gRPC service can also be offered as JSON over HTTP, through a layer that translates"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+      }
+    ]
+  }
+}

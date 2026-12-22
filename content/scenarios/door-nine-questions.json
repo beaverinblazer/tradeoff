@@ -1,0 +1,32 @@
+{
+  "id": "door-nine-questions",
+  "card": "note",
+  "note": "one-front-door-or-several",
+  "domain": "clinics",
+  "text": "On a visit, a doctor’s tablet is 80 milliseconds away from the clinics’ servers, there and back. To show a patient it asks nine services, one after another, over a connection that is open. Now a small service in front is to ask the nine for it. It stands beside them, 2 milliseconds away.",
+  "choices": [
+    {
+      "id": "about-hundred",
+      "text": "The patient will be on the screen after about 100 milliseconds"
+    },
+    {
+      "id": "about-half",
+      "text": "The patient will be on the screen after about 360 milliseconds"
+    },
+    {
+      "id": "one-more-step",
+      "text": "The patient will be on the screen after about 740 milliseconds"
+    }
+  ],
+  "key": {
+    "answer": "about-hundred",
+    "why": "Until now it was nine trips of 80, so 720. Nine questions are still nine, but only one trip is long now: 80, and then nine times 2. The 740 would be right if the tablet still asked nine times, with one more step on the way. Asking all nine at the same moment would help as well, and needs no new service. But then the tablet must know all nine, and each change of theirs.",
+    "runs": ["about-hundred", "about-hundred", "about-hundred"],
+    "sources": [
+      {
+        "source": "azure-backends-for-frontends",
+        "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and isn’t worth it if all apps ask for the same"
+      }
+    ]
+  }
+}

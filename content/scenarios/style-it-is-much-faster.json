@@ -1,0 +1,57 @@
+{
+  "id": "style-it-is-much-faster",
+  "card": "ask",
+  "decision": 3,
+  "domain": "platform",
+  "text": "“We are going to move the interface of our build system to gRPC,” says the team. “It is much faster.” That is all the plan says. You have time for two questions.",
+  "questions": [
+    {
+      "id": "who-calls",
+      "text": "Who calls it today, and from where: programs, browsers, other companies?",
+      "worth": 3,
+      "why": "If a browser or another company calls it, that caller can’t simply come along. If all callers are services of our own, nothing stands in the way."
+    },
+    {
+      "id": "where-time-goes",
+      "text": "How much of a call’s time goes into sending and packing?",
+      "worth": 3,
+      "why": "That is the only part that gets faster. If a build takes four minutes and its messages take four milliseconds, nobody will feel the move."
+    },
+    {
+      "id": "how-many-languages",
+      "text": "In how many languages are the callers written?",
+      "worth": 1,
+      "why": "It says how many clients have to be made. But for the usual languages a tool makes them, so it seldom changes the choice."
+    },
+    {
+      "id": "which-call-first",
+      "text": "Which of the calls will you move first?",
+      "worth": 0,
+      "why": "A good question for the day after the decision. It doesn’t say if the move is worth it."
+    },
+    {
+      "id": "field-numbers",
+      "text": "Who will hand out the numbers for the fields?",
+      "worth": 0,
+      "why": "Somebody has to, once it is decided. Today it changes nothing."
+    }
+  ],
+  "key": {
+    "why": "The plan names a tool and an advantage, but not a problem. The first question can end the plan: a browser can’t call it directly. The second says what there is to win. With both answers the team can decide for itself.",
+    "runs": [
+      ["where-time-goes", "who-calls"],
+      ["who-calls", "where-time-goes"],
+      ["who-calls", "where-time-goes"]
+    ],
+    "sources": [
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "news-every-fourth-click",
+  "card": "fork",
+  "decision": 5,
+  "domain": "events",
+  "text": "On a Saturday morning, 30,000 people are looking at the map of a stadium on their phones, to choose their seats. Several seats go every second. In a test the map was five seconds old, and every fourth click hit a seat that was already gone. With a map one second old, it was every thirtieth. The ticket seller’s servers can answer 5,000 questions a second. Most people have chosen after four minutes, and on any other day of the week hardly anybody looks at the map.",
+  "reasons": [
+    {
+      "id": "changes-while-they-look",
+      "text": "It changes while people look, and to ask often enough would take six times the servers"
+    },
+    {
+      "id": "four-minutes",
+      "text": "After four minutes nearly everybody is gone, so a fresh map now and then is enough"
+    },
+    {
+      "id": "seller-knows-first",
+      "text": "The seller is the first to know of each sale, so it should call those who need to know"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "One second is what people need, and 30,000 phones asking every second are 30,000 questions, six times what the servers can take. The seller does know first. But a phone has no address that could be called, so the phone must open the line. Once a second the seller puts the seats that are gone into one short message, and sends the same one down every line. That is 30,000 as well, but nothing has to be asked, looked up or put together for each phone. There is another honest way: a network company hands out a copy for one second, and the phones go on asking. Then the map can be two seconds old.",
+    "cost": "30,000 lines to hold on one morning a week. If a server stops, its thousands of phones all come back at once.",
+    "whatFlips": "If seats were given out by the system and not chosen on a map, a phone would have nothing to watch, and one question at the end would do.",
+    "reason": "changes-while-they-look",
+    "decidedBy": [
+      "every fourth click hit a seat that was already gone",
+      "can answer 5,000 questions a second"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "rfc-6455",
+        "for": "One connection that both sides can use at any time, opened from the web page, instead of asking again and again"
+      }
+    ]
+  }
+}

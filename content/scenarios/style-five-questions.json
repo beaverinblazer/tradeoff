@@ -1,0 +1,43 @@
+{
+  "id": "style-five-questions",
+  "card": "fork",
+  "decision": 3,
+  "domain": "payments",
+  "text": "A payment company shows shops what they are going to be paid, on its website and in its app. In spring a page for tax advisers follows. Two people look after the interface, beside other work. The log of the last three months has only five kinds of question: today’s payouts, one payout, its fees, the bank account and the sum of a year. “On the phone I throw away half of each answer,” says the app’s programmer, who wants to choose the fields freely. Half an answer is two kilobytes.",
+  "reasons": [
+    {
+      "id": "few-and-fixed",
+      "text": "There are five questions, always the same ones, so choosing freely would win very little"
+    },
+    {
+      "id": "throws-half-away",
+      "text": "Each screen throws something away, so each should say what it wants to have"
+    },
+    {
+      "id": "exact-amounts",
+      "text": "These are amounts of money, so a strict description must check them on both sides"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Free choice pays off when every screen brings new questions. Here the log shows five in three months, and the tax advisers will hardly need more than the yearly sum. Two kilobytes too many are gone before a finger has left the screen. For that, two people would have to learn, limit and watch a query language, beside their other work. If one answer really is too long for the phone, it can get a shorter sister.",
+    "cost": "The phone goes on throwing away half of each answer. A sixth question will need work on both sides.",
+    "whatFlips": "If every month brought new screens with new mixes, and a team of its own, free choice would soon pay for itself.",
+    "reason": "few-and-fixed",
+    "decidedBy": [
+      "only five kinds of question",
+      "Two people look after the interface, beside other work"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-service-api-design",
+        "for": "Letting the caller choose the fields fits callers with very different needs; simple, fixed questions don’t need it"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+      }
+    ]
+  }
+}

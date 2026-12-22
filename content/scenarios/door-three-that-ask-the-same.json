@@ -1,0 +1,32 @@
+{
+  "id": "door-three-that-ask-the-same",
+  "card": "note",
+  "note": "one-front-door-or-several",
+  "domain": "stays",
+  "text": "A site for holiday homes has an app for phones, one for tablets and a website. All three show the same homes in the same way and ask for the same data. A plan gives each of them a service of its own in front, “as one does today”.",
+  "choices": [
+    {
+      "id": "three-times-one",
+      "text": "There will be three services to run that do nearly the same thing"
+    },
+    {
+      "id": "faster-each",
+      "text": "Each of the three will be faster, because its service has less to do"
+    },
+    {
+      "id": "free-to-change",
+      "text": "Each of the three can then be changed without a thought for the others"
+    }
+  ],
+  "key": {
+    "answer": "three-times-one",
+    "why": "A door for each app pays off when the apps want different things. Here all three want the same, so each change must be made three times, and the way gets one step longer. If the tablet goes its own way one day, it can still get a door of its own.",
+    "runs": ["three-times-one", "three-times-one", "three-times-one"],
+    "sources": [
+      {
+        "source": "azure-backends-for-frontends",
+        "for": "A small service for each kind of app shapes answers for it; it costs more services to run, and isn’t worth it if all apps ask for the same"
+      }
+    ]
+  }
+}

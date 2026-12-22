@@ -1,0 +1,24 @@
+{
+  "id": "change-which-of-the-four",
+  "card": "shift",
+  "decision": 4,
+  "domain": "energy",
+  "text": "A company sends the owners of electric trucks the data of every charging. Whatever is new gets a field of its own, and nothing is ever taken away. So each charging has four amounts by now: before tax, with tax, with the discount, and “total”, which is older than the discount. Old programs go on working.",
+  "option": "A",
+  "newFact": "Of the last 40 customers, 14 booked the wrong amount in their first month. Each time it took a week to put right.",
+  "key": {
+    "answer": "less",
+    "why": "Only adding protects those who are already there, and it still does. But each new customer now pays for it: one in three takes the wrong amount. With every further field that gets worse. A new version, with one amount and one name, begins to be worth its price. Until it is there, a clear page about the four amounts would help.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ]
+  }
+}

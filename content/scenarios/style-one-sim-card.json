@@ -1,0 +1,36 @@
+{
+  "id": "style-one-sim-card",
+  "card": "fork",
+  "decision": 3,
+  "domain": "energy",
+  "text": "A company builds car chargers and writes every program in them. While a car is charging, its charger reports the power once a second and hears back how much it may draw. That goes on for five hours a day. In a test, one such exchange took 900 bytes as readable text, and 120 bytes when it was packed. The SIM card in a charger pays for 100 MB a month. The technicians love the readable one: with a laptop in the rain, they see at once what is wrong.",
+  "reasons": [
+    {
+      "id": "fits-the-card",
+      "text": "A month of messages must fit on the card, and the company writes both ends"
+    },
+    {
+      "id": "see-at-once",
+      "text": "A technician must be able to read each message on the spot, with any laptop"
+    },
+    {
+      "id": "only-some-fields",
+      "text": "The charger should ask for only those fields that it needs at the moment"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Five hours are 18,000 seconds, so a month has 540,000 exchanges. As text that is almost 500 MB, five times what the card pays for. Packed it is about 65 MB. The company writes both ends, so it can put the same description into the charger and into its servers. The technicians lose something, but a small tool on the laptop can turn the messages back into text.",
+    "cost": "Nobody reads a message with the bare eye any more. The tool on the laptop has to be kept up to date.",
+    "whatFlips": "If a charger reported only once a minute, the text would need 8 MB a month, and the technicians would be right.",
+    "reason": "fits-the-card",
+    "decidedBy": ["once a second", "pays for 100 MB a month"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "microsoft-grpc-comparison",
+        "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "news-tell-us-at-once",
+  "card": "ask",
+  "decision": 5,
+  "domain": "logistics",
+  "text": "A customer keeps goods in a warehouse. “Your system must tell us at once when something is running low,” they write. “In real time.” That is all they write. You have time for two questions.",
+  "questions": [
+    {
+      "id": "what-then",
+      "text": "What do they do when they hear of it, and by when must that be done?",
+      "worth": 3,
+      "why": "If somebody orders new goods the next morning, one question a night is enough. If a machine stops without them, a minute counts. “At once” means both, depending on who says it."
+    },
+    {
+      "id": "can-we-call",
+      "text": "Do they have a server that we can reach from outside?",
+      "worth": 3,
+      "why": "If they do, we can call it. If not, they must ask us, or open a line and keep it."
+    },
+    {
+      "id": "how-often",
+      "text": "How often in a day does something run low?",
+      "worth": 1,
+      "why": "It says how many questions would be for nothing. That matters if they want to ask very often, and we don’t know that yet."
+    },
+    {
+      "id": "what-is-in-it",
+      "text": "Which fields should the message have?",
+      "worth": 0,
+      "why": "That will be settled later, in an hour. It changes nothing about who speaks first."
+    },
+    {
+      "id": "which-goods",
+      "text": "Which of their goods run low most often?",
+      "worth": 0,
+      "why": "Interesting for the people who buy. The way of telling is the same for all goods."
+    }
+  ],
+  "key": {
+    "why": "“In real time” is a feeling, not a number. The first question turns it into one. The second one says which ways are open at all. After these two, the choice nearly makes itself.",
+    "runs": [
+      ["what-then", "can-we-call"],
+      ["what-then", "can-we-call"],
+      ["what-then", "can-we-call"]
+    ],
+    "sources": [
+      {
+        "source": "github-webhooks",
+        "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+      },
+      {
+        "source": "azure-async-request-reply",
+        "for": "Asking again fits a caller that can’t be called because of its firewall, or when an open connection would add too much"
+      }
+    ]
+  }
+}

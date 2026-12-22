@@ -1,0 +1,21 @@
+{
+  "id": "before-the-first-byte",
+  "area": "apis",
+  "title": "What a connection costs before the first byte",
+  "text": "Before a phone can ask anything, it opens a connection: one trip there and back. Encryption usually takes a second one. Only then does the question go out, and the answer makes three. At 100 milliseconds a trip, that is 300 for an answer which took the server one.\nSo open one connection and keep it, and ask for several things at once. QUIC, which newer browsers and apps use, sets up the connection and the encryption in the same trip. Nothing helps against distance except a server that is nearer.",
+  "decisions": [3, 5],
+  "sources": [
+    {
+      "source": "rfc-7413",
+      "for": "An ordinary TCP connection takes one trip there and back before any data can be sent"
+    },
+    {
+      "source": "rfc-8446",
+      "for": "Encryption with TLS 1.3 normally adds one more trip before the first question"
+    },
+    {
+      "source": "rfc-9000",
+      "for": "QUIC sets up the connection and the encryption together"
+    }
+  ]
+}

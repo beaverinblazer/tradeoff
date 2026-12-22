@@ -1,0 +1,160 @@
+{
+  "number": 3,
+  "unit": 2,
+  "area": "apis",
+  "question": "What style of API do we offer: REST, gRPC or GraphQL?",
+  "options": [
+    {
+      "id": "A",
+      "name": "REST: JSON over HTTP",
+      "winsWhen": "People outside or browsers call it, with whatever tools they have, or ordinary web caches should help.",
+      "costs": "Some screens need several calls, or get more than they show. And the contract is loose: nothing checks it unless you see to it.",
+      "givenAwayBy": [
+        "REST",
+        "RESTful",
+        "JSON over HTTP",
+        "OpenAPI",
+        "Swagger",
+        "plain web request"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "gRPC",
+      "winsWhen": "Both ends are ours and call each other all day, or messages flow in a stream.",
+      "costs": "Browsers can’t call it directly, and nobody can read a message without its description.",
+      "givenAwayBy": [
+        "gRPC",
+        "Protobuf",
+        "Protocol Buffers",
+        "proto file",
+        "generated client",
+        "binary protocol",
+        "remote procedure call"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "GraphQL",
+      "winsWhen": "Many different screens each want their own mix of data, and one team can look after the whole.",
+      "costs": "Ordinary web caches can’t help, and each query needs a limit on what it may cost.",
+      "givenAwayBy": ["GraphQL", "query language", "resolver", "Apollo", "Relay", "one graph"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who can call it",
+      "values": {
+        "A": "Anything that can open a web address",
+        "B": "Programs with a client made for it; browsers only through a translator",
+        "C": "Anything that can send a web request; a library helps"
+      }
+    },
+    {
+      "name": "What comes back",
+      "values": {
+        "A": "A fixed answer for each address",
+        "B": "A fixed message, small and packed",
+        "C": "The fields the caller asked for, and no others"
+      }
+    },
+    {
+      "name": "The contract",
+      "values": {
+        "A": "Optional, often only a page of text",
+        "B": "Required: a file from which the clients are made",
+        "C": "Required: a schema that every query is checked against"
+      }
+    },
+    {
+      "name": "Keeping answers on the way",
+      "values": {
+        "A": "Ordinary web caches, by address",
+        "B": "Nothing ready-made",
+        "C": "Mostly in the app itself, by each thing’s id"
+      }
+    },
+    {
+      "name": "When something goes wrong",
+      "values": {
+        "A": "You can read it in any browser",
+        "B": "You need a tool and the description",
+        "C": "You can read it, but the slow part hides inside a query"
+      }
+    },
+    {
+      "name": "What to keep an eye on",
+      "values": {
+        "A": "How many calls one screen needs",
+        "B": "Who else may want to call it one day",
+        "C": "What a single query can cost"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Who calls it, and whether you choose their tools.",
+    "Browser or server.",
+    "How different the questions are: five fixed ones, or a new mix for each screen.",
+    "Whether the same answer is fetched again and again, so that it can be kept on the way.",
+    "How much of a call’s time really goes into sending and packing."
+  ],
+  "whatFlips": [
+    "Opening an interface to partners you don’t know moves gRPC to REST.",
+    "More and more screens with needs of their own move REST to GraphQL.",
+    "Two services of your own that talk without a pause move REST to gRPC.",
+    "Strangers who write their own queries make GraphQL dearer: each query then needs a limit."
+  ],
+  "confusedWith": [
+    {
+      "decision": 4,
+      "why": "The style is chosen once. How to change the interface comes up every month, whatever the style."
+    },
+    {
+      "decision": 5,
+      "why": "This is how others ask us. That is how they hear of something they haven’t asked about."
+    }
+  ],
+  "keepInMind": [
+    "It needn’t be one style for everything: one for people outside, another between your own services. gRPC can also be offered as JSON, through a layer that translates.",
+    "Many screens with their own needs have a second cure: a small service in front for each kind of app.",
+    "“It is faster” is true, and it matters only if sending is a large part of the wait. Measure that first."
+  ],
+  "lens": {
+    "questions": [
+      "Who calls this today, and who may want to in two years?",
+      "Which tools do the callers have, and who chooses them?",
+      "How many calls does the busiest screen need?",
+      "What does the dearest query cost, and what stops somebody from sending it a thousand times?"
+    ],
+    "warningSigns": [
+      "The style was chosen because a large company uses it.",
+      "Speed is the reason, and there is no measurement.",
+      "A query language for three screens that all show the same.",
+      "Partners get the interface that was made for our own services, “because it is there”."
+    ],
+    "strongAnswer": "“Forty partners call it, and we don’t choose their tools, so it is REST. Between our own two services, a third of each call was packing, so there it is gRPC. One company, two decisions.”"
+  },
+  "sources": [
+    {
+      "source": "microsoft-grpc-comparison",
+      "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+    },
+    {
+      "source": "azure-service-api-design",
+      "for": "Most public interfaces are REST over HTTP, which needs no special library; between services, speed and size count for more"
+    },
+    {
+      "source": "azure-service-api-design",
+      "for": "Letting the caller choose the fields fits callers with very different needs; simple, fixed questions don’t need it"
+    },
+    {
+      "source": "graphql-caching",
+      "for": "HTTP caches know an answer by its URL, and GraphQL has no such address for each thing"
+    },
+    {
+      "source": "graphql-security",
+      "for": "One query can ask for very much, so it needs limits; a list of allowed queries doesn’t work for callers you don’t know"
+    }
+  ],
+  "ddia": [3, 5]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "connect-server-nearer",
+  "card": "note",
+  "note": "before-the-first-byte",
+  "domain": "events",
+  "text": "A phone is 200 milliseconds away from a ticket seller’s server, there and back. The first page takes 620 milliseconds, and the server needs 20 of them. The team rents a server that is just as quick, but only 40 milliseconds away.",
+  "choices": [
+    {
+      "id": "each-trip-shorter",
+      "text": "The first page will take about 140 milliseconds"
+    },
+    {
+      "id": "one-trip-shorter",
+      "text": "The first page will take about 460 milliseconds"
+    },
+    {
+      "id": "one-trip-in-all",
+      "text": "The first page will take about 60 milliseconds"
+    }
+  ],
+  "key": {
+    "answer": "each-trip-shorter",
+    "why": "Three trips made 600 of the 620: open the connection, agree on the encryption, ask. Now they are three trips of 40, and 20 for the server. Each trip is 160 shorter, and there are three of them. Whoever takes off 160 only once gets 460. On a connection that is already open, it would be one trip, and 60.",
+    "runs": ["each-trip-shorter", "each-trip-shorter", "each-trip-shorter"],
+    "sources": [
+      {
+        "source": "rfc-7413",
+        "for": "An ordinary TCP connection takes one trip there and back before any data can be sent"
+      },
+      {
+        "source": "rfc-8446",
+        "for": "Encryption with TLS 1.3 normally adds one more trip before the first question"
+      }
+    ]
+  }
+}

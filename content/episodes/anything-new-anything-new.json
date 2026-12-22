@@ -1,0 +1,25 @@
+{
+  "id": "anything-new-anything-new",
+  "unit": 2,
+  "place": 5,
+  "title": "Anything new? Anything new?",
+  "story": "The pizza chain is proud of its tills. Every five seconds, each of them asks us: “Anything new?” And we say: “No.” They ask at noon, and they ask at four in the morning, when all twelve places are dark, like children on the way to the sea.\n\nThe chain gets about 300 orders a day through us. Last week it also bought a server. It stands in the office in Tartu, has a green light and so far nothing to do. Liis scrolls through our log. It is a very long log, and nearly all of it is the word “No”.",
+  "diagram": {
+    "id": "who-talks-to-us",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "How many times a day do the twelve tills ask?",
+    "unit": "questions a day",
+    "key": {
+      "low": 190000,
+      "high": 220000,
+      "why": "A day has 86,400 seconds, so a till asks about 17,000 times. Twelve tills make about 207,000. For 300 orders. So one question in 700 finds something, and all the others are for nothing. Our server can still take it: two or three questions a second are little. But the chain has twelve places, and we have 800 restaurants. If all of them did the same, it would be 160 a second, day and night."
+    }
+  },
+  "ladder": {
+    "decision": 5,
+    "steps": [1, 2, 3, 4]
+  }
+}

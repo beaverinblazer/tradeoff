@@ -1,0 +1,54 @@
+{
+  "id": "any-till-for-five-years",
+  "number": 6,
+  "kind": "your-design",
+  "title": "Any till, for five years",
+  "unit": 2,
+  "after": "a-request-from-the-courier-team",
+  "decisions": [3, 4],
+  "persona": "You are an experienced engineer who reviews a colleague’s sketch. You are friendly and dry, and you have seen many interfaces grow old. You like to ask what happens on an ordinary Tuesday in three years. You never design it for me.",
+  "case": "Sketch how the till of any restaurant can read orders from us and send us new ones, and how that goes on working through five years of our changes.\nWhat we know:\n- 800 restaurants today, perhaps 2,500 in a year.\n- Their tills come from about thirty makers. Some makers answer within a day, some not at all.\n- We change something about orders nearly every month: a note, a tax, a new way to pay.\n- A till that stops costs a restaurant its evening. A till that prints wrong amounts costs it more, and later.\n- Three people look after the interface, beside other work.\nDraw who calls whom, what a till sends and what it gets, and what happens on the day we change something. Write down one number that you worked out, and one way that you decided against.",
+  "guide": [
+    {
+      "dimension": "Who calls, and how",
+      "scores": [
+        "Doesn’t say who calls",
+        "Names a style, without a reason",
+        "Gives a reason, but one about us and not about the tills",
+        "Chooses for thirty makers whose tools we don’t choose, and says what that costs",
+        "Does that, and says for whom another style would be right"
+      ]
+    },
+    {
+      "dimension": "A change on a Tuesday",
+      "scores": [
+        "Nothing ever changes",
+        "“We tell them beforehand”",
+        "Has versions or additions, but one way for every change",
+        "Tells changes that can be skipped from those that can’t, and treats them differently",
+        "Does that, and says when an old version ends and how one knows who still uses it"
+      ]
+    },
+    {
+      "dimension": "The till nobody looks after",
+      "scores": [
+        "All tills are up to date",
+        "Says that some are old",
+        "Says what an old till does when something changes",
+        "Finds the case where it goes on with wrong amounts, and prevents it",
+        "Prevents it, and says how we would notice if it happened all the same"
+      ]
+    },
+    {
+      "dimension": "Answering the review",
+      "scores": [
+        "Gives in, or repeats the sketch",
+        "Answers another question",
+        "Answers with an opinion",
+        "Answers with a fact or a number from the case",
+        "Does that, and says what would change the choice"
+      ]
+    }
+  ],
+  "version": 1
+}

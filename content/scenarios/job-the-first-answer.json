@@ -1,0 +1,32 @@
+{
+  "id": "job-the-first-answer",
+  "card": "note",
+  "note": "answer-now-work-later",
+  "domain": "payments",
+  "text": "A shop asks for a report on all its payments of the year. The report takes four minutes. The network between the two cuts every connection after sixty seconds.",
+  "choices": [
+    {
+      "id": "where-to-ask",
+      "text": "The first answer should come at once, and name an address for news of the report"
+    },
+    {
+      "id": "sixty-at-a-time",
+      "text": "The first answer should come after 59 seconds, with the part that is ready by then"
+    },
+    {
+      "id": "longer-connections",
+      "text": "The connection should be allowed to last five minutes, so that the report fits in"
+    }
+  ],
+  "key": {
+    "answer": "where-to-ask",
+    "why": "For a connection of five minutes, somebody would have to change every network in between, also those that belong to others. And next year the report takes six. If the first answer is only “accepted, ask here”, the report may take as long as it likes, and the shop can even switch off its computer meanwhile.",
+    "runs": ["where-to-ask", "where-to-ask", "where-to-ask"],
+    "sources": [
+      {
+        "source": "azure-async-request-reply",
+        "for": "For long work, answer “accepted” at once, with an address where the caller can see how it is going"
+      }
+    ]
+  }
+}

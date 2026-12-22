@@ -1,0 +1,26 @@
+{
+  "id": "text-and-binary-formats",
+  "area": "apis",
+  "title": "Text or packed: formats for messages",
+  "text": "JSON is text. Every language can read it, and so can you. It says the name of each field every time, so it is long. Packed formats such as Protobuf send numbers instead of names. They are short, and without their description nobody can read them.\nTwo traps: many programs keep whole numbers in JSON exact only up to about 9 quadrillion, 16 digits, so send longer ones as text. And a format made for one language, such as Python’s pickle, ties both ends to that language. If the data comes from a stranger, reading it can even run the stranger’s code.",
+  "decisions": [3],
+  "sources": [
+    {
+      "source": "rfc-8259",
+      "for": "Whole numbers are safe in JSON only up to about 9 quadrillion (2 to the power of 53); beyond that, programs may disagree"
+    },
+    {
+      "source": "protobuf-json",
+      "for": "Large whole numbers are sent as text, because many programs silently lose their last digits"
+    },
+    {
+      "source": "python-pickle",
+      "for": "A format for the objects of one language, and reading data from strangers with it can run their code"
+    },
+    {
+      "source": "microsoft-grpc-comparison",
+      "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
+    }
+  ],
+  "ddia": [5]
+}
