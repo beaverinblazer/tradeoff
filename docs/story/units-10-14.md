@@ -317,7 +317,7 @@ A goal falls, and within seconds the orders triple. New servers are asked for at
 
 - **Ladder:** 37, steps 1–4
 - **Exercise (outage):** Slack, January 2021. It is the first working day of the year. When everyone is back, pages load slowly and then not at all. The system asks for 1,200 more servers, and hardly any of them starts to work. What happened? *Answer:* the network between the systems had not grown with the crowd and lost messages. So requests waited, more servers were called for, and the program that prepares new servers broke down under so many at once. *Postmortem:* [Slack, 2021](https://slack.engineering/slacks-outage-on-january-4th-2021/).
-- **Diagram:** adds the servers that take orders, and the part that asks for more of them.
+- **Diagram:** adds the servers that take orders, their database, and the part that asks for more servers.
 - **Notes:** N87, N88
 
 ### 14.4 Forty percent more
@@ -325,8 +325,8 @@ A goal falls, and within seconds the orders triple. New servers are asked for at
 The monthly bill for running everything has risen from €650,000 to €910,000 in a year, and there is a meeting about it. Orders went from 2.2 to 3.5 million a day.
 
 - **Ladder:** 63, steps 1–3
-- **Exercise (estimate):** By how many percent has the bill for one order changed? *Answer:* it fell by about 12% (10 to 15).
-- **Diagram:** adds the bill, with a part for each box.
+- **Exercise (estimate):** How many percent of last year's cost does one order cost now? *Answer:* about 88% (84 to 90): it has become cheaper.
+- **Diagram:** adds the bill and its parts: servers €330,000, traffic €300,000, databases €190,000, all the rest €90,000.
 - **Notes:** none
 
 ### 14.5 A third of the bill
@@ -335,7 +335,7 @@ A third of the bill is now traffic. Our region stands in three buildings: inside
 
 - **Ladder:** 63, steps 4–5
 - **Exercise (flaw):** Tap the arrow that costs us most. *Answer:* the arrow from the servers in one building to the menu store in another.
-- **Diagram:** adds the three buildings, and on each arrow its traffic in a month: from the servers to the cache in their own building 40,000 terabytes, to the one menu store 14,000, from the orders to their copies 1,000.
+- **Diagram:** adds the three buildings, and on each arrow its traffic in a month: from the servers to the cache in their own building 40,000 terabytes, to the one menu store 14,000, to the orders 2,000, and from the orders to their copies 1,000.
 - **Notes:** none
 
 ### AI sessions of unit 14
