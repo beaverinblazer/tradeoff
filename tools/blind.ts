@@ -1,10 +1,13 @@
 // The blind runs of cards and exercises: writes the sheets, reads the answers back, counts.
 //   ./tradeoff blind [id…]           sheets for these items, or for what the branch adds
 //   ./tradeoff blind report [batch]  the runs' answers next to the keys (the newest batch)
+//   ./tradeoff blind direct [--readers n] [id…]  sheets for readers who know the answer: is it given away?
+//   ./tradeoff blind direct report   what all of these readers said
 //   ./tradeoff blind count [id…]     what the ten rules want counted (--all: the whole course)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
+import { parseArgs } from 'node:util';
 import {
   Batch,
   NUMBERS_FILE,
@@ -15,6 +18,18 @@ import {
   sheetName,
 } from './blind/batch.ts';
 import { countsText } from './blind/counts.ts';
+import {
+  READINGS_FILE,
+  type Reading,
+  Readings,
+  askedOf,
+  readVerdicts,
+  readerSheets,
+  readerText,
+  readingPrint,
+  readingsOf,
+  readingsText,
+} from './blind/direct.ts';
 import { type BlindItem, blindItems, withRuns } from './blind/items.ts';
 import { judgeBatch, reportText } from './blind/report.ts';
 import { RUNS, deal, fingerprint, placedFor, sheetText } from './blind/sheets.ts';
@@ -73,25 +88,43 @@ const batches = (): number[] =>
 const readBatch = (number: number): Batch =>
   Batch.parse(JSON.parse(readFileSync(join(FOLDER, String(number), NUMBERS_FILE), 'utf8')));
 
-function write(ids: readonly string[]) {
+/** The named items, or what the branch adds and no earlier sheet has as it is now. */
+function choose(
+  ids: readonly string[],
+  shownBefore: readonly Record<string, string>[],
+  printOf: (item: BlindItem) => string,
+  canTake: (item: BlindItem) => boolean = () => true,
+): BlindItem[] {
   const items = allItems();
-  const earlier = batches();
-  let chosen: BlindItem[];
   if (ids.length > 0) {
-    chosen = named(items, ids);
-  } else {
-    const added = addedIds();
-    const before = new Set(earlier.flatMap((n) => Object.entries(readBatch(n).shown).map(String)));
-    const mine = items.filter(({ id }) => added.has(id));
-    chosen = mine.filter((item) => !before.has(String([item.id, fingerprint(item)])));
-    if (chosen.length < mine.length) {
-      console.log(
-        `${mine.length - chosen.length} items are on an earlier sheet as they are now: left out`,
-      );
-    }
+    const chosen = named(items, ids);
+    const refused = chosen.filter((item) => !canTake(item)).map(({ id }) => id);
+    if (refused.length > 0) throw new Refusal(`not a kind for these sheets: ${refused.join(', ')}`);
+    return chosen;
   }
+  const added = addedIds();
+  const before = new Set(shownBefore.flatMap((shown) => Object.entries(shown).map(String)));
+  const mine = items.filter((item) => added.has(item.id) && canTake(item));
+  const chosen = mine.filter((item) => !before.has(String([item.id, printOf(item)])));
+  if (chosen.length < mine.length) {
+    console.log(
+      `${mine.length - chosen.length} items are on an earlier sheet as they are now: left out`,
+    );
+  }
+  return chosen;
+}
+
+const NOTHING = 'nothing to put on a sheet: name items to run them again';
+
+function write(ids: readonly string[]) {
+  const earlier = batches();
+  const chosen = choose(
+    ids,
+    earlier.map((n) => readBatch(n).shown),
+    fingerprint,
+  );
   if (chosen.length === 0) {
-    console.log('nothing to put on a sheet: name items to run them again');
+    console.log(NOTHING);
     return;
   }
   const number = (earlier.at(-1) ?? 0) + 1;
@@ -138,6 +171,70 @@ function report([name]: readonly string[]) {
   if (problems.length > 0) throw new Refusal(problems.join('\n'));
 }
 
+const readingFolder = (number: number) => join(FOLDER, `direct-${number}`);
+
+/** The batches of the direct readers so far, in order. */
+function readings(): Readings[] {
+  const found: Readings[] = [];
+  for (let number = 1; ; number += 1) {
+    const file = join(readingFolder(number), READINGS_FILE);
+    if (!existsSync(file)) return found;
+    found.push(Readings.parse(JSON.parse(readFileSync(file, 'utf8'))));
+  }
+}
+
+function direct(args: readonly string[]) {
+  const { values, positionals: ids } = parseArgs({
+    args: [...args],
+    options: { readers: { type: 'string', default: '1' } },
+    allowPositionals: true,
+  });
+  const readers = Number(values.readers);
+  if (!Number.isInteger(readers) || readers < 1) throw new Refusal('--readers takes a number');
+  const earlier = readings();
+  const chosen = choose(
+    ids,
+    earlier.map(({ shown }) => shown),
+    readingPrint,
+    (item) => askedOf(item) !== undefined,
+  );
+  if (chosen.length === 0) {
+    console.log(NOTHING);
+    return;
+  }
+  const number = earlier.length + 1;
+  const dir = readingFolder(number);
+  mkdirSync(dir, { recursive: true });
+  const sheets = readerSheets(chosen, readers, `direct ${number}`);
+  console.log(`${chosen.length} items. Give each file to a fresh agent of its own:`);
+  for (const sheet of sheets) {
+    const file = resolve(dir, `${sheet.name}.md`);
+    writeFileSync(file, readerText(sheet, resolve(dir, `${sheet.name}.answers.json`)));
+    console.log(`  ${file}`);
+  }
+  writeFileSync(join(dir, READINGS_FILE), `${JSON.stringify(readingsOf(sheets), null, 1)}\n`);
+  console.log('Then: ./tradeoff blind direct report');
+}
+
+function directReport() {
+  const all: Reading[] = [];
+  const problems: string[] = [];
+  readings().forEach((batch, i) => {
+    for (const sheet of batch.sheets) {
+      const file = join(readingFolder(i + 1), `${sheet.name}.answers.json`);
+      if (!existsSync(file)) {
+        problems.push(`${file} is not there yet`);
+        continue;
+      }
+      const read = readVerdicts(batch, sheet, readFileSync(file, 'utf8'));
+      all.push(...read.readings);
+      problems.push(...read.problems.map((problem) => `direct-${i + 1}: ${problem}`));
+    }
+  });
+  console.log(readingsText(allItems().filter(askedOf), all));
+  if (problems.length > 0) throw new Refusal(problems.join('\n'));
+}
+
 function count(ids: readonly string[]) {
   const items = allItems();
   if (ids.includes('--all')) console.log(countsText(items));
@@ -151,6 +248,8 @@ function count(ids: readonly string[]) {
 const [first, ...rest] = process.argv.slice(2);
 try {
   if (first === 'report') report(rest);
+  else if (first === 'direct' && rest[0] === 'report') directReport();
+  else if (first === 'direct') direct(rest);
   else if (first === 'count') count(rest);
   else write(process.argv.slice(2));
 } catch (error) {

@@ -86,6 +86,31 @@ test('the runs’ answers are reported, and missing ones named', () => {
   assert.equal(blind('report', '99').status, 1);
 });
 
+test('direct readers get what the branch adds once, their verdicts are reported, and a shift is refused', () => {
+  assert.match(blind('direct').stdout, /^2 items\./);
+  assert.match(
+    blind('direct').stdout,
+    /^2 items are on an earlier sheet[^]*nothing to put on a sheet/,
+  );
+  const waiting = blind('direct', 'report');
+  assert.equal(waiting.status, 1);
+  assert.match(waiting.stderr, /cards-1-reader-1\.answers\.json is not there yet/);
+
+  writeFileSync(
+    join(repository, 'blind', 'direct-1', 'cards-1-reader-1.answers.json'),
+    JSON.stringify([1, 2].map((card) => ({ card, verdict: 0, quote: '' }))),
+  );
+  const done = blind('direct', 'report');
+  assert.equal(done.status, 0, done.stderr);
+  assert.match(done.stdout, /^2 of 2 items were flagged by nobody/);
+
+  assert.match(blind('direct', '--readers', '2', 'fixture-fork').stdout, /reader-2\.md/);
+  assert.match(
+    blind('direct', 'fixture-shift').stderr,
+    /not a kind for these sheets: fixture-shift/,
+  );
+});
+
 test('the counts are over what the branch adds, the named cards, or all of them', () => {
   assert.match(blind('count').stdout, /^2 cards: note 2$/m);
   assert.match(blind('count', 'fixture-fork').stdout, /^1 cards: fork 1$/m);
