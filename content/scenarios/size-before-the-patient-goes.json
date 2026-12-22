@@ -1,0 +1,44 @@
+{
+  "id": "size-before-the-patient-goes",
+  "card": "fork",
+  "decision": 68,
+  "domain": "clinics",
+  "text": "When a visit ends, the doctor presses a button, and a model turns what was said into a note. The doctor reads it, corrects it and signs it. Only then can the patient go. The large model takes 25 seconds, and the small one 4. In a trial with 500 visits, 10 in 100 notes of the large one had a mistake, and 30 in 100 of the small one. To correct a note took 40 seconds. A second doctor read all 500 afterwards, and no mistake had been left in. The price is the same to the clinic.",
+  "reasons": [
+    {
+      "id": "three-times-as-many",
+      "text": "It makes three times as many mistakes, and it is about somebody’s health"
+    },
+    {
+      "id": "long-visits",
+      "text": "Long visits are harder to sum up, so those need the better one"
+    },
+    {
+      "id": "less-time-in-all",
+      "text": "With reading out of the picture, the wait and the corrections together are shorter"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "less-time-in-all",
+    "decidedBy": [
+      "The large model takes 25 seconds, and the small one 4",
+      "To correct a note took 40 seconds",
+      "no mistake had been left in"
+    ],
+    "why": "The doctor reads each note in any case. What differs is the wait and the corrections. With the large one that is 25 seconds, and 40 more in one case of ten: 29 on average. With the small one it is 4 seconds, and 40 more in three cases of ten: 16. So the one that makes more mistakes gets everybody home sooner. That holds only because the doctors do find the mistakes, and the second reader has shown that. Look again after half a year, for people who correct a lot may begin to skim.",
+    "cost": "Three notes in ten have a mistake that a doctor has to see.",
+    "whatFlips": "If a correction took two minutes, the small one would cost 40 seconds a visit and the large one 37.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-choosing-a-model",
+        "for": "Beginning with a fast, cheap model and moving up only for proven gaps is as sound a way as beginning with the most capable; tests of your own matter most"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+      }
+    ]
+  }
+}

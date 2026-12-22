@@ -1,0 +1,44 @@
+{
+  "id": "size-breton-and-ladin",
+  "card": "fork",
+  "decision": 68,
+  "domain": "community",
+  "text": "An app for clubs translates 2 million posts a day, and may spend €1,000 a day on it. For each post it is known what language it is in. 94 in 100 are in one of eight languages, and there readers couldn’t tell the two models apart. The rest are in some sixty others, among them Breton and Ladin. Of those, the small model turned every second one into nonsense, and the large one hardly any. A post costs a fiftieth of a cent with the small one, and a third of a cent with the large one.",
+  "reasons": [
+    {
+      "id": "known-beforehand",
+      "text": "The posts that go wrong can be told by their language, and they are few"
+    },
+    {
+      "id": "ninety-four-in-hundred",
+      "text": "For 94 in 100 it makes no difference, and nobody can please everybody"
+    },
+    {
+      "id": "one-for-all",
+      "text": "Nobody should get a worse translation because few people speak their language"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "known-beforehand",
+    "decidedBy": [
+      "For each post it is known what language it is in",
+      "94 in 100 are in one of eight languages",
+      "may spend €1,000 a day"
+    ],
+    "why": "The large one for everybody would cost about €6,700 a day, and there are €1,000. The small one for everybody costs €400, and each day 60,000 posts come out as nonsense, always for the same clubs. But the language says beforehand where it will go wrong. So 94 in 100 go to the small one, for €376, and 120,000 posts to the large one, for €400. That is within the €1,000, and Breton is as good as French.",
+    "cost": "Two models to test after each change, and a list of languages to keep up.",
+    "whatFlips": "If the small one failed in any language now and then, and nothing showed where, the list would be of no use.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "frugal-gpt",
+        "for": "Asking a cheap model first can save much; learning when to pass a question on needs examples with a right answer that are like the real questions"
+      },
+      {
+        "source": "openai-agents-guide",
+        "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+      }
+    ]
+  }
+}

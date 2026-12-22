@@ -1,0 +1,49 @@
+{
+  "id": "run-because-it-is-cheaper",
+  "card": "ask",
+  "decision": 69,
+  "domain": "documents",
+  "text": "“We’d like to run a model of our own for the summaries,” says a team that makes a program for shared documents. “It’s cheaper than paying for each call. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "hour-by-hour",
+      "text": "How many summaries are asked for, hour by hour?",
+      "worth": 3,
+      "why": "A machine costs the same when nobody asks. Cheaper is true only if it is busy most of the time."
+    },
+    {
+      "id": "maker-of-the-machine",
+      "text": "Whose machines would you take?",
+      "worth": 0,
+      "why": "That comes much later."
+    },
+    {
+      "id": "passed-the-tests",
+      "text": "Which model that you may run has passed your own tests?",
+      "worth": 3,
+      "why": "If none has, there is nothing to compare. A cheap summary that is wrong isn’t cheap."
+    },
+    {
+      "id": "three-at-night",
+      "text": "Who gets up when it stands still at three in the morning?",
+      "worth": 2,
+      "why": "It belongs in the sum, for people cost more than machines. But if it stands idle or fails the tests, there is no need to ask."
+    },
+    {
+      "id": "why-not-before",
+      "text": "Why was it done with calls until now?",
+      "worth": 1,
+      "why": "The answer may be a good reason or a habit. It’s nice to know, and changes little."
+    }
+  ],
+  "key": {
+    "why": "“Cheaper” was worked out for machines that are full, with a model that is good enough. Both have to be true, and both can be looked up: the calls of last month hour by hour, and the tests.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      }
+    ]
+  }
+}

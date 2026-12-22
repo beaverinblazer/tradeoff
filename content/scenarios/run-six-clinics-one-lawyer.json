@@ -1,0 +1,44 @@
+{
+  "id": "run-six-clinics-one-lawyer",
+  "card": "fork",
+  "decision": 69,
+  "domain": "clinics",
+  "text": "Six clinics want drafts for their answers to patients’ mails, in which people tell what ails them. The law allows a provider to read them if there is a contract, if they stay in the EU, and if nothing is learned from them. One provider signs all of that and deletes the texts after thirty days. The clinics’ lawyer has read it and agrees. In a test, 88 of 100 of its drafts could be sent as they were. With a model that anybody may run it was 71. One person looks after the computers of all six clinics, and the telephones too.",
+  "reasons": [
+    {
+      "id": "lawyer-agrees",
+      "text": "The rules for these mails are met, and the other model means more work and one more machine"
+    },
+    {
+      "id": "health-stays-here",
+      "text": "What ails people is as private as anything can be, so it must stay in the house"
+    },
+    {
+      "id": "phones-can-do-it",
+      "text": "The doctors have good phones, so the mails need not go anywhere at all"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "lawyer-agrees",
+    "decidedBy": [
+      "One provider signs all of that",
+      "88 of 100",
+      "One person looks after the computers"
+    ],
+    "why": "“Patients” makes one think of a machine in the cellar. But the question is what the rules for these mails demand, and somebody has looked: a contract, a place, no learning, and the provider signs. Then the ordinary things decide. 17 drafts more in a hundred can be sent as they are. And the one person who would look after the machine is already up on a ladder with a telephone cable.",
+    "cost": "A price for each draft, and new tests whenever the provider ends a version.",
+    "whatFlips": "If the law said that these mails may reach nobody outside, 71 of 100 would have to do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-your-data",
+        "for": "What is sent to the API isn’t used for training by default, and is kept for up to 30 days to look for abuse"
+      },
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      }
+    ]
+  }
+}

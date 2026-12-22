@@ -1,0 +1,41 @@
+{
+  "id": "size-which-part-is-broken",
+  "card": "messy",
+  "decision": 68,
+  "domain": "assistant",
+  "text": "A firm that repairs lifts wants an assistant that asks callers three questions and says which part is broken. Nobody has ever tried whether a model can do that. In three weeks the firm decides if it goes on at all. 60 old calls with the right part are at hand. If it works, there will be 40,000 calls a month, and the firm would like to pay about 2 cents for each. The large model costs 12 cents a call today, the small one 1 cent.",
+  "constraints": [
+    "Nobody has ever tried",
+    "In three weeks the firm decides",
+    "60 old calls with the right part are at hand",
+    "would like to pay about 2 cents"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "In three weeks the firm needs an answer to one question: can this be done? If the large one fails with the 60 calls, the answer is no. If the small one fails, nobody knows if the task is too hard or the model too small. The trial itself costs a few euros. If the large one succeeds, the next question is how small one can go, and until the start there is time for it. The 2 cents are a wish and not a wall: a wrong part means a second trip.",
+    "cost": "It may turn out that only the large one can do it, for 12 cents.",
+    "whatFlips": "If 2 cents were a fixed limit, a success of the large one would prove nothing.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "The firm knows what it wants to pay, so find out if that is possible. The 60 calls can be tried with the small one on the first day. If it gets most of them right, the question is answered, for good and at the right price. If it doesn’t, there are almost three weeks left to move up.",
+        "cost": "If it fails, that says little, and part of the three weeks is gone.",
+        "whatFlips": "If there were only time for one attempt, it would have to be the one whose failure means something."
+      }
+    ],
+    "runs": [],
+    "contested": {
+      "why": "Vendors themselves advise both ways. Those who begin at the top want a clear yes or no first. Those who begin small say that a yes at six times the price is no yes. How firm the 2 cents are, nobody has asked."
+    },
+    "sources": [
+      {
+        "source": "openai-agents-guide",
+        "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+      },
+      {
+        "source": "anthropic-choosing-a-model",
+        "for": "Beginning with a fast, cheap model and moving up only for proven gaps is as sound a way as beginning with the most capable; tests of your own matter most"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "size-ahead-in-every-ranking",
+  "card": "shift",
+  "decision": 68,
+  "domain": "documents",
+  "text": "A program sorts scanned letters for 3,000 companies. They have agreed that 95 letters in 100 must go to the right folder. In the program’s own test with 2,000 letters, the small model gets 97 right.",
+  "option": "B",
+  "newFact": "The provider has brought out a new large model. It leads every published ranking, and costs half as much as the last large one: ten times what the small one costs.",
+  "key": {
+    "answer": "same",
+    "why": "A ranking says how a model does on other people’s questions. On these letters the small one gets 97, and 95 are asked for. The new one may get 98, for ten times the price, and no company has asked for that. The offer has become better, and the need hasn’t changed. What would change it is a small one that no longer passes, or companies that want 99.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-agents-guide",
+        "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+      },
+      {
+        "source": "anthropic-choosing-a-model",
+        "for": "Beginning with a fast, cheap model and moving up only for proven gaps is as sound a way as beginning with the most capable; tests of your own matter most"
+      }
+    ]
+  }
+}

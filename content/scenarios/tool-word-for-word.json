@@ -1,0 +1,41 @@
+{
+  "id": "tool-word-for-word",
+  "card": "price",
+  "decision": 67,
+  "domain": "logistics",
+  "text": "At a freight company, a language model reads each mail and decides who gets it: the ramp, customs or accounts. A customer has two warehouses. Both miss the same pallet, and both send the same mail, word for word, within a minute. One mail is with customs before ten. The other is with accounts, where it is found on Thursday.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "own-words",
+      "text": "That customers can write as they like"
+    },
+    {
+      "id": "no-examples",
+      "text": "That it could begin without a collection of sorted mails"
+    },
+    {
+      "id": "same-to-same",
+      "text": "That the same mail always goes the same way"
+    },
+    {
+      "id": "new-desk",
+      "text": "That a new desk can be added by describing it"
+    }
+  ],
+  "key": {
+    "answer": "same-to-same",
+    "why": "A language model doesn’t look its answer up. It makes it anew each time, and in a doubtful case it can fall this way or that. Most mails go right, and customers can write as they like. But nobody can promise that two equal mails are treated alike, and no test finds that out for good. Where this matters, let the model pick out the facts, and let code decide from them. Then at least the deciding is the same each time.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-glossary",
+        "for": "The same input can get another answer, even with the settings that leave least to chance"
+      },
+      {
+        "source": "anthropic-ticket-routing",
+        "for": "A language model suits sorting where few examples exist, labels change, and the text is free; a model trained the old way needs many labelled examples"
+      }
+    ]
+  }
+}

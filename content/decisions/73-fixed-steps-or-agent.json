@@ -104,6 +104,10 @@
     {
       "decision": 22,
       "why": "That one is about steps that change data in several services, and how to take them back. Here it is about who chooses the next step."
+    },
+    {
+      "decision": 67,
+      "why": "That one asks whether to use a model at all. Here it is about how freely it may go about its work."
     }
   ],
   "keepInMind": [

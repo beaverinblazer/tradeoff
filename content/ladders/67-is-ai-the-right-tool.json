@@ -1,0 +1,52 @@
+{
+  "decision": 67,
+  "setting": "The support team’s work, one job after another.",
+  "steps": [
+    {
+      "change": "Work out a refund from a table with eight rules. The same case must always give the same sum.",
+      "best": "A",
+      "why": "Eight rules are a page of code. Code works out the same sum for the same case, today and in a year, and you can show which rule it used. A language model would mostly get it right. It would also cost money each time, and one day give two customers different sums for the same cold soup.",
+      "youPay": "Every new rule is written by hand."
+    },
+    {
+      "change": "The next job is to sort complaints by what they are about. They come as free text, in four languages. There are no sorted examples yet, and the person who answers sees at once if a label is wrong.",
+      "best": "C",
+      "why": "Nobody can write down all the ways to say that something was cold. And nobody has examples from which a model could be trained for it. A language model has read enough to begin with a description of each label. It will be wrong now and then, and here that is noticed and costs a click.",
+      "youPay": "A price for each message, and answers that vary."
+    },
+    {
+      "change": "Two years later 200,000 complaints have been sorted, and people have corrected the labels. The list of labels no longer changes, a hundred times as many messages come in, and somebody has time to look after a model.",
+      "best": "B",
+      "why": "Now there is one narrow job, done very often, with plenty of right answers to learn from. A small model trained on them costs next to nothing for each message and answers at once. What you take on instead is its care: people will complain about new things, and it has to learn them. That is why the last part of this step matters as much as the first.",
+      "youPay": "Fresh examples and new training, for as long as it runs."
+    },
+    {
+      "change": "In the app, customers now tick what went wrong instead of writing it. What they tick decides about a payment, which must be right every time. The rules fit on one page.",
+      "best": "A",
+      "why": "The free text is gone, and with it the reason for a model. What is left is a page of rules and a sum that must be right. The 200,000 examples are still there, but nothing has to be learned from them that isn’t on the page. For the messages that people still write, the small model stays.",
+      "youPay": "Every new rule is written by hand."
+    }
+  ],
+  "sources": [
+    {
+      "source": "google-rules-of-ml",
+      "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+    },
+    {
+      "source": "anthropic-ticket-routing",
+      "for": "A language model suits sorting where few examples exist, labels change, and the text is free; a model trained the old way needs many labelled examples"
+    },
+    {
+      "source": "few-shot-learners",
+      "for": "A large language model can take on a new task from an instruction and a few examples, without being trained for it"
+    },
+    {
+      "source": "hidden-technical-debt",
+      "for": "A trained model is quick to build and dear to keep running, year after year"
+    },
+    {
+      "source": "nist-ai-risk-framework",
+      "for": "Ways without AI must be weighed when the risk is managed"
+    }
+  ]
+}

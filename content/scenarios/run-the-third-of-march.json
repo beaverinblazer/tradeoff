@@ -1,0 +1,41 @@
+{
+  "id": "run-the-third-of-march",
+  "card": "price",
+  "decision": 69,
+  "domain": "documents",
+  "text": "A program for shared documents has a provider’s model write its summaries. In June a mail comes: this model will be switched off on 3 March. The next one is better, says the provider. In the autumn the team runs its 400 tests again. 60 come out differently, and forty instructions have to be reworded. The new search, promised for November, comes out in February.",
+  "option": "A",
+  "choices": [
+    {
+      "id": "only-what-is-used",
+      "text": "Paying only for what is used"
+    },
+    {
+      "id": "strongest-ones",
+      "text": "Having the strongest models there are"
+    },
+    {
+      "id": "choosing-the-moment",
+      "text": "Choosing the moment when the model changes"
+    },
+    {
+      "id": "nothing-to-look-after",
+      "text": "Not having to look after any machines"
+    }
+  ],
+  "key": {
+    "answer": "choosing-the-moment",
+    "why": "The new model may well be better, there is no machine in the cellar, and a quiet month costs little. All that is kept. But the date was set by somebody else, and it fell into the autumn of the new search. Nine months of notice is a lot. Others give two. So plan for it as for a holiday that comes every year, and keep the tests ready. Whoever runs a model as a file of their own changes it when it suits them.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-deprecations",
+        "for": "Hosted models are switched off some day; OpenAI promises at least six months’ notice for its general models, unless safety or compliance needs it faster"
+      },
+      {
+        "source": "anthropic-deprecations",
+        "for": "Requests to a model that has been switched off fail; Anthropic gives at least 60 days’ notice, and advises testing the next one well before"
+      }
+    ]
+  }
+}

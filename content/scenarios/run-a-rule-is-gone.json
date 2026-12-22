@@ -1,0 +1,24 @@
+{
+  "id": "run-a-rule-is-gone",
+  "card": "shift",
+  "decision": 69,
+  "domain": "public",
+  "text": "An office has letters from citizens summed up by a model that runs on machines in its cellar. A rule said that no letter may go to anybody outside. The machines were bought in March, for five years. They are busy fourteen hours a day, and two people look after them.",
+  "option": "B",
+  "newFact": "The rule has been changed. From now on a provider in the country may read the letters, if there is a contract.",
+  "key": {
+    "answer": "less",
+    "why": "What made it necessary is gone, so the choice stands on weaker feet: a provider’s stronger models are now open to the office. But the machines are paid for, they are busy, and the two people know them. As long as the summaries are good enough, there is no hurry. The next time is when the tests show that a better model is needed, or when the machines grow old. Whoever begins from nothing today would probably call a provider.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      },
+      {
+        "source": "openai-your-data",
+        "for": "What is sent to the API isn’t used for training by default, and is kept for up to 30 days to look for abuse"
+      }
+    ]
+  }
+}

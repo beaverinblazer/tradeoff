@@ -1,0 +1,38 @@
+{
+  "id": "short-last-years-prices",
+  "card": "messy",
+  "decision": 70,
+  "domain": "assistant",
+  "text": "A garden centre’s assistant was trained in spring on 5,000 good chats of last year. Customers love how it talks. But it tells last year’s prices, and praises a rake that is no longer sold. 300 prices change each week. “Then we train it every Sunday,” says the team. That takes a night and costs €400. In a trial it still told the old price one time in nine. The provider will switch off this model in five months, and the next one can’t be trained. With twenty of the good chats in the question, the next one sounds almost as nice.",
+  "constraints": [
+    "Customers love how it talks",
+    "300 prices change each week",
+    "it still told the old price one time in nine",
+    "the next one can’t be trained"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "There are two troubles in one. How it talks came from the training, and that is good. What a rake costs is a fact, and it changes every week. Training on Sunday teaches it slowly, and forgets the old price even more slowly: one in nine is wrong on Monday morning. The prices are in the shop’s database. Look up what is asked about, and send it along. The way of talking can come from twenty chats when this model ends, so nothing holds the shop to it.",
+    "cost": "A look into the database for each question, and a rake that nobody finds if it is called something else there.",
+    "whatFlips": "If the prices were right and customers complained about the tone, looking things up would be no help.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "fine-tuning-new-knowledge",
+        "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+      },
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "retrieval-augmented-generation",
+        "for": "Text that is looked up made answers more factual than the model’s memory alone, and it can be kept up to date"
+      },
+      {
+        "source": "openai-deprecations",
+        "for": "A provider can stop offering training: at OpenAI, customers can no longer do it themselves since 15 December 2026; a trained model ends with the model it is based on"
+      }
+    ]
+  }
+}

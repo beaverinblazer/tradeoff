@@ -1,0 +1,48 @@
+{
+  "id": "size-the-scanner-knows",
+  "card": "compare",
+  "decision": 68,
+  "cases": [
+    {
+      "domain": "documents",
+      "text": "A program puts old letters into a search. Typed ones are read well by any model. Those written by hand are a trial, and one in twelve is. The scanner notes on each page which of the two it is."
+    },
+    {
+      "domain": "clinics",
+      "text": "A program turns blood results into plain words for patients. With up to five values, any model does it well. With twenty it takes the best one. The lab writes on top of each sheet how many there are."
+    }
+  ],
+  "choices": [
+    {
+      "id": "reading-the-hand",
+      "text": "What makes it hard is that people have written it by hand"
+    },
+    {
+      "id": "seen-beforehand",
+      "text": "Which ones are hard can be seen before the work begins"
+    },
+    {
+      "id": "more-to-explain",
+      "text": "The more there is to explain, the harder it gets"
+    },
+    {
+      "id": "somebody-reads-it",
+      "text": "In the end it is read by somebody who can’t judge if it is right"
+    }
+  ],
+  "key": {
+    "answer": "seen-beforehand",
+    "why": "Handwriting is only in the first case. The number of values and the patient who can’t judge are only in the second. In both, a mark is there before any model has begun: the scanner’s note, or the number on the sheet. That is worth a lot. The easy ones can go to a small model and the hard ones straight to the large one, and nobody has to find out from a bad answer. Where no such mark exists, somebody has to judge the first answer, and that is much harder.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "frugal-gpt",
+        "for": "Asking a cheap model first can save much; learning when to pass a question on needs examples with a right answer that are like the real questions"
+      },
+      {
+        "source": "anthropic-cost-and-intelligence",
+        "for": "A second try with more power needs a sign that the first one failed; a check that lets bad work through doesn’t give it, and whoever is passed on waits for two runs"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "tool-one-cent-left-over",
+  "card": "compare",
+  "decision": 67,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "Four friends split the bill for a dinner in an app. It doesn’t come out even, and one cent is left over. The app says who pays it. All four look at their phones, and one takes out a pencil."
+    },
+    {
+      "domain": "public",
+      "text": "What a family gets for its children depends on three things: how much it earns, how many children there are, and how old. The sums are in a table. Many families work it out at the kitchen table before the letter comes."
+    }
+  ],
+  "choices": [
+    {
+      "id": "small-sums",
+      "text": "The sums are small, so a mistake would soon be forgotten"
+    },
+    {
+      "id": "worked-out-again",
+      "text": "How to get there is written down, and whoever does it again must get the same"
+    },
+    {
+      "id": "law-behind-it",
+      "text": "A law says how it has to be worked out, so nobody may choose another way"
+    },
+    {
+      "id": "four-at-once",
+      "text": "Several people look at the same result at the same moment"
+    }
+  ],
+  "key": {
+    "answer": "worked-out-again",
+    "why": "The small sum and the four phones are only in the first case, and the law is only in the second. Both share something else. The way to the result is known, and somebody with a pencil is going to check it. So there is nothing to guess, and a result that is nearly always right would be noticed the first time it isn’t. That is work for ordinary code, whoever proposes what.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "nist-ai-risk-framework",
+        "for": "Ways without AI must be weighed when the risk is managed"
+      }
+    ]
+  }
+}

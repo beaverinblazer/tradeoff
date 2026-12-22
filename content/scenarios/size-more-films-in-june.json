@@ -1,0 +1,24 @@
+{
+  "id": "size-more-films-in-june",
+  "card": "shift",
+  "decision": 68,
+  "domain": "video",
+  "text": "A video site has a small model write headings for the chapters of a film. A check picks out films in which many people talk at once, one in ten, and the large model writes those. Compared with the large one for all films, that saves €900 a month. To look after the check costs the team a day a month, about €500.",
+  "option": "C",
+  "newFact": "Since June three times as many films come in. The check now picks out three films in twenty. It still costs a day a month.",
+  "key": {
+    "answer": "more",
+    "why": "The small gain has grown. Before, nine films in ten were cheap, and now 17 in 20 are, which is a little less. But there are three times as many, so the saving is about €2,550 a month instead of €900. The day of work is still €500. What was hardly worth it is now clearly worth it. If the share of hard films went on growing, it would turn around some day.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "frugal-gpt",
+        "for": "Asking a cheap model first can save much; learning when to pass a question on needs examples with a right answer that are like the real questions"
+      },
+      {
+        "source": "anthropic-cost-and-intelligence",
+        "for": "A second try with more power needs a sign that the first one failed; a check that lets bad work through doesn’t give it, and whoever is passed on waits for two runs"
+      }
+    ]
+  }
+}

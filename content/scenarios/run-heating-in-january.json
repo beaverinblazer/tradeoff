@@ -1,0 +1,24 @@
+{
+  "id": "run-heating-in-january",
+  "card": "shift",
+  "decision": 69,
+  "domain": "assistant",
+  "text": "A firm that sells heating lets a provider’s model answer its customers. Last year it worked out what a machine of its own would cost, with a model that passes the firm’s tests too: about the same as the calls.",
+  "option": "A",
+  "newFact": "The provider has halved its price. There are now twenty times as many questions in January as in July. The version in use will be switched off in seven months, and the firm’s 300 tests run in one night.",
+  "key": {
+    "answer": "more",
+    "why": "Three things are new. Half the price speaks for the calls. January and July speak for them too: a machine has to be large enough for January, and in July it stands about. Only the third speaks against them, for the firm doesn’t choose the date. But with seven months and tests that run in a night, that is some days of work. What was even last year has now moved clearly towards the calls.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      },
+      {
+        "source": "openai-deprecations",
+        "for": "Hosted models are switched off some day; OpenAI promises at least six months’ notice for its general models, unless safety or compliance needs it faster"
+      }
+    ]
+  }
+}

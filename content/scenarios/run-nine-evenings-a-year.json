@@ -1,0 +1,44 @@
+{
+  "id": "run-nine-evenings-a-year",
+  "card": "compare",
+  "decision": 69,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "In the last two weeks of May, people ask the helper of a tax office 200,000 questions about their returns. In the other fifty weeks it’s a few dozen a day."
+    },
+    {
+      "domain": "energy",
+      "text": "After a storm, everybody asks the grid company’s assistant when the lights will be back. That happens on about nine evenings a year. On all other days it is asked now and then what a meter costs."
+    }
+  ],
+  "choices": [
+    {
+      "id": "nobody-knows-when",
+      "text": "Nobody can say beforehand on which day it will be a lot"
+    },
+    {
+      "id": "law-sets-the-day",
+      "text": "The day is set by law, so everybody comes at the last moment"
+    },
+    {
+      "id": "in-a-hurry",
+      "text": "Whoever asks is sitting in the dark and wants an answer now"
+    },
+    {
+      "id": "idle-most-days",
+      "text": "A machine that can do the worst day would stand idle on nearly all others"
+    }
+  ],
+  "key": {
+    "answer": "idle-most-days",
+    "why": "The tax office knows its two weeks years ahead, and the grid company knows nothing. Only one group is sitting in the dark. What both have is a handful of days on which a great deal is asked, and a long quiet time. A machine for a model costs the same on a quiet day. So both do well to pay for each question, whether the crowd is announced or not. What they should ask the provider is how many questions at once it allows on such a day.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      }
+    ]
+  }
+}

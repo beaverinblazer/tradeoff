@@ -1,0 +1,44 @@
+{
+  "id": "size-forty-contracts",
+  "card": "fork",
+  "decision": 68,
+  "domain": "documents",
+  "text": "A program for shared documents compares a new contract with the old one and lists what has changed. A law firm sends it 40 contracts a day. In a test with 200 old contracts, the large model overlooked a change in 2 of them, and the small one in 14. A contract costs 30 cents with the large one and 1 cent with the small one. Whatever is overlooked is found later by a lawyer, and to put it right takes about two hours.",
+  "reasons": [
+    {
+      "id": "thirty-times",
+      "text": "For a thirtieth of the price, 186 of 200 is a very good result"
+    },
+    {
+      "id": "twelve-euros",
+      "text": "All in all it is about €12 a day, against two lawyers’ mistakes to put right"
+    },
+    {
+      "id": "flag-the-long",
+      "text": "Long contracts are the hard ones, so only those need the dearer model"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "twelve-euros",
+    "decidedBy": [
+      "40 contracts a day",
+      "overlooked a change in 2 of them, and the small one in 14",
+      "takes about two hours"
+    ],
+    "why": "Thirty times the price sounds like a lot, but thirty times what? The dearer one costs €12 a day, and the other 40 cents. For the €12, the firm is spared the change that the small one overlooks in 6 more contracts of 100. That is two or three a day, each worth two hours of a lawyer. Nothing here says which contracts are the hard ones. And even if something did, there are only €12 a day to be saved.",
+    "cost": "Thirty times the price, for easy contracts too.",
+    "whatFlips": "With a million contracts a day, and overlooked changes that cost a minute, the price of the model would decide.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-agents-guide",
+        "for": "Set the bar with the most capable model, then replace it with smaller ones wherever the results stay good enough"
+      },
+      {
+        "source": "anthropic-choosing-a-model",
+        "for": "Beginning with a fast, cheap model and moving up only for proven gaps is as sound a way as beginning with the most capable; tests of your own matter most"
+      }
+    ]
+  }
+}

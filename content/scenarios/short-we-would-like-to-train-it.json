@@ -1,0 +1,53 @@
+{
+  "id": "short-we-would-like-to-train-it",
+  "card": "ask",
+  "decision": 70,
+  "domain": "platform",
+  "text": "“The assistant for our programmers gives poor answers,” says a team. “We’d like to train it on our own documents. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "how-many-documents",
+      "text": "How many documents are there?",
+      "worth": 1,
+      "why": "It matters for how to look things up. But first it has to be clear if anything is missing."
+    },
+    {
+      "id": "twenty-wrong-ones",
+      "text": "Can you show me twenty poor answers: was a fact missing, or was it there and badly used?",
+      "worth": 3,
+      "why": "If facts were missing, training on documents is the wrong cure. If they were there, no document will help."
+    },
+    {
+      "id": "which-provider",
+      "text": "Whose model do you use?",
+      "worth": 0,
+      "why": "The question is the same with every one of them."
+    },
+    {
+      "id": "put-it-beside",
+      "text": "What happens if you put the right document beside the question by hand?",
+      "worth": 3,
+      "why": "If the answer is good then, the model is fine, and what is missing is somebody who finds the document. That takes ten minutes to try."
+    },
+    {
+      "id": "price-of-training",
+      "text": "What would the training cost?",
+      "worth": 0,
+      "why": "Little, perhaps. That doesn’t make it the right thing."
+    }
+  ],
+  "key": {
+    "why": "“Poor” is a word for two different troubles. Twenty answers show which of the two it is, and the right document beside the question shows it a second time. Both together take an hour, and training takes weeks.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "fine-tuning-new-knowledge",
+        "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+      }
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "id": "owasp-output-handling",
+  "title": "OWASP LLM05:2025, Improper Output Handling",
+  "url": "https://genai.owasp.org/llmrisk/llm052025-improper-output-handling/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

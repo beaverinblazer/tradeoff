@@ -1,0 +1,44 @@
+{
+  "id": "tool-seven-double-three",
+  "card": "fork",
+  "decision": 67,
+  "domain": "stays",
+  "text": "On a site for holiday homes, guests and hosts may exchange telephone numbers only after the booking, or some would settle it without the site. 200,000 messages a month are written before a booking, and 2 in 100 have a number in them. A program that looks for rows of digits hides 90 in 100 of these numbers. A language model hides 99, also “oh seven, double three”. It has to read every message, and that would cost €1,900 a month. Each number that slips through costs the site €3 on average. No collection of such messages exists.",
+  "reasons": [
+    {
+      "id": "only-a-model-reads",
+      "text": "“Oh seven, double three” is language, and only a model understands that"
+    },
+    {
+      "id": "forty-times-three",
+      "text": "The few hundred numbers that slip through cost less than having every message read"
+    },
+    {
+      "id": "learn-the-tricks",
+      "text": "People will think of new tricks, so it needs something that goes on learning"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "forty-times-three",
+    "decidedBy": [
+      "2 in 100 have a number in them",
+      "€1,900 a month",
+      "costs the site €3 on average"
+    ],
+    "why": "2 in 100 of 200,000 are 4,000 numbers a month. The simple program misses 400 of them, which costs €1,200. The model would miss 40, which costs €120. So it saves €1,080 a month, for €1,900. It is clearly the better reader, and that isn’t worth its price here. Nobody can train a small model either, as long as there are no examples. The 400 are worth keeping, though: they show the next trick, and a rule for number words catches many of them.",
+    "cost": "400 numbers a month slip through, and some guests book without the site.",
+    "whatFlips": "If each one that slips through cost €10, the model would save €3,600 a month for €1,900.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "nist-ai-risk-framework",
+        "for": "Ways without AI must be weighed when the risk is managed"
+      }
+    ]
+  }
+}

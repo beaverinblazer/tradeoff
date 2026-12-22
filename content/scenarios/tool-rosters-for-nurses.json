@@ -1,0 +1,53 @@
+{
+  "id": "tool-rosters-for-nurses",
+  "card": "ask",
+  "decision": 67,
+  "domain": "clinics",
+  "text": "“Our hospital would like to have AI write the rosters for the nurses,” says a team. “Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "hours-it-takes",
+      "text": "How many hours does it take today?",
+      "worth": 1,
+      "why": "It says how much could be saved, but not what could do the work."
+    },
+    {
+      "id": "rules-of-a-roster",
+      "text": "What makes a roster right, and could you write that on a page?",
+      "worth": 3,
+      "why": "Hours of rest, holidays, who can work with whom: if that can be written down, a program that searches through the possibilities finds a roster and can prove that it breaks no rule."
+    },
+    {
+      "id": "which-product",
+      "text": "Which product do you have in mind?",
+      "worth": 0,
+      "why": "It is too early for that. Nobody knows yet what kind of tool it should be."
+    },
+    {
+      "id": "who-sees-a-mistake",
+      "text": "Who would notice that a roster breaks a rule, and when?",
+      "worth": 3,
+      "why": "If somebody checks each one in a minute, a tool that is sometimes wrong may propose. If it is noticed at three in the morning, when nobody comes, it may not."
+    },
+    {
+      "id": "old-rosters",
+      "text": "Are the old rosters stored, with the changes people made?",
+      "worth": 1,
+      "why": "It would help to learn what people like. But old rosters also have the old mistakes in them."
+    }
+  ],
+  "key": {
+    "why": "“AI” in the question is an answer before anybody has looked at the job. What makes a roster right decides if code can do it, and who sees a mistake decides if anything less exact would do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "nist-ai-risk-framework",
+        "for": "Ways without AI must be weighed when the risk is managed"
+      }
+    ]
+  }
+}

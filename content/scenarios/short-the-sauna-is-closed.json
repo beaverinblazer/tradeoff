@@ -1,0 +1,49 @@
+{
+  "id": "short-the-sauna-is-closed",
+  "card": "fork",
+  "decision": 70,
+  "domain": "stays",
+  "text": "A holiday village has a house book of 34 pages, from the sauna to the dogs. An assistant answers guests, 40,000 questions a month. A search picks three pages for each question. In 100 answers, 8 are wrong, nearly all because the exception stood on another page: “The sauna is open all year”, and nine pages later “except in March”. The team sent all 34 pages along for a week, and 2 in 100 were wrong. That costs three quarters of a cent more for each question. After a wrong answer, a guest comes to the desk, which costs about €1.",
+  "reasons": [
+    {
+      "id": "better-pages",
+      "text": "The search has to find the page with the exception too, so it should bring ten pages"
+    },
+    {
+      "id": "whole-book-is-small",
+      "text": "The whole book is small, and the wrong answers cost far more than reading it"
+    },
+    {
+      "id": "learn-the-book",
+      "text": "The book hardly changes, so the model may as well learn it once and for all"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "whole-book-is-small",
+    "decidedBy": [
+      "34 pages",
+      "8 are wrong",
+      "2 in 100 were wrong",
+      "three quarters of a cent more"
+    ],
+    "why": "The whole book costs €300 a month more. Six wrong answers fewer in a hundred are 2,400 visits to the desk, or €2,400. A search is for what is too large to send along, and 34 pages aren’t. With ten pages the search would do better, but a third of the book could still miss the exception, and it saves little. Learning a book by training is slow, and mixes what it says with what the model makes up.",
+    "cost": "€300 a month, and with every question the page about the sauna is read, even if it’s about the bus.",
+    "whatFlips": "If the book had 3,000 pages, sending all of it along would cost more than the desk.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-contextual-retrieval",
+        "for": "A small collection, of up to about 500 pages in 2024, can go along whole; a piece cut out of a document may no longer say what it is about"
+      },
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "fine-tuning-new-knowledge",
+        "for": "New facts are learned slowly by training, and the more of them are learned, the more a model makes up"
+      }
+    ]
+  }
+}

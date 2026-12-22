@@ -1,0 +1,48 @@
+{
+  "id": "tool-before-it-appears",
+  "card": "fork",
+  "decision": 67,
+  "domain": "community",
+  "text": "In an app for clubs, members write 4 million comments a day. Volunteers hide the rude ones, and in three years they have marked 900,000 comments as rude or fine. From spring on, each comment is to be looked at before it appears, and nobody should notice a delay: it may take a tenth of a second. A list of rude words finds half of them. A language model agreed with the volunteers in 96 of 100 comments, better than anything else so far. It needs about a second. Two engineers will look after whatever is built.",
+  "reasons": [
+    {
+      "id": "marks-and-speed",
+      "text": "There are 900,000 judged comments to learn from, and only a tenth of a second for each"
+    },
+    {
+      "id": "best-so-far",
+      "text": "96 of 100 is the best result, and rudeness is a matter of understanding language"
+    },
+    {
+      "id": "show-the-word",
+      "text": "Whoever is hidden will ask why, and with a list one can point at the word"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "marks-and-speed",
+    "decidedBy": [
+      "marked 900,000 comments as rude or fine",
+      "it may take a tenth of a second",
+      "Two engineers will look after"
+    ],
+    "why": "The volunteers have done the dear part: 900,000 comments with a right answer. A small model trained on them does this one thing, in a few thousandths of a second, and it doesn’t get dearer with 4 million a day. The language model is good, but ten times too slow for a comment that is waiting to appear. And half of the rude ones get past the list. Whether the small model gets near 96 has to be tested. If it doesn’t, the slower one can take a second look at the doubtful ones after they have appeared.",
+    "cost": "The two engineers, for good: new words and new jokes have to be learned again and again.",
+    "whatFlips": "If comments could wait ten seconds and there were 4,000 a day, the language model would do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "hidden-technical-debt",
+        "for": "A trained model is quick to build and dear to keep running, year after year"
+      },
+      {
+        "source": "anthropic-ticket-routing",
+        "for": "A language model suits sorting where few examples exist, labels change, and the text is free; a model trained the old way needs many labelled examples"
+      }
+    ]
+  }
+}

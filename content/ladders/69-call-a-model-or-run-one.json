@@ -1,0 +1,52 @@
+{
+  "decision": 69,
+  "setting": "A helper that reads and writes messages for us.",
+  "steps": [
+    {
+      "change": "Drafts of answers to customers. We want the strongest models, and at lunch there is ten times as much to do as in the morning.",
+      "best": "A",
+      "why": "The strongest models can only be called. And a price for each call suits a day that goes up and down: at ten in the morning you pay for little, because little is asked. What you give up is a say in when the model changes. So keep tests that you can run against the next one.",
+      "youPay": "A price for each call, and a model that ends on the provider’s date."
+    },
+    {
+      "change": "A new customer’s contract says that no message may reach an outside provider. A weaker model, which anybody may run, passes our tests for this work.",
+      "best": "B",
+      "why": "The contract settles it: no provider, whatever its terms promise. That works only because a model that we can run is good enough for it, and we have tests that say so. Now the machines have to be paid for day and night, and one of us has to look after them.",
+      "youPay": "Machines to keep busy, and somebody who looks after them."
+    },
+    {
+      "change": "Couriers need short phrases translated, also in a cellar without a connection: “Which floor?” An even weaker model passes our tests for that, and it runs on their phones.",
+      "best": "C",
+      "why": "In a cellar, the best model in the world can’t be reached, and neither can our own servers. What is on the phone works. It is weaker, and “Which floor?” isn’t poetry. The download is large, so let it come by night over the wireless at home. An old phone may not be able to run it. Those couriers keep a printed card.",
+      "youPay": "A weaker model, and a large download."
+    },
+    {
+      "change": "The next feature writes a line of praise for new restaurants. It is used a few hundred times a day, and its texts may go to a provider under its terms.",
+      "best": "A",
+      "why": "Nothing here forbids a provider, and nobody needs it in a cellar. A few hundred calls cost next to nothing. A machine for them would stand idle nearly all day, and has to be looked after all the same. That we have machines for the contract changes little: a weaker model would write the praise, and somebody would have to test it for that.",
+      "youPay": "A price for each call, and a model that ends on the provider’s date."
+    }
+  ],
+  "sources": [
+    {
+      "source": "openai-deprecations",
+      "for": "Hosted models are switched off some day; OpenAI promises at least six months’ notice for its general models, unless safety or compliance needs it faster"
+    },
+    {
+      "source": "anthropic-deprecations",
+      "for": "Requests to a model that has been switched off fail; Anthropic gives at least 60 days’ notice, and advises testing the next one well before"
+    },
+    {
+      "source": "on-premise-llm-cost",
+      "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+    },
+    {
+      "source": "chrome-client-side-ai",
+      "for": "A model on the device keeps data local, and is smaller than one on a server; the download is large, and not every device can run it"
+    },
+    {
+      "source": "android-on-device-ai",
+      "for": "A model on the phone works without a connection and sends nothing out; what the phone can do sets its limits"
+    }
+  ]
+}

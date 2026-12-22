@@ -1,0 +1,44 @@
+{
+  "id": "tool-the-left-sock",
+  "card": "fork",
+  "decision": 67,
+  "domain": "clinics",
+  "text": "Patients write to a group of clinics what is wrong, 40 a day, in five languages: “It pulls when I put on my left sock.” For each message, somebody has to choose one of 14 kinds of doctor. A nurse sorted 300 old messages for a test. A program that looks for 200 words found the right doctor for 180 of them. Last year the clinics opened two new departments, and they plan a third. Whatever a program picks, a nurse sees it beside the message and can change it with one click.",
+  "reasons": [
+    {
+      "id": "few-and-checked",
+      "text": "There are few sorted messages, and a nurse sees each proposal"
+    },
+    {
+      "id": "learn-from-the-nurse",
+      "text": "The nurse has sorted 300 messages, so there is something to learn from"
+    },
+    {
+      "id": "health-needs-rules",
+      "text": "It is about health, so the same words must always lead to the same doctor"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "few-and-checked",
+    "decidedBy": [
+      "A nurse sorted 300 old messages",
+      "they plan a third",
+      "a nurse sees it beside the message"
+    ],
+    "why": "300 messages for 14 kinds of doctor are about twenty for each, in five languages: enough to test with, not to train with. And for the new department there are none. A language model needs a sentence about each kind of doctor, and next year one more. It will sometimes be wrong, and sometimes answer differently to the same words. But it only proposes, and a nurse sees it. The 200 words show how far a list gets: they miss two in five.",
+    "cost": "A small price for each message, and no good answer if somebody asks why it said knee and not back.",
+    "whatFlips": "If nobody saw the proposals, and a wrong doctor meant six weeks of waiting, a proposal that is sometimes wrong wouldn’t be enough.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-ticket-routing",
+        "for": "A language model suits sorting where few examples exist, labels change, and the text is free; a model trained the old way needs many labelled examples"
+      },
+      {
+        "source": "few-shot-learners",
+        "for": "A large language model can take on a new task from an instruction and a few examples, without being trained for it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "short-letters-in-plain-words",
+  "card": "fork",
+  "decision": 70,
+  "domain": "clinics",
+  "text": "A clinic has a model write letters that explain to patients what was found. The facts are right. But the nurses send only 41 in 100 as they are, and rewrite the rest: too stiff, too long, or it frightens people. The guide for the tone has grown to nine pages. With twenty good letters in every question it became 55, and with the most similar old letters picked for each, 58. The clinic wants 80. Two experienced nurses have rewritten 3,000 letters by hand, and these are stored. The provider lets customers train this model.",
+  "reasons": [
+    {
+      "id": "nine-pages-are-few",
+      "text": "Nine pages can’t say everything about tone, so the guide has to become clearer"
+    },
+    {
+      "id": "similar-ones-help",
+      "text": "Similar letters have helped the most so far, so the search for them should get better"
+    },
+    {
+      "id": "shown-not-described",
+      "text": "No fact is missing, and what the nurses do can be shown but not described"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "shown-not-described",
+    "decidedBy": [
+      "The facts are right",
+      "with the most similar old letters picked for each, 58",
+      "have rewritten 3,000 letters by hand"
+    ],
+    "why": "Nothing has to be looked up: the facts are right. The nurses know how it should sound, and nine pages haven’t said it. Examples in the question showed it a little, and similar ones a little more, but both have come to an end at 58. 3,000 rewritten letters are what training needs: many good examples of one habit. If it reaches 80 has to be seen, with letters that weren’t used for the training. When the provider ends this model, it has to be done again.",
+    "cost": "Training and tests, and all of it again when this model is switched off.",
+    "whatFlips": "If the letters had been wrong about the medicine, more letters wouldn’t have helped, and the record of the patient would have to go along.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-llm-accuracy",
+        "for": "Two different troubles: the model lacks a fact, which more context cures, or it behaves unevenly, which training on examples cures; a search can bring the wrong pages, or too many"
+      },
+      {
+        "source": "google-model-tuning",
+        "for": "Begin with the prompt; train on a hundred to some thousands of good examples when a task is unusual and prompting isn’t enough"
+      },
+      {
+        "source": "openai-deprecations",
+        "for": "A provider can stop offering training: at OpenAI, customers can no longer do it themselves since 15 December 2026; a trained model ends with the model it is based on"
+      }
+    ]
+  }
+}

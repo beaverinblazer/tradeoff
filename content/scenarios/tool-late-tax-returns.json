@@ -1,0 +1,24 @@
+{
+  "id": "tool-late-tax-returns",
+  "card": "shift",
+  "decision": 67,
+  "domain": "public",
+  "text": "Whoever hands in a tax return too late pays a fine. A program of an office works it out: nine rules, all of them in the law. It has kept every case, with all the facts and the fine.",
+  "option": "A",
+  "newFact": "From January on there are eleven rules, and four times as many people have to hand in a return. The office now has two million old cases.",
+  "key": {
+    "answer": "same",
+    "why": "Two more rules are an afternoon of work, and to the program four times as many cases are nothing. The two million old cases look like a treasure for training a model. But what would it learn? The nine rules, which are in the law already, and not the two new ones, for which there is no case yet. The fine still has to be the same for the same delay. Nothing that spoke for the program has changed.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-rules-of-ml",
+        "for": "Begin with a simple rule; once rules have grown complex, a learned model is easier to keep up; and a model can get worse without anybody noticing"
+      },
+      {
+        "source": "nist-ai-risk-framework",
+        "for": "Ways without AI must be weighed when the risk is managed"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "run-once-more-for-the-court",
+  "card": "fork",
+  "decision": 69,
+  "domain": "public",
+  "text": "An office has a model sort applications for flats into “complete” and “something is missing”, 300 a day. Whoever complains may go to court, up to seven years later. The court then has the application sorted again by the same version, a hundred times, and looks at how often it says the same. That happened four times this year. A provider’s model would cost €90 a month. This provider switches off each version after about two years. A model that anybody may run passes the office’s tests too. A machine for it costs €1,400 a month and would have little to do. Two people there look after such machines.",
+  "reasons": [
+    {
+      "id": "fifteen-times",
+      "text": "€1,400 for a machine with little to do is fifteen times the price of the calls"
+    },
+    {
+      "id": "about-flats",
+      "text": "It is about people’s homes, so nothing about them may leave the office"
+    },
+    {
+      "id": "still-there-then",
+      "text": "The version must still be there in seven years, and only the office itself can see to that"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "still-there-then",
+    "decidedBy": [
+      "up to seven years later",
+      "by the same version",
+      "switches off each version after about two years"
+    ],
+    "why": "By the usual sum it is clear: €90 against €1,400, for a machine that sleeps. But the office has to show in seven years what this version does, and a provider’s version is gone after two. Saved answers don’t help, for the court wants to see it work. A model that the office has as a file can be started again whenever a judge asks. The price can be brought down, for the machine needn’t run all night. That texts may not leave is written nowhere in this case.",
+    "cost": "€1,400 a month for little work, or less if the machine only runs when it is needed.",
+    "whatFlips": "If the court were content with the saved answers and the reasons for them, the calls for €90 would be right.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-deprecations",
+        "for": "Hosted models are switched off some day; OpenAI promises at least six months’ notice for its general models, unless safety or compliance needs it faster"
+      },
+      {
+        "source": "anthropic-deprecations",
+        "for": "Requests to a model that has been switched off fail; Anthropic gives at least 60 days’ notice, and advises testing the next one well before"
+      },
+      {
+        "source": "on-premise-llm-cost",
+        "for": "Own machines pay off mainly with very many requests, or where data may not leave; for small models that can be a matter of months, for large ones of years (approx., 2025)"
+      }
+    ]
+  }
+}
