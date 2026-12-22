@@ -49,7 +49,9 @@ describe('the diagram’s styles', () => {
   });
 
   it('a focused part has a visible ring', () => {
-    expect(rule('.diagram button:focus-visible')).toContain('outline: 2px solid var(--accent)');
+    expect(rule('.diagram .canvas button:focus-visible')).toContain(
+      'outline: 2px solid var(--accent)',
+    );
   });
 
   it('a diagram that is too wide scrolls in its frame, not the page', () => {
