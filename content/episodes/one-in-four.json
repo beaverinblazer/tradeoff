@@ -3,7 +3,7 @@
   "unit": 17,
   "place": 5,
   "title": "One in four",
-  "story": "Curry instead of korma, and the customer has eaten it all the same. How much do we give back? The helper now proposes an answer to such disputes. In one out of four, our support team would have decided otherwise.\n\nWe have read fifty of those. Each time the helper had the right pages. We explained the team’s way to it on one page, then on four, and added cases that were like the new one. It was one in three before, and one in four is where it stays. “So what is your way?” asks Liis. “You just feel it,” say two of the team. Two others say something else. They have decided 2,000 disputes, and hardly ever disagreed. And this model can be trained. Not every one can.",
+  "story": "Curry instead of korma, and the customer has eaten it all the same. How much do we give back? The helper now proposes an answer to such disputes. In one out of four, our support team would have decided otherwise.\n\nWe have read fifty of those. Each time the helper had the right pages. We explained the team’s way to it on one page, then on four, and added cases that were like the new one. It was one in three before, and one in four is where it stays. “So what is your way?” asks Liis. “You just feel it,” say two of the team. Two others say something else. They have decided 2,000 disputes, and hardly ever disagreed. The provider lets us do all sorts of things with this model: write more, look up more, or train it.",
   "diagram": {
     "id": "the-helper",
     "step": 5
@@ -42,7 +42,7 @@
     "key": {
       "answer": "decided-cases",
       "reason": "shown-not-told",
-      "why": "It had the right pages fifty times out of fifty, so a better search has nothing to find. We have explained it, on one page and on four, and we can’t do it better, because we don’t know ourselves how we do it. But we can show it, 2,000 times. That is what training is for: a way of doing things, with many good examples of it. Keep some hundred disputes back to see if it has helped. The rules and the house rules still go along with each question, for they change.",
+      "why": "It had the right pages fifty times out of fifty, so a better search has nothing to find. We have explained it, on one page and on four, and we can’t do it better, because we don’t know ourselves how we do it. But we can show it, 2,000 times. That is what training is for: a way of doing things, with many good examples of it. Not every model can be trained, but this one can. Keep some hundred disputes back to see if it has helped. The rules and the house rules still go along with each question, for they change.",
       "runs": ["decided-cases", "decided-cases", "decided-cases"]
     }
   },

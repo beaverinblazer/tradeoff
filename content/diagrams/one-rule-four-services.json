@@ -1,0 +1,96 @@
+{
+  "id": "one-rule-four-services",
+  "title": "One rule, four services",
+  "boxes": [
+    {
+      "id": "menu",
+      "label": "Menu prices",
+      "kind": "service",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "basket",
+      "label": "Basket",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "fee",
+      "label": "Delivery fee",
+      "kind": "service",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "person",
+      "label": "Somebody with a rule",
+      "kind": "client",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "receipts",
+      "label": "Receipts",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "lunches",
+      "label": "Company lunches",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "first",
+      "start": "person",
+      "end": "menu",
+      "label": "1",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "second",
+      "start": "person",
+      "end": "basket",
+      "label": "2",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "third",
+      "start": "person",
+      "end": "receipts",
+      "label": "3",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "fourth",
+      "start": "person",
+      "end": "groceries",
+      "label": "4",
+      "kind": "waits",
+      "from": 1
+    }
+  ]
+}

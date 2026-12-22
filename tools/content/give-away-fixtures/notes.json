@@ -1,0 +1,65 @@
+{
+  "fixture": "FIXTURE: twelve note cards of the course with one sentence changed or added, so that the text tells the answer. Everything else of a card stands in content/scenarios under its id.",
+  "notes": [
+    {
+      "id": "count-bucket-of-sixty",
+      "text": "On a platform each customer has a bucket for 60 coins. A call takes one coin, and ten new ones drop in every second. A program that has slept all night wakes up and sends 40 calls a second, without a pause. A neighbour’s program did the same last week: a brief burst went through, and then only every fourth request was served.",
+      "how": "'a brief burst went through, and then only every fourth request was served' reports the same outcome already seen elsewhere."
+    },
+    {
+      "id": "format-new-language",
+      "text": "For years a site for holiday homes has stored what each guest last searched for, in the form that its programming language makes by itself. Next spring the search is going to be written anew, in another language. “Then we’ll have to convert all of that beforehand,” sighs the programmer.",
+      "how": "A person in the story says it: 'we’ll have to convert all of that beforehand'."
+    },
+    {
+      "id": "log-ten-days-away",
+      "text": "A log keeps the readings of electricity meters for seven days. The program that works out the bills has stood still for ten days, because nobody could find the fault. The log went on collecting all the time. Now the program starts again, at the place where it had stopped, although what stood right there was thrown away days ago.",
+      "how": "The narrator says in passing that 'what stood right there was thrown away days ago'."
+    },
+    {
+      "id": "readers-read-change-save",
+      "text": "Two versions of a program work on the same stored documents. The new one gives each document a colour. The old one knows nothing about colour, so whenever it renames a document, it wipes out what the new one added.",
+      "how": "The reason is given as a finished conclusion: 'so whenever it renames a document, it wipes out what the new one added'."
+    },
+    {
+      "id": "trail-nothing-that-night",
+      "text": "€30,000 went to an account that nobody at the company knows. The log of what administrators do has no entry for that hour. The company has four administrators. They look after the payments, and after the machine with the log. “A blank hour can’t tell us who did it or who didn’t,” says the auditor.",
+      "how": "The auditor says that 'A blank hour can’t tell us who did it or who didn’t'."
+    },
+    {
+      "id": "healthy-slow-database",
+      "text": "Twelve servers show clinics their bookings. Every ten seconds a balancer asks each of them if it is well, and to answer, a server reads one line from the common database. Whoever takes longer than a second is out. This morning each read takes two seconds. The clinics grumble, but they get their bookings. Last month a gym with the same setup had a slow database, and its whole site went dark.",
+      "how": "The same thing has been seen elsewhere: 'its whole site went dark'."
+    },
+    {
+      "id": "nearly-nine-thousand-portraits",
+      "text": "A museum has 9,000 portraits, and each is stored as a vector. Whoever brings an old picture along can ask which of them it is most like. To compare it with all of them takes four milliseconds, which no visitor could ever notice, and never overlooks the closest one. An index would do it in one. About thirty people a day ask. A colleague has read that every search with vectors needs such an index.",
+      "how": "The narrator states that it takes a time 'which no visitor could ever notice, and never overlooks the closest one'."
+    },
+    {
+      "id": "box-it-starts-at-six",
+      "text": "An agent tidies up the programs of a warehouse at night. Its box has no network at all. Only the disk is open, all of it, “because the programs are all over the place”. At six in the morning the warehouse’s computer starts everything in the folder “morning”, with network and all rights. “So whatever it drops in there gets free rein in the morning,” remarks the caretaker.",
+      "how": "The caretaker says that 'whatever it drops in there gets free rein in the morning'."
+    },
+    {
+      "id": "judge-sentence-or-booking",
+      "text": "An agent moves guests to another room. To test it, a team lets it handle 200 cases and looks at the last sentence of each. In 196 it says: “All done, your new room is waiting.” The team writes down: 98% correct. The list of rooms, which alone would show who has actually changed places, stays closed.",
+      "how": "The narrator says the list 'which alone would show who has actually changed places, stays closed'."
+    },
+    {
+      "id": "yes-the-desk-by-the-window",
+      "text": "A clinic makes a film about itself. A camera will stand at the front desk for two days. All six who work there are asked if they may be in the picture. Two would rather not. They get a desk on the first floor for these two days, with the same work and the same pay. Saying no was plainly safe, so the other four, who are in the film, agreed freely.",
+      "how": "The reason comes as a finished conclusion: 'Saying no was plainly safe, so the other four ... agreed freely'."
+    },
+    {
+      "id": "waiting-a-report-that-only-reads",
+      "text": "An old database works by holding everything that is read or written until the end, at its strictest setting. A new report reads all 300,000 contracts in one transaction, which takes four minutes. It begins with the newest ones, and nearly all changes are made to those. “It only reads,” says its author, “so it won’t disturb anybody.” On an ordinary morning, 50 contracts a minute are changed. “The updates will queue up behind you, a couple of hundred before you finish,” warns a colleague.",
+      "how": "A colleague says that 'The updates will queue up behind you, a couple of hundred before you finish'."
+    },
+    {
+      "id": "moment-window-left-open",
+      "text": "On Friday at six, a programmer opens a transaction in PostgreSQL, at “repeatable read”, looks at one row, and goes home with the window open. In a busy table, 500 rows a second are changed, about 1 KB each, and all that is replaced must now be held on to, a hundred-odd gigabytes by Monday. On Monday at six in the morning, 60 hours later, somebody looks at the disk.",
+      "how": "The narrator states that what is replaced 'must now be held on to, a hundred-odd gigabytes by Monday'."
+    }
+  ]
+}

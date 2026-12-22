@@ -159,7 +159,7 @@ And a habit to watch: "somebody" and "nobody". A clerk, a baker or a driver is b
     And "never", "at once" or "nobody can" is rarely what the source says.
 18. In a shift, the new fact covers exactly what the reasoning covers, and the old harm stands on the card.
 19. In a flaw exercise, say "box" or "arrow" if only one of them is fully right.
-20. After any change of a card's text: blind runs again, the longest choice counted again, and the unit
+20. After any change of a card's text: blind runs and a direct reader again, the longest choice counted again, and the unit
     searched for the same claim elsewhere.
 21. A contested decision has a card on which good engineers really split, or its page says why the cards don't.
 
@@ -252,16 +252,19 @@ a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and 
    `not-for-the-runs.json`, which says what the numbers stand for.
 4. `./tradeoff blind report` reads the answers of the newest batch (or `report <batch>`) and shows each item
    next to its key: what differs, the second-best answer and why, how much weighing it took (1 to 3) and
-   between which two, and the phrases that all three quote as giving the answer away. It names answers that are
+   between which two, and the phrases that all three quote as giving the answer away (they miss most: see
+   [below](#what-the-check-cannot-see)). It names answers that are
    missing or can't be read. First come the items to look at, and each has the `"runs"` to copy into its key.
 5. `./tradeoff blind count` counts what the ten rules ask for over the cards your branch adds, over the ids you
    name, or with `--all` over the whole course: how often the right choice is the longest and where it
    stands, the directions of the shifts, the domains of each decision.
 
 A sheet mixes about twenty items of different decisions, never two cards of one note, and each run has them,
-their choices and their reasons in another order. An item is contested only if the runs differ. The second-best
-answers and the weighing show weak and easy cards even where all three agree. Estimates and outages have
-no place for their runs: say on the issue what they answered. Ladder steps are not on the sheets.
+their choices and their reasons in another order. An item is contested only if the runs differ. It is run
+again only after its text has changed, and the first three runs on the final text count, also when they
+split: runs that are drawn again until they agree say nothing. The second-best answers and the weighing show
+weak and easy cards even where all three agree. Estimates and outages have no place for their runs: say on
+the issue what they answered. Ladder steps are not on the sheets.
 
 ## Checking a diagram
 
@@ -344,12 +347,31 @@ So a pass says only that the answer is not named. The other two guards:
 1. **The writer** reads each scenario once more with the answer in hand and strikes any sentence that
    says what to build, or what the choice will cost, instead of a fact about the case. Then the test: is there a
    fact in it that speaks for another option? If not, it gives itself away.
-2. **The blind runs** that make the answer key also say, for each scenario, whether a phrase gave
-   the answer away without weighing anything, and quote it. A phrase that all three runs quote is
-   rewritten, and the scenario is run again; one that one or two quote, the writer looks at. In Phase 0
-   the three runs agreed on exactly the 3 real ones, while a single run flagged 10 of 16. But those 3
-   named a tool, which the check catches too: how well the runs find an answer told in other words is
-   not measured yet.
+2. **The direct reader** is a fresh agent that has the right answer in hand too, and is asked one thing: does a
+   sentence give it away? It found 10 to 12 of 12 spoiled forks that the check misses, and flagged 2 to 4 of
+   15 clean ones. All counts: `tools/content/give-away-fixtures/README.md`.
+
+**The blind runs are no guard here.** They are good for the key, and say if a card can be solved. Asked for a
+phrase that gives the answer away, three runs found none in 15 forks spoiled in other words. Whoever doesn't
+know the answer can't see that it was told. A phrase that they do quote is still worth a look.
+
+How to use the direct reader:
+
+1. `./tradeoff blind direct` writes sheets of up to thirty cards that your branch adds, with the right answer
+   marked. It takes forks, messy cases, the forks of episodes, price and compare cards and notes; on other
+   kinds the reader was not measured. `./tradeoff blind direct <id> <id>` takes the items you name.
+2. Give each file in `blind/direct-<batch>/` to a fresh agent of its own. Claude Sonnet is enough, and the only
+   model that was measured.
+3. `./tradeoff blind direct report` shows every flag with its quote, over all batches, for the cards as they are
+   now. It prints the command that gives the flagged ones to two more readers.
+4. Judge each quote yourself. **A flag is a place to look, not a verdict**, not even if all three agree: on units
+   1 to 18 one reader flagged 90 of 1,140 items. Of two more readers, both agreed on 60 of them and one on 13. In
+   the end 32 of the 90 were reworded; most of the others were facts that the case needs: a price, a trial, how
+   things are done today.
+5. The test: put the sentence beside the key's reason and beside the right choice. If it says the same, it goes.
+   Often an event can stand in its place, from which the learner gets there. Keep a fact that decides, and
+   say it as a fact. Then `decidedBy` and `constraints` must match, and the card gets three new blind runs and
+   one direct reader. If the runs now leave the key, a fact is gone that the case needs.
 
 ## Writing an AI session
 

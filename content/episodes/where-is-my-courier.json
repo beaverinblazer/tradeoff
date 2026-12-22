@@ -1,0 +1,53 @@
+{
+  "id": "where-is-my-courier",
+  "unit": 20,
+  "place": 4,
+  "title": "Where is my courier?",
+  "story": "“I’m still on the train,” writes a customer. “My sister will open the door. Can she see on the map where the courier is?” She can’t, for she has no account with us, and she doesn’t want one. She wants to know if there is time for a shower.\n\nThe map shows a courier on the way to a home. In half an hour the food will be there. “I know somebody who still has a link from 2019,” says Marek. “It opens a birthday party.”",
+  "diagram": {
+    "id": "where-is-my-courier",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What does the sister get?",
+    "choices": [
+      {
+        "id": "cannot-guess",
+        "text": "A link with a long random address, which the customer can switch off"
+      },
+      {
+        "id": "who-are-you",
+        "text": "A page that asks her for a code from her email"
+      },
+      {
+        "id": "only-tonight",
+        "text": "A link with a long random address, which is dead once the food is there"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "home-for-now",
+        "text": "It shows the way to a home, but it matters only for now"
+      },
+      {
+        "id": "cannot-be-guessed",
+        "text": "Whoever can’t guess the address can’t open it, and that is enough"
+      },
+      {
+        "id": "know-her-first",
+        "text": "Before anybody sees a home, we must know who it is"
+      }
+    ],
+    "key": {
+      "answer": "only-tonight",
+      "reason": "home-for-now",
+      "why": "The sister needs one tap, for the soup is on its way. A code by email would be right if we had to know who looked. But the customer knows who will be at the door, and it is their home. So a link will do. Only it lives longer than the soup: it stays in the chat, and in the history of a borrowed phone. Nobody remembers to switch it off, and next year it would still open something. So it should end by itself when the food is there. The courier has a right to that too, and rides home without an audience. Until then, whoever has the link can look. That is the price.",
+      "runs": ["only-tonight", "only-tonight", "only-tonight"]
+    }
+  },
+  "ladder": {
+    "decision": 97,
+    "steps": [1, 2, 3, 4]
+  }
+}

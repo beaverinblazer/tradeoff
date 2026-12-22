@@ -1,0 +1,40 @@
+{
+  "id": "tests-whom-would-we-break",
+  "card": "fork",
+  "decision": 98,
+  "domain": "platform",
+  "text": "In one company, the service for accounts gives answers with forty fields. Five other teams use it, and each needs only some of the fields. Every few weeks the accounts team changes something. Its own 900 tests are green each time. Four times this year, one of the five teams stood there without data the next morning. “We thought nobody needed that field,” said the accounts team each time. To start all six services together takes half an hour and often fails.",
+  "reasons": [
+    {
+      "id": "told-before",
+      "text": "The accounts team must see in its own tests whom a change would break"
+    },
+    {
+      "id": "all-six",
+      "text": "Only a test in which all six services run together can show if they still fit each other"
+    },
+    {
+      "id": "better-copy",
+      "text": "Each of the five needs a better copy of the accounts service for its tests"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The trouble arises with those who change something, and they notice nothing. What each of the five needs must become something that the accounts team’s tests can run: “we need the email and the country”. Then a change that breaks somebody is red before it goes out, with a name beside it. A list on a page would say it too, but a page can’t turn red. Copies help the five to test faster, but they would have been green on all four mornings too. And half an hour that often fails is something nobody waits for.",
+    "cost": "All six teams must keep it up, and it covers only what each has written down.",
+    "whatFlips": "If the accounts came from a firm outside with thousands of customers, nobody there would run such tests.",
+    "reason": "told-before",
+    "decidedBy": ["Its own 900 tests are green each time", "We thought nobody needed that field"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "pact-when-to-use",
+        "for": "Good if both sides are in one house and take part; one finds out before the release"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "What stands in for a service gives no signal when the service changes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "share-paper-bin-and-thirty-people",
+  "card": "compare",
+  "decision": 97,
+  "cases": [
+    {
+      "domain": "clinics",
+      "text": "A patient prints a letter from the hospital at the library. It has a long address on it that leads to the X-ray. The next visitor takes the sheet out of the paper bin and types it in."
+    },
+    {
+      "domain": "logistics",
+      "text": "A customs agent passes a mail on to thirty people. In it is an address that leads to the papers of a cargo. One of the thirty works for a competitor."
+    }
+  ],
+  "choices": [
+    {
+      "id": "asks-nobody",
+      "text": "The page lets in whoever comes with the address, and can’t tell who that is"
+    },
+    {
+      "id": "guessed",
+      "text": "The address was too short, and somebody could guess it"
+    },
+    {
+      "id": "long-ago",
+      "text": "The page was still open long after anybody needed it"
+    },
+    {
+      "id": "on-purpose",
+      "text": "Somebody who knew how private it was gave the address to others all the same"
+    }
+  ],
+  "key": {
+    "answer": "asks-nobody",
+    "why": "Nobody guessed anything, and both pages were in use that week. The patient lost a sheet, the agent pressed a button, and neither meant any harm. An address is like a key: it fits, whoever holds it. If that is bearable, let it end soon. If it isn’t, the page has to ask who is there.",
+    "runs": ["asks-nobody", "asks-nobody", "asks-nobody"],
+    "sources": [
+      {
+        "source": "azure-shared-access",
+        "for": "Whoever has it can use it, whoever that is"
+      },
+      {
+        "source": "w3c-capability-urls",
+        "for": "The many ways on which such addresses get about"
+      }
+    ]
+  }
+}

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 91,
   "domain": "payments",
-  "text": "An auditor goes through last year’s payments of a large shop: six million, a hundred at a time. The year is closed, and nothing in it changes any more. The first hundred are there in ten milliseconds. In the middle of the year a hundred take eight seconds, because the server counts past three million rows to get to them. The auditor usually begins somewhere, for example on 3 May, reads on for an hour, and writes down where it was.",
+  "text": "An auditor goes through last year’s payments of a large shop: six million, a hundred at a time. The year is closed, and nothing in it changes any more. The first hundred are there in ten milliseconds. In the middle of the year a hundred take eight seconds. The auditor picks a day, for example 3 May, and reads from there for an hour.",
   "reasons": [
     {
       "id": "counts-past",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "B",
-    "why": "Nothing moves in a closed year, so that trouble is not there. But the counting is: three million rows for a hundred. If the auditor begins at 3 May and then always goes on after the last payment shown, an index leads straight to the place, in May as in December. “3 May, payment 4711” is also something one can write down.",
+    "why": "Nothing moves in a closed year, so that trouble is not there. But the counting is: to show a hundred from the middle, the server counts past three million. If the auditor begins at 3 May and then always goes on after the last payment shown, an index leads straight to the place, in May as in December. “3 May, payment 4711” is also something one can write down.",
     "cost": "No “page 30,000 of 60,000” any more. Only a date or a payment can be a place to begin.",
     "whatFlips": "If the auditor wanted to add up all six million, a file would be the better thing to ask for.",
     "reason": "counts-past",
-    "decidedBy": ["counts past three million rows", "reads on for an hour"],
+    "decidedBy": ["a hundred take eight seconds", "reads from there for an hour"],
     "runs": ["B", "B", "B"],
     "sources": [
       {

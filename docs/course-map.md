@@ -1106,7 +1106,7 @@ and answer keys must find a source for each one they use.
 
 - **What decides:** harm of twice against harm of never; does an outside system take part; how late a repeat can come.
 - **What flips it:** a call to a payment provider breaks C; a repeat after days breaks a key kept for one day.
-- **Easily confused with:** 22 (many steps, not one step repeated); 24 (whether to retry); 29 (one worker at a time does not stop a repeat); 90 (a name for the record, not for the attempt).
+- **Easily confused with:** 22 (many steps, not one step repeated); 24 (whether to retry); 29 (one worker at a time does not stop a repeat); 54 (work without a connection sends things twice, and then this counts); 90 (a name for the record, not for the attempt).
 - **Sources:**
   - [AWS Builders' Library: safe retries](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) (docs): the caller's id is saved in the same transaction as the change.
   - [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests) (docs): the first answer is saved and replayed; v1 keys may go after 24 hours (2026).
@@ -1651,7 +1651,7 @@ and answer keys must find a source for each one they use.
 
 - **What decides:** how often the connection drops; reading or changing; can two people change the same thing; what may be kept on a device that can be lost; can the device throw the saved copy away.
 - **What flips it:** a courier who must confirm a delivery in a cellar moves B to C; money or the last seat must wait for the server, for that one action.
-- **Easily confused with:** 28 (what to do once two changes clash); 53 (long offline work is one reason to install an app).
+- **Easily confused with:** 23 (what was saved offline may be sent twice); 28 (what to do once two changes clash); 53 (long offline work is one reason to install an app).
 - **Keep in mind:** this is decided for each action, not once for the whole app.
 - **Sources:**
   - [Android: Build an offline-first app](https://developer.android.com/topic/architecture/data-layer/offline-first) (docs): some writes must happen online (a bank transfer); others can be saved on the device and sent later, which brings conflicts.
@@ -2057,7 +2057,7 @@ and answer keys must find a source for each one they use.
 
 - **What decides:** does it read text that others wrote; does it reach private data; can it send or change anything; how many such acts there are; the worst single result.
 - **What flips it:** a new tool that can send messages moves D to A, B or C; an inbox or a web page added to the input does the same; more approvals than a person can read move C to A or B.
-- **Easily confused with:** 75 (limits still hold when the agent has been fooled).
+- **Easily confused with:** 75 (limits still hold when the agent has been fooled); 77 (a stranger's text that has got into the agent's notes).
 - **Keep in mind:** filters are a good extra layer on A, B and C. Researchers who adapted their attacks got past all 12 published defences they tried, most of them more than 90% of the time (2025).
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
@@ -2076,7 +2076,7 @@ and answer keys must find a source for each one they use.
 
 - **What decides:** does work outlive one conversation; is the truth already stored somewhere; who else can write to this memory; harm of an old or planted note; personal data and the duty to delete it.
 - **What flips it:** a note that contradicts the order system moves B to C; a user who must explain everything again each day moves A to B.
-- **Easily confused with:** 33 (how long notes about a person may stay); 70 (facts that were written down for everyone).
+- **Easily confused with:** 33 (how long notes about a person may stay); 70 (facts that were written down for everyone); 76 (the stranger's text while the agent reads it, before it is a note).
 - **Keep in mind:** C often goes with A or B. Notes are kept per person, can be seen and deleted, and are read as claims, never as instructions, because others may have planted them.
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
@@ -2192,8 +2192,9 @@ Their ladders are in a [file of their own](ladders/controls.md).
 - **What decides:** how much code is shared; how often one change crosses services; who may see what; who looks after the tools; must everything use the same version of a library.
 - **Watch for:** 14, 15, 36 and the note on infrastructure as files (N46) must not say where code is kept, or how many repositories there are. The note on one shared code base stays about phones (N64), and the one on retries between services about where the code runs (N29): neither may weigh sharing code between services.
 - **Sources:**
-  - [Advantages and Disadvantages of a Monolithic Codebase](https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/) (paper): engineers value one repository for seeing and reusing code and for dependencies kept in one place; many repositories give freedom of tools, control of access and stability (read as its summary).
+  - [Advantages and Disadvantages of a Monolithic Repository](https://storage.googleapis.com/gweb-research2023-media/pubtools/4479.pdf) (paper): engineers value one repository for seeing and reusing code and for dependencies kept in one place; many repositories give freedom of tools, control of access, and dependencies that stay as they are until their owner takes a new version.
   - [Software Engineering at Google, ch. 16](https://abseil.io/resources/swe-book/html/ch16.html) (docs): one repository makes it easy to keep one version of everything, but is not the right answer for everyone; separate ones can work when the work is disconnected enough.
+  - [Software Engineering at Google, ch. 23](https://abseil.io/resources/swe-book/html/ch23.html) (docs): in one large place, a tool works out from what depends on a change which tests have to run.
 
 ### 96. What happens when a user deletes something?
 

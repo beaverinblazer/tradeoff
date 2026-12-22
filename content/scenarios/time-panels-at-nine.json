@@ -1,0 +1,24 @@
+{
+  "id": "time-panels-at-nine",
+  "card": "shift",
+  "decision": 93,
+  "domain": "energy",
+  "option": "B",
+  "text": "A company cleans the solar panels on sixty roofs, in five countries. People from the town come up on the first Monday of each month at nine, when the caretaker opens the roof. For each roof the plan holds nine o’clock and the town.",
+  "newFact": "From May on, robots do it on 25 of the sixty roofs, at night and without a caretaker. They hang on one another: the next one starts when the one before has finished, across all five countries.",
+  "key": {
+    "answer": "less",
+    "why": "On 35 roofs nothing has changed: a person comes at nine by the clock of the town, and a caretaker opens. On the other 25 no door is opened, and what counts is the order: one robot after the other, on one line of time across five countries. There each start is one moment, and it is known only when the robot before has finished. So the plan still fits more than half of the roofs, and the others need something else.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "w3c-time-zones",
+        "for": "Clock and place, when people come by the clock there; one line of time, when things must be put in order"
+      },
+      {
+        "source": "rfc-5545",
+        "for": "Both forms side by side"
+      }
+    ]
+  }
+}

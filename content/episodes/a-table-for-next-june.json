@@ -1,0 +1,53 @@
+{
+  "id": "a-table-for-next-june",
+  "unit": 20,
+  "place": 1,
+  "title": "A table for next June",
+  "story": "People can book tables with us now, up to two years ahead. The first one is for a grandmother in Lisbon who will be ninety: eight people, 19:00, on a Saturday next June.\n\nMarek reads the papers. In Lisbon they are talking about leaving the clocks alone from next spring on, with no more changing in March and October. “And if they do?” asks Marek. “Then they do,” says the team. “We know today which moment it is.”\n\nLiis looks at the clock in our hall. It has been an hour wrong since March, because nobody finds the ladder.",
+  "diagram": {
+    "id": "a-table-for-next-june",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we store for this table?",
+    "choices": [
+      {
+        "id": "moment",
+        "text": "The exact moment, which is the same all over the world"
+      },
+      {
+        "id": "clock-and-place",
+        "text": "19:00, and that it is the clock in Lisbon that counts"
+      },
+      {
+        "id": "clock-alone",
+        "text": "19:00 and the date, just as the guest has said it"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "clock-on-the-wall",
+        "text": "They come by the clock on the wall there, whatever rules it follows by then"
+      },
+      {
+        "id": "every-program",
+        "text": "Every program, wherever it runs, then means the same point in time"
+      },
+      {
+        "id": "nothing-more-said",
+        "text": "The guest has said no more than that, and we shouldn’t add anything"
+      }
+    ],
+    "key": {
+      "answer": "clock-and-place",
+      "reason": "clock-on-the-wall",
+      "why": "The grandmother will come at seven, by the clock on the wall. If Lisbon leaves its clocks alone, the moment that we worked out today is six o’clock on that wall. The restaurant’s screen would wait for her at six, and at seven the table would belong to somebody else. So store what was agreed, seven o’clock, and whose clock it is: 19:00, Europe/Lisbon. Seven alone isn’t enough, for the reminder is sent by a computer in another country, and there it is seven two hours earlier. It works out the moment on that day, with the rules that hold then.",
+      "runs": ["clock-and-place", "clock-and-place", "clock-and-place"]
+    }
+  },
+  "ladder": {
+    "decision": 93,
+    "steps": [1, 2, 3, 4]
+  }
+}

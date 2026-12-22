@@ -1,0 +1,43 @@
+{
+  "id": "tests-names-with-dots",
+  "card": "fork",
+  "decision": 98,
+  "domain": "public",
+  "text": "A town’s program keeps its citizens in a database. The 1,100 tests use a simple list in memory instead, and take fifty seconds. Seven mistakes got through to people this year. In five of them the program and the database had misunderstood each other: a name with two dots was sorted wrongly, and two clerks who saved at the same moment undid each other’s work. To start an empty database takes a minute, once for all tests. With it, the tests about saving and sorting took fourteen minutes in a trial, and two programmers began to skip them.",
+  "reasons": [
+    {
+      "id": "between-the-two",
+      "text": "The mistakes lie in how the two behave together, and a list can’t show that"
+    },
+    {
+      "id": "fifty-seconds",
+      "text": "Tests that take fifty seconds are run all day long, and nobody waits for slow ones"
+    },
+    {
+      "id": "teach-the-list",
+      "text": "The list can learn to sort dots, and then it is as good"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Five of seven mistakes were in the one place where the tests don’t look. The list doesn’t sort as the database does, and it has never seen two clerks at once. It could learn the dots, but not the next thing that nobody has thought of. So the tests that have to do with saving and sorting get a database, small and empty. A quarter of an hour is too long for a programmer who waits, but not for a change that goes live tomorrow. So they run by themselves before that, where nobody can skip them. The others can keep their list and their fifty seconds.",
+    "cost": "A quarter of an hour more for each change, and a database that has to be started for the tests.",
+    "whatFlips": "If the mistakes lay in the rules for fees, and never in the saving, the list would be good enough.",
+    "reason": "between-the-two",
+    "decidedBy": [
+      "In five of them the program and the database had misunderstood each other",
+      "once for all tests"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Some faults show only when the parts are together"
+      },
+      {
+        "source": "swe-book-test-doubles",
+        "for": "The more it behaves like what is really used, the more a test is worth"
+      }
+    ]
+  }
+}

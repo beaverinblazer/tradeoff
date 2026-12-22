@@ -39,7 +39,7 @@ sigstore, so the first pnpm install fails its attestation check. Don't turn veri
 | `format` | Rewrites files in Prettier's format |
 | `lint`, `types`, `test` | ESLint and Prettier's check (no `any`); TypeScript; the app's, the tools' and the content check's tests |
 | `check:content` | Refuses content that must not ship, with the file and the reason ([`content/README.md`](content/README.md)) |
-| `blind` | Sheets for the blind runs that make the cards’ answer keys, and what they answered ([`content/README.md`](content/README.md)) |
+| `blind` | Sheets for the blind runs that make the cards’ answer keys, and what they answered; sheets for readers who look for answers given away ([`content/README.md`](content/README.md)) |
 | `days` | Runs the whole course day by day for a made-up learner and tells how long the days are, how many reviews wait and when it is done; `./tradeoff days 0.6 0.3` is one who gets 60% right and misses 30% of the days. Run it after a change to the schedule or to many cards (about a minute) |
 | `check` | Everything: lint, types, tests, HTML validation, the content check, a build with its site check and a secrets scan, the independent parts at the same time (about 5 seconds) |
 | `exec <command>` | A one-off command with the pinned tools: `./tradeoff exec pnpm why preact` |

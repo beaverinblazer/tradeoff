@@ -1,0 +1,84 @@
+{
+  "id": "where-is-my-courier",
+  "title": "Where is my courier?",
+  "boxes": [
+    {
+      "id": "customer",
+      "label": "Customer",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "sister",
+      "label": "Sister, no account",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "map",
+      "label": "Page with the map",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "positions",
+      "label": "Positions",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "courier",
+      "label": "Courier",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "pass-on",
+      "start": "customer",
+      "end": "sister",
+      "label": "look here",
+      "kind": "does-not-wait",
+      "from": 1
+    },
+    {
+      "id": "customer-looks",
+      "start": "customer",
+      "end": "map",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "sister-looks",
+      "start": "sister",
+      "end": "map",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "map-reads",
+      "start": "map",
+      "end": "positions",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "courier-reports",
+      "start": "courier",
+      "end": "positions",
+      "kind": "does-not-wait",
+      "from": 1
+    }
+  ]
+}

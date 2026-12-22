@@ -1,0 +1,43 @@
+{
+  "id": "test-again-two-more-machines",
+  "card": "fork",
+  "decision": 23,
+  "domain": "platform",
+  "text": "On a platform, programmers rent machines by the hour. A game’s program watches how many players there are and orders what is missing: “two more”. Nothing and nobody else orders machines for this game. If no answer comes within ten seconds, it sends the order again. About forty times a month there are two machines too many, and somebody finds them a day later. Half of these times, the program had just been restarted. It writes nothing down, and begins each time by counting the players. If machines are missing for a minute, players are thrown out of the game. The platform belongs to the same company.",
+  "reasons": [
+    {
+      "id": "how-many-in-all",
+      "text": "Nobody else orders, and the program can count at any time how many there should be"
+    },
+    {
+      "id": "name-each-order",
+      "text": "The platform must be able to tell a new order from an old one"
+    },
+    {
+      "id": "rather-too-few",
+      "text": "A machine too many costs money each day, so an order should go out only once"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "“Two more” is dangerous to say twice. If the order says how many there should be in all, a second one finds them there and changes nothing. Nobody else orders for this game, so no other wish can be overrun. To give each order a name of its own helps as long as the program runs. After a restart it no longer knows the name and orders under a new one, and that is half of the cases. And an order that is sent only once is lost now and then, just when many players come.",
+    "cost": "The program must always know the whole number, and it must be the only one that says it.",
+    "whatFlips": "If a second program ordered machines for the same game, each would undo what the other had just ordered.",
+    "reason": "how-many-in-all",
+    "decidedBy": [
+      "Nothing and nobody else orders machines for this game",
+      "It writes nothing down, and begins each time by counting the players"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "Requests that do no harm if they come twice, and how a name for each request makes that possible"
+      },
+      {
+        "source": "rfc-9110",
+        "for": "To say how something should be has the same effect once or many times"
+      }
+    ]
+  }
+}

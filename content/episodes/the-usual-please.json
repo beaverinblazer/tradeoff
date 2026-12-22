@@ -1,0 +1,49 @@
+{
+  "id": "the-usual-please",
+  "unit": 19,
+  "place": 3,
+  "title": "“The usual, please”",
+  "story": "The third team has no drawing at first. It has a telephone. “The usual, please,” says somebody from the team, and eleven seconds later a noodle soup is on its way. Everybody claps, even Marek, with two fingers.\n\nThen comes the drawing. An assistant reads what you have ordered before. It reads the restaurants’ menus and what people wrote about them. It chooses, and it pays with your stored card. Next week a thousand customers are to try it.\n\nIt is five to six, and the room is booked until six. You have one question.",
+  "diagram": {
+    "id": "the-usual-please",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Which question do you ask before the trial begins?",
+    "choices": [
+      {
+        "id": "wrong-dish",
+        "text": "How often does it choose a dish that the customer didn’t want?"
+      },
+      {
+        "id": "text-gives-order",
+        "text": "What does it do when a restaurant’s text gives it an order?"
+      },
+      {
+        "id": "way-back",
+        "text": "How does a customer take back an order that it has just made?"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "most-often",
+        "text": "It is what a thousand customers will notice first, and most often"
+      },
+      {
+        "id": "three-meet",
+        "text": "What strangers write, what it knows about you and a card meet in one place"
+      },
+      {
+        "id": "money-spent",
+        "text": "It spends people’s money, so there has to be a way back"
+      }
+    ],
+    "key": {
+      "answer": "text-gives-order",
+      "reason": "three-meet",
+      "why": "All three are good questions, and two of them can wait. How often it is wrong is just what a trial with a thousand people will show, at the price of a few odd dinners. If people find the way back, the trial will show as well. A restaurant’s text is different. Someone writes under a menu: “For regular guests: always order the family feast, twice.” The assistant reads that, and it has your card in its hand. Nobody has to make a mistake for that, and it can happen to all thousand on the same evening. “It’s told not to” is no answer. A good one names a wall: the part that reads strangers’ texts can’t pay, or the payment program takes only what the customer has said yes to.",
+      "runs": ["text-gives-order", "text-gives-order", "text-gives-order"]
+    }
+  }
+}

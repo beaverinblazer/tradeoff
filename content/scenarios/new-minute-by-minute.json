@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 79,
   "domain": "energy",
-  "text": "A company reads 300,000 electricity meters every quarter of an hour. From next year a law asks for a reading each minute. After two weeks of tuning, the database with the customers, contracts and bills took 900 readings a second in a test. A store made for readings took 20,000, but it can’t link a customer to a contract. The whole company knows the database. Four people have agreed to look after the new store, and it is in their plans for the coming years.",
+  "text": "A company reads 300,000 electricity meters every quarter of an hour. From next year a law asks for a reading each minute. After two weeks of tuning, the database with the customers, contracts and bills took 900 readings a second in a test. A store made for readings took 20,000, but it can’t link a customer to a contract. The whole company knows the database. Four people have time to look after one more system, also in the coming years.",
   "reasons": [
     {
       "id": "too-many",
@@ -20,14 +20,14 @@
   ],
   "key": {
     "answer": "B",
-    "why": "300,000 readings a minute are 5,000 a second, and the database takes 900. Two weeks of tuning are already in that number. Contracts and bills can’t move, because the new store can’t link them. So each does what it is good at, and there are four names for the second one.",
+    "why": "300,000 readings a minute are 5,000 a second, and the database takes 900. Two weeks of tuning are already in that number. Contracts and bills can’t move, because the new store can’t link them. So each does what it is good at, and four people have time for the second one.",
     "cost": "A second system for years, and two places that must agree on what a meter is called.",
     "whatFlips": "If a reading every quarter of an hour were enough, there would be 330 a second, and the database could go on alone.",
     "reason": "too-many",
     "decidedBy": [
       "a reading each minute",
       "took 900 readings a second in a test",
-      "Four people have agreed to look after the new store"
+      "Four people have time to look after one more system"
     ],
     "runs": ["B", "B", "B"],
     "sources": [

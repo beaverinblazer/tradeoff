@@ -1,0 +1,43 @@
+{
+  "id": "test-tell-street-lamps",
+  "card": "fork",
+  "decision": 13,
+  "domain": "energy",
+  "text": "People report broken street lamps on a page of the power company. A firm of electricians repairs them within the week. For each report, the page passes the lamp on to the firm’s program and waits for its answer, while the person watches a wheel turn. The firm switches its computers off at eight in the evening. Most lamps are reported after eight. Then the page says “Please try again tomorrow”, and hardly anybody does. The power company keeps no list of the lamps, and nobody ever asks for old ones.",
+  "reasons": [
+    {
+      "id": "can-wait",
+      "text": "The electricians come within the week, so the report can wait until morning"
+    },
+    {
+      "id": "must-know",
+      "text": "A person who reports something wants to hear at once that the firm has it and will come"
+    },
+    {
+      "id": "read-again",
+      "text": "The reports must be kept, so that somebody can go through them again later"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Nobody needs the firm’s answer this evening, neither the person nor the lamp. So the report should lie somewhere until the firm’s computers wake up, and the page can say “thank you” at once. If nothing is needed of an old report, it can go once the firm has it. To wait for the answer only ties the page to the opening hours of somebody else.",
+    "cost": "One more thing to run. And if a lamp doesn’t exist, the firm finds out the next day, when the person has long gone.",
+    "whatFlips": "If the firm had to say at once whether it takes the job, the page would have to ask and wait.",
+    "reason": "can-wait",
+    "decidedBy": [
+      "repairs them within the week",
+      "switches its computers off at eight in the evening"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-interservice",
+        "for": "When to wait for the other side, and when to leave a message"
+      },
+      {
+        "source": "azure-load-leveling",
+        "for": "Work can lie and wait if the caller doesn’t need the answer"
+      }
+    ]
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "id": "the-usual-before-the-trial",
+  "number": 40,
+  "kind": "boss-fight",
+  "title": "The usual, before the trial",
+  "version": 1,
+  "unit": 19,
+  "after": "the-usual-please",
+  "decisions": [23, 65, 75],
+  "persona": "You are an engineer in a food delivery company, quick, warm and full of ideas. You built this assistant in five weeks and eat what it orders. You like to say: “But it’s so nice!” You answer openly, and you see a problem only when somebody shows you where it bites.",
+  "case": "“The usual, please”: customers say it, and an assistant orders for them. It knows what they like, chooses a dish and pays with the stored card. Next week a thousand customers try it. For three weeks forty colleagues have used it.\nFacts, if I ask:\n- It chose well 94 times out of 100. An order takes 11 seconds instead of 100.\n- The assistant calls the order service. If no answer comes within five seconds, it tries again, up to three times. That happens about once in 200 orders. If I ask what the order service does with the next call: it makes an order, as with every call. If I ask if that has happened: three colleagues had two lunches. “They were hungry.”\n- A thousand customers will order about 3,000 times a week.\n- What somebody likes is worked out each night from three years of orders, for all 23 million customers, “so that it’s ready when they join”. It writes sentences such as “alone since March”, “eats no sugar, perhaps ill”.\n- If I ask what people were told about their orders: that we keep them for delivery, complaints and the tax office. If I ask who was asked about the sentences: nobody. “It’s for their own good.”\n- An order should cost €40 at most. If I ask where that stands: in its instructions, underlined. For each order, the payment program charges the stored card, whatever the sum. If I ask if the customer says yes before it pays: no. “Then it wouldn’t be the usual!”\n- It reads menus and reviews, which anybody can write.\n- An order can be taken back for two minutes. If I ask who does that: hardly anyone looks at the phone again.",
+  "hiddenFlaws": [
+    "A call that got no answer is made again, and the order service makes a second order out of it. With 3,000 orders a week that is up to fifteen times a week that somebody may get and pay for two dinners or more. The assistant should send a key of its own with each order, the same one each time it tries, and the order service should keep it with the order.",
+    "Orders that were kept for delivery, complaints and tax are turned into sentences about people’s lives and health, for all 23 million, and nobody has told them or asked them. That isn’t what they gave us the orders for. It should ask those who join, use only their orders, and leave the guesses about health and family alone.",
+    "The limit of €40 is only a sentence in the instructions, while the payment program takes any sum. One mistake, or one clever line in a menu or a review, can spend much more. The limit belongs in the payment program, together with the restaurant and the sum that the customer agreed to."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right first"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Is it safe?”",
+        "Asks for one number or one record",
+        "Asks what happens in one certain case, or where a limit is checked",
+        "Asks for both, and uses the answers in the next question"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "For or against the assistant as such",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one point which way fits, and why",
+        "Does that for two points, says what each costs and what would change it"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

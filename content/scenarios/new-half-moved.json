@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 79,
   "domain": "platform",
-  "text": "Two years ago two colleagues brought in a newer system for measuring all programs. 35 of 150 programs have moved to it. Then both of them left. The newer one draws better curves. The old one does all that is asked of it, and its maker keeps it up to date. Each of the two takes a day of care a week. To move a program to the new one, with its alarms, takes a day. To move one back takes two hours, because its old alarms are still there. Two people are free for the next five weeks.",
+  "text": "Two years ago two colleagues brought in a newer system for measuring all programs. 35 of 150 programs have moved to it. Then both of them left. The newer one draws better curves. In these two years neither has missed an alarm, and both makers keep theirs up to date. Each of the two takes a day of care a week. To move a program to the new one, with its alarms, takes a day. To move one back takes two hours, because its old alarms are still there. Two people are free for the next five weeks.",
   "constraints": [
     "35 of 150 programs have moved to it",
     "Then both of them left",

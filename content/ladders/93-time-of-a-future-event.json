@@ -1,0 +1,40 @@
+{
+  "decision": 93,
+  "setting": "Things in our app that lie ahead. Each step is another one.",
+  "steps": [
+    {
+      "change": "A quiz next month. It starts for everybody together, in five countries.",
+      "best": "A",
+      "why": "“At eight” is another moment in Lisbon than in Tallinn, and the quiz can start only once. So keep that one moment, and let each phone show it by its own clock: 18:00 here, 20:00 there. Nobody can come an hour late because of a border.",
+      "youPay": "Each screen must turn it into the time of the person who reads it."
+    },
+    {
+      "change": "A table in Lisbon, booked for 19:00 on a Saturday next June.",
+      "best": "B",
+      "why": "The guests come when the clock on the wall there says seven. If Portugal changes its rules for the clocks before June, the moment moves, but the guests don’t. So keep what was agreed, 19:00, and whose clock it is, Europe/Lisbon. The moment for a reminder is worked out shortly before, with the rules that hold then.",
+      "youPay": "The exact moment has to be worked out late, and by up-to-date rules."
+    },
+    {
+      "change": "A birthday voucher. It is good for the whole day, wherever the customer is.",
+      "best": "C",
+      "why": "A birthday isn’t a moment. Stored as midnight in Tallinn, 14 May becomes ten in the evening of 13 May in Lisbon, and the cake comes a day early. The date alone means the same everywhere, and nothing can move it.",
+      "youPay": "It can’t be put in order with exact moments, and starts nothing by itself."
+    },
+    {
+      "change": "A job that a machine must start ninety minutes after an order: take the money.",
+      "best": "A",
+      "why": "Ninety minutes are ninety minutes, also in the night when the clocks are changed. Nobody looks at a wall here. With a time by the clock, there is one night a year on which a machine could start an hour too early or too late.",
+      "youPay": "People must turn it into their own time to read it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "w3c-time-zones",
+      "for": "Future events need their zone and not only an offset, because rules can change; dates that need no zone"
+    },
+    {
+      "source": "rfc-5545",
+      "for": "The three forms: without a zone, as one moment, and local time with a zone"
+    }
+  ]
+}

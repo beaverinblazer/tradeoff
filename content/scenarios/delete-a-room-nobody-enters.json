@@ -1,0 +1,41 @@
+{
+  "id": "delete-a-room-nobody-enters",
+  "card": "price",
+  "decision": 96,
+  "domain": "clinics",
+  "text": "By law, a clinic keeps old patients’ files for ten years. Since 2016 they have moved to a store of their own as soon as somebody no longer comes. Nobody at the front desk has opened a wrong file since. In November the clinic learns that a thief has copied 60,000 files from that store. The oldest were from people whose ten years had been over since spring. The live data was untouched.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "another-place",
+      "text": "One more place that must be guarded, and emptied in time"
+    },
+    {
+      "id": "wrong-file",
+      "text": "That somebody at the desk opens an old file by mistake"
+    },
+    {
+      "id": "slow-search",
+      "text": "That the search for today’s patients gets slower each year"
+    },
+    {
+      "id": "no-proof",
+      "text": "That nobody can show later what was in a file"
+    }
+  ],
+  "key": {
+    "answer": "another-place",
+    "why": "The store did what it was meant to do: no one met the old files any more. And so no one thought of them either. The locks were as old as the store, and nobody had written the program that empties it. If the files had stayed among the live ones, they would at least have been behind the same lock. A second place needs a name beside it: who guards it, and who empties it each spring.",
+    "runs": ["another-place", "another-place", "another-place"],
+    "sources": [
+      {
+        "source": "gdpr-17",
+        "for": "What must be kept may stay, and has to go when the reason is over"
+      },
+      {
+        "source": "brandur-soft-deletion",
+        "for": "A separate place for what has been deleted"
+      }
+    ]
+  }
+}

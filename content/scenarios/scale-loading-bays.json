@@ -3,32 +3,47 @@
   "card": "fork",
   "decision": 1,
   "domain": "logistics",
-  "text": "A company stores goods for sixty shops. Trucks book their loading bay in its system, about 900 a day. For two years that number has risen by a quarter every three months. The system can take about 1,300. The last time the team replaced it, that took eight months. The two largest shops bring a third of the trucks. Their contracts end in spring, and nobody knows if they will stay.",
+  "text": "A company stores goods. Trucks book their loading bay in its system, about 1,650 a day, and that number has hardly moved in two years. The system can take about 1,800. The last time the team replaced it, that took eight months. Two years ago, one large customer sent 1,500 of the trucks, and all the small ones together 150. A year ago it was 1,350 and 300, and today it is 1,050 and 600. The large customer has just signed for 1,050 a day for the next two years. After that, it says, it may be back at 1,500.",
   "reasons": [
     {
       "id": "growth-outweighs",
-      "text": "The growth soon makes up for the two shops, and a new design is slow to build"
+      "text": "What the large one loses no longer makes up for what the small ones gain"
     },
     {
-      "id": "two-may-leave",
-      "text": "A third of the trucks may be gone in spring, so nobody can say yet what to build for"
+      "id": "level-for-two-years",
+      "text": "The number of trucks has hardly moved in two years, so there is no growth to build for"
     },
     {
-      "id": "sixty-are-known",
-      "text": "All sixty shops are known, so the largest size they can ever need can be worked out"
+      "id": "large-one-back",
+      "text": "The large customer may send 1,500 again, so there must be room for all that it ever sent"
     }
   ],
   "key": {
     "answer": "B",
-    "why": "If the two shops stay, the system is full in five months. If they leave, a third of the trucks is gone, but at a quarter more every three months it is back after half a year, and the system is full in about ten. So their answer changes when it is full, not whether. A new design takes eight months, which is too long to wait and see. Ten times today lasts for two and a half years or more.",
-    "cost": "If the two shops leave, much of the new room stands empty for half a year longer. And one day the system must be replaced all the same.",
-    "whatFlips": "If the two shops brought nearly all of the trucks, or a new design took two weeks, their answer in spring would be worth waiting for.",
+    "why": "The total stood still only because the large customer lost what the small ones gained. That is over now: the 1,050 are signed, and the small ones send twice as many each year. From 600 to 750 takes them about four months, and then the system is full. A new design takes eight, so whoever waits for the total to climb begins too late. Ten times today lasts for more than four years. A final size would be a guess: only the 1,050 are signed, 1,500 is a “maybe” for later, and nobody knows where the small ones will stop.",
+    "cost": "Some months over the limit before the new design is ready, and at first a lot of empty room in it.",
+    "whatFlips": "If the small ones had stopped growing, or a new design took two weeks, today’s size with its limit written down would do.",
     "reason": "growth-outweighs",
     "decidedBy": [
-      "For two years that number has risen by a quarter every three months",
+      "1,350 and 300",
+      "1,050 and 600",
+      "signed for 1,050 a day for the next two years",
       "that took eight months"
     ],
-    "runs": ["B", "B", "B"],
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "Ten times today would be 16,500 trucks, far more than anything in sight. For two years, the size can be worked out: 1,050 are signed, and if the small ones go on as they do, they send 2,400 by then. With the 1,500 that the large one speaks of, that makes 3,900. Whoever builds for that has room in time, and pays for no more than is likely to come.",
+        "cost": "It rests on a sum about the small ones, and if they go on growing after that, the next new design is due soon.",
+        "whatFlips": "If the small ones were sure to double for some years more, this size would soon be too small.",
+        "reason": "growth-outweighs",
+        "decidedBy": ["1,050 and 600", "signed for 1,050 a day for the next two years"]
+      }
+    ],
+    "contested": {
+      "why": "Both sides see that today’s size is full too soon. Some take room for about ten times, because nobody knows where the small ones will stop, and a new design is slow. Others find that far too much, and work out a size from what is signed and from the growth of two years."
+    },
+    "runs": ["B", "C", "B"],
     "sources": [
       {
         "source": "dean-wsdm-2009",

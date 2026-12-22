@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 59,
   "domain": "documents",
-  "text": "In a program for shared documents, a search finds about 200 texts, and the one that has most of the words is on top. Often that is last year’s version, or a copy that nobody has opened since. People agree on what is missing: how new a text is, and how often colleagues open it. 3,000 companies use the program. Together they click on a million results a month, and a typical one on 300. Their contracts say that nothing learned from one company may be used for another.",
+  "text": "In a program for shared documents, a search finds about 200 texts, and the one that has most of the words is on top. Often that is last year’s version, or a copy that nobody has opened since. The program knows how old each text is, and how often colleagues open it. 3,000 companies use the program. Together they click on a million results a month, and a typical one on 300. Their contracts say that nothing learned from one company may be used for another.",
   "reasons": [
     {
       "id": "few-clicks-known-things",
@@ -22,11 +22,11 @@
     "answer": "B",
     "reason": "few-clicks-known-things",
     "decidedBy": [
-      "People agree on what is missing",
+      "a copy that nobody has opened since",
       "a typical one on 300",
       "nothing learned from one company may be used for another"
     ],
-    "why": "A million clicks would be plenty. But they lie behind 3,000 walls, and behind each there are about 300 a month: far too few to learn from. On the other hand, nobody has to find out what matters, for people say so. Three things can be added up by hand: the words, how new it is, how often it is opened. The same score works for every company, since nothing in it was learned from any of them.",
+    "why": "A million clicks would be plenty. But they lie behind 3,000 walls, and behind each there are about 300 a month: far too few to learn from. On the other hand, nobody has to find out what matters: last year’s version and the forgotten copy show it. Three things can be added up by hand: the words, how new it is, how often it is opened. The same score works for every company, since nothing in it was learned from any of them.",
     "cost": "Three weights that somebody has to choose, and that won’t be ideal for every company.",
     "whatFlips": "If the contracts allowed learning from all of them together, a million clicks a month would be worth a try.",
     "runs": ["B", "B", "B"],

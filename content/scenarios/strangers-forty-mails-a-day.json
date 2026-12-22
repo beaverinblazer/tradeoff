@@ -3,7 +3,7 @@
   "card": "messy",
   "decision": 76,
   "domain": "assistant",
-  "text": "An assistant reads its customer’s mail, knows the calendar and all files, and answers in the customer’s name, about 40 mails a day. People pay for it because they don’t want to think about their mail. In a test, mails from outside got it to give away something secret 3 times in 1,000 tries: twice a file, and once a sentence from another mail. When each answer was shown to the customer first, people took a second to say yes from the third day on. When only answers with a file were shown, seven a day, people did read them, and the sentence went out all the same. In another version, the part that reads a mail hands on only a date, a place, and yes or no. It can answer 25 of the 40, and nothing got out, but the others stay in the inbox. A competitor does all forty.",
+  "text": "An assistant reads its customer’s mail, knows the calendar and all files, and answers in the customer’s name, about 40 mails a day. People pay for it because they don’t want to think about their mail. In a test, mails from outside got it to give away something secret 3 times in 1,000 tries: twice a file, and once a sentence from another mail. When each answer was shown to the customer first, people took a second to say yes from the third day on. When only answers with a file were shown, seven a day, people did read them, and the sentence went out all the same. In another version, only a date, a place, and yes or no come through from each mail. It can answer 25 of the 40, and nothing got out, but the others stay in the inbox. A competitor does all forty.",
   "constraints": [
     "don’t want to think about their mail",
     "3 times in 1,000 tries",

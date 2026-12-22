@@ -104,6 +104,14 @@
     {
       "source": "swe-book-version-control",
       "for": "One version of everything, and when separate repositories can work well"
+    },
+    {
+      "source": "swe-book-continuous-integration",
+      "for": "In one large place, tools work out from what depends on a change which tests must run"
+    },
+    {
+      "source": "azure-microservices-ci-cd",
+      "for": "Services in one repository can still be built and brought out one by one"
     }
   ]
 }

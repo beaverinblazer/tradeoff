@@ -162,8 +162,39 @@
       "test-code-tariffs",
       "test-delete-folders",
       "test-share-door-code",
-      "test-stand-in-bank"
+      "test-stand-in-bank",
+      "test-again-two-more-machines",
+      "test-fresh-so-many-want-to-go",
+      "test-tell-street-lamps",
+      "test-wake-door-locks",
+      "test-split-waiting-room-lists",
+      "test-time-last-episode",
+      "test-code-eleven-services",
+      "test-delete-sleepless",
+      "test-share-neighbours-plans",
+      "test-drops-for-a-child"
     ],
-    "final": []
+    "final": [
+      "test-scale-lesson-videos",
+      "test-reads-charger-prices",
+      "test-restore-stock-list",
+      "test-steps-hospital-letters",
+      "test-acts-ending-contracts",
+      "test-time-check-ups",
+      "test-code-tariffs",
+      "test-delete-folders",
+      "test-share-door-code",
+      "test-stand-in-bank",
+      "test-again-two-more-machines",
+      "test-fresh-so-many-want-to-go",
+      "test-tell-street-lamps",
+      "test-wake-door-locks",
+      "test-split-waiting-room-lists",
+      "test-time-last-episode",
+      "test-code-eleven-services",
+      "test-delete-sleepless",
+      "test-share-neighbours-plans",
+      "test-drops-for-a-child"
+    ]
   }
 }

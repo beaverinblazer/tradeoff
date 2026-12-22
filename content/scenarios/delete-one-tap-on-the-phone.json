@@ -1,0 +1,24 @@
+{
+  "id": "delete-one-tap-on-the-phone",
+  "card": "shift",
+  "decision": 96,
+  "domain": "clinics",
+  "option": "B",
+  "text": "In a clinic’s calendar, staff at the front desk delete about thirty appointments a day, on a large screen. A deleted one disappears from every page and can be brought back for two weeks. About twice a month somebody does that.",
+  "newFact": "From autumn on, patients can do it too, on their phones. In a trial, 500 a day did, and 40 of these rang up the same day: they had tapped on the wrong line.",
+  "key": {
+    "answer": "more",
+    "why": "Twice a month it was a small comfort. Now forty people a day would have lost an appointment for which they may have waited for months, and somebody at the desk would have to look for a new one. All of them noticed it on the same day, so two weeks are plenty. One thing has to be added: for a day or so, the hour shouldn’t be given to somebody else, or there is nothing left to bring back.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "sre-data-integrity",
+        "for": "People delete by mistake, and a way back takes that load off support"
+      },
+      {
+        "source": "google-aip-164",
+        "for": "Bringing back within a stated time"
+      }
+    ]
+  }
+}

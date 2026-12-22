@@ -1,0 +1,34 @@
+{
+  "id": "code-the-ministry-reads-along",
+  "card": "messy",
+  "decision": 95,
+  "domain": "assistant",
+  "text": "Fourteen people build an assistant out of seven services. Nearly every change alters what the services say to each other, so it touches two or three. One of the seven answers questions for a ministry. Each new version of it is examined there for three weeks before it goes live, while the others go live every day. It is also written in another language. All tests together take four minutes. The ministry wants to be shown the code of its service, but doesn’t mind who else sees it.",
+  "constraints": [
+    "it touches two or three",
+    "Each new version of it is examined there for three weeks before it goes live",
+    "written in another language",
+    "All tests together take four minutes"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Nearly every change touches two or three services, so it should be one change, tested as one. What speaks against it looks strong and isn’t. That one service goes live three weeks later than the others is a matter of releasing, and doesn’t depend on where its code lies. The other language can live in a folder of its own. And the ministry wants to see something, not to hide something. Four minutes for all tests are bearable without clever tools.",
+    "cost": "For three weeks the ministry’s service speaks an older version, so the others must understand both.",
+    "whatFlips": "If the ministry allowed only three named people to see its service, that one would have to be apart.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "google-monolithic-codebase",
+        "for": "A shared part and those that use it can be changed at the same time"
+      },
+      {
+        "source": "swe-book-version-control",
+        "for": "One version of everything, for all who work on it"
+      },
+      {
+        "source": "azure-microservices-ci-cd",
+        "for": "Services in one repository can still be built and brought out one by one"
+      }
+    ]
+  }
+}

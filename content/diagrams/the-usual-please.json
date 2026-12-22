@@ -1,0 +1,96 @@
+{
+  "id": "the-usual-please",
+  "title": "The usual, please",
+  "boxes": [
+    {
+      "id": "customer",
+      "label": "Customer",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "assistant",
+      "label": "Assistant",
+      "kind": "model",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "texts",
+      "label": "Menus and reviews",
+      "kind": "store",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "past-orders",
+      "label": "Past orders",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "order-service",
+      "label": "Order service",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "payments",
+      "label": "Payments, stored card",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "customer-asks",
+      "start": "customer",
+      "end": "assistant",
+      "label": "the usual",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "reads-texts",
+      "start": "assistant",
+      "end": "texts",
+      "label": "reads",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "reads-past",
+      "start": "assistant",
+      "end": "past-orders",
+      "label": "reads",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "orders-it",
+      "start": "assistant",
+      "end": "order-service",
+      "label": "orders",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "pays",
+      "start": "assistant",
+      "end": "payments",
+      "label": "pays",
+      "kind": "waits",
+      "from": 1
+    }
+  ]
+}

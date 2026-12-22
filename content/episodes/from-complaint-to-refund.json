@@ -3,7 +3,7 @@
   "unit": 18,
   "place": 1,
   "title": "From complaint to refund",
-  "story": "A cold pizza, a missing dessert, a curry for somebody else. The app settles most complaints by itself. 900 a day are left over, from eleven countries. For each one a person in the support team finds the order, checks the refund rule and writes to the customer.\n\nA proposal lies on the table, with a robot on the first page. It gives the whole task to an AI agent that “finds its own way”. “Which way?” asks Liis. “Find the order, check the rule, write the letter,” says the proposal, on page nine. “And when a case is new, it will cope,” says the last page.",
+  "story": "A cold pizza, a missing dessert, a curry for somebody else. The app settles most complaints by itself. 900 a day are left over, from eleven countries. For each one a person in the support team finds the order, checks the refund rule and writes to the customer.\n\nA proposal lies on the table, with a robot on the first page. It gives the whole task to an AI agent that “finds its own way”. “Which way?” asks Liis. That is left open, says page nine, and it is the beauty of it. “And when a case is new, it will cope,” says the last page.",
   "diagram": {
     "id": "hands-of-its-own",
     "step": 1
@@ -42,7 +42,7 @@
     "key": {
       "answer": "fixed-steps",
       "reason": "nothing-to-choose",
-      "why": "Find, check, write: page nine has already said it. If the way is known, code can go it, and it goes the same way every time. A model still helps, with the reading and the letter. One question to a model isn’t enough, for the order and the rule must be looked up first. And an agent would work out 900 times a day what we already know. Sometimes it would work out something else. New kinds of complaint will come, and the last page has a point there. Until there are enough of one kind to be worth a step of their own, a person can take them.",
+      "why": "Find, check, write: our support team goes the same way 900 times a day. If the way is known, code can go it, and it goes the same way every time. A model still helps, with the reading and the letter. One question to a model isn’t enough, for the order and the rule must be looked up first. And an agent would work out 900 times a day what we already know. Sometimes it would work out something else. New kinds of complaint will come, and the last page has a point there. Until there are enough of one kind to be worth a step of their own, a person can take them.",
       "runs": ["fixed-steps", "fixed-steps", "fixed-steps"]
     }
   },

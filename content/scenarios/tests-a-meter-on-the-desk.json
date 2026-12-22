@@ -1,0 +1,43 @@
+{
+  "id": "tests-a-meter-on-the-desk",
+  "card": "fork",
+  "decision": 98,
+  "domain": "energy",
+  "text": "A program reads electricity meters over a cable. For its 500 tests, the maker of the meters gives away a program that behaves like one. It runs on every laptop and is brought up to date twice a year. In March it took a command that no real meter takes, and a technician had to drive to 300 houses. A meter itself costs €60. It answers within ten milliseconds, always in the same way. In the team next door a cleaner once unplugged one, and for a morning all tests were red. Eleven programmers work on it, some of them at home.",
+  "reasons": [
+    {
+      "id": "everybody-can",
+      "text": "It is quick, always answers the same, and everybody can have one"
+    },
+    {
+      "id": "unplugged",
+      "text": "Tests mustn’t hang on something that a cleaner can unplug"
+    },
+    {
+      "id": "makers-know",
+      "text": "Whoever makes the meters knows best how one behaves, and gives it away"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "One uses something else in place of the meter if the meter is slow, moody or dear. This one is none of these: 500 tests at ten milliseconds are five seconds, and eleven meters cost €660, once. The maker’s program is good, but it is still a second thing that has to be kept like the first, and in March it wasn’t. Against the cleaner a meter for everybody helps, or a piece of tape.",
+    "cost": "Eleven meters on eleven desks. If one of them fails, its tests are red, although nobody has made a mistake.",
+    "whatFlips": "If the meter needed ten seconds for each answer, 500 tests would take well over an hour, and something quicker would have to answer.",
+    "reason": "everybody-can",
+    "decidedBy": [
+      "It answers within ten milliseconds, always in the same way",
+      "A meter itself costs €60"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "swe-book-test-doubles",
+        "for": "Prefer what is really used if it is fast, predictable and easy to set up"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Whatever takes its place can differ from it"
+      }
+    ]
+  }
+}

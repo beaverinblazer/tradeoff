@@ -1,0 +1,43 @@
+{
+  "id": "tests-forty-seconds-a-pallet",
+  "card": "fork",
+  "decision": 98,
+  "domain": "logistics",
+  "text": "A program steers the cranes in a warehouse. A crane needs forty seconds to move a pallet, and there are 700 tests. By day the cranes have other things to do. Their maker, a large firm abroad, also sells a program that behaves like a crane and brings out a new version with each new crane. It answers at once. Last autumn it let two pallets stand on the same spot, which no crane would do. The team has the hall to itself on Sundays, for an hour.",
+  "reasons": [
+    {
+      "id": "too-slow",
+      "text": "A crane is far too slow for 700 tests, and one hour on Sunday is enough to compare"
+    },
+    {
+      "id": "two-pallets",
+      "text": "It has been wrong once, so only the crane itself can be trusted"
+    },
+    {
+      "id": "agree-with-maker",
+      "text": "The maker should promise what a crane answers, and test that itself"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "700 tests at forty seconds are almost eight hours, and the cranes are busy. So for the daily tests something quick has to play the crane, and the maker’s program knows cranes best. It did make a mistake. That is why an hour on Sunday is worth so much: about ninety of the tests can run on a crane, and if the two differ, the team knows on Sunday, not on a Friday with pallets in the air. A large firm abroad won’t run the tests of one customer.",
+    "cost": "Between two Sundays the program can be wrong without anybody noticing.",
+    "whatFlips": "If a crane could answer in a hundredth of a second, one would simply ask the crane.",
+    "reason": "too-slow",
+    "decidedBy": [
+      "A crane needs forty seconds to move a pallet",
+      "The team has the hall to itself on Sundays, for an hour"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "swe-book-test-doubles",
+        "for": "Something quicker in its place, best from the one who owns it, and checked against it"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "It can drift from what it plays"
+      }
+    ]
+  }
+}

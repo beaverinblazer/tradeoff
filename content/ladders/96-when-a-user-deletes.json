@@ -1,0 +1,51 @@
+{
+  "decision": 96,
+  "setting": "The word “Delete” in different places of our app.",
+  "steps": [
+    {
+      "change": "Customers clear the list of what they have searched for.",
+      "best": "A",
+      "why": "Nobody writes to us on Monday to have old searches back. And the list says a lot about somebody: “dinner for two”, “cheap”, “gluten”. What has gone can’t be read by the wrong person. So let it go at once.",
+      "youPay": "A mistake is final."
+    },
+    {
+      "change": "Restaurants delete a part of their menu. Several have called to ask for theirs back, always within a few days.",
+      "best": "B",
+      "why": "It is a mistake that people really make, and they notice it soon. So the dishes disappear from every screen, but they can come back for thirty days. After that a job really erases them. A mistake now costs one click, and not an evening of typing.",
+      "youPay": "Every query must remember to skip them, and the job must really run.",
+      "contested": {
+        "why": "Google’s engineers call this the main defence against mistakes, their own ones too. Others say that marks are forgotten in some query sooner or later, and that in their experience nearly nothing is ever brought back. They move the rows into a separate table and leave the daily ones clean."
+      }
+    },
+    {
+      "change": "A restaurant closes its account. For three years somebody can still go to court over one of its orders. In daily work nobody should meet them.",
+      "best": "C",
+      "why": "Marked rows would lie among the live ones for three years, and one forgotten query would show a closed restaurant to hungry people. So the orders move to a place of their own, which only a few people may open. When the three years are over, that place has to be emptied too.",
+      "youPay": "A second place to guard, and one day to empty."
+    },
+    {
+      "change": "A customer writes: please erase the voice messages that I left for couriers. No law tells us to keep them, and nobody is quarrelling over them.",
+      "best": "A",
+      "why": "The thirty days were for mistakes, and this isn’t one. Somebody has asked us, and in the EU that means without undue delay. So the messages go today, and the backups lose them when their time is up. Tell the customer when that is.",
+      "youPay": "A mistake is final."
+    }
+  ],
+  "sources": [
+    {
+      "source": "sre-data-integrity",
+      "for": "Mark first and erase after a delay, against mistakes by users and by programs"
+    },
+    {
+      "source": "google-aip-164",
+      "for": "Bringing back, and a stated time after which it is over"
+    },
+    {
+      "source": "brandur-soft-deletion",
+      "for": "The other side: forgotten marks, and a separate table instead"
+    },
+    {
+      "source": "gdpr-17",
+      "for": "When personal data must be erased, and when a duty or a legal claim lets it stay"
+    }
+  ]
+}

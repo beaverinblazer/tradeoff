@@ -3,7 +3,7 @@
   "unit": 16,
   "place": 5,
   "title": "Wherever we look",
-  "story": "The program only makes suggestions now. It looks for couriers who report meals as delivered that never arrive, and two people check the cases it names.\n\nIt names a lot of them in Riga, and nearly all in two districts by the river. So the two have checked there more often, and they have found more. The program heard of it and named still more. “It gets better every week,” says Marek, and shows the curve. It goes up beautifully.\n\n“And the other districts?” asks Liis. Nobody has been there since spring.",
+  "story": "The program only makes suggestions now. It looks for couriers who report meals as delivered that never arrive, and two people check the cases it names.\n\nIt names a lot of them in Riga, and nearly all in two districts by the river. So the two have checked there more often, and they have found more. This week it named still more. “It gets better every week,” says Marek, and shows the curve. It goes up beautifully.\n\n“And the other districts?” asks Liis. Nobody has been there since spring.",
   "diagram": {
     "id": "what-we-know",
     "step": 5

@@ -1,0 +1,43 @@
+{
+  "id": "test-fresh-so-many-want-to-go",
+  "card": "fork",
+  "decision": 8,
+  "domain": "events",
+  "text": "On a ticket site, the page of each concert says how many people have marked it: “41,300 want to go.” The number comes from a copy. To count anew takes the database ten milliseconds. On the day when a big concert is announced, 500 people a second open its page, and 200 a second mark it. Every mark goes through the site’s own program. The organisers get an exact count each morning in another way. So far, the copies are made once a night, and fans write: “It has said 41,300 all day!”",
+  "reasons": [
+    {
+      "id": "a-minute-old",
+      "text": "It harms nobody if the number is a minute old"
+    },
+    {
+      "id": "own-program",
+      "text": "Every change goes through our own program, so it knows when the copy is wrong"
+    },
+    {
+      "id": "all-at-once",
+      "text": "So many open the page that they would all find the number missing at the same moment"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Nobody decides anything by the last digit, and whoever needs it exactly gets it in another way. So let the copy run out after a minute: the number moves all day, and the database counts once a minute. The site’s own program does know about each mark. But if it deleted the copy each time, that would be 200 times a second. The database would count without a break, for a number that is old again before anybody has read it. And when the copy has run out, only about five people ask in the ten milliseconds until the next one is there. The database can bear that.",
+    "cost": "The number is up to a minute behind. Somebody who has just marked the concert may not see it go up.",
+    "whatFlips": "If only a few people a day marked a concert, and each wanted to see it at once, the program should delete the copy with each mark.",
+    "reason": "a-minute-old",
+    "decidedBy": [
+      "The organisers get an exact count each morning in another way",
+      "200 a second mark it"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "A copy with a time limit may be old, but not older than that"
+      },
+      {
+        "source": "azure-cache-aside",
+        "for": "The other way: with each change, the program removes the copy, and the next reader fetches a new one"
+      }
+    ]
+  }
+}

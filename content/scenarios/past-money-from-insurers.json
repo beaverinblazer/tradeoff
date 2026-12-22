@@ -3,19 +3,27 @@
   "card": "messy",
   "decision": 12,
   "domain": "clinics",
-  "text": "A group of clinics keeps the accounts of 200,000 patients: every bill and every payment. The desk asks only for today’s sum, about 40 times a second. About 30 times a day an insurer corrects something from months ago, and then every sum since that day must be worked out again. An inspector may ask what an account said on any day of the last ten years. The form of an entry changes about twice a year. Five people look after the program, and one of them has built such a thing before.",
+  "text": "A group of clinics keeps the accounts of 200,000 patients: every bill and every payment. The desk asks only for today’s sum, about 40 times a second. About 30 times a day an insurer corrects something from months ago, and then every sum since that day must be worked out again. An inspector may ask what an account said on any day of the last ten years. The form of an entry changes about twice a year. Five people look after the program, and two of them built the ledger of a bank before.",
   "constraints": [
     "only for today’s sum, about 40 times a second",
     "every sum since that day must be worked out again",
     "any day of the last ten years",
     "changes about twice a year",
-    "one of them has built such a thing before"
+    "two of them built the ledger of a bank before"
   ],
   "key": {
     "answer": "C",
-    "why": "An account is what its bills and payments add up to. When an insurer corrects a payment from March, March and everything after it must be worked out again, and that is only possible from the entries themselves. So the entries are what is true, and today’s sum is a result that can be kept at hand for the desk. The inspector gets any day in the same way.",
-    "cost": "Twenty old forms of an entry must stay readable, and only one of five people knows this way of building.",
+    "why": "An account is what its bills and payments add up to. When an insurer corrects a payment from March, March and everything after it must be worked out again, from the entries. Sums with a history beside them have the entries too, but then there are two things that can tell different stories. Here only the entries are true, and today’s sum is a result, kept at hand for the desk. The inspector gets any day in the same way. What tips it is the two people who have built a ledger before: a team without them would do better with a history.",
+    "cost": "Twenty old forms of an entry must stay readable, and only two of five people know this way of building.",
     "whatFlips": "If corrections counted only from the day they come in, nothing would have to be worked out again, and a history would do.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "Bills and payments are entries already, and an entry is never changed: a correction is one more, with the day from which it counts. Today’s sum stands beside them for the desk. Thirty times a day one account is added up again from that day on, and that is little work. An old day is added up when the inspector asks for it.",
+        "cost": "The sums and the entries must be written in one step, or they tell different stories.",
+        "whatFlips": "If the rules for the sums changed for past years too, all accounts would have to be worked out afresh, and then the sums should be no more than a result."
+      }
+    ],
     "runs": ["C", "C", "C"],
     "sources": [
       {

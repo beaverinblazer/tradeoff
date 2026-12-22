@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 47,
   "domain": "platform",
-  "text": "A company has five programs in a network of its own, and one of them signs new versions of all its products. Until spring they simply answered each other. In spring a bought program came into the same network. It counts how many people are in the building, and its maker signs in from outside to look after it. The one who runs the network says: “It can’t be reached from the internet, apart from that maker.” The password file that the five share was last changed four years ago, by somebody who has left. The servers can give any program a proof of who it is, good for an hour.",
+  "text": "A company has five programs in a network of its own, and one of them signs new versions of all its products. Until spring they simply answered each other. In spring a bought program came into the same network. It counts how many people are in the building, and its maker signs in from outside to look after it. The one who runs the network says: “It can’t be reached from the internet, apart from that maker.” The password file that the five share was last changed four years ago, by somebody who has left. The servers are rented from a large cloud provider.",
   "reasons": [
     {
       "id": "stranger-inside",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "“Apart from that maker” is the whole story. Whoever breaks into the maker, or into the counter, stands beside the program that signs everything. The network can’t tell them apart. Six callers would be few enough for keys, but nobody has replaced one for four years, and nobody knows how. The servers can already hand out proofs that renew themselves. So the signing program lets in the two it knows, and the counter gets a no.",
+    "why": "“Apart from that maker” is the whole story. Whoever breaks into the maker, or into the counter, stands beside the program that signs everything. The network can’t tell them apart. Six callers would be few enough for keys, but nobody has replaced one for four years, and nobody knows how. The provider of the servers can hand out proofs that renew themselves. So the signing program lets in the two it knows, and the counter gets a no.",
     "cost": "Five programs have to learn to show a proof and to check one.",
     "whatFlips": "If the counter moved to a network of its own, five programs of one team would be alone again, and for the two that need the signing a key with an owner would do.",
     "reason": "stranger-inside",

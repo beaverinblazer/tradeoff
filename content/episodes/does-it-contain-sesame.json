@@ -3,7 +3,7 @@
   "unit": 17,
   "place": 7,
   "title": "Does it contain sesame?",
-  "story": "In Tallinn the helper now answers guests itself. “Does the tahini bun contain sesame?” asks one of them. “I’m allergic.” The helper is delighted. The bun is baked fresh every morning, it writes, with honey from the island, and most guests take two.\n\n“There’s nothing wrong in that,” says Marek. “No,” says Liis. Tahini is made of sesame.\n\nWhat is entered in the menu, the app says by itself. The helper gets what is left: about ten questions a day where nothing has been entered, or where somebody asks whether the same knife was used. The kitchens say that they have time for ten.",
+  "story": "In Tallinn the helper now answers guests itself. “Does the tahini bun contain sesame?” asks one of them. “I’m allergic.” The helper is delighted. The bun is baked fresh every morning, it writes, with honey from the island, and most guests take two.\n\n“There’s nothing wrong in that,” says Marek. “No,” says Liis. Tahini is made of sesame.\n\nWhat is entered in the menu, the app says by itself. The helper gets what is left: about ten questions a day where nothing has been entered, or where somebody asks whether the same knife was used. Whoever calls a kitchen has an answer within some minutes.",
   "diagram": {
     "id": "the-helper",
     "step": 7

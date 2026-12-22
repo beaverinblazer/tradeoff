@@ -14,6 +14,10 @@ function placeOf(words: readonly string[], quote: string): number[] | undefined 
   return start === -1 ? undefined : sought.map((_, k) => start + k);
 }
 
+/** Whether a text has these words, in this order. */
+export const isQuotedFrom = (text: string, quote: string): boolean =>
+  placeOf(wordsIn(text), quote) !== undefined;
+
 /** A shared "in the" says nothing: at least one word must be longer than that. */
 const saysSomething = (phrase: readonly string[]) => phrase.some((word) => word.length > 3);
 

@@ -1,0 +1,38 @@
+{
+  "decision": 95,
+  "setting": "The code of six services that all have to do with prices. Two teams look after them.",
+  "steps": [
+    {
+      "change": "All six are in one place now. Every change waits for forty minutes, because all of them are tested each time. A tool that tests only what a change can reach would take a week to set up.",
+      "best": "A",
+      "why": "What is slow isn’t the one place. It is that a comma on the receipt sets off the tests of the delivery fee. Take the six apart, and the tests are quick, but a new rule for prices is four changes again. A week for the tool, and most changes wait only for what they touch.",
+      "youPay": "Tools that find out what a change touches, and somebody who looks after them."
+    },
+    {
+      "change": "An outside firm takes over the service for printed menus. It may not see the other five.",
+      "best": "B",
+      "why": "Within one place it is hard to show somebody a sixth of it. So this one gets a place of its own, with its own rights. The other five stay together. What the firm needs of the shared code we now publish for it, with a version.",
+      "youPay": "Shared code must be published, and somebody must see to it that the firm takes the new version."
+    },
+    {
+      "change": "The firm has left. Twice a month a new rule for prices means the same change in four services, and nobody has to be kept out.",
+      "best": "A",
+      "why": "The reason for the wall has gone, and the price of it has stayed: four changes for one rule, in the right order, with nothing forgotten. Back in one place it is one change again. Few reasons for keeping things apart last for ever, so it is worth asking now and then.",
+      "youPay": "The move itself, and tools that must stay fast."
+    }
+  ],
+  "sources": [
+    {
+      "source": "google-monolithic-codebase",
+      "for": "What one place makes easy, and what many places give: own tools, control over who sees what"
+    },
+    {
+      "source": "swe-book-version-control",
+      "for": "One version for everybody, and when separate places work well"
+    },
+    {
+      "source": "swe-book-continuous-integration",
+      "for": "Which tests must run is worked out from what depends on the change"
+    }
+  ]
+}

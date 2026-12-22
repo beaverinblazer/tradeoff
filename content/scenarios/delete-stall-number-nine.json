@@ -1,0 +1,43 @@
+{
+  "id": "delete-stall-number-nine",
+  "card": "fork",
+  "decision": 96,
+  "domain": "public",
+  "text": "A town gives out places for market stalls. When somebody gives a place back, a clerk deletes the permit. For two years, people may still go to court over it, which happens about five times a year. Then the town has to show what was agreed. So far a deleted permit simply gets a mark. Eleven programs read the permits, and each has to skip those with a mark. Twice this year one of them forgot. In May two people stood at the same stall, one with cheese and one with socks.",
+  "reasons": [
+    {
+      "id": "needed-but-apart",
+      "text": "It may be needed for two years, but no daily work should ever meet it"
+    },
+    {
+      "id": "mark-will-do",
+      "text": "With the mark, the permit is there if a court asks for it, and nothing has to be moved"
+    },
+    {
+      "id": "given-back",
+      "text": "Whoever gives a place back has finished with it, and so has the town"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "For two years a court may ask for the permit, so it can’t just go. But nobody in the market needs it, and with a mark on it, it lies in the way of eleven programs. Each new one can forget the mark again, and then there is cheese next to socks. One view for all eleven could leave the marked ones out, but the next program can go past it, and nothing in the market ever needs these permits again. If the permit moves to a place of its own, those who read the live ones can’t meet it at all. Five times a year, somebody goes and looks it up.",
+    "cost": "A second place that has to be guarded, and emptied when the two years are over.",
+    "whatFlips": "If people came back the next day because they had given up the wrong stall, a mark for some days would help them more.",
+    "reason": "needed-but-apart",
+    "decidedBy": [
+      "For two years, people may still go to court over it",
+      "Twice this year one of them forgot"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "brandur-soft-deletion",
+        "for": "Marks are forgotten in queries; a separate place for what is deleted keeps the live data clean"
+      },
+      {
+        "source": "gdpr-17",
+        "for": "A legal claim is a reason to keep something"
+      }
+    ]
+  }
+}

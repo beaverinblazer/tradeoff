@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 46,
   "domain": "public",
-  "text": "In the libraries of a city, 240 people work with one program. There are five jobs, from the desk to the bookbinder. Whoever works at the desk may lend any book to any reader, in all nineteen houses. In summer thirty students help out, and lose their access on 31 August. In nine years there were eleven exceptions, and seven of them came in the last two. Each time somebody made a role for it, in half a day, and took it away again after a month. Now the program is being rewritten. “The security guide says that finer rules are better,” says a colleague, who has drawn a language for them: six weeks of work, and then an exception takes five minutes.",
+  "text": "In the libraries of a city, 240 people work with one program. There are five jobs, from the desk to the bookbinder. Whoever works at the desk may lend any book to any reader, in all nineteen houses. In summer thirty students help out, and lose their access on 31 August. In nine years there were eleven exceptions, and seven of them came in the last two. Each time it took somebody half a day to set up, and after a month it was taken away again. Now the program is being rewritten. “The security guide says that finer rules are better,” says a colleague, who has drawn a language for them: six weeks of work, and then an exception takes five minutes.",
   "reasons": [
     {
       "id": "few-clear-jobs",

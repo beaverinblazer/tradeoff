@@ -8,7 +8,7 @@
   "newFact": "Since last night, the program checks each time if this person may open this document.",
   "key": {
     "answer": "same",
-    "why": "It is tempting to say that the random id has now done its work. But it was never a lock: ids stand in emails and in logs, and whoever had one got in. What it is good for is what the text says first. A phone can make it alone, and nobody can read from it when a document was made. Both are as true today as yesterday. The check was missing all the time, and no kind of id could have taken its place.",
+    "why": "It is tempting to say that the random id has now done its work. But that was never its work: who may open a document is a question for the program, whatever the id looks like. What it is good for is what the text says first. A phone can make it alone, and nobody can read from it when a document was made. Both are as true today as yesterday. The check was missing all the time, with any kind of id.",
     "runs": ["same", "same", "same"],
     "sources": [
       {
