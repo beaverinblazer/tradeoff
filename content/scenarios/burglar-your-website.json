@@ -26,6 +26,10 @@
       {
         "source": "owasp-threat-modeling",
         "for": "Four questions, looking at what comes from outside, and ranking by how likely and how bad"
+      },
+      {
+        "source": "owasp-server-side-request-forgery",
+        "for": "A server that opens an address given by a user can be made to reach the inside of the network; checking the spelling isn’t enough, so limit what it can reach"
       }
     ]
   }

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 44,
   "domain": "logistics",
-  "text": "A warehouse stores the goods of fourteen companies. All movements of goods are in one table. The app for the companies has shown each one only its own goods for years, without a mistake. Now ninety people in these companies want to work with the numbers in their own table programs. Each gets a sign-in of their own to a copy of that table, and writes the questions to it themselves. Two of the fourteen companies are competitors, and one of them has already asked how that will be done.",
+  "text": "A warehouse stores the goods of fourteen companies. All movements of goods are in one table. The app for the companies has shown each one only its own goods for years, without a mistake. Now ninety people in these companies want to use table programs of their own, and write their questions to that table themselves. That would take five weeks to build. Instead, the app could make a file for each company every night. That would take three days, and for seventy of the ninety it would do. The other twenty decide all day long, by the last hour, where their trucks go. They work for the two largest companies, which are competitors.",
   "reasons": [
     {
       "id": "no-program-between",
@@ -11,7 +11,7 @@
     },
     {
       "id": "app-has-the-rule",
-      "text": "The app has done it right for years, so its check should be used for this too"
+      "text": "The app has done it right for years, and with a file every night it would do so here too"
     },
     {
       "id": "rule-in-common",
@@ -20,13 +20,13 @@
   ],
   "key": {
     "answer": "C",
-    "why": "The app’s check is good, but nobody passes it any more. The questions come straight from ninety table programs, and any of them may ask for everything. A common rule would have to be asked by somebody, and a table program doesn’t ask. What is left is the place that every question has to reach: the table. It must give out only the rows of the company to which the sign-in belongs.",
-    "cost": "The rule now lives in the app and at the table, and both must be changed together.",
-    "whatFlips": "If the ninety got their numbers through the app, as a file, its check would be enough.",
+    "why": "Three days against five weeks, and the app’s check has earned its trust. For seventy people the file is the right thing, and they can have it next week. But no file from last night says where a truck should go now. So the twenty have to ask the table itself, past the app, and from a table program anybody may ask for everything, the competitor’s goods too. A common rule would have to be asked by somebody, and a table program doesn’t ask. What is left is the place that every question has to reach. It must give out only the rows of the company to which the sign-in belongs.",
+    "cost": "Five weeks. And the rule now lives in the app and at the table, and both must be changed together.",
+    "whatFlips": "If all ninety were happy with a file every night, the app’s check would be enough.",
     "reason": "no-program-between",
     "decidedBy": [
-      "writes the questions to it themselves",
-      "Two of the fourteen companies are competitors"
+      "write their questions to that table themselves",
+      "decide all day long, by the last hour, where their trucks go"
     ],
     "runs": ["C", "C", "C"],
     "sources": [

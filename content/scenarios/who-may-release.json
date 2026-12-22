@@ -12,7 +12,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "Most of it follows from two links: this person is in that team, and this project belongs to that team. Somebody who changes teams is one link less and one more, and all their projects follow. The auditor’s question is answered backwards along the same links. What is left is the night: on duty, and an open report. No link knows that, so it stays one small rule on top.",
+    "why": "Most of it follows from two links: this person is in that team, and this project belongs to that team. Somebody who changes teams is one link less and one more, and all their projects follow. A rule that compares the two teams does nearly the same. The auditor tips the scales: that question is answered backwards along the same links. What is left is the night: on duty, and an open report. No link knows that, so it stays one small rule on top.",
     "cost": "A store of links that each release has to ask, and one rule beside it that is easily forgotten.",
     "whatFlips": "If every programmer could work on every project, and only the hour and the open report counted, the rule would be all there is.",
     "runs": ["C", "C", "C"],
@@ -28,6 +28,14 @@
       {
         "source": "nist-attribute-access",
         "for": "With rules about facts it is hard to say beforehand who has access to a given thing, and some laws ask for just that"
+      }
+    ],
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "Everything here is a fact that is written down already: the person’s team, the project’s team, the duty list, the open report. One rule compares them, and when somebody changes teams, nobody has to add or remove anything.",
+        "cost": "The auditor’s question means trying the rule on all 600.",
+        "whatFlips": "If teams let in single people from other teams, no fact would explain it, and each yes would have to be written down."
       }
     ]
   }

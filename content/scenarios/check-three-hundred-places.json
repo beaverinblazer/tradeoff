@@ -12,7 +12,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "310 places by hand will be forgotten a second time. The service would take 200 times 25 milliseconds for one page, five seconds, or it would have to learn to answer for many at once. If the table itself gives out only the rows of the shop that is asking, a forgotten filter shows an empty page. But the owner of a table is let past such rules. So the two weeks for a second account are not extra work here. They are the work.",
+    "why": "310 places by hand will be forgotten a second time. The service would take 200 times 25 milliseconds for one page, five seconds, or it would have to learn to answer for many at once. If the table itself gives out only the rows of the shop that is asking, a forgotten filter shows an empty page. But the owner of a table is normally let past such rules. One can make them hold for the owner too, but the owner can also switch them off again. So the two weeks for a second account are not extra work here. They are the work. And since one account asks for all shops, the program has to say with each request which shop it is for, and for this request only. A connection that still remembers the last shop would show its payments to the next.",
     "cost": "Two weeks before anything is better, and a rule in the database that every new colleague has to know about.",
     "whatFlips": "If the payments of each shop were read by ten other programs in other databases, one set of rules for all of them would be worth more.",
     "accepted": [

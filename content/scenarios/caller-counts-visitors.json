@@ -22,7 +22,7 @@
     "answer": "C",
     "why": "“Apart from that maker” is the whole story. Whoever breaks into the maker, or into the counter, stands beside the program that signs everything. The network can’t tell them apart. Six callers would be few enough for keys, but nobody has replaced one for four years, and nobody knows how. The servers can already hand out proofs that renew themselves. So the signing program lets in the two it knows, and the counter gets a no.",
     "cost": "Five programs have to learn to show a proof and to check one.",
-    "whatFlips": "If the counter moved to a network of its own, five programs of one team would be alone again, but the one that signs would still be worth a lock.",
+    "whatFlips": "If the counter moved to a network of its own, five programs of one team would be alone again, and for the two that need the signing a key with an owner would do.",
     "reason": "stranger-inside",
     "decidedBy": [
       "its maker signs in from outside to look after it",

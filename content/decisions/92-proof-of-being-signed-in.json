@@ -114,7 +114,8 @@
   "keepInMind": [
     "Signing out must end something on the server. If only the phone forgets the proof, a stolen copy still works.",
     "A signed token can be read by whoever holds it. The signature only shows that nobody has changed it.",
-    "One system can use two of these: a token for most pages, and a look at the store for the few that move money."
+    "One system can use two of these: a token for most pages, and a look at the store for the few that move money.",
+    "In a browser, keep the proof in a cookie that the scripts on the page can’t read. Then a stranger’s script on our page can’t carry it off."
   ],
   "lens": {
     "questions": [
@@ -133,7 +134,7 @@
   "sources": [
     {
       "source": "owasp-session-management",
-      "for": "The session is ended on the server; deleting the cookie does not stop a stolen copy"
+      "for": "The session is ended on the server; deleting the cookie does not stop a stolen copy. A cookie can be hidden from the scripts on the page"
     },
     {
       "source": "owasp-json-web-tokens",

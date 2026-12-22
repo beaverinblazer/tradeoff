@@ -13,7 +13,7 @@
     "question": "The gateway checks that people are signed in. Tap the box that should have asked one more question.",
     "key": {
       "answer": "report-service",
-      "why": "The gateway did its work: this was somebody we know. But it sees only an address with a number in it, and doesn’t know whose number that is. The report service knows. It fetched the sales of restaurant 8 for the owner of restaurant 7, and never asked if the two belong together. The table gave what it was asked for. To be signed in is a ticket for the building, not for every room in it. And longer numbers that nobody can guess would only have hidden the open door.",
+      "why": "The gateway did its work: this was somebody we know. But it sees only an address with a number in it, and doesn’t know whose number that is. The report service knows. It fetched the sales of restaurant 8 for the owner of restaurant 7, and never asked if the two belong together. The table gave what it was asked for. To be signed in is a ticket for the building, not for every room in it.",
       "runs": ["report-service", "report-service", "report-service"]
     }
   },

@@ -24,8 +24,8 @@
     "runs": ["one-small-program", "one-small-program", "one-small-program"],
     "sources": [
       {
-        "source": "owasp-credential-stuffing",
-        "for": "Trying stolen passwords from elsewhere, why a limit per address isn’t enough, and what to look at instead"
+        "source": "owasp-authentication",
+        "for": "Locking accounts after failed tries can itself be used to shut out their owners; a delay that grows with each try is another way"
       }
     ]
   }

@@ -5,10 +5,10 @@
   "domain": "logistics",
   "text": "A freight company has five jobs, among them the driver, the office and the workshop. Whoever has a job may do the same with every truck and every load. Rights are given by job, and it takes a minute to give them to somebody new. The company has 120 trucks.",
   "option": "A",
-  "newFact": "It takes over the trucks of a rival. From summer on there are 900, and seven times as many loads. The five jobs stay as they are.",
+  "newFact": "It takes over the trucks of a rival. From summer on there are 900, and seven times as many loads. The rival had 60 roles, one for each job and depot, and its people would like to keep them. The five jobs stay as they are.",
   "key": {
     "answer": "same",
-    "why": "So much more of everything sounds like a new system. But the rule says “every truck”, and it is as short for 900 as for 120. Roles don’t get difficult because there is more to look after. They get difficult through exceptions, when the same job may do something here and not there. Ask again when the first role is called “driver, but only for the north”.",
+    "why": "So much more of everything sounds like a new system. But the rule says “every truck”, and it is as short for 900 as for 120. The 60 roles say in which depot somebody works, and that decides nothing here: a driver may drive every truck, wherever it stands. So the rival’s people get one of the five. Roles don’t get difficult because there is more to look after. They get difficult through exceptions, when the same job may do something here and not there.",
     "runs": ["same", "same", "same"],
     "sources": [
       {
