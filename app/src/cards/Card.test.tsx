@@ -376,6 +376,9 @@ describe('after the answer', () => {
     const folded = screen.getByText('The other questions').closest('details');
     expect(folded?.open).toBe(false);
     expect(folded?.textContent).toContain('Which language');
+    // Read out in one go, the two are apart.
+    const [label] = screen.getAllByText('You picked this').map((one) => one.parentElement);
+    expect(label?.textContent).toMatch(/^(Decides it|Changes [a-z ]+)\. You picked this$/);
   });
 });
 

@@ -12,7 +12,13 @@ function Rows({ rows }: { rows: readonly Row[] }) {
         <div key={`${label} ${text}`}>
           <dt>
             {label}
-            {isYours && <span class="yours">You picked this</span>}
+            {isYours && (
+              <>
+                {/* Or a screen reader joins the two. */}
+                <span class="unseen">. </span>
+                <span class="yours">You picked this</span>
+              </>
+            )}
           </dt>
           <dd>
             {sign && <Sign result={sign} spoken />}
