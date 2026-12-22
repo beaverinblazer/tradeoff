@@ -16,7 +16,7 @@
   "hiddenFlaws": [
     "The accounts: letters are not even, and neither are customers. A quarter of 20,000 lookups begin with “info@”, so machine I gets 5,000 a second and takes 2,000, while Q has nothing to do. Every lookup has the whole email. If that is mixed by a hash, it still leads to one machine, and the load is even.",
     "The plants: it is reading that fills the machine, 9,000 reads against 40 changes. Copies of the database or a cache take that away in weeks, and a page may be a day old. Eight machines cost five months, and each list of plants for shade would have to ask all of them.",
-    "The parcels: they lie evenly, and nobody asks for them that way. A shop’s list is wanted thirty times as often as a single parcel, and each one asks twelve machines and waits for the slowest. Split by shop, a list needs one machine, and the largest shop is small enough for that."
+    "The parcels: they lie evenly, and hardly anybody asks for them that way. A shop’s list is wanted thirty times as often as a single parcel, and each one asks twelve machines and waits for the slowest. Split by shop, a list needs one machine, and the largest shop is small enough for that."
   ],
   "guide": [
     {

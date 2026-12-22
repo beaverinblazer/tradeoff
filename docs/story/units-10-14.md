@@ -248,7 +248,7 @@ In the north the orders alone cause 14,000 writes a second at lunch. The largest
 
 ### 13.3 Which drawer?
 
-The northern orders will be spread over sixteen machines. The pages that read most are the kitchen's screen, the back office and the monthly report. No restaurant has even one order in a thousand.
+The northern orders will be spread over sixteen machines. The pages that read most are the kitchen's screen, the back office and the monthly bill. No restaurant has even one order in a thousand.
 
 - **Ladder:** 20, step 1
 - **Exercise (fork):** What decides on which machine an order lies: its day, its customer, its restaurant, or its own number? *Answer:* its restaurant. *Reason:* all three pages ask about one restaurant, so nearly every question goes to one machine.
@@ -285,7 +285,7 @@ Eighty restaurant groups have joined. One of them asks before it signs: “If yo
 
 ### AI sessions of unit 13
 
-- After 13.4, **challenge drill**, the first of three pitches: “We split all accounts by the first letter of the customer's email.” Decision 20.
+- After 13.4, **challenge drill**, the first of three pitches: “We split all accounts by the first letter of the customer's email.” Decision 20. The other two: a database cut up although only reading fills it (19), and parcels split by their number though every page asks for one shop's list (20).
 - After 13.6, **boss fight**: *Software for everyone*. Hidden flaws: a split into sixteen parts for data that fills a tenth of a machine (19), orders split by day, so that today's machine does all the work (20), and one table for all customers, though a contract forbids it (60).
 
 ## Unit 14: Surviving, and what it costs
