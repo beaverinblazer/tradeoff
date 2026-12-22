@@ -8,8 +8,9 @@ about a company that grows from one server to millions of users, and AI sessions
 design reviews, teach-backs) that run in the chat app you already have: Claude or ChatGPT.
 No account, no API key; your progress stays in your browser.
 
-Planned home: <https://tradeoffapp.pages.dev>. Status: the app shell is built (a name, a placeholder
-Today screen and the back-up page); the content and features follow. The live site is the
+Planned home: <https://tradeoffapp.pages.dev>. Status: the app runs a whole day (reviews, messy
+case, episode, new decisions) and keeps and backs up progress; the content and the other features
+follow. The live site is the
 [device test](docs/proofs/README.md#device-test) at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
@@ -61,7 +62,18 @@ build.
 `app/src/cards/` is one component, `Card`, for all seven kinds of card. What a card asks
 (`question.ts`), how it is graded (`grade.ts`) and what it says after the answer (`feedback.ts`) are
 pure functions. Made-up cards to answer: <http://localhost:5173/preview/cards.html>, or one of them
-with its id, as in `cards.html#fixture-ask`.
+with its id, as in `cards.html#fixture-ask`. Under `Card` is `Asked`, the question with its keys,
+focus and feedback; an episode's exercise and its ladder steps are asked through it too.
+
+`app/src/episode/` is the episode screen. `parts.ts` has its parts, questions and grading as pure
+functions; `place.ts` keeps where the learner is in it, in local storage, apart from the log.
+
+`app/src/day/` is Today (`#/today`) and the running day (`#/day`). `day.ts` says, as a pure function,
+what the day holds, how far it is and what comes next; it is worked out again from the log after each
+answer, so nothing about the day itself is saved. `sessions.ts` is where the AI sessions plug in:
+which one is due, and its screen. With `./tradeoff dev` running,
+<http://localhost:5173/preview/day.html> is the app on the made-up course, with buttons for the next
+day, a month later and a fresh start.
 
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.

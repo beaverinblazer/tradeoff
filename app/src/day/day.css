@@ -1,0 +1,73 @@
+/* Today's list, and the bar over a running day. */
+.day > section h2 {
+  margin: 0 0 var(--space-2);
+  font-size: 1.25rem;
+}
+
+.day > p {
+  margin: 0 0 var(--space-3);
+}
+
+.parts {
+  margin: 0 0 var(--space-4);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 var(--space-3);
+  list-style: none;
+}
+
+/* A long title and its time go under each other on a phone. */
+.parts li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  padding: var(--space-2) 0;
+  overflow-wrap: anywhere;
+}
+
+.parts li + li {
+  border-top: 1px solid var(--line);
+}
+
+.parts .much,
+.parts .done {
+  color: var(--muted);
+}
+
+.day .button.main {
+  min-width: 10rem;
+}
+
+.day .button.main + p {
+  margin-top: var(--space-3);
+}
+
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+  margin-bottom: var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.screen .bar h1 {
+  margin: 0;
+  color: var(--text);
+  font-size: var(--text-small);
+}
+
+.bar p {
+  margin: 0;
+}
+
+.bar progress {
+  flex: 1 0 100%;
+  height: 8px;
+  margin-top: var(--space-1);
+  accent-color: var(--accent);
+}

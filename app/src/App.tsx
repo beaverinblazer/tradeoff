@@ -2,6 +2,8 @@ import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { CourseGate } from './content/CourseGate';
 import type { Content } from './content/content';
+import { DayRun } from './day/DayRun';
+import { Today } from './day/Today';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
 import { type ProgressStore, guardUnsaved } from './progress/store';
@@ -14,19 +16,17 @@ interface ScreenProps {
   content: Promise<Content | undefined>;
 }
 
-const Today = ({ content }: ScreenProps) => (
-  <CourseGate content={content} title="Today">
-    {() => (
-      <>
-        <h1>Today</h1>
-        <p class="empty">Your decisions for today will appear here.</p>
-      </>
-    )}
-  </CourseGate>
-);
-
 const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
-  today: Today,
+  today: ({ store, content }) => (
+    <CourseGate content={content} title="Today">
+      {(course) => <Today content={course} store={store} />}
+    </CourseGate>
+  ),
+  day: ({ store, content }) => (
+    <CourseGate content={content} title="Today">
+      {(course) => <DayRun content={course} store={store} />}
+    </CourseGate>
+  ),
   backup: Backup,
 };
 

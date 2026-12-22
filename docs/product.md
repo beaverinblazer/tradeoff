@@ -172,6 +172,22 @@ Every answer also takes a quick confidence tap, so the app can see whether your 
 - **Slow cards** are messy cases and Defend cards, 3 a day in all. A Defend takes its time from the reviews, so the day stays within its 20 minutes.
 - **The closing unit** opens after every earlier episode and the final test.
 
+**How a day runs** (`app/src/day/`):
+
+- **Today** lists the parts of the day with their times, and one button starts it or goes on. The cards an episode will open are counted before it is done, so the time doesn't jump.
+- **After each answer** the day is worked out again from the log, so leaving, reloading or answering in another tab changes nothing. An answer is saved before Next.
+- **An AI session that is due** stands in the episode's place, and once it is done the day has no episode. A mock review is extra: the episode still comes. When an episode was already done that day, the session waits for the next one.
+- **A day that crosses midnight** ends on Today after the card or episode at hand; the new day starts with the button.
+- **At the end** Today says what was done and in about how long, and nothing about days that were missed.
+
+**How an episode runs** (`app/src/episode/`):
+
+- **One part at a time:** the story with its diagram and exercise, each ladder step, the notes. Each step says “The review asks: and what if…?” and shows the steps before it with their best options.
+- **No confidence tap,** and the answers don't go into the log: an exercise and a ladder step teach, and only cards move the schedule. The log gets the finished episode, once.
+- **Partial credit** is as on a card. Where experts split on a ladder step, any other option is partly right. An estimate is right within its range, or wrong, with “too high” or “too low”.
+- **On the diagram** a tap chooses the answer about that part. Where two answers are about the same part, the tap chooses neither and leads to them in the list.
+- **Coming back** goes on at the same part with the answers so far, in the same browser; an export doesn't have them. If the episode has changed since, it starts anew.
+
 What is saved is a log of what the learner did, with the learner's own calendar day; when each topic is due is worked out from it. An entry dated more than a day ahead comes from a wrong clock, and is left out until that day.
 
 **How progress is kept** (`app/src/progress/`):

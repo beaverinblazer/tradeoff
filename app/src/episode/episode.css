@@ -1,0 +1,19 @@
+/* What an episode adds to the look of a card. */
+
+/* A writer's line breaks stay. */
+.card .text {
+  white-space: pre-line;
+}
+
+.card .note {
+  display: grid;
+  gap: var(--space-1);
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+}
+
+/* The question under the story starts a part of its own. */
+.card h3.asked {
+  border-top: 1px solid var(--line);
+  padding-top: var(--space-3);
+}
