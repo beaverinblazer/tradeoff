@@ -111,6 +111,10 @@
     {
       "decision": 91,
       "why": "How a list is paged is part of the interface, so changing it later is a change like any other, and seldom a harmless one."
+    },
+    {
+      "decision": 36,
+      "why": "A release that goes out slowly still breaks a caller who relied on the old form. It only takes longer until everybody is hit."
     }
   ],
   "keepInMind": [

@@ -1,0 +1,40 @@
+{
+  "id": "live-charged-twice",
+  "card": "fork",
+  "decision": 36,
+  "domain": "payments",
+  "text": "Shoppers pay in thousands of online shops through one firm, about 500,000 payments an hour. In March a new version charged one shopper in 2,000 twice. No machine reported an error. The first shop called after an hour. A new version reaches all 40 machines within 20 minutes, and the way back takes as long. Forty more machines beside them would make the way back a matter of seconds, for €1,500 a release. The next version is ready, and it changes the same part.",
+  "reasons": [
+    {
+      "id": "late",
+      "text": "Such a fault shows late, so as few shoppers as possible may meet it until then"
+    },
+    {
+      "id": "back",
+      "text": "The way back must take seconds and not 20 minutes"
+    },
+    {
+      "id": "machines",
+      "text": "€1,500 for a release is too much for this firm"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "In the hour before the first call, more than 200 shoppers were charged twice. A quicker way back saves the 20 minutes after the call, not the hour before it. If one payment in twenty goes to the new version, about 12 shoppers are hit in that hour. And 25,000 payments beside 475,000 are enough to see it, if you count the payments that come in twice.",
+    "cost": "Releases take hours in place of minutes, and somebody has to decide what is compared.",
+    "whatFlips": "Faults that show as errors within a minute. Then one machine after another would stop in time.",
+    "reason": "late",
+    "decidedBy": ["No machine reported an error", "The first shop called after an hour"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-canarying",
+        "for": "A small share limits the harm, but it must bring enough traffic to compare with the rest"
+      },
+      {
+        "source": "aws-safe-deployments",
+        "for": "Wait after the first small step, because some faults need time to show"
+      }
+    ]
+  }
+}

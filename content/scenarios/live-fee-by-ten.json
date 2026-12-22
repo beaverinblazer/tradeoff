@@ -1,0 +1,36 @@
+{
+  "id": "live-fee-by-ten",
+  "card": "fork",
+  "decision": 36,
+  "domain": "events",
+  "text": "Overnight a stadium has closed two rows of seats. A new version of the ticket shop knows that, and it goes live at eight. At ten the stadium’s tickets go on sale, and they are gone in 15 minutes. In December a new version failed in the first minute of such a sale. Each of the 24 machines needs 12 minutes to load the seat plans before it can sell. Another 24 machines for today cost €600. Faults here are seen at once, because every tenth buyer writes to the seller.",
+  "reasons": [
+    {
+      "id": "reload",
+      "text": "The old version can’t be loaded again within the 15 minutes"
+    },
+    {
+      "id": "seen",
+      "text": "Faults are seen at once here"
+    },
+    {
+      "id": "rows",
+      "text": "The old version would sell seats in the two closed rows"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "A fault at ten is seen at ten, and then only the way back counts. To load the old version again takes 12 minutes, even if all machines do it at once, and by then the sale is nearly over. If the 24 old machines are still there with their seat plans loaded, the way back is a switch. Then a few buyers from the closed rows must be moved to other seats, and that is better than selling nothing.",
+    "cost": "€600 for one day. And if the new version is wrong, all buyers have met it before the switch goes back.",
+    "whatFlips": "Machines that can sell ten seconds after they start. Then the old version could come back in time without a second set.",
+    "reason": "reload",
+    "decidedBy": ["gone in 15 minutes", "needs 12 minutes to load the seat plans"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-canarying",
+        "for": "With two full copies, going back only means changing the switch, and it costs twice the machines"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "live-five-a-day",
+  "card": "fork",
+  "decision": 36,
+  "domain": "community",
+  "text": "A chat app for clubs runs on 12 machines, and people write at all hours. New versions come five times a day. In the last year 30 of them were faulty. Each time it showed in the first minute, because messages failed on the machine that had it. The old version reads everything the new one writes. With four million messages a day, also a small part of them would be enough to compare. A second set of machines would cost €2,000 a month, about what the app earns.",
+  "reasons": [
+    {
+      "id": "first-minute",
+      "text": "Faults show within a minute on the first machine that has them"
+    },
+    {
+      "id": "many",
+      "text": "Four million messages a day are enough to compare two groups"
+    },
+    {
+      "id": "earns",
+      "text": "The app earns too little for anything else"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The first machine shows the fault within a minute, while the other 11 go on as before. That is already a small group that warns the others, and it costs nothing. Watching a share for hours finds faults that show late, and there have been none. With five versions a day the next one would be ready before the last one is through.",
+    "cost": "For a minute, one member in twelve meets the fault. And both versions run at once, several times a day.",
+    "whatFlips": "A fault that shows only in the evening. Then a small share and some hours of patience would be worth it.",
+    "reason": "first-minute",
+    "decidedBy": ["showed in the first minute", "New versions come five times a day"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "kubernetes-deployments",
+        "for": "A part of the machines at a time gets the new version, while the rest go on working"
+      },
+      {
+        "source": "sre-canarying",
+        "for": "A small share limits the harm, but it must bring enough traffic to compare with the rest"
+      }
+    ]
+  }
+}

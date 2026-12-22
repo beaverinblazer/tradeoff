@@ -1,0 +1,39 @@
+{
+  "id": "live-drops-and-millilitres",
+  "card": "fork",
+  "decision": 36,
+  "domain": "clinics",
+  "text": "In a hospital, a program tells nurses how fast a drip has to run. It shows a bare number. The new version means it in millilitres an hour, the old one in drops a minute. Each question goes to any of four machines, and two nurses at one bed often ask one after the other. The licence covers four machines; four more cost €11,000. Between four and five on Sunday morning there are about three questions, and every ward has a printed table. Last year’s version came in without the program ever being away.",
+  "reasons": [
+    {
+      "id": "mixed",
+      "text": "For a while the same question would get two different kinds of answer"
+    },
+    {
+      "id": "table",
+      "text": "The wards have a printed table for the time without the program"
+    },
+    {
+      "id": "few",
+      "text": "With three questions an hour there is nothing to compare"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "A number that is read in the wrong unit can harm a patient, and with old and new side by side the same bed would get both. So the old version stops before the new one starts. Ten minutes on Sunday morning meet about one question, and the table answers that. A second set of machines would avoid the mix as well, but at €11,000 for a break that hardly anybody notices.",
+    "cost": "About ten minutes without the program, and if the new one is wrong, ten minutes more.",
+    "whatFlips": "A new version that shows both numbers at first, each with its unit. Then the two could run side by side, and nobody would need the table.",
+    "reason": "mixed",
+    "decidedBy": [
+      "two nurses at one bed often ask one after the other",
+      "the old one in drops a minute"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "kubernetes-deployments",
+        "for": "Stop all of the old version first, and the two never run at the same time"
+      }
+    ]
+  }
+}

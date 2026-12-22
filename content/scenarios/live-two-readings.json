@@ -1,0 +1,20 @@
+{
+  "id": "live-two-readings",
+  "card": "shift",
+  "decision": 36,
+  "domain": "energy",
+  "text": "People read their meter on a web page that runs on eight machines. New versions reach one machine after another, in about an hour. In April the new version wrote readings with a decimal, and the machines that still had the old one couldn’t read them. For an hour, thousands of people saw an empty page.",
+  "option": "B",
+  "newFact": "Each such change now comes as two versions, a week apart. The first can read both forms, and only the second writes the new one.",
+  "key": {
+    "answer": "more",
+    "why": "The one thing that spoke against it was the hour in which two versions meet the same data. Now any two versions that follow each other can live with it. One limit stays: nobody can go back past both of them at once.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-rollback-safety",
+        "for": "First a version that reads both forms, then one that writes the new form"
+      }
+    ]
+  }
+}

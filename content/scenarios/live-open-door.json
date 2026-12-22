@@ -1,0 +1,20 @@
+{
+  "id": "live-open-door",
+  "card": "shift",
+  "decision": 36,
+  "domain": "platform",
+  "text": "A firm runs other people’s web shops. Every new version first goes to the shops of one customer in a hundred for a day. Then somebody compares their sales and errors with the rest, and only then do all of them get it. Twice this year the day has saved the other shops from a fault.",
+  "option": "C",
+  "newFact": "This version closes a hole. Since this morning strangers have been using it to read order lists, about 40 shops an hour.",
+  "key": {
+    "answer": "less",
+    "why": "A day of waiting now has a price of its own: about a thousand more shops read by strangers. So the wait must shrink to minutes. A small share first is still worth it, because a faulty repair in every shop would be a second disaster. The way stays, and most of its patience goes.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-safe-deployments",
+        "for": "An urgent repair may take the same way with shorter waits"
+      }
+    ]
+  }
+}

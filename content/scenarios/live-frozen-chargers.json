@@ -1,0 +1,30 @@
+{
+  "id": "live-frozen-chargers",
+  "card": "messy",
+  "decision": 36,
+  "domain": "energy",
+  "text": "A firm has 20,000 chargers for cars at the roadside, from four makers. A hole in their software must be closed within ten days. A charger that doesn’t start after an update needs a van, and that is €140. Last winter one update looked fine all day. After the first night below zero, the chargers of one maker stayed dark. Each charger has room for one version only. Updating all of them would take two hours, and drivers use them day and night.",
+  "constraints": [
+    "must be closed within ten days",
+    "needs a van, and that is €140",
+    "After the first night below zero",
+    "from four makers"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "If all 20,000 get it at once and a quarter stay dark, that is 5,000 vans and €700,000. With 50 from each maker first, it is 50 vans. The ten days leave time for that: two or three nights to watch, then more of them each day. They must come from all four makers, and from places where it freezes, or the first group says nothing about the rest.",
+    "cost": "The hole stays open some days longer on most chargers.",
+    "whatFlips": "A hole that is being used today. Then there would be hours in place of nights, and the risk of the vans would have to be taken.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-safe-deployments",
+        "for": "Begin with few, wait long enough for faults to show, then go on in larger and larger waves"
+      },
+      {
+        "source": "sre-canarying",
+        "for": "A small share limits the harm, but it must bring enough traffic to compare with the rest"
+      }
+    ]
+  }
+}

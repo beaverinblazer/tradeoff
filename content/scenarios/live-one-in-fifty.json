@@ -1,0 +1,59 @@
+{
+  "id": "live-one-in-fifty",
+  "card": "ask",
+  "decision": 36,
+  "domain": "platform",
+  "text": "A firm sends parcels’ news by text message for other shops. It wants every new version to go to one shop in fifty first, and to the rest after half a day. The old and the new version have often run side by side without trouble. A new version comes about once a week. You may ask two questions before you say if that is a good way.",
+  "questions": [
+    {
+      "id": "how-many",
+      "text": "How many messages does one shop in fifty send in half a day?",
+      "worth": 3,
+      "why": "With twenty messages, a fault in one of a hundred would most likely not show at all. With 20,000 it would."
+    },
+    {
+      "id": "how-seen",
+      "text": "What would we see if something were wrong, and how long after?",
+      "worth": 3,
+      "why": "If a wrong text is noticed only when customers complain two days later, half a day finds nothing."
+    },
+    {
+      "id": "who-chooses",
+      "text": "Which shops are in the group?",
+      "worth": 2,
+      "why": "If all of them are small, or friends of the firm, they don’t say much about the rest. But that is easy to put right."
+    },
+    {
+      "id": "language",
+      "text": "Which languages are the messages in?",
+      "worth": 1,
+      "why": "One more thing to spread over the group, and no more than that."
+    },
+    {
+      "id": "tool",
+      "text": "Which tool do we use to divide the shops?",
+      "worth": 0,
+      "why": "Any of them can do it. First it must be clear that dividing helps."
+    },
+    {
+      "id": "size",
+      "text": "How many lines does a new version change, usually?",
+      "worth": 1,
+      "why": "Small versions make a fault easier to find. But one line can break as much as a thousand."
+    }
+  ],
+  "key": {
+    "why": "A small share helps only if a fault would show in it, and in time. That needs enough messages, and something to see. The rest can be arranged later.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-canarying",
+        "for": "A small share limits the harm, but it must bring enough traffic to compare with the rest"
+      },
+      {
+        "source": "aws-safe-deployments",
+        "for": "Wait until there is enough data before you go on"
+      }
+    ]
+  }
+}

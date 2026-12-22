@@ -1,0 +1,37 @@
+{
+  "id": "live-wrong-address",
+  "card": "price",
+  "decision": 36,
+  "domain": "clinics",
+  "text": "A chain of clinics sends every new version to one patient in twenty first, watches for a day, then goes on to a quarter and then to all. On Monday a wrong street stood in the invitations for blood tests. By 9:20 the correction was ready. On Tuesday afternoon a clerk in the old street was still sending people round the corner.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "speed",
+      "text": "A good version takes just as long to reach everyone as a bad one"
+    },
+    {
+      "id": "money",
+      "text": "A second set of machines that has to be paid for"
+    },
+    {
+      "id": "back",
+      "text": "A quick way back if the new version is wrong"
+    },
+    {
+      "id": "users",
+      "text": "The certainty that every patient has the same version at any time"
+    }
+  ],
+  "key": {
+    "answer": "speed",
+    "why": "The way is slow on purpose, so that a fault has time to show. It is as slow for a correction that everybody is waiting for. Many teams keep a second, shorter way for such cases, with rules for who may use it. Patients with different versions are also part of it, but that didn’t send anybody to the wrong street on Tuesday.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-safe-deployments",
+        "for": "Releases take days to reach everybody, and urgent ones wait for less time"
+      }
+    ]
+  }
+}

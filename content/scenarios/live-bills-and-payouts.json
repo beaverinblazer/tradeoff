@@ -1,0 +1,48 @@
+{
+  "id": "live-bills-and-payouts",
+  "card": "compare",
+  "decision": 36,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "Once a year, in one night in January, a program works out the electricity bills of 300,000 homes and has them printed and posted. A new version of it is ready. The old one stays on a second set of machines, so it is possible to change back within seconds. Homes with a wrong bill call after about a week."
+    },
+    {
+      "domain": "payments",
+      "text": "Every evening at six, a program sends 9,000 shops their money for the day through their banks. A new version of it goes live at noon, and the old one can be back in a minute. If a shop gets too much, the bank can’t bring it back. The shop has to be asked."
+    }
+  ],
+  "choices": [
+    {
+      "id": "done",
+      "text": "Changing back stops the program, but not what it has already sent out"
+    },
+    {
+      "id": "once",
+      "text": "The program runs so seldom that nobody knows it well"
+    },
+    {
+      "id": "many",
+      "text": "So many people are concerned that every call would cost a fortune"
+    },
+    {
+      "id": "late",
+      "text": "Nobody notices a mistake for days"
+    }
+  ],
+  "key": {
+    "answer": "done",
+    "why": "A quick way back helps where the next request is served by the old version. These programs do their whole work in one go, and then it is in letter boxes and bank accounts. What helps here comes before: work out the bills with both versions and compare, or send a few first. That January comes once a year, and that a wrong bill shows late, is true only of the bills.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-canarying",
+        "for": "What going back with two full copies means: requests go to the old version again"
+      },
+      {
+        "source": "aws-rollback-safety",
+        "for": "Going back changes the program, not what the new version has left behind"
+      }
+    ]
+  }
+}

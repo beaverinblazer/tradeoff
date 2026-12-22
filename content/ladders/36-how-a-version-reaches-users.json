@@ -1,0 +1,54 @@
+{
+  "decision": 36,
+  "setting": "A new version of the order system goes live. Then the company grows.",
+  "steps": [
+    {
+      "change": "At first only our own office uses it, from eight to six. A short break in the evening is fine.",
+      "best": "A",
+      "why": "Stop the old version, start the new one, look if it works. Nobody is there who could notice the break, and there is never a moment with two versions. Everything else would only make it more work.",
+      "youPay": "The break, and a fault meets the whole office in the morning."
+    },
+    {
+      "change": "Customers now order at every hour of the day. Old and new can run side by side, and faults have shown within minutes so far.",
+      "best": "B",
+      "why": "A break would cost orders, so one machine at a time gets the new version while the others go on working. If the first ones report errors, you stop before most customers have met them.",
+      "youPay": "For a while two versions run at once, and going back takes as long as going forward."
+    },
+    {
+      "change": "There are millions of orders a day. The last fault hit one order in a thousand, and it showed only in the evening.",
+      "best": "C",
+      "why": "By evening, one machine after another would have brought the fault to everybody. With one order in a hundred on the new version, the same fault hurts a hundredth of the people. And there are enough orders to compare the two groups.",
+      "youPay": "Slower releases, and numbers that are good enough to compare."
+    },
+    {
+      "change": "This version is for a new country with a hundred orders a day. If something is wrong, the country wants to be back within a minute.",
+      "best": "D",
+      "why": "One order in a hundred would be a single order a day, and a single order tells you nothing. So we give up comparing and make the way back short: the old system stays ready beside the new one, and a switch chooses between them.",
+      "youPay": "Two of everything for a while."
+    },
+    {
+      "change": "A version changes a table, and from then on the old version can’t work with it. We looked for smaller steps that both can live with, and there are none. A short break at night is fine.",
+      "best": "A",
+      "why": "Side by side, one of the two versions would always fail, on any of the other ways. So for a few minutes neither of them runs. But look hard for the smaller steps first: with them, every other way stays open.",
+      "youPay": "A closed shop for some minutes at night, and no quick way back."
+    }
+  ],
+  "sources": [
+    {
+      "source": "kubernetes-deployments",
+      "for": "Stopping everything first, or replacing a part at a time"
+    },
+    {
+      "source": "sre-canarying",
+      "for": "Why a small share needs enough traffic, and what two full copies cost and give"
+    },
+    {
+      "source": "aws-safe-deployments",
+      "for": "Releases in waves, with time to watch"
+    },
+    {
+      "source": "aws-rollback-safety",
+      "for": "When going back is no longer possible"
+    }
+  ]
+}

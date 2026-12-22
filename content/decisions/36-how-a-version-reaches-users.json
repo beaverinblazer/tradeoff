@@ -1,0 +1,166 @@
+{
+  "number": 36,
+  "unit": 8,
+  "area": "running-it",
+  "question": "How does a new version reach users?",
+  "options": [
+    {
+      "id": "A",
+      "name": "All at once, with a short break",
+      "winsWhen": "A short break is fine, or the old and the new version must not run at the same time.",
+      "costs": "The break, and a fault reaches everyone at the same moment.",
+      "givenAwayBy": [
+        "all at once",
+        "big bang",
+        "maintenance window",
+        "recreate",
+        "stop everything",
+        "short break"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "One machine after another",
+      "winsWhen": "Users are there at all hours, old and new can run side by side, and faults show quickly.",
+      "costs": "For a while both versions run. Going back takes as long as going forward.",
+      "givenAwayBy": [
+        "rolling",
+        "rolling update",
+        "machine by machine",
+        "one machine after another",
+        "one after another"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A small share of users first",
+      "winsWhen": "There is a lot of traffic, and a fault that shows late would hurt very many.",
+      "costs": "Slower releases, and numbers good enough to compare the share with the rest.",
+      "givenAwayBy": [
+        "small share",
+        "canary",
+        "gradual rollout",
+        "staged rollout",
+        "a few users first",
+        "first a few users"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Two full copies and a switch",
+      "winsWhen": "You must be able to go back within a minute, and both copies can work with the same data.",
+      "costs": "Two of everything for a while. And at the switch, a fault still reaches everyone.",
+      "givenAwayBy": [
+        "two full copies",
+        "blue-green",
+        "blue/green",
+        "second full system",
+        "second copy",
+        "switch back"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who meets a fault first",
+      "values": {
+        "A": "Everyone",
+        "B": "More people with every machine",
+        "C": "The small share",
+        "D": "Everyone, from the switch on"
+      }
+    },
+    {
+      "name": "Time to go back",
+      "values": {
+        "A": "Another break",
+        "B": "As long as it took to go forward",
+        "C": "Quick, as long as only the share has it",
+        "D": "Seconds"
+      }
+    },
+    {
+      "name": "Two versions at once",
+      "values": {
+        "A": "No",
+        "B": "For minutes or hours",
+        "C": "For hours or days",
+        "D": "No, but both use the same data"
+      }
+    },
+    {
+      "name": "Extra machines",
+      "values": {
+        "A": "None",
+        "B": "None or a few",
+        "C": "A few",
+        "D": "Twice as many, for a while"
+      }
+    },
+    {
+      "name": "What it asks of you",
+      "values": {
+        "A": "An hour when nobody minds",
+        "B": "Versions that get along",
+        "C": "Enough traffic, and somebody or something that compares",
+        "D": "A switch, and data that both can read"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How soon a fault shows, and in what: errors within a minute, or complaints a week later.",
+    "How many people meet the new version in that time.",
+    "If old and new can work side by side, on the same data.",
+    "How quickly you must be able to go back."
+  ],
+  "whatFlips": [
+    "If there are too few users to compare, a small share tells you nothing. Then a quick way back is worth more.",
+    "If the new version writes something that the old one can’t read, every quick way back is closed.",
+    "If a fault shows at once, watching a small share for a day only makes the release slower."
+  ],
+  "confusedWith": [
+    {
+      "decision": 4,
+      "why": "That asks if other people’s programs survive the change. A careful release breaks them too, only more slowly."
+    }
+  ],
+  "keepInMind": [
+    "A changed setting can break as much as new code. Send it the same way.",
+    "Before a release that both versions can’t live with, look for smaller steps that they can.",
+    "Going back undoes the program, not what it has done: letters are sent, money is paid."
+  ],
+  "lens": {
+    "questions": [
+      "If this is wrong for one user in a thousand, how and when do we find out?",
+      "How do we go back, how long does it take, and when did we last do it?",
+      "Can the old version read what the new one has written?",
+      "Do settings go the same way as code?"
+    ],
+    "warningSigns": [
+      "“It’s only a small change.”",
+      "A small share first, and nobody who looks at the numbers.",
+      "“We can always go back”, after the database has changed.",
+      "A settings file that reaches every machine within seconds."
+    ],
+    "strongAnswer": "“A fault here would show in the number of paid orders, after about an hour. So one order in twenty goes to the new version for two hours. If it pays less often than the rest, we stop. The old version can read everything the new one writes, so going back takes a minute.”"
+  },
+  "sources": [
+    {
+      "source": "sre-canarying",
+      "for": "A small share limits the harm and needs enough traffic to compare; with two copies, going back is only a switch, and costs twice the machines"
+    },
+    {
+      "source": "aws-safe-deployments",
+      "for": "Releases go in waves with time to watch between them, and changes of settings take the same way as code"
+    },
+    {
+      "source": "aws-rollback-safety",
+      "for": "Why a version may be impossible to take back, and how to split it in two"
+    },
+    {
+      "source": "kubernetes-deployments",
+      "for": "Stop all and start new, or replace a part at a time"
+    }
+  ],
+  "ddia": [2]
+}
