@@ -7,7 +7,7 @@ import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
 import { localDay } from '../schedule/days.ts';
 import { changeMemo } from '../sessions/memo.ts';
-import { MockOffer } from '../sessions/MockOffer.tsx';
+import { MockOffer, MonthlyOffer } from '../sessions/Offers.tsx';
 import { type Day, type DayPart, aboutMinutes, titleOf, totals } from './day.ts';
 import { useDayNow, useToday } from './useDay.ts';
 import { Welcome } from './Welcome.tsx';
@@ -56,6 +56,7 @@ export function Today({ content, store }: DayProps) {
         !(day.waitsForTest && day.parts.length === 0) && <Over day={day} onTop={onTop} />
       )}
       {day.mockReview && <MockOffer key={day.day} {...day.mockReview} />}
+      {day.monthly && <MonthlyOffer key={day.day} {...day.monthly} />}
       {content.sessions.length > 0 && (
         <p>
           <a class="button" href="#/sessions">
@@ -146,7 +147,7 @@ function Over({ day, onTop }: OverProps) {
       )}
       <p>
         {day.isCourseDone
-          ? 'You have done every episode. Reviews come back when it is their time.'
+          ? 'You have done every episode. Reviews come back when it is their time, and once a month there is an AI session if you like.'
           : 'What comes next is here when you are.'}
       </p>
       <OnTop day={day} onTop={onTop} />

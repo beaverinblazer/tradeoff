@@ -206,6 +206,11 @@
   margin: 0;
 }
 
+/* The score of the time before, under the new one. */
+.given-scores .earlier {
+  color: var(--muted);
+}
+
 .given-scores strong {
   flex: none;
 }

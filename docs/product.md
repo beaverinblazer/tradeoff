@@ -89,7 +89,7 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 
 **With time left** the learner may go on once the day is done: one more episode, as often as they like. It is an offer, and the day counts as done without it.
 
-**After the course** Today shows about 5 minutes of reviews, plus one AI session a month.
+**After the course** Today shows about 5 minutes of reviews, and offers one AI session a month beside them (see The session of the month). It is after the course once every episode online is done; when new episodes come, Today goes back to them.
 
 ## Content: the story, the units, the decisions
 
@@ -243,10 +243,18 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 
 - **It takes the next episode's place.** Each session names the episode it follows, and is due the day after it. The day a session is done has no episode. There is one session a day, unless the learner goes on after the day is done, and the final test waits for the last one.
 - **It can be put off.** “Not now” lets the next episode come at once. The session stays in the list of AI sessions and comes up again after a week. What was put off is kept in this browser, apart from the log.
-- **A mock review takes no place.** It is offered from the day after its episode, on a day without another AI session, for as long as the learner doesn't answer; “Not now” is quiet for a week. Only the one they came to last is offered, and the ones before it stay in the list. Nothing waits for it: not the next episode, not the final test, not the closing unit.
+- **A mock review takes no place.** It is offered from the day after its episode, on a day without another AI session, for as long as the learner doesn't answer; “Not now” is quiet for a week. A month after the last episode the session of the month takes over, and it stays in the list. Only the one they came to last is offered, and the ones before it stay in the list. Nothing waits for it: not the next episode, not the final test, not the closing unit.
 - **The mock review of week 0** is offered from the day after the first episode, for a week from that episode, like the first test, and only until another AI session is done. An episode or a few teach little of what it scores; after a week the course has taught estimating, comparing options and questioning a design, and an AI session has practised just that with a grade. It is offered once: “Not now” lasts longer than its week. It stays in the list, as practice.
 - **It can be done again** from the list, as often as the learner wants.
 - **It can come late**, when its unit was written after the learner was there. Then it takes an episode's place only after a week without any session, so that several don't pile up; all of them are in the list. It also waits for any decision it is about that is still ahead.
+
+**The session of the month**, after the course (`monthlySession` in the same file):
+
+- **When.** 30 days after the last AI session of any kind, or after the last episode if that was later. It is an offer beside the day, like a mock review, and stays until it is done or put off. “Not now” is quiet for a week, and then the offer comes again, not always with the same session.
+- **Which one.** Two groups are looked at: the third of the sessions done longest ago, and the third with the lowest scores the last time. From these it is the one whose decisions stand in the lowest review boxes, on average. One never done counts as done longest ago. The one done last does not come twice running, and a mock review does not come again, because its problem is new only once.
+- **It stays the same one** while the offer stands: it is chosen by the answers from before that day, so a review answered while the chat is open changes nothing.
+- **The earlier scores** are not on Today or on the session's screen until the new ones are in; then they stand beside them, line by line. If the session has changed since, or the app's part of its prompt, only the sums stand side by side, and it says why.
+- **Nothing else comes more often.** The last episode's own session still comes the day after it. A session put off, or one that joined the course late, no longer comes by the week: it is in the list, and can be the session of a month.
 
 **From a card:**
 

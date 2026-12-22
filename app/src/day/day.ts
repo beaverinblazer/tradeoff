@@ -5,18 +5,20 @@ import { found } from '../cards/library.ts';
 import type { Content } from '../content/content.ts';
 import { episodeName } from '../episode/parts.ts';
 import { episodesDone } from '../schedule/boxes.ts';
-import { type LocalDay, localDay } from '../schedule/days.ts';
+import { type LocalDay, addDays, localDay } from '../schedule/days.ts';
 import type { Deck } from '../schedule/deck.ts';
 import {
   type Answer,
   type History,
+  type SessionDone,
+  believable,
   isTest,
   recordEpisode,
   sessionsOnce,
 } from '../schedule/history.ts';
 import { type Asked, type Plan, type PlannedCard, planDay } from '../schedule/plan.ts';
-import { EPISODE_SECONDS, FIRST_DAY, SECONDS } from '../schedule/rules.ts';
-import type { PutOff } from '../schedule/sessions.ts';
+import { EPISODE_SECONDS, FIRST_DAY, PUT_OFF_DAYS, SECONDS } from '../schedule/rules.ts';
+import { type PutOff, isMockReviewOver } from '../schedule/sessions.ts';
 
 /** One thing to do. */
 export type Step =
@@ -47,7 +49,23 @@ export interface Day {
   parts: readonly DayPart[];
   next: Step | undefined;
   /** A mock review on offer, beside the day: in none of its parts or times. */
-  mockReview: { session: Session; seconds: number } | undefined;
+  mockReview:
+    | {
+        session: Session;
+        seconds: number;
+        /** Put off today, it is offered again in a week. */
+        comesBack: boolean;
+      }
+    | undefined;
+  /** After the course, the session of the month, beside the day too. */
+  monthly:
+    | {
+        session: Session;
+        seconds: number;
+        /** The last time it was done, if it was. */
+        last: SessionDone | undefined;
+      }
+    | undefined;
   /** How many Defends may still follow an answer today. */
   defends: number;
   /** The next episode is behind the final test. */
@@ -124,6 +142,7 @@ export function dayOf(
     content.sessions.find((one) => one.number === number);
   const session = sessionOf(plan.session);
   const mockReview = sessionOf(plan.mockReview);
+  const monthly = sessionOf(plan.monthly);
   const episode = plan.episode === undefined ? undefined : episodeOf(plan.episode);
   // What the episode will open is part of the day before it is open.
   const openedBy = ({ id }: Episode) =>
@@ -205,7 +224,18 @@ export function dayOf(
       (session && { part: 'session', session }) ??
       (episode && { part: 'episode', episode }) ??
       step('new', plan.fresh[0]),
-    mockReview: mockReview && { session: mockReview, seconds: secondsOfSession(mockReview) },
+    mockReview: mockReview && {
+      session: mockReview,
+      seconds: secondsOfSession(mockReview),
+      comesBack: !isMockReviewOver(deck, history, addDays(day, PUT_OFF_DAYS)),
+    },
+    monthly: monthly && {
+      session: monthly,
+      seconds: secondsOfSession(monthly),
+      last: sessionsOnce(believable(history, day).sessions).findLast(
+        (one) => one.session === monthly.number,
+      ),
+    },
     defends: plan.defends,
     waitsForTest: plan.finalTest.length > 0,
     isCourseBegun: done.size > 0,

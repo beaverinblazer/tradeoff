@@ -14,7 +14,7 @@ import {
   sessionsOnce,
 } from './history.ts';
 import { type Use, lastMet, pickCard } from './pick.ts';
-import { type PutOff, mockReviewOf, nextSession } from './sessions.ts';
+import { type PutOff, mockReviewOf, monthlySession, nextSession } from './sessions.ts';
 import {
   AFTER_COURSE_SECONDS,
   AGAIN_GAP,
@@ -50,6 +50,8 @@ export interface Plan {
   episode: string | undefined;
   /** The number of the mock review on offer beside the day: nothing else here counts it or waits for it. */
   mockReview: number | undefined;
+  /** The number of the session of the month, after the course: on offer beside the day in the same way. */
+  monthly: number | undefined;
   /** Scenarios of the final test still to answer: it comes between the capstone and the closing unit. */
   finalTest: readonly string[];
   /** The first scenarios of what the episodes opened. */
@@ -307,6 +309,7 @@ export function planDay(
   const session = hadEpisode || hadSession ? undefined : waiting;
   // One AI session a day is enough.
   const mockReview = session || hadSession ? undefined : mockReviewOf(deck, history, today, putOff);
+  const monthly = monthlySession(deck, history, today, putOff);
   const isTaken = hadEpisode || hadSession || session !== undefined;
   const following = untested.length > 0 ? undefined : next?.id;
   const isAsked = !waiting && asked?.day === today && asked.episode === following;
@@ -319,6 +322,7 @@ export function planDay(
     messy,
     session: session?.number,
     mockReview: mockReview?.number,
+    monthly: monthly?.number,
     episode,
     finalTest,
     fresh,

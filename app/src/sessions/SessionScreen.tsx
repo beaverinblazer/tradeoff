@@ -14,16 +14,17 @@ import {
   recordSession,
   sessionsOnce,
 } from '../schedule/history.ts';
-import { lastMockReview, waitingSessions } from '../schedule/sessions.ts';
+import { waitingSessions } from '../schedule/sessions.ts';
 import type { CodeResult, Expected } from './code.ts';
 import { type SessionCourse, decisionsOf } from './course.ts';
 import { HandOff } from './HandOff.tsx';
 import { CONFIDENTIAL, SESSION_KINDS, minutesOf } from './kinds.ts';
-import { putOffToday, useChat } from './memo.ts';
+import { putOffToday, readMemo, useChat } from './memo.ts';
+import { type Place, placeOf, putOffWords } from './place.ts';
 import { promptVersion, sessionPrompt } from './prompt.ts';
 import { ResultForm } from './ResultForm.tsx';
-import { Scores } from './Scores.tsx';
-import { whenPutOff } from './words.ts';
+import { type Earlier, Scores, earlierOf } from './Scores.tsx';
+import { doneBefore } from './words.ts';
 import './sessions.css';
 
 interface SessionScreenProps {
@@ -62,15 +63,16 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
     );
   }
   // As the plan sees it: a session dated far ahead is still to do, or the day would lead here for ever.
-  const history = believable(saved, localDay(new Date()));
+  const today = localDay(new Date());
+  const history = believable(saved, today);
   const done = sessionsOnce(history.sessions).filter((one) => one.session === number);
   const isWaiting = waitingSessions(deck, history).some((one) => one.number === number);
   if (done.length === 0 && !isWaiting) {
     const after = course.episodes.find(({ id }) => id === session.after);
     return <Elsewhere says={`This session comes after the episode “${after?.title ?? ''}”.`} />;
   }
-  const isLastMock = lastMockReview(deck, history)?.number === number;
-  return <OneSession key={number} {...{ session, course, store, done, isLastMock }} />;
+  const place = placeOf(number, deck, history, today, readMemo().putOff);
+  return <OneSession key={number} {...{ session, course, store, done, place }} />;
 }
 
 interface OneSessionProps {
@@ -79,13 +81,13 @@ interface OneSessionProps {
   store: ProgressStore;
   /** Each time it was done, in order. */
   done: readonly SessionDone[];
-  /** The last mock review the learner has come to, which Today offers. */
-  isLastMock: boolean;
+  place: Place;
 }
 
-function OneSession({ session, course, store, done, isLastMock }: OneSessionProps) {
+function OneSession({ session, course, store, done, place }: OneSessionProps) {
   const last = done.at(-1);
-  const [isAgain, setAgain] = useState(false);
+  // The session of the month starts afresh: how it went the last time is shown only afterwards.
+  const [isAgain, setAgain] = useState(place.isMonthly);
   const [chat, setChat] = useChat();
   const decisions = decisionsOf(session, course);
   const { name, what, needs, task } = SESSION_KINDS[session.kind];
@@ -131,7 +133,7 @@ function OneSession({ session, course, store, done, isLastMock }: OneSessionProp
         <h1 ref={heading} tabIndex={-1}>
           {session.title}: done
         </h1>
-        <Result session={session} course={course} last={last} />
+        <Result session={session} course={course} last={last} earlier={earlierOf(done)} />
         <p class="actions">
           <a class="button main" href={backFrom(session)}>
             {session.kind === 'mock-review' ? 'Back to today' : 'Go on with today'}
@@ -157,6 +159,7 @@ function OneSession({ session, course, store, done, isLastMock }: OneSessionProp
         {session.title}
       </h1>
       <p>{what}</p>
+      {last && place.isMonthly && <p>{doneBefore(last)}</p>}
       {task !== undefined && (
         <section>
           <h2>{task}</h2>
@@ -195,7 +198,7 @@ function OneSession({ session, course, store, done, isLastMock }: OneSessionProp
           />
         )}
       </section>
-      {last ? (
+      {last && !place.isMonthly ? (
         <p>
           <a class="button" href="#/today">
             Back to today
@@ -204,18 +207,14 @@ function OneSession({ session, course, store, done, isLastMock }: OneSessionProp
       ) : (
         <section>
           <h2>No time now?</h2>
-          <p>
-            {session.kind === 'mock-review'
-              ? `Your day goes on without it. ${whenPutOff(session, isLastMock)}`
-              : 'Put it off and go on with the next episode. It stays in the list of AI sessions, and comes up again in a week.'}
-          </p>
+          <p>{putOffWords(session, place)}</p>
           <p class="actions">
             <button
               type="button"
               class="button"
               onClick={() => {
                 putOffToday(session.number, localDay(new Date()));
-                location.hash = backFrom(session);
+                location.hash = place.isMonthly ? '#/today' : backFrom(session);
               }}
             >
               Not now
@@ -234,10 +233,12 @@ function Result({
   session,
   course,
   last,
+  earlier,
 }: {
   session: Session;
   course: SessionCourse;
   last: SessionDone;
+  earlier: Earlier | undefined;
 }) {
   const weak = course.decisions.filter(({ number }) => last.weak.includes(number));
   return (
@@ -249,6 +250,7 @@ function Result({
           guide={session.guide}
           isSameGuide={last.prompt === promptVersion(session.version)}
           isOwnReport={last.source === 'self'}
+          earlier={earlier}
         />
       )}
       <section>

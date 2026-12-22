@@ -41,6 +41,8 @@ export const SESSION_SECONDS: Record<SessionKind, number> = {
 };
 /** A session put off does not take an episode's place again for so many days. */
 export const PUT_OFF_DAYS = 7;
+/** After the course: an AI session is offered so many days after the last one, or after the last episode. */
+export const MONTH_DAYS = 30;
 /** After the course: reviews and the messy case together. */
 export const AFTER_COURSE_SECONDS = 5 * 60;
 

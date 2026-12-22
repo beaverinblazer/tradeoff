@@ -5,8 +5,9 @@ import { useProgress } from '../progress/useProgress.ts';
 import { dayInWords } from '../progress/words.ts';
 import { deckOf } from '../schedule/deck.ts';
 import { localDay } from '../schedule/days.ts';
+import { episodesDone } from '../schedule/boxes.ts';
 import { believable, sessionsOnce } from '../schedule/history.ts';
-import { waitingSessions } from '../schedule/sessions.ts';
+import { courseEnd, waitingSessions } from '../schedule/sessions.ts';
 import type { SessionCourse } from './course.ts';
 import { SESSION_KINDS, minutesOf } from './kinds.ts';
 import './sessions.css';
@@ -24,6 +25,7 @@ export function Sessions({ course, store }: SessionsProps) {
     sessionsOnce(history.sessions).map(({ session, day }) => [session, day]),
   );
   const waiting = new Set(waitingSessions(deck, history).map(({ number }) => number));
+  const isAfterCourse = courseEnd(deck, episodesDone(history)) !== undefined;
   const rows = deck.sessions.flatMap(({ number }) => {
     const session = course.sessions.find((one) => one.number === number);
     return session ? [session] : [];
@@ -58,7 +60,16 @@ export function Sessions({ course, store }: SessionsProps) {
         <>
           <section>
             <h2>Waiting for you</h2>
-            {toDo.length > 0 ? list(toDo) : <p>None now. The next comes with the story.</p>}
+            {toDo.length > 0 ? (
+              list(toDo)
+            ) : (
+              <p>
+                None now.{' '}
+                {isAfterCourse
+                  ? 'Once a month, Today offers one to do again.'
+                  : 'The next comes with the story.'}
+              </p>
+            )}
           </section>
           {done.length > 0 && (
             <section>

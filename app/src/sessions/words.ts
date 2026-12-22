@@ -1,6 +1,7 @@
 // What the learner is told about a pasted code and a session put off, in plain words.
 import type { Session } from '@tradeoff/content/schema';
-import { counted } from '../progress/words.ts';
+import { counted, dayInWords } from '../progress/words.ts';
+import type { SessionDone } from '../schedule/history.ts';
 import type { Expected, Refusal } from './code.ts';
 
 const AGAIN = 'Copy the code block again, or tap the scores in below.';
@@ -27,17 +28,29 @@ export function refusalText(refused: Refusal, { kind, lines }: Expected): string
   }
 }
 
+const place = 'You find it in the list of AI sessions';
+
 /**
  * Where a mock review is after “Not now”. Only the last one the learner has come to is offered again,
- * and that of week 0 has no second week to come back in.
+ * until a month after the course, and that of week 0 has no second week to come back in.
  */
-export function whenPutOff({ after }: Pick<Session, 'after'>, isLast: boolean): string {
-  const place = 'You find it in the list of AI sessions';
+export function whenPutOff({ after }: Pick<Session, 'after'>, comesBack: boolean): string {
   if (after === undefined) {
     return `${place}. It shows where you started only if you do it in your first week.`;
   }
-  return isLast ? `${place}, and Today offers it again in a week.` : `${place}.`;
+  return comesBack ? `${place}, and Today offers it again in a week.` : `${place}.`;
 }
+
+/** Where the session of the month is after “Not now”: in a week the offer comes again, not always with the same one. */
+export const MONTHLY_PUT_OFF = `${place}, and Today offers one again in a week.`;
+
+/** Before a session is done again: when it was done, and not how it went. */
+export const doneBefore = (last: SessionDone): string =>
+  `You did it on ${dayInWords(last.day)}.${
+    'scores' in last
+      ? ' Your scores from then are shown beside the new ones, once those are in.'
+      : ''
+  }`;
 
 /** Said wherever scores are shown. */
 export const COACHING =
