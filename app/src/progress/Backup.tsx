@@ -1,6 +1,7 @@
 import type { TargetedEvent } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { fetchNewest } from '../offline/updates.ts';
+import { ReportProblem } from '../report/ReportProblem.tsx';
 import type { History } from '../schedule/history.ts';
 import { problemOf } from './database.ts';
 import { readFile } from './file.ts';
@@ -238,6 +239,7 @@ export function Backup({ store }: { store: ProgressStore }) {
       <ImportPart store={store} />
       <KeepingPart store={store} />
       <InstallPart />
+      <ReportProblem about={undefined} />
     </div>
   );
 }

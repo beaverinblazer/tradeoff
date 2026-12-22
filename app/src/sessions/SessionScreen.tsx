@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { dayInWords } from '../progress/words.ts';
+import { ReportProblem } from '../report/ReportProblem.tsx';
 import { deckOf } from '../schedule/deck.ts';
 import { localDay } from '../schedule/days.ts';
 import {
@@ -125,6 +126,9 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
     return true;
   };
 
+  const report = (
+    <ReportProblem about={{ kind: 'AI session', id: session.number, title: session.title }} />
+  );
   const about = `${name} · about ${minutesOf(session)} minutes`;
   if (last && !isAgain) {
     return (
@@ -149,6 +153,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
             Do it again
           </button>
         </p>
+        {report}
       </div>
     );
   }
@@ -225,6 +230,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
           </p>
         </section>
       )}
+      {report}
     </div>
   );
 }

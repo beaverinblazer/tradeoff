@@ -8,6 +8,7 @@ import type { Given } from '../cards/grade.ts';
 import { sourcesOf } from '../cards/library.ts';
 import type { Content } from '../content/content.ts';
 import { Diagram } from '../diagram/Diagram.tsx';
+import { ReportProblem } from '../report/ReportProblem.tsx';
 import {
   type Part,
   answersAt,
@@ -81,6 +82,7 @@ function OneEpisode({ episode, content, onDone, onShare }: EpisodeProps) {
     onDone();
   };
 
+  const reported = { kind: 'episode', id: episode.id, title: episode.title } as const;
   const part = parts[place.at];
   const before = place.given[place.at];
   if (!part) return null;
@@ -91,6 +93,7 @@ function OneEpisode({ episode, content, onDone, onShare }: EpisodeProps) {
           key={place.at}
           question={exerciseQuestion(episode)}
           feedbackOf={(given) => exerciseFeedback(episode, given, content)}
+          reported={reported}
           before={before}
           onAnswer={onAnswer}
           onNext={onNext}
@@ -109,6 +112,7 @@ function OneEpisode({ episode, content, onDone, onShare }: EpisodeProps) {
           key={place.at}
           question={stepQuestion(part)}
           feedbackOf={(given) => stepFeedback(part, given, content)}
+          reported={{ ...reported, at: `decision ${part.decision.number}, step ${part.step}` }}
           before={before}
           onAnswer={onAnswer}
           onNext={onNext}
@@ -189,7 +193,7 @@ function Notes({ notes, content, onNext }: NotesProps) {
       tabIndex={-1}
       aria-labelledby={id}
       onKeyDown={({ key, target, repeat }) => {
-        const isOwn = target instanceof Element && target.closest('a, button');
+        const isOwn = target instanceof Element && target.closest('a, button, summary, textarea');
         if (key === 'Enter' && !repeat && !isOwn) onNext();
       }}
     >
@@ -202,6 +206,7 @@ function Notes({ notes, content, onNext }: NotesProps) {
           <h3>{note.title}</h3>
           <p class="text">{note.text}</p>
           <Sources sources={sourcesOf(note.sources, content)} checked={note.checked} />
+          <ReportProblem about={{ kind: 'note', id: note.id, title: note.title }} />
         </section>
       ))}
       <button type="button" class="next" onClick={onNext}>

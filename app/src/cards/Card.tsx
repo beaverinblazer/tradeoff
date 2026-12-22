@@ -45,6 +45,7 @@ export const Card = ({
         : questionOf(scenario, library)
     }
     feedbackOf={(given) => (hidesAnswer ? undefined : feedbackOf(scenario, given, library))}
+    reported={{ kind: hidesAnswer ? 'test card' : 'card', id: scenario.id }}
     asksConfidence
     before={before}
     onAnswer={(given, confidence) => {

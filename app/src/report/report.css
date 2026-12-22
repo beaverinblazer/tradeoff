@@ -1,0 +1,70 @@
+/* The way to report a problem. It stands in cards and on pages with looks of their own, so each rule
+   names .report as well and wins over theirs. */
+.report {
+  color: var(--muted);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+/* Not a flex box, which would lose the arrow that says it opens. */
+.report > summary {
+  width: fit-content;
+  min-height: var(--touch);
+  padding: 12px 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.report p {
+  margin: 0 0 var(--space-2);
+}
+
+.report .button {
+  display: inline-flex;
+  min-height: var(--touch);
+  border-color: var(--muted);
+  background: var(--surface);
+  padding: var(--space-1) var(--space-3);
+  color: var(--text);
+}
+
+.report label {
+  display: block;
+  margin-bottom: var(--space-1);
+}
+
+.report textarea {
+  display: block;
+  width: 100%;
+  margin-bottom: var(--space-2);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-2) var(--space-3);
+  color: var(--text);
+  /* Below 16px, a phone zooms in on it. */
+  font: var(--text-base) / 1.4 var(--font);
+}
+
+.report .copies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.report > summary:focus-visible,
+.report .button:focus-visible,
+.report textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Read out, not seen. */
+.report .unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
