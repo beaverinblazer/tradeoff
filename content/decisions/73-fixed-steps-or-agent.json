@@ -104,6 +104,10 @@
     {
       "decision": 22,
       "why": "That one is about steps that change data in several services, and how to take them back. Here it is about who chooses the next step."
+    },
+    {
+      "decision": 74,
+      "why": "That one asks how many agents share the work. First see if the work needs one at all."
     }
   ],
   "keepInMind": [

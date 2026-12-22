@@ -1,0 +1,25 @@
+{
+  "id": "nine-hundred-a-day",
+  "unit": 18,
+  "place": 6,
+  "title": "Nine hundred a day",
+  "story": "One rule has been with us since the first dispute that the helper solved: before a letter goes out to a customer, somebody reads it. That was easy, with fifteen disputes a day. But the helper was good at it, and was given more and more. Now it writes all the letters to the 900 people a day whose complaint the app can’t settle. The rule is still there.\n\nAt eight in the morning, 900 letters are waiting beside Marek’s coffee. At half past ten the pile is gone. “All fine,” says Marek. To read one with care, together with what the customer wrote, takes four minutes.",
+  "diagram": {
+    "id": "hands-of-its-own",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "estimate",
+    "question": "How many hours would it take to read one day’s letters with care?",
+    "unit": "hours",
+    "key": {
+      "low": 55,
+      "high": 65,
+      "why": "900 letters of four minutes each are 3,600 minutes, and that is 60 hours: a full day’s work for about eight people. Marek needed two and a half hours, so ten seconds for each. In ten seconds one sees that it is a letter. Nobody did anything wrong. The rule was made for fifteen a day, and that was one hour. It has simply been left standing, and it looks just as good as before. So before somebody hires eight readers, ask which of the 900 really need one."
+    }
+  },
+  "ladder": {
+    "decision": 76,
+    "steps": [5]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "memory-never-that-caterer-again",
+  "card": "fork",
+  "decision": 77,
+  "domain": "events",
+  "text": "From January to June, an agent plans a village festival with its organiser. What has been ordered stands in the booking system. What was turned down, and why, was only said in the chat: no glass, no brass band after ten, never again that caterer. In April the agent proposed the caterer for the third time. The firm plans other festivals too, and has tried things there. Where nothing of the chat was cut off, the answers cost €28 a day, and a caterer came up again all the same. Where the organiser typed each refusal into the remark field of the booking system, nothing was missed, and it took twelve minutes a day. Where the agent kept a list, one line in thirty was wrong: “no brass band” instead of “none after ten”. To read through the list took two minutes a day.",
+  "reasons": [
+    {
+      "id": "stands-nowhere",
+      "text": "What was turned down must last until June, and the agent has heard it already"
+    },
+    {
+      "id": "cut-nothing",
+      "text": "If nothing is cut off, nothing can be lost"
+    },
+    {
+      "id": "system-is-right",
+      "text": "What a person has typed into the booking system is right, and nothing was missed"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "All three festivals had tried to keep the same thing. The long chat keeps every word and still passes over the one that matters. The booking system would keep it well, if somebody types it in every day until June. The agent has heard it already and writes it down by itself. It gets a line in thirty wrong, but that is a mistake one can see: whoever has asked for the brass band knows what was meant, and puts it right in the two minutes.",
+    "cost": "Somebody must read the list. A wrong line that nobody notices holds until June.",
+    "whatFlips": "If a wrong line were dangerous, such as who can’t eat nuts, it would be worth twelve minutes to have a person type it in.",
+    "reason": "stands-nowhere",
+    "decidedBy": [
+      "a caterer came up again all the same",
+      "it took twelve minutes a day",
+      "To read through the list took two minutes a day"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "anthropic-context-engineering",
+        "for": "Notes outside the conversation for long work, and why a very long conversation gets worse"
+      },
+      {
+        "source": "anthropic-long-running-agents",
+        "for": "Write down after each part what is settled"
+      }
+    ]
+  }
+}

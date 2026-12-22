@@ -339,8 +339,8 @@ goes, the grading step and the format of the result code (`app/src/sessions/prom
   for each pitch, in the same order, and each begins with what it is about (“The houseboats: …”).
 - **`guide`** has four lines in a boss fight and five in a mock review. The learner reads its words next to
   the scores, so they describe what was said, not the person.
-- **`version`** goes up with any change to the file. It is saved with each score, and scores from an older
-  version are shown without the new words.
+- **`version`** goes up with any change to the file. It is saved with each score, and a result from an
+  older version is shown without the new words and the new flaws.
 
 - **A mock review's `case`** has the numbers and the awkward facts too: the chat opens with the task alone
   and gives each of them only when it is asked. Say what the task is first.

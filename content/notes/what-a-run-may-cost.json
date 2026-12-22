@@ -1,0 +1,26 @@
+{
+  "id": "what-a-run-may-cost",
+  "area": "ai-agents",
+  "checked": "2026-12-22",
+  "title": "What a run may cost",
+  "text": "An agent decides itself how often it goes round, so nobody knows the bill beforehand. Give each run a limit: rounds, minutes or money. The program around the agent counts, not the agent. Some toolkits have no limit until you set one. Others stop after a number of rounds, whatever a round costs.\nMoney is usually counted after each answer, so the last one still goes over. Helpers must count too. And a limit for one run says nothing about a thousand runs: set one for the day as well. Think beforehand about what a stopped run leaves half done.",
+  "decisions": [73, 74],
+  "sources": [
+    {
+      "source": "claude-agent-loop",
+      "for": "Limits for rounds and money, neither set at first; money is compared after each answer, and helpers count (one toolkit, 2026)"
+    },
+    {
+      "source": "ai-sdk-loop-control",
+      "for": "Another toolkit stops after 20 steps unless told otherwise; a limit in money is yours to write (2026)"
+    },
+    {
+      "source": "owasp-unbounded-consumption",
+      "for": "Limits on size, time and number of actions, for each user too, against bills that grow without end"
+    },
+    {
+      "source": "owasp-agent-security",
+      "for": "Limits for tokens, money, retries and chains, against loops"
+    }
+  ]
+}

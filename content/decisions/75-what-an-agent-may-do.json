@@ -100,6 +100,10 @@
     {
       "decision": 44,
       "why": "There, somebody checks if this may be done at all, by a person or by an agent. Here the agent is allowed to, and the question is if it should ask first."
+    },
+    {
+      "decision": 76,
+      "why": "There, somebody from outside tries to steer the agent with a text. A limit still holds then, but it doesn’t keep a secret that the agent may read and send."
     }
   ],
   "keepInMind": [

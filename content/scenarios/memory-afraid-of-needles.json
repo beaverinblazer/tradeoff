@@ -1,0 +1,43 @@
+{
+  "id": "memory-afraid-of-needles",
+  "card": "messy",
+  "decision": 77,
+  "domain": "clinics",
+  "text": "A clinic’s assistant answers the telephone. “I’m afraid of needles,” people tell it, or “My daughter drives me, so not before four.” The nurses would love to know that the next time. In the patient record there is a field for it, but only staff may write there, and they have time for ten of the sixty such things a day. The assistant could keep them itself, all sixty. In a trial it had misunderstood two of a hundred. Once a neighbour called and said that a patient had moved away, which wasn’t so. Patients may ask at any time to see everything that the clinic has stored about them.",
+  "constraints": [
+    "The nurses would love to know that the next time",
+    "only staff may write there",
+    "they have time for ten of the sixty such things a day",
+    "misunderstood two of a hundred",
+    "Patients may ask at any time to see everything"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Fifty of sixty things are lost each day, and most of them are harmless: a daughter, a fear, an hour. So let the assistant keep them, on one page for each patient, with who said it and when. At the next call it asks: “Is four o’clock still better for you?” Then a mistake is noticed before it does harm. That somebody has moved away, or takes a medicine, doesn’t belong there. Such things go to the staff.",
+    "cost": "A second place with data about patients, which must be protected, shown on request and corrected. And one wrong line a day.",
+    "whatFlips": "If staff could confirm an entry with one click, all sixty would fit into the record, and the assistant would need nothing of its own.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "anthropic-context-engineering",
+        "for": "Notes for what should last beyond the conversation"
+      },
+      {
+        "source": "owasp-agent-security",
+        "for": "Check what goes into a memory, and keep people’s memories apart"
+      },
+      {
+        "source": "gdpr-17",
+        "for": "Stored data about a person can be demanded"
+      }
+    ],
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "There is one place for what is known about a patient, and that is the record. What the assistant hears, it can propose there, and a nurse says yes or no. If only ten a day get through, take the ten that matter. A neighbour’s story then never becomes a fact.",
+        "cost": "Fifty things a day that patients have to say again, or more time for the nurses.",
+        "whatFlips": "If the nurses never came to look at the proposals, everything would be lost again."
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "the-page-of-a-restaurant",
+  "number": 38,
+  "kind": "your-design",
+  "title": "The page of a restaurant",
+  "version": 1,
+  "unit": 18,
+  "after": "a-generous-night",
+  "decisions": [73, 74, 75],
+  "persona": "You are an experienced engineer who reviews a colleague’s sketch. Your aunt runs a small restaurant, and you know what one wrong price can do on a Saturday evening. You are friendly and exact, and you like to ask “and what happens then?”. You never design it for me.",
+  "case": "Sketch an agent that looks after a restaurant’s page in our app: dishes, prices, hours, photos and texts.\nWhat we know:\n- There are 41,000 restaurants. About 4,000 wishes a day come from their owners, in their own words: “The duck is off until Friday.”\n- Eight in ten want one of four things: a dish hidden, a new price, other hours, a new photo. The rest can be anything: “More like Christmas, but not silly.”\n- An owner sees each change and can take it back with one click. But whoever has ordered by then gets the dish at the price that was shown.\n- A page that is closed by mistake at dinner costs a restaurant about €600.\n- Owners answer a question after two hours on average, and hardly ever at dinner time.\n- A change made by ordinary code costs next to nothing, and a model that only reads one wish costs a tenth of a cent. An agent that finds its own way costs about 20 cents a wish.\n- Four times a year every page should be looked over from top to bottom: do names, photos and texts fit together? One agent needs ten minutes for a page and 30 cents. A group of five, one each for photos, texts, prices, hours and order, needs three minutes and €1.50.\n- We can spend €20,000 a month.\nDraw who does what. Write down what it may read, what it may change alone, what it must ask, and what all of it costs a month. Add one thing that you decided against.",
+  "guide": [
+    {
+      "dimension": "Who chooses the steps",
+      "scores": [
+        "An agent does everything, without a reason",
+        "Tells simple wishes from others, without saying how",
+        "Fixes the steps for some wishes, and says why the way there is known",
+        "Says for each kind of wish who chooses the steps, and what happens to one that fits nowhere",
+        "Does that, and says what in the records would change it"
+      ]
+    },
+    {
+      "dimension": "What it may do alone",
+      "scores": [
+        "Everything, or nothing",
+        "“It should be careful”",
+        "Tells acts that can be taken back from those that can’t",
+        "Gives limits that a system enforces, whatever the agent believes, and a reason for each",
+        "Does that, and says what the worst evening would cost, and why the owners still read what they are asked"
+      ]
+    },
+    {
+      "dimension": "What it costs, and how many agents",
+      "scores": [
+        "No number",
+        "One number, not worked out",
+        "Works out what the wishes cost in a month",
+        "Works out the wishes and the looking over, and holds both against the €20,000",
+        "Does that, and says for the looking over what one agent or several would gain and lose"
+      ]
+    },
+    {
+      "dimension": "Answering the review",
+      "scores": [
+        "Gives in, or repeats the sketch",
+        "Answers another question",
+        "Answers with an opinion",
+        "Answers with a fact or a number from the case",
+        "Does that, and says what would change the choice"
+      ]
+    }
+  ]
+}
