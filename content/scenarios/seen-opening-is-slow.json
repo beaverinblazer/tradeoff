@@ -1,0 +1,59 @@
+{
+  "id": "seen-opening-is-slow",
+  "card": "ask",
+  "decision": 52,
+  "domain": "documents",
+  "text": "A firm for team documents gets about ten mails a week: “Opening a file is slow.” It keeps no record of how long opening takes. There is money and time to build one thing this month. Some want a chart, some want a line for each opening, some want to see the path through the services. You may ask two questions before you say which.",
+  "questions": [
+    {
+      "id": "everybody",
+      "text": "Is it all the customers, or always the same few?",
+      "worth": 3,
+      "why": "If everything is slow, a chart shows how much and since when. If it is always the same few, no chart will show them, and a line for each opening will."
+    },
+    {
+      "id": "how-many-services",
+      "text": "How many services does opening a file pass, and do we know which one takes the time?",
+      "worth": 3,
+      "why": "With one program there is no path to look at. With nine, and nobody who knows, the path is the first thing to want."
+    },
+    {
+      "id": "polite",
+      "text": "How angry are the mails?",
+      "worth": 0,
+      "why": "That says how soon to begin, and not with what."
+    },
+    {
+      "id": "which-tool",
+      "text": "Which tools do other firms use?",
+      "worth": 1,
+      "why": "It saves a little time later. There are good ones for each of the three."
+    },
+    {
+      "id": "file-size",
+      "text": "How large is a usual file?",
+      "worth": 1,
+      "why": "It may be the cause. But first there must be something that shows it."
+    },
+    {
+      "id": "last-month",
+      "text": "When did the first mail come?",
+      "worth": 1,
+      "why": "It helps to find the day it began. It doesn’t say what to record from now on."
+    }
+  ],
+  "key": {
+    "why": "What to record depends on where the slowness hides: in all openings, in those of a few customers, or between services. The two questions find that out in one afternoon.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Numbers over time show how bad it is and since when"
+      },
+      {
+        "source": "dapper",
+        "for": "Paths are for requests that cross many services"
+      }
+    ]
+  }
+}

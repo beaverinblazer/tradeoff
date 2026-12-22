@@ -1,0 +1,158 @@
+{
+  "number": 52,
+  "unit": 8,
+  "area": "running-it",
+  "question": "What do we record so that we can find the cause of a problem?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Numbers over time",
+      "winsWhen": "You want to know that something is wrong, how bad it is and since when, over weeks and months.",
+      "costs": "They say nothing about one customer. And you can only ask what you decided to count beforehand.",
+      "givenAwayBy": [
+        "numbers over time",
+        "metrics",
+        "time series",
+        "counters",
+        "Prometheus",
+        "gauges"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A line for each event",
+      "winsWhen": "You want to know what happened to one customer, one order or one device.",
+      "costs": "Much to store and to search, and things about people that must be kept out.",
+      "givenAwayBy": [
+        "a line for each event",
+        "log line",
+        "log lines",
+        "logs",
+        "logging",
+        "structured events",
+        "wide events"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "The path of a request through all services",
+      "winsWhen": "One request crosses many services, and nobody can say where the time or the error comes from.",
+      "costs": "Every service must pass a number on, and usually only a sample is kept.",
+      "givenAwayBy": [
+        "the path of a request",
+        "traces",
+        "tracing",
+        "trace",
+        "distributed tracing",
+        "spans",
+        "OpenTelemetry",
+        "Jaeger"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Answers best",
+      "values": {
+        "A": "Is it worse than last week?",
+        "B": "What happened to this one?",
+        "C": "Which of the nine services was slow?"
+      }
+    },
+    {
+      "name": "Cost when use grows tenfold",
+      "values": {
+        "A": "Nearly the same",
+        "B": "About ten times as much",
+        "C": "As you like: you keep a smaller sample"
+      }
+    },
+    {
+      "name": "A question nobody thought of before",
+      "values": {
+        "A": "Too late, only from now on",
+        "B": "Often, if the line says enough",
+        "C": "Often, if that request was kept"
+      }
+    },
+    {
+      "name": "What the code has to do",
+      "values": {
+        "A": "Count",
+        "B": "Write a line, without private things",
+        "C": "Pass a number along, in every service"
+      }
+    },
+    {
+      "name": "How long you usually keep it",
+      "values": {
+        "A": "A year or more",
+        "B": "Days or weeks",
+        "C": "Days"
+      }
+    }
+  ],
+  "whatDecides": [
+    "The question: is it about all, about one, or about the way between services?",
+    "How many events there are, and what it costs to keep a line for each.",
+    "If you know today what you will want to ask.",
+    "What may not be written down, because it belongs to a person."
+  ],
+  "whatFlips": [
+    "If a customer asks about one single order, numbers are of no use, however many there are.",
+    "If a request crosses many services and each says it was quick, only its whole path shows where the time went.",
+    "If you want to compare with last year, the lines are long gone, and only the numbers are left."
+  ],
+  "confusedWith": [
+    {
+      "decision": 38,
+      "why": "That asks who hears of a problem, and when. This one asks what there is to look at after that."
+    }
+  ],
+  "keepInMind": [
+    "Most systems begin with numbers and add the others when a question needs them.",
+    "A kind of number for each customer is no longer a number. A hundred thousand of them bring most tools to their knees.",
+    "Give each request a number of its own, and write it in every line. That is cheap, and it is half the way to its path."
+  ],
+  "lens": {
+    "questions": [
+      "Which question could we not answer the last time something broke?",
+      "What do we write down that we would not like to read about ourselves?",
+      "How long do we keep it, and what does it cost per month?",
+      "If a customer calls about yesterday at 14:10, what do we look at?"
+    ],
+    "warningSigns": [
+      "“Let’s record everything, one never knows.”",
+      "A chart for each server, and none for what customers do.",
+      "A slow page, and nine teams with nine charts that look fine.",
+      "Names or card numbers in a text that forty people can read."
+    ],
+    "strongAnswer": "“First we want to see that something is wrong, before customers call. For that we count orders, failures and how long they take, and keep it for two years. If one restaurant calls, we look at the lines, which we keep for two weeks, without names. We don’t need the path yet: an order passes only two services.”"
+  },
+  "contested": {
+    "why": "What is the base? Google’s book on running large systems describes numbers, with alarms and charts, as a system that stands on its own, with everything else beside it. Charity Majors, who founded a firm that sells the other way, says: write one detailed event for each request, and work out all numbers from that. Then you can ask questions that nobody thought of before. The first is cheap at any size. The second pays off while events are few, or if you keep a sample of them. The split is about the base, not about single questions: which record tells you about one order is clear to both."
+  },
+  "sources": [
+    {
+      "source": "sre-monitoring",
+      "for": "Numbers over time, with alarms and charts, as a simple system of its own"
+    },
+    {
+      "source": "prometheus-instrumentation",
+      "for": "A number may be split only into few groups; whoever needs more should look for another way"
+    },
+    {
+      "source": "opentelemetry-sensitive-data",
+      "for": "Record only what has a purpose, and look after what is private yourself"
+    },
+    {
+      "source": "dapper",
+      "for": "The path of a request through many services, from a small sample"
+    },
+    {
+      "source": "observability-one-source",
+      "for": "The other side: detailed events as the one source of everything"
+    }
+  ],
+  "ddia": [1, 2]
+}

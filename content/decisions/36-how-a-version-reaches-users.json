@@ -126,6 +126,10 @@
     {
       "decision": 51,
       "why": "The table changes on a day of its own, before or after the code. Code can be back in minutes, changed rows often can’t."
+    },
+    {
+      "decision": 38,
+      "why": "That wakes somebody when users are hurt. A careful release finds the fault while only a few have met it."
     }
   ],
   "keepInMind": [

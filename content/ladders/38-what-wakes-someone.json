@@ -1,0 +1,40 @@
+{
+  "decision": 38,
+  "setting": "The order system, which people use at all hours. Each step is another alarm, or something new about one.",
+  "steps": [
+    {
+      "change": "Two orders in a hundred fail, for the last ten minutes.",
+      "best": "A",
+      "why": "People are standing in front of a screen that doesn’t take their order, and it won’t get better by waiting. It doesn’t matter which cause it has: this one alarm finds them all.",
+      "youPay": "Somebody is woken, and people are already hurt by then."
+    },
+    {
+      "change": "It is one o’clock, and nobody feels anything yet. But the database’s disk will be full at four, and then no order can be saved.",
+      "best": "B",
+      "why": "This cause is certain, and it is close. Somebody who gets up now can prevent it in half an hour. At four the alarm about failing orders would ring anyway, only too late.",
+      "youPay": "One more alarm that must stay true."
+    },
+    {
+      "change": "A server has been very busy since midnight. Orders go through as usual. The last twenty alarms about this meant nothing.",
+      "best": "C",
+      "why": "A busy server is doing its work. Twenty times out of twenty, whoever got up went back to bed. The next real alarm would be heard by somebody who no longer believes in alarms.",
+      "youPay": "If this one is real, it is found in the morning."
+    },
+    {
+      "change": "In spring the server got a new task. Since then the alarm has come five times, and each time orders stopped within the hour. Twice somebody was up by chance, and could stop it.",
+      "best": "B",
+      "why": "The same alarm now says something else: something will break, soon, and it can be prevented. What counts is not what it measures, but how often it was right.",
+      "youPay": "Somebody is woken for something that nobody has felt."
+    }
+  ],
+  "sources": [
+    {
+      "source": "sre-monitoring",
+      "for": "Symptoms before causes, and what an alarm must be to deserve a call at night"
+    },
+    {
+      "source": "sre-alerting-on-slos",
+      "for": "How much failure is worth a call, and how much a ticket"
+    }
+  ]
+}

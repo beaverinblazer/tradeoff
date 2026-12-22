@@ -1,0 +1,132 @@
+{
+  "number": 38,
+  "unit": 8,
+  "area": "running-it",
+  "question": "What wakes someone at night, and what can wait?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Wake someone for what users feel",
+      "winsWhen": "Users notice it now, and it is bad enough that it can’t wait until the morning.",
+      "costs": "By the time the phone rings, people are already hurt.",
+      "givenAwayBy": [
+        "what users feel",
+        "symptom",
+        "symptoms",
+        "symptom-based",
+        "error budget",
+        "burn rate"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Wake someone for a cause, before it hurts",
+      "winsWhen": "A certain cause will surely hurt within hours, and somebody can stop it.",
+      "costs": "One more alarm that has to stay true, or nobody will believe it.",
+      "givenAwayBy": [
+        "a cause",
+        "before it hurts",
+        "cause-based",
+        "predictive alarm",
+        "imminent cause"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A ticket or a chart, for the day",
+      "winsWhen": "It hurts nobody yet, or so little that the morning is soon enough, or nobody could do anything now.",
+      "costs": "If it was serious after all, it is found in the morning.",
+      "givenAwayBy": ["a ticket", "a chart", "dashboard", "ticket", "next morning", "office hours"]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "When the phone rings",
+      "values": {
+        "A": "When people are hurt",
+        "B": "Hours before, if it is true",
+        "C": "Never"
+      }
+    },
+    {
+      "name": "Causes nobody thought of",
+      "values": {
+        "A": "Found, because users feel them too",
+        "B": "Missed",
+        "C": "Missed until the morning"
+      }
+    },
+    {
+      "name": "False alarms",
+      "values": {
+        "A": "Few, if there are enough users to count",
+        "B": "More with every cause you add",
+        "C": "They cost a minute by day"
+      }
+    },
+    {
+      "name": "Work to keep it true",
+      "values": {
+        "A": "Little: what users want seldom changes",
+        "B": "Much: causes change with every version",
+        "C": "Somebody must read it"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What users notice, how many of them, and since when.",
+    "If it will get worse before the morning, and how surely.",
+    "What the person who is woken could do about it.",
+    "How often this alarm was right before."
+  ],
+  "whatFlips": [
+    "If an alarm about a cause was right each time and left time to act, it may wake somebody.",
+    "If nobody can do anything until eight o’clock, it is no alarm for the night, however bad it is.",
+    "If only a few requests come in an hour, one failure looks like a disaster. Then count over a longer time, or send test requests."
+  ],
+  "confusedWith": [
+    {
+      "decision": 34,
+      "why": "That sets how much may fail. This one watches it, and says who hears of it, and when."
+    },
+    {
+      "decision": 36,
+      "why": "A bad release is best caught while only a few have it. An alarm is for what gets through all the same."
+    },
+    {
+      "decision": 52,
+      "why": "That is about what you find once you are awake. This one asks if you should be awake."
+    }
+  ],
+  "keepInMind": [
+    "Whoever is woken for nothing twenty times doesn’t get up for the twenty-first, and that is the real one.",
+    "Each alarm needs something that the woken person can do now.",
+    "Mails that nobody has to answer are read by nobody. Either it is a ticket with a name, or a chart."
+  ],
+  "lens": {
+    "questions": [
+      "What did customers notice the last ten times this rang?",
+      "What would I do about it at three in the morning?",
+      "What happens if it waits until eight?",
+      "Which alarm would you switch off if you could?"
+    ],
+    "warningSigns": [
+      "“Better one alarm too many than one too few.”",
+      "The person on duty has the phone on silent.",
+      "An alarm for every server, and none for orders that fail.",
+      "Everybody gets the mails, and nobody answers them."
+    ],
+    "strongAnswer": "“Two things wake us: more than one order in a hundred fails for ten minutes, or the disk of the orders will be full before eight. For both, the first step is written down. All else becomes a ticket for the morning. Last month the phone rang three times, and each time it was right.”"
+  },
+  "sources": [
+    {
+      "source": "sre-monitoring",
+      "for": "Wake people for what users feel, and for a cause only if it is certain and close"
+    },
+    {
+      "source": "sre-alerting-on-slos",
+      "for": "How much failure in how much time should wake somebody, and what is a ticket; and what to do with few requests"
+    }
+  ],
+  "ddia": [2]
+}

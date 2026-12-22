@@ -1,0 +1,20 @@
+{
+  "id": "seen-two-then-nine",
+  "card": "shift",
+  "decision": 52,
+  "domain": "platform",
+  "text": "A firm builds other people’s programs from their code. A build passes two services: one takes the order, the other builds. Both write a line for each build, with its number. When a build is slow, two lines tell where the time went. One engineer would like to record the path of each build with a tool of its own.",
+  "option": "C",
+  "newFact": "In spring the second service was cut up. A build now passes nine services of five teams, and some of them call each other several times.",
+  "key": {
+    "answer": "much-more",
+    "why": "With two services the lines told the same story, and the tool would have been work for nothing. Now a slow build leaves dozens of lines in nine places, and none says which call waited for which. Just that is what a path shows. The price has gone up too: nine services must pass the number on.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dapper",
+        "for": "A path puts the calls of many services in order, and shows who waited for whom"
+      }
+    ]
+  }
+}

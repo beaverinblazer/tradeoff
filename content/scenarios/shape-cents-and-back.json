@@ -5,7 +5,7 @@
   "domain": "stays",
   "text": "A site for holiday homes keeps prices in whole euros, 5 million rows. From 1 June they are kept in cents. A direct change takes 20 seconds, and at four in the morning there are three visitors. The code that works out prices changes too. Twice before, such code was wrong in rare cases, and hosts reported after four or five days. Then the site wants to go back to the old code, without losing the prices that hosts have changed since. The old code reads whole euros only.",
   "constraints": [
-    "twice before, such code was wrong in rare cases",
+    "Twice before, such code was wrong in rare cases",
     "hosts reported after four or five days",
     "without losing the prices that hosts have changed since",
     "A direct change takes 20 seconds"

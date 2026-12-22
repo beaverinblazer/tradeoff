@@ -1,0 +1,30 @@
+{
+  "id": "seen-one-in-a-thousand",
+  "card": "messy",
+  "decision": 52,
+  "domain": "documents",
+  "text": "A firm for team documents has 8,000 customers. One of them says that opening a file sometimes takes 40 seconds. It opens about five files a day; all customers together open nine million. Opening a file passes six services. The firm keeps the full path of one opening in a thousand, picked by chance; its tool can’t do it in any other way. To keep all paths would cost €6,000 a month. A line in each service for every opening, with one common number, would cost €300. The firm has €1,000.",
+  "constraints": [
+    "It opens about five files a day",
+    "one opening in a thousand, picked by chance",
+    "would cost €6,000 a month",
+    "The firm has €1,000"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Five files a day and one kept in a thousand: about one path of this customer in 200 days, and most likely not one of the slow ones. All paths are too dear. A line in each service, with the customer and the common number, is there for every opening. If the customer calls, six lines show which service took 40 seconds.",
+    "cost": "Six lines are less than a path: time between two services has to be worked out. And there are 54 million lines a day.",
+    "whatFlips": "A tool that keeps every slow path and throws away the quick ones. Then the path would be the better answer, for less money.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "dapper",
+        "for": "Only a small sample of paths is kept, which is enough for what happens often"
+      },
+      {
+        "source": "prometheus-instrumentation",
+        "for": "Numbers can’t be split by customer when there are thousands"
+      }
+    ]
+  }
+}

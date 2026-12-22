@@ -1,0 +1,53 @@
+{
+  "id": "seen-eight-people",
+  "card": "fork",
+  "decision": 52,
+  "domain": "assistant",
+  "text": "Eight people have built an assistant that answers questions about tax. It gets 3,000 questions a day. So far they hear of trouble only by mail, and nobody has an idea what will go wrong next: last week it was questions with a table in them, the week before only those from one old phone. All of it runs in one program. Now they have one week to begin with something. An alarm must be able to hang on it. A year of anything about 3,000 questions a day costs a few euros.",
+  "reasons": [
+    {
+      "id": "unknown",
+      "text": "With so few questions, all of each can be kept, and what matters is not known beforehand"
+    },
+    {
+      "id": "alarm",
+      "text": "An alarm must be able to hang on it"
+    },
+    {
+      "id": "one-program",
+      "text": "Everything runs in one program"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The table and the old phone are the point: nobody would have counted them beforehand. A detailed line for each question, with length, phone, time and result, answers such questions afterwards. At 3,000 a day that costs nearly nothing, and how many fail per hour can be counted from the lines, also for an alarm.",
+    "cost": "Somebody must see to it that no tax affairs end up in the lines. And counting from lines gets dear when there are a hundred times as many.",
+    "whatFlips": "Three million questions a day. Then a line for each would cost real money, and a few numbers would come first.",
+    "reason": "unknown",
+    "decidedBy": ["It gets 3,000 questions a day", "nobody has an idea what will go wrong next"],
+    "accepted": [
+      {
+        "answer": "A",
+        "why": "The first question is simply: is something wrong, and since when? Three numbers answer that, they are done in a day, and every tool can hang an alarm on them. The rest of the week goes into the details. A system for alarms should be as simple as it can be.",
+        "cost": "The next table or old phone won’t show in them. That has to be found by hand.",
+        "whatFlips": "If every trouble so far had been of a new kind, and small, the three numbers would have looked fine each time.",
+        "reason": "alarm",
+        "decidedBy": ["they hear of trouble only by mail", "An alarm must be able to hang on it"]
+      }
+    ],
+    "contested": {
+      "why": "What comes first, a few numbers or everything about each question? With 3,000 a day both are cheap. One side wants a simple alarm that works on Monday. The other doesn’t want to choose beforehand what is worth counting."
+    },
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Numbers with alarms and charts as the simple base"
+      },
+      {
+        "source": "observability-one-source",
+        "for": "Detailed events as the base, with the numbers worked out from them"
+      }
+    ]
+  }
+}

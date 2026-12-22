@@ -1,0 +1,37 @@
+{
+  "id": "seen-for-one-week",
+  "card": "price",
+  "decision": 52,
+  "domain": "payments",
+  "text": "In March a firm looked for a rare fault in transfers. It wrote a line for each request, with everything that was in it. The fault was found within two days. In June a new colleague from the help desk looks for a customer’s call. The search shows the names, account numbers and messages of everybody who sent money that morning.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "private",
+      "text": "Things about people get into it, and somebody has to keep them out"
+    },
+    {
+      "id": "disk",
+      "text": "The disk fills up with things nobody reads"
+    },
+    {
+      "id": "before",
+      "text": "It answers only questions that were known beforehand"
+    },
+    {
+      "id": "sample",
+      "text": "Only a part of the requests is kept"
+    }
+  ],
+  "key": {
+    "answer": "private",
+    "why": "To write down everything is quick, and it is quick at finding faults too. But what is in the lines can be read by all who may search them, and forty people may do that who would never get into the database. No tool knows what is private: the one who writes the line has to leave it out. A full disk would have been the smaller trouble here.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "opentelemetry-sensitive-data",
+        "for": "Whoever records is responsible for what is private, and should record only what has a purpose"
+      }
+    ]
+  }
+}

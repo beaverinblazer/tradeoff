@@ -1,0 +1,36 @@
+{
+  "id": "seen-missing-seconds",
+  "card": "fork",
+  "decision": 52,
+  "domain": "video",
+  "text": "When somebody opens a film, 14 services work for that page, some at the same time and some one after the other. In the evening it takes three seconds. Each team shows its chart: on average its service answers in less than 100 thousandths of a second, in the evening too. Each service writes a line for every call, with its own time and the name of the film. The same film is opened by thousands of people in the same minute.",
+  "reasons": [
+    {
+      "id": "between",
+      "text": "What is missing lies between the services, or in calls that are made many times"
+    },
+    {
+      "id": "average",
+      "text": "The averages hide a few very slow calls in one of the teams"
+    },
+    {
+      "id": "lines",
+      "text": "Each service writes a line for every call already"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Even if all 14 answered one after the other, that would be 1.4 seconds. The rest is time between them, or one service that asks another forty times. No chart of a single service shows that. The lines don’t either: there are thousands for the same film, and none says which visit it belongs to. The path of one visit shows every call, in order, with the gaps.",
+    "cost": "All 14 teams have to pass a number on, and only a part of the visits is kept.",
+    "whatFlips": "A number for each visit that is already in every line. Then the lines could be put together to a path.",
+    "reason": "between",
+    "decidedBy": ["14 services work for that page", "it takes three seconds"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "dapper",
+        "for": "A path shows who called whom, how often, and where the time went"
+      }
+    ]
+  }
+}

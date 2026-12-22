@@ -1,0 +1,40 @@
+{
+  "id": "wake-films-dont-start",
+  "card": "fork",
+  "decision": 38,
+  "domain": "video",
+  "text": "It is ten past two at night, and since two o’clock three films in a hundred haven’t started on a video site. All servers look healthy: the disks have room, no processor is busy, and no alarm about them has come. At this hour 200,000 films are started, a tenth of what it is in the evening. Nobody knows the cause. The person on duty has fixed such things before within the hour. The first colleagues come at eight.",
+  "reasons": [
+    {
+      "id": "now",
+      "text": "Thousands of people meet it in every hour, and somebody can do something about it"
+    },
+    {
+      "id": "tenth",
+      "text": "At this hour there is only a tenth of the evening’s viewers"
+    },
+    {
+      "id": "healthy",
+      "text": "All servers look healthy, so it will go away by itself"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Three in a hundred of 200,000 are 6,000 failed films an hour, about 36,000 until eight. That it is a tenth of the evening doesn’t make it few. Healthy servers are no comfort either: they only mean that nobody thought of this cause. Just for that there is an alarm on what people feel.",
+    "cost": "Somebody’s night. And several thousand people have already seen a black screen.",
+    "whatFlips": "Six failed films an hour. Then the morning would be soon enough.",
+    "reason": "now",
+    "decidedBy": ["three films in a hundred haven’t started", "200,000 films are started"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Wake people for what users feel, or for a cause that is certain and close"
+      },
+      {
+        "source": "sre-alerting-on-slos",
+        "for": "Fast loss wakes somebody, slow loss becomes a ticket"
+      }
+    ]
+  }
+}

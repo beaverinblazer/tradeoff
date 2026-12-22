@@ -1,0 +1,36 @@
+{
+  "id": "wake-one-of-thirty",
+  "card": "fork",
+  "decision": 38,
+  "domain": "energy",
+  "text": "A firm collects the readings of two million electricity meters on 30 machines. At 01:40 one of them stops for good. The others have taken over its meters within a minute, and no reading is late. Up to eight machines may be missing before readings come too late. In the last year a machine stopped 14 times, never two in one night. To put in a new one takes an hour. The person on duty lives next door, and has said that it is no trouble.",
+  "reasons": [
+    {
+      "id": "seven",
+      "text": "Seven more could stop before anyone would be hurt"
+    },
+    {
+      "id": "next-door",
+      "text": "The person on duty lives next door"
+    },
+    {
+      "id": "broken",
+      "text": "A machine that has stopped won’t start again by itself"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The other machines are there for just this case, and they have done their work. Eight more would have to fail before eight o’clock, and in a year there were never two in one night. So it is work for the morning, but it is work: a ticket with a name on it. That somebody is willing doesn’t make it an alarm.",
+    "cost": "For some hours there is one machine less in reserve.",
+    "whatFlips": "Only one spare machine. Then the next failure would hurt, and an hour at night would be well spent.",
+    "reason": "seven",
+    "decidedBy": ["Up to eight machines may be missing", "never two in one night"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Wake people for what users feel, or for a cause that is certain and close"
+      }
+    ]
+  }
+}

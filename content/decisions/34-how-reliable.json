@@ -92,6 +92,12 @@
     "When people outside begin to rely on an internal tool, it needs a target.",
     "If a quarter ends with most of the allowed time unused, you may release faster or take more risk."
   ],
+  "confusedWith": [
+    {
+      "decision": 38,
+      "why": "That watches what this one has promised, and says who hears of it when the promise is in danger, and when."
+    }
+  ],
   "keepInMind": [
     "100% is no target. Nobody could notice the last bit, and nothing could ever be changed.",
     "Translate each target into minutes before you talk about it: 99.9% is about 130 in three months, 99.99% about 13.",

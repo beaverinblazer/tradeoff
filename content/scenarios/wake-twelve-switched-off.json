@@ -1,0 +1,37 @@
+{
+  "id": "wake-twelve-switched-off",
+  "card": "price",
+  "decision": 38,
+  "domain": "platform",
+  "text": "A firm rents out databases. In June it switched off twelve alarms about memory, disks and busy machines. Since then the phone rings only if customers’ queries fail or take too long. In August it rang at 01:12, for the first time in five weeks. At 01:25 all was well again. In the morning there were 340 messages from customers.",
+  "option": "A",
+  "choices": [
+    {
+      "id": "already",
+      "text": "When it rings, customers have already met the trouble"
+    },
+    {
+      "id": "tired",
+      "text": "People on duty get tired of too many calls"
+    },
+    {
+      "id": "unknown",
+      "text": "A cause that nobody has thought of isn’t noticed"
+    },
+    {
+      "id": "work",
+      "text": "The alarm must be adjusted with each new version"
+    }
+  ],
+  "key": {
+    "answer": "already",
+    "why": "The alarm did what it should: one call in five weeks, and it was a real one. But it watches what customers feel, so there have to be customers who feel it. The 340 couldn’t be spared that. For a cause that is certain and leaves hours of time, a second alarm would be worth it. Twelve were too many.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Wake people for what users feel, or for a cause that is certain and close"
+      }
+    ]
+  }
+}

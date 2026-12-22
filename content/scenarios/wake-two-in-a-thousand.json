@@ -1,0 +1,39 @@
+{
+  "id": "wake-two-in-a-thousand",
+  "card": "fork",
+  "decision": 38,
+  "domain": "platform",
+  "text": "Developers send their code to a build service, day and night, and get an answer within minutes. They have a promise: over a month, no more than one build in 1,000 fails through the service’s own fault. This month has been good, with hardly any so far. Since ten in the evening it has been two in 1,000, neither more nor less. A failed build can be started again and then usually works. It is midnight. The team that knows this part begins at eight.",
+  "reasons": [
+    {
+      "id": "slowly",
+      "text": "Until eight, only a few per cent of what may fail in a month are used up"
+    },
+    {
+      "id": "again",
+      "text": "A failed build can be started again and then usually works"
+    },
+    {
+      "id": "double",
+      "text": "Twice as many fail as the promise allows"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Two in 1,000 is twice the allowed rate, so a month’s allowance would last about 15 days. Ten hours of it use up 20 of 720 hours, less than three per cent. Developers do feel it, but the night changes little. If it were 20 in 1,000, a quarter of the month would be gone by eight, and somebody should get up.",
+    "cost": "Some developers meet a failed build tonight, and nobody looks at it before the morning.",
+    "whatFlips": "A rate that rises from hour to hour, or an allowance that is nearly used up.",
+    "reason": "slowly",
+    "decidedBy": [
+      "over a month, no more than one build in 1,000 fails",
+      "it has been two in 1,000, neither more nor less"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-alerting-on-slos",
+        "for": "Fast loss wakes somebody, slow loss becomes a ticket"
+      }
+    ]
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "decision": 52,
+  "setting": "The order system, after its first bad week.",
+  "steps": [
+    {
+      "change": "We hear of trouble only from customers. We want to see that something is wrong, how bad it is and since when.",
+      "best": "A",
+      "why": "A few numbers answer just that: orders per minute, how many fail, how long they take. They cost little, they can be kept for years, and an alarm can hang on them.",
+      "youPay": "They say nothing about one customer.",
+      "contested": {
+        "why": "Others would record each order as one detailed event and work the numbers out from that. Then the next question is answered too, whatever it will be. Numbers alone they call a poor base. It costs more to store, and somebody has to choose what to keep."
+      }
+    },
+    {
+      "change": "A restaurant calls: three of yesterday’s orders never came. The numbers for yesterday look fine.",
+      "best": "B",
+      "why": "Three orders of 800,000 don’t show in any chart. A line for each thing that happened to an order, with its number, tells the way of these three.",
+      "youPay": "Much to store, and personal data to keep out."
+    },
+    {
+      "change": "Ordering is slow. An order crosses nine services, and each of the nine teams says that it isn’t theirs.",
+      "best": "C",
+      "why": "Each service sees only its own part. The path of one slow order shows all nine one below the other, and where the time went, also the time between them.",
+      "youPay": "Code in every service, and usually only a sample is kept."
+    },
+    {
+      "change": "The cause was found and put right. Is ordering quicker now for everyone, week after week?",
+      "best": "A",
+      "why": "That is a question about all orders and about many weeks. The paths are only a sample, and the lines are gone after two weeks. One number per minute is enough, and last month’s are still there.",
+      "youPay": "Again nothing about one customer."
+    }
+  ],
+  "sources": [
+    {
+      "source": "sre-monitoring",
+      "for": "What numbers over time are good for"
+    },
+    {
+      "source": "prometheus-instrumentation",
+      "for": "Why a number per customer doesn’t work"
+    },
+    {
+      "source": "opentelemetry-sensitive-data",
+      "for": "What must stay out of what you record"
+    },
+    {
+      "source": "dapper",
+      "for": "What paths show, and why a sample is enough"
+    },
+    {
+      "source": "observability-one-source",
+      "for": "The other side of the split"
+    }
+  ]
+}

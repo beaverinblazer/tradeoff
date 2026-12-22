@@ -1,0 +1,39 @@
+{
+  "id": "seen-eighty-thousand-shops",
+  "card": "fork",
+  "decision": 52,
+  "domain": "payments",
+  "text": "80,000 shops take cards through one firm. Its charts show how many payments fail, for all shops together. The firm wants to call a shop when that shop’s payments fail, before the shop calls. A colleague splits the chart by shop, by 12 kinds of failure and by the 40 machines. After an hour the tool for the charts runs out of memory. There are nine million payments a day, and disk space for a few weeks of anything costs little here.",
+  "reasons": [
+    {
+      "id": "split",
+      "text": "Split like that, there are about 38 million charts, and a tool for charts can’t hold them"
+    },
+    {
+      "id": "disk",
+      "text": "Disk space costs little here"
+    },
+    {
+      "id": "first",
+      "text": "The firm wants to call first, so it must be quick"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "80,000 × 12 × 40 is 38 million, more than four for each payment of the day. Numbers over time are cheap only as long as they are few. One line for each payment, with shop, failure and machine in it, is nine million a day, and every few minutes a program can ask which shops stand out.",
+    "cost": "More to store, and a search takes longer than a look at a chart.",
+    "whatFlips": "Forty large shops in place of 80,000. Then a chart for each would be no trouble.",
+    "reason": "split",
+    "decidedBy": [
+      "by 12 kinds of failure and by the 40 machines",
+      "the tool for the charts runs out of memory"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "prometheus-instrumentation",
+        "for": "If a number would split into more than about a hundred groups, look for another way"
+      }
+    ]
+  }
+}

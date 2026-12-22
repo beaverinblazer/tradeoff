@@ -1,0 +1,48 @@
+{
+  "id": "seen-not-split",
+  "card": "compare",
+  "decision": 52,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "Since Monday, two charges in a hundred stop after a minute. The chart shows it clearly. Is it one maker’s chargers? The firm counts broken-off charges for the whole country, one number a minute, and nothing else about them is kept. Drivers have left messages, without saying where."
+    },
+    {
+      "domain": "platform",
+      "text": "For three days, one program in fifty has failed to go live for customers of a hosting firm. The firm’s chart shows the rise to the minute. Somebody thinks of customers who use an old language. Which language a program is in isn’t written down anywhere when it fails. The disks for that were thought too dear."
+    }
+  ],
+  "choices": [
+    {
+      "id": "beforehand",
+      "text": "What can be asked today was decided when somebody chose what to count"
+    },
+    {
+      "id": "which-one",
+      "text": "The question is about one single customer"
+    },
+    {
+      "id": "money",
+      "text": "Keeping more would have cost too much"
+    },
+    {
+      "id": "when",
+      "text": "It isn’t clear when the trouble began"
+    }
+  ],
+  "key": {
+    "answer": "beforehand",
+    "why": "Both charts are good: they show how bad it is and since when. But a number that was added up can’t be split afterwards. The maker and the language could have been counted too, if somebody had thought of them. A line for each failure would have had them. Money played a part only at the hosting firm, and nobody asks about one single customer.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "prometheus-instrumentation",
+        "for": "What a number is split into has to be chosen when it is counted"
+      },
+      {
+        "source": "observability-one-source",
+        "for": "Adding up when writing throws away what one would like to ask later"
+      }
+    ]
+  }
+}

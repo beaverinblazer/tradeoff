@@ -1,0 +1,55 @@
+{
+  "id": "wake-slow-network",
+  "card": "ask",
+  "decision": 38,
+  "domain": "energy",
+  "text": "A firm runs chargers for electric cars at motorways. After a bad weekend, an engineer proposes a new alarm: if the network at a station gets slow, somebody is called, day and night. The firm has 400 stations. You may ask two questions before you agree.",
+  "questions": [
+    {
+      "id": "driver",
+      "text": "What does a driver notice when the network at a station is slow?",
+      "worth": 3,
+      "why": "Perhaps nothing, because a charger can work alone for hours. Then it is no matter for the night. If no charge can start, it is."
+    },
+    {
+      "id": "do-what",
+      "text": "What could the one who is woken do about it?",
+      "worth": 3,
+      "why": "If only the phone company can repair it, and not before the morning, the call helps nobody."
+    },
+    {
+      "id": "how-often",
+      "text": "How often would it have rung in the last three months?",
+      "worth": 2,
+      "why": "Four times or four hundred: that decides if anybody will still believe it. But first it must be worth something at all."
+    },
+    {
+      "id": "which-value",
+      "text": "From how many thousandths of a second on is it slow?",
+      "worth": 1,
+      "why": "That can be set later, once it is clear what the alarm is for."
+    },
+    {
+      "id": "who-paid",
+      "text": "What did the bad weekend cost?",
+      "worth": 1,
+      "why": "It explains why people want an alarm. It doesn’t say if this is the right one."
+    },
+    {
+      "id": "tool",
+      "text": "Can our tool measure the network?",
+      "worth": 0,
+      "why": "Most tools can. That something can be measured is no reason to wake somebody for it."
+    }
+  ],
+  "key": {
+    "why": "An alarm for the night needs two things: somebody is hurt or soon will be, and the one who is woken can do something. If one of them is missing, it is a ticket or a chart.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Wake people for what users feel, or for a cause that is certain and close"
+      }
+    ]
+  }
+}
