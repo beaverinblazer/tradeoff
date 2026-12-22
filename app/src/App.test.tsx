@@ -81,4 +81,11 @@ describe('routeFromHash', () => {
   it('opens Today for its own hash, an empty hash and a hash it does not know', () => {
     for (const hash of ['#/today', '', '#/nowhere', '#']) expect(routeFromHash(hash)).toBe('today');
   });
+
+  it('takes apart the screen and which of its things is meant', () => {
+    expect(routeFromHash('#/session/7')).toBe('session');
+    expect(detailFromHash('#/session/7')).toBe('7');
+    for (const hash of ['#/session', '#/session/', ''])
+      expect(detailFromHash(hash)).toBeUndefined();
+  });
 });

@@ -21,5 +21,9 @@ export const unique: Rule = ({ items }) => [
   ...clashes(items.sessions, 'checkpoint', ({ checkpoint }) =>
     checkpoint === undefined ? undefined : `the mock review of checkpoint ${checkpoint}`,
   ),
+  // A mock review is extra, so it may come after the boss fight that closes the same unit.
+  ...clashes(items.sessions, 'after', ({ kind, after }) =>
+    after === undefined || kind === 'mock-review' ? undefined : `the session after "${after}"`,
+  ),
   ...clashes(items.episodes, 'place', ({ unit, place }) => `episode ${place} of unit ${unit}`),
 ];

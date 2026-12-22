@@ -1,4 +1,3 @@
-import type { Session } from '@tradeoff/content/schema';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/preact';
 import { IDBFactory } from 'fake-indexeddb';
 import { act } from 'preact/test-utils';
@@ -9,11 +8,10 @@ import { fixtureContent } from '../content/fixture.ts';
 import { readSaved } from '../progress/database.ts';
 import { ProgressStore } from '../progress/store.ts';
 import { deckOf } from '../schedule/deck.ts';
-import { emptyHistory, recordAnswer, recordEpisode, recordSession } from '../schedule/history.ts';
+import { emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
+import { checkDigit } from '../sessions/code.ts';
+import { changeMemo } from '../sessions/memo.ts';
 import { dayOf } from './day.ts';
-import { DayRun } from './DayRun.tsx';
-import type { Sessions } from './sessions.ts';
-import { Today } from './Today.tsx';
 
 const content = fixtureContent();
 let store: ProgressStore;
@@ -58,6 +56,7 @@ afterEach(async () => {
   vi.useRealTimers();
   vi.restoreAllMocks();
   vi.unstubAllGlobals();
+  changeMemo({ chat: undefined, putOff: {}, defend: undefined });
   localStorage.clear();
   location.hash = '';
 });
@@ -318,36 +317,130 @@ describe('a day', () => {
 });
 
 describe('the AI session that is due', () => {
-  const session: Session = found(content.sessions[0], 'session');
-  const sessions: Sessions = {
-    due: (_, history) => (history.sessions.length === 0 ? session : undefined),
-    Screen: ({ session: { number }, store: log, onNext }) => (
-      <button
-        type="button"
-        onClick={() => {
-          void log.record(recordSession(emptyHistory(), number, [], new Date()));
-          onNext();
-        }}
-      >
-        Session {number}
-      </button>
-    ),
-  };
-
-  it('has its own screen in the day, in the place of the episode', async () => {
-    store = new ProgressStore();
-    await store.load();
-    const { unmount } = render(<Today content={content} store={store} sessions={sessions} />);
-    expect(page()).toContain('about 15 minutes');
-    expect(page()).not.toContain('twelve o’clock');
-    unmount();
-    location.hash = '#/day';
-    render(<DayRun content={content} store={store} sessions={sessions} />);
-    expect(title()).toBe('AI session');
-    fireEvent.click(screen.getByRole('button', { name: 'Session 1' }));
+  const UNIT = ['fixture-lunch', 'fixture-weak-point', 'fixture-busy-second', 'fixture-outage'];
+  const CODE = 'TR1-S01-4.3.2.4-W13-K9';
+  /** The morning after the last episode of the unit, on which its boss fight comes first. */
+  async function toSession() {
+    await seed(...UNIT, 'fixture-short');
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open();
+    expect(page()).toContain('AI session: FIXTURE: a boss fight');
+    fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
     await waitFor(() => {
-      expect(location.hash).toBe('#/today');
+      expect(location.hash).toBe('#/session/1');
+      expect(title()).toBe('FIXTURE: a boss fight');
     });
-    expect(store.state.history.sessions).toHaveLength(1);
+  }
+
+  it('comes in its turn, at its own address, and its code leads on through the day', async () => {
+    await toSession();
+    const answer = { topic: 13, scenario: 'fixture-fork', card: 'fork', part: 'new' } as const;
+    const given = { ...answer, result: 'right', confidence: 'high' } as const;
+    await store.record(recordAnswer(emptyHistory(), given, new Date(2026, 11, 1, 10)));
+    fireEvent.click(screen.getByRole('button', { name: 'Claude' }));
+    fireEvent.input(screen.getByLabelText('Paste result'), { target: { value: CODE } });
+    expect(title()).toBe('FIXTURE: a boss fight: done');
+    expect(store.state.history.sessions).toMatchObject([{ session: 1, weak: [13] }]);
+    const next = dayOf(content, deckOf(content), store.state.history, new Date(2026, 11, 3, 9));
+    expect(next.next).toMatchObject({ part: 'reviews', card: { topic: 13 } });
+    fireEvent.click(screen.getByRole('link', { name: 'Go on with today' }));
+    await waitFor(() => {
+      expect(title()).toContain('New decisions');
+    });
+  });
+
+  it('is there again after a reload', async () => {
+    await toSession();
+    await reload();
+    expect(title()).toBe('FIXTURE: a boss fight');
+  });
+
+  it('put off, it lets the day go on with the episode, and stays in the list', async () => {
+    await toSession();
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    await waitFor(() => {
+      expect(title()).toBe('Episode 2.1');
+    });
+    location.hash = '#/today';
+    fireEvent.click(await screen.findByRole('link', { name: 'All AI sessions' }));
+    await waitFor(() => {
+      expect(screen.getByRole('link', { name: 'FIXTURE: a boss fight' })).toBeTruthy();
+    });
+  });
+});
+
+describe('an answered card in the day', () => {
+  /** A day whose first card is a fork or a messy case, answered. */
+  async function answeredFork() {
+    await seed('fixture-lunch', 'fixture-weak-point');
+    await open('#/day');
+    await screen.findByRole('progressbar');
+    for (let i = 0; i < 30; i++) {
+      answerIt();
+      if (screen.queryByRole('button', { name: 'Defend it in the chat' })) return;
+      press('Enter');
+    }
+    throw new Error('no card to defend came');
+  }
+
+  it('can be taken to the chat to ask why', async () => {
+    await answeredFork();
+    fireEvent.click(screen.getByRole('button', { name: 'Ask why' }));
+    expect(page()).toContain('Nothing comes back here');
+  });
+
+  it('is offered no Defend once the day has no room left for one', async () => {
+    await answeredFork();
+    const defend = {
+      topic: 99,
+      scenario: 'fixture-other',
+      card: 'defend',
+      part: 'review',
+    } as const;
+    for (let i = 0; i < 9; i++) {
+      const given = { ...defend, result: 'right', confidence: 'high' } as const;
+      await store.record(recordAnswer(emptyHistory(), given, new Date(2026, 11, 1, 10, i)));
+    }
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: 'Defend it in the chat' })).toBeNull();
+    });
+    expect(screen.getByRole('button', { name: 'Ask why' })).toBeTruthy();
+  });
+
+  it('can be defended, with its own confidence, and the day goes on after it', async () => {
+    await answeredFork();
+    const before = store.state.history.answers.length;
+    const last = found(store.state.history.answers.at(-1), 'answer');
+    fireEvent.click(screen.getByRole('button', { name: 'Defend it in the chat' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Claude' }));
+    const body = `TR1-D${last.topic}-4.3.3`;
+    fireEvent.input(screen.getByLabelText('Paste result'), {
+      target: { value: `${body}-K${checkDigit(body)}` },
+    });
+    const { answers } = store.state.history;
+    expect(answers).toHaveLength(before + 1);
+    expect(answers.at(-1)).toMatchObject({
+      card: 'defend',
+      scenario: last.scenario,
+      confidence: last.confidence,
+      result: 'right',
+    });
+    fireEvent.click(screen.getByRole('link', { name: 'Go on with today' }));
+    await waitFor(() => {
+      expect(location.hash).not.toBe('#/defend');
+      expect(page()).not.toContain('Defend');
+    });
+    expect(hasFeedback()).toBe(false);
+  });
+
+  it('that was not defended after all is there again', async () => {
+    await answeredFork();
+    const asked = heading();
+    fireEvent.click(screen.getByRole('button', { name: 'Defend it in the chat' }));
+    fireEvent.click(await screen.findByRole('button', { name: 'Leave it' }));
+    await waitFor(() => {
+      expect(hasFeedback()).toBe(true);
+    });
+    expect(heading()).toBe(asked);
   });
 });

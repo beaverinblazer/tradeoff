@@ -7,9 +7,16 @@ import { episodeName } from '../episode/parts.ts';
 import { episodesDone } from '../schedule/boxes.ts';
 import { type LocalDay, localDay } from '../schedule/days.ts';
 import type { Deck } from '../schedule/deck.ts';
-import { type Answer, type History, isTest, recordEpisode } from '../schedule/history.ts';
+import {
+  type Answer,
+  type History,
+  isTest,
+  recordEpisode,
+  sessionsOnce,
+} from '../schedule/history.ts';
 import { type PlannedCard, planDay } from '../schedule/plan.ts';
 import { EPISODE_SECONDS, SECONDS } from '../schedule/rules.ts';
+import type { PutOff } from '../schedule/sessions.ts';
 
 /** One thing to do. */
 export type Step =
@@ -37,15 +44,13 @@ export interface Day {
   /** In the order they come; only those with something in them. */
   parts: readonly DayPart[];
   next: Step | undefined;
+  /** How many Defends may still follow an answer today. */
+  defends: number;
   /** The next episode is behind the final test. */
   waitsForTest: boolean;
   /** Every episode is done. */
   isCourseDone: boolean;
 }
-
-/** A mock review is extra; any other session stands for the day's episode. */
-const isExtra = ({ kind }: Session) => kind === 'mock-review';
-const sessionSeconds = (session: Session) => (isExtra(session) ? 30 : 15) * 60;
 
 const secondsOf = (cards: readonly Pick<Answer, 'card'>[]) =>
   cards.reduce((sum, { card }) => sum + SECONDS[card], 0);
@@ -57,16 +62,16 @@ function partOf({ card, part }: Answer): DayPart['id'] | undefined {
   return part === 'new' ? 'new' : 'reviews';
 }
 
-/** `due` is the AI session that is due, if one is. */
+/** `putOff`: the AI sessions the learner has put off. */
 export function dayOf(
   content: Content,
   deck: Deck,
   history: History,
   now: Date,
-  due?: Session,
+  putOff: PutOff = {},
 ): Day {
   const day = localDay(now);
-  const plan = planDay(deck, history, day);
+  const plan = planDay(deck, history, day, putOff);
   const done = episodesDone(history);
   const episodeOf = (id: string) =>
     found(
@@ -76,16 +81,15 @@ export function dayOf(
 
   const answers = history.answers.filter((answer) => answer.day === day && !isTest(answer));
   const episodes = deck.episodes.filter(({ id }) => done.get(id)?.day === day);
-  const numbers = new Set(history.sessions.flatMap((one) => (one.day === day ? one.session : [])));
+  const numbers = new Set(
+    sessionsOnce(history.sessions).flatMap((one) => (one.day === day ? one.session : [])),
+  );
   const sessions = content.sessions.filter(({ number }) => numbers.has(number));
-
-  // One session a day, in the place of an episode; one for the days without episodes, too.
-  const session = episodes.length === 0 && sessions.length === 0 ? due : undefined;
-  const isTaken = session !== undefined || sessions.some((one) => !isExtra(one));
-  const episode = plan.episode === undefined || isTaken ? undefined : episodeOf(plan.episode);
+  const session = content.sessions.find(({ number }) => number === plan.session);
+  const episode = plan.episode === undefined ? undefined : episodeOf(plan.episode);
   // What the episode will open is part of the day before it is open.
   const fresh = episode
-    ? planDay(deck, recordEpisode(history, episode.id, now), day).fresh
+    ? planDay(deck, recordEpisode(history, episode.id, now), day, putOff).fresh
     : plan.fresh;
 
   const cards = (id: DayPart['id'], title: string, left: readonly PlannedCard[]): DayPart => {
@@ -108,7 +112,12 @@ export function dayOf(
     secondsLeft: isDone ? 0 : seconds,
   });
   const sessionPart = (one: Session, isDone: boolean) =>
-    whole('session', `AI session: ${one.title}`, sessionSeconds(one), isDone);
+    whole(
+      'session',
+      `AI session: ${one.title}`,
+      deck.sessions.find(({ number }) => number === one.number)?.seconds ?? 0,
+      isDone,
+    );
   const episodePart = (one: Episode, isDone: boolean) =>
     whole('episode', `${episodeName(one)}: ${one.title}`, EPISODE_SECONDS, isDone);
 
@@ -139,6 +148,7 @@ export function dayOf(
       (session && { part: 'session', session }) ??
       (episode && { part: 'episode', episode }) ??
       step('new', plan.fresh[0]),
+    defends: plan.defends,
     waitsForTest: plan.finalTest.length > 0,
     isCourseDone: deck.episodes.every(({ id }) => done.has(id)),
   };

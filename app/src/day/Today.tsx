@@ -5,14 +5,12 @@ import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
 import { type Day, type DayPart, aboutMinutes, totals } from './day.ts';
-import { type Sessions, noSessions } from './sessions.ts';
 import { useDayNow, useToday } from './useDay.ts';
 import './day.css';
 
 export interface DayProps {
   content: Content;
   store: ProgressStore;
-  sessions?: Sessions;
 }
 
 /** In place of a day that can't be planned yet; what is wrong stands in the message over it. */
@@ -28,10 +26,10 @@ export function NotReady({ store }: { store: ProgressStore }) {
   );
 }
 
-export function Today({ content, store, sessions = noSessions }: DayProps) {
+export function Today({ content, store }: DayProps) {
   const { ready, history } = useProgress(store);
   const today = useToday();
-  const dayNow = useDayNow(content, store, sessions);
+  const dayNow = useDayNow(content, store);
   // Worked out again when the log or the date changes.
   const day = useMemo(() => (ready ? dayNow() : undefined), [ready, history, today, dayNow]);
   if (!day) return <NotReady store={store} />;
@@ -40,6 +38,13 @@ export function Today({ content, store, sessions = noSessions }: DayProps) {
       <h1>Today</h1>
       {day.next ? <Ahead day={day} /> : <Over day={day} />}
       {day.waitsForTest && <p class="empty">The last unit opens after the final test.</p>}
+      {content.sessions.length > 0 && (
+        <p>
+          <a class="button" href="#/sessions">
+            All AI sessions
+          </a>
+        </p>
+      )}
     </div>
   );
 }

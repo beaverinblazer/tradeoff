@@ -148,6 +148,13 @@ it('a weak decision is not brought back by a right answer on the day of the sess
   expect(placeOf(one)).toEqual({ box: 0, due: '2026-12-24' });
 });
 
+it('a code pasted again days later, on another device, does not send its weak decision back twice', () => {
+  const one = learner().meets(1, 'a').pastesCode(1);
+  one.on('2026-12-23').meets(1, 'b').on('2026-12-24');
+  const before = placeOf(one);
+  expect(placeOf(one.pastesCode(1))).toEqual(before);
+});
+
 it('a decision not taught yet is left alone when an AI session finds it weak', () => {
   const one = new Learner(manyDecisions(2), START).does('teach-1').endsSession(2);
   expect(placeOf(one, 2)).toBeUndefined();

@@ -71,10 +71,17 @@ functions; `place.ts` keeps where the learner is in it, in local storage, apart 
 `app/src/day/` is Today (`#/today`) and the running day (`#/day`). `day.ts` says, as a pure function,
 what the day holds, how far it is and what comes next; it is worked out again from the log after each
 answer, so nothing about the day itself is saved. `answered.ts` keeps the card whose answer is still on
-the screen, in local storage, for a reload. `sessions.ts` is where the AI sessions plug in:
-which one is due, and its screen. With `./tradeoff dev` running,
+the screen, in local storage, for a reload. With `./tradeoff dev` running,
 <http://localhost:5173/preview/day.html> is the app on the made-up course, with buttons for the next
 day, a month later and a fresh start.
+
+`app/src/sessions/` has the AI sessions: the prompt (`prompt.ts`), the result code (`code.ts`), Defend and
+Ask why, and their screens: `#/session/7`, `#/sessions` and `#/defend`. `planDay` says which session is
+due, in `plan.session`, and the running day leads to its address; the session leads back to `#/day`. The
+day gives `Card` its `AfterCard`, with Defend and Ask why, as `more`. What this browser remembers apart
+from the log (the chat app, what was put off, a Defend that waits for its result) is in `memo.ts`. To try
+them with a made-up course:
+<http://localhost:5173/preview/sessions.html>.
 
 `app/src/decisions/` is the list of decisions and the page of each, `app/src/growth/` the progress
 screen. Both take the course, the log and the day. What may be seen is decided in `standing.ts`. A

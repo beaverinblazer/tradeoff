@@ -262,6 +262,7 @@ const items = {
       title: 'FIXTURE: a boss fight',
       version: 1,
       unit: 1,
+      after: 'fixture-short',
       decisions: [13],
       persona: 'You are a senior engineer. Hold your ground.',
       case: 'FIXTURE: a made-up pitch.',

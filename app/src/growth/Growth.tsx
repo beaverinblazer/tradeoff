@@ -6,9 +6,11 @@ import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
 import type { LocalDay } from '../schedule/days.ts';
 import { type History, believable } from '../schedule/history.ts';
+import { COACHING } from '../sessions/words.ts';
 import { type SoFar, soFar } from './course.ts';
 import { FORGIVEN, daysLearned, streakOf } from './days.ts';
 import { type Figure, figuresOf } from './figures.ts';
+import { type SessionScore, sessionScores } from './scores.ts';
 import './growth.css';
 
 /** A share as a bar. The number stands beside it in words, so a reader is not told it twice. */
@@ -108,6 +110,22 @@ function FigureView({ title, about, bars, meaning }: Figure) {
   );
 }
 
+function SessionsPart({ scores }: { scores: readonly SessionScore[] }) {
+  return (
+    <section>
+      <h2>AI sessions</h2>
+      <dl>
+        {scores.map(({ id, label, points, most }) => (
+          <Row key={id} label={label} share={shareOf(points, most)}>
+            <strong>{points}</strong> of {most} points
+          </Row>
+        ))}
+      </dl>
+      <p class="aside">{COACHING}</p>
+    </section>
+  );
+}
+
 interface GrowthProps {
   content: Content;
   history: History;
@@ -121,6 +139,7 @@ export function GrowthView({ content, history, today }: GrowthProps) {
   }
   const near = believable(history, today);
   const course = soFar(content, history, today);
+  const scores = sessionScores(content.sessions, near);
   return (
     <>
       <CoursePart {...course} />
@@ -131,6 +150,7 @@ export function GrowthView({ content, history, today }: GrowthProps) {
           <FigureView key={figure.title} {...figure} />
         ))}
       </section>
+      {scores.length > 0 && <SessionsPart scores={scores} />}
     </>
   );
 }

@@ -2,8 +2,17 @@
 // expects that problem and no other.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import { sessionPrompt } from '../../app/src/sessions/prompt.ts';
+import { Session, SessionKind } from '../../content/schema/index.ts';
 import { contentProblems } from './check.ts';
-import { TODAY, filesWith, itemWith, problemsAfter, refused } from './fixture.ts';
+import {
+  TODAY,
+  filesWith,
+  itemWith,
+  problemsAfter,
+  refused,
+  refusedAmongOthers,
+} from './fixture.ts';
 import { audienceNamed } from './rules/audience.ts';
 import { monthsLater } from './rules/freshness.ts';
 
@@ -73,15 +82,28 @@ for (const [path, place, value, missing] of [
   ['scenarios/fixture-fork.json', 'domain', 'gone', 'domain "gone"'],
   ['scenarios/fixture-fork.json', 'key.sources[0].source', 'gone', 'source "gone"'],
   ['scenarios/fixture-compare.json', 'cases[1].domain', 'gone', 'domain "gone"'],
-  ['episodes/fixture-story.json', 'unit', 9, 'unit "9"'],
   ['episodes/fixture-story.json', 'diagram.id', 'gone', 'diagram "gone"'],
-  ['episodes/fixture-story.json', 'ladder.decision', 14, 'ladder of decision 14'],
   ['episodes/fixture-story.json', 'notes[0]', 'gone', 'note "gone"'],
   ['episodes/fixture-outage.json', 'exercise.postmortem', 'gone', 'source "gone"'],
-  ['sessions/fixture-boss.json', 'unit', 9, 'unit "9"'],
   ['sessions/fixture-boss.json', 'decisions[0]', 70, 'decision "70"'],
+  ['sessions/fixture-boss.json', 'after', 'gone', 'episode "gone"'],
 ] as const) {
   refused(
+    `every reference resolves: ${path} ${place}`,
+    path,
+    { [place]: value },
+    place,
+    `there is no ${missing}`,
+  );
+}
+
+// These also take a session out of its place.
+for (const [path, place, value, missing] of [
+  ['episodes/fixture-story.json', 'unit', 9, 'unit "9"'],
+  ['episodes/fixture-story.json', 'ladder.decision', 14, 'ladder of decision 14'],
+  ['sessions/fixture-boss.json', 'unit', 9, 'unit "9"'],
+] as const) {
+  refusedAmongOthers(
     `every reference resolves: ${path} ${place}`,
     path,
     { [place]: value },
@@ -136,7 +158,7 @@ test('every option a key names is one the decision has', () => {
 refused(
   'an episode teaches steps its ladder has',
   'episodes/fixture-story.json',
-  { 'ladder.steps': [3, 4] },
+  { 'ladder.steps': [1, 2, 3, 4] },
   'ladder.steps',
   'the ladder has 3 steps, so no step 4',
 );
@@ -220,7 +242,8 @@ for (const [what, path, place, value, named] of [
   ['boss fight', 'sessions/fixture-boss.json', 'decisions[0]', 90, 'decision 90'],
   ['mock review', 'sessions/fixture-mock.json', 'decisions', [90], 'decision 90'],
 ] as const) {
-  refused(
+  // Such a session is also about a decision not taught by then.
+  refusedAmongOthers(
     `a control is untaught: a ${what} may not refer to one`,
     path,
     { [place]: value },
@@ -236,6 +259,7 @@ test('the closing unit and a control’s own content may refer to controls', () 
     }),
     'sessions/fixture-boss.json': itemWith('sessions/fixture-boss.json', {
       unit: 3,
+      after: 'fixture-closing',
       decisions: [90],
     }),
   });
@@ -474,4 +498,157 @@ test('a scenario may quote its own people in its key', () => {
   const text = 'Engineers must know within a minute that the queue is full.';
   const changes = { text, 'key.decidedBy': [text], 'key.accepted[0].decidedBy': [text] };
   assert.deepEqual(problemsAfter('scenarios/fixture-fork.json', changes), []);
+});
+
+// Sessions in their place
+
+const BOSS = 'sessions/fixture-boss.json';
+const MOCK = 'sessions/fixture-mock.json';
+
+test('two sessions do not follow the same episode', () => {
+  const twin = itemWith(BOSS, { id: 'fixture-twin', number: 3 });
+  assert.deepEqual(contentProblems(filesWith({ 'sessions/fixture-twin.json': twin }), TODAY), [
+    {
+      file: 'sessions/fixture-twin.json',
+      at: 'after',
+      reason: `the session after "fixture-flaw" is already ${BOSS}`,
+    },
+  ]);
+});
+
+test('a mock review may follow the episode that a boss fight follows', () => {
+  assert.deepEqual(problemsAfter(MOCK, { checkpoint: 1, after: 'fixture-flaw' }), []);
+});
+
+const NOT_YET = "the ladder of decision 13 isn't done by then";
+refused(
+  'the mock review of week 0 is about no decision: nothing is taught yet',
+  MOCK,
+  { decisions: [13] },
+  'decisions[0]',
+  NOT_YET,
+);
+test('a session is not about a decision whose ladder has a step that no episode has taught', () => {
+  assert.deepEqual(problemsAfter('episodes/fixture-story.json', { 'ladder.steps': [1, 2] }), [
+    { file: BOSS, at: 'decisions[0]', reason: NOT_YET },
+  ]);
+});
+test('a session may be about a decision whose last ladder step its own episode teaches', () => {
+  const files = filesWith({
+    'episodes/fixture-story.json': itemWith('episodes/fixture-story.json', {
+      'ladder.steps': [1, 2],
+    }),
+    'episodes/fixture-flaw.json': itemWith('episodes/fixture-flaw.json', {
+      ladder: { decision: 13, steps: [3] },
+    }),
+  });
+  assert.deepEqual(contentProblems(files, TODAY), []);
+});
+test('a session is not about a decision whose ladder a later episode goes on with', () => {
+  const files = filesWith({
+    'episodes/fixture-outage.json': itemWith('episodes/fixture-outage.json', {
+      ladder: { decision: 13, steps: [3] },
+    }),
+  });
+  assert.deepEqual(contentProblems(files, TODAY), [
+    { file: BOSS, at: 'decisions[0]', reason: NOT_YET },
+  ]);
+});
+refused(
+  'a session is not about a decision that has no ladder',
+  BOSS,
+  { decisions: [14] },
+  'decisions[0]',
+  'decision 14 has no ladder yet',
+);
+refused(
+  'a session is in the unit of the episode it follows',
+  BOSS,
+  { unit: 2 },
+  'unit',
+  'the episode it follows is in unit 1, not 2',
+);
+
+test('the checkpoints come in their order', () => {
+  const review = (checkpoint: number, after: string) =>
+    itemWith(MOCK, {
+      id: `fixture-mock-${checkpoint}`,
+      number: 10 + checkpoint,
+      checkpoint,
+      after,
+    });
+  const check = (first: string, second: string) =>
+    contentProblems(
+      filesWith({
+        'sessions/fixture-mock-1.json': review(1, first),
+        'sessions/fixture-mock-2.json': review(2, second),
+      }),
+      TODAY,
+    );
+  assert.deepEqual(check('fixture-flaw', 'fixture-outage'), []);
+  assert.deepEqual(check('fixture-outage', 'fixture-flaw'), [
+    {
+      file: 'sessions/fixture-mock-2.json',
+      at: 'after',
+      reason: 'checkpoint 1 is not before it: sessions/fixture-mock-1.json',
+    },
+  ]);
+  assert.equal(check('fixture-flaw', 'fixture-flaw').length, 1);
+});
+
+// Prompts
+
+const readFixture = (item: unknown) => ({ value: Session.parse(item) });
+
+/** The boss fight's prompt, made exactly so long by its case. */
+const promptOf = (length: number) => {
+  const { value } = readFixture(itemWith(BOSS, { case: 'x' }));
+  const asked = [{ number: 13, question: 'FIXTURE: which way for 13?' }];
+  return { case: 'x'.repeat(length - sessionPrompt(value, asked).length + 1) };
+};
+
+test('a session’s whole prompt of exactly 6,000 characters passes', () => {
+  assert.deepEqual(problemsAfter(BOSS, promptOf(6000)), []);
+});
+refused(
+  'a session’s whole prompt, the app’s part included, holds at most 6,000 characters',
+  BOSS,
+  promptOf(6001),
+  'case',
+  'the whole prompt has 6001 characters; at most 6000 fit',
+);
+test('the questions of the decisions count as part of the prompt', () => {
+  const long = itemWith('decisions/13-fixture.json', { question: 'x'.repeat(6000) });
+  const found = contentProblems(filesWith({ 'decisions/13-fixture.json': long }), TODAY);
+  assert.deepEqual(
+    found.flatMap(({ file, at }) => (file.startsWith('sessions/') ? [[file, at]] : [])),
+    [[BOSS, 'case']],
+  );
+});
+for (const [name, path] of [
+  ['a fork’s', 'scenarios/fixture-fork.json'],
+  ['a messy case’s', 'scenarios/fixture-messy.json'],
+  ['a note card’s', 'scenarios/fixture-note.json'],
+] as const) {
+  test(`${name} prompts for Defend and Ask why hold at most 6,000 characters`, () => {
+    const [found, ...others] = problemsAfter(path, { 'key.why': 'x'.repeat(6000) });
+    assert.deepEqual(others, []);
+    assert.equal(found?.file, path);
+    assert.match(found.reason, /^its longest prompt for the chat has \d+ characters; at most 6000/);
+  });
+}
+test('a Defend’s prompt is measured by itself: it repeats the words that decide', () => {
+  const text = 'x'.repeat(3000);
+  const path = 'scenarios/fixture-fork.json';
+  const found = problemsAfter(path, { text, 'key.decidedBy': [text], 'key.accepted': [] });
+  assert.deepEqual(
+    found.map(({ file, at }) => [file, at]),
+    [[path, undefined]],
+  );
+});
+test('no prompt names a job title as the learner’s', () => {
+  for (const kind of SessionKind.options) {
+    const { value } = readFixture(itemWith(BOSS));
+    assert.equal(audienceNamed(sessionPrompt({ ...value, kind }, []), 'persona'), undefined);
+  }
 });

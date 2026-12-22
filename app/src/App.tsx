@@ -11,6 +11,9 @@ import { Notices } from './progress/Notices';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
 import { detailFromHash, routeFromHash } from './routes';
+import { DefendScreen } from './sessions/DefendScreen';
+import { SessionScreen } from './sessions/SessionScreen';
+import { Sessions } from './sessions/Sessions';
 
 interface ScreenProps {
   store: ProgressStore;
@@ -29,6 +32,21 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   day: ({ store, content }) => (
     <CourseGate content={content} title="Today">
       {(course) => <DayRun content={course} store={store} />}
+    </CourseGate>
+  ),
+  session: ({ store, content, detail }) => (
+    <CourseGate content={content} title="AI session">
+      {(course) => <SessionScreen number={Number(detail)} course={course} store={store} />}
+    </CourseGate>
+  ),
+  sessions: ({ store, content }) => (
+    <CourseGate content={content} title="AI sessions">
+      {(course) => <Sessions course={course} store={store} />}
+    </CourseGate>
+  ),
+  defend: ({ store, content }) => (
+    <CourseGate content={content} title="Defend your choice">
+      {(course) => <DefendScreen course={course} store={store} />}
     </CourseGate>
   ),
   decisions: ({ store, content, detail }) => (

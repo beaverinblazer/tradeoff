@@ -30,6 +30,11 @@ export const SECONDS: Record<AnswerKind, number> = {
 export const REVIEW_SECONDS = 9 * 60;
 export const NEW_SECONDS = 3 * 60;
 export const EPISODE_SECONDS = 6 * 60;
+/** An AI session, which takes the episode's place, and a mock review at a checkpoint. */
+export const SESSION_SECONDS = 15 * 60;
+export const MOCK_REVIEW_SECONDS = 30 * 60;
+/** A session put off does not take an episode's place again for so many days. */
+export const PUT_OFF_DAYS = 7;
 /** After the course: reviews and the messy case together. */
 export const AFTER_COURSE_SECONDS = 5 * 60;
 

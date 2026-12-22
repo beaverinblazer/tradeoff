@@ -12,7 +12,7 @@ import {
   recordEpisode,
   recordSession,
 } from '../schedule/history.ts';
-import { aboutMinutes, dayOf, totals } from './day.ts';
+import { type Day, aboutMinutes, dayOf, totals } from './day.ts';
 
 const content = fixtureContent();
 const deck = deckOf(content);
@@ -33,11 +33,10 @@ const answer = (more: Partial<Answer>): Omit<Answer, 'at' | 'day'> => ({
 /** The first two episodes are done: 13 has been open since the second. */
 const begun = (): History =>
   recordEpisode(recordEpisode(emptyHistory(), 'fixture-lunch', at(1)), 'fixture-weak-point', at(2));
-const day = (history: History, now: Date, due?: Session) => dayOf(content, deck, history, now, due);
-const ids = (history: History, now: Date, due?: Session) =>
-  day(history, now, due).parts.map(({ id }) => id);
-const part = (history: History, now: Date, id: string, due?: Session) =>
-  day(history, now, due).parts.find((one) => one.id === id);
+const day = (history: History, now: Date) => dayOf(content, deck, history, now);
+const ids = (history: History, now: Date) => day(history, now).parts.map(({ id }) => id);
+const part = (history: History, now: Date, id: string) =>
+  day(history, now).parts.find((one) => one.id === id);
 
 describe('what the day holds', () => {
   it('comes in order: reviews, messy case, episode, new decisions', () => {
@@ -103,46 +102,73 @@ describe('what the day holds', () => {
 });
 
 describe('an AI session that is due', () => {
+  /** The day of a course whose one session follows the second episode. */
+  const withSession = (history: History, now: Date, more: Partial<Session> = {}, putOff = {}) => {
+    const one: Session = { ...session, after: 'fixture-weak-point', ...more };
+    const course = { ...content, sessions: [one] };
+    return dayOf(course, deckOf(course), history, now, putOff);
+  };
+  const idsOf = ({ parts }: Day) => parts.map(({ id }) => id);
+
   it('takes the place of the episode, and of what that would open', () => {
-    const history = begun();
-    expect(part(history, at(5), 'episode')).toBeDefined();
-    expect(day(history, at(5), session).parts.map(({ id }) => id)).not.toContain('episode');
-    expect(part(history, at(5), 'session', session)).toMatchObject({
+    expect(ids(begun(), at(5))).toContain('episode');
+    const due = withSession(begun(), at(5));
+    expect(idsOf(due)).not.toContain('episode');
+    expect(due.parts.find(({ id }) => id === 'session')).toMatchObject({
       left: 1,
       secondsLeft: 15 * 60,
     });
-    expect(day(begun(), at(5), session).next).toEqual({ part: 'session', session });
+    expect(due.next).toMatchObject({ part: 'session', session: { number: session.number } });
   });
 
   it('waits for another day once an episode was done', () => {
-    expect(ids(begun(), at(2), session)).not.toContain('session');
+    expect(idsOf(withSession(begun(), at(2)))).not.toContain('session');
   });
 
-  it('stands for the day’s episode once it is done, and no second one comes', () => {
+  it('leaves the episode its place when it is put off', () => {
+    const day5 = withSession(begun(), at(5), {}, { [session.number]: '2026-12-05' });
+    expect(idsOf(day5)).toContain('episode');
+    expect(idsOf(day5)).not.toContain('session');
+  });
+
+  it('stands for the day’s episode once it is done', () => {
     const history = recordSession(begun(), session.number, [], at(5));
-    expect(ids(history, at(5), { ...session, number: 7 })).not.toContain('episode');
-    expect(part(history, at(5), 'session')).toMatchObject({ done: 1, left: 0 });
-    expect(day(history, at(5), { ...session, number: 7 }).next?.part).not.toBe('session');
-    expect(ids(history, at(6))).toContain('episode');
+    const after = withSession(history, at(5));
+    expect(idsOf(after)).not.toContain('episode');
+    expect(after.parts.find(({ id }) => id === 'session')).toMatchObject({ done: 1, left: 0 });
+    expect(idsOf(withSession(history, at(6)))).toContain('episode');
+  });
+
+  it('is not of a day on which only its code came again', () => {
+    const scoring = { scores: [1], chat: 'claude', prompt: '1.1', source: 'code' } as const;
+    const paste = (history: History, on: number) =>
+      recordSession(history, session.number, [], at(on), { ...scoring, scores: [1] });
+    const again = withSession(paste(paste(begun(), 5), 6), at(6));
+    expect(idsOf(again)).not.toContain('session');
+    expect(idsOf(again)).toContain('episode');
   });
 
   it('that is a mock review is extra: the episode follows it', () => {
-    const mock: Session = { ...session, kind: 'mock-review', checkpoint: 0 };
-    const withMock = { ...content, sessions: [mock] };
-    const history = recordSession(begun(), mock.number, [], at(5));
-    const parts = dayOf(withMock, deck, history, at(5)).parts.map(({ id }) => id);
-    expect(parts).toContain('episode');
-    expect(
-      dayOf(withMock, deck, begun(), at(5), mock).parts.find(({ id }) => id === 'session'),
-    ).toMatchObject({ secondsLeft: 30 * 60 });
+    const mock = { kind: 'mock-review', checkpoint: 1 } as const;
+    const due = withSession(begun(), at(5), mock);
+    expect(idsOf(due)).toEqual(expect.arrayContaining(['session', 'episode']));
+    expect(idsOf(due).indexOf('session')).toBeLessThan(idsOf(due).indexOf('episode'));
+    expect(due.next?.part).toBe('session');
+    expect(due.parts.find(({ id }) => id === 'session')).toMatchObject({ secondsLeft: 30 * 60 });
+    const history = recordSession(begun(), session.number, [], at(5));
+    expect(withSession(history, at(5), mock).next?.part).toBe('episode');
   });
 });
 
 describe('the end of the course', () => {
+  /** Every episode but the last ones, and the one AI session. */
   const all = (but: number) =>
     deck.episodes
       .slice(0, deck.episodes.length - but)
-      .reduce((history, { id }, i) => recordEpisode(history, id, at(i + 1)), emptyHistory());
+      .reduce(
+        (history, { id }, i) => recordEpisode(history, id, at(i + 1)),
+        recordSession(emptyHistory(), session.number, [], at(1)),
+      );
 
   it('says that the closing unit waits for the final test', () => {
     expect(day(all(1), at(20)).waitsForTest).toBe(true);

@@ -1,7 +1,16 @@
 import { z } from 'zod';
 
 // The screens the shell can show; later issues add theirs here.
-const Route = z.enum(['today', 'day', 'decisions', 'progress', 'backup']);
+const Route = z.enum([
+  'today',
+  'day',
+  'session',
+  'sessions',
+  'defend',
+  'decisions',
+  'progress',
+  'backup',
+]);
 export type Route = z.infer<typeof Route>;
 
 const partsOf = (hash: string) => hash.replace(/^#\/?/, '').split('/');

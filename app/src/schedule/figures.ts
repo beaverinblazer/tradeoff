@@ -93,9 +93,14 @@ export function seenAgainstUnseen(history: History, { from, to }: Period = {}) {
   return { seen: both(seen, unseen), unseen: both(unseen, seen) };
 }
 
-/** Whether confidence follows accuracy: how often each tap was right, over all practice. */
+/**
+ * Whether confidence follows accuracy: how often each tap was right, over all practice. A Defend has
+ * no tap of its own: it carries that of the card it follows.
+ */
 export function calibration({ answers }: History, period: Period = {}): Record<Confidence, Tally> {
-  const practice = answers.filter((answer) => !isTest(answer) && isIn(period)(answer));
+  const practice = answers.filter(
+    (answer) => !isTest(answer) && answer.card !== 'defend' && isIn(period)(answer),
+  );
   const at = (confidence: Confidence) =>
     tally(practice.filter((answer) => answer.confidence === confidence));
   return { low: at('low'), medium: at('medium'), high: at('high') };

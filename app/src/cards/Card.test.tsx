@@ -378,3 +378,40 @@ describe('after the answer', () => {
     expect(folded?.textContent).toContain('Which language');
   });
 });
+
+describe('what goes on after a card', () => {
+  const more = vi.fn<NonNullable<CardProps['more']>>(() => <textarea aria-label="more" />);
+
+  it('the answer comes with what was picked', () => {
+    show(messy);
+    tap('radio', /Queue/);
+    type('a broker');
+    tap('button', 'High');
+    expect(onAnswer).toHaveBeenCalledExactlyOnceWith(
+      { result: 'right', confidence: 'high' },
+      { picks: ['B'], cost: 'a broker' },
+    );
+  });
+
+  it('more can be done with an answered card, and not before', () => {
+    show(messy, { more });
+    expect(more).not.toHaveBeenCalled();
+    answerByTouch(messy);
+    expect(more).toHaveBeenCalledWith({ picks: ['A'], cost: 'a broker' });
+    expect(screen.getByLabelText('more')).toBeTruthy();
+  });
+
+  it('never in a test', () => {
+    show(messy, { more, hidesAnswer: true });
+    answerByTouch(messy);
+    expect(more).not.toHaveBeenCalled();
+  });
+
+  it('Enter in a text there does not leave the card', () => {
+    show(messy, { more });
+    answerByTouch(messy);
+    screen.getByLabelText('more').focus();
+    press('Enter');
+    expect(onNext).not.toHaveBeenCalled();
+  });
+});

@@ -11,17 +11,17 @@ import { episodeName, stillFits } from '../episode/parts.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { emptyHistory, recordAnswer, recordEpisode } from '../schedule/history.ts';
+import { AfterCard } from '../sessions/AfterCard.tsx';
 import { answered } from './answered.ts';
 import { type Day, type Step, aboutMinutes, totals } from './day.ts';
-import { type Sessions, noSessions } from './sessions.ts';
 import { type DayProps, NotReady } from './Today.tsx';
 import { type DayNow, useDayNow } from './useDay.ts';
 import './day.css';
 
 /** Planned only once the log is here: before that, everything would look new. */
-export function DayRun({ sessions = noSessions, ...props }: DayProps) {
+export function DayRun(props: DayProps) {
   const { ready } = useProgress(props.store);
-  return ready ? <Run {...props} sessions={sessions} /> : <NotReady store={props.store} />;
+  return ready ? <Run {...props} /> : <NotReady store={props.store} />;
 }
 
 /** In place of this screen, so that Back does not lead into a day that is over. */
@@ -62,16 +62,18 @@ function start(content: Content, store: ProgressStore, dayNow: DayNow): At {
   return { day: dayNow(), count: 0 };
 }
 
-function Run({ content, store, sessions }: Required<DayProps>) {
-  const dayNow = useDayNow(content, store, sessions);
+function Run({ content, store }: DayProps) {
+  const dayNow = useDayNow(content, store);
   const [{ day, count, before }, setAt] = useState(() => start(content, store, dayNow));
   /** How much of an episode is done: it is one thing to do, but a long one. */
   const [share, setShare] = useState(0);
 
-  const isOver = !day.next;
+  // A session has an address of its own: the learner comes back to it from another app.
+  const { next } = day;
+  const away = !next ? '#/today' : next.part === 'session' && `#/session/${next.session.number}`;
   useLayoutEffect(() => {
-    if (isOver) toToday();
-  }, [isOver]);
+    if (away) location.replace(away);
+  }, [away]);
 
   const onNext = () => {
     answered.forget();
@@ -84,18 +86,18 @@ function Run({ content, store, sessions }: Required<DayProps>) {
     }
   };
 
-  if (!day.next) return null;
+  if (!next || next.part === 'session') return null;
   return (
     <div class="day">
-      <Bar day={day} step={day.next} share={share} />
+      <Bar day={day} step={next} share={share} />
       <StepScreen
         key={count}
-        step={day.next}
+        step={next}
         day={day.day}
         before={before}
         content={content}
         store={store}
-        Session={sessions.Screen}
+        dayNow={dayNow}
         onNext={onNext}
         onShare={setShare}
       />
@@ -103,17 +105,15 @@ function Run({ content, store, sessions }: Required<DayProps>) {
   );
 }
 
+/** What is done on this screen. */
+type StepHere = Exclude<Step, { part: 'session' }>;
+
 /** Where the learner is in the day. */
-function Bar({ day, step, share }: { day: Day; step: Step; share: number }) {
+function Bar({ day, step, share }: { day: Day; step: StepHere; share: number }) {
   const { secondsDone, secondsLeft } = totals(day);
   const part = day.parts.find((one) => one.id === step.part && one.left > 0);
   const name = { reviews: 'Reviews', messy: 'Messy case', new: 'New decisions' };
-  const title =
-    step.part === 'episode'
-      ? episodeName(step.episode)
-      : step.part === 'session'
-        ? 'AI session'
-        : name[step.part];
+  const title = step.part === 'episode' ? episodeName(step.episode) : name[step.part];
   const count = part ? part.done + part.left : 0;
   // In time, as the text says it: an episode is one thing, and most of the day.
   const secondsShared = share * (part?.secondsLeft ?? 0);
@@ -135,22 +135,20 @@ function Bar({ day, step, share }: { day: Day; step: Step; share: number }) {
 }
 
 interface StepProps {
-  step: Step;
+  step: StepHere;
   /** The day it was planned for. */
   day: Day['day'];
   before: Given | undefined;
   content: Content;
   store: ProgressStore;
-  Session: Sessions['Screen'];
+  dayNow: DayNow;
   onNext: () => void;
   onShare: (share: number) => void;
 }
 
 function StepScreen(props: StepProps) {
-  const { step, day, before, content, store, Session, onNext, onShare } = props;
+  const { step, day, before, content, store, dayNow, onNext, onShare } = props;
   switch (step.part) {
-    case 'session':
-      return <Session session={step.session} content={content} store={store} onNext={onNext} />;
     case 'episode': {
       const { episode } = step;
       return (
@@ -191,6 +189,22 @@ function StepScreen(props: StepProps) {
             }
           }}
           onNext={onNext}
+          more={(given) => {
+            const { answers } = store.state.history;
+            const answer = answers.findLast((one) => one.scenario === card.scenario);
+            return (
+              answer && (
+                <AfterCard
+                  scenario={scenario}
+                  library={content}
+                  planned={card}
+                  given={given}
+                  confidence={answer.confidence}
+                  defends={dayNow().defends}
+                />
+              )
+            );
+          }}
         />
       );
     }

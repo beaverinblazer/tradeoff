@@ -101,7 +101,11 @@ export function AnsweredCard({
   );
 }
 
-export function FeedbackView({ feedback, ...end }: EndProps & { feedback: Feedback }) {
+export function FeedbackView({
+  feedback,
+  children,
+  ...end
+}: EndProps & { feedback: Feedback; children?: ComponentChildren }) {
   const { result, contested, groups, sources, sourcesTitle, checked } = feedback;
   const heading = (
     <>
@@ -121,6 +125,7 @@ export function FeedbackView({ feedback, ...end }: EndProps & { feedback: Feedba
         <GroupView key={i} {...group} />
       ))}
       <Sources sources={sources} title={sourcesTitle} checked={checked} />
+      {children}
     </AnsweredCard>
   );
 }

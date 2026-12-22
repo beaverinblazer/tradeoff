@@ -112,6 +112,13 @@ it('calibration gives the accuracy of each confidence, the tests left out', () =
   expect(calibration(one.history, { from: NEXT }).high.answers).toBe(0);
 });
 
+it('calibration leaves a Defend out: its confidence was tapped for the card before it', () => {
+  const one = learner()
+    .answers(card('a'), 'right', 'high')
+    .answers(card('a', { card: 'defend' }), 'wrong', 'high');
+  expect(calibration(one.history).high).toEqual({ answers: 1, accuracy: 1 });
+});
+
 it('the two tests are counted apart, the controls apart from what was taught', () => {
   const deck = deckWith({ decisions: [decision(1), decision(90, 3)] });
   const one = new Learner(deck, START)

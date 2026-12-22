@@ -1,7 +1,14 @@
 // When each topic is next due, worked out from the log.
 import { addDays, type LocalDay } from './days.ts';
 import type { Deck, Topic } from './deck.ts';
-import { type Answer, type History, type TopicId, inOrder, isTest } from './history.ts';
+import {
+  type Answer,
+  type History,
+  type TopicId,
+  inOrder,
+  isTest,
+  sessionsOnce,
+} from './history.ts';
 import { INTERVAL_DAYS, LAST_BOX, earlyBy } from './rules.ts';
 
 export interface Place {
@@ -71,7 +78,7 @@ export function placesOf(deck: Deck, history: History): Map<TopicId, Place> {
     addTo(answers, answer.topic, answer);
   }
   const weak = new Map<TopicId, { at: string; day: LocalDay }[]>();
-  for (const { weak: found, at, day } of history.sessions) {
+  for (const { weak: found, at, day } of sessionsOnce(history.sessions)) {
     for (const topic of found) addTo(weak, topic, { at, day });
   }
 

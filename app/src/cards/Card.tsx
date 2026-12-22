@@ -1,5 +1,6 @@
 // One card of the schedule: a scenario, asked and graded by its key.
 import type { Scenario } from '@tradeoff/content/schema';
+import type { ComponentChildren } from 'preact';
 import type { Answer } from '../schedule/history.ts';
 import { Asked } from './Asked.tsx';
 import { feedbackOf } from './feedback.ts';
@@ -14,6 +15,8 @@ export interface CardProps {
   onAnswer: (answer: Pick<Answer, 'result' | 'confidence'>, given: Given) => void;
   /** The learner has read the answer. */
   onNext: () => void;
+  /** More to do with an answered card, above Next; never in a test. */
+  more?: ((given: Given) => ComponentChildren) | undefined;
   /** In a test: the card says only that the answer is in. */
   hidesAnswer?: boolean;
   /** An answer given before, shown again with what came after it. */
@@ -26,6 +29,7 @@ export const Card = ({
   library,
   onAnswer,
   onNext,
+  more,
   hidesAnswer = false,
   before,
 }: CardProps) => (
@@ -39,5 +43,6 @@ export const Card = ({
       onAnswer({ result: grade(scenario, given), confidence }, given);
     }}
     onNext={onNext}
+    more={more}
   />
 );

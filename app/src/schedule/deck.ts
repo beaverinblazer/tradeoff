@@ -1,6 +1,15 @@
 // The course as the scheduler sees it: topics in course order, each with its practice.
-import type { CardKind, Course, Decision, Episode, Note, Scenario } from '@tradeoff/content/schema';
+import type {
+  CardKind,
+  Course,
+  Decision,
+  Episode,
+  Note,
+  Scenario,
+  Session,
+} from '@tradeoff/content/schema';
 import type { TopicId } from './history.ts';
+import { MOCK_REVIEW_SECONDS, SESSION_SECONDS } from './rules.ts';
 
 /** The content the scheduler reads; the app's own content fits as it is. */
 export interface Content {
@@ -9,6 +18,7 @@ export interface Content {
   notes: readonly Pick<Note, 'id' | 'decisions'>[];
   scenarios: readonly CardOf<Scenario>[];
   episodes: readonly Pick<Episode, 'id' | 'unit' | 'place' | 'ladder' | 'notes'>[];
+  sessions: readonly Pick<Session, 'number' | 'kind' | 'after'>[];
 }
 
 /** A scenario without its text and key. */
@@ -31,11 +41,22 @@ export interface Topic {
   confusedWith: ReadonlySet<TopicId>;
 }
 
+export interface PlannedSession {
+  number: number;
+  /** The episode it follows; none for the mock review before the course. */
+  after: string | undefined;
+  /** A mock review: its day has an episode too. */
+  isExtra: boolean;
+  seconds: number;
+}
+
 export interface Deck {
   /** In course order. */
   topics: readonly Topic[];
   /** In course order. */
   episodes: readonly { id: string; closing: boolean }[];
+  /** AI sessions, in course order. */
+  sessions: readonly PlannedSession[];
   /** The closing unit's decisions, untaught until the final test is done. */
   controls: ReadonlySet<TopicId>;
   finalTest: readonly string[];
@@ -44,7 +65,7 @@ export interface Deck {
 const topicOf = (scenario: Content['scenarios'][number]): TopicId =>
   scenario.card === 'note' ? scenario.note : scenario.decision;
 
-export function deckOf({ course, decisions, notes, scenarios, episodes }: Content): Deck {
+export function deckOf({ course, decisions, notes, scenarios, episodes, sessions }: Content): Deck {
   const closingUnit = course.units.find((unit) => unit.kind === 'closing')?.number;
   const controls = new Set<TopicId>(
     decisions.filter((decision) => decision.unit === closingUnit).map(({ number }) => number),
@@ -108,9 +129,20 @@ export function deckOf({ course, decisions, notes, scenarios, episodes }: Conten
 
   const place = new Map(ordered.map((episode, i) => [episode.id, i]));
   const opens = ({ taughtBy }: Topic) => place.get(taughtBy.at(-1) ?? '') ?? 0;
+  const isMock = ({ kind }: Content['sessions'][number]) => kind === 'mock-review';
+  const follows = ({ after }: Content['sessions'][number]) => place.get(after ?? '') ?? -1;
   return {
     topics: topics.sort((a, b) => opens(a) - opens(b)),
     episodes: ordered.map(({ id, unit }) => ({ id, closing: unit === closingUnit })),
+    // A mock review comes after the session that closes the unit.
+    sessions: [...sessions]
+      .sort((a, b) => follows(a) - follows(b) || Number(isMock(a)) - Number(isMock(b)))
+      .map((session) => ({
+        number: session.number,
+        after: session.after,
+        isExtra: isMock(session),
+        seconds: isMock(session) ? MOCK_REVIEW_SECONDS : SESSION_SECONDS,
+      })),
     controls,
     finalTest: course.tests.final,
   };

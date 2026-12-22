@@ -1,10 +1,11 @@
 // FIXTURE: a small made-up course, and a learner who goes through it by day and by answer.
-import type { CardKind } from '@tradeoff/content/schema';
+import type { CardKind, SessionKind } from '@tradeoff/content/schema';
 import { type Content, type Deck, deckOf } from './deck.ts';
 import {
   type Confidence,
   type History,
   type Result,
+  type Scoring,
   type TopicId,
   emptyHistory,
   recordAnswer,
@@ -12,6 +13,7 @@ import {
   recordSession,
 } from './history.ts';
 import { type PlannedCard, planDay } from './plan.ts';
+import type { PutOff } from './sessions.ts';
 
 /** A scenario of a decision, or of a note when the topic is an id. */
 export function scenario(
@@ -49,6 +51,13 @@ export const episode = (id: string, place: number, teaches?: TopicId, unit = 1) 
   ladder: typeof teaches === 'number' ? { decision: teaches, steps: [1] } : undefined,
 });
 
+/** An AI session after an episode, or a mock review; without an episode it opens the course. */
+export const session = (
+  number: number,
+  after: string | undefined,
+  kind: SessionKind = 'boss-fight',
+) => ({ number, after, kind });
+
 /** A course of three units, the last one the closing unit. */
 export const deckWith = ({ course, ...content }: Partial<Content>): Deck =>
   deckOf({
@@ -56,6 +65,7 @@ export const deckWith = ({ course, ...content }: Partial<Content>): Deck =>
     notes: [],
     scenarios: [],
     episodes: [],
+    sessions: [],
     ...content,
     course: {
       units: [
@@ -84,6 +94,7 @@ export const manyDecisions = (count: number, scenarios = 9): Deck => {
 /** A learner on a day. Every answer takes a minute. */
 export class Learner {
   history: History = emptyHistory();
+  putOff: PutOff = {};
   private clock = 0;
 
   constructor(
@@ -103,7 +114,7 @@ export class Learner {
   }
 
   get plan() {
-    return planDay(this.deck, this.history, this.day);
+    return planDay(this.deck, this.history, this.day, this.putOff);
   }
 
   does(...episodes: string[]) {
@@ -125,6 +136,27 @@ export class Learner {
   /** Answers a review of a topic that today's plan may not hold. */
   meets(topic: TopicId, id: string, result: Result = 'right', card: PlannedCard['card'] = 'fork') {
     return this.answers({ topic, scenario: id, card, part: 'review' }, result);
+  }
+
+  /** Puts an AI session off, today. */
+  putsOff(number: number) {
+    this.putOff = { ...this.putOff, [number]: this.day };
+    return this;
+  }
+
+  /** Does the AI session that is due. */
+  doesSession(...weak: number[]) {
+    const { session: due } = this.plan;
+    if (due === undefined) throw new Error('no session is due');
+    this.history = recordSession(this.history, due, weak, this.now());
+    return this;
+  }
+
+  /** The same result code each time, with these weak decisions. */
+  pastesCode(...weak: number[]) {
+    const scoring: Scoring = { scores: [1, 2], chat: 'claude', prompt: '1.1', source: 'code' };
+    this.history = recordSession(this.history, 1, weak, this.now(), scoring);
+    return this;
   }
 
   endsSession(...weak: number[]) {

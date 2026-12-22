@@ -26,6 +26,8 @@ interface CommonProps {
   feedbackOf: (given: Given) => Feedback | undefined;
   /** The learner has read the answer. */
   onNext: () => void;
+  /** More to do once the feedback is there, above Next. */
+  more?: ((given: Given) => ComponentChildren) | undefined;
   /** An answer given before, shown again with what came after it. */
   before?: Given | undefined;
   /** What stands over the question. Its first h2, with a tabIndex, then takes the focus at the start. */
@@ -43,7 +45,7 @@ export type AskedProps = CommonProps & AnswerProps;
 
 /** Give it a key of its own for each question: nothing of the last one may stay. */
 export function Asked(props: AskedProps) {
-  const { question, feedbackOf, onNext, before, intro, drawing } = props;
+  const { question, feedbackOf, onNext, more, before, intro, drawing } = props;
   const [given, setGiven] = useState<Given>(before ?? { picks: [] });
   const [isAnswered, setAnswered] = useState(before !== undefined);
   const feedback = isAnswered ? feedbackOf(given) : undefined;
@@ -79,8 +81,8 @@ export function Asked(props: AskedProps) {
     const { key, target } = event;
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (!(target instanceof Element)) return;
-    // On a link or a button, Enter is that one's own; on the part that is already chosen, it answers.
-    const own = target.closest('a, button, summary');
+    // On a link, a button or a text, Enter is that one's own; on the part that is already chosen, it answers.
+    const own = target.closest('a, button, summary, textarea');
     const isChosen = own?.getAttribute('aria-pressed') === 'true' && missing === undefined;
     const isEnter = key === 'Enter' && (!own || isChosen);
     if (isAnswered) {
@@ -145,7 +147,11 @@ export function Asked(props: AskedProps) {
       {isAnswered && !feedback && (
         <AnsweredCard headingRef={result} heading="Your answer is in" onNext={onNext} />
       )}
-      {feedback && <FeedbackView headingRef={result} feedback={feedback} onNext={onNext} />}
+      {feedback && (
+        <FeedbackView headingRef={result} feedback={feedback} onNext={onNext}>
+          {more?.(given)}
+        </FeedbackView>
+      )}
     </article>
   );
 }

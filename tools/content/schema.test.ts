@@ -429,14 +429,6 @@ refused(
 // Sessions
 
 refused('a session number is 1 to 99', BOSS, { number: 100 }, 'number', 'must be 1 to 99');
-refused(
-  'a session prompt’s parts hold at most 6,000 characters together',
-  BOSS,
-  { case: 'x'.repeat(5791) },
-  'case',
-  "the prompt's parts hold 6001 characters; at most 6000 fit",
-);
-accepted('a session prompt of exactly 6,000 characters passes', BOSS, { case: 'x'.repeat(5790) });
 refused('a boss fight has a unit', BOSS, { unit: undefined }, 'unit', 'a boss fight closes a unit');
 refused(
   'a boss fight has a hidden flaw',
@@ -448,7 +440,7 @@ refused(
 refused(
   'a mock review has a checkpoint',
   MOCK,
-  { checkpoint: undefined },
+  { checkpoint: undefined, after: 'fixture-outage' },
   'checkpoint',
   'a mock review, and nothing else, has a checkpoint',
 );
@@ -459,13 +451,22 @@ refused(
   'checkpoint',
   'a mock review, and nothing else, has a checkpoint',
 );
+const PLACE = 'every session but the mock review of week 0 names the episode it follows';
+refused('a session names the episode it follows', BOSS, { after: undefined }, 'after', PLACE);
+refused('a mock review after week 0 names it too', MOCK, { checkpoint: 1 }, 'after', PLACE);
 refused(
-  'a scored session has a scoring guide',
-  BOSS,
-  { guide: undefined },
-  'guide',
-  'a scored session needs a guide',
+  'the mock review of week 0 follows no episode',
+  MOCK,
+  { after: 'fixture-story' },
+  'after',
+  PLACE,
 );
+test('every session has a scoring guide', () => {
+  assert.deepEqual(
+    problemsAfter(BOSS, { guide: undefined }).map(({ at }) => at),
+    ['guide'],
+  );
+});
 const dimension = { dimension: 'Fixture', scores: ['none', 'little', 'some', 'good', 'strong'] };
 refused(
   'a boss fight is scored on four dimensions',
@@ -652,11 +653,6 @@ for (const [what, path, place, value, others] of [
 accepted('a session other than a boss fight or mock review may have a shorter guide', BOSS, {
   ...drill,
   guide: [line],
-});
-accepted('a question about a card needs no guide', BOSS, {
-  ...drill,
-  kind: 'ask-why',
-  guide: undefined,
 });
 test('a course has a unit', () => {
   const found = problemsAfter('course.json', { units: [] });

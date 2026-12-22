@@ -150,6 +150,34 @@ So a pass says only that the answer is not named. The other two guards:
    named a tool, which the check catches too: how well the runs find an answer told in other words is
    not measured yet.
 
+## Writing an AI session
+
+A file in `sessions/` holds the parts of the prompt that are its own. The app adds how that kind of session
+goes, the grading step and the format of the result code (`app/src/sessions/prompt.ts`).
+
+- **Its place.** `after` names the episode it follows; only the mock review of week 0 has none. Two sessions
+  can't follow the same episode, but a mock review may stand beside one. A session's `unit` is that of its
+  episode, and the mock reviews come in the order of their checkpoints.
+- **`decisions`** are those it can find weak. The learner must have done their whole ladders by then, so the
+  mock review of week 0 names none.
+- **Length.** The whole prompt fits 6,000 characters. The app's part takes about 2,000 of them, which
+  leaves about 4,000 for the persona, the case, the flaws and the guide.
+- **`case`** is on the learner's screen before the start in a `your-design`, a `teach-back` and a
+  `field-mission`, so write it to the learner, with nothing that gives the grading away. In the other kinds
+  only the chat reads it, and it tells the case itself.
+- **`hiddenFlaws`** are shown to the learner once the result is in: write each as a sentence that also
+  teaches. What gives a flaw away belongs here, never in `title` or a `dimension`.
+- **`guide`** has four lines in a boss fight and five in a mock review. The learner reads its words next to
+  the scores, so they describe what was said, not the person.
+- **`version`** goes up with any change to the file. It is saved with each score, and scores from an older
+  version are shown without the new words.
+
+- **A mock review's `case`** has the numbers and the awkward facts too: the chat opens with the task alone
+  and gives each of them only when it is asked. Say what the task is first.
+
+Defend and Ask why have no files: their prompts are made from the card. The check measures the longest one
+each card can give, which also has to fit 6,000 characters.
+
 ## Adding a rule
 
 A rule about one file goes into its schema. A rule between files, or one that needs today's date, is

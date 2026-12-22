@@ -1,8 +1,12 @@
+import type { Session } from '@tradeoff/content/schema';
 import { cleanup, render, screen, waitFor } from '@testing-library/preact';
 import { afterEach, describe, expect, it } from 'vitest';
 import { after, course, testCard, upToFinalTest } from '../decisions/fixture.ts';
 import { ProgressStore } from '../progress/store.ts';
 import type { Learner } from '../schedule/fixture.ts';
+import { type History, emptyHistory, recordSession } from '../schedule/history.ts';
+import { course as sessionCourse } from '../sessions/fixture.ts';
+import { COACHING } from '../sessions/words.ts';
 import { Growth, GrowthView } from './Growth.tsx';
 
 afterEach(cleanup);
@@ -106,9 +110,58 @@ describe('whether it works', () => {
     for (let i = 1; i <= 20; i++) one.meets(i, `d-${i}-1`, 'wrong');
     expect(show(one)).toContain('it helps to leave new episodes for a few days');
   });
+});
 
-  it('says nothing about AI sessions, which have no scores yet', () => {
-    expect(show(after('teach-1').endsSession(1))).not.toMatch(/session|score/i);
+describe('the scores of the AI sessions', () => {
+  const [mock] = sessionCourse.sessions.filter(({ kind }) => kind === 'mock-review');
+  const [boss] = sessionCourse.sessions.filter(({ kind }) => kind === 'boss-fight');
+  const withSessions = { ...course, sessions: sessionCourse.sessions };
+  const scored = (
+    log: History,
+    session: Session | undefined,
+    day: number,
+    scores: number[],
+    source: 'code' | 'self' = 'code',
+  ) =>
+    recordSession(log, session?.number ?? 0, [], new Date(2026, 11, day, 9), {
+      scores,
+      chat: 'claude',
+      prompt: '1.2',
+      source,
+    });
+  const showLog = (history: History) =>
+    render(<GrowthView content={withSessions} history={history} today="2026-12-24" />).container
+      .textContent;
+
+  it('are not mentioned while there are none', () => {
+    const text = show(after('teach-1').endsSession(1), withSessions);
+    expect(text).not.toMatch(/AI session|of \d+ points|coaching/i);
+  });
+
+  it('stand in the order the sessions were done, as points and a bar, as coaching notes', () => {
+    const log = scored(scored(emptyHistory(), mock, 23, [3, 3, 3, 3, 3]), boss, 22, [1, 2, 2, 1]);
+    const text = showLog(log);
+    expect(text).toContain(`Boss fight: ${boss?.title}, 22 December 20266 of 16 points`);
+    expect(text).toContain(`Mock review: ${mock?.title}, 23 December 202615 of 20 points`);
+    expect(text.indexOf('Boss fight')).toBeLessThan(text.indexOf('Mock review'));
+    expect(text).toContain(COACHING);
+    const bars = [...document.querySelectorAll<HTMLElement>('.track > span')].slice(-2);
+    expect(bars.map(({ style }) => style.width)).toEqual(['37.5%', '75%']);
+  });
+
+  it('count a code pasted twice once, and say which the learner tapped in', () => {
+    const twice = scored(scored(emptyHistory(), boss, 22, [1, 2, 2, 1]), boss, 23, [1, 2, 2, 1]);
+    expect(showLog(twice).match(/of 16 points/g)).toHaveLength(1);
+    expect(document.body.textContent).not.toContain('tapped in by you');
+    cleanup();
+    expect(showLog(scored(twice, boss, 23, [4, 2, 2, 1], 'self'))).toContain(
+      '23 December 2026, tapped in by you9 of 16 points',
+    );
+  });
+
+  it('leave out a session that is no longer in the course, and one dated far ahead', () => {
+    const gone = scored(emptyHistory(), undefined, 22, [1, 2, 2, 1]);
+    expect(showLog(scored(gone, boss, 30, [1, 2, 2, 1]))).not.toContain('points');
   });
 });
 
