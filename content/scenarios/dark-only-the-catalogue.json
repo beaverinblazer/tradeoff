@@ -1,0 +1,24 @@
+{
+  "id": "dark-only-the-catalogue",
+  "card": "shift",
+  "decision": 35,
+  "domain": "video",
+  "text": "A site with old concert films has everything in one region. A copy of it all lies on cheap storage in another. If the first goes dark, everything is to be built up there. In a trial that took eleven hours, and ten of them went into copying films. Twelve hours without concerts would be bearable.",
+  "option": "A",
+  "newFact": "The films now also lie with a company that has servers in forty cities, and viewers get them from there. Only the catalogue still has to be copied. It has grown to three times its size, and takes half an hour.",
+  "key": {
+    "answer": "more",
+    "why": "Eleven hours of twelve was close: one mistake, and it was too long. The ten hours for the films are gone now, and the catalogue takes half an hour, three times the size or not. So it is about an hour and a half instead of eleven. The cheapest way suddenly has much room, and a second region with running machines is even harder to justify than before.",
+    "runs": ["much-more", "more", "much-more"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+      },
+      {
+        "source": "aws-dr-strategies",
+        "for": "How long each way takes: building up from copies within hours, a small region that is running within minutes"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "dark-the-list-of-disks",
+  "card": "compare",
+  "decision": 35,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "A payment company’s second region was ready, and in May it had taken over for an hour, as a trial. In November the first one went dark. To give the order, somebody has to sign in. The program that checks who is signing in was running in the first."
+    },
+    {
+      "domain": "video",
+      "text": "A video site can go on from a second region, and once a quarter it does so for a morning, while the first one rests. On Sunday the first burned down. The second had every film, on 4,000 disks. The list that says which film is on which disk was there too, as always: on a machine in the first."
+    }
+  ],
+  "choices": [
+    {
+      "id": "too-small",
+      "text": "The second region had too few machines for everybody"
+    },
+    {
+      "id": "lay-in-the-first",
+      "text": "What it took to take over was in the region that was gone"
+    },
+    {
+      "id": "never-tried",
+      "text": "Nobody had tried to take over since the second region was built"
+    },
+    {
+      "id": "changes-missing",
+      "text": "The second region had not yet got the last changes"
+    }
+  ],
+  "key": {
+    "answer": "lay-in-the-first",
+    "why": "Both had practised, and with success, because the first region was only resting and still gave its answers. So the trial never showed what the second one gets from the first. Next time cut the line between them before the switch. And write down what has to be there when everything else in the first region is gone: the sign-in, the lists, the button itself.",
+    "runs": ["lay-in-the-first", "lay-in-the-first", "lay-in-the-first"],
+    "sources": [
+      {
+        "source": "aws-dr-tested",
+        "for": "Only a way back that is used often works; the second place may have become too small meanwhile"
+      },
+      {
+        "source": "aws-dr-options",
+        "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+      }
+    ]
+  }
+}

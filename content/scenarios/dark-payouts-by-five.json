@@ -1,0 +1,40 @@
+{
+  "id": "dark-payouts-by-five",
+  "card": "fork",
+  "decision": 35,
+  "domain": "payments",
+  "text": "A payment company sends shops their money once a day. At six in the morning the card companies’ lists arrive; they can be fetched again for a month. Working out the payouts takes two hours, and then the file goes to the bank, which takes it until 17:00. A late file costs about €40,000 in interest. In March the team tried what happens if its region is gone: five hours after the word “go”, everything was running on new machines in another one. Machines that are already running there would need ten minutes, for €9,000 a month.",
+  "reasons": [
+    {
+      "id": "late-is-dear",
+      "text": "One late file costs more than four months of machines that are already running"
+    },
+    {
+      "id": "still-in-time",
+      "text": "Even if it happens at the worst moment, the file is at the bank in time"
+    },
+    {
+      "id": "march-is-past",
+      "text": "What took five hours in March may well take longer in December"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "still-in-time",
+    "why": "The worst moment is just before eight, when the file is nearly done. Five hours later it is one o’clock, two more for the payouts make it three, and the bank waits until five. So there are two hours left to notice and to decide. After eight the file is gone, and there is time until the next day. The €40,000 are real, but this way they don’t fall due. And €9,000 a month would buy hours that nobody needs.",
+    "cost": "On that day everybody works in a hurry, and there are two hours to spare, not ten. The attempt has to be repeated, because five hours can become seven.",
+    "whatFlips": "If the bank took the file only until noon, five hours would be too long, and the machines would have to be running already.",
+    "decidedBy": ["which takes it until 17:00", "five hours after the word “go”"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-dr-options",
+        "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+      },
+      {
+        "source": "aws-dr-strategies",
+        "for": "How long each way takes: building up from copies within hours, a small region that is running within minutes"
+      }
+    ]
+  }
+}

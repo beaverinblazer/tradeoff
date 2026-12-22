@@ -1,0 +1,44 @@
+{
+  "decision": 35,
+  "setting": "What the company runs, and the day its region goes dark.",
+  "steps": [
+    {
+      "change": "The restaurants’ sales figures. If they are missing for a day, people look again tomorrow. And what is lost can be worked out once more from the orders.",
+      "best": "A",
+      "why": "A day is bearable, and building them up from copies takes some hours. A second region for them would cost money every month, to save hours that nobody asked for.",
+      "youPay": "Hours of work on a day when everybody is busy anyway."
+    },
+    {
+      "change": "Now it is ordering. It may be gone for some minutes, and only the last seconds may be lost. One region at a time can take all orders.",
+      "best": "B",
+      "why": "Building it up takes hours, and that is far too long now. If a second region has the data already and its machines are running, only the switch is left. Two regions at work would save those few minutes as well, but minutes are allowed.",
+      "youPay": "Machines that mostly wait, and a switch that has to be practised."
+    },
+    {
+      "change": "Hardly any pause is allowed any more. Each order belongs to one region from beginning to end, so the two never change the same thing.",
+      "best": "C",
+      "why": "Every switch takes minutes: somebody has to notice, decide and do it. If both regions work all the time, there is nothing to switch on. The customers of one are sent to the other. It only works this simply because no order is written to in two places.",
+      "youPay": "Room for everybody in each region, and every new version in both."
+    },
+    {
+      "change": "Now it is the vouchers. They are needed just as much. But each voucher is good for a number of dinners, both regions would count them down, and if the counts differ, nobody can say which is right.",
+      "best": "B",
+      "why": "With two regions that count, both can give away the last dinner in the same second. As long as only one counts, that can’t happen. So the vouchers go without for some minutes, and the page can say so.",
+      "youPay": "A switch that takes minutes, also where the rest has none."
+    }
+  ],
+  "sources": [
+    {
+      "source": "aws-dr-options",
+      "for": "Four ways, from copies that are built up again to several regions at work: the quicker the way back, the dearer and the more complex"
+    },
+    {
+      "source": "aws-dr-strategies",
+      "for": "How long each way takes: building up from copies within hours, a small region that is running within minutes"
+    },
+    {
+      "source": "azure-disaster-recovery",
+      "for": "Which way fits which loss: hours are cheap, minutes need a region that is ready, and no pause needs several at work"
+    }
+  ]
+}
