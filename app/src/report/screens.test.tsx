@@ -11,6 +11,7 @@ import { FULLEST, PLAIN, after, course as wholeCourse } from '../decisions/fixtu
 import { Episode } from '../episode/Episode.tsx';
 import { ProgressStore } from '../progress/store.ts';
 import { emptyHistory, recordEpisode, recordSession } from '../schedule/history.ts';
+import { checkDigit } from '../sessions/code.ts';
 import { DefendScreen } from '../sessions/DefendScreen.tsx';
 import { course } from '../sessions/fixture.ts';
 import { changeMemo } from '../sessions/memo.ts';
@@ -206,7 +207,14 @@ describe('where a problem can be reported', () => {
     const scenario = course.scenarios.find((one) => one.card === 'fork');
     if (!scenario) throw new Error('the fixture has no fork');
     waitsForDefend(scenario);
+    changeMemo({ chat: 'claude' });
     show(<DefendScreen course={course} store={storeWith()} />);
+    expect(abouts()).toEqual([`defended card ${scenario.id}`]);
+    const code = `TR1-D${scenario.decision}-4.3.2`;
+    fireEvent.input(screen.getByLabelText('Paste result'), {
+      target: { value: `${code}-K${checkDigit(code)}` },
+    });
+    expect(screen.queryByLabelText('Paste result')).toBeNull();
     expect(abouts()).toEqual([`defended card ${scenario.id}`]);
   });
 
