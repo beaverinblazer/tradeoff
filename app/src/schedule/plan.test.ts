@@ -373,7 +373,10 @@ it('Defend cards never make the day longer: with the review time used up, there 
   expect(one.plan.defends).toBe(3);
   for (let i = 0; i < 12; i++) one.answers(one.plan.reviews[0]);
   expect(one.plan.defends).toBe(2);
-  for (let i = 0; i < 6; i++) one.answers(one.plan.reviews[0]);
+  // 150 seconds are left: one Defend and a part of another.
+  one.answers(one.plan.reviews[0]);
+  expect(one.plan.defends).toBe(1);
+  for (let i = 0; i < 5; i++) one.answers(one.plan.reviews[0]);
   expect(one.plan.reviews).toEqual([]);
   expect(one.plan.defends).toBe(0);
 });
@@ -423,6 +426,13 @@ it('new topics take 3 minutes at most, and the rest waits for the next day', () 
   one.on(NEXT);
   expect(topicsOf(one.plan.fresh).slice(0, 2)).toEqual([7, 8]);
   expect(topicsOf(one.plan.reviews)).toEqual([1, 2, 3, 4, 5, 6]);
+});
+
+it('first-day cards take no time from the reviews', () => {
+  const one = allDue(40, manyDecisions(41)).does('teach-41');
+  for (const card of one.plan.fresh) one.answers(card);
+  expect(one.plan.fresh).toEqual([]);
+  expect(secondsOf(one.plan.reviews)).toBe(540);
 });
 
 it('a Defend card is not one of the first scenarios', () => {
@@ -631,7 +641,8 @@ it('answers from a clock that was far ahead do not keep a topic away', () => {
   one.on('2026-12-24');
   expect(scenariosOf(one.plan.reviews)).toEqual(['1-2']);
   expect(one.plan.episode).toBe('later');
-  // Dated a day ahead they count, since a flight west does that.
+  // Two days ahead is still a wrong clock; one day ahead counts, since a flight west does that.
+  expect(scenariosOf(one.on('2027-12-21').plan.reviews)).toEqual(['1-2']);
   one.on('2027-12-22');
   expect(one.plan.reviews).toEqual([]);
   expect(one.plan.episode).toBeUndefined();
