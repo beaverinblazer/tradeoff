@@ -34,7 +34,7 @@ standIn(
   join(scratch, 'pnpm'),
   '',
   `[ "$*" != "$FAIL_ON" ] || exit 1
-case "$*" in *build) mkdir -p app/dist/assets; echo app > app/dist/index.html; echo js > app/dist/assets/a.js ;; esac`,
+case "$*" in *build) eval "$DURING_BUILD"; mkdir -p app/dist/assets; echo app > app/dist/index.html; echo js > app/dist/assets/a.js ;; esac`,
 );
 // The live site: it serves the build's version from the LIVE_FROMth request on; before that the
 // first request fails and the later ones get another page.
@@ -154,6 +154,7 @@ test('deploy fails loudly after ten tries when the live site never serves the ne
   assert.equal(run.status, 1);
   assert.match(run.stderr, /SENT, BUT NOT SEEN LIVE: https:\/\/tradeoffapp\.pages\.dev/);
   assert.equal(calls().filter((line) => line.startsWith('curl ')).length, 10);
+  assert.match(run.stderr, /last served: <p>old<\/p>\n[\s\S]*again is safe/);
 });
 
 test('a dry run needs no .env, checks and builds, shows the commit and the files, and sends nothing', () => {
@@ -214,6 +215,37 @@ test('deploy refuses a dirty checkout and sends nothing', () => {
   assert.match(run.stderr, /uncommitted changes[\s\S]*stray\.html/);
   assert.deepEqual(calls(), []);
 });
+
+test('deploy refuses an untracked file even when git is set to hide them', () => {
+  writeEnv();
+  git('-C', clone, 'config', 'status.showUntrackedFiles', 'no');
+  writeFileSync(join(worktree, 'stray.html'), 'x');
+  const run = deploy();
+  rmSync(join(worktree, 'stray.html'));
+  git('-C', clone, 'config', '--unset', 'status.showUntrackedFiles');
+  assert.equal(run.status, 1);
+  assert.match(run.stderr, /uncommitted changes[\s\S]*stray\.html/);
+  assert.deepEqual(calls(), []);
+});
+
+const COMMIT = 'git -c user.name=t -c user.email=t@example.test commit -q --allow-empty -m later';
+for (const [change, during, refusal] of [
+  ['a file is edited', 'echo edited >> .gitignore', /uncommitted changes/],
+  ['the branch is switched', 'git checkout -q -b elsewhere', /on elsewhere, deploy from main/],
+  ['main gets another commit', COMMIT, /main moved during the deploy/],
+]) {
+  test(`deploy uploads nothing when ${change} while it checks and builds`, () => {
+    writeEnv();
+    const joined = head();
+    const run = deploy({ env: { DURING_BUILD: during } });
+    git('-C', worktree, 'checkout', '-f', 'main');
+    git('-C', worktree, 'reset', '--hard', joined);
+    spawnSync('git', ['-C', worktree, 'branch', '-D', 'elsewhere']);
+    assert.equal(run.status, 1);
+    assert.match(run.stderr, refusal);
+    assert.deepEqual(calls(), blind([CHECK, BUILD, SITE_CHECK]));
+  });
+}
 
 test('deploy refuses a main that origin does not have, or has moved past, and sends nothing', () => {
   writeEnv();

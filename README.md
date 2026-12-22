@@ -95,5 +95,6 @@ branch. It then asks `https://tradeoffapp.pages.dev/version.txt`, up to ten time
 that commit, and fails if it never does: the upload has happened by then, so look at the site.
 
 It sends nothing from another branch, with an uncommitted change, when `main` differs from `main` on
-`origin`, or when the checks, the build or its check fail; a missing `.env` also stops it. A dry run
-holds the same rules, without the `.env`. Every worktree of the clone reads the same `.env`.
+`origin`, when the checks, the build or its check fail, or without the `.env`. It looks at the
+checkout again just before the upload, so a change made while it was checking and building stops it
+too. A dry run holds the same rules, but needs no `.env`. Every worktree of the clone reads the same `.env`.

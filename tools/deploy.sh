@@ -25,12 +25,20 @@ esac
 cd "$(git rev-parse --show-toplevel)"
 
 # Only what is committed on main and joined on origin is published.
-branch="$(git rev-parse --abbrev-ref HEAD)"
-[ "$branch" = main ] || fail "on $branch, deploy from main"
-changes="$(git status --porcelain)"
-[ -z "$changes" ] || fail "uncommitted changes, commit or remove them first:
-$changes"
 commit="$(git rev-parse HEAD)"
+
+# The checkout is main at that commit with nothing uncommitted; asked again before the upload, as
+# the checks and the build take long enough for someone to change it. The flag overrides a git
+# setting that hides untracked files.
+as_committed() {
+  branch="$(git rev-parse --abbrev-ref HEAD)"
+  [ "$branch" = main ] || fail "on $branch, deploy from main"
+  changes="$(git status --porcelain --untracked-files=normal)"
+  [ -z "$changes" ] || fail "uncommitted changes, commit or remove them first:
+$changes"
+  [ "$(git rev-parse HEAD)" = "$commit" ] || fail "main moved during the deploy, run it again"
+}
+as_committed
 listed="$(git ls-remote origin refs/heads/main)" || fail "cannot read main on origin"
 [ "${listed%%[[:space:]]*}" = "$commit" ] ||
   fail "main differs from origin/main, pull or push so that they match"
@@ -60,6 +68,7 @@ fi
 pnpm --filter @tradeoff/app build
 echo "$commit" >app/dist/version.txt
 pnpm exec node tools/check-site.mjs
+as_committed
 
 project="${PAGES_PROJECT:-tradeoffapp}"
 
@@ -82,8 +91,13 @@ tries=1
 while :; do
   served="$(curl -fsS --max-time 10 "$url?$commit")" || served=''
   [ "$served" != "$commit" ] || break
-  [ "$tries" -lt 10 ] ||
-    fail "SENT, BUT NOT SEEN LIVE: $url does not serve $commit after $tries tries; open the site and check it"
+  if [ "$tries" -ge 10 ]; then
+    last="$(printf '%s\n' "$served" | head -n 1 | cut -c 1-80)"
+    fail "SENT, BUT NOT SEEN LIVE: $url does not serve $commit after $tries tries.
+It last served: ${last:-nothing}
+Open that address again later, or look at the project's deployments in Cloudflare.
+Running the deploy again is safe."
+  fi
   tries=$((tries + 1))
   sleep 6
 done
