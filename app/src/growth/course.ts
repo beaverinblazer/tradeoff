@@ -8,6 +8,8 @@ import { isFinalTestOver } from '../schedule/final-test.ts';
 import { type History, believable } from '../schedule/history.ts';
 
 export interface SoFar {
+  /** No episode is left. */
+  isFinished: boolean;
   /** Where they are, or what is next. */
   where: string;
   episodes: { done: number; all: number };
@@ -25,6 +27,7 @@ export function soFar(content: CourseContent, saved: History, today: LocalDay): 
     next?.closing && deck.finalTest.length > 0 && !isFinalTestOver(deck, saved, today);
   const { listed } = standingOf(content, saved, today);
   return {
+    isFinished: next === undefined,
     where: isTestNext
       ? 'The final test is next.'
       : unit

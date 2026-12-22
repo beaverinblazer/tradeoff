@@ -68,6 +68,23 @@
   margin-bottom: var(--space-3);
 }
 
+.decisions .unit {
+  border-top: 1px solid var(--line);
+}
+
+.decisions .unit summary {
+  color: var(--text);
+}
+
+/* On the summary's own line, beside the arrow. */
+.decisions .unit h2 {
+  display: inline;
+}
+
+.decisions .unit summary .state {
+  color: var(--muted);
+}
+
 .decisions .list,
 .decisions .sources {
   margin: 0;
@@ -96,6 +113,7 @@
 
 .decisions .state {
   flex: none;
+  white-space: nowrap;
   font-size: var(--text-small);
 }
 

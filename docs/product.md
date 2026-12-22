@@ -56,7 +56,7 @@ Kafka matters only where it wins and where it loses. The outlines of all the lad
 
 **A decision page** shows the options as columns and the dimensions as rows: ordering, replay, fan-out, throughput, latency, consistency, cost, operating effort and team skill. It also says what each option costs, which constraints flip the choice, and gives the reviewer's lens: questions to ask, warning signs, and what a strong answer sounds like.
 
-The page opens when the decision does, after the last episode of its ladder. Before that it says only the decision's name, its unit and how many episodes away it is, also where another page names it as easily confused. Its concept notes follow the same rule: a title until an episode has shown the note. The closing unit's decisions are not in the list before the final test is done, and their address answers as if there were none.
+The page opens when the decision does, after the last episode of its ladder. Before that it says only the decision's name, its unit and how many episodes away it is, also where another page names it as easily confused. Its concept notes follow the same rule: a title until an episode has shown the note. One that only the closing unit shows has no title there either before the final test. The closing unit's decisions are not in the list before the final test is done, and their address answers as if there were none.
 
 **Judgment, not memorised answers.** An independent research review of this design found that, as first drafted, the cards would mostly train surface pattern matching. The reasons: the same scenario card comes back until its answer is memorised, answer keys turn “it depends” into dogma, and every card hands over the constraints that a reviewer's real job is to find. The method now answers each of those:
 
@@ -257,9 +257,9 @@ Checks that tell judgment from memorisation:
 
 **What the progress screen says** (`app/src/growth/`), each figure with a plain sentence on what it means, and “too early to say” under 20 answers, where a single one would move it by more than 5 points:
 
-- **Do you keep what you learn?** Reviews right in the last 14 days, against the goal of 85%. Under 80%, it suggests leaving new episodes for a few days.
+- **Do you keep what you learn?** Reviews right in the last 14 days, against the goal of 85%. Under 80%, it suggests leaving new episodes for a few days, or, when none is left, going on with the reviews.
 - **Do you judge, or remember?** The memorisation check over the last 7 days. More than 15 points better on seen scenarios is called a sign of remembering.
-- **Do you know when you are right?** How often each confidence tap was right in the last 28 days. Confidence means something when the surest taps are right at least 10 points more often than the least sure, and High that is right less than 80% of the time is said.
+- **Do you know when you are right?** How often each confidence tap was right in the last 28 days. Confidence means something when the surest taps are right at least 10 points more often than the least sure and the middle fits between them. High that is right less than 80% of the time is said.
 - **How far the course is,** and the decisions that have reached the 16-day interval.
 - **Days learned, and the streak.** The streak counts days learned, and a break of up to 3 days does not end it, so four days a week keep it. After a longer break the screen shows the days learned and no streak, and says nothing of what was missed.
 

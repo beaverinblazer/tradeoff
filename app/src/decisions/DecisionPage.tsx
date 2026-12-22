@@ -174,29 +174,27 @@ function Whole({
   standing: Standing;
   library: Library;
 }) {
-  const { listed, isMet } = standing;
+  const { listed, noteState } = standing;
   // What may not be named yet is not listed, so it is left out here too.
   const others = decision.confusedWith.flatMap(({ decision: number, why }) => {
     const one = listed.find((other) => other.decision.number === number);
     return one ? [{ one, why }] : [];
   });
   const notes = library.notes.filter((note) => note.decisions.includes(decision.number));
-  const later = notes.filter((note) => !isMet(note));
+  const met = notes.filter((note) => noteState(note) === 'met');
+  const later = notes.filter((note) => noteState(note) === 'later');
   return (
     <>
       <Checked day={decision.checked} />
+      <Part title="The options">
+        <Options options={decision.options} />
+      </Part>
       {decision.contested && (
         <div class="contested">
           <h2>Experts split on this one</h2>
           <p>{decision.contested.why}</p>
         </div>
       )}
-      <Part title="The options">
-        <Options options={decision.options} />
-      </Part>
-      <Part title="Side by side">
-        <SideBySide options={decision.options} dimensions={decision.dimensions} />
-      </Part>
       <Part title="What decides">
         <Points points={decision.whatDecides} />
       </Part>
@@ -208,15 +206,18 @@ function Whole({
           <Points points={decision.keepInMind} />
         </Part>
       )}
+      <Part title="Side by side">
+        <SideBySide options={decision.options} dimensions={decision.dimensions} />
+      </Part>
       <Lens lens={decision.lens} />
       {others.length > 0 && (
         <Part title="Easily confused with">
           <ConfusedWith others={others} />
         </Part>
       )}
-      {notes.length > 0 && (
+      {met.length + later.length > 0 && (
         <Part title="Concept notes">
-          {notes.filter(isMet).map((note) => (
+          {met.map((note) => (
             <NoteView key={note.id} note={note} library={library} />
           ))}
           {later.length > 0 && (

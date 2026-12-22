@@ -29,15 +29,44 @@ describe('how far the course is', () => {
     expect(show(tested)).toContain('You are in unit 20');
   });
 
-  it('says when every episode is done', () => {
-    expect(show(after(...course.episodes.map(({ id }) => id)))).toContain(
-      'You have done every episode.',
-    );
+  it('says when every episode is done, and then advises nothing about new ones', () => {
+    const one = after(...course.episodes.map(({ id }) => id));
+    for (let i = 1; i <= 20; i++) one.meets(i, `d-${i}-1`, 'wrong');
+    const text = show(one);
+    expect(text).toContain('You have done every episode.');
+    expect(text).toContain('going on with the reviews is what helps');
+    expect(text).not.toContain('leave new episodes');
+  });
+
+  it('counts a decision as settled when it waits 16 days or more, not when it opens', () => {
+    const one = after('teach-1', 'teach-2');
+    for (const [i, day] of ['2026-12-23', '2026-12-24', '2026-12-27', '2027-01-03'].entries()) {
+      one.on(day).meets(1, `d-1-${i + 1}`);
+    }
+    const text = show(one);
+    expect(text).toContain('Decisions open2 of 82');
+    expect(text).toMatch(/after 16 days or more1 of 82/);
+  });
+
+  it('a bar is as long as its share, and the number beside it is what is read out', () => {
+    show(after('teach-1'));
+    const [episodes] = document.querySelectorAll('.track');
+    expect(episodes?.getAttribute('aria-hidden')).toBe('true');
+    expect(parseFloat(episodes?.querySelector('span')?.style.width ?? '')).toBeCloseTo(100 / 138);
   });
 
   it('says so plainly when there is no course yet', () => {
     expect(show(after(), emptyCourse)).toContain('There is no course here yet');
   });
+});
+
+it('what a clock far ahead dated counts for nothing before its day', () => {
+  const one = after('teach-1').on('2027-06-01').does('teach-2');
+  for (let i = 1; i <= 20; i++) one.meets(i, `d-${i}-1`);
+  const text = show(one.on('2026-12-23'));
+  expect(text).toContain('Episodes done1 of 138');
+  expect(text).toContain('1 day so far.');
+  expect(text).toContain('there are none yet');
 });
 
 describe('the days learned', () => {

@@ -41,6 +41,12 @@ it('the final test is over once the closing unit has begun', () => {
   expect(isOver(new Learner(deck, START).does('closing'))).toBe(true);
 });
 
+it('a closing episode on a clock that was far ahead does not end the final test before its day', () => {
+  const { history } = new Learner(deck, '2027-06-01').does('closing');
+  expect(isFinalTestOver(deck, history, START)).toBe(false);
+  expect(isFinalTestOver(deck, history, '2027-06-01')).toBe(true);
+});
+
 it('a course with no final test does not count as tested from its first day', () => {
   const none = deckWith(content);
   expect(isOver(new Learner(none, START).does('first'))).toBe(false);

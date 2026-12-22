@@ -5,7 +5,7 @@ import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
 import { type LocalDay, localDay } from '../schedule/days.ts';
 import { type History, believable } from '../schedule/history.ts';
-import { soFar } from './course.ts';
+import { type SoFar, soFar } from './course.ts';
 import { FORGIVEN, daysLearned, streakOf } from './days.ts';
 import { type Figure, figuresOf } from './figures.ts';
 import './growth.css';
@@ -39,8 +39,7 @@ function Row({
 
 const shareOf = (part: number, all: number) => (all === 0 ? 0 : (100 * part) / all);
 
-function CoursePart({ content, history, today }: GrowthProps) {
-  const { where, episodes, decisions } = soFar(content, history, today);
+function CoursePart({ where, episodes, decisions }: SoFar) {
   return (
     <section>
       <h2>The course</h2>
@@ -53,7 +52,7 @@ function CoursePart({ content, history, today }: GrowthProps) {
           <strong>{decisions.open}</strong> of {decisions.all}
         </Row>
         <Row
-          label="Decisions settled: 16 days or more between reviews"
+          label="Decisions settled: right so often that they come back only after 16 days or more"
           share={shareOf(decisions.settled, decisions.all)}
         >
           <strong>{decisions.settled}</strong> of {decisions.all}
@@ -63,7 +62,7 @@ function CoursePart({ content, history, today }: GrowthProps) {
   );
 }
 
-function DaysPart({ history, today }: Omit<GrowthProps, 'content'>) {
+function DaysPart({ history, today }: Pick<GrowthProps, 'history' | 'today'>) {
   const days = daysLearned(history);
   const streak = streakOf(days, today);
   return (
@@ -120,13 +119,14 @@ export function GrowthView({ content, history, today }: GrowthProps) {
     return <p class="empty">There is no course here yet, so there is nothing to show.</p>;
   }
   const near = believable(history, today);
+  const course = soFar(content, history, today);
   return (
     <>
-      <CoursePart content={content} history={history} today={today} />
+      <CoursePart {...course} />
       <DaysPart history={near} today={today} />
       <section>
         <h2>Is it working?</h2>
-        {figuresOf(near, today).map((figure) => (
+        {figuresOf(near, today, course.isFinished).map((figure) => (
           <FigureView key={figure.title} {...figure} />
         ))}
       </section>

@@ -1,5 +1,5 @@
 // @vitest-environment node
-import { expect, it } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import type { Learner } from '../schedule/fixture.ts';
 import {
   CONTROLS,
@@ -92,10 +92,39 @@ it('a decision is settled from the 16-day interval on', () => {
   expect(listedOf(one.on('2027-01-03').meets(FULLEST, 'd-1-4'), FULLEST).isSettled).toBe(true);
 });
 
-it('a note is met once an episode that shows it is done, or when no episode does', () => {
+describe('a concept note', () => {
   const late = course.notes.find(({ title }) => title === LATE_NOTE);
   if (!late) throw new Error('no late note');
-  expect(standing(after('teach-1')).isMet(late)).toBe(false);
-  expect(standing(after('teach-1', 'teach-30')).isMet(late)).toBe(true);
-  expect(standing(after('teach-1')).isMet({ ...late, id: 'shown-by-none' })).toBe(true);
+  /** The note, serving a taught decision and a control, shown by these episodes alone. */
+  const shared = { ...late, id: 'shared', decisions: [FULLEST, 90] };
+  const shownBy = (...ids: string[]) => ({
+    ...course,
+    episodes: course.episodes.map((episode) =>
+      ids.includes(episode.id) ? { ...episode, notes: ['shared'] } : episode,
+    ),
+  });
+
+  it('is met once an episode that shows it is done, or when no episode does', () => {
+    expect(standing(after('teach-1')).noteState(late)).toBe('later');
+    expect(standing(after('teach-1', 'teach-30')).noteState(late)).toBe('met');
+    expect(standing(after('teach-1')).noteState({ ...late, id: 'shown-by-none' })).toBe('met');
+  });
+
+  it('that only the closing unit shows is not even named before the final test is done', () => {
+    const content = shownBy('teach-90', 'teach-91');
+    expect(standing(after('teach-1'), content).noteState(shared)).toBe('unnamed');
+    expect(standing(upToFinalTest(), content).noteState(shared)).toBe('unnamed');
+    expect(standing(tested(), content).noteState(shared)).toBe('later');
+    expect(standing(tested().does('teach-90'), content).noteState(shared)).toBe('met');
+  });
+
+  it('of a control that no episode shows is not named before the final test either', () => {
+    expect(standing(after('teach-1')).noteState(shared)).toBe('unnamed');
+    expect(standing(tested()).noteState(shared)).toBe('met');
+  });
+
+  it('that an earlier episode shows too is named as any other', () => {
+    const content = shownBy('teach-30', 'teach-90');
+    expect(standing(after('teach-1'), content).noteState(shared)).toBe('later');
+  });
 });

@@ -21,11 +21,13 @@ export interface Listed {
   episodesLeft: number | undefined;
 }
 
+/** `met`: its facts may be read. `later`: only its title. `unnamed`: not even that. */
+export type NoteState = 'met' | 'later' | 'unnamed';
+
 export interface Standing {
   /** Every decision that may be named, in the order of the units. */
   listed: readonly Listed[];
-  /** Whether a note's facts have been shown to the learner. */
-  isMet: (note: Note) => boolean;
+  noteState: (note: Note) => NoteState;
 }
 
 export function standingOf(content: CourseContent, saved: History, today: LocalDay): Standing {
@@ -59,11 +61,19 @@ export function standingOf(content: CourseContent, saved: History, today: LocalD
         };
       }),
   );
-  const isMet = ({ id }: Note) => {
+  const closing = new Set(deck.episodes.flatMap((one) => (one.closing ? [one.id] : [])));
+  const noteState = ({ id, decisions }: Note): NoteState => {
     const shownBy = content.episodes.filter(({ notes }) => notes.includes(id));
-    return shownBy.length === 0 || shownBy.some((episode) => done.has(episode.id));
+    if (shownBy.some((episode) => done.has(episode.id))) return 'met';
+    // Its title alone could name what the final test asks, also when it serves a taught decision.
+    const isOfControls =
+      shownBy.length > 0
+        ? shownBy.every((episode) => closing.has(episode.id))
+        : decisions.some((number) => deck.controls.has(number));
+    if (isOfControls && !mayNameControls) return 'unnamed';
+    return shownBy.length === 0 ? 'met' : 'later';
   };
-  return { listed, isMet };
+  return { listed, noteState };
 }
 
 /** "It comes in unit 5, Services and messages, 14 episodes from now." */

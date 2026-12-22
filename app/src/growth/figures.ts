@@ -19,8 +19,10 @@ export const TOO_LOW = 80;
 export const GAP_LIMIT = 15;
 /** A difference of fewer points is no difference. */
 const SAME = 5;
-/** Points between the surest and the least sure answers that show confidence means something. */
+/** Points between the surest and the least sure answers that are more than chance. */
 const TELLS = 10;
+
+const HALF = 'A partly right answer counts as half.';
 
 export interface Bar {
   label: string;
@@ -46,16 +48,19 @@ const barOf = (label: string, { answers, accuracy }: Tally): Bar => ({
 
 const since = (today: LocalDay, days: number) => ({ from: addDays(today, 1 - days) });
 
-function reviewsRight(history: History, today: LocalDay): Figure {
+function reviewsRight(history: History, today: LocalDay, isFinished: boolean): Figure {
   const bar = barOf('Right', reviewAccuracy(history, since(today, REVIEW_DAYS)));
   const meaningOf = (percent: number) => {
     if (percent >= GOAL) return `You reach the goal of ${GOAL}%: what you learn stays with you.`;
     if (percent >= TOO_LOW) return `That is a little under the goal of ${GOAL}%.`;
+    if (isFinished) {
+      return `The goal is ${GOAL}%. Under ${TOO_LOW}%, a part of the course has not settled yet. What you get wrong starts again at short intervals, so going on with the reviews is what helps.`;
+    }
     return `The goal is ${GOAL}%. Under ${TOO_LOW}%, new decisions are coming faster than they settle: it helps to leave new episodes for a few days and do only the reviews.`;
   };
   return {
     title: 'Do you keep what you learn?',
-    about: `Your reviews of the last ${REVIEW_DAYS} days. A partly right answer counts as half.`,
+    about: `Your reviews of the last ${REVIEW_DAYS} days. ${HALF}`,
     bars: [bar],
     meaning:
       bar.percent === undefined
@@ -84,7 +89,7 @@ function memorisation(history: History, today: LocalDay): Figure {
   };
   return {
     title: 'Do you judge, or remember?',
-    about: `Scenarios that came back in the last ${SEEN_DAYS} days, against those of the same decisions that were new to you.`,
+    about: `Scenarios that came back in the last ${SEEN_DAYS} days, against new ones of the same decisions, whenever you first met them. ${HALF}`,
     bars,
     meaning:
       fresh === undefined || again === undefined
@@ -100,38 +105,56 @@ const TAPS: readonly { id: Confidence; label: string }[] = [
   { id: 'low', label: 'Low' },
 ];
 
+interface Known {
+  label: string;
+  percent: number;
+}
+
+const FLIP = 'ask yourself what would flip your choice.';
+
+/** Says only what holds for every tap named: the ends are compared, and the middle must fit too. */
+function confidenceMeans(surest: Known, middle: Known | undefined, least: Known): string {
+  const difference = surest.percent - least.percent;
+  if (difference <= -TELLS) {
+    return `You are right less often when you tap ${surest.label} than when you tap ${least.label}. Before you tap ${surest.label}, ${FLIP}`;
+  }
+  const all = [surest, ...(middle ? [middle] : []), least].map(({ percent }) => percent);
+  const isFlat = Math.max(...all) - Math.min(...all) < TELLS;
+  const isMiddleOut =
+    middle !== undefined &&
+    (middle.percent > surest.percent + SAME || middle.percent < least.percent - SAME);
+  if (middle && !isFlat && (isMiddleOut || difference < TELLS)) {
+    return `Your confidence does not follow your results yet: ${surest.label} was right ${surest.percent}% of the time, ${middle.label} ${middle.percent}% and ${least.label} ${least.percent}%. Before you tap, ${FLIP}`;
+  }
+  const main = isFlat
+    ? `You are right about as often whether you are sure or not, so being sure does not tell you much yet. Before you tap, ${FLIP}`
+    : `You are right more often when you tap ${surest.label} than when you tap ${least.label}: your confidence means something, which is a part of judgment.`;
+  return surest.label === 'High' && surest.percent < TOO_LOW
+    ? `${main} High was right only ${surest.percent}% of the time, though: keep it for when you would bet on it.`
+    : main;
+}
+
 function confidence(history: History, today: LocalDay): Figure {
   const tallies = calibration(history, since(today, CONFIDENCE_DAYS));
   const bars = TAPS.map(({ id, label }) => barOf(label, tallies[id]));
-  const known = bars.flatMap(({ label, percent }) =>
+  const known = bars.flatMap(({ label, percent }): Known[] =>
     percent === undefined ? [] : [{ label, percent }],
   );
   const [surest, least] = [known[0], known.at(-1)];
-  const meaningOf = (top: { label: string; percent: number }, difference: number) => {
-    if (difference <= -TELLS) {
-      return `You are right less often when you tap ${top.label}. Before you tap it, ask yourself what would flip your choice.`;
-    }
-    const main =
-      difference >= TELLS
-        ? 'The surer you are, the more often you are right: your confidence means something, which is a part of judgment.'
-        : 'You are right about as often whether you are sure or not, so being sure does not tell you much yet. Before you tap, ask yourself what would flip your choice.';
-    return top.label === 'High' && top.percent < TOO_LOW
-      ? `${main} High was right only ${top.percent}% of the time, though: keep it for when you would bet on it.`
-      : main;
-  };
   return {
     title: 'Do you know when you are right?',
-    about: `How often you were right in the last ${CONFIDENCE_DAYS} days, by how sure you said you were.`,
+    about: `How often you were right in the last ${CONFIDENCE_DAYS} days, by how sure you said you were. ${HALF}`,
     bars,
     meaning:
       !surest || !least || surest === least
         ? `Too early to say: it takes ${ENOUGH} answers at two of the three.`
-        : meaningOf(surest, surest.percent - least.percent),
+        : confidenceMeans(surest, known.length === 3 ? known[1] : undefined, least),
   };
 }
 
-export const figuresOf = (history: History, today: LocalDay): Figure[] => [
-  reviewsRight(history, today),
+/** `isFinished`: no episode is left, so none can be put off. */
+export const figuresOf = (history: History, today: LocalDay, isFinished: boolean): Figure[] => [
+  reviewsRight(history, today, isFinished),
   memorisation(history, today),
   confidence(history, today),
 ];

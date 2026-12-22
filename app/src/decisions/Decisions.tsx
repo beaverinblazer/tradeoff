@@ -16,12 +16,27 @@ interface DecisionsProps {
   detail: string | undefined;
 }
 
-function UnitPart({ unit, listed }: { unit: Course['units'][number]; listed: readonly Listed[] }) {
+/** Folded, so that the whole course fits on a screen or two and any unit is one press away. */
+function UnitPart({
+  unit,
+  listed,
+  isUnfolded,
+}: {
+  unit: Course['units'][number];
+  listed: readonly Listed[];
+  isUnfolded: boolean;
+}) {
+  const open = listed.filter(({ isOpen }) => isOpen).length;
   return (
-    <section>
-      <h2>
-        Unit {unit.number}: {unit.title}
-      </h2>
+    <details class="unit" open={isUnfolded}>
+      <summary>
+        <h2>
+          Unit {unit.number}: {unit.title}
+        </h2>{' '}
+        <span class="state">
+          {open} of {listed.length} open
+        </span>
+      </summary>
       <ul class="list">
         {listed.map(({ decision, isOpen }) => (
           <li key={decision.number}>
@@ -32,12 +47,14 @@ function UnitPart({ unit, listed }: { unit: Course['units'][number]; listed: rea
           </li>
         ))}
       </ul>
-    </section>
+    </details>
   );
 }
 
 function List({ course, listed }: { course: CourseContent['course']; listed: readonly Listed[] }) {
   const open = listed.filter(({ isOpen }) => isOpen).length;
+  // Where the learner is: the first unit with something still to open.
+  const current = listed.find(({ isOpen }) => !isOpen)?.unit;
   return (
     <>
       <h1>Decisions</h1>
@@ -48,7 +65,11 @@ function List({ course, listed }: { course: CourseContent['course']; listed: rea
       </p>
       {course.units.map((unit) => {
         const own = listed.filter((one) => one.unit === unit);
-        return own.length > 0 && <UnitPart key={unit.number} unit={unit} listed={own} />;
+        return (
+          own.length > 0 && (
+            <UnitPart key={unit.number} unit={unit} listed={own} isUnfolded={unit === current} />
+          )
+        );
       })}
     </>
   );

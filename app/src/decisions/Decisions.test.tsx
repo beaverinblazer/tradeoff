@@ -32,16 +32,28 @@ const full = decisionOf(FULLEST);
 describe('the list', () => {
   it('leads to every decision, by unit, and says which are open', () => {
     show(after('teach-1'));
-    const links = screen.getAllByRole('link');
+    const links = [...document.querySelectorAll('a')];
     expect(links).toHaveLength(82);
     expect(links[0]?.getAttribute('href')).toBe(`#/decisions/${FULLEST}`);
     expect(links[0]?.textContent).toBe(`${full.question}Open`);
     expect(links[1]?.textContent).toBe(`${decisionOf(PLAIN).question}Later`);
     expect(screen.getByText(/^1 of 82 are open/)).toBeTruthy();
-    const headings = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    const headings = [...document.querySelectorAll('summary h2')].map((h) => h.textContent);
     expect(headings[0]).toBe('Unit 1: Scale and choosing');
     // The capstone has no decision of its own, and the closing unit may not be named yet.
     expect(headings).toHaveLength(18);
+  });
+
+  it('unfolds the unit the learner is in, and says of each how many are open', () => {
+    show(after('teach-1', 'teach-2', 'teach-3', 'teach-4', 'teach-5', 'teach-6'));
+    const units = [...document.querySelectorAll('details')];
+    expect(units.filter(({ open }) => open)).toEqual([units[1]]);
+    expect(units[0]?.querySelector('summary')?.textContent).toMatch(/ 5 of 5 open$/);
+    expect(units[1]?.querySelector('summary')?.textContent).toMatch(/ 1 of 5 open$/);
+  });
+
+  it('says when all of them are open', () => {
+    expect(show(upToFinalTest())).toContain('All 82 are open.');
   });
 
   it('says so plainly when the course has no decisions yet', () => {
@@ -125,10 +137,60 @@ describe('the page of an open decision', () => {
     for (const words of said) expect(text).toContain(words);
   });
 
+  it('says what decides and what flips right after the options, and the table after them', () => {
+    show(after('teach-1'), String(FULLEST));
+    expect(screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent)).toEqual([
+      'The options',
+      'Experts split on this one',
+      'What decides',
+      'What flips the choice',
+      'Keep in mind, whichever wins',
+      'Side by side',
+      'When you review someone’s design',
+      'Easily confused with',
+      'Concept notes',
+      'Sources',
+    ]);
+  });
+
+  it('a concept note has its facts, its date, its sources and its chapters', () => {
+    show(after('teach-1'), String(FULLEST));
+    const [first] = document.querySelectorAll('details');
+    const note = course.notes[0];
+    expect(first?.textContent).toContain(note?.text);
+    expect(first?.textContent).toContain('Last checked on 30 November 2026');
+    expect(first?.textContent).toContain(note?.sources[0]?.for);
+    expect(first?.querySelectorAll('a')).toHaveLength(2);
+    expect(first?.textContent).toContain('2nd edition, chapter 6.');
+  });
+
+  it('does not name a note that only the closing unit shows, before the final test', () => {
+    const shared = {
+      ...course.notes[0],
+      id: 'shared',
+      title: 'FIXTURE: of a control',
+      decisions: [FULLEST, 90],
+    };
+    const content = {
+      ...course,
+      notes: [...course.notes, shared as (typeof course.notes)[number]],
+      episodes: course.episodes.map((episode) =>
+        episode.id === 'teach-90' ? { ...episode, notes: ['shared'] } : episode,
+      ),
+    };
+    expect(show(upToFinalTest(), String(FULLEST), content)).not.toContain('of a control');
+  });
+
   it('leaves out what its content has not', () => {
-    show(after('teach-1', 'teach-2'), String(PLAIN));
+    show(after('teach-1', 'teach-2'), String(PLAIN), { ...course, notes: [] });
     const headings = screen.getAllByRole('heading').map((heading) => heading.textContent);
-    for (const absent of [/Experts split/, /Keep in mind/, /confused with/, /Sources/]) {
+    for (const absent of [
+      /Concept notes/,
+      /Experts split/,
+      /Keep in mind/,
+      /confused with/,
+      /Sources/,
+    ]) {
       expect(headings.some((heading) => absent.test(heading))).toBe(false);
     }
     expect(headings).toContain('Source');
@@ -166,7 +228,9 @@ describe('the page of an open decision', () => {
     show(after('teach-1'), String(FULLEST));
     const summaries = () => [...document.querySelectorAll('summary')].map((s) => s.textContent);
     expect(summaries()).toHaveLength(5);
-    expect(screen.getByText(/^Coming in later episodes/).textContent).toContain(LATE_NOTE);
+    expect(screen.getByText(/^Coming in later episodes/).textContent).toBe(
+      `Coming in later episodes: ${LATE_NOTE}.`,
+    );
     cleanup();
     show(after('teach-1', 'teach-30'), String(FULLEST));
     expect(summaries()).toContain(LATE_NOTE);
@@ -181,7 +245,8 @@ describe('the page of an open decision', () => {
     expect(links).toHaveLength(7);
     expect(links[0]?.getAttribute('href')).toBe('https://example.com/1');
     expect(links[0]?.getAttribute('rel')).toBe('noreferrer');
-    expect(links[0]?.textContent).toContain('(opens in a new tab)');
+    expect(links[0]?.getAttribute('target')).toBe('_blank');
+    expect(links[0]?.textContent).toBe(`${course.sources[0]?.title ?? ''} (opens in a new tab)`);
     expect(part.textContent).toContain(full.sources[0]?.for);
   });
 });
