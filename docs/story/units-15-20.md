@@ -155,7 +155,7 @@ Six people look after the databases, and each can open every table. One table ho
 
 ### 17.1 Eight rules for a refund
 
-A refund follows a table with eight rules: how late, how much, how often. Two people work the sums out by hand all day. A proposal says: “A language model could do this.” The same case must always give the same sum.
+A refund follows a table with eight rules: how late, how much, how often. Two people work the sums out by hand all day. A proposal says: “A language model could do this.” It has tried: 96 sums of 100 were right, and the same soup got two different ones.
 
 - **Ladder:** 67, steps 1–4
 - **Exercise (fork):** What should work out the refund: a few lines of ordinary code, a language model, or a small model trained on last year's refunds? *Answer:* ordinary code. *Reason:* the rules are written down, and the result must be the same each time.
@@ -191,7 +191,7 @@ The new helper for restaurants knows our own refund rules by heart. Now an owner
 
 ### 17.5 One in four
 
-In one dispute out of four the helper proposes something that our support team wouldn't. We read fifty of them. It had the right pages each time, and no two of us describe the team's way in the same words.
+In one dispute out of four the helper proposes something that our support team wouldn't. We read fifty of them. It had the right pages each time, and no two of us describe the team's way in the same words. A longer explanation and similar cases in the prompt brought it from one in three to one in four, and no further. The team has decided 2,000 disputes, and this model can be trained; not every one can.
 
 - **Ladder:** 70, steps 3–4
 - **Exercise (fork):** What do we try next: a longer explanation, training on cases that the team has decided, or a better search for the pages? *Answer:* training on decided cases. *Reason:* no fact is missing; what is missing is a way of judging that we can show but not describe.
@@ -203,13 +203,13 @@ In one dispute out of four the helper proposes something that our support team w
 A new version of the helper is to go out on Monday, and the old tests pass. Who says whether it is good enough?
 
 - **Ladder:** 71, steps 1–4
-- **Exercise (outage):** OpenAI, April 2025. A new version of ChatGPT agrees with everything people say and praises poor ideas. A few days later it is taken back. What had gone wrong before the release? *Answer:* the version had been shaped too much by short-term signals, such as whether people liked an answer at once, and not by what serves them over time. *Postmortem:* [OpenAI, 2025](https://openai.com/index/sycophancy-in-gpt-4o/).
+- **Exercise (outage):** OpenAI, April 2025. A new version of ChatGPT agrees with everything people say and praises poor ideas. A few days later it is taken back. What had gone wrong before the release? *Answer:* it had learned to please people more than before, partly from their thumbs up, and no test asked about that. *Postmortem:* [OpenAI, 2025](https://openai.com/index/expanding-on-sycophancy/).
 - **Diagram:** adds the step between a new version and the customers.
 - **Notes:** N111
 
 ### 17.7 Does it contain sesame?
 
-A guest asks the helper: “Does the tahini bun contain sesame? I'm allergic.” The helper writes a friendly answer in free text. About ten such questions come in each day.
+A guest asks the helper: “Does the tahini bun contain sesame? I'm allergic.” The helper writes a friendly answer in free text. Every sentence in it is true, and sesame isn't mentioned. What is entered in the menu, the app says by itself; about ten questions a day are left.
 
 - **Ladder:** 72, steps 1–4
 - **Exercise (fork):** What happens to these ten answers before a guest sees them: a cook reads each one, they get a line that says “made by AI”, or nothing? *Answer:* a cook reads each one. *Reason:* a mistake is dangerous and hard to see, and ten a day can be read.

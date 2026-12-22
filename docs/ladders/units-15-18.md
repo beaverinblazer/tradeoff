@@ -145,7 +145,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 | --- | --- | --- | --- | --- |
 | 1 | It doesn't know our refund rules, which are three pages long | **A** all in the prompt | Three pages sent with every question | OpenAI, Optimizing LLM accuracy |
 | 2 | It also needs the house rules of 40,000 restaurants | **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Lost in the Middle |
-| 3 | The facts are right now, but it still doesn't judge disputes the way our support team does, however we explain it. We have 2,000 answers from that team | **C** train them in | Training again when the model changes | OpenAI, Optimizing LLM accuracy |
+| 3 | The facts are right now, but it still doesn't judge disputes the way our support team does, however we explain it, and similar cases in the prompt helped only a little. We have 2,000 cases that the team has decided, and the model we use can be trained | **C** train them in | Training again when the model changes | OpenAI, Optimizing LLM accuracy |
 | 4 | What it lacks is facts again: opening hours, which change every day | ↩ **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? |
 
 ### 71. Who judges whether the AI's answers are good enough to release?
