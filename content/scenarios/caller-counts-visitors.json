@@ -1,0 +1,47 @@
+{
+  "id": "caller-counts-visitors",
+  "card": "fork",
+  "decision": 47,
+  "domain": "platform",
+  "text": "A company has five programs in a network of its own, and one of them signs new versions of all its products. Until spring they simply answered each other. In spring a bought program came into the same network. It counts how many people are in the building, and its maker signs in from outside to look after it. The one who runs the network says: “It can’t be reached from the internet, apart from that maker.” The password file that the five share was last changed four years ago, by somebody who has left. The servers can give any program a proof of who it is, good for an hour.",
+  "reasons": [
+    {
+      "id": "stranger-inside",
+      "text": "A stranger is inside now, close to something worth a great deal"
+    },
+    {
+      "id": "still-closed",
+      "text": "The network is still closed for everybody but one maker, and that one has a contract"
+    },
+    {
+      "id": "shared-file",
+      "text": "Six programs are few, and there is already a file from which all of them could read a word"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "“Apart from that maker” is the whole story. Whoever breaks into the maker, or into the counter, stands beside the program that signs everything. The network can’t tell them apart. Six callers would be few enough for keys, but nobody has replaced one for four years, and nobody knows how. The servers can already hand out proofs that renew themselves. So the signing program lets in the two it knows, and the counter gets a no.",
+    "cost": "Five programs have to learn to show a proof and to check one.",
+    "whatFlips": "If the counter moved to a network of its own, five programs of one team would be alone again, but the one that signs would still be worth a lock.",
+    "reason": "stranger-inside",
+    "decidedBy": [
+      "its maker signs in from outside to look after it",
+      "one of them signs new versions of all its products"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-zero-trust",
+        "for": "Being on the private network should earn no trust by itself; whoever gets in there can move on without hindrance"
+      },
+      {
+        "source": "google-beyondprod",
+        "for": "Each service has an identity of its own, and a separate short ticket carries the user’s; so a service that is broken into can do less"
+      },
+      {
+        "source": "cloudflare-2023",
+        "for": "One token and three accounts for programs had leaked, were not replaced because they were thought to be unused, and let a stranger in"
+      }
+    ]
+  }
+}

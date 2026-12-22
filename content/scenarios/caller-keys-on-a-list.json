@@ -1,0 +1,48 @@
+{
+  "id": "caller-keys-on-a-list",
+  "card": "fork",
+  "decision": 47,
+  "domain": "clinics",
+  "text": "In a program for clinics, thirty-one services call each other. Each has its own key for each service that it calls, about nine on average, and the house rule says that every key is replaced after ninety days. There is a neat list of all of them, with an owner in each line. Replacing one takes twenty minutes. Last quarter it was forgotten for five of them, and each time something stood still for an hour. “Then we need a better reminder,” says one of the owners.",
+  "reasons": [
+    {
+      "id": "too-many-for-hands",
+      "text": "It is too many for people, so each service has to renew its own proof"
+    },
+    {
+      "id": "better-reminder",
+      "text": "Each has an owner and a date, so all that is missing is somebody who reminds them"
+    },
+    {
+      "id": "all-inside",
+      "text": "All thirty-one are inside, so between them it could be done without"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "31 times 9 are about 280 keys. Every ninety days means three a day, an hour of work on every day of the year, weekends included. Five mistakes in a quarter are then rather few. A reminder makes the hour no shorter. If each service has a proof of who it is that renews itself, there is nothing left to replace by hand: 31 identities, and a list of who may call whom. To do without would open all patients’ records to whoever gets into the smallest of the 31.",
+    "cost": "The part that hands out the proofs has to run always. If it stops, all thirty-one stop a little later.",
+    "whatFlips": "If there were four services and ten keys, the neat list and a reminder would do.",
+    "reason": "too-many-for-hands",
+    "decidedBy": [
+      "thirty-one services call each other",
+      "about nine on average",
+      "Replacing one takes twenty minutes"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "Services prove themselves with certificates or short tokens, and handing these out and renewing them is the hard part; the user’s identity is passed on separately"
+      },
+      {
+        "source": "google-beyondprod",
+        "for": "Each service has an identity of its own, and a separate short ticket carries the user’s; so a service that is broken into can do less"
+      },
+      {
+        "source": "owasp-secrets-management",
+        "for": "A secret needs an owner and a way to be replaced quickly: both keys work for a while, then the old one is ended"
+      }
+    ]
+  }
+}

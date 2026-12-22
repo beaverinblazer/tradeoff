@@ -1,0 +1,39 @@
+{
+  "id": "caller-board-at-the-bay",
+  "card": "fork",
+  "decision": 47,
+  "domain": "logistics",
+  "text": "In a freight hall, a large board shows which truck goes to which gate, and at what time. Two small programs of one team fill it. They run on a machine in a network that no other program uses and that can’t be reached from outside. Anybody who walks past on the street can read the board, and each driver also has the gate on paper. A guide in the company says that every program must prove who it is. The team has worked it out: three weeks to build, and then half a day every month.",
+  "reasons": [
+    {
+      "id": "nothing-to-take",
+      "text": "Nobody else is in there, and there is nothing to break in for"
+    },
+    {
+      "id": "rule-is-rule",
+      "text": "Today’s small system is tomorrow’s large one, so it is best to begin properly"
+    },
+    {
+      "id": "at-least-something",
+      "text": "Two programs need only one word that both know, and that is quickly done"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "The guide is right nearly always, and so somebody has to say why not here. Who could call these programs? Nobody but the two. What would they get? What it says on the board. And if somebody wrote nonsense on it, the first driver with a piece of paper would notice. One word that both know is quickly set up, but it would lie on the same machine as the programs, and somebody has to look after it. Write down the risk, and what would change it.",
+    "cost": "Whoever does get in can write on the board what they like. The team has to know that and to have said so.",
+    "whatFlips": "If a third program came into this network, from another team or with something worth stealing, the three weeks would be due.",
+    "reason": "nothing-to-take",
+    "decidedBy": [
+      "a network that no other program uses",
+      "Anybody who walks past on the street can read the board"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-zero-trust",
+        "for": "Being on the private network should earn no trust by itself; whoever gets in there can move on without hindrance"
+      }
+    ]
+  }
+}

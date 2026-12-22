@@ -1,0 +1,44 @@
+{
+  "id": "caller-twelve-fleets",
+  "card": "fork",
+  "decision": 47,
+  "domain": "energy",
+  "text": "Twelve firms with electric vans want to ask a charging company, once an hour, what electricity costs. Each firm’s server got a line of its own to send along, and at each firm a person is named who looks after it. For a test, all twelve lines were changed in April: old and new worked side by side for a day, and none of the firms took more than ten minutes. A new colleague at the charging company proposes proofs that run out every hour. For nine of the twelve, that would mean a new system, and none of them expects one before next year.",
+  "reasons": [
+    {
+      "id": "few-and-looked-after",
+      "text": "There are only twelve, somebody looks after each, and changing it takes minutes"
+    },
+    {
+      "id": "runs-out-alone",
+      "text": "What runs out by itself needs nobody to look after it, so nobody can forget it"
+    },
+    {
+      "id": "known-addresses",
+      "text": "The twelve servers are known, so it is enough to let in only their addresses"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The colleague is thinking of a leak, and that is a good thought. A stolen line would work until somebody changes it. But here that takes ten minutes, there is a name for each, and it has been tried. The proofs that run out by themselves would shut nine of twelve customers out for a year. They pay off where there are hundreds of callers and nobody to call. As for addresses: they say where a request comes from, not who sends it.",
+    "cost": "Twelve names have to be kept up to date. The day one of them changes jobs, the list is wrong.",
+    "whatFlips": "If the twelve became nine hundred and nobody knew whom to call, changing a line in minutes would be over.",
+    "reason": "few-and-looked-after",
+    "decidedBy": [
+      "Twelve firms",
+      "none of the firms took more than ten minutes",
+      "that would mean a new system"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-secrets-management",
+        "for": "A secret needs an owner and a way to be replaced quickly: both keys work for a while, then the old one is ended"
+      },
+      {
+        "source": "cloudflare-2023",
+        "for": "One token and three accounts for programs had leaked, were not replaced because they were thought to be unused, and let a stranger in"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "caller-best-left-alone",
+  "card": "compare",
+  "decision": 47,
+  "cases": [
+    {
+      "domain": "platform",
+      "text": "The script that builds a company’s program sends a key along. It was made in 2019. In each quarter’s plan it says “replace the key”, and each time it moves to the next quarter. Somebody has written beside it: “careful!!”"
+    },
+    {
+      "domain": "logistics",
+      "text": "A warehouse once gave a carrier a key. Since then the carrier has been sold twice. Requests with this key now come from three addresses, and the phone number on the form belongs to a dentist."
+    }
+  ],
+  "choices": [
+    {
+      "id": "nobody-knows-who",
+      "text": "Nobody knows what would stop without it, so it stays as it is"
+    },
+    {
+      "id": "too-old",
+      "text": "It was made so long ago that it could be guessed by now"
+    },
+    {
+      "id": "wrong-hands",
+      "text": "It has come to people for whom it was never meant"
+    },
+    {
+      "id": "no-time",
+      "text": "There is always something on the plan that is more urgent and brings in money"
+    }
+  ],
+  "key": {
+    "answer": "nobody-knows-who",
+    "why": "Age doesn’t make a key easier to guess, and the wrong hands are only likely at the warehouse. What the two share is fear: whoever ends this key will find out what was using it, probably on a Friday. That is how keys grow old. At Cloudflare in 2023, four that had leaked were left because they were thought to be unused, and somebody was using them. A key needs an owner, and a list of who uses it, from the first day on.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "cloudflare-2023",
+        "for": "One token and three accounts for programs had leaked, were not replaced because they were thought to be unused, and let a stranger in"
+      },
+      {
+        "source": "owasp-secrets-management",
+        "for": "A secret needs an owner and a way to be replaced quickly: both keys work for a while, then the old one is ended"
+      }
+    ]
+  }
+}

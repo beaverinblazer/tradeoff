@@ -1,0 +1,34 @@
+{
+  "id": "caller-machine-from-2003",
+  "card": "messy",
+  "decision": 47,
+  "domain": "payments",
+  "text": "At a payment company, 45 services of eight teams work in one network. In a test in May, somebody got from the service for help pages to the one that pays out money, and nothing stopped them. The payouts may stand still for at most four minutes a month. The part that would hand out proofs to all services is new to everybody, and there is money for three people for half a year. The accounts are on a machine from 2003. It can send one fixed line with each call, and nobody can change that.",
+  "constraints": [
+    "from the service for help pages to the one that pays out money",
+    "may stand still for at most four minutes a month",
+    "new to everybody",
+    "It can send one fixed line with each call"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Between the help pages and the money there was nothing at all, and with 45 services there is always one that is weaker than the rest. So each has to prove who it is. Half a year isn’t enough for all, but it is for the one that pays out and the few that may call it. If proofs last for hours and are renewed early, the new part can stand still for a while and no payout stops. The machine from 2003 keeps a fixed line. It has an owner, and it opens one door only.",
+    "cost": "A new part that everybody will depend on, and an exception that somebody has to look after until the machine is gone.",
+    "whatFlips": "If there were only the payouts and three callers, a fixed line for each would be quicker, and nobody would have to run anything new.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-beyondprod",
+        "for": "Each service has an identity of its own, and a separate short ticket carries the user’s; so a service that is broken into can do less"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Services prove themselves with certificates or short tokens, and handing these out and renewing them is the hard part; the user’s identity is passed on separately"
+      },
+      {
+        "source": "nist-zero-trust",
+        "for": "Being on the private network should earn no trust by itself; whoever gets in there can move on without hindrance"
+      }
+    ]
+  }
+}

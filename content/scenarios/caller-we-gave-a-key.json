@@ -1,0 +1,53 @@
+{
+  "id": "caller-we-gave-a-key",
+  "card": "ask",
+  "decision": 47,
+  "domain": "assistant",
+  "text": "A company’s assistant can look up bookings at a travel agency. “We’ve given them a secret key, and they send it along each time,” says the team at the agency. “So that’s safe.” That is all you are told.",
+  "questions": [
+    {
+      "id": "who-replaces",
+      "text": "Who looks after the key on both sides, and how long would it take to replace it?",
+      "worth": 3,
+      "why": "A key leaks one day. If somebody can replace it in ten minutes, that is a bad morning. If nobody knows who has it, it goes on working for the thief."
+    },
+    {
+      "id": "what-it-opens",
+      "text": "What could somebody do who had this key?",
+      "worth": 3,
+      "why": "Read one booking of one guest, or change all of them? The answer says how much depends on this one line."
+    },
+    {
+      "id": "how-often",
+      "text": "How often does the assistant call you?",
+      "worth": 1,
+      "why": "It says when a sudden rise would look odd. It says little about the key itself."
+    },
+    {
+      "id": "how-long-key",
+      "text": "How many characters does it have?",
+      "worth": 0,
+      "why": "Any usual length is long enough. Keys are hardly ever guessed, they are found."
+    },
+    {
+      "id": "which-header",
+      "text": "In which field do they send it?",
+      "worth": 0,
+      "why": "A detail that both sides must agree on, and nothing depends on it."
+    }
+  ],
+  "key": {
+    "why": "A key isn’t safe because it is secret. It is safe as long as somebody would notice that it isn’t secret any more, and could end it quickly. The first good question asks for that. The second asks how bad the hours until then would be.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-secrets-management",
+        "for": "A secret needs an owner and a way to be replaced quickly: both keys work for a while, then the old one is ended"
+      },
+      {
+        "source": "cloudflare-2023",
+        "for": "One token and three accounts for programs had leaked, were not replaced because they were thought to be unused, and let a stranger in"
+      }
+    ]
+  }
+}
