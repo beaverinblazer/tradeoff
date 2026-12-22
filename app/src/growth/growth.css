@@ -77,3 +77,46 @@
     forced-color-adjust: none;
   }
 }
+
+/* The questions of the tests, read again: in a card its own looks hold, not the screen's. */
+.test-answers > summary {
+  min-height: var(--touch);
+  padding: 10px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.growth .test-answers h3 {
+  margin: var(--space-3) 0 var(--space-2);
+}
+
+.growth .test-answers .card {
+  display: block;
+  border-top: 1px solid var(--line);
+}
+
+.test-answers .card svg.sign {
+  vertical-align: -4px;
+}
+
+.test-answers .again {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+}
+
+.growth .card section {
+  margin: 0;
+  border: 0;
+}
+
+.growth .card p,
+.growth .card dl {
+  margin: 0;
+}
+
+.growth .card dd {
+  display: flex;
+  gap: var(--space-2);
+}

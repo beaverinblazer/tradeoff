@@ -375,7 +375,7 @@ export const course: Content = {
     domains: range(12).map((n) => ({ id: `domain-${n}`, name: `FIXTURE ${n}` })),
     tests: { weekZero: ['test-90', 'test-1'], final: ['test-90', 'test-1'] },
   }),
-  domains: [],
+  domains: range(12).map((n) => ({ id: `domain-${n}`, name: `FIXTURE ${n}` })),
   ladders: [],
   diagrams: [],
   sessions: [],
@@ -429,6 +429,17 @@ export const after = (...ids: string[]) =>
 /** Every episode before the final test. */
 export const upToFinalTest = () =>
   after(...deck.episodes.filter(({ closing }) => !closing).map(({ id }) => id));
+
+/** Everything done: in the final test the control was right, and the taught decision was not. */
+export const afterTheCourse = () => {
+  const right = { ...testCard('test-90', 90), picks: ['A'], reason: 'first' };
+  const wrong = { ...testCard('test-1', 1), picks: ['B'], reason: 'second' };
+  const last = deck.episodes.filter(({ closing }) => closing).map(({ id }) => id);
+  return upToFinalTest()
+    .answers(right)
+    .answers(wrong, 'wrong')
+    .does(...last);
+};
 
 /** Answers a scenario of the final test. */
 export const testCard = (scenario: string, topic: number): PlannedCard => ({

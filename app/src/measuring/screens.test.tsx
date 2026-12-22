@@ -202,6 +202,7 @@ describe('a test', () => {
       expect(document.querySelector('.about')?.textContent).not.toMatch(/Fork|Shift|Price/);
       expect(document.querySelector('.about')?.textContent).not.toBe('');
       expect(answersIn('week-zero-test')).toHaveLength(i + 1);
+      expect(answersIn('week-zero-test').at(-1)?.picks?.length).toBeGreaterThan(0);
       press('Enter');
     }
     expect(title()).toBe('First test: done');
@@ -294,7 +295,7 @@ describe('the final test', () => {
     expect(document.querySelector('.card')).toBeNull();
   });
 
-  it('comes after the capstone, shows both results at its end, and opens the last unit', async () => {
+  it('comes after the capstone, shows both results at its end, and the answers after the last unit', async () => {
     await open('#/test/first');
     answers(QUESTIONS.length);
     await store.record(course(BEFORE_LAST, new Date(2026, 11, 1, 10)));
@@ -327,9 +328,27 @@ describe('the final test', () => {
     for (const words of ['Decisions the course taught', 'First test', 'of 2 right', 'of 5 right']) {
       expect(page()).toContain(words);
     }
+    expect(page()).toContain(
+      'Once every episode is done, the progress screen also has the questions',
+    );
     location.hash = '#/progress';
     await screen.findByText('Is it working?');
     expect(page()).toContain('Decisions the course taught');
+    expect(document.querySelector('.test-answers')).toBeNull();
+    await store.record(course([...content.episodes], new Date(2026, 11, 2, 10)));
+    await waitFor(() => {
+      expect(document.querySelectorAll('.test-answers details.card')).toHaveLength(7);
+    });
+    expect(page()).not.toContain('You did not answer this question');
+    expect(page()).not.toContain('is not saved');
+  });
+
+  it('opens the last unit', async () => {
+    localStorage.setItem('tradeoff-sessions', JSON.stringify({ putOff: { 1: '2026-12-01' } }));
+    await seed(course());
+    await open('#/test/final');
+    answers(QUESTIONS.length);
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
     await goTo('#/today');
     expect(page()).toContain('Episode 3.1');
     expect(page()).not.toMatch(/final test/i);

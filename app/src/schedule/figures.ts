@@ -120,6 +120,15 @@ export interface TestResults {
   both: { first: Sides; final: Sides };
 }
 
+/** Each question of a test with its first answer, which is the one that counts. */
+export function answersIn({ answers }: History, part: Part): Map<string, Answer> {
+  const once = new Map<string, Answer>();
+  for (const answer of inOrder(answers)) {
+    if (answer.part === part && !once.has(answer.scenario)) once.set(answer.scenario, answer);
+  }
+  return once;
+}
+
 /**
  * The two tests, the controls apart from the decisions the course taught. A question's first answer
  * counts, and in the first test only one given before any episode had taught what it is about.
@@ -128,13 +137,7 @@ export function testResults({ controls, taughtBy }: Deck, history: History): Tes
   const done = episodesDone(history);
   const wasTaught = ({ topic, at }: Answer) =>
     (taughtBy.get(topic) ?? []).some((id) => (done.get(id)?.at ?? at) < at);
-  const test = (part: Part) => {
-    const once = new Map<string, Answer>();
-    for (const answer of inOrder(history.answers)) {
-      if (answer.part === part && !once.has(answer.scenario)) once.set(answer.scenario, answer);
-    }
-    return [...once.values()];
-  };
+  const test = (part: Part) => [...answersIn(history, part).values()];
   const first = test('week-zero-test').filter((answer) => !wasTaught(answer));
   const final = test('final-test');
   const sides = (answers: readonly Answer[]): Sides => ({

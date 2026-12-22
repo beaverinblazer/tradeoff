@@ -15,6 +15,7 @@ import { FORGIVEN, daysLearned, streakOf } from './days.ts';
 import { type Figure, figuresOf } from './figures.ts';
 import { Row, shareOf } from './Row.tsx';
 import { type SessionScore, sessionScores } from './scores.ts';
+import { TestAnswers } from './TestAnswers.tsx';
 import { TestsPart } from './TestsPart.tsx';
 import './growth.css';
 
@@ -125,7 +126,11 @@ export function GrowthView({ content, history, today }: GrowthProps) {
     <>
       <CoursePart {...course} />
       <DaysPart history={near} today={today} />
-      {isTested && <TestsPart results={testResults(deck, history)} />}
+      {isTested && (
+        <TestsPart results={testResults(deck, history)}>
+          <TestAnswers {...{ content, deck, history, today }} />
+        </TestsPart>
+      )}
       <section>
         <h2>Is it working?</h2>
         {figuresOf(near, today, course.isFinished).map((figure) => (

@@ -95,6 +95,30 @@ describe('a log saved by version 1, before sessions had scores', () => {
   });
 });
 
+describe('what was chosen in a test', () => {
+  const when = { at: '2026-12-01T09:00:00.000Z', day: '2026-12-01' };
+  const right = { result: 'right', confidence: 'medium' };
+  const entry = { ...when, topic: 1, scenario: 'fixture-0', card: 'fork', ...right };
+  const read = (answer: object) => readLog({ answers: [answer] });
+
+  it('is read back, and a log saved by version 2, without it, is read whole', () => {
+    for (const part of ['final-test', 'week-zero-test']) {
+      const old = { ...entry, part };
+      for (const answer of [old, { ...old, picks: ['A'], reason: 'first' }]) {
+        expect(read(answer)).toEqual({
+          log: { ...emptyHistory(), answers: [answer] },
+          unreadable: 0,
+        });
+      }
+    }
+  });
+
+  it('is kept for the tests only, and a reason only with a choice', () => {
+    expect(read({ ...entry, part: 'review', picks: ['A'] }).unreadable).toBe(1);
+    expect(read({ ...entry, part: 'final-test', reason: 'first' }).unreadable).toBe(1);
+  });
+});
+
 it('two devices that saved the same scores at other moments keep both, for the scheduler to count once', () => {
   const scoring: Scoring = { scores: [3, 2], chat: 'claude', prompt: '1.1', source: 'code' };
   const on = (n: number) => recordSession(emptyHistory(), 4, [12], minute(n), scoring);

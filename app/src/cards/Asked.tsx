@@ -165,16 +165,16 @@ export function Asked(props: AskedProps) {
 }
 
 interface SceneProps {
-  sceneRef: RefObject<HTMLDivElement | null>;
+  sceneRef?: RefObject<HTMLDivElement | null>;
   question: Question;
   marks: Feedback['marks'];
 }
 
-function Scene({ sceneRef, question, marks }: SceneProps) {
+export function Scene({ sceneRef, question, marks }: SceneProps) {
   const { scenes, soFar = [], fact } = question;
   if (scenes.length === 0 && !fact) return null;
   return (
-    <div class="scene" ref={sceneRef}>
+    <div class="scene" {...(sceneRef ? { ref: sceneRef } : {})}>
       {scenes.map(({ title, text }) => (
         <section key={text}>
           {title !== undefined && <h3>{title}</h3>}
