@@ -153,6 +153,10 @@
       "why": "That one asks how old an answer may be. This one asks how to make it fast. A copy that is fast is often a little old."
     },
     {
+      "decision": 19,
+      "why": "Too many reads are no reason to split a database. That one is for writes and data that no single machine can take."
+    },
+    {
       "decision": 42,
       "why": "A cached copy may be thrown away and fetched again. A second field in the record must be kept right."
     }

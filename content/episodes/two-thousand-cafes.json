@@ -1,0 +1,53 @@
+{
+  "id": "two-thousand-cafes",
+  "unit": 13,
+  "place": 5,
+  "title": "Two thousand cafés",
+  "story": "A café in Tartu liked our software so much that it asked for the software without us. So now we sell it. The first customers are two thousand small cafés. Each has a few orders a day, its own logo on the page, and pays €9 a month.\n\nSome have asked if the café across the street can see what they earn. Liis has worked out what a database costs us, with its backups and somebody to look after it: about €12 a month, even if many of them share a machine. A whole copy of the system costs about €300.",
+  "diagram": {
+    "id": "too-much-for-one",
+    "step": 5
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Where does the cafés’ data live?",
+    "choices": [
+      {
+        "id": "database-each",
+        "text": "In a database for each café"
+      },
+      {
+        "id": "copy-each",
+        "text": "In a whole copy of the system for each café"
+      },
+      {
+        "id": "same-tables",
+        "text": "Together in the same tables, each row with the name of its café"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "more-than-it-pays",
+        "text": "Anything of its own would cost more than a café pays"
+      },
+      {
+        "id": "nobody-looks-in",
+        "text": "No café may ever see what another one earns"
+      },
+      {
+        "id": "alike",
+        "text": "All the cafés are small and need the same things"
+      }
+    ],
+    "key": {
+      "answer": "same-tables",
+      "reason": "more-than-it-pays",
+      "why": "A café brings €9 a month, and a database for it costs €12. We would lose €3 a month on each of them, two thousand times. So they share the tables. The worry about the café across the street is right, and it is the price of this: each question must name its café, and the database itself should refuse one that doesn’t. That all of them are small and alike makes sharing easy, but at €90 a month one could think again. Where the limit lies, experts don’t agree. Some would give each customer a database as soon as it pays for one, and some share until a contract forbids it.",
+      "runs": ["same-tables", "same-tables", "same-tables"]
+    }
+  },
+  "ladder": {
+    "decision": 60,
+    "steps": [1, 2]
+  }
+}

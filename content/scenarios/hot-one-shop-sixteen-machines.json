@@ -1,0 +1,36 @@
+{
+  "card": "note",
+  "id": "hot-one-shop-sixteen-machines",
+  "note": "one-record-everybody-changes",
+  "domain": "payments",
+  "text": "A payment company keeps a balance for each of its shops, one row each, spread over eight machines by shop. In one night a charity collects so many gifts that its balance is changed 900 times a second, and the changes queue up. The team doubles the machines to sixteen.",
+  "choices": [
+    {
+      "id": "queue-stays",
+      "text": "The queue stays, since the balance is still one row on one machine"
+    },
+    {
+      "id": "half-the-queue",
+      "text": "The queue gets about half as long, since each machine has half as many rows"
+    },
+    {
+      "id": "queue-moves",
+      "text": "The queue goes, since the charity can now have a machine to itself"
+    }
+  ],
+  "key": {
+    "answer": "queue-stays",
+    "why": "More machines take work off each other only if there are many rows to share out. Here everybody wants the same one, and its changes have to come one after another, on a full machine as on an empty one. So it is the balance that must be divided: several small ones, or each gift as a row of its own, added up later.",
+    "runs": ["queue-stays", "queue-stays", "queue-stays"],
+    "sources": [
+      {
+        "source": "dynamodb-write-sharding",
+        "for": "Spreading the writing of one busy key over several, and gathering them when reading"
+      },
+      {
+        "source": "bigtable-schema-design",
+        "for": "One row that is changed all the time overloads its machine"
+      }
+    ]
+  }
+}

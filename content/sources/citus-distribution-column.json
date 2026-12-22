@@ -1,0 +1,7 @@
+{
+  "id": "citus-distribution-column",
+  "title": "Citus: Choosing the distribution column",
+  "url": "https://docs.citusdata.com/en/stable/sharding/data_modeling.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

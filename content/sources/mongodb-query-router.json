@@ -1,0 +1,7 @@
+{
+  "id": "mongodb-query-router",
+  "title": "MongoDB: Routing with mongos",
+  "url": "https://www.mongodb.com/docs/manual/core/sharded-cluster-query-router/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

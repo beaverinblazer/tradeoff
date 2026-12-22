@@ -1,0 +1,7 @@
+{
+  "id": "azure-saas-tenancy",
+  "title": "Azure SQL Database: Multitenant SaaS database tenancy patterns",
+  "url": "https://learn.microsoft.com/en-us/azure/azure-sql/database/saas-tenancy-app-design-patterns",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

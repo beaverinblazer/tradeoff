@@ -1,0 +1,32 @@
+{
+  "card": "note",
+  "id": "hot-the-last-three-stools",
+  "note": "one-record-everybody-changes",
+  "domain": "logistics",
+  "text": "A warehouse has 500 folding stools on offer, and at noon 2,000 orders a second come in for them. So the stock is divided into five small stocks of 100. Each order goes to one of them, picked by chance, and takes a stool there if there is one.",
+  "choices": [
+    {
+      "id": "no-while-some-left",
+      "text": "Some hear “sold out” while other small stocks still have stools"
+    },
+    {
+      "id": "more-than-500",
+      "text": "In the end more than 500 stools are sold, since the five don’t know of each other"
+    },
+    {
+      "id": "same-moment",
+      "text": "All five small stocks are empty at the same moment, since chance is fair"
+    }
+  ],
+  "key": {
+    "answer": "no-while-some-left",
+    "why": "Each small stock checks its own 100, so never more than 500 are sold. But chance is only fair on average: one is empty while another still has four. Whoever comes to the empty one then has to try the others before anybody says “sold out”. And toward the end that is what everybody does, so for the last few stools it pays to put them back into one stock.",
+    "runs": ["no-while-some-left", "no-while-some-left", "no-while-some-left"],
+    "sources": [
+      {
+        "source": "dynamodb-write-sharding",
+        "for": "Spreading the writing of one busy key over several, and gathering them when reading"
+      }
+    ]
+  }
+}

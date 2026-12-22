@@ -1,0 +1,7 @@
+{
+  "id": "azure-data-partitioning",
+  "title": "Azure Well-Architected Framework: Data partitioning recommendations",
+  "url": "https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

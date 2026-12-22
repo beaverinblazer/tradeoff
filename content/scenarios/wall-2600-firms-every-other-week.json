@@ -1,0 +1,41 @@
+{
+  "id": "wall-2600-firms-every-other-week",
+  "card": "messy",
+  "decision": 60,
+  "domain": "documents",
+  "text": "2,600 firms write documents in one program, and each has a store apart. The stores cost €16,000 a month in all; in one, it would be €5,000. Every other week the tables are changed, one store after another. In about thirty something goes wrong, and two people need two days to put it right. Forty times a year a firm wants to go back to yesterday, and gets it in ten minutes. Without the separate stores that would be a day of work. To bring all of them together would cost €240,000 in work. For €50,000 the changes could be made to run more safely: about three would then go wrong, and not thirty.",
+  "constraints": [
+    "The stores cost €16,000 a month in all; in one, it would be €5,000",
+    "two people need two days to put it right",
+    "Forty times a year a firm wants to go back to yesterday",
+    "would cost €240,000 in work"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "€11,000 a month is €132,000 a year, and it is paid for as long as there are 2,600 stores. Compared with safer changes, the move costs €190,000 more and has paid for that in a year and a half. After that, each change of the tables is made once. The price is forty days of work a year for firms that want to go back.",
+    "cost": "€240,000 before anything is saved, and a firm that wants to go back to yesterday waits for a day.",
+    "whatFlips": "If the contracts promised each firm that it can be back within the hour, a day of work would be too slow.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "Safer changes cost €50,000 and take away nine repairs in ten. After that, moving together would still save €11,000 a month, and it costs €190,000 more. So it takes a year and a half until it has paid for itself, if all goes as planned. And for that, 2,600 firms would lose something they use: each can now go back alone, in ten minutes.",
+        "cost": "€11,000 a month more than in one store, and changes that have to arrive in 2,600 places.",
+        "whatFlips": "If the number of firms doubled every year, the bill and the repairs would double too, and moving together would pay for itself much sooner."
+      }
+    ],
+    "runs": ["A", "B", "A"],
+    "contested": {
+      "why": "Both sides do the same sum. One sees €240,000 and a risky move, against €50,000 that end most of the repairs. The other sees a bill of €132,000 that comes again every year. It depends on how many years one looks ahead, and on how much one trusts that 2,600 stores can really be looked after by a program."
+    },
+    "sources": [
+      {
+        "source": "azure-saas-tenancy",
+        "for": "With a database for each customer, one can be restored without the others noticing; shared tables cost the least"
+      },
+      {
+        "source": "citus-saas-2016",
+        "for": "Why thousands of databases are hard to keep alike"
+      }
+    ]
+  }
+}

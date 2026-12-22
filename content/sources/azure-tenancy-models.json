@@ -1,0 +1,7 @@
+{
+  "id": "azure-tenancy-models",
+  "title": "Azure Architecture Center: Tenancy models for a multitenant solution",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/considerations/tenancy-models",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

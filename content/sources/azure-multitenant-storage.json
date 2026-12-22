@@ -1,0 +1,7 @@
+{
+  "id": "azure-multitenant-storage",
+  "title": "Azure Architecture Center: Approaches for storage and data in multitenant solutions",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

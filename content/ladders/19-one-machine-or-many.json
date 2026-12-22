@@ -1,0 +1,51 @@
+{
+  "decision": 19,
+  "setting": "The company’s main database. The largest sensible machine takes 20,000 writes a second.",
+  "steps": [
+    {
+      "change": "It makes about 7,000 writes a second, and 3% more every month.",
+      "best": "A",
+      "why": "At 3% a month it takes about three years until even the largest machine is full. To cut everything up now would be months of work, and then something to look after every day, for a wall that is far away.",
+      "youPay": "A larger machine now and then, and one machine that everything depends on."
+    },
+    {
+      "change": "It is 17,000 writes a second now. More than 13,000 of them are the positions of the couriers, and no page reads those together with anything else.",
+      "best": "B",
+      "why": "One table makes three writes in four. Move it out, and the rest is at 4,000 again, with years of room. Nothing has to be put together afterwards, because nothing ever read the two together. To cut up all the tables would be months of work, because of one of them.",
+      "youPay": "No change can cover both databases in one step any more. Here none has to."
+    },
+    {
+      "change": "Years later the orders alone will fill the largest sensible machine in nine months. Nearly every request is about one restaurant.",
+      "best": "C",
+      "why": "There is no larger machine to buy, and no other table left to move out: it is the orders themselves. Since nearly every request is about one restaurant, it will find all it needs on one machine. The move takes months, so nine of them are not too many.",
+      "youPay": "A long move, questions about all restaurants that must ask every machine, and parts to keep in balance.",
+      "contested": {
+        "why": "With nine months left, nearly everybody would begin. With more than a year left, experts split. Some begin even then, because it is worse to move under pressure. Others wait, because the price of many machines is paid every day from the first one on."
+      }
+    },
+    {
+      "change": "Before anything has been moved, new orders level off, and the largest machine has room for them. It is busy all the same: people are reading their old orders.",
+      "best": "A",
+      "why": "Now it is reading that fills the machine. Many machines would share out the reading too, as long as each question names a restaurant. But for that, everything has to be moved. A few copies of the database, or a cache, take the reading away and leave the orders where they are.",
+      "youPay": "Copies or a cache to look after, and answers that are a little old."
+    }
+  ],
+  "sources": [
+    {
+      "source": "mongodb-sharding",
+      "for": "The practical limit of one machine, what many machines cost, and that they share out reading as well as writing"
+    },
+    {
+      "source": "azure-data-partitioning",
+      "for": "Dividing the data by the part of the business that uses it"
+    },
+    {
+      "source": "citus-what-it-is",
+      "for": "When a cluster isn’t needed, and which work it is good at"
+    },
+    {
+      "source": "aws-read-replicas",
+      "for": "Copies for a database that is mostly read"
+    }
+  ]
+}

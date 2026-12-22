@@ -1,0 +1,58 @@
+{
+  "decision": 20,
+  "setting": "Data of the company that has outgrown one machine and will be split over many. The company’s customers here are the restaurants. Each step is about another kind of data, or a new fact about it.",
+  "steps": [
+    {
+      "change": "The orders. Nearly every request is about one restaurant, and none has even one order in a thousand.",
+      "best": "A",
+      "why": "A kitchen’s screen, a bill, a monthly report: each asks about one restaurant and finds all of it on one machine. No restaurant is large enough to fill one. An even split by the order’s number would be more even still, and every screen would have to ask all the machines.",
+      "youPay": "A question about all restaurants has to ask every machine."
+    },
+    {
+      "change": "A chain of restaurants now makes a fifth of all orders under one account, more than one of these machines can take. They are all alike, so that any spare can take the place of any other.",
+      "best": "D",
+      "why": "Another machine like these is not enough for this chain. A larger one would need a spare of its size as well, for a single customer. So its orders are divided once more, by place: first the chain, then the place. For everybody else nothing changes. To scatter all orders by chance would help against the one, and take the quick lists away from all the others.",
+      "youPay": "Whoever wants to see the whole chain has to gather its parts."
+    },
+    {
+      "change": "The receipts. Each one is opened alone, by its own number, and nobody ever asks for several.",
+      "best": "B",
+      "why": "A receipt has no neighbours that anybody would read with it. So it may lie anywhere, as long as its number says where. A hash spreads them evenly, and a large chain is no trouble, because nothing here asks whose receipt it is.",
+      "youPay": "Should somebody want a list of receipts one day, it has to ask every machine."
+    },
+    {
+      "change": "A price list of all dishes by name. It is read in stretches, from “pizza a” to “pizza z”, and new names turn up everywhere in it.",
+      "best": "C",
+      "why": "Whoever reads “pizza a” reads its neighbours next, and they lie beside it. New names are scattered over the whole alphabet, so no machine gets all the writing. A hash would put “pizza a” and “pizza b” on two machines, and one page of the list would need all of them.",
+      "youPay": "Some stretches get busy, and have to be divided again. There are many pizzas."
+    },
+    {
+      "change": "What happens to each order, step by step, read in the order in which it happened. Sorted by time alone, everything new would land on one machine.",
+      "best": "D",
+      "why": "Reading wants the order of time, and writing wants to be spread. A key of two parts does both: the order’s number, hashed, says on which machine, and the time sorts the steps there. The steps of one order lie together, and thousands of orders write in thousands of places.",
+      "youPay": "“Everything that happened between six and seven” has to ask every machine."
+    }
+  ],
+  "sources": [
+    {
+      "source": "citus-distribution-column",
+      "for": "Splitting by the customer whose data is read together"
+    },
+    {
+      "source": "dynamodb-write-sharding",
+      "for": "Dividing one busy key further, and gathering its parts when reading"
+    },
+    {
+      "source": "mongodb-hashed-sharding",
+      "for": "Even spreading by hash; good for one record by its number, bad for stretches"
+    },
+    {
+      "source": "bigtable-schema-design",
+      "for": "Rows in order can be read in stretches; put something that spreads in front of the time"
+    },
+    {
+      "source": "azure-sharding",
+      "for": "What a split by range is good and bad at"
+    }
+  ]
+}

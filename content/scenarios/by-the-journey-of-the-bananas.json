@@ -1,0 +1,43 @@
+{
+  "id": "by-the-journey-of-the-bananas",
+  "card": "fork",
+  "decision": 20,
+  "domain": "logistics",
+  "text": "4,000 containers of bananas are at sea. Each reports its temperature every second, and a machine can save 900 rows a second. There are to be eight machines. If bananas arrive brown, a clerk reads the whole journey of that container, hour by hour, with the insurer on the phone. That is 1.8 million rows. Picked one by one from everywhere, they take half an hour. One shipper owns a third of the containers. Each morning a report needs all the rows of the day before, and it may take an hour.",
+  "reasons": [
+    {
+      "id": "one-journey-in-order",
+      "text": "One journey is read from start to end, while thousands are written"
+    },
+    {
+      "id": "day-by-day",
+      "text": "The report needs whole days, so the rows of a day should lie together"
+    },
+    {
+      "id": "shipper-pays",
+      "text": "The insurer asks about one shipper, so a shipper’s rows should lie together"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "reason": "one-journey-in-order",
+    "why": "The container comes first in the key, the time second. Then 4,000 containers write in 4,000 places, 500 rows a second on each machine, and a journey lies in one piece, already in order. In the order of time, all 4,000 rows of a second would go to the machine with the newest stretch, and it can save 900. By shipper, one machine would get more than 1,300. Spread row by row, they would be even, and the insurer would wait for half an hour. The morning report has to ask all eight machines. It has an hour.",
+    "cost": "Every question about a time, and not about a container, asks all eight machines.",
+    "whatFlips": "If there were only 400 containers and hardly anybody read a journey, the plain order of time would do.",
+    "decidedBy": [
+      "reads the whole journey of that container, hour by hour",
+      "a machine can save 900 rows a second"
+    ],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "bigtable-schema-design",
+        "for": "Rows in order can be read in stretches; a key that begins with the time sends all new rows to one machine"
+      },
+      {
+        "source": "dynamodb-write-sharding",
+        "for": "A busy key can be divided further, and reading then has to gather the parts"
+      }
+    ]
+  }
+}

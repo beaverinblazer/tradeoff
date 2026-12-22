@@ -1,0 +1,48 @@
+{
+  "id": "wall-canada-on-saturday",
+  "card": "compare",
+  "decision": 60,
+  "cases": [
+    {
+      "domain": "logistics",
+      "text": "A warehouse program has sixty customers. One of them moves its business to Canada, and by contract its data has to be there from Saturday on. The other fifty-nine work through the weekend."
+    },
+    {
+      "domain": "documents",
+      "text": "Among 300 firms that write documents in one program, one has imported 40,000 wrong files on Monday. It wants to be back where it was on Sunday evening. The others have been writing since."
+    }
+  ],
+  "choices": [
+    {
+      "id": "one-without-the-rest",
+      "text": "Something has to happen to one customer’s data, and to nobody else’s"
+    },
+    {
+      "id": "eats-the-room",
+      "text": "One customer makes so much work that the others get slow"
+    },
+    {
+      "id": "strangers-must-not-read",
+      "text": "One customer must not be able to read what belongs to another"
+    },
+    {
+      "id": "mistakes-of-customers",
+      "text": "Customers make mistakes, and somebody has to pay for the repair"
+    }
+  ],
+  "key": {
+    "answer": "one-without-the-rest",
+    "why": "Moving house and going back in time have one thing in common: one goes, and the others stay. If every customer has a database, it can be picked up and carried away, or set back by a day. In shared tables, somebody has to find all the rows of one customer first, in every table, while the others go on writing.",
+    "runs": ["one-without-the-rest", "one-without-the-rest", "one-without-the-rest"],
+    "sources": [
+      {
+        "source": "azure-saas-tenancy",
+        "for": "With a database for each customer, one can be restored without the others noticing; shared tables cost the least"
+      },
+      {
+        "source": "azure-multitenant-storage",
+        "for": "Out of a shared database, one customer is restored by restoring all of it beside the live one and picking out the rows"
+      }
+    ]
+  }
+}

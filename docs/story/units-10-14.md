@@ -248,7 +248,7 @@ In the north the orders alone cause 14,000 writes a second at lunch. The largest
 
 ### 13.3 Which drawer?
 
-The northern orders will be spread over sixteen machines. The pages that read most are the kitchen's screen, the back office and the monthly report. No restaurant has even one order in a thousand.
+The northern orders will be spread over sixteen machines. The pages that read most are the kitchen's screen, the back office and the monthly bill. No restaurant has even one order in a thousand.
 
 - **Ladder:** 20, step 1
 - **Exercise (fork):** What decides on which machine an order lies: its day, its customer, its restaurant, or its own number? *Answer:* its restaurant. *Reason:* all three pages ask about one restaurant, so nearly every question goes to one machine.
@@ -257,7 +257,7 @@ The northern orders will be spread over sixteen machines. The pages that read mo
 
 ### 13.4 A fifth of everything
 
-The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing. Each of them takes 2,000 writes a second.
+The pizza chain has bought two others and runs all its places under one account. For our split it is one customer. It now makes a fifth of all orders, and one of our sixteen machines is glowing. Each of them takes 2,000 writes a second. They are all alike, so that any spare can take the place of any other.
 
 - **Ladder:** 20, steps 2–5
 - **Exercise (fork):** What do we do with this one customer: split its orders once more, by place; give it a machine of its own, like the others; or spread everybody's orders by chance? *Answer:* split its orders once more. *Reason:* a fifth of 14,000 writes a second is more than one machine takes, and the other customers are fine as they are.
@@ -285,7 +285,7 @@ Eighty restaurant groups have joined. One of them asks before it signs: “If yo
 
 ### AI sessions of unit 13
 
-- After 13.4, **challenge drill**, the first of three pitches: “We split all accounts by the first letter of the customer's email.” Decision 20.
+- After 13.4, **challenge drill**, the first of three pitches: “We split all accounts by the first letter of the customer's email.” Decision 20. The other two: a database cut up although only reading fills it (19), and parcels split by their number though every page asks for one shop's list (20).
 - After 13.6, **boss fight**: *Software for everyone*. Hidden flaws: a split into sixteen parts for data that fills a tenth of a machine (19), orders split by day, so that today's machine does all the work (20), and one table for all customers, though a contract forbids it (60).
 
 ## Unit 14: Surviving, and what it costs

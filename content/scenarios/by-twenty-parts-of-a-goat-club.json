@@ -1,0 +1,41 @@
+{
+  "id": "by-twenty-parts-of-a-goat-club",
+  "card": "price",
+  "decision": 20,
+  "domain": "community",
+  "text": "An app for clubs is divided by club over twenty machines. One club, of two million goat keepers, had become too much for a machine. Since then each of its posts goes to one of twenty parts, and each part lies on another machine. On Thursday one machine is restarted, for four minutes. Of the other clubs, one in twenty sees an error. Of the goat keepers, everybody does.",
+  "option": "D",
+  "choices": [
+    {
+      "id": "all-from-one",
+      "text": "That this club’s page can be had from one machine"
+    },
+    {
+      "id": "others-go-on",
+      "text": "That the other clubs go on when one machine stands still"
+    },
+    {
+      "id": "saved-quickly",
+      "text": "That a new post is saved quickly, even on a busy evening"
+    },
+    {
+      "id": "stored-once",
+      "text": "That each post is stored in one place, and not in twenty"
+    }
+  ],
+  "key": {
+    "answer": "all-from-one",
+    "why": "Each post still lies in one place, and saving it is quicker than ever. But to show the newest posts of the goat keepers, all twenty parts have to be asked and put in order. If one doesn’t answer, the page isn’t complete. So the club now needs all twenty machines to be well, and the others need only their own. It helps to show what the nineteen have, and to say that something is missing.",
+    "runs": ["all-from-one", "all-from-one", "all-from-one"],
+    "sources": [
+      {
+        "source": "dynamodb-write-sharding",
+        "for": "A busy key can be divided further, and reading then has to gather the parts"
+      },
+      {
+        "source": "mongodb-query-router",
+        "for": "A question without the key goes to all machines, and their answers have to be put together"
+      }
+    ]
+  }
+}

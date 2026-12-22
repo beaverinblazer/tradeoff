@@ -1,0 +1,22 @@
+{
+  "id": "moving-the-parts",
+  "area": "copies-and-splitting",
+  "title": "Moving the parts, and finding them again",
+  "text": "Don’t tie each row to a machine. Cut the data into many more parts than there are machines, and let each machine hold many of them. A new machine then takes over whole parts from the others, and no part changes inside. If the place of a row is worked out from the number of machines, nearly every row has to move when that number changes.\nSomebody must know which machine holds which part: a list, a program in front that has the list, or the machines themselves. If a request comes to the old place, the answer is “not here any more, ask that one”. And moving costs strength on both sides, so do it before a machine is full.",
+  "decisions": [19, 20],
+  "sources": [
+    {
+      "source": "azure-sharding",
+      "for": "Many small parts on few machines move without touching the key; working the place out from the number of machines moves most rows when it changes"
+    },
+    {
+      "source": "redis-cluster-spec",
+      "for": "Data in 16,384 parts that move from machine to machine, and an answer that says where a part has gone"
+    },
+    {
+      "source": "mongodb-balancer",
+      "for": "How parts are moved, that it costs bandwidth and work, and that the old place serves a part until the new one has all of it"
+    }
+  ],
+  "ddia": [7]
+}

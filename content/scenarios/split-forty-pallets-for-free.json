@@ -1,0 +1,37 @@
+{
+  "id": "split-forty-pallets-for-free",
+  "card": "price",
+  "decision": 19,
+  "domain": "logistics",
+  "text": "A warehouse firm charges €12 for each pallet that leaves. Since May, movements and bills have been in two databases, and everything has become quick. On 3 June at 14:20 the power fails for a moment. At half past two all is running again, and nothing seems to be missing. In July a clerk counts. Forty pallets left the house at 14:20, and nobody has ever been charged for them.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "both-or-neither",
+      "text": "That both are saved, or neither"
+    },
+    {
+      "id": "survives-power-cut",
+      "text": "That what has been saved is still there after a power cut"
+    },
+    {
+      "id": "bills-in-peace",
+      "text": "That bills can be made while pallets are on the move"
+    },
+    {
+      "id": "room-to-grow",
+      "text": "That there may be many more movements one day"
+    }
+  ],
+  "key": {
+    "answer": "both-or-neither",
+    "why": "Nothing that was saved has been lost: the forty movements are there. But the power went between the first database and the second. As long as both were in one, a movement and its €12 were a single step, and a power cut left both or neither. Now they are two steps, and something can come in between. So a nightly check has to look for movements without a charge, or the charge has to be made from the list of movements.",
+    "runs": ["both-or-neither", "both-or-neither", "both-or-neither"],
+    "sources": [
+      {
+        "source": "azure-data-partitioning",
+        "for": "Changes that cover several parts can’t rely on one transaction; the program has to see to it itself"
+      }
+    ]
+  }
+}
