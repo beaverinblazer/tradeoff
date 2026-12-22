@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "same-everywhere",
-      "text": "It will fail on every machine until somebody looks at that record"
+      "text": "It will fail on every machine, however often it is tried"
     },
     {
       "id": "one-more-try",

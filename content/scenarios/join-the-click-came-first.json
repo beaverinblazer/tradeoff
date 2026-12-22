@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "shown-comes-later",
-      "text": "Some are real, and “was shown” just hasn’t arrived yet"
+      "text": "Some are real, and only the other message is late"
     },
     {
       "id": "fakes-in-evening",
