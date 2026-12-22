@@ -52,8 +52,10 @@ export function FirstTestOffer(props: OfferProps) {
     return (
       <div class="test-line">
         <p ref={status} tabIndex={-1}>
-          Skipped for good. After the final test you will see how you do then, but not how far you
-          have come.
+          Skipped for good. After the final test you will see how you do then,{' '}
+          {answered > 0
+            ? `and compare it with the ${counted(answered, 'question')} you answered here.`
+            : 'but not how far you have come.'}
         </p>
         <button
           type="button"

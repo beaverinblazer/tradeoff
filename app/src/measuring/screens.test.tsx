@@ -135,6 +135,7 @@ describe('the offer of the first test', () => {
     await open();
     fireEvent.click(screen.getByRole('button', { name: 'Skip it for good' }));
     expect(page()).toContain('Skipped for good');
+    expect(page()).toContain('but not how far you have come');
     fireEvent.click(screen.getByRole('button', { name: 'Undo' }));
     expect(screen.getByRole('link', { name: /Take it/ })).toBeTruthy();
     localStorage.setItem('tradeoff-first-test', '"never"');
@@ -154,6 +155,15 @@ describe('the offer of the first test', () => {
     await close();
     await open();
     expect(page()).not.toMatch(/first test|skipped/i);
+  });
+
+  it('skipped after some answers, it says that those will still be compared', async () => {
+    await open('#/test/first');
+    answers(4);
+    await goTo('#/today');
+    fireEvent.click(screen.getByRole('button', { name: 'Skip it for good' }));
+    expect(page()).toContain('compare it with the 4 questions you answered here');
+    expect(page()).not.toContain('not how far you have come');
   });
 
   it('is only one line once the course has begun, and gone after the first week', async () => {
