@@ -1,0 +1,38 @@
+{
+  "id": "new-half-moved",
+  "card": "messy",
+  "decision": 79,
+  "domain": "platform",
+  "text": "Two years ago two colleagues brought in a newer system for measuring all programs. 35 of 150 programs have moved to it. Then both of them left. The newer one draws better curves. The old one does all that is asked of it, and its maker keeps it up to date. Each of the two takes a day of care a week. To move a program to the new one, with its alarms, takes a day. To move one back takes two hours, because its old alarms are still there. Two people are free for the next five weeks.",
+  "constraints": [
+    "35 of 150 programs have moved to it",
+    "Then both of them left",
+    "takes a day of care a week",
+    "free for the next five weeks"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "To finish the move takes 115 days, and two people have about 50. To go back takes 70 hours, or nine days. After that one system is gone, and with it a day of care each week, for good. The better curves are true. But nobody has said what they are missing without them.",
+    "cost": "The better curves, and the work on 35 programs, by two people who are no longer there to mind.",
+    "whatFlips": "If the old system’s maker stopped its repairs, or two people were free for three months.",
+    "accepted": [
+      {
+        "answer": "B",
+        "why": "Both work, and a day a week is not much. Programs can move when somebody works on them anyway, so the better curves come by and by, and the two people can do something new.",
+        "cost": "A day of care each week for as long as it lasts, and every new colleague learns two systems.",
+        "whatFlips": "If nobody is named who will finish it: then “by and by” means never."
+      }
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "swe-book-deprecation",
+        "for": "Two systems for the same job cost more and more over time, and a move needs people who own it and a date"
+      },
+      {
+        "source": "choose-boring-technology",
+        "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+      }
+    ]
+  }
+}

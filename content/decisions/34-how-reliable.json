@@ -1,0 +1,126 @@
+{
+  "number": 34,
+  "unit": 1,
+  "area": "scale-and-choosing",
+  "question": "How reliable does this have to be?",
+  "options": [
+    {
+      "id": "A",
+      "name": "No promise: fix it in the morning",
+      "winsWhen": "It is internal, and people can wait a day.",
+      "costs": "Now and then a day without it, and people who find out before you do.",
+      "givenAwayBy": [
+        "no promise",
+        "best effort",
+        "in the morning",
+        "next working day",
+        "when we get to it"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "A modest target, such as 99.9%",
+      "winsWhen": "Customers notice when it is down, but about two hours a quarter don’t lose them.",
+      "costs": "Somebody on call, and slower releases once the time that may go wrong is used up.",
+      "givenAwayBy": ["99.9%", "99.5%", "three nines", "modest target", "error budget"]
+    },
+    {
+      "id": "C",
+      "name": "A very high target, 99.99% or more",
+      "winsWhen": "Each minute costs more than the engineering that prevents it, and everything it can’t work without can match.",
+      "costs": "Everything twice or three times, much testing, and new functions that arrive more slowly.",
+      "givenAwayBy": [
+        "99.99%",
+        "99.999%",
+        "four nines",
+        "five nines",
+        "very high target",
+        "always on"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Down in three months, at most",
+      "values": {
+        "A": "Nobody has said",
+        "B": "About 130 minutes",
+        "C": "About 13 minutes"
+      }
+    },
+    {
+      "name": "Who repairs it",
+      "values": {
+        "A": "Whoever comes in on Monday",
+        "B": "Somebody on call",
+        "C": "Mostly the system itself: 13 minutes are too short for people"
+      }
+    },
+    {
+      "name": "What it costs",
+      "values": {
+        "A": "Nearly nothing",
+        "B": "Some spare machines, and nights on call",
+        "C": "Perhaps many times as much again"
+      }
+    },
+    {
+      "name": "How fast it can change",
+      "values": {
+        "A": "As fast as you like",
+        "B": "Fast, while there is time left that may go wrong",
+        "C": "Slowly, in small and careful steps"
+      }
+    },
+    {
+      "name": "What it may depend on",
+      "values": {
+        "A": "Anything",
+        "B": "What keeps about the same promise",
+        "C": "Only what is as good, or what it can do without"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What a minute without it costs, and whom.",
+    "What users can notice at all: their phone and their network fail too.",
+    "What it can’t work without, and how often that is down.",
+    "How much slower change may get."
+  ],
+  "whatFlips": [
+    "A part that you can’t work without and that is down two hours a quarter rules out a very high target.",
+    "When people outside begin to rely on an internal tool, it needs a target.",
+    "If a quarter ends with most of the allowed time unused, you may release faster or take more risk."
+  ],
+  "keepInMind": [
+    "100% is no target. Nobody could notice the last bit, and nothing could ever be changed.",
+    "Translate each target into minutes before you talk about it: 99.9% is about 130 in three months, 99.99% about 13.",
+    "Say it aloud also when there is no promise. Otherwise people will believe in one."
+  ],
+  "lens": {
+    "questions": [
+      "What does an hour without it cost, and who pays?",
+      "How many minutes in three months is that?",
+      "What can it not work without, and what do those parts promise?",
+      "What will we build more slowly because of this target?"
+    ],
+    "warningSigns": [
+      "A number with many nines and no reason.",
+      "The same target for everything in the company.",
+      "A promise that is higher than that of a part it can’t do without.",
+      "“It must never go down.”"
+    ],
+    "strongAnswer": "“An hour without the page costs the restaurants some calls and us some patience. So 99.9%: about 130 minutes in three months. We used 20 last quarter, so we can release more often. When orders come in there, we talk again.”"
+  },
+  "sources": [
+    {
+      "source": "sre-embracing-risk",
+      "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+    },
+    {
+      "source": "aws-availability-dependencies",
+      "for": "What a system can’t work without limits what it can promise; what it can do without for a while does not"
+    }
+  ],
+  "ddia": [2]
+}

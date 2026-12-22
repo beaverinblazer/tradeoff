@@ -148,6 +148,10 @@
     {
       "decision": 41,
       "why": "Two databases of the same kind can write to disk in opposite ways."
+    },
+    {
+      "decision": 79,
+      "why": "The kind that fits best on paper may not repay running one more system. That one weighs the upkeep."
     }
   ],
   "keepInMind": [

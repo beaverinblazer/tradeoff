@@ -1,0 +1,36 @@
+{
+  "id": "fault-same-update",
+  "card": "note",
+  "note": "a-fault-is-not-a-failure",
+  "domain": "platform",
+  "text": "Two machines hold the same data, in case one of them breaks. They came in one delivery. Every update is installed on both in the same minute, “so that they stay equal”.",
+  "choices": [
+    {
+      "id": "one-update-both",
+      "text": "One bad update can stop both at the same time"
+    },
+    {
+      "id": "one-remains",
+      "text": "Whatever happens, one of the two will go on"
+    },
+    {
+      "id": "third-machine",
+      "text": "With a third one that is updated along with them, it would be safe"
+    }
+  ],
+  "key": {
+    "answer": "one-update-both",
+    "why": "Two machines help against what hits one of them. A bad update hits both, however many there are. So update one, wait, and look at it. The same goes for disks from one box: they grow old together.",
+    "runs": ["one-update-both", "one-update-both", "one-update-both"],
+    "sources": [
+      {
+        "source": "google-storage-availability",
+        "for": "Machines often fail together: in one large study 37% of failures came in a group"
+      },
+      {
+        "source": "internet-service-failures",
+        "for": "A fault in a part need not become a failure of the service; in two of three services, mistakes by the people who ran them were the main cause of failures"
+      }
+    ]
+  }
+}

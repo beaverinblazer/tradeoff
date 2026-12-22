@@ -1,0 +1,24 @@
+{
+  "id": "nines-first-second-of-a-video",
+  "card": "shift",
+  "decision": 34,
+  "domain": "video",
+  "text": "In a video app for phones, videos fail to start for about forty minutes a month. That is 99.9%. A plan wants 99.99%, or four minutes. It means €35,000 a month, and new functions only every second week.",
+  "option": "C",
+  "newFact": "A measurement: of a hundred starts, one fails because the phone has no connection just then.",
+  "key": {
+    "answer": "much-less",
+    "why": "Whoever taps and sees nothing can’t tell why. The plan saves about one start in a thousand, and ten in a thousand still fail because of the phones. So for €35,000 a month and a slower pace, hardly anybody would notice a difference.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Users can’t tell very high from extreme reliability, since their own phone and connection fail more often"
+      },
+      {
+        "source": "sre-embracing-risk",
+        "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+      }
+    ]
+  }
+}

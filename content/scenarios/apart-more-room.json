@@ -1,0 +1,36 @@
+{
+  "id": "apart-more-room",
+  "card": "note",
+  "note": "storage-apart-from-computing",
+  "domain": "community",
+  "text": "An app for clubs keeps the names and dates of all photos in a cloud database, with its storage apart. There is three times as much of it as last year. The members look at about as much as before.",
+  "choices": [
+    {
+      "id": "computer-as-before",
+      "text": "The storage grows by itself, and the computer can stay as it is"
+    },
+    {
+      "id": "both-three-times",
+      "text": "Storage and computer both have to be about three times as large now"
+    },
+    {
+      "id": "delete-old",
+      "text": "Old entries have to go, or the database will be full"
+    }
+  ],
+  "key": {
+    "answer": "computer-as-before",
+    "why": "More to keep is not more to do. If both sit in one machine, you buy a larger one for the sake of the disk. Kept apart, only one side grows, and only one line on the bill.",
+    "runs": ["computer-as-before", "computer-as-before", "computer-as-before"],
+    "sources": [
+      {
+        "source": "aurora-storage",
+        "for": "The storage grows and shrinks by itself, and does not depend on how many computers read from it"
+      },
+      {
+        "source": "neon-architecture",
+        "for": "Computing and storage talk over the network; a computer can be stopped and started without moving data, and keeps what it reads often close by"
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "id": "cold-soup-in-kadriorg",
+  "unit": 1,
+  "place": 4,
+  "title": "Cold soup in Kadriorg",
+  "story": "A customer in Kadriorg has sent us a photo. It shows a bowl of pea soup with a thermometer in it: 31 degrees. The restaurant is four streets away. But the courier had first taken a pizza to the harbour, because nobody had said which to take first.\n\nCouriers choose their own way so far, and with sixty of them that is getting expensive. On the table lie three proposals. We could write a program that plans the routes. A firm offers one, for a small price per order. And there is a free one, which we could put on our own server. “A good one,” says Marek, who has looked after it in another company. There are six of us, and all six are busy with the new design for taking orders.",
+  "diagram": {
+    "id": "the-first-server",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Which of the three, for now?",
+    "choices": [
+      {
+        "id": "write-it",
+        "text": "Write one of our own"
+      },
+      {
+        "id": "pay-the-firm",
+        "text": "Pay the firm that offers one"
+      },
+      {
+        "id": "install-it",
+        "text": "Install the free one"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "needed-not-special",
+        "text": "We need routes, but nobody orders dinner because of them"
+      },
+      {
+        "id": "costs-nothing",
+        "text": "The free one costs nothing, and Marek knows it already"
+      },
+      {
+        "id": "streets-of-tallinn",
+        "text": "Only we know Tallinn’s streets and our couriers well enough"
+      }
+    ],
+    "key": {
+      "answer": "pay-the-firm",
+      "reason": "needed-not-special",
+      "why": "Customers want hot soup, and how the courier found the way is all the same to them. Every delivery company needs routes, so others have solved this before us. The free one is good too, and Marek could look after it. But then Marek updates a route planner, and the new design waits. With 1,600 orders a day, the firm’s bill is small. If that changes, we can think again.",
+      "runs": ["pay-the-firm", "pay-the-firm", "pay-the-firm"]
+    }
+  },
+  "ladder": {
+    "decision": 2,
+    "steps": [1, 2]
+  },
+  "notes": ["storage-apart-from-computing"]
+}

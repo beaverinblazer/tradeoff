@@ -1,0 +1,32 @@
+{
+  "id": "easy-forty-machines",
+  "card": "note",
+  "note": "easy-to-run",
+  "domain": "community",
+  "text": "Forty machines run the same app for clubs. Over the years, each was repaired by hand when something was wrong with it. Today a repair helps on 37 of them, and three get worse.",
+  "choices": [
+    {
+      "id": "no-two-alike",
+      "text": "No two of them are alike any more, so nobody knows what a repair will do"
+    },
+    {
+      "id": "three-are-broken",
+      "text": "The three are worn out, and new machines will take the repair well"
+    },
+    {
+      "id": "wrong-repair",
+      "text": "The repair was wrong, or it wouldn’t have made three machines worse"
+    }
+  ],
+  "key": {
+    "answer": "no-two-alike",
+    "why": "Forty small repairs by hand make forty different machines. New ones would be equal only on the first day. Set all of them up with the same script, and change the script when something is wrong. Then what helps one helps all.",
+    "runs": ["no-two-alike", "no-two-alike", "no-two-alike"],
+    "sources": [
+      {
+        "source": "operations-friendly-services",
+        "for": "Keep it simple, let it restart and repair itself, and turn long instructions into scripts that have been tried"
+      }
+    ]
+  }
+}

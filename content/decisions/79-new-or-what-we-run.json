@@ -1,0 +1,155 @@
+{
+  "number": 79,
+  "unit": 1,
+  "area": "scale-and-choosing",
+  "question": "Do we bring in a new technology, or use what we already run?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Use what we already run",
+      "winsWhen": "It can do the job at the size we can see, even if a little clumsily.",
+      "costs": "Clumsier code, and results that are a little plainer than they could be.",
+      "givenAwayBy": [
+        "what we run",
+        "what we have",
+        "the existing one",
+        "boring technology",
+        "make do with it"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Add the new one beside it",
+      "winsWhen": "What we run can’t do this job, or only at many times the cost, and a named team will look after the new one for years.",
+      "costs": "One more system to learn, watch, update and repair, for as long as it lives.",
+      "givenAwayBy": [
+        "beside it",
+        "alongside",
+        "side by side",
+        "second system",
+        "polyglot persistence",
+        "add a new one"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Replace the old one with it",
+      "winsWhen": "What we run falls short, the new one can take over all of its work, and we will finish the move.",
+      "costs": "A move that must be finished, and two systems until it is.",
+      "givenAwayBy": [
+        "replace",
+        "replacement",
+        "swap it out",
+        "retire the old one",
+        "switch over completely"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Time until the first use",
+      "values": {
+        "A": "Short",
+        "B": "Longer: learn it, set it up, watch it",
+        "C": "Longest: everything must move"
+      }
+    },
+    {
+      "name": "Systems to look after",
+      "values": {
+        "A": "As many as today",
+        "B": "One more, for years",
+        "C": "One more during the move, then as many as today"
+      }
+    },
+    {
+      "name": "How well it does this one job",
+      "values": {
+        "A": "Well enough, or not at all: test it",
+        "B": "Best",
+        "C": "Best, if it can do the old jobs too"
+      }
+    },
+    {
+      "name": "What nobody has seen yet",
+      "values": {
+        "A": "Little: you know how it breaks",
+        "B": "Much, in one place",
+        "C": "Much, everywhere at once"
+      }
+    },
+    {
+      "name": "Way back",
+      "values": {
+        "A": "Nothing to undo",
+        "B": "Take it out again, while few use it",
+        "C": "Hard once the old one is off"
+      }
+    }
+  ],
+  "whatDecides": [
+    "If what you run can do the job at all. Test it, with your own data at the size you expect.",
+    "How much worse it is, and if anybody would notice.",
+    "Who will learn, watch and repair one more system, by name.",
+    "How many systems the same people look after today.",
+    "If the old one will really go."
+  ],
+  "whatFlips": [
+    "A test in which what you run is ten times too slow moves it to a new one beside it.",
+    "Two systems that do the same job: finish the move to the new one, or go back to the old one.",
+    "If the job gets small again, or nobody is left to look after the new one, go back to what you run."
+  ],
+  "confusedWith": [
+    {
+      "decision": 2,
+      "why": "That one asks who runs a system once we have chosen it. This one asks whether we need another system at all."
+    },
+    {
+      "decision": 10,
+      "why": "That one asks which kind of store suits the data. This one asks whether it is worth running one more."
+    }
+  ],
+  "keepInMind": [
+    "Ask first how you would do it without adding anything. Often it turns out to be possible.",
+    "The first week with a new system is the pleasant one. Count the years after it.",
+    "“Everyone uses it” says something about everyone."
+  ],
+  "lens": {
+    "questions": [
+      "What did the test with our own data show?",
+      "What exactly can’t we do with what we have?",
+      "Who looks after it in two years?",
+      "What goes away when this comes?"
+    ],
+    "warningSigns": [
+      "No test, but a talk somebody has heard.",
+      "“Just for this one thing.”",
+      "The old one stays “for now”.",
+      "More systems than people."
+    ],
+    "strongAnswer": "“In a test with a million dishes our database needed two seconds, and we want a fifth of one. So we add a search engine. Two people have it on their list for good, and the database stays the place where a dish is right or wrong.”"
+  },
+  "sources": [
+    {
+      "source": "one-size-fits-all",
+      "for": "For some jobs a general database is far slower than an engine made for them: nearly ten times on one benchmark for streams, and far more in a test by people who sold the faster one"
+    },
+    {
+      "source": "azure-data-stores",
+      "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
+    },
+    {
+      "source": "choose-boring-technology",
+      "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+    },
+    {
+      "source": "swe-book-deprecation",
+      "for": "Two systems for the same job cost more and more over time, and a move needs people who own it and a date"
+    },
+    {
+      "source": "postgres-text-search",
+      "for": "An ordinary database can search texts by words, with an index, and order what it finds"
+    }
+  ],
+  "ddia": [1, 3]
+}

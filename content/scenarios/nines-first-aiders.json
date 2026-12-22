@@ -1,0 +1,43 @@
+{
+  "id": "nines-first-aiders",
+  "card": "fork",
+  "decision": 34,
+  "domain": "public",
+  "text": "When somebody calls the emergency number, a program rings the phones of trained neighbours who can be there before the ambulance. Every part of it runs in two cities, and a second phone network stands by. The city has set the money aside. One part is a map from an outside firm, which draws the way there. The map is down for about eight hours a month. Then the neighbours get the address as text, and hardly anybody arrives later.",
+  "reasons": [
+    {
+      "id": "goes-without-map",
+      "text": "The call goes out without the map too, and all the rest is there twice"
+    },
+    {
+      "id": "weakest-part",
+      "text": "No system can be better than the weakest part in it"
+    },
+    {
+      "id": "hours-are-little",
+      "text": "Eight hours a month are little for something that is rarely needed"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "A system can’t be better than a part it can’t do without. The map isn’t one of those: without it the phones still ring, and the address is there. So its eight hours don’t count here. What counts is a minute in which no phone rings, and somebody lies on the floor and waits.",
+    "cost": "Every part twice, much testing, and changes that come slowly.",
+    "whatFlips": "If the neighbours were chosen on the map, no phone would ring without it. Then the promise could only be as good as the map.",
+    "reason": "goes-without-map",
+    "decidedBy": [
+      "Then the neighbours get the address as text",
+      "Every part of it runs in two cities"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-availability-dependencies",
+        "for": "What a system can’t work without limits what it can promise; what it can do without for a while does not"
+      },
+      {
+        "source": "sre-embracing-risk",
+        "for": "Make a service as reliable as it needs to be, and no more: the target depends on what users expect and what a failure costs"
+      }
+    ]
+  }
+}

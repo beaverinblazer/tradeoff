@@ -1,0 +1,32 @@
+{
+  "id": "easy-what-it-says",
+  "card": "note",
+  "note": "easy-to-run",
+  "domain": "payments",
+  "text": "Two programs do the same job for a payment firm. The first is a little quicker. When it stops, it writes “Error 7”. The second writes: “No answer from the bank for 40 seconds. Trying again at 02:15.”",
+  "choices": [
+    {
+      "id": "second-at-night",
+      "text": "The second is worth its small delay on the first bad night"
+    },
+    {
+      "id": "first-is-quicker",
+      "text": "The first is better, as programs run well on most days"
+    },
+    {
+      "id": "learn-the-numbers",
+      "text": "Both are equally good, once there is a list of what the numbers mean"
+    }
+  ],
+  "key": {
+    "answer": "second-at-night",
+    "why": "At night somebody has to find out what happened, perhaps somebody who has never seen the program. The second one says it, and it also says what it is about to do. A list helps too, if it is up to date and you can find it at two.",
+    "runs": ["second-at-night", "second-at-night", "second-at-night"],
+    "sources": [
+      {
+        "source": "operations-friendly-services",
+        "for": "Keep it simple, let it restart and repair itself, and turn long instructions into scripts that have been tried"
+      }
+    ]
+  }
+}

@@ -33,14 +33,14 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 | --- | --- | --- |
 | N1 | What to ask before drawing anything ([Google SRE book, ch. 4](https://sre.google/sre-book/service-level-objectives/), only for what users need) | “Build us a booking system”: which three answers would change the design most? |
 | N2 | Challenging a design, and writing down why it was chosen ([Microsoft](https://learn.microsoft.com/en-us/azure/well-architected/architect-role/architecture-decision-record), only for writing the decision down) | Which one assumption, if wrong, ruins this design, and how could we test it this week? |
-| N3 | What an average hides | A page makes 20 calls and 1 in 100 is slow: how many page views are slow? |
+| N3 | What an average hides ([The Tail at Scale, 2013](https://www.barroso.org/publications/TheTailAtScale.pdf); [Google SRE book, ch. 4](https://sre.google/sre-book/service-level-objectives/)) | A page makes 20 calls and 1 in 100 is slow: how many page views are slow? |
 | N4 | Estimating with round numbers | Orders a day to requests per second at the peak, and to a year of storage |
-| N5 | A fault is not yet a failure: disks, software, people | Two copies on machines bought and updated together: what can still stop both? |
+| N5 | A fault is not yet a failure: disks, software, people ([Why Do Internet Services Fail, 2003](https://www.usenix.org/legacy/event/usits03/tech/full_papers/oppenheimer/oppenheimer_html/index.html); [Google storage, 2010](https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36737.pdf)) | Two copies on machines bought and updated together: what can still stop both? |
 | N6 | How machines share work: memory, disk or nothing | Why does a second machine on the same disk not help when the disk is the limit? |
-| N7 | Easy to run | Which of two designs can someone new keep running on a bad night? |
+| N7 | Easy to run ([Designing Internet-Scale Services, 2007](https://www.usenix.org/legacy/event/lisa07/tech/full_papers/hamilton/hamilton_html/index.html)) | Which of two designs can someone new keep running on a bad night? |
 | N8 | Simple, and easy to change | Two designs do the same: which one can be explained in five minutes, and which one is easier to undo? |
-| N9 | The original and what is worked out from it | Two stores disagree: which one is right, and which can be built again? |
-| N10 | Cloud databases that keep storage and computing apart | What can now grow by itself, and what must now cross the network? |
+| N9 | The original and what is worked out from it ([Azure: materialized view](https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view)) | Two stores disagree: which one is right, and which can be built again? |
+| N10 | Cloud databases that keep storage and computing apart ([Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.StorageReliability.html); [Neon](https://neon.com/docs/introduction/architecture-overview)) | What can now grow by itself, and what must now cross the network? |
 | N11 | Leaving a vendor, or using several clouds ([UK regulator, 2025](https://assets.publishing.service.gov.uk/media/688b20e6ff8c05468cb7b120/summary_of_final_decision.pdf)) | Which parts of this design would have to be rewritten to move? |
 
 ### Unit 2: APIs
@@ -1296,6 +1296,7 @@ and answer keys must find a source for each one they use.
 - **Easily confused with:** 30 (one way to reach a target); 35 (the most expensive way to reach it); 38 (what tells us that we miss it).
 - **Sources:**
   - [Google SRE book, ch. 3](https://sre.google/sre-book/embracing-risk/) (docs): 100% is the wrong target; the next step up may cost 100× (2017); error budgets.
+  - [AWS: availability with dependencies](https://docs.aws.amazon.com/whitepapers/latest/availability-and-beyond-improving-resilience/availability-with-dependencies.html) (docs): a part it can't work without limits what it can promise; one it can do without for a while does not.
 - **DDIA:** chapter 2.
 
 ### 35. What happens when a whole region goes down?

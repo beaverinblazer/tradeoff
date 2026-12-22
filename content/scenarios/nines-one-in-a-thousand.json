@@ -1,0 +1,41 @@
+{
+  "id": "nines-one-in-a-thousand",
+  "card": "price",
+  "decision": 34,
+  "domain": "payments",
+  "text": "A payment firm has gone from 99.9% to 99.99%. This year it has lost six minutes in all, and no shop has called about it. In June a shop asks for a button that sends a receipt once more. To write it takes two hours.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "same-evening",
+      "text": "A new button that is there the same evening"
+    },
+    {
+      "id": "trust-of-shops",
+      "text": "The trust of shops that can’t afford to stand still"
+    },
+    {
+      "id": "second-bank",
+      "text": "The freedom to work with another bank"
+    },
+    {
+      "id": "small-mistakes",
+      "text": "The chance to find a mistake while it is still small"
+    }
+  ],
+  "key": {
+    "answer": "same-evening",
+    "why": "Two hours of work, and yet the shop waits. With such a target each change is first tried on one payment in a thousand, then on one in a hundred, with days between them. So mistakes are found while they are small, and the shops trust the firm more than before. The price is time, for the smallest button too.",
+    "runs": ["same-evening", "same-evening", "same-evening"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+      },
+      {
+        "source": "sre-embracing-risk",
+        "for": "The part of the time that may go wrong is a budget: while some is left, new versions can go out"
+      }
+    ]
+  }
+}

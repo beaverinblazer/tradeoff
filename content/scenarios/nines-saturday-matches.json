@@ -1,0 +1,40 @@
+{
+  "id": "nines-saturday-matches",
+  "card": "fork",
+  "decision": 34,
+  "domain": "community",
+  "text": "An app tells the members of 2,000 sports clubs when and where the next match is. The clubs pay €50,000 a month in all. Last year the app was down for 40 hours, mostly on Saturdays. 60 clubs left and gave this as the reason. Nearly all of these hours came from two old machines, and new ones are cheap. The plan also has a second site, which takes over by itself, for €20,000 a month. With it, the app would be down for less than an hour a year.",
+  "reasons": [
+    {
+      "id": "days-not-minutes",
+      "text": "Clubs leave over whole Saturdays, not over some minutes a month"
+    },
+    {
+      "id": "sixty-gone",
+      "text": "Sixty clubs have gone, so the app needs whatever keeps it up longest"
+    },
+    {
+      "id": "only-sport",
+      "text": "It is only about sport, so nobody is harmed if it is down for a day"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Something has to happen: sixty clubs are 3 in 100. The new machines take away nearly all of the 40 hours. What is left for the second site are a few hours a year, and it would eat two fifths of everything the clubs pay. No club has left over a few hours a year.",
+    "cost": "Somebody who looks on Saturdays, and a few hours a year when members ring each other up.",
+    "whatFlips": "If the app sold tickets at the gate, a few minutes on a Saturday would cost real money.",
+    "reason": "days-not-minutes",
+    "decidedBy": ["60 clubs left and gave this as the reason", "for €20,000 a month"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "sre-embracing-risk",
+        "for": "Weigh what the next step up would earn against what it costs: it may cost a hundred times as much as the last one"
+      },
+      {
+        "source": "sre-embracing-risk",
+        "for": "Make a service as reliable as it needs to be, and no more: the target depends on what users expect and what a failure costs"
+      }
+    ]
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "decision": 79,
+  "setting": "The search over all menus. Today the main database does it, with its own search for words.",
+  "steps": [
+    {
+      "change": "There are some ten thousand dishes, and in a test the database answered fast enough.",
+      "best": "A",
+      "why": "It does the job, and you know how it behaves on a bad day. A search engine would order the dishes better. It would also have to be learned, watched and updated, by people who have other things to do.",
+      "youPay": "Clumsier queries, and an order that is a little plainer."
+    },
+    {
+      "change": "Now there are a million dishes. In a test the database was ten times too slow. A team is named that will look after whatever comes next.",
+      "best": "B",
+      "why": "Ten times is too much to win back with a better query. For orders and payments the database is still right, so it stays, and the search gets something made for it. This works because there is a team that has it for years, and not only for the first week.",
+      "youPay": "A second system to learn, watch and repair, and dishes that must reach both."
+    },
+    {
+      "change": "The engine we added can’t do what we need next. A newer one can, and it also does everything that the old one does. Two people have time for it until summer.",
+      "best": "C",
+      "why": "If the newer one came on top, there would be two search engines, and soon nobody would know which of them is right. It can do all of the work, and there is time to finish the move. So the old one goes, with a date.",
+      "youPay": "A move that must be finished, and two engines until it is."
+    },
+    {
+      "change": "Now it is about something else: a search for our own staff, in a list of 3,000 suppliers. In a test the main database answered at once.",
+      "best": "A",
+      "why": "That we have a search engine by now is no reason to use it for everything. This list is small, and it is in the database already. Nothing new has to be kept in step.",
+      "youPay": "A plainer search for staff, who will survive it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-text-search",
+      "for": "An ordinary database can search texts by words, with an index, and order what it finds"
+    },
+    {
+      "source": "one-size-fits-all",
+      "for": "For some jobs a general database is far slower than an engine made for them: nearly ten times on one benchmark for streams, and far more in a test by people who sold the faster one"
+    },
+    {
+      "source": "swe-book-deprecation",
+      "for": "Two systems for the same job cost more and more over time, and a move needs people who own it and a date"
+    },
+    {
+      "source": "azure-data-stores",
+      "for": "One kind of store rarely suits every job, and mixing them makes operations harder"
+    },
+    {
+      "source": "choose-boring-technology",
+      "for": "Keeping a system running for years costs far more than the trouble of building with what you have; if the new one takes over, commit to the move"
+    }
+  ]
+}
