@@ -592,8 +592,10 @@ test('the check stays quick with 600 scenarios', () => {
     ).flat(),
   };
   const files = filesOf(many);
-  const start = performance.now();
+  // Its own computing time: on a busy machine the clock on the wall also counts the waiting.
+  const start = process.cpuUsage();
   contentProblems(files, TODAY);
-  const took = performance.now() - start;
+  const { user, system } = process.cpuUsage(start);
+  const took = (user + system) / 1000;
   assert.ok(many.scenarios.length > 600 && took < 2000, `took ${Math.round(took)} ms`);
 });
