@@ -7,9 +7,9 @@
   "option": "D",
   "newFact": "The plans now show every solar roof as well. Loading one takes nine seconds.",
   "key": {
-    "answer": "more",
+    "answer": "much-more",
     "why": "The only reason to send a street to the same server is what this server has already loaded. That was worth half a second, which many people wouldn’t have noticed. Now it is worth nine. The price has gone up a little too: when a server stops, its streets wait longer. But without this rule every server would load every street.",
-    "runs": ["more", "more", "more"],
+    "runs": ["much-more", "much-more", "more"],
     "sources": [
       {
         "source": "consistent-hashing-bounded-loads",

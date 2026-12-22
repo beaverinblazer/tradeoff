@@ -45,7 +45,7 @@
   "key": {
     "why": "The team has already chosen the place and asks for a nod. A server’s memory is a fine place for things that are small, common to all, and allowed to differ for a while. Each of the three good questions tests one of these.",
     "runs": [
-      ["two-different", "how-large"],
+      ["how-large", "two-different"],
       ["two-different", "how-large"],
       ["two-different", "how-large"]
     ],

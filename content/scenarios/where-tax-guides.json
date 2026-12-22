@@ -7,7 +7,7 @@
   "reasons": [
     {
       "id": "line-too-narrow",
-      "text": "Finding a guide is quick, but sending them all doesn’t fit through the line"
+      "text": "Finding a guide is quick, but sending out so many at once doesn’t fit through the line"
     },
     {
       "id": "fit-in-memory",

@@ -45,9 +45,9 @@
   "key": {
     "why": "The team has seen two full servers and blamed the box in front of them. Most of the time it does exactly what it was told, and the rule doesn’t fit the work. So ask what is shared out, and how unequal the pieces are.",
     "runs": [
-      ["what-is-shared", "how-uneven"],
-      ["what-is-shared", "how-uneven"],
-      ["what-is-shared", "how-uneven"]
+      ["what-is-shared", "goes-by-customer"],
+      ["goes-by-customer", "what-is-shared"],
+      ["what-is-shared", "goes-by-customer"]
     ],
     "sources": [
       {

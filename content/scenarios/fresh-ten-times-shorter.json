@@ -45,9 +45,9 @@
   "key": {
     "why": "Making the time shorter is the first thing everybody tries. It may be right. But first find out if there is a moment at which you know of the change, how much an old page hurts, and what it costs to make ten times as many copies.",
     "runs": [
-      ["who-writes", "what-harm"],
-      ["who-writes", "what-harm"],
-      ["who-writes", "what-harm"]
+      ["what-harm", "who-writes"],
+      ["what-harm", "who-writes"],
+      ["what-harm", "who-writes"]
     ],
     "sources": [
       {
