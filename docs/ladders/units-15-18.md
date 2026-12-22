@@ -204,9 +204,9 @@ Moves fast: these five carry the map's dates for 73 to 77.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | It is new, and nobody knows yet how it behaves | **A** only read | People still do every act themselves | OWASP LLM06:2025 |
-| 2 | It has done well for a month, and the next act is a refund. The payment system refuses anything above 20 euros | **B** act within limits | Some wrong refunds, each of them small | OWASP LLM06:2025; OpenAI, A practical guide to building agents |
-| 3 | The next act is closing a restaurant's account: costly and public, a few times a week | **C** ask each time | A person's time, and a wait | OWASP LLM06:2025; OpenAI, A practical guide to building agents |
+| 1 | It is new, and nobody knows yet how it behaves | **A** only read | People still do every act themselves | OWASP LLM03:2026 |
+| 2 | It has done well for a month, and the next act is a refund. The payment system refuses anything above 20 euros | **B** act within limits | Some wrong refunds, each of them small | OWASP LLM03:2026; OpenAI, A practical guide to building agents |
+| 3 | The next act is closing a restaurant's account: costly and public, a few times a week | **C** ask each time | A person's time, and a wait | OWASP LLM03:2026; OpenAI, A practical guide to building agents |
 | 4 | The next act is correcting an address. It asks 300 times a day, and every request is approved unread | ↩ **B** act within limits | A few wrong corrections, which can be undone | Anthropic, Claude Code auto mode |
 
 ### 76. The agent reads text from strangers. How do we keep that text from steering it?

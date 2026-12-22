@@ -358,7 +358,7 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 
 | Note | Concept note with practice | Practice, for example |
 | --- | --- | --- |
-| N114 | Giving an agent tools, and whose rights it uses ([OWASP](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/)) | It runs with an administrator's rights for a customer's question: what can go wrong? |
+| N114 | Giving an agent tools, and whose rights it uses ([OWASP](https://genai.owasp.org/llm2026/llm032026-excessive-agency/)) | It runs with an administrator's rights for a customer's question: what can go wrong? |
 | N115 | Where the agent's code runs ([Anthropic](https://www.anthropic.com/engineering/claude-code-sandboxing)) | It may run any command: what can that command reach? |
 | N116 | Judging a whole run: the result, and the way there ([Anthropic](https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents)) | It says “booked”: where do we look to see whether it is true, and does it matter how it got there? |
 | N117 | A run that lasts for hours ([Anthropic](https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents)) | It stops in the middle of step 7: what must be written down so that a new start does not pay twice? |
@@ -2042,7 +2042,7 @@ and answer keys must find a source for each one they use.
 - **Keep in mind:** a second model that judges each act is a third kind of check, for acts too varied for a written limit and too many for a person. It misses some, so it does not replace B or C where the harm is high.
 - **Moves fast:** last checked on 2026-12-22; check again by 2027-06-22.
 - **Sources:**
-  - [OWASP LLM06:2025 Excessive Agency](https://genai.owasp.org/llmrisk/llm062025-excessive-agency/) (docs): give the fewest tools and rights, enforce permission in the system acted on, and require a person for high-impact actions.
+  - [OWASP LLM03:2026 Excessive Agency](https://genai.owasp.org/llm2026/llm032026-excessive-agency/) (docs): give the fewest tools and rights, have the tool, the system acted on or a check in between enforce permission, not the model, and require a person for high-impact actions; easily undone ones may go alone.
   - [Anthropic, How we built Claude Code auto mode (2026)](https://www.anthropic.com/engineering/claude-code-auto-mode) (docs): people approve 93% of prompts; a model that judges each action cuts interruptions but missed 17% of real overeager actions (this product, 2026).
   - [OpenAI, A practical guide to building agents](https://cdn.openai.com/business-guides-and-resources/a-practical-guide-to-building-agents.pdf) (docs): rate each tool by read or write, reversibility and money, and pause or escalate on the high-risk ones.
 

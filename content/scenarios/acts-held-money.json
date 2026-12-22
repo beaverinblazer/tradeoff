@@ -35,7 +35,7 @@
       },
       {
         "source": "owasp-excessive-agency",
-        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+        "for": "Acts that are easy to undo may go through alone, and those that can’t be undone or do great harm should go to a person"
       },
       {
         "source": "openai-agents-guide",

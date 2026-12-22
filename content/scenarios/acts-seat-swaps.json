@@ -29,7 +29,7 @@
     "sources": [
       {
         "source": "owasp-excessive-agency",
-        "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+        "for": "Something other than the model must check each act, and those that are easy to undo may go through alone"
       },
       {
         "source": "openai-agents-guide",

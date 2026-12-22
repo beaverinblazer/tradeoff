@@ -8,7 +8,7 @@
   "sources": [
     {
       "source": "owasp-excessive-agency",
-      "for": "The system that is acted on must check each act, and a person should approve those with a high impact"
+      "for": "Give an agent few tools, each for a narrow task, and let it act with the rights of the person who asks"
     }
   ]
 }
