@@ -157,7 +157,11 @@ goes, the grading step and the format of the result code (`app/src/sessions/prom
 - **`version`** goes up with any change to the file. It is saved with each score, and scores from an older
   version are shown without the new words.
 
-Defend and Ask why have no files: their prompts are made from the card.
+- **A mock review's `case`** has the numbers and the awkward facts too: the chat opens with the task alone
+  and gives each of them only when it is asked. Say what the task is first.
+
+Defend and Ask why have no files: their prompts are made from the card. The check measures the longest one
+each card can give, which also has to fit 6,000 characters.
 
 ## Adding a rule
 

@@ -2,7 +2,7 @@
 import { createHash } from 'node:crypto';
 import type { Scenario, Session } from '@tradeoff/content/schema';
 import { describe, expect, it } from 'vitest';
-import { cards, contestedFork, fork, library, messy } from '../cards/fixture.ts';
+import { ask, cards, contestedFork, fork, library, messy } from '../cards/fixture.ts';
 import { questionOf } from '../cards/question.ts';
 import { askPrompt } from './ask.ts';
 import { DEFEND_VERSION, canDefend, defendPrompt, defendResult } from './defend.ts';
@@ -50,6 +50,12 @@ describe('the prompt of a session', () => {
     expect(prompt).toContain(`Decision 13: ${library.decisions[0]?.question ?? '?'}`);
     expect(prompt).not.toContain('Decision 14');
     expect(promptOf(kindOf('challenge-drill'))).toContain('after W write 0');
+  });
+
+  it('of a mock review lets the learner ask for the numbers', () => {
+    const mock = promptOf(kindOf('mock-review'));
+    expect(mock).toContain('without the numbers and the awkward facts');
+    expect(mock).toContain('only when I ask for it');
   });
 
   it('is the same each time, and every kind has its own way to go', () => {
@@ -128,6 +134,27 @@ describe('Ask why', () => {
     expect(prompt.length).toBeLessThan(6000);
   });
 
+  it('says what I picked, on every card', () => {
+    for (const card of cards.filter((one) => one.card !== 'ask')) {
+      const [first] = questionOf(card, library).items;
+      const prompt = askPrompt(card, { picks: [first?.id ?? ''] }, library);
+      expect(prompt, card.id).toMatch(/\nYou (chose|said): /);
+      expect(prompt.split(/\nYou (?:chose|said): /)[1], card.id).toContain(first?.text ?? '?');
+    }
+    const prompt = askPrompt(ask, { picks: ['waits', 'many'] }, library);
+    const mine = prompt.split('\n').filter((line) => line.endsWith('[my pick]'));
+    expect(mine).toHaveLength(2);
+    expect(mine.join()).toMatch(/Does anybody wait.*How many changes/);
+  });
+
+  it('says where experts split, and why', () => {
+    const given = { picks: ['B'], reason: 'apart' };
+    expect(askPrompt(contestedFork, given, library)).toContain(
+      `Experts split on this one: ${contestedFork.key.contested?.why ?? '?'}`,
+    );
+    expect(askPrompt(fork, given, library)).not.toContain('Experts split');
+  });
+
   it('asks for no result code: nothing comes back', () => {
     expect(askPrompt(fork, { picks: ['B'] }, library)).not.toContain('TR1-');
   });
@@ -136,7 +163,7 @@ describe('Ask why', () => {
 /** Scores saved months apart are compared by these versions, so the words can't change under them. */
 describe('the version is raised with the words', () => {
   it('of a session’s prompt: with new words, raise FRAME and put its new hash here', () => {
-    expect([FRAME, hash(course.sessions.map(promptOf))]).toEqual([1, 'd0679fbdef74']);
+    expect([FRAME, hash(course.sessions.map(promptOf))]).toEqual([2, '019d60f487cb']);
     expect(promptVersion(3)).toBe(`3.${FRAME}`);
   });
 
@@ -144,6 +171,6 @@ describe('the version is raised with the words', () => {
     const prompts = [fork, messy, contestedFork].flatMap((card) =>
       ['A', 'B'].map((option) => defendPrompt(card, { option }, library)),
     );
-    expect([DEFEND_VERSION, hash(prompts)]).toEqual(['1.1', '04ececd05f87']);
+    expect([DEFEND_VERSION, hash(prompts)]).toEqual(['1.2', '04ececd05f87']);
   });
 });

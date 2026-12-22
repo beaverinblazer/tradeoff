@@ -33,7 +33,11 @@ export function ResultForm({ expected, guide, decisions, onResult }: ResultFormP
     const result = readCode(text, expected);
     if ('refused' in result) setSaid(refusalText(result.refused, expected));
     else if (!onResult(result, 'code'))
-      setSaid('This result is saved already, so nothing was added.');
+      setSaid(
+        expected.kind === 'session'
+          ? 'This result is saved already, so nothing was added. If you did the session again and got the same, tap the scores in below.'
+          : 'This result is saved already, so nothing was added.',
+      );
   };
   return (
     <div class="result-form">

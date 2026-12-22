@@ -13,7 +13,7 @@ const deck = deckWith({
   decisions: [decision(1)],
   scenarios: forks(1, 9),
   episodes,
-  sessions: [session(20, 'two'), session(10, 'one'), session(30, 'two', 'mock-review')],
+  sessions: [session(30, 'two', 'mock-review'), session(20, 'two'), session(10, 'one')],
 });
 const learner = () => new Learner(deck, DAY);
 
@@ -85,6 +85,14 @@ describe('the AI session that is due', () => {
     expect(one.plan.session).toBe(9);
     expect(one.plan.finalTest).toEqual([]);
     expect(one.doesSession().plan.finalTest).toEqual(['kept']);
+  });
+
+  it('a code saved again on a later day, from another device, leaves that day its episode', () => {
+    const one = new Learner(deckWith({ episodes }), DAY).does('one').on(day(1)).pastesCode();
+    expect(one.plan.episode).toBeUndefined();
+    one.on(day(2)).does('two').on(day(3));
+    expect(one.plan.episode).toBe('three');
+    expect(one.pastesCode().plan.episode).toBe('three');
   });
 
   it('counts in the day’s time, a mock review with twice as much', () => {

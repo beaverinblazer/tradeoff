@@ -10,6 +10,7 @@ import {
   believable,
   inOrder,
   isTest,
+  sessionsOnce,
 } from './history.ts';
 import { type Use, lastMet, pickCard } from './pick.ts';
 import { type PutOff, nextSession } from './sessions.ts';
@@ -267,7 +268,7 @@ export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: Put
   const untested = isTestDue ? deck.finalTest.filter((id) => !tested.has(id)) : [];
   const finalTest = waiting ? [] : untested;
   const extra = new Set(deck.sessions.flatMap((one) => (one.isExtra ? [one.number] : [])));
-  const hadToday = history.sessions.filter(({ day }) => day === today);
+  const hadToday = sessionsOnce(history.sessions).filter(({ day }) => day === today);
   const hadEpisode = [...done.values()].some(({ day }) => day === today);
   const session = hadEpisode || hadToday.length > 0 ? undefined : waiting;
   const isTaken =

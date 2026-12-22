@@ -593,6 +593,7 @@ test('the checkpoints come in their order', () => {
       reason: 'checkpoint 1 is not before it: sessions/fixture-mock-1.json',
     },
   ]);
+  assert.equal(check('fixture-flaw', 'fixture-flaw').length, 1);
 });
 
 // Prompts
@@ -620,10 +621,22 @@ test('the questions of the decisions count as part of the prompt', () => {
   const long = itemWith('decisions/13-fixture.json', { question: 'x'.repeat(6000) });
   const found = contentProblems(filesWith({ 'decisions/13-fixture.json': long }), TODAY);
   assert.deepEqual(
-    found.map(({ file, at }) => [file, at]),
+    found.flatMap(({ file, at }) => (file.startsWith('sessions/') ? [[file, at]] : [])),
     [[BOSS, 'case']],
   );
 });
+for (const [name, path] of [
+  ['a fork’s', 'scenarios/fixture-fork.json'],
+  ['a messy case’s', 'scenarios/fixture-messy.json'],
+  ['a note card’s', 'scenarios/fixture-note.json'],
+] as const) {
+  test(`${name} prompts for Defend and Ask why hold at most 6,000 characters`, () => {
+    const [found, ...others] = problemsAfter(path, { 'key.why': 'x'.repeat(6000) });
+    assert.deepEqual(others, []);
+    assert.equal(found?.file, path);
+    assert.match(found.reason, /^its longest prompt for the chat has \d+ characters; at most 6000/);
+  });
+}
 test('no prompt names a job title as the learner’s', () => {
   for (const kind of SessionKind.options) {
     const { value } = readFixture(itemWith(BOSS));

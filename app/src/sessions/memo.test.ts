@@ -34,6 +34,8 @@ describe('what this browser remembers about AI sessions', () => {
     const saved = { chat: 'other', putOff: { 7: '2026-12-22' }, defend: { ...defend, option: 7 } };
     localStorage.setItem(KEY, JSON.stringify(saved));
     expect(readMemo()).toEqual({ putOff: { 7: '2026-12-22' } });
+    localStorage.setItem(KEY, JSON.stringify({ chat: 'claude', putOff: { 7: 'soon' }, defend }));
+    expect(readMemo()).toEqual({ chat: 'claude', putOff: {}, defend });
   });
 
   it('is kept for as long as the tab where the browser refuses to store it', () => {

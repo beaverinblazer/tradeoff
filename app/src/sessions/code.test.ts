@@ -47,10 +47,32 @@ describe('a good code', () => {
     expect(readCode(CODE.replace('.', '\u200B.\u2060'), seven)).toEqual(good);
   });
 
-  it('counts although the chat wrote a wrong one after it, and the last good one counts', () => {
+  it('is read with spaces beside its hyphens and dots, and with words right against it', () => {
+    for (const text of [
+      'TR1 - S07 - 4.3.2.4 - W12.19 - K4',
+      'TR1-S07-4. 3. 2. 4-W12. 19-K4',
+      `plaintext${CODE}`,
+      `${CODE}. 3 things to read next`,
+      `${CODE} - 2 weak decisions`,
+      `${CODE}.Next time`,
+    ]) {
+      expect(readCode(text, seven), text).toEqual(good);
+    }
+  });
+
+  it('is the last whole one: a chat may correct itself', () => {
     const later = signed('TR1-S07-1.1.1.1-W0');
-    expect(readCode(`${CODE} ${CODE.replace('K4', 'K5')}`, seven)).toEqual(good);
     expect(readCode(`${CODE} then ${later}`, seven)).toEqual({ scores: [1, 1, 1, 1], weak: [] });
+  });
+
+  it('gives no older scores when the correction after it is wrong', () => {
+    expect(why(`${CODE} no: ${CODE.replace('K4', 'K5')}`)).toEqual({ why: 'check-digit' });
+  });
+
+  it('counts though something cut off or of another session stands after it', () => {
+    for (const other of ['TR1-S07-4.3', signed('TR1-S08-1.1.1.1-W0'), signed('TR2-S07-1-W0')]) {
+      expect(readCode(`${CODE} and ${other}`, seven), other).toEqual(good);
+    }
   });
 
   it('of a Defend has three scores and no weak decisions', () => {
@@ -84,6 +106,12 @@ describe('a code is refused, and why is said in plain words', () => {
     expect(text).not.toContain(pasted);
   });
 
+  it('a whole one is explained before one that is cut off', () => {
+    const cut = 'TR1-S07-4.3';
+    expect(why(`${signed('TR1-S07-4.3.2-W12')} ${cut}`)).toEqual({ why: 'count', found: 3 });
+    expect(why(`${signed('TR1-S08-4.3.2.4-W12')} ${cut}`)).toEqual({ why: 'other-session' });
+  });
+
   it('what is not text is no code', () => {
     for (const thing of [undefined, null, 7, { text: CODE }, [CODE]]) {
       expect(why(thing)).toEqual({ why: 'no-code' });
@@ -92,7 +120,11 @@ describe('a code is refused, and why is said in plain words', () => {
 
   it('a huge or a hostile text is answered quickly, and nothing of it comes out', () => {
     const start = performance.now();
-    for (const text of ['TR1-'.repeat(200_000), `TR1-S07-${'1.'.repeat(300_000)}`]) {
+    for (const text of [
+      'TR1-'.repeat(200_000),
+      `TR1-S07-${'1.'.repeat(300_000)}`,
+      'TR1-S07-' + ' '.repeat(190_000),
+    ]) {
       expect(why(text)).toBeDefined();
     }
     expect(performance.now() - start).toBeLessThan(2000);

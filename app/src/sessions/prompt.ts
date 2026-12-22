@@ -7,7 +7,7 @@ import { type Expected, FORMAT, checkDigit, digitsOf, startOf, sumOf } from './c
  * The version of the words in this file. Raise it with any change to them: it is saved with each
  * score, so that scores from different prompts are not compared as if they were from one.
  */
-export const FRAME = 1;
+export const FRAME = 2;
 
 /** The version that is saved: the content's own, and that of the app's part. */
 export const promptVersion = (content: number) => `${content}.${FRAME}`;
@@ -25,7 +25,7 @@ const FLOW: Record<SessionKind, string> = {
   'field-mission':
     'Ask which question I asked at work and what I was told. Work in general terms: if I name a company, a person or a customer, or paste a document, ask me to leave it out. Then help me read the answer: what it settled, what it left open, what to ask next.',
   'mock-review':
-    'Give me the problem and nothing more. I lead. Give a number or a fact only when I ask for it, and don’t steer me. If I am stuck for long, ask what I would look at next.',
+    'Open with what has to be built, in one or two sentences, without the numbers and the awkward facts. I lead. Give each of those only when I ask for it, and don’t steer me. If I am stuck for long, ask what I would look at next.',
 };
 
 const numbered = (lines: readonly string[]) => lines.map((line, i) => `${i + 1}. ${line}`);

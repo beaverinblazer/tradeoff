@@ -194,6 +194,30 @@ describe('into the chat', () => {
     expect(shared).toHaveBeenLastCalledWith({ text: bossPrompt() });
   });
 
+  it('closing the share sheet is no failure', async () => {
+    changeMemo({ chat: 'claude' });
+    define(navigator, 'share', shared);
+    vi.stubGlobal('matchMedia', () => ({ matches: true }));
+    shared.mockRejectedValue(new DOMException('closed', 'AbortError'));
+    await session(2, after(...RUSH));
+    fireEvent.click(button('Share the prompt'));
+    await waitFor(() => {
+      expect(page()).toContain('Choose Claude in the share sheet');
+    });
+    expect(page()).not.toContain('could not share');
+  });
+
+  it('the installed Claude app has a link of its own, with the same prompt', async () => {
+    changeMemo({ chat: 'claude' });
+    await session(2, after(...RUSH));
+    const { href } = link('In the Claude app');
+    expect(href.startsWith('claude://claude.ai/new?q=')).toBe(true);
+    expect(new URL(href).searchParams.get('q')).toBe(bossPrompt());
+    fireEvent.click(button('Use another chat app'));
+    fireEvent.click(button('ChatGPT'));
+    expect(screen.queryByRole('link', { name: /^In the/ })).toBeNull();
+  });
+
   it('the app itself sends nothing anywhere', async () => {
     const send = vi.fn();
     for (const name of ['fetch', 'XMLHttpRequest', 'WebSocket']) vi.stubGlobal(name, send);
@@ -213,6 +237,11 @@ describe('the session’s screen', () => {
     expect(page()).toContain('Boss fight · about 15 minutes');
     expect(page()).toMatch(/You question it until you find them/);
     expect(page()).toMatch(/You need: Nothing but the chat/);
+  });
+
+  it('a mock review says that it takes twice as long', async () => {
+    await session(1);
+    expect(page()).toContain('Mock review · about 30 minutes');
   });
 
   it('a field mission says to keep work private, no other kind does', async () => {
@@ -295,7 +324,7 @@ describe('the way back', () => {
         weak: [13],
         scores: [4, 3, 2, 4],
         chat: 'claude',
-        prompt: '2.1',
+        prompt: '2.2',
         source: 'code',
       },
     ]);
@@ -334,6 +363,7 @@ describe('the way back', () => {
     expect(document.activeElement?.textContent).toBe('FIXTURE: the order chain');
     paste(CODE);
     expect(page()).toContain('This result is saved already, so nothing was added.');
+    expect(page()).toContain('If you did the session again and got the same, tap the scores in');
     expect(store.state.history.sessions).toHaveLength(1);
     paste(signed('TR1-S02-4.4.4.4-W0'));
     expect(store.state.history.sessions).toHaveLength(2);
@@ -451,7 +481,7 @@ describe('from a card', () => {
         confidence: 'high',
         scores: [4, 3, 2],
         chat: 'chatgpt',
-        prompt: '1.1',
+        prompt: '1.2',
         source: 'code',
       },
     ]);
@@ -481,6 +511,31 @@ describe('from a card', () => {
     paste(D_CODE);
     expect(page()).toContain('This result is saved already');
     expect(store.state.history.answers).toHaveLength(1);
+  });
+
+  it('an older Defend, or one of another card, does not stand in the way', async () => {
+    changeMemo({ chat: 'claude' });
+    onCard();
+    fireEvent.click(button('Defend it in the chat'));
+    cleanup();
+    const { store } = await show(defend);
+    const answer = {
+      topic: 13,
+      card: 'defend',
+      part: 'review',
+      result: 'right',
+      confidence: 'high',
+    } as const;
+    const before = new Date(NOW.getTime() - 60_000);
+    const later = new Date(NOW.getTime() + 60_000);
+    await store.record(
+      recordAnswer(emptyHistory(), { ...answer, scenario: 'fixture-fork' }, before),
+    );
+    await store.record(
+      recordAnswer(emptyHistory(), { ...answer, scenario: 'fixture-messy' }, later),
+    );
+    paste(D_CODE);
+    expect(store.state.history.answers).toHaveLength(3);
   });
 
   it('a Defend can be left, and nothing is saved', async () => {

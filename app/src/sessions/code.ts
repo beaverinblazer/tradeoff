@@ -55,15 +55,17 @@ const Pasted = z.string().transform((text) =>
     // Some keyboards and chats turn a hyphen into a dash, or put characters without width in between.
     .replaceAll(/\p{Dash}/gu, '-')
     .replaceAll(/\p{Default_Ignorable_Code_Point}/gu, '')
+    // Spaces beside a hyphen or a dot; few, so that a long row of them takes no time.
+    .replaceAll(/[^\S\r\n]{0,3}([-.])[^\S\r\n]{0,3}(?=[SDWK]?\d)/gi, '$1')
     .toUpperCase(),
 );
 
-/** Anything that starts like a code, in whatever format. */
-const LIKE_A_CODE = /(?<![A-Z0-9])TR\d+-[A-Z0-9.-]*/g;
+/** Anything that starts like a code, in whatever format, up to its check digit if it has one. */
+const LIKE_A_CODE = /TR\d+-(?:[A-Z0-9.-]*?-K\d+|[A-Z0-9.-]*)/g;
 const FORMAT_OF = /^TR(\d+)-/;
 const NUMBERS = String.raw`\d+(?:\.\d+)*`;
 const SHAPE = new RegExp(
-  String.raw`^(?<body>TR\d+-(?<kind>[SD])(?<number>\d+)-(?<scores>${NUMBERS})(?:-W(?<weak>${NUMBERS}))?)-K(?<check>\d+)[.-]*$`,
+  String.raw`^(?<body>TR\d+-(?<kind>[SD])(?<number>\d+)-(?<scores>${NUMBERS})(?:-W(?<weak>${NUMBERS}))?)-K(?<check>\d+)$`,
 );
 
 const Numbers = z
@@ -102,16 +104,21 @@ function readOne(code: string, expected: Expected): Read {
   return result.success ? result.data : refuse({ why: 'cut-off' });
 }
 
+/** Not whole, or about something else: it says nothing about the code that is looked for. */
+const isAside = ({ why }: Refusal) =>
+  why === 'cut-off' || why === 'other-session' || why === 'other-version';
+
 /**
- * Finds the code in what was pasted, a whole message or only the code. The last good one counts: a
- * chat may write one twice. With none, it says what is wrong with the last that looked like one.
+ * Finds the code in what was pasted, a whole message or only the code. The last whole one counts,
+ * good or not: a chat may correct itself, and then the older scores are the wrong ones. With none,
+ * it says what is wrong with the last that looked like one.
  */
 export function readCode(pasted: unknown, expected: Expected): Read {
   const text = Pasted.safeParse(pasted);
   const codes = text.success ? (text.data.match(LIKE_A_CODE) ?? []) : [];
   const read = codes.map((code) => readOne(code, expected));
   return (
-    read.findLast((one) => !('refused' in one)) ??
+    read.findLast((one) => !('refused' in one && isAside(one.refused))) ??
     read.findLast((one) => 'refused' in one && one.refused.why !== 'cut-off') ??
     read.at(-1) ?? { refused: { why: 'no-code' } }
   );

@@ -299,13 +299,13 @@ Each session runs in the learner's own chat app, Claude or ChatGPT, on laptop or
 
 If a pre-filled link fails on some phone, the prompt is still on the clipboard: paste and send. On phones the app also offers the share sheet. If the browser refuses to copy, the app says so and shows the prompt to copy by hand. The app itself sends nothing anywhere.
 
-**The prompt carries everything:** the persona, the case, the scoring guide and the format for the result. It fits 6,000 characters, which the content check measures on the whole prompt. It does not rely on custom assistants, which come and go: ChatGPT's custom GPTs were reportedly retired this month.
+**The prompt carries everything:** the persona, the case, the scoring guide and the format for the result. It fits 6,000 characters, which the content check measures on the whole prompt, a card's Defend and Ask why included. It does not rely on custom assistants, which come and go: ChatGPT's custom GPTs were reportedly retired this month.
 
 **During the session** the learner uses the chat app's own voice mode and photo upload, so Tradeoff needs neither. Free plans allow both, with daily limits.
 
 **Back to the app.** At the end the AI prints a short result code in a code block, for example `TR1-S07-4.3.2.4-W12.19-K4`: the session, its scores, the weak decisions and a check digit. There is one score for each dimension of that session's scoring guide, in the guide's order: four for a boss fight, five for a mock review. The app knows the guide from the session, so it refuses a code with the wrong number of scores. The learner taps the code block's copy button, returns to Tradeoff and pastes it into the **Paste result** box. The app checks the code and saves it. If the code is missing or garbled, the learner taps the scores and weak decisions in the app instead; they are saved as the learner's own report.
 
-- **What the box takes:** the code alone or the whole message around it. The last good code counts.
+- **What the box takes:** the code alone or the whole message around it. The last whole code of this session counts, so when the chat corrects itself wrongly, the older scores are not saved instead.
 - **What it refuses, in plain words:** a wrong check digit, a code from another session or another version of the format, a wrong number of scores, a score above 4, and a weak decision the session is not about.
 - **The same code twice counts once,** also when it was pasted on two devices.
 - **A Defend's code** is `TR1-D13-4.3.2-K4`: the decision, its three scores and the check digit.
