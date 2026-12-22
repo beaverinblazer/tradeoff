@@ -26,7 +26,7 @@ Tradeoff is a static web app on one domain, hosted on Cloudflare and released to
 **In**
 
 - A course in units at your own pace, told as one story, with practice scenarios from other domains too.
-- About 65–75 decisions, each with a ladder, a decision page and fresh practice scenarios, on a spaced-repetition schedule.
+- About 80 decisions, each with a ladder, a decision page and fresh practice scenarios, on a spaced-repetition schedule.
 - AI sessions: boss fights, reviews of your own sketches, teach-backs, timed challenge drills and mock reviews.
 - Progress and streak in the browser, export and import between devices, and installation to the home screen.
 
@@ -106,7 +106,7 @@ The course teaches **complete system design**. You can't know which system you w
 | AI features | Whether AI is the right tool; which size of model; hosted or your own; look facts up, use a long prompt or fine-tune; how to test it |
 | AI agents | A fixed workflow or an agent; one agent or several; what it may do without asking a person; what it remembers; how to cap its cost |
 
-The course map (`docs/course-map.md`) fixes the exact decisions, their numbers and their units. The basics come first, so the first half is useful on its own.
+The [course map](course-map.md) fixes the exact decisions, their numbers and their units. The basics come first, so the first half is useful on its own.
 
 **Every topic is taught in one of two ways:** as a decision, where there is a real choice, or as a concept note with its own practice, where there is none (such as how machines agree on a leader). The map shows every section of DDIA and every area above against what teaches it.
 
@@ -129,10 +129,10 @@ The course ends with a capstone, where you run the design reviews for three new 
 
 Rough volumes:
 
-- **About 65–75 decisions,** each with a ladder and a decision page.
+- **About 80 decisions,** each with a ladder and a decision page.
 - **About 600 practice scenarios:** 6–10 per decision, across several domains, each with a checked answer key. This is most of the content work.
-- **About 140 ask cards and 70 comparison cards.**
-- **About 120 episodes,** one story paragraph each; the story is light, not a plot to follow.
+- **About 160 ask cards and 80 comparison cards.**
+- **About 140 episodes,** one story paragraph each; the story is light, not a plot to follow.
 - **About 240 concept notes** of 2–4 lines: the facts a decision needs, such as what a log is. Notes on a topic with no decision of its own also get practice cards.
 - **About 30 real outages** from public postmortems, linked.
 
@@ -308,7 +308,7 @@ One caution on the two tests that ran: the same model family wrote the material,
 
 **Then:**
 
-1. **The course map**: the units, about 65–75 decisions with their ladders, the scenario domains, the 5 untrained decisions, and the story outline. A separate reviewer checks that no topic is missing; you see the outline, but do not have to judge the topics.
+1. **The course map**: the units, about 80 decisions with their ladders, the scenario domains, the 5 untrained decisions, and the story outline. A separate reviewer checks that no topic is missing; you see the outline, but do not have to judge the topics.
 2. **The engine:** content format and its check (including the give-away check), decision scheduler, the card and exercise screens, diagram renderer, the session prompts, and the result-code box.
 3. **Sample:** four units from different areas, one of them AI, with their scenarios, cards and one boss fight. You use it for 5 days; then formats and difficulty are fixed.
 4. **Week-0 mock review** during the sample week, to set your baseline.

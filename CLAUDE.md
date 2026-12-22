@@ -10,6 +10,8 @@ in one go, so everything ships finished: content, tests, docs.
 - `docs/product.md`: the product and the plan. `docs/proofs/`: the Phase 0 tests and their results.
 - `content/`: the course as data (JSON) and its Zod schemas; `content/README.md` says how to write
   it. `tools/content/`: the content check and its rules.
+- `docs/course-map.md`: the decisions the course teaches, by number, and the 5 controls it keeps for
+  the closing unit.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
   test page, served as it is). `tools/`: the deploy script, the site check and their tests.
   `mise.toml` and `./tradeoff`: every command.
@@ -76,6 +78,8 @@ in one go, so everything ships finished: content, tests, docs.
   again; never force), comments and closes the issue. No pull requests unless the owner asks.
 - **Deploying**: the site changes only when the coordinator runs `./tradeoff deploy` in the clone,
   on the owner's word.
+- **Cleaning up**: once an issue is on `main`, the coordinator archives its sessions and deletes
+  their merged branches, after checking that nothing in them is uncommitted or missing from `main`.
 - Commits: small, Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`) with the issue
   number.
 - A session writes only in its own worktree and stops only processes it started.
