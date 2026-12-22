@@ -1,0 +1,34 @@
+{
+  "id": "before-a-ruling-that-isnt",
+  "card": "messy",
+  "decision": 72,
+  "domain": "documents",
+  "text": "In a program for contracts, a model proposes a paragraph while a lawyer is writing, and names the ruling of a court that it rests on. The lawyer changes the paragraph and is answerable for it. In 1 of 40 proposals the ruling doesn’t exist. In a test with 30 lawyers who were short of time, 19 didn’t notice. A register of rulings can be asked, which takes a second. 1 in 20 real rulings isn’t in it, most of them very old. The lawyers want the proposal at once, as long as they have the sentence in mind.",
+  "constraints": [
+    "In 1 of 40 proposals the ruling doesn’t exist",
+    "19 didn’t notice",
+    "1 in 20 real rulings isn’t in it",
+    "want the proposal at once"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "A lawyer reads every proposal, so one might think that nothing more is needed. But the test says otherwise: a ruling that sounds right is believed, and two in three didn’t look it up. For a program that is easy, since a ruling is in the register or it isn’t. If it isn’t there, show the paragraph without the ruling, and say so. That is wrong for 1 in 20 real ones, and costs a lawyer one look at a shelf. The second is worth it: a ruling that doesn’t exist, in front of a judge, is remembered for years.",
+    "cost": "A second for each proposal, and 1 real ruling in 20 is marked as not found.",
+    "whatFlips": "If the lawyers looked up every ruling anyway, or if the register had only half of them, it would be more trouble than help.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-overreliance",
+        "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+      },
+      {
+        "source": "aws-automated-reasoning",
+        "for": "An answer that contradicts the rules is written again, and if that fails, a safe standard answer goes out; a check covers only what it could read"
+      },
+      {
+        "source": "air-canada-chatbot",
+        "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+      }
+    ]
+  }
+}

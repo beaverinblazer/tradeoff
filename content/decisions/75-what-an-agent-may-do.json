@@ -100,6 +100,10 @@
     {
       "decision": 44,
       "why": "There, somebody checks if this may be done at all, by a person or by an agent. Here the agent is allowed to, and the question is if it should ask first."
+    },
+    {
+      "decision": 72,
+      "why": "That one is about what a model says to a person. Here it is about what it does."
     }
   ],
   "keepInMind": [

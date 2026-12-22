@@ -1,0 +1,45 @@
+{
+  "id": "before-three-lines-on-top",
+  "card": "fork",
+  "decision": 72,
+  "domain": "documents",
+  "text": "In a program for shared documents, a model writes three lines above the results of each search: what the documents say about it. Each line has a link to its place in the text. That happens 300,000 times a month. In a test one in 100 had a wrong line. Whoever followed the link saw that at once, and had lost about a minute. The team watched 200 people, and nobody used a line without opening the document. A second model could compare the lines with the documents first. It finds 60 of 100 wrong ones, and takes two seconds each time.",
+  "reasons": [
+    {
+      "id": "three-thousand-wrong",
+      "text": "3,000 wrong ones a month are too many if a program can find most of them"
+    },
+    {
+      "id": "two-seconds-each",
+      "text": "Waiting each time costs people more than the few wrong lines do"
+    },
+    {
+      "id": "firm-stands-behind-it",
+      "text": "It is about the firm’s own documents, so somebody there should have read it"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "two-seconds-each",
+    "decidedBy": [
+      "300,000 times a month",
+      "had lost about a minute",
+      "nobody used a line without opening the document",
+      "takes two seconds each time"
+    ],
+    "why": "There are 3,000 wrong ones a month. The second model would find 1,800 of them, and save people 1,800 minutes, which is 30 hours. For that, everybody waits two seconds, 300,000 times: 167 hours. A mistake is cheap here for one reason: the link stands beside each line, and people follow it. That was watched and not only hoped. So show the lines at once, with a note about who wrote them.",
+    "cost": "3,000 wrong lines a month, and a minute for each.",
+    "whatFlips": "If people copied the lines into contracts without opening the document, a wrong one would cost much more than a minute.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-overreliance",
+        "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+      },
+      {
+        "source": "eu-ai-act-transparency",
+        "for": "In the EU, people must be told that they are dealing with an AI, unless it is obvious; it applies since 2 August 2026"
+      }
+    ]
+  }
+}

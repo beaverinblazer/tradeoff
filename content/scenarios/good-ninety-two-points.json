@@ -1,0 +1,57 @@
+{
+  "id": "good-ninety-two-points",
+  "card": "ask",
+  "decision": 71,
+  "domain": "stays",
+  "text": "“The new version of our assistant for guests got 92 points, and the old one 89,” says a team. “It goes out tomorrow. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "who-gave-the-points",
+      "text": "Who gave the points, and does somebody who knows guests agree with them?",
+      "worth": 3,
+      "why": "If it was a model that nobody has compared with people, 92 may only mean that the answers have got longer."
+    },
+    {
+      "id": "largest-model",
+      "text": "Is it the largest model there is?",
+      "worth": 0,
+      "why": "What counts is how well it answers, and the points should tell that."
+    },
+    {
+      "id": "real-questions",
+      "text": "Where do the test questions come from?",
+      "worth": 3,
+      "why": "If the team thought them up, they show how it does with the team. Guests ask at midnight, with typing mistakes, about the key."
+    },
+    {
+      "id": "back-to-the-old",
+      "text": "How quickly can you go back to the old one?",
+      "worth": 1,
+      "why": "Good to know, and it makes a mistake cheaper. But it doesn’t say if this is one."
+    },
+    {
+      "id": "how-long-it-took",
+      "text": "How long did you work on it?",
+      "worth": 0,
+      "why": "That is a question about the team, not about the answers."
+    }
+  ],
+  "key": {
+    "why": "Three points more is a statement about two things: the questions and whoever gave the points. If the questions aren’t like those of guests, or the points aren’t like those of people, then 92 is just a number.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      },
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Don’t conclude from narrow tests and single stories how a system will do in real use"
+      },
+      {
+        "source": "llm-as-a-judge",
+        "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+      }
+    ]
+  }
+}

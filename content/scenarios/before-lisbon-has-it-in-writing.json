@@ -1,0 +1,48 @@
+{
+  "id": "before-lisbon-has-it-in-writing",
+  "card": "fork",
+  "decision": 72,
+  "domain": "payments",
+  "text": "The assistant of a payment company tells shops what a payment costs them. It gives 4,000 answers a day. The fees are in a table with 300 lines, one for each kind of card and country. Last month a shop in Lisbon was told 0.9% where the table says 1.4%, had it in writing, and got the difference for a year. In 6 of 1,000 answers the fee isn’t the one in the table. Two people who know the fees by heart sit in the office. To compare one answer with the table takes them half a minute.",
+  "reasons": [
+    {
+      "id": "table-knows",
+      "text": "What is right stands in the table, line by line, and 4,000 a day are too many to read"
+    },
+    {
+      "id": "six-in-thousand",
+      "text": "6 in 1,000 is less than what people get wrong, and shops know that it’s a machine"
+    },
+    {
+      "id": "they-know-by-heart",
+      "text": "Money is at stake, and two people are there who know every fee"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "table-knows",
+    "decidedBy": [
+      "4,000 answers a day",
+      "The fees are in a table with 300 lines",
+      "takes them half a minute"
+    ],
+    "why": "24 answers a day name a wrong fee, and each can cost the difference for a year. A shop can’t see it, or it wouldn’t ask. For the two people it would be 33 hours of comparing a day. But comparing a number with a line in a table is no work for people. A program does it for every answer. If the fee isn’t the right one for this card and this country, the shop gets the line from the table itself. That a machine wrote it wouldn’t have helped in Lisbon.",
+    "cost": "Now and then a right answer is held back, because the program didn’t understand which card was meant.",
+    "whatFlips": "If there were no table, and each fee was agreed on by letter, somebody would have to look.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "air-canada-chatbot",
+        "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+      },
+      {
+        "source": "aws-automated-reasoning",
+        "for": "An answer that contradicts the rules is written again, and if that fails, a safe standard answer goes out; a check covers only what it could read"
+      },
+      {
+        "source": "owasp-output-handling",
+        "for": "What a model writes has to be checked before another system uses it, like the input of any user"
+      }
+    ]
+  }
+}

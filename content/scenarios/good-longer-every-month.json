@@ -1,0 +1,41 @@
+{
+  "id": "good-longer-every-month",
+  "card": "price",
+  "decision": 71,
+  "domain": "community",
+  "text": "In an app for clubs, a model writes a portrait of each club. Before a new version goes out, a second model gives points to 3,000 portraits. In January there were 81 on average, and in June there are 90. In the same time the portraits have grown from five lines to fourteen. In July somebody looks at how people read them: nearly all stop after the fourth line.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "thousands-an-hour",
+      "text": "That thousands can be judged in an hour"
+    },
+    {
+      "id": "what-people-think",
+      "text": "Knowing what people think of it"
+    },
+    {
+      "id": "one-guide-for-all",
+      "text": "That each one is judged by the same guide"
+    },
+    {
+      "id": "free-text-too",
+      "text": "That free text can be judged at all"
+    }
+  ],
+  "key": {
+    "answer": "what-people-think",
+    "why": "The second model has done what it can do: judged thousands of free texts by one guide. But it likes long answers, as many such judges do. So every version that wrote a little more won, and after six months there were fourteen lines. Nobody had asked a reader. Whoever lets a model judge has to compare it with people now and then, and count the simple things too, such as the length.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "llm-as-a-judge",
+        "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+      },
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      }
+    ]
+  }
+}

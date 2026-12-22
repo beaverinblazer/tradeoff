@@ -1,0 +1,48 @@
+{
+  "id": "good-eleven-out-of-forty",
+  "card": "fork",
+  "decision": 71,
+  "domain": "public",
+  "text": "An office has a model draft its letters about housing benefit. A new version comes out four times a year. The guide has twelve points, and all agree with it. A second model with the guide agreed with the clerks about 94 letters in 100. Then the team slipped in 40 letters that refuse the benefit to people who have told the office, somewhere in their own words, why they should get it. The second model noticed 11, and the clerks 37. To judge the 1,000 letters of a release, it takes €30. The clerks take 80 hours.",
+  "reasons": [
+    {
+      "id": "ninety-four",
+      "text": "94 in 100 is more than two people would reach, and it takes minutes instead of 80 hours"
+    },
+    {
+      "id": "it-is-in-the-law",
+      "text": "Who gets the benefit is in the law, so a program can work out if the letter is right"
+    },
+    {
+      "id": "misses-what-matters",
+      "text": "Of the letters that do the most harm, it notices about one in four"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "misses-what-matters",
+    "decidedBy": [
+      "somewhere in their own words",
+      "noticed 11, and the clerks 37",
+      "The clerks take 80 hours"
+    ],
+    "why": "94 in 100 is a good number about the wrong thing. Most letters are fine, and whoever says “fine” to nearly all of them is nearly always right. The question is what happens with the bad ones, and the 40 letters answer it: 11 noticed, against 37. A family without its benefit waits for months. 80 hours four times a year are two people for a week each quarter. And a program could check the law if the facts came as numbers. Here they stand in the middle of a letter about a divorce.",
+    "cost": "320 hours a year, and even the clerks overlook three in forty.",
+    "whatFlips": "If the second model, with a better guide, noticed 36 of the 40, the clerks would only have to read a sample.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      },
+      {
+        "source": "llm-as-a-judge",
+        "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+      },
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Don’t conclude from narrow tests and single stories how a system will do in real use"
+      }
+    ]
+  }
+}

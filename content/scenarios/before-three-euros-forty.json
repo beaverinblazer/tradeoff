@@ -1,0 +1,41 @@
+{
+  "id": "before-three-euros-forty",
+  "card": "price",
+  "decision": 72,
+  "domain": "energy",
+  "text": "The assistant of a power company may only send an answer if each sum in it stands in the price list. Otherwise people get: “Please call us.” A customer asks what it saves to charge the car at night. The model takes both prices from the list and works it out correctly: €3.40 for each time. €3.40 stands in no list. “Please call us,” reads the customer, and calls, and waits for nine minutes.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "invented-prices",
+      "text": "That no invented price gets out"
+    },
+    {
+      "id": "right-ones-get-through",
+      "text": "That a right answer reaches the person"
+    },
+    {
+      "id": "no-waiting-for-staff",
+      "text": "That an answer needn’t wait until somebody has read it"
+    },
+    {
+      "id": "ten-thousand-a-day",
+      "text": "That it works for ten thousand answers a day"
+    }
+  ],
+  "key": {
+    "answer": "right-ones-get-through",
+    "why": "The check does its work: no invented price gets out, nobody has to read along, and it does that ten thousand times a day. But it can’t tell a price that was worked out from one that was made up. Both aren’t in the list, so both are held back. Count how often that happens, or nobody will ever know: people who call don’t say why. Here it helps if code works out the difference, and the model only writes the sentence around it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-automated-reasoning",
+        "for": "An answer that contradicts the rules is written again, and if that fails, a safe standard answer goes out; a check covers only what it could read"
+      },
+      {
+        "source": "air-canada-chatbot",
+        "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+      }
+    ]
+  }
+}

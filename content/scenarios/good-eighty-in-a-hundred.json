@@ -1,0 +1,45 @@
+{
+  "id": "good-eighty-in-a-hundred",
+  "card": "fork",
+  "decision": 71,
+  "domain": "video",
+  "text": "A site has a model describe films for people who can’t see them. Each Friday morning there is a new version, and it should go out in the evening. It is usually two or three in a hundred better or worse than the last one, and to see that, some 2,000 descriptions have to be judged. There is a guide with seven points, such as “says who is speaking”. Three people know it well and manage 25 an hour each. If two of them judge the same description, they agree in 81 of 100. A second model with the guide agrees with them in 80.",
+  "reasons": [
+    {
+      "id": "one-in-five-wrong",
+      "text": "It is wrong about one in five, so the three have to do it themselves"
+    },
+    {
+      "id": "points-can-be-counted",
+      "text": "Seven points are a list, and what is on a list can be ticked off by a program"
+    },
+    {
+      "id": "as-near-as-people",
+      "text": "It is as near to them as they are to each other, and is done by evening"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "as-near-as-people",
+    "decidedBy": [
+      "should go out in the evening",
+      "manage 25 an hour each",
+      "they agree in 81 of 100",
+      "agrees with them in 80"
+    ],
+    "why": "80 in 100 sounds poor, until you ask what a person would get: 81. Nobody can be nearer to the three than they are to one another. They would need 27 hours each for 2,000 descriptions, and there are ten until evening. Fewer descriptions wouldn’t show a difference of two in a hundred. And no program can tick off if it is clear who is speaking. What the three should do with their Friday is mark a hundred, and see if the 80 is still an 80.",
+    "cost": "The three have to compare themselves with it again and again, and what the guide doesn’t say, it doesn’t see.",
+    "whatFlips": "If there were a release once a quarter, the three could read for a week and would find things that aren’t in the guide.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "llm-as-a-judge",
+        "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+      },
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      }
+    ]
+  }
+}

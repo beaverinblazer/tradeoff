@@ -1,0 +1,24 @@
+{
+  "id": "good-one-of-forty-answers",
+  "card": "shift",
+  "decision": 71,
+  "domain": "assistant",
+  "text": "A bank’s assistant writes its answers freely. Before each release, a program goes through 2,000 of them and checks two things: is there a link in it, and is it shorter than a hundred words? For everything else, people have to read.",
+  "option": "A",
+  "newFact": "From next month on, the assistant may only choose one of forty ready-made answers. For the 2,000 questions of the test, the staff have noted which one is right.",
+  "key": {
+    "answer": "much-more",
+    "why": "Until now the program could check only the outside: a link and a length. Whether the answer was any good, it couldn’t tell. Now there is one right answer out of forty for each question, and it has been noted down. To compare two numbers is just what a program is good at. 2,000 cases take a second, before each release and after each small change. People are still needed to look at the forty answers, and at new questions that none of them fits.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Checks in code are quick and cheap, and trip over right answers in another form; a model as judge has to be compared with experts; begin with 20 to 50 cases that really went wrong"
+      },
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      }
+    ]
+  }
+}

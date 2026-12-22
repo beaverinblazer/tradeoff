@@ -1,0 +1,48 @@
+{
+  "id": "good-each-has-another-favourite",
+  "card": "compare",
+  "decision": 71,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "An office has a model answer complaints about noise. Two heads of department each choose the ten best answers out of fifty. The one likes them short, the other friendly. No answer is on both lists."
+    },
+    {
+      "domain": "stays",
+      "text": "A site has a model write welcome notes for hosts, 3,000 a day. Five hosts get the same ten notes to choose from. Each has another favourite, and each finds one of the others’ favourites dreadful."
+    }
+  ],
+  "choices": [
+    {
+      "id": "readers-are-angry",
+      "text": "Whoever gets the answer is angry already, so the tone has to be right"
+    },
+    {
+      "id": "nobody-has-said-what",
+      "text": "It hasn’t been settled what a good one looks like"
+    },
+    {
+      "id": "too-many-to-read",
+      "text": "So many are written each day that nobody could read them all"
+    },
+    {
+      "id": "own-taste",
+      "text": "Those who choose will use the text under their own name"
+    }
+  ],
+  "key": {
+    "answer": "nobody-has-said-what",
+    "why": "The noise makes people angry only in the first case. 3,000 a day and one’s own name are only in the second. In both, those who should know don’t agree, and nobody has written anything down. As long as that is so, there is nothing that a program or a second model could judge by. So people first have to read together and argue, until a guide comes out of it. Or it turns out that each host needs a guide of their own.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      },
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Don’t conclude from narrow tests and single stories how a system will do in real use"
+      }
+    ]
+  }
+}

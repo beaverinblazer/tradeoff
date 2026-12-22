@@ -1,0 +1,49 @@
+{
+  "id": "before-six-of-fifty",
+  "card": "fork",
+  "decision": 72,
+  "domain": "public",
+  "text": "An office has a model answer questions about pensions, 700 a day. Two clerks read each answer before it goes out, and have about a minute for it. For a test, 50 answers with a wrong sum or a wrong date were slipped in. The clerks stopped six. A program that compares sums and dates with the file stopped 45 of 50, and also 5 in 100 of the right ones. What it stops, a clerk has to put right, and that takes eight minutes. To read an answer with care takes five. Each clerk has seven hours a day.",
+  "reasons": [
+    {
+      "id": "stopped-forty-five",
+      "text": "It finds what the clerks overlook, and what it stops they can handle in a day"
+    },
+    {
+      "id": "pensions-need-people",
+      "text": "Pensions are too important for a program to have the last word"
+    },
+    {
+      "id": "five-with-care",
+      "text": "With five minutes for each, the clerks would find nearly all of them"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "stopped-forty-five",
+    "decidedBy": [
+      "The clerks stopped six",
+      "stopped 45 of 50",
+      "takes eight minutes",
+      "Each clerk has seven hours a day"
+    ],
+    "why": "Two people who read, and 44 of 50 get past them: that is no check, only the feeling of one. With five minutes each it would be better, but that is 58 hours a day, and there are 14. The program stops about 35 right answers a day, and some wrong ones as well. If that is 50 in all, the clerks need not quite seven hours for them. So they do less than before, and what they do has a point. That sums and dates are right isn’t everything. Let the clerks use the hours that are left to read some answers with care.",
+    "cost": "Some 35 right answers a day come out later, and whatever is neither a sum nor a date gets through.",
+    "whatFlips": "If there were 100 a day, two clerks could read each with care, and would see more than sums.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "anthropic-auto-mode",
+        "for": "People who are asked to approve many things stop looking"
+      },
+      {
+        "source": "microsoft-overreliance",
+        "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+      },
+      {
+        "source": "aws-automated-reasoning",
+        "for": "An answer that contradicts the rules is written again, and if that fails, a safe standard answer goes out; a check covers only what it could read"
+      }
+    ]
+  }
+}

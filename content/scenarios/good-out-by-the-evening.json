@@ -1,0 +1,35 @@
+{
+  "id": "good-out-by-the-evening",
+  "card": "messy",
+  "decision": 71,
+  "domain": "assistant",
+  "text": "An assistant answers for 600 companies, in 14 languages. Its instructions change every day, and the change goes out in the evening. Two people can read 120 answers a day between them. The guide has nine points. A second model reads 5,000 answers in ten minutes. In German it agreed with the two in 89 of 100, which is about as often as they agree with each other. In Maltese it was 61. One answer in 200 is in Maltese. If something bad has gone out, it can be taken back the next morning.",
+  "constraints": [
+    "Its instructions change every day",
+    "Two people can read 120 answers a day",
+    "In German it agreed with the two in 89 of 100",
+    "In Maltese it was 61",
+    "can be taken back the next morning"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "A change every day in 14 languages can’t be judged with 120 answers, which is about eight for each language. The second model reads enough to see a difference by evening. In German its marks are worth as much as a person’s, and in Maltese they aren’t. That is no reason to throw it away, but one to know where it is blind. Have it compared in each language, and let the two people read where it is weak: Maltese every day, and some of the others in turn. What slips through is taken back in the morning.",
+    "cost": "A day with bad answers now and then, and the two people must go on comparing.",
+    "whatFlips": "If something bad couldn’t be taken back, one change a week with people reading would be better than one a day.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      },
+      {
+        "source": "llm-as-a-judge",
+        "for": "Good judges agreed with people in more than 80 of 100 cases, about as often as people agree with each other; they favour longer answers and are weak at checking sums"
+      },
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Checks in code are quick and cheap, and trip over right answers in another form; a model as judge has to be compared with experts; begin with 20 to 50 cases that really went wrong"
+      }
+    ]
+  }
+}

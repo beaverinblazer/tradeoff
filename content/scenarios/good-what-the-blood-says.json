@@ -1,0 +1,48 @@
+{
+  "id": "good-what-the-blood-says",
+  "card": "fork",
+  "decision": 71,
+  "domain": "clinics",
+  "text": "An app is to explain blood results to patients: what is high, what that may mean, when to call. It has never been tried on anybody. Two doctors read the same 60 explanations. One found nine that would frighten people for nothing or calm them wrongly, and the other fourteen. Four were on both lists. A second model was told to look for the same thing, and gave 57 of 60 the best mark. The two doctors have a day a week for this. The app is to come out in ten weeks.",
+  "reasons": [
+    {
+      "id": "four-on-both-lists",
+      "text": "Not even the two doctors agree yet on what is wrong with an explanation"
+    },
+    {
+      "id": "more-than-sixty",
+      "text": "60 are too few, and a second model can read thousands in the same time"
+    },
+    {
+      "id": "values-are-numbers",
+      "text": "Blood results are numbers, so a program can check what is said about them"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "four-on-both-lists",
+    "decidedBy": [
+      "nine that would frighten people",
+      "the other fourteen",
+      "Four were on both lists"
+    ],
+    "why": "Nine, fourteen, and only four in common: the doctors have different things in mind, and nothing is written down. As long as that is so, nobody can teach a judge anything, and 57 best marks out of 60 show what it knows about it. So the two sit down together with the fifteen they don’t agree on, and write down why. That is a guide. Ten weeks with a day each are enough for several hundred explanations. A program can check that “high” is said of a high value. It can’t check if somebody will lie awake.",
+    "cost": "Ten weeks in which two doctors read, and no more than some hundreds of cases.",
+    "whatFlips": "If the two agreed on a guide, and a judge with that guide found what they find, it could read the thousands.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "openai-evaluation",
+        "for": "A model as judge has to be compared with people’s marks before anybody relies on it; it prefers longer answers; people judge best, and are slow and dear"
+      },
+      {
+        "source": "nist-generative-ai-profile",
+        "for": "Don’t conclude from narrow tests and single stories how a system will do in real use"
+      },
+      {
+        "source": "anthropic-agent-evals",
+        "for": "Checks in code are quick and cheap, and trip over right answers in another form; a model as judge has to be compared with experts; begin with 20 to 50 cases that really went wrong"
+      }
+    ]
+  }
+}

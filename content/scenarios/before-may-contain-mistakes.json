@@ -1,0 +1,57 @@
+{
+  "id": "before-may-contain-mistakes",
+  "card": "ask",
+  "decision": 72,
+  "domain": "assistant",
+  "text": "“Under each answer it says: made by AI, may contain mistakes,” says a team that has built an assistant for a travel agency. “So we’re covered. Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "notice-it",
+      "text": "Could a customer notice that an answer is wrong?",
+      "worth": 3,
+      "why": "Whoever asks if the visa is included doesn’t know. A line that says “may contain mistakes” doesn’t tell them which."
+    },
+    {
+      "id": "size-of-the-line",
+      "text": "How large is the line, and what colour does it have?",
+      "worth": 0,
+      "why": "It could be larger. It still wouldn’t say what is wrong."
+    },
+    {
+      "id": "who-relied-on-it",
+      "text": "What does it cost if somebody relies on a wrong answer, and who pays for it?",
+      "worth": 3,
+      "why": "If it’s a wrong tip for a beach, nobody pays. If it’s a refund that was promised, probably the agency. A tribunal in Canada has decided that way."
+    },
+    {
+      "id": "how-many-read-it",
+      "text": "How many people read the line?",
+      "worth": 1,
+      "why": "Few, probably. But even if all of them did, they wouldn’t know what to do about it."
+    },
+    {
+      "id": "which-languages",
+      "text": "In which languages does it say so?",
+      "worth": 0,
+      "why": "That can be put right in an hour, and changes nothing about the question."
+    }
+  ],
+  "key": {
+    "why": "“Covered” means two things: that customers are warned, and that the agency needn’t pay. The line does neither well. What is needed depends on whether a customer can see a mistake, and on what it costs if they can’t.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "microsoft-overreliance",
+        "for": "People accept wrong answers above all when mistakes are hard to see; the harm grows with what is at stake, and rare mistakes are harder to notice"
+      },
+      {
+        "source": "air-canada-chatbot",
+        "for": "In 2024 a Canadian tribunal held an airline responsible for what its chatbot had told a customer; that the right text stood on another page didn’t help"
+      },
+      {
+        "source": "eu-ai-act-transparency",
+        "for": "In the EU, people must be told that they are dealing with an AI, unless it is obvious; it applies since 2 August 2026"
+      }
+    ]
+  }
+}
