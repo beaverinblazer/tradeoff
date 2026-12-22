@@ -1,0 +1,36 @@
+{
+  "id": "connect-in-the-same-room",
+  "card": "note",
+  "note": "before-the-first-byte",
+  "domain": "platform",
+  "text": "Two programs stand in the same room, half a millisecond apart, there and back. One opens a new connection for each question to the other, with encryption. Each answer takes 80 milliseconds of work. A colleague wants to spend two weeks on keeping the connections open.",
+  "choices": [
+    {
+      "id": "hardly-felt",
+      "text": "The two weeks would save about one millisecond in eighty"
+    },
+    {
+      "id": "three-trips",
+      "text": "The two weeks would save about two thirds of the time"
+    },
+    {
+      "id": "half-the-time",
+      "text": "The two weeks would save about half of the time"
+    }
+  ],
+  "key": {
+    "answer": "hardly-felt",
+    "why": "Opening costs two trips here as well. But two trips of half a millisecond are one millisecond, beside 80 of work. On a phone far away, the same habit would be the main trouble. So first ask how long a trip is, and only then count the trips. If it takes ten minutes to switch on, do it all the same.",
+    "runs": ["hardly-felt", "hardly-felt", "hardly-felt"],
+    "sources": [
+      {
+        "source": "rfc-7413",
+        "for": "An ordinary TCP connection takes one trip there and back before any data can be sent"
+      },
+      {
+        "source": "rfc-8446",
+        "for": "Encryption with TLS 1.3 normally adds one more trip before the first question"
+      }
+    ]
+  }
+}

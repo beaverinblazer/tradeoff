@@ -1,0 +1,32 @@
+{
+  "id": "format-new-language",
+  "card": "note",
+  "note": "text-and-binary-formats",
+  "domain": "stays",
+  "text": "For years a site for holiday homes has stored what each guest last searched for, in the form that its programming language makes by itself. Next spring the search is going to be written anew, in another language.",
+  "choices": [
+    {
+      "id": "translate-first",
+      "text": "The new search can’t read the old entries until somebody turns them into another format"
+    },
+    {
+      "id": "same-machine",
+      "text": "The new search can read them, as long as it runs on the same machine"
+    },
+    {
+      "id": "bytes-are-bytes",
+      "text": "The new search can read them, because what is stored are only bytes"
+    }
+  ],
+  "key": {
+    "answer": "translate-first",
+    "why": "Bytes are bytes, but only the old language knows what these ones mean. So before the move, an old program must read everything once and write it in a format that both know. It would have been cheaper on the first day: what is kept, or sent to others, should not belong to one language.",
+    "runs": ["translate-first", "translate-first", "translate-first"],
+    "sources": [
+      {
+        "source": "python-pickle",
+        "for": "A format for the objects of one language, and reading data from strangers with it can run their code"
+      }
+    ]
+  }
+}

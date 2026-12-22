@@ -1,0 +1,54 @@
+{
+  "id": "the-order-that-was-there-twice",
+  "unit": 2,
+  "place": 6,
+  "title": "The order that was there twice",
+  "story": "Friday evening, a kitchen in Pärnu. On our page the cook reads down today’s orders, the newest first, ten to a page. The last one on page 1: four pizzas, no olives. The cook puts them in the oven and turns to page 2. The first one there: four pizzas, no olives.\n\n“Somebody is having a party,” says the cook, and makes eight. While the kitchen works, orders keep coming in, every few minutes one. At nine a very friendly man collects four pizzas. The other four are eaten in the kitchen, in silence.",
+  "diagram": {
+    "id": "who-talks-to-us",
+    "step": 6
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "Where should “Next” take the cook?",
+    "choices": [
+      {
+        "id": "page-two",
+        "text": "To page 2, as now, but with twenty orders on each page"
+      },
+      {
+        "id": "after-the-last",
+        "text": "To the orders that come after the last one shown"
+      },
+      {
+        "id": "one-file",
+        "text": "To a file with all the orders of the day"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "pushed-along",
+        "text": "New orders push the others along while the cook is reading"
+      },
+      {
+        "id": "turns-too-often",
+        "text": "With ten to a page, the cook has to turn it too often"
+      },
+      {
+        "id": "whole-evening",
+        "text": "A kitchen has to see the whole evening, and not a part of it"
+      }
+    ],
+    "key": {
+      "answer": "after-the-last",
+      "reason": "pushed-along",
+      "why": "While the four pizzas went into the oven, a new order came in at the top. It pushed all the others down by one, and the last one of page 1 became the first one of page 2. Longer pages make this rarer, and there would still be a last line that slips. If “Next” means “after this order”, new ones can come in at the top as they like. And a file of the whole day is old as soon as it is made, with hot pizzas in it.",
+      "runs": ["after-the-last", "after-the-last", "after-the-last"]
+    }
+  },
+  "ladder": {
+    "decision": 91,
+    "steps": [1, 2, 3, 4]
+  },
+  "notes": ["answer-now-work-later"]
+}

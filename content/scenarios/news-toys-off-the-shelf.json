@@ -1,0 +1,43 @@
+{
+  "id": "news-toys-off-the-shelf",
+  "card": "fork",
+  "decision": 5,
+  "domain": "public",
+  "text": "An agency keeps a list of toys that shops must not sell. It changes about three times a week. 20,000 shops look at the list with small programs, each written by somebody else. Many run on a laptop under the counter that is shut at six. By law, a toy on the list must be off the shelf by the evening of the next day. A child was hurt in spring, and since then the minister has wanted the shops to hear of each change “at once”.",
+  "reasons": [
+    {
+      "id": "until-tomorrow",
+      "text": "There is time until the next evening, and a laptop that is shut can’t be reached"
+    },
+    {
+      "id": "three-a-week",
+      "text": "With three changes a week, nearly every question would find nothing new"
+    },
+    {
+      "id": "children-first",
+      "text": "A dangerous toy is no matter for tomorrow, so every shop must hear of it within seconds"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "If each program asks when the shop opens and once more at noon, every toy is off the shelf in time. That is 40,000 questions a day. Even if all the shops ask within ten minutes at nine, it is about thirty a second. Nearly all of them find nothing, and it doesn’t matter, because they cost next to nothing. To call the shops would be quicker on paper. But many a laptop has no address and is shut at night, and somebody at the agency would have to run after 20,000 of them.",
+    "cost": "A shop can sell a toy for some hours after it was put on the list.",
+    "whatFlips": "If each shop had a server of its own and the law said “within the hour”, the agency should call them.",
+    "reason": "until-tomorrow",
+    "decidedBy": [
+      "a laptop under the counter that is shut at six",
+      "by the evening of the next day"
+    ],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "github-webhooks",
+        "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+      },
+      {
+        "source": "azure-async-request-reply",
+        "for": "Asking again fits a caller that can’t be called because of its firewall, or when an open connection would add too much"
+      }
+    ]
+  }
+}

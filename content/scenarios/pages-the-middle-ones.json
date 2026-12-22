@@ -1,0 +1,40 @@
+{
+  "id": "pages-the-middle-ones",
+  "card": "fork",
+  "decision": 91,
+  "domain": "stays",
+  "text": "On a site for holiday homes, a search finds 400 homes at most and sorts them by price, twenty at a time. The whole list is ready in 20 milliseconds. Many guests know that the cheap ones are too cheap and the dear ones too dear. They click straight into the middle and look around from there. Once or twice an hour a home in such a list gets a new price. A colleague has just rebuilt the site’s chat, where older messages appear as you scroll, and would like the search to work the same way.",
+  "reasons": [
+    {
+      "id": "into-the-middle",
+      "text": "People go straight into the middle, and 400 homes are quick from any side"
+    },
+    {
+      "id": "prices-move",
+      "text": "Prices change while people look, so a home could be shown twice or be missed"
+    },
+    {
+      "id": "send-them-all",
+      "text": "400 homes are few, so the guest can have the whole list in one piece"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Scrolling is right for a chat: long, growing, read from the end. Here guests would have to scroll past 200 homes that they don’t want. The list is short, so nothing gets slow towards the end. And a new price once or twice an hour? Then somebody sees a home a second time. They will live.",
+    "cost": "Now and then a home is seen twice, or slips by unseen.",
+    "whatFlips": "If a search found 200,000 homes, the middle would be slow, and a filter by price would be the better way into it.",
+    "reason": "into-the-middle",
+    "decidedBy": ["a search finds 400 homes at most", "They click straight into the middle"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "postgres-limit-offset",
+        "for": "The rows that are skipped still have to be worked out, so a large offset can be slow"
+      },
+      {
+        "source": "slack-pagination",
+        "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+      }
+    ]
+  }
+}

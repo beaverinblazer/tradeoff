@@ -1,0 +1,41 @@
+{
+  "id": "pages-fifty-more-trucks",
+  "card": "price",
+  "decision": 91,
+  "domain": "logistics",
+  "text": "A list holds all the trucks that ever passed the gate, 900,000 of them, the newest first. Since last week, “More” shows the fifty that come after the last one on the screen. The clerks find it pleasantly quick. On Thursday one of them looks for a truck. It came some time in the autumn before last, more than that nobody knows.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "jump-into-it",
+      "text": "That one can go straight to somewhere in the middle and look around"
+    },
+    {
+      "id": "quick-at-the-end",
+      "text": "That the oldest trucks appear as quickly as the newest"
+    },
+    {
+      "id": "not-pushed-along",
+      "text": "That trucks arriving now don’t disturb whoever is reading"
+    },
+    {
+      "id": "go-on-later",
+      "text": "That one can stop at a truck and go on from there after lunch"
+    }
+  ],
+  "key": {
+    "answer": "jump-into-it",
+    "why": "“More” leads from one place to the next, and only forwards. To the autumn before last, that is thousands of clicks. With page numbers the clerk could have guessed: page 9,000, a little too far, back a bit. The cure is not the old way, but a field for a date: “trucks before 1 November”. The other three things are just what the new way is good at.",
+    "runs": ["jump-into-it", "jump-into-it", "jump-into-it"],
+    "sources": [
+      {
+        "source": "slack-pagination",
+        "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+      },
+      {
+        "source": "google-aip-158",
+        "for": "Pages are fetched with a token that says where to go on and that the caller can’t read; paging must be there from the start"
+      }
+    ]
+  }
+}

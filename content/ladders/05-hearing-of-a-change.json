@@ -1,0 +1,52 @@
+{
+  "decision": 5,
+  "setting": "A restaurant chain wants to hear of new orders, the sooner the better.",
+  "steps": [
+    {
+      "change": "Its tills stand behind a firewall that lets no call in. A few minutes’ delay would be bearable.",
+      "best": "A",
+      "why": "The tills can call out, and nobody can call in, so they have to begin. With some minutes to spare, one question a minute is enough, and a question that got lost is simply asked again. If minutes were too long, a till could also open a connection itself and keep it.",
+      "youPay": "Many questions that find nothing, and news as old as the gap between them."
+    },
+    {
+      "change": "The chain now has a server of its own, and it can be reached from outside.",
+      "best": "B",
+      "why": "Now there is somebody to call. Each order is told once, right away, and in the quiet hours nobody asks for nothing. The server must answer quickly that it has heard, and do its work afterwards.",
+      "youPay": "Some orders are told twice or in the wrong order, and there must be a way to catch up on what was missed."
+    },
+    {
+      "change": "Now the receiver is a person at a kitchen screen, where something changes every few seconds.",
+      "best": "C",
+      "why": "A screen has no address that you could call. It could ask every second, but then the many questions are the work, and not the few answers. So the screen opens one connection in the morning, and each change goes down that line.",
+      "youPay": "Connections to hold, and to open again after every drop."
+    },
+    {
+      "change": "The receiver is the chain’s server again. This time it waits for our list of public holidays, and to hear of a change a day late does no harm.",
+      "best": "A",
+      "why": "The list changes a few times a year. One question a night costs next to nothing, and there is no call that could get lost, be repeated or need care. What is easy to do and good enough may stay easy.",
+      "youPay": "A change that is seen a day late."
+    }
+  ],
+  "sources": [
+    {
+      "source": "github-webhooks",
+      "for": "Being told takes less effort than asking again and again and is nearly immediate; for something needed only now and then, asking is fine"
+    },
+    {
+      "source": "github-webhook-practices",
+      "for": "Answer a delivery within ten seconds, and have missed ones sent again after a breakdown"
+    },
+    {
+      "source": "stripe-webhooks",
+      "for": "Events can arrive twice and out of order, and failed ones are tried again for up to three days"
+    },
+    {
+      "source": "rfc-6455",
+      "for": "One connection that both sides can use at any time, opened from the web page, instead of asking again and again"
+    },
+    {
+      "source": "azure-async-request-reply",
+      "for": "Asking again fits a caller that can’t be called because of its firewall, or when an open connection would add too much"
+    }
+  ]
+}

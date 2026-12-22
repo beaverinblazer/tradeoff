@@ -1,0 +1,44 @@
+{
+  "id": "change-colour-and-hotfix",
+  "card": "compare",
+  "decision": 4,
+  "cases": [
+    {
+      "domain": "logistics",
+      "text": "A message about a truck may now carry a colour, for the new screens at the gate. The 90 shipping companies that send these messages change their programs when it suits them."
+    },
+    {
+      "domain": "platform",
+      "text": "A build may now carry a short remark: “hotfix” or “please hurry”. Four programs deal with builds, and all four belong to the same team."
+    }
+  ],
+  "choices": [
+    {
+      "id": "harmless-to-miss",
+      "text": "Whoever has never heard of the new thing goes on as well as before"
+    },
+    {
+      "id": "own-pace",
+      "text": "The other side changes when it suits it, so the old way has to be kept alive"
+    },
+    {
+      "id": "one-hand",
+      "text": "All the programs are in one hand, so they can change on the same evening"
+    },
+    {
+      "id": "replaces-old",
+      "text": "The new thing takes the place of an old one, so the two must not be mixed up"
+    }
+  ],
+  "key": {
+    "answer": "harmless-to-miss",
+    "why": "Who owns the programs differs: 90 companies here, one team there. But that doesn’t matter this time. A truck without a colour is still a truck, and a build without a remark still gets built. When a new thing can be missed without harm, you simply add it, whoever is at the other end.",
+    "runs": ["harmless-to-miss", "harmless-to-miss", "harmless-to-miss"],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      }
+    ]
+  }
+}

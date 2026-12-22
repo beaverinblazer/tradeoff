@@ -54,8 +54,8 @@ page fixes the list: the [ladders](ladders/README.md), scenarios and the story b
 
 | Note | Concept note with practice | Practice, for example |
 | --- | --- | --- |
-| N12 | Text and binary formats, and formats tied to one language | A number with 20 digits is sent as JSON: what might the other side read? |
-| N13 | How old and new readers still understand each other | An old reader meets a new field: what happens in JSON, Protobuf and Avro? |
+| N12 | Text and binary formats, and formats tied to one language ([RFC 8259, JSON](https://www.rfc-editor.org/rfc/rfc8259), [Python: pickle](https://docs.python.org/3/library/pickle.html)) | A number with 20 digits is sent as JSON: what might the other side read? |
+| N13 | How old and new readers still understand each other ([Protobuf](https://protobuf.dev/programming-guides/proto3/), [Avro](https://avro.apache.org/docs/1.12.0/specification/)) | An old reader meets a new field: what happens in JSON, Protobuf and Avro? |
 | N14 | Slow work: answer at once with a job to ask about ([Azure](https://learn.microsoft.com/en-us/azure/architecture/patterns/asynchronous-request-reply)) | A report takes four minutes: what does the first answer contain? |
 | N15 | One front door, or one for each kind of app ([Azure: backends for frontends](https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends)) | The phone app needs a smaller answer: who changes what? |
 | N16 | What a connection costs before the first byte ([RFC 9000, QUIC](https://www.rfc-editor.org/rfc/rfc9000.html)) | A phone 200 ms away opens a new connection for each picture: where does the time go? |
@@ -748,6 +748,7 @@ and answer keys must find a source for each one they use.
 - **Sources:**
   - [Microsoft: gRPC compared with HTTP APIs](https://learn.microsoft.com/en-us/aspnet/core/grpc/comparison) (docs): where gRPC fits, and that browsers cannot call it directly.
   - [GraphQL: caching](https://graphql.org/learn/caching/) (docs): GraphQL has no URL per object, so URL-based HTTP caching does not carry over.
+  - [GraphQL: security](https://graphql.org/learn/security/) (docs): a query's depth and cost need a limit.
 - **DDIA:** chapters 3, 5.
 
 ### 4. How do we change an API that others already use?
@@ -770,9 +771,9 @@ and answer keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** It asks us every so often (polling) | A long delay is fine, or the other side cannot receive calls |
+| **A.** It asks us every so often (polling) | A long delay is fine, few ask and seldom, or the other side cannot receive calls |
 | **B.** We call it (webhook) | The other side is a server with an address, news should arrive soon, and asking would mostly find nothing new |
-| **C.** A connection stays open (WebSocket or streaming) | A person is watching a screen and updates come every few seconds |
+| **C.** A connection stays open (WebSocket or streaming) | News must arrive within seconds and the receiver can't be called: a screen that a person watches, or a device behind a router |
 
 - **What decides:** how fresh it must be; can the receiver be called; how often things change; how many receivers; what happens to a missed event.
 - **What flips it:** a receiver behind a firewall moves B to A; a live map moves A to C.

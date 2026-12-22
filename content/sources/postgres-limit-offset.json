@@ -1,0 +1,7 @@
+{
+  "id": "postgres-limit-offset",
+  "title": "PostgreSQL: LIMIT and OFFSET",
+  "url": "https://www.postgresql.org/docs/current/queries-limit.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

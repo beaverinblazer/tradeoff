@@ -1,0 +1,43 @@
+{
+  "id": "change-price-by-the-quarter-hour",
+  "card": "fork",
+  "decision": 4,
+  "domain": "energy",
+  "text": "Drivers can start and pay for charging in sixty apps of other companies. All of these use one interface, and in it each charging has one price per kilowatt-hour. From March the price will change every quarter of an hour, also while a car is charging. An app that shows another price than the one on the bill has to pay a fine. Some of the sixty companies need three weeks for a change, others need a year. The bill can go by the quarter hour or by a single price, but before the charging begins, the company must know which of the two the driver was shown.",
+  "reasons": [
+    {
+      "id": "screen-and-bill",
+      "text": "The screen and the bill must agree, so each app has to ask for one form or the other"
+    },
+    {
+      "id": "skip-the-list",
+      "text": "Apps skip what they don’t know, so a list of prices can stand beside the old field"
+    },
+    {
+      "id": "known-day",
+      "text": "The day in March is known to all sixty, so all of them can change on that day"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "A list of prices could be put beside the old field, and no app would break. But then the company can’t tell which of the two prices a driver has seen, and so which bill to write. So apps that know the list ask for the new form, and get a bill by the quarter hour. The others keep the old one, with a single price on the screen and on the bill. And one day in March for all of them? Some need a year.",
+    "cost": "For a year or more, there are two ways to work out a bill, and both must be right.",
+    "whatFlips": "If the company wrote all sixty apps itself, it could change them and the interface on the same day.",
+    "reason": "screen-and-bill",
+    "decidedBy": [
+      "the company must know which of the two the driver was shown",
+      "others need a year"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ]
+  }
+}

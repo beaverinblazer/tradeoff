@@ -143,7 +143,7 @@ In a busy kitchen someone reads down the list of today's orders and turns the pa
 
 - **Ladder:** 91, steps 1–4
 - **Exercise (fork):** How should the list move on: to page 2, to what comes after the last order shown, or as one file with everything? *Answer:* to what comes after the last order shown. *Reason:* new orders push the pages along while people read.
-- **Diagram:** adds the restaurants' back office.
+- **Diagram:** adds the restaurants' back office, and the calls we now make to the chain's server.
 - **Notes:** N14
 - **Beside the table:** step 2 gives one chain two million orders. By the end of year 2 the whole company has taken about that many.
 

@@ -1,0 +1,32 @@
+{
+  "id": "format-saved-settings",
+  "card": "note",
+  "note": "text-and-binary-formats",
+  "domain": "documents",
+  "text": "A company writes its document program in Python. Its customers can save their settings in a file and load it again on another computer. The file is in Python’s own format, pickle, because that took one line. The server opens each file that is loaded.",
+  "choices": [
+    {
+      "id": "strangers-code",
+      "text": "A customer who builds the file by hand can make the server run a program of their own"
+    },
+    {
+      "id": "only-wrong-settings",
+      "text": "A customer who builds the file by hand can at worst give themselves odd settings"
+    },
+    {
+      "id": "refused-by-python",
+      "text": "A file that was built by hand is refused, because Python knows its own files"
+    }
+  ],
+  "key": {
+    "answer": "strangers-code",
+    "why": "A format like this can hold more than data: while reading, it may call functions. So nobody should open such a file from a stranger, and a customer is one. JSON can hold only values. It takes a few lines more, and the worst that comes out of it is a strange font.",
+    "runs": ["strangers-code", "strangers-code", "strangers-code"],
+    "sources": [
+      {
+        "source": "python-pickle",
+        "for": "A format for the objects of one language, and reading data from strangers with it can run their code"
+      }
+    ]
+  }
+}

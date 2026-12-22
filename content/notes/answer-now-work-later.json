@@ -1,0 +1,13 @@
+{
+  "id": "answer-now-work-later",
+  "area": "apis",
+  "title": "Slow work: answer at once, with a job to ask about",
+  "text": "If the work takes minutes, don’t let the caller hold the line. Look at the request, and if something is wrong with it, say so at once. Otherwise answer “accepted”, with an address where the caller can ask how the job is going.\nThere it says: waiting, running, done or failed, when that last changed, and in the end where the result is. Say too when it is worth asking again. And say how long the result will be kept, because nobody clears it away by itself.",
+  "decisions": [91],
+  "sources": [
+    {
+      "source": "azure-async-request-reply",
+      "for": "For long work, answer “accepted” at once, with an address where the caller can see how it is going"
+    }
+  ]
+}

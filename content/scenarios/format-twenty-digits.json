@@ -1,0 +1,36 @@
+{
+  "id": "format-twenty-digits",
+  "card": "note",
+  "note": "text-and-binary-formats",
+  "domain": "payments",
+  "text": "Each payment has a number with twenty digits. A payment company sends it to the shops in JSON, as a number and not as text. One shop reads the answers with a program in the browser.",
+  "choices": [
+    {
+      "id": "other-digits",
+      "text": "The shop may see other digits at the end than the ones that were sent"
+    },
+    {
+      "id": "error-too-long",
+      "text": "The shop’s program stops and says that the number is too long"
+    },
+    {
+      "id": "arrives-exact",
+      "text": "The number arrives as it was sent, since JSON sets no limit to its length"
+    }
+  ],
+  "key": {
+    "answer": "other-digits",
+    "why": "JSON itself really sets no limit. But many programs, those in a browser too, turn each number into one that is exact only up to about 16 digits. The rest is rounded, and nobody hears of it. Two payments can then look like the same one. As text, all twenty digits arrive.",
+    "runs": ["other-digits", "other-digits", "other-digits"],
+    "sources": [
+      {
+        "source": "rfc-8259",
+        "for": "Whole numbers are safe in JSON only up to about 9 quadrillion (2 to the power of 53); beyond that, programs may disagree"
+      },
+      {
+        "source": "protobuf-json",
+        "for": "Large whole numbers are sent as text, because many programs silently lose their last digits"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "job-container-from-nowhere",
+  "card": "note",
+  "note": "answer-now-work-later",
+  "domain": "logistics",
+  "text": "A program plans the way of a container. It answers “accepted” at once and then works for twenty minutes. A customer has typed a port that doesn’t exist, and hears of it after nineteen.",
+  "choices": [
+    {
+      "id": "look-before-accepting",
+      "text": "What can be seen at a glance should be checked before the word “accepted”"
+    },
+    {
+      "id": "plan-faster",
+      "text": "The planning has to get faster, so that such mistakes come out sooner"
+    },
+    {
+      "id": "no-accepted",
+      "text": "The answer should wait for the plan, because “accepted” was a promise"
+    }
+  ],
+  "key": {
+    "answer": "look-before-accepting",
+    "why": "Whether a port exists can be looked up in a millisecond. Such a mistake belongs in the first answer, while the customer is still sitting there. Only what the work itself brings to light may come later. “Accepted” promises that the work has begun, and not that it will end well.",
+    "runs": ["look-before-accepting", "look-before-accepting", "look-before-accepting"],
+    "sources": [
+      {
+        "source": "azure-async-request-reply",
+        "for": "For long work, answer “accepted” at once, with an address where the caller can see how it is going"
+      }
+    ]
+  }
+}

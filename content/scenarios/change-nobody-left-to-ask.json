@@ -1,0 +1,28 @@
+{
+  "id": "change-nobody-left-to-ask",
+  "card": "shift",
+  "decision": 4,
+  "domain": "payments",
+  "text": "A payment company never takes anything out of its interface and never renames anything. It only adds. By now an answer has ninety fields. A programmer who joined in autumn asks why nobody makes a clean start, with a new version and an end date for the old one.",
+  "option": "A",
+  "newFact": "The company finds out who wrote the 2,000 programs that call it. For 700 of them the firm is gone, and the shops that use them can’t change a line.",
+  "key": {
+    "answer": "much-more",
+    "why": "A clean start needs callers that can move. More than a third of them can’t, and nobody can be asked. An end date would simply cut 700 programs off, with every shop that uses one, or it would pass, and the old version would stay for good. What only grows leaves them in peace. Before, a clean start was a question of taste. Now the ninety fields are simply the price, and it is a low one.",
+    "runs": ["much-more", "much-more", "much-more"],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      },
+      {
+        "source": "stripe-versioning",
+        "for": "Each account has a version that it stays on, and breaking changes come only in new major releases"
+      }
+    ]
+  }
+}

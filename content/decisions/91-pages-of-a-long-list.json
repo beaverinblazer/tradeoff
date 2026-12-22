@@ -1,0 +1,143 @@
+{
+  "number": 91,
+  "unit": 2,
+  "area": "apis",
+  "question": "How does a long list get split into pages?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Page numbers (offset)",
+      "winsWhen": "The list is short, and people jump about in it.",
+      "costs": "It gets slower towards the end of a long list, and items move to another page when the list changes.",
+      "givenAwayBy": ["page number", "offset", "numbered pages", "skip rows"]
+    },
+    {
+      "id": "B",
+      "name": "“After this item” (cursor)",
+      "winsWhen": "The list is long or changes while it is read, and the reader goes on from where they are.",
+      "costs": "No jump to page 40, and no “page 3 of 60”.",
+      "givenAwayBy": [
+        "after this item",
+        "cursor",
+        "keyset",
+        "page token",
+        "next token",
+        "continuation token",
+        "infinite scroll"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "A file made in the background",
+      "winsWhen": "A program wants all of it, and can wait for it.",
+      "costs": "A job and a file to look after, and data as old as the file.",
+      "givenAwayBy": [
+        "export",
+        "bulk",
+        "CSV",
+        "background job",
+        "in the background",
+        "dump",
+        "download",
+        "snapshot"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "The last page of a very long list",
+      "values": {
+        "A": "Slow: everything before it is counted first",
+        "B": "As fast as the first, with an index in the right order",
+        "C": "There are no pages"
+      }
+    },
+    {
+      "name": "Items that arrive while somebody reads",
+      "values": {
+        "A": "Push the rest along: some are seen twice, or never",
+        "B": "Don’t disturb: the reader goes on after the same item",
+        "C": "Aren’t in the file"
+      }
+    },
+    {
+      "name": "Jumping to the middle",
+      "values": {
+        "A": "Yes, to any page",
+        "B": "Only to a value, such as a date or a letter",
+        "C": "Yes, once you have the file"
+      }
+    },
+    {
+      "name": "“How many are there?”",
+      "values": {
+        "A": "Usual, and dear to count in a long list",
+        "B": "Not known unless counted separately",
+        "C": "Known when it is ready"
+      }
+    },
+    {
+      "name": "Who it is for",
+      "values": {
+        "A": "People with a table in front of them",
+        "B": "People who scroll, and programs that read on",
+        "C": "Programs that want everything"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How long the list is today, and how long in three years.",
+    "Whether it changes while somebody reads it, and what an item shown twice or missed does.",
+    "Do people jump about in it, or read on?",
+    "Does the reader want a look, or all of it?"
+  ],
+  "whatFlips": [
+    "A list that grows at the top while people read it moves page numbers to “after this item”.",
+    "A program that fetches everything each night moves “after this item” to a file.",
+    "A list that gets short again, such as one closed day, moves back to page numbers."
+  ],
+  "confusedWith": [
+    {
+      "decision": 4,
+      "why": "The way a list is paged is part of the promise. To change it later breaks every program that reads the list."
+    }
+  ],
+  "keepInMind": [
+    "Split lists into pages from the first day. If a call gave everything until today, old callers will take the first page for the whole list.",
+    "Hand out the place to go on from as a token that nobody can read. Otherwise callers build their own, and you can never change it.",
+    "Sort by something that no two items share, or add the item’s id. Otherwise items can get lost between two pages with any of the ways."
+  ],
+  "lens": {
+    "questions": [
+      "How long does the last page take, and not the first?",
+      "What does a reader see if ten new items arrive between two pages?",
+      "Who really uses the page numbers, and for what?",
+      "Is there a caller that reads all the pages, every time?"
+    ],
+    "warningSigns": [
+      "An interface that returns the whole list, because it is still short.",
+      "A program that reads 4,000 pages every night.",
+      "“Page 1 of 21,437” at the bottom of a list that nobody reads past page 2.",
+      "The token is only the page number in other letters."
+    ],
+    "strongAnswer": "“A menu has 80 dishes and people jump to page 3, so it has page numbers. The orders are two million and grow while you read, so there it is ‘after this order’. The bookkeeping wants all of them, so it gets a file each night. Three lists, three answers.”"
+  },
+  "sources": [
+    {
+      "source": "postgres-limit-offset",
+      "for": "The rows that are skipped still have to be worked out, so a large offset can be slow"
+    },
+    {
+      "source": "google-aip-158",
+      "for": "Pages are fetched with a token that says where to go on and that the caller can’t read; paging must be there from the start"
+    },
+    {
+      "source": "slack-pagination",
+      "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+    },
+    {
+      "source": "shopify-bulk-operations",
+      "for": "Whoever wants everything starts a job in the background and gets a file, instead of fetching page after page"
+    }
+  ]
+}
