@@ -1,7 +1,18 @@
 // @vitest-environment node
 import { partsAt, stepsOf } from '@tradeoff/content/schema';
 import { describe, expect, it } from 'vitest';
-import { arrow, box, company, diagram, event, line, shop, longWords } from './fixture.ts';
+import {
+  arrow,
+  box,
+  company,
+  diagram,
+  event,
+  line,
+  longWords,
+  outbox,
+  replicas,
+  shop,
+} from './fixture.ts';
 import {
   type Area,
   LABEL,
@@ -51,7 +62,7 @@ function* generated() {
   }
 }
 
-const drawn = [shop, company, line, longWords, ...generated()].flatMap((item) =>
+const drawn = [shop, company, line, longWords, replicas, outbox, ...generated()].flatMap((item) =>
   Array.from({ length: stepsOf(item) }, (_, i) => i + 1).flatMap((step) =>
     [PHONE, DESK].map((room) => ({
       name: `${item.id}, step ${step}, ${room} wide`,
@@ -149,6 +160,21 @@ describe('where things go', () => {
     expect({ ...spread(0, 4), boxes: [] }).toEqual({ ...spread(0, 1), boxes: [] });
   });
 
+  it('a box has room around it for its ring, its sign and its badge', () => {
+    for (const { name, drawing } of drawn) {
+      drawing.boxes.forEach((one, i) => {
+        const { left, right, top, bottom } = edges(one);
+        expect(Math.min(left, drawing.width - right), name).toBeGreaterThanOrEqual(4);
+        expect(Math.min(top, drawing.height - bottom), name).toBeGreaterThanOrEqual(10);
+        const around = { ...one, width: one.width + 40, height: one.height + 40 };
+        expect(
+          drawing.boxes.slice(0, i).some((other) => overlap(around, other)),
+          name,
+        ).toBe(false);
+      });
+    }
+  });
+
   it('nothing sticks out of the picture', () => {
     for (const { name, drawing } of drawn) {
       const { width, height, boxes, arrows } = drawing;
@@ -232,16 +258,38 @@ describe('arrows', () => {
     expect(retry?.points).toHaveLength(5);
   });
 
-  it('an arrow goes round another one’s label', () => {
-    const { arrows } = layout(company, 6, DESK);
-    for (const id of ['app-server', 'server-menu-cache', 'order-events-kitchen']) {
-      const label = find(arrows, id);
-      const others = arrows.filter((one) => one !== label).flatMap((one) => pieces(one, 1));
-      expect(
-        others.some((piece) => overlap(piece, label)),
-        id,
-      ).toBe(false);
+  it('an arrow takes the long way round another one’s label, where there is room', () => {
+    for (const item of [replicas, outbox]) {
+      for (let step = 1; step <= stepsOf(item); step += 1) {
+        const { arrows } = layout(item, step, DESK);
+        for (const label of arrows) {
+          const others = arrows.filter((one) => one !== label);
+          const over = others.find((one) => pieces(one, 1).some((piece) => overlap(piece, label)));
+          expect(over?.part.id, `${label.part.id} at step ${step}`).toBeUndefined();
+        }
+      }
     }
+  });
+
+  it('arrows side by side have daylight between them', () => {
+    /** How far apart two upright, or two level, pieces are where they pass each other. */
+    const between = (a: Area, b: Area) => {
+      if (a.width === 0 && b.width === 0) {
+        return Math.abs(a.y - b.y) < (a.height + b.height) / 2 ? Math.abs(a.x - b.x) : 0;
+      }
+      const level = a.height === 0 && b.height === 0;
+      return level && Math.abs(a.x - b.x) < (a.width + b.width) / 2 ? Math.abs(a.y - b.y) : 0;
+    };
+    const gaps = drawn.flatMap(({ drawing: { arrows } }) =>
+      arrows.flatMap((one, i) =>
+        arrows
+          .slice(0, i)
+          .flatMap((other) => pieces(one).flatMap((a) => pieces(other).map((b) => between(a, b)))),
+      ),
+    );
+    const beside = gaps.filter((gap) => gap > 0.01);
+    expect(Math.min(...beside)).toBeLessThan(TOUCH);
+    expect(Math.min(...beside)).toBeGreaterThanOrEqual(8);
   });
 });
 
@@ -297,6 +345,23 @@ describe('width', () => {
     };
     expect(spots(DESK)).toEqual({ columns: 6, rows: 1 });
     expect(spots(PHONE)).toEqual({ columns: 1, rows: 6 });
+  });
+
+  it('a turned grid is not mirrored: its first row is the first column', () => {
+    const { boxes } = layout(
+      diagram(
+        'two-rows',
+        Array.from({ length: 10 }, (_, i) =>
+          box(`b${i}`, 'service', [i % 5, Math.floor(i / 5)], 1),
+        ),
+      ),
+      1,
+      PHONE,
+    );
+    const at = (id: string) => find(boxes, id);
+    expect(at('b0').x).toBeLessThan(at('b5').x);
+    expect(at('b0').y).toBe(at('b5').y);
+    expect(at('b0').y).toBeLessThan(at('b1').y);
   });
 
   it('a grid too wide both ways keeps its size, to be scrolled the shorter way', () => {

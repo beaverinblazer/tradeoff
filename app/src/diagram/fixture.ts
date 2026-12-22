@@ -93,3 +93,61 @@ export const longWords = diagram(
   ),
   [arrow('recommendations-one', 'internationalisation-three')],
 );
+
+/** Two databases to read from: many arrows in and out of one box. */
+export const replicas = diagram(
+  'reads-from-replicas',
+  [
+    box('Customer app', 'client', [0, 1], 1),
+    box('Menu service', 'service', [1, 1], 1),
+    box('Primary database', 'store', [2, 1], 1),
+    box('Dashboard', 'client', [0, 2], 1),
+    box('Menu cache', 'cache', [1, 0], 2),
+    box('Replica A', 'store', [2, 2], 3),
+    box('Replica B', 'store', [2, 3], 3),
+  ],
+  [
+    arrow('customer-app', 'menu-service', 'opens a menu', 1),
+    { ...arrow('menu-service', 'primary-database', 'reads the menu', 1, 2), id: 'reads' },
+    { ...arrow('menu-service', 'primary-database', 'writes only', 3), id: 'writes' },
+    arrow('menu-service', 'menu-cache', 'looks here first', 2),
+    arrow('dashboard', 'menu-service', 'changes a price', 1),
+    event('primary-database', 'replica-a', 'replication log', 3),
+    event('primary-database', 'replica-b', 'replication log', 3),
+    arrow('menu-service', 'replica-a', 'reads on a miss', 3),
+    arrow('menu-service', 'replica-b', 'reads on a miss', 3),
+    { ...event('menu-service', 'menu-cache', 'deletes the key after a write', 4), id: 'deletes' },
+  ],
+);
+
+/** A tall one with long words, an arrow from the bottom to the top, and one to its own box. */
+export const outbox = diagram(
+  'orders-through-an-outbox',
+  [
+    box('Customer app', 'client', [0, 0], 1),
+    box('Order service', 'service', [1, 0], 1),
+    box('Orders and outbox tables', 'store', [1, 1], 1),
+    box('Outbox relay', 'service', [1, 2], 2),
+    box('Event log', 'queue', [1, 3], 2),
+    box('Kitchen service', 'service', [0, 4], 2),
+    box('Courier matching', 'service', [1, 4], 2),
+    box('Notification service', 'service', [2, 4], 3),
+    box('Push provider', 'external', [2, 3], 3),
+    box('Analytics warehouse', 'store', [0, 3], 4),
+    box('Dead-letter queue', 'queue', [2, 2], 5),
+  ],
+  [
+    arrow('customer-app', 'order-service', 'places an order', 1),
+    arrow('order-service', 'orders-and-outbox-tables', 'order and event in one transaction', 1),
+    arrow('outbox-relay', 'orders-and-outbox-tables', 'polls for unsent events', 2),
+    event('outbox-relay', 'event-log', 'publishes at least once', 2),
+    event('event-log', 'kitchen-service', 'order placed', 2),
+    event('event-log', 'courier-matching', 'order placed', 2),
+    event('event-log', 'notification-service', 'order placed', 3),
+    arrow('notification-service', 'push-provider', 'sends', 3),
+    event('event-log', 'analytics-warehouse', 'every event', 4),
+    event('kitchen-service', 'order-service', 'order accepted', 4),
+    event('notification-service', 'dead-letter-queue', 'after 5 failed tries', 5),
+    arrow('courier-matching', 'courier-matching', 'retries', 5),
+  ],
+);

@@ -3,7 +3,7 @@ import { type Diagram as DiagramItem, partsAt, stepsOf } from '@tradeoff/content
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { Diagram } from '../src/diagram/Diagram.tsx';
-import { company, line, shop, longWords } from '../src/diagram/fixture.ts';
+import { company, line, longWords, outbox, replicas, shop } from '../src/diagram/fixture.ts';
 import type { Marks } from '../src/diagram/words.ts';
 import '../src/tokens.css';
 import '../src/app.css';
@@ -63,7 +63,7 @@ const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
 render(
   <main class="screen">
-    {[shop, company, line, longWords].map((diagram) => (
+    {[shop, company, replicas, outbox, line, longWords].map((diagram) => (
       <Example key={diagram.id} diagram={diagram} />
     ))}
   </main>,

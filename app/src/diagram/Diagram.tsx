@@ -1,7 +1,6 @@
 import type { Diagram as DiagramItem } from '@tradeoff/content/schema';
 import { useId, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
-  type Area,
   BOX_HEAD,
   LABEL,
   type Layout,
@@ -191,10 +190,10 @@ export function Diagram({ diagram, step, choices = [], onChoose, marks = {} }: D
     const text = words.get(part.id) ?? '';
     return <li key={part.id}>{mark ? `${text}, ${MARK_WORDS[mark]}` : text}</li>;
   };
-  // Tab goes through the parts as one reads: down the page, and along each row.
-  const targets: ({ part: { id: string } } & Area)[] = [...boxes, ...arrows]
+  // Tab goes through the parts as one reads: row by row on the grid, and along each row.
+  const targets = [...boxes, ...arrows]
     .filter(({ part }) => canChoose(part.id))
-    .sort((a, b) => a.y - b.y || a.x - b.x);
+    .sort((a, b) => a.cell.y - b.cell.y || a.cell.x - b.cell.x);
   const numbered = arrows.filter(({ number }) => number !== undefined);
 
   return (
@@ -235,7 +234,8 @@ export function Diagram({ diagram, step, choices = [], onChoose, marks = {} }: D
         </div>
       </div>
       {numbered.length > 0 && (
-        <ol class="notes">
+        // Every name and the text version have these labels, and the numbers are only in the picture.
+        <ol class="notes" aria-hidden="true">
           {numbered.map(({ part }) => (
             <li key={part.id}>{part.label}</li>
           ))}

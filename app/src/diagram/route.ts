@@ -26,8 +26,6 @@ export interface Route {
 const BEND = 2;
 /** Sharing a cell with another arrow. */
 const CROWDED = 3;
-/** Running through another arrow's label. */
-const OVER_LABEL = 8;
 /** The lanes outside the grid make the picture bigger, and width is scarcer than height. */
 const OUTSIDE = { x: 3, y: 1 };
 /** No cell of its own on the way: only when there is no other way. */
@@ -56,7 +54,8 @@ interface Way {
   before: Way | undefined;
 }
 
-export function routes(links: readonly Link[], boxes: readonly Cell[]): Route[] {
+/** The way of every arrow; `overLabel` is the price of running through another one's spot. */
+export function routes(links: readonly Link[], boxes: readonly Cell[], overLabel: number): Route[] {
   const width = 2 * Math.max(0, ...boxes.map((box) => box.x + 1));
   const height = 2 * Math.max(0, ...boxes.map((box) => box.y + 1));
   const walls = new Set(boxes.map((box) => keyOf(boxCell(box))));
@@ -64,7 +63,7 @@ export function routes(links: readonly Link[], boxes: readonly Cell[]): Route[] 
   const users = new Map<string, Link[]>();
 
   const crowd = (link: Link, cell: Cell) => {
-    if (taken.has(keyOf(cell))) return OVER_LABEL;
+    if (taken.has(keyOf(cell))) return overLabel;
     const others = users.get(keyOf(cell)) ?? [];
     return others.some((other) => !related(link, other)) ? CROWDED : 0;
   };
@@ -137,10 +136,11 @@ export function routes(links: readonly Link[], boxes: readonly Cell[]): Route[] 
     return path[scores.indexOf(Math.min(...scores))] ?? { x: 0, y: 0 };
   };
 
-  // Neighbours first: they get the straight lines.
-  const far = ({ start, end }: Link) => Math.abs(start.x - end.x) + Math.abs(start.y - end.y);
+  // Neighbours first: they get the straight lines. An arrow to its own box can go round any corner.
+  const far = ({ start, end }: Link) =>
+    same(start, end) ? Infinity : Math.abs(start.x - end.x) + Math.abs(start.y - end.y);
   const ways = [...links]
-    .sort((a, b) => far(a) - far(b))
+    .sort((a, b) => (far(a) === far(b) ? 0 : far(a) - far(b)))
     .map((link) => {
       const path = cheapest(link);
       const spot = spotOn(path, link);

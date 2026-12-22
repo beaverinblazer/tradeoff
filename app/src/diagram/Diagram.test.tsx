@@ -1,8 +1,9 @@
+import { partsAt } from '@tradeoff/content/schema';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/preact';
 import { act } from 'preact/test-utils';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { Diagram, type DiagramProps } from './Diagram.tsx';
-import { company, line, shop, longWords } from './fixture.ts';
+import { company, line, longWords, replicas, shop } from './fixture.ts';
 import type { Mark } from './words.ts';
 
 /** The browser telling the diagram its frame changed: jsdom has no layout, so no observer. */
@@ -103,13 +104,11 @@ describe('the picture', () => {
     expect(texts(container, '.notes li')).toHaveLength(numbers.length);
     cleanup();
     frameWidth = 290;
-    expect(texts(show(), '.note')).toEqual(['1', '2']);
-    expect(
-      screen
-        .getAllByRole('listitem')
-        .map(({ textContent }) => textContent)
-        .slice(0, 2),
-    ).toEqual(['orders', 'reads']);
+    const narrow = show();
+    expect(texts(narrow, '.note')).toEqual(['1', '2']);
+    expect(texts(narrow, '.notes li')).toEqual(['orders', 'reads']);
+    // The numbers are only in the picture, and the labels are in the words already.
+    expect(narrow.querySelector('.notes')?.getAttribute('aria-hidden')).toBe('true');
   });
 });
 
@@ -162,6 +161,20 @@ describe('answering', () => {
     ]);
   });
 
+  it('Tab follows a row whose arrows run side by side', () => {
+    frameWidth = 328;
+    ask({ diagram: replicas, step: 3, choices: partsAt(replicas, 3) });
+    const names = buttonNames().map((name) => name?.split(',')[0]);
+    const row = names.indexOf('Customer app');
+    expect(names.slice(row, row + 5)).toEqual([
+      'Customer app',
+      'Customer app to Menu service',
+      'Menu service',
+      'Menu service to Primary database',
+      'Primary database',
+    ]);
+  });
+
   it('a button lies over its part', () => {
     const container = ask();
     const box = partOf(container, 'cache')[0]?.querySelector('rect');
@@ -182,6 +195,29 @@ describe('marks', () => {
     ]);
     expect(signs.map(([sign]) => sign).sort()).toEqual(['right', 'selected', 'wrong', 'wrong']);
     expect(new Set(signs.map(([, drawing]) => drawing)).size).toBe(3);
+  });
+
+  it('an arrow without a label has its sign too', () => {
+    const bare = 'kitchen-orders-database';
+    const signs = (props: Partial<DiagramProps>) =>
+      show({ diagram: company, step: 4, ...props }).querySelectorAll('.sign').length;
+    expect(signs({ choices: [bare], onChoose: vi.fn() })).toBe(1);
+    cleanup();
+    expect(signs({ marks: { [bare]: 'right' } })).toBe(1);
+  });
+
+  it('a sign is at the corner of its box or label', () => {
+    const container = ask({ marks: { cache: 'right', 'server-cache': 'wrong' } });
+    for (const part of container.querySelectorAll('.box[data-part="cache"], .note.new')) {
+      const [x = 0, y = 0, width = 0] = ['x', 'y', 'width'].map((name) =>
+        Number(part.querySelector('rect')?.getAttribute(name)),
+      );
+      const place = part.querySelector('.sign')?.getAttribute('transform') ?? '';
+      const [left = 0, top = 0] = (place.match(/[\d.]+/g) ?? []).map(Number);
+      expect(Math.abs(left - (x + width))).toBeLessThan(10);
+      expect(Math.abs(top - y)).toBeLessThan(10);
+    }
+    expect(container.querySelectorAll('.sign')).toHaveLength(4);
   });
 
   it('a selected part is a pressed button', () => {

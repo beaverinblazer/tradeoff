@@ -46,8 +46,15 @@ describe('the diagram’s styles', () => {
     expect(rule('.diagram .box > rect')).toContain('stroke-width: 1.5;');
   });
 
-  it('an arrow that does not wait is dashed', () => {
+  it('an arrow that does not wait is dashed, and its head is open', () => {
     expect(rule('.diagram .line.does-not-wait')).toContain('stroke-dasharray');
+    expect(rule('.diagram .head.waits')).toContain('fill: var(--muted)');
+    expect(rule('.diagram svg')).toContain('fill: none');
+    expect(css).not.toContain('.head.does-not-wait');
+  });
+
+  it('no line shows through a label', () => {
+    expect(rule('.diagram .note > rect')).toContain('fill: var(--bg)');
   });
 
   it('a focused part has a visible ring', () => {

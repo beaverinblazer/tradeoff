@@ -46,9 +46,15 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 - **Diagrams** are placed by hand on a grid of `column` and `row`; the app routes the arrows and
   leaves out rows and columns that are empty at a step. More than three columns and more than three
   rows at the same step is refused: a phone has room for three boxes side by side, and the app turns
-  the grid on its side if need be. Keep the words in labels short too, which is not checked: very
-  long ones still make it scroll sideways. A short arrow label stays on its arrow; a long one may
-  become a number with the text in a list under the diagram.
+  the grid on its side if need be.
+  - Three columns fit a phone only with short words, which is not checked: the longest words of the
+    three columns together have about 27 letters, or nine each. A label can break at a space or after
+    a hyphen, never inside a word. An arrow that has to go round the outside takes room too. What
+    does not fit scrolls sideways.
+  - An arrow's label stays on its arrow where it fits. On a phone with three columns, nearly every
+    label on a sideways arrow becomes a number, even a short one, with the text under the diagram.
+  - A box with arrows on all four sides leaves no way round it: another arrow may run behind a label
+    there. Place the boxes differently, or draw fewer arrows.
 - **The audience** is never a job title. "As a manager, …", "you are the tech lead" and "the learner
   is an engineer" are refused everywhere. "For tech leads:", "a guide for managers" and "engineers
   must know" are refused in text that teaches, but allowed where a scene is told or
