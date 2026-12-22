@@ -1,0 +1,237 @@
+/* The list of decisions and the page of one. */
+.decisions {
+  /* A long word must not push the page wider than the screen. */
+  overflow-wrap: anywhere;
+}
+
+.decisions h1 {
+  line-height: 1.3;
+}
+
+.decisions section {
+  margin-top: var(--space-4);
+  border-top: 1px solid var(--line);
+}
+
+.decisions h2 {
+  margin: var(--space-3) 0 var(--space-2);
+  font-size: 1.125rem;
+}
+
+.decisions h3 {
+  margin: var(--space-3) 0 var(--space-1);
+  font-size: var(--text-base);
+}
+
+.decisions p {
+  margin: var(--space-2) 0;
+}
+
+.decisions .aside,
+.decisions .list p,
+.decisions .sources p {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.decisions .lines {
+  white-space: pre-line;
+}
+
+.decisions .back {
+  margin: 0;
+}
+
+.decisions a {
+  display: flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--accent);
+}
+
+/* Not a flex box, which would lose the arrow that says it opens. */
+.decisions summary {
+  min-height: var(--touch);
+  padding: 10px 0;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+/* Round the text, not through it: nothing here is at the edge of the window. */
+.decisions a:focus-visible,
+.decisions summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.decisions details[open] {
+  margin-bottom: var(--space-3);
+}
+
+.decisions .list,
+.decisions .sources {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decisions .list li + li {
+  border-top: 1px solid var(--line);
+}
+
+.decisions .list a {
+  gap: var(--space-3);
+  justify-content: space-between;
+  padding: var(--space-2) 0;
+  text-decoration: none;
+}
+
+.decisions .list a:hover > span:first-child {
+  text-decoration: underline;
+}
+
+.decisions .list .later {
+  color: var(--muted);
+}
+
+.decisions .state {
+  flex: none;
+  font-size: var(--text-small);
+}
+
+.decisions .open .state {
+  font-weight: 600;
+}
+
+.decisions .list p,
+.decisions .sources p {
+  margin: 0 0 var(--space-2);
+}
+
+.decisions .points {
+  margin: 0;
+  padding-left: 1.25em;
+}
+
+.decisions .points li + li {
+  margin-top: var(--space-1);
+}
+
+.decisions .contested {
+  margin-top: var(--space-3);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  padding: var(--space-3);
+}
+
+.decisions .contested h2,
+.decisions .contested p {
+  margin: 0;
+}
+
+.decisions dl,
+.decisions dd {
+  margin: 0;
+}
+
+.decisions dt {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.decisions dl > div + div {
+  margin-top: var(--space-1);
+}
+
+/* The options side by side. First for a narrow screen: a block for each dimension. */
+.decisions table,
+.decisions tbody,
+.decisions tr,
+.decisions tbody th {
+  display: block;
+}
+
+/* Read out, not seen: there every value has its option's name beside it. */
+.decisions thead,
+.decisions .unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.decisions tbody tr + tr {
+  margin-top: var(--space-3);
+}
+
+.decisions tbody th {
+  padding: 0 0 var(--space-1);
+  text-align: left;
+}
+
+.decisions tbody th::first-letter {
+  text-transform: uppercase;
+}
+
+.decisions tbody td {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: var(--space-2);
+  border-top: 1px solid var(--line);
+  padding: var(--space-1) 0;
+}
+
+.decisions .which {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+/* Room for a real table: it may be wider than the text around it, and stays in the middle. */
+@media (min-width: 48rem) {
+  .decisions table {
+    display: table;
+    position: relative;
+    left: 50%;
+    width: min(100vw - 2 * var(--space-4), max(100%, 11rem * var(--columns)));
+    transform: translateX(-50%);
+    border-collapse: collapse;
+    table-layout: fixed;
+    font-size: var(--text-small);
+  }
+
+  .decisions thead {
+    display: table-header-group;
+    position: static;
+    clip-path: none;
+    white-space: normal;
+  }
+
+  .decisions tbody {
+    display: table-row-group;
+  }
+
+  .decisions tr {
+    display: table-row;
+  }
+
+  .decisions th,
+  .decisions tbody th,
+  .decisions tbody td {
+    display: table-cell;
+    border-top: 1px solid var(--line);
+    padding: var(--space-2);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  .decisions thead th,
+  .decisions thead td {
+    border-top: 0;
+  }
+
+  .decisions .which {
+    display: none;
+  }
+}

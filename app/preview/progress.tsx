@@ -2,6 +2,7 @@
 // the dev server; not part of the build. It writes to the dev server's own site data.
 import { render } from 'preact';
 import { App } from '../src/App.tsx';
+import { emptyCourse } from '../src/course.ts';
 import { VERSION } from '../src/progress/log.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
@@ -67,7 +68,7 @@ const actions: Record<string, () => void> = {
 
 render(
   <>
-    <App store={store} />
+    <App store={store} content={emptyCourse} />
     <footer class="screen">
       {Object.entries(actions).map(([name, act]) => (
         <button key={name} type="button" onClick={act}>

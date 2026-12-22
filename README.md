@@ -9,7 +9,7 @@ design reviews, teach-backs) that run in the chat app you already have: Claude o
 No account, no API key; your progress stays in your browser.
 
 Planned home: <https://tradeoffapp.pages.dev>. Status: the app shell is built (a name, a placeholder
-Today screen and the back-up page); the content and features follow. The live site is the
+Today screen, the decisions, the progress screen and the back-up page); the content and features follow. The live site is the
 [device test](docs/proofs/README.md#device-test) at `/device-test/`.
 
 - What it is and how it gets built: [`docs/product.md`](docs/product.md)
@@ -62,6 +62,12 @@ build.
 (`question.ts`), how it is graded (`grade.ts`) and what it says after the answer (`feedback.ts`) are
 pure functions. Made-up cards to answer: <http://localhost:5173/preview/cards.html>, or one of them
 with its id, as in `cards.html#fixture-ask`.
+
+`app/src/decisions/` is the list of decisions and the page of each, `app/src/growth/` the progress
+screen. Both take the course (`CourseContent` in `app/src/course.ts`), the log and the day; `App`
+hands every screen the same course, which is empty until it is loaded from `content/`. What may be
+seen is decided in `standing.ts`. A made-up course of the real size, with learners at four points of
+it: <http://localhost:5173/preview/course.html#/decisions/1>, and `#/decisions` or `#/progress`.
 
 The course is data in `content/`, with its Zod schemas: a second workspace package, which the app
 imports as `@tradeoff/content/schema`. [`content/README.md`](content/README.md) says how to write it.

@@ -2,6 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/pr
 import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
+import { emptyCourse } from '../course.ts';
 import { emptyHistory } from '../schedule/history.ts';
 import { DATABASE, add } from './database.ts';
 import { answer, answers, everyKind, fileOf } from './fixture.ts';
@@ -15,7 +16,7 @@ let store: ProgressStore;
 async function open(hash: string) {
   store = new ProgressStore();
   location.hash = hash;
-  render(<App store={store} />);
+  render(<App store={store} content={emptyCourse} />);
   await store.load();
 }
 

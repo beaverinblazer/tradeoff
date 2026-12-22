@@ -1,0 +1,91 @@
+import { cleanup, render, screen, waitFor } from '@testing-library/preact';
+import { afterEach, describe, expect, it } from 'vitest';
+import { emptyCourse } from '../course.ts';
+import { after, course, testCard, upToFinalTest } from '../decisions/fixture.ts';
+import { ProgressStore } from '../progress/store.ts';
+import type { Learner } from '../schedule/fixture.ts';
+import { Growth, GrowthView } from './Growth.tsx';
+
+afterEach(cleanup);
+
+const show = ({ history, day }: Learner, content = course) =>
+  render(<GrowthView content={content} history={history} today={day} />).container.textContent;
+
+describe('how far the course is', () => {
+  it('says the unit, the episodes done and the decisions open', () => {
+    const text = show(after('teach-1', 'teach-2'));
+    expect(text).toContain('You are in unit 1: Scale and choosing.');
+    expect(text).toContain('Episodes done2 of 138');
+    expect(text).toContain('Decisions open2 of 82');
+  });
+
+  it('before the final test it says that is next, not what the closing unit is called', () => {
+    const text = show(upToFinalTest());
+    expect(text).toContain('The final test is next.');
+    expect(text).not.toContain('What the test asked');
+    expect(text).toContain('Decisions open82 of 82');
+    cleanup();
+    const tested = upToFinalTest().answers(testCard('test-90', 90)).answers(testCard('test-1', 1));
+    expect(show(tested)).toContain('You are in unit 20');
+  });
+
+  it('says when every episode is done', () => {
+    expect(show(after(...course.episodes.map(({ id }) => id)))).toContain(
+      'You have done every episode.',
+    );
+  });
+
+  it('says so plainly when there is no course yet', () => {
+    expect(show(after(), emptyCourse)).toContain('There is no course here yet');
+  });
+});
+
+describe('the days learned', () => {
+  it('a streak says what it forgives', () => {
+    const text = show(after('teach-1').on('2026-12-26').does('teach-2'));
+    expect(text).toContain('2 days so far. Your streak is 2 days of learning.');
+    expect(text).toContain('through a break of up to 3 days');
+  });
+
+  it('a long break is not scolded or counted, and the days learned stay', () => {
+    const text = show(after('teach-1', 'teach-2').on('2027-03-01'));
+    expect(text).toContain('1 day so far.');
+    expect(text).toContain('What you learned waits for you');
+    expect(text).not.toMatch(/streak|miss|lost|broke/i);
+  });
+
+  it('nobody has learned yet on the first day', () => {
+    expect(show(after())).toContain('Your first day starts with Today.');
+  });
+});
+
+describe('whether it works', () => {
+  it('has the three figures, each too early to say at first and without empty bars', () => {
+    const text = show(after());
+    expect(screen.getAllByRole('heading', { level: 3 })).toHaveLength(3);
+    expect(text.match(/Too early to say/g)).toHaveLength(3);
+    expect(text).not.toContain('too few to say');
+  });
+
+  it('a figure without enough answers shows how many there are, and no percentage', () => {
+    const text = show(after('teach-1').meets(1, 'd-1-1').on('2026-12-24').meets(1, 'd-1-2'));
+    expect(text).toContain('Right2 answers, too few to say');
+    expect(text).not.toMatch(/\d%/);
+  });
+
+  it('says nothing about AI sessions, which have no scores yet', () => {
+    expect(show(after('teach-1').endsSession(1))).not.toMatch(/session|score/i);
+  });
+});
+
+it('nothing is counted before the saved log is open', async () => {
+  const store = new ProgressStore();
+  render(<Growth store={store} content={course} />);
+  expect(screen.getByText('Opening your progress…')).toBeTruthy();
+  expect(screen.queryByText('Days learned')).toBeNull();
+  void store.load();
+  await waitFor(() => {
+    expect(screen.getByText('Days learned')).toBeTruthy();
+  });
+  store.close();
+});

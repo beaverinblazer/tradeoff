@@ -1,10 +1,13 @@
 import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import type { CourseContent } from './course';
+import { Decisions } from './decisions/Decisions';
+import { Growth } from './growth/Growth';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
-import { routeFromHash } from './routes';
+import { detailFromHash, routeFromHash } from './routes';
 
 function Today() {
   return (
@@ -15,17 +18,33 @@ function Today() {
   );
 }
 
-const screens: Record<Route, (props: { store: ProgressStore }) => JSX.Element> = {
+interface ScreenProps {
+  store: ProgressStore;
+  content: CourseContent;
+  /** Which one of the screen's things the address names. */
+  detail: string | undefined;
+}
+
+const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   today: Today,
+  decisions: Decisions,
+  progress: Growth,
   backup: Backup,
 };
 
-/** The screen the hash names, followed as it changes. */
-function useRoute(onChange: () => void): Route {
-  const [route, setRoute] = useState(() => routeFromHash(location.hash));
+/** The links beside the name. */
+const LINKS: readonly { route: Route; text: string }[] = [
+  { route: 'decisions', text: 'Decisions' },
+  { route: 'progress', text: 'Progress' },
+  { route: 'backup', text: 'Back up' },
+];
+
+/** The address's hash, followed as it changes. */
+function useHash(onChange: () => void): string {
+  const [hash, setHash] = useState(() => location.hash);
   useEffect(() => {
     const follow = () => {
-      setRoute(routeFromHash(location.hash));
+      setHash(location.hash);
       onChange();
     };
     addEventListener('hashchange', follow);
@@ -33,11 +52,11 @@ function useRoute(onChange: () => void): Route {
       removeEventListener('hashchange', follow);
     };
   }, [onChange]);
-  return route;
+  return hash;
 }
 
 /** The shell: the name, the messages about progress, and the screen the hash names. */
-export function App({ store }: { store: ProgressStore }) {
+export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
   useEffect(() => guardUnsaved(store), [store]);
   const main = useRef<HTMLElement>(null);
   // The keyboard and a screen reader start at the new screen, and it shows from its top.
@@ -45,7 +64,8 @@ export function App({ store }: { store: ProgressStore }) {
     main.current?.focus();
     scrollTo(0, 0);
   });
-  const route = useRoute(startAtTop);
+  const hash = useHash(startAtTop);
+  const route = routeFromHash(hash);
   const Screen = screens[route];
   return (
     <div class="shell">
@@ -54,14 +74,20 @@ export function App({ store }: { store: ProgressStore }) {
           <a class="name" href="#/today">
             Tradeoff
           </a>
-          <a href="#/backup" {...(route === 'backup' ? { 'aria-current': 'page' } : {})}>
-            Back up
-          </a>
+          {LINKS.map((link) => (
+            <a
+              key={link.route}
+              href={`#/${link.route}`}
+              {...(route === link.route ? { 'aria-current': 'page' } : {})}
+            >
+              {link.text}
+            </a>
+          ))}
         </nav>
       </header>
       <main class="screen" ref={main} tabIndex={-1}>
         <Notices store={store} onBackup={route === 'backup'} />
-        <Screen store={store} />
+        <Screen store={store} content={content} detail={detailFromHash(hash)} />
       </main>
     </div>
   );

@@ -23,7 +23,7 @@ body {
 
 .masthead nav {
   display: flex;
-  justify-content: space-between;
+  flex-wrap: wrap;
   max-width: var(--measure);
   margin: 0 auto;
   /* With the links' own padding, the name lines up with the screen below. */
@@ -40,6 +40,7 @@ body {
 }
 
 .masthead .name {
+  margin-right: auto;
   font-weight: 700;
 }
 
