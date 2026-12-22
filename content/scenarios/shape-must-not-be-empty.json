@@ -1,0 +1,59 @@
+{
+  "id": "shape-must-not-be-empty",
+  "card": "ask",
+  "decision": 51,
+  "domain": "community",
+  "text": "In a hiking app, some old tours have no country. The team has filled them all in, and now the column must never be empty again. The table is needed day and night. A colleague has tried the change on a copy with all the rows and is on holiday today. You may ask two questions before you say how it is done.",
+  "questions": [
+    {
+      "id": "how-long",
+      "text": "How long did it take on the copy, and could anybody write to the table meanwhile?",
+      "worth": 3,
+      "why": "A few milliseconds or twenty minutes with a lock: that is the difference between doing it now and looking for another way."
+    },
+    {
+      "id": "empty",
+      "text": "Is any program that runs today still saving tours without a country?",
+      "worth": 3,
+      "why": "If one is, its writes fail from that moment on. Then the program must change first, and the table later."
+    },
+    {
+      "id": "rows",
+      "text": "How many tours are there?",
+      "worth": 1,
+      "why": "It matters only through the time that the change takes, and the copy has shown that already."
+    },
+    {
+      "id": "used",
+      "text": "How many people look for tours by country?",
+      "worth": 0,
+      "why": "That would say if an index is worth it. It says nothing about this change."
+    },
+    {
+      "id": "disk",
+      "text": "How much space is free on the disk?",
+      "worth": 1,
+      "why": "It counts only if the rows have to be written again. For a look at each row it doesn’t."
+    },
+    {
+      "id": "who-filled",
+      "text": "Which program filled in the missing countries?",
+      "worth": 0,
+      "why": "It is done, and it doesn’t matter by which program."
+    }
+  ],
+  "key": {
+    "why": "Two things can go wrong: the table is locked while the database looks at every row, or code that still runs can’t live with the new rule. The two questions ask for just that.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-alter-table",
+        "for": "A rule that no value may be empty makes the database look through the whole table"
+      },
+      {
+        "source": "gitlab-migrations",
+        "for": "Code that is running must be able to live with each change of the table"
+      }
+    ]
+  }
+}

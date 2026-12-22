@@ -1,0 +1,30 @@
+{
+  "id": "shape-cents-and-back",
+  "card": "messy",
+  "decision": 51,
+  "domain": "stays",
+  "text": "A site for holiday homes keeps prices in whole euros, 5 million rows. From 1 June they are kept in cents. A direct change takes 20 seconds, and at four in the morning there are three visitors. The code that works out prices changes too. Twice before, such code was wrong in rare cases, and hosts reported after four or five days. Then the site wants to go back to the old code, without losing the prices that hosts have changed since. The old code reads whole euros only.",
+  "constraints": [
+    "twice before, such code was wrong in rare cases",
+    "hosts reported after four or five days",
+    "without losing the prices that hosts have changed since",
+    "A direct change takes 20 seconds"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Twenty seconds at four in the morning would hurt nobody, but after them the old code can read nothing. If a mistake shows on the fifth day, the way back must still be there, with the new prices in it. That works only if both columns are written for some time: euros for the old code, cents for the new. A rebuilt copy would have the same problem as the direct change.",
+    "cost": "Some weeks in which each price is written twice, and a last step that is easily forgotten.",
+    "whatFlips": "Code that was tried on all old prices and gave the same result for every one. Then the 20 seconds would do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "stripe-online-migrations",
+        "for": "Write both, so that you can compare and still go back"
+      },
+      {
+        "source": "aws-rollback-safety",
+        "for": "Going back works only if the old version can read what was written since"
+      }
+    ]
+  }
+}

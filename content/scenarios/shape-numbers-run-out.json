@@ -1,0 +1,44 @@
+{
+  "id": "shape-numbers-run-out",
+  "card": "fork",
+  "decision": 51,
+  "domain": "payments",
+  "text": "Each payment gets the next whole number. The column can hold numbers up to 2,147 million. They are now at 1,900 million, and five million more come in each day, at every hour. For a larger column the database must write every row again, and on a copy that took six hours. All programs can already read larger numbers. Forty programs of nine teams use the column; the last change that all nine took part in needed four months. The table is 900 GB, and 1,400 GB are free. No other table points to it.",
+  "reasons": [
+    {
+      "id": "days",
+      "text": "The numbers run out in about 50 days, and no way may take longer or stop payments"
+    },
+    {
+      "id": "free",
+      "text": "1,400 GB free is more than the table needs"
+    },
+    {
+      "id": "teams",
+      "text": "Nine teams never manage to agree on anything"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "There are 247 million numbers left, at five million a day: about 50 days. Six hours without payments are out, at any time of the day. Steps would need all nine teams, one release after another, and last time that took four months. A copy in the background needs nothing from them, because their programs can read the result. And there is room for it.",
+    "cost": "Days in which the database works harder, 900 GB more for a while, and a tool that must be tried on a copy first.",
+    "whatFlips": "Other tables that point to this one. Some tools refuse such a table, and then the nine teams would have to hurry.",
+    "reason": "days",
+    "decidedBy": [
+      "five million more come in each day",
+      "needed four months",
+      "on a copy that took six hours"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-alter-table",
+        "for": "Changing a column’s type normally writes the whole table again and locks it meanwhile"
+      },
+      {
+        "source": "gh-ost-limits",
+        "for": "What a tool that rebuilds a copy asks of the table"
+      }
+    ]
+  }
+}

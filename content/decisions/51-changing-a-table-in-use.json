@@ -1,0 +1,158 @@
+{
+  "number": 51,
+  "unit": 8,
+  "area": "running-it",
+  "question": "How do we change the shape of a table that is in use?",
+  "options": [
+    {
+      "id": "A",
+      "name": "One direct change",
+      "winsWhen": "The database is done in a moment, or nobody needs the table for as long as it takes.",
+      "costs": "While it runs, everybody who needs the table waits.",
+      "givenAwayBy": [
+        "direct change",
+        "one direct change",
+        "in one go",
+        "single ALTER",
+        "plain ALTER TABLE"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "In steps that old and new code can both live with",
+      "winsWhen": "Old and new code run at the same time and need different shapes.",
+      "costs": "Several releases over days or weeks. Both shapes are kept and written, and somebody must clean up at the end.",
+      "givenAwayBy": [
+        "in steps",
+        "expand and contract",
+        "expand-contract",
+        "parallel change",
+        "write to both",
+        "both columns",
+        "dual writes",
+        "backfill"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Rebuild a copy and swap",
+      "winsWhen": "The change writes every row again, the table is large, and both versions of the code can live with the result.",
+      "costs": "Twice the space for a while, more load, and a tool with limits of its own.",
+      "givenAwayBy": [
+        "rebuild a copy",
+        "copy and swap",
+        "swap the tables",
+        "gh-ost",
+        "pt-online-schema-change",
+        "pg_repack",
+        "online schema change"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Who waits, and for how long",
+      "values": {
+        "A": "Everybody who needs the table, until it is done",
+        "B": "Almost nobody, a moment at each step",
+        "C": "Almost nobody, a moment at the swap"
+      }
+    },
+    {
+      "name": "Old and new code side by side",
+      "values": {
+        "A": "Only if both can live with the new shape",
+        "B": "Yes, that is what it is for",
+        "C": "Only if both can live with the new shape"
+      }
+    },
+    {
+      "name": "Space",
+      "values": {
+        "A": "None, or a second copy if all rows are written again",
+        "B": "A little more, for the new column or table",
+        "C": "A second copy"
+      }
+    },
+    {
+      "name": "From start to finish",
+      "values": {
+        "A": "A moment, or hours",
+        "B": "Days or weeks",
+        "C": "Hours or days, mostly without you"
+      }
+    },
+    {
+      "name": "Way back",
+      "values": {
+        "A": "Another change of the same kind",
+        "B": "At each step, as long as the old shape is still written",
+        "C": "Before the swap, just stop"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What the database really does: note down the new shape, look at every row, or write every row again.",
+    "Who needs the table meanwhile, and at what hour nobody does.",
+    "If the code that is running now can live with the new shape.",
+    "How much space is free."
+  ],
+  "whatFlips": [
+    "If every row must be written again and the table is never quiet, a direct change that was harmless on a small table stops the business.",
+    "If the old code can’t live with the new shape, even a change of a millisecond needs steps.",
+    "If other tables point to this one, some tools that rebuild a copy won’t work with it."
+  ],
+  "confusedWith": [
+    {
+      "decision": 4,
+      "why": "That is about programs of other people, who change when they like. Here all the code is ours, and we can say when each part changes."
+    },
+    {
+      "decision": 36,
+      "why": "Code can be back within minutes. A table that has changed often can’t, so it changes on its own day, before or after the code."
+    }
+  ],
+  "keepInMind": [
+    "Even a change of a millisecond has to wait for whoever is reading the table, and everybody after it waits too. Give it a short limit, and try again.",
+    "Try it on a copy with all the rows. That tells how long the work takes, but not how long it waits.",
+    "The last step, removing the old shape, is the one that is forgotten."
+  ],
+  "lens": {
+    "questions": [
+      "Does the database write every row again for this, or not?",
+      "What is the longest query on this table, and when does it run?",
+      "Which programs read or write this column, and on which days do they change?",
+      "How long will we be able to go back, and what do we lose then?"
+    ],
+    "warningSigns": [
+      "“On my machine it took 20 milliseconds.”",
+      "A change of the table and of the code in the same release.",
+      "No limit on how long the change may wait.",
+      "Two columns with nearly the same name, and nobody knows which one is right."
+    ],
+    "strongAnswer": "“The database only notes down the new column, so it needs a moment. But it has to wait for running queries, so it gives up after two seconds and tries again. The code that fills the column follows on Thursday. If we go back, the column stays empty and harms nobody.”"
+  },
+  "sources": [
+    {
+      "source": "postgres-alter-table",
+      "for": "Which changes write the whole table again, which only look at it, and what is locked meanwhile"
+    },
+    {
+      "source": "gocardless-2015",
+      "for": "A change that needs a moment can stop everything while it waits for a lock"
+    },
+    {
+      "source": "gitlab-migrations",
+      "for": "Removing or renaming a column in several releases, so that old and new code both work"
+    },
+    {
+      "source": "gh-ost-limits",
+      "for": "What a tool that rebuilds a copy can’t work with"
+    },
+    {
+      "source": "stripe-online-migrations",
+      "for": "Write both, move the reading, move the writing, then remove the old"
+    }
+  ],
+  "ddia": [3, 5]
+}

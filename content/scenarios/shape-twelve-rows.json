@@ -1,0 +1,48 @@
+{
+  "id": "shape-twelve-rows",
+  "card": "compare",
+  "decision": 51,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "A table with 12 rows says which card types a firm takes. Each payment reads it, 3,000 times a second. At noon a small change to it starts, one that takes 2 milliseconds. A colleague’s report has been reading the table since 11:58. For the next minutes not one payment goes through."
+    },
+    {
+      "domain": "community",
+      "text": "A photo club’s site keeps two billion rows about who looked at which picture. Once a month, on a Sunday, a program works out a chart from them, and nothing else reads them. New rows wait in a line of their own. One Wednesday the whole table is written again and is locked for nine hours. Nobody notices."
+    }
+  ],
+  "choices": [
+    {
+      "id": "who",
+      "text": "The harm depends on who has to wait, and not on how large the table is"
+    },
+    {
+      "id": "queue",
+      "text": "A change must wait for a query that began before it"
+    },
+    {
+      "id": "rows",
+      "text": "The database has to write every row again"
+    },
+    {
+      "id": "quiet",
+      "text": "At a quiet hour, a locked table does no harm"
+    }
+  ],
+  "key": {
+    "answer": "who",
+    "why": "Twelve rows stopped a business, and two billion stopped nobody. What counts is who needs the table while it is locked, and also while the change waits for its turn. The queue behind a report explains only the payments, and writing every row again only the photos.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "gocardless-2015",
+        "for": "A change to small, empty tables stopped the service, because everybody had to wait behind it"
+      },
+      {
+        "source": "postgres-alter-table",
+        "for": "Most changes lock the table against everybody else"
+      }
+    ]
+  }
+}

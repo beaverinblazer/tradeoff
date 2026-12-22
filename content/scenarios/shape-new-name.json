@@ -1,0 +1,39 @@
+{
+  "id": "shape-new-name",
+  "card": "fork",
+  "decision": 51,
+  "domain": "documents",
+  "text": "A firm keeps documents for teams. In the table of documents, a column called “owner” gets the name “created_by”, because that is what it holds. On a copy with all 200 million rows, the database needed 6 milliseconds for it. Four of the firm’s own programs read the column. They belong to three teams, and each goes live on a day of its own; the slowest does so every second Tuesday. At night hardly any documents are opened.",
+  "reasons": [
+    {
+      "id": "four",
+      "text": "The four programs can’t all change at the moment when the column does"
+    },
+    {
+      "id": "ms",
+      "text": "The database needs only 6 milliseconds for it"
+    },
+    {
+      "id": "night",
+      "text": "Hardly anyone would notice a change at night"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "At the moment the column gets its new name, every program that asks for “owner” fails, and the slowest goes on asking for up to two weeks. That the database is quick, and that nights are quiet, doesn’t help them. So the new column comes beside the old one, both are written, and each program moves on its own day. When the last has moved, “owner” goes.",
+    "cost": "Two weeks or more with two columns for one thing. And somebody has to remember to remove the old one.",
+    "whatFlips": "One single program that reads the column, and that can be stopped for a minute at night.",
+    "reason": "four",
+    "decidedBy": [
+      "each goes live on a day of its own",
+      "Four of the firm’s own programs read the column"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gitlab-migrations",
+        "for": "Renaming a column takes several releases, because code that runs still uses the old name"
+      }
+    ]
+  }
+}

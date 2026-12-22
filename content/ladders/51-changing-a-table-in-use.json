@@ -1,0 +1,52 @@
+{
+  "decision": 51,
+  "setting": "The orders database, in use day and night. Each step is another change.",
+  "steps": [
+    {
+      "change": "A new column for the courier’s note, which may stay empty. There are half a billion orders, but the database adds such a column without touching a single row.",
+      "best": "A",
+      "why": "The work takes milliseconds, however large the table is. What takes time is the waiting: the change needs the table for itself for a moment, and until it has it, all others queue behind it. So it gives up after two seconds and tries again a little later.",
+      "youPay": "A few failed tries, and a limit that must not be forgotten."
+    },
+    {
+      "change": "The customer’s address moves out of the orders into a table of its own. For some days old and new code both run.",
+      "best": "B",
+      "why": "The old code looks for the address in one place, the new code in the other. So first both places are written, then the old rows are copied over, then the reading moves, and at last the old place goes. At every step both versions work.",
+      "youPay": "Weeks in which everything is written twice."
+    },
+    {
+      "change": "The column for the amount must hold larger numbers. The database would write half a billion rows again and lock the table for hours. Both versions of the code can live with it, and the disk is less than half full.",
+      "best": "C",
+      "why": "A lock of hours at any time of the day stops ordering. Steps would work, but the code has nothing to learn here, only the table has. So a tool fills a copy in the background, keeps it up to date and swaps the two in a moment.",
+      "youPay": "Twice the space for a while, and a tool with limits of its own."
+    },
+    {
+      "change": "The same change on another table: the 5,000 zones we deliver to.",
+      "best": "A",
+      "why": "Writing 5,000 rows again takes less than a second. A tool or a plan in five steps would cost more care than the change itself. The short limit on waiting stays, because it has nothing to do with the size.",
+      "youPay": "A lock for a moment."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-alter-table",
+      "for": "Which changes write all rows again, and under which lock"
+    },
+    {
+      "source": "gocardless-2015",
+      "for": "Why the change must not wait for long"
+    },
+    {
+      "source": "stripe-online-migrations",
+      "for": "The four steps of moving data while it is in use"
+    },
+    {
+      "source": "gitlab-migrations",
+      "for": "Changes in several releases"
+    },
+    {
+      "source": "gh-ost-limits",
+      "for": "What such a tool needs and can’t do"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "shape-no-room",
+  "card": "fork",
+  "decision": 51,
+  "domain": "video",
+  "text": "A video site counts every view, 700 million rows with the seconds watched as text. They are to become numbers. For that the database writes every row again, into a new place, before it gives the old one back. The table takes 5.5 TB of an 8 TB disk, and it is the largest disk that the provider has. Views come in day and night. The table can’t be read for five hours on Tuesdays anyway, when it is saved. One program writes it and one reads it, and one team has both.",
+  "reasons": [
+    {
+      "id": "room",
+      "text": "There is no room for all the rows a second time"
+    },
+    {
+      "id": "tuesday",
+      "text": "On Tuesdays the table can’t be read for five hours"
+    },
+    {
+      "id": "one-team",
+      "text": "One team has both programs and can change them on any day"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "2.5 TB are free, and a second copy of the rows takes 5.5. That rules out the direct change as well as the rebuilt copy, even with a quiet Tuesday. A new column of numbers beside the old one takes a few gigabytes. New views fill both, old rows are filled in small portions, then the reading program moves.",
+    "cost": "Two programs to change more than once, weeks of filling, and an old column to remove at the end.",
+    "whatFlips": "A disk twice as large. Then a copy could be rebuilt with little work for anybody.",
+    "reason": "room",
+    "decidedBy": ["before it gives the old one back", "The table takes 5.5 TB of an 8 TB disk"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-alter-table",
+        "for": "Writing the table again can need up to twice the disk space"
+      },
+      {
+        "source": "gitlab-migrations",
+        "for": "Large tables are filled in portions in the background"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "shape-pallet-weights",
+  "card": "fork",
+  "decision": 51,
+  "domain": "logistics",
+  "text": "A cold store writes down the weight of each pallet that passes a gate. The table has 90 million rows. Weights now need two decimals, and for that the database has to write every row again. On a copy with all the rows this took 35 minutes. Another team has a tool that does such things while a table is in use, and it has worked well there. Lorries come from five in the morning until ten at night. The old program and the new one can read both kinds of number.",
+  "reasons": [
+    {
+      "id": "night",
+      "text": "Nobody needs the table for seven hours a night, and the change takes 35 minutes"
+    },
+    {
+      "id": "both",
+      "text": "Both programs can read both kinds of number"
+    },
+    {
+      "id": "rows",
+      "text": "90 million rows are not many for a database"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "A locked table hurts only those who need it, and at eleven at night nobody does. Thirty-five minutes fit ten times into the seven hours. The tool would do it too, but it fills a second table, wants to be set up and watched, and saves the store from a wait that nobody has.",
+    "cost": "Somebody is there at eleven at night. And if it goes wrong at the end, the same 35 minutes come again.",
+    "whatFlips": "Lorries at every hour. Then half an hour without weights would be a queue at the gate.",
+    "reason": "night",
+    "decidedBy": [
+      "Lorries come from five in the morning until ten at night",
+      "this took 35 minutes"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-alter-table",
+        "for": "Changing a column’s type normally writes the whole table again and locks it meanwhile"
+      }
+    ]
+  }
+}

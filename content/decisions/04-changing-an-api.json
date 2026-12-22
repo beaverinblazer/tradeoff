@@ -115,6 +115,10 @@
     {
       "decision": 36,
       "why": "A release that goes out slowly still breaks a caller who relied on the old form. It only takes longer until everybody is hit."
+    },
+    {
+      "decision": 51,
+      "why": "There all the callers are ours, so we can say when each of them changes. Here they are other people’s."
     }
   ],
   "keepInMind": [

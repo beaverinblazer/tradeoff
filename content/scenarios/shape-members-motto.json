@@ -1,0 +1,20 @@
+{
+  "id": "shape-members-motto",
+  "card": "shift",
+  "decision": 51,
+  "domain": "community",
+  "text": "A club app gives each member a motto. That is a new column, and it may stay empty. The table has two million members. On a copy the database needed 4 milliseconds, because it only notes down that there is a new column. It has a limit of two seconds for waiting, and tries again if it doesn’t get its turn.",
+  "option": "A",
+  "newFact": "The app buys two others. The table of members now has 200 million rows, a hundred times as many.",
+  "key": {
+    "answer": "same",
+    "why": "The number of rows plays no part: the database doesn’t touch any of them. What could take long is the wait for running queries, and the limit is there for that. With a change that writes every row again, the new fact would have turned everything round.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-alter-table",
+        "for": "A new column that may stay empty is added without writing the table again"
+      }
+    ]
+  }
+}

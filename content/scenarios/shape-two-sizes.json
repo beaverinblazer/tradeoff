@@ -1,0 +1,41 @@
+{
+  "id": "shape-two-sizes",
+  "card": "price",
+  "decision": 51,
+  "domain": "documents",
+  "text": "In March a firm for team documents began to keep the size of a file in bytes, and no longer in kilobytes. Nothing ever stood still. In November a new colleague writes a report about large files. The table has a column “size” and a column “size_bytes”, and the program fills both. For 2,000 files the two don’t agree. Nobody in the room can say which one the customers’ bills use.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "cleaning",
+      "text": "A time with two shapes, which ends only if somebody ends it"
+    },
+    {
+      "id": "waiting",
+      "text": "A moment in which everybody waited for the table"
+    },
+    {
+      "id": "disk",
+      "text": "A disk with room for the whole table twice"
+    },
+    {
+      "id": "no-way",
+      "text": "A way back, which was closed from the first day"
+    }
+  ],
+  "key": {
+    "answer": "cleaning",
+    "why": "Keeping both shapes was the point: that is why nothing stood still. But the last step has no user who asks for it, and so it is left lying. Then somebody writes only one of the two, and they drift apart. A date and a name for the last step belong in the plan. The way back was open all the time.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "stripe-online-migrations",
+        "for": "The last step is to remove the old data and the code that writes it"
+      },
+      {
+        "source": "gitlab-migrations",
+        "for": "Removing the old column takes releases of its own"
+      }
+    ]
+  }
+}

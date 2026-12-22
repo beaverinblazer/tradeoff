@@ -122,6 +122,10 @@
     {
       "decision": 4,
       "why": "That asks if other people’s programs survive the change. A careful release breaks them too, only more slowly."
+    },
+    {
+      "decision": 51,
+      "why": "The table changes on a day of its own, before or after the code. Code can be back in minutes, changed rows often can’t."
     }
   ],
   "keepInMind": [
