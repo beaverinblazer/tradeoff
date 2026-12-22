@@ -7,7 +7,7 @@ import { type Expected, FORMAT, checkDigit, digitsOf, startOf, sumOf } from './c
  * The version of the words in this file. Raise it with any change to them: it is saved with each
  * score, so that scores from different prompts are not compared as if they were from one.
  */
-export const FRAME = 2;
+export const FRAME = 3;
 
 /** The version that is saved: the content's own, and that of the app's part. */
 export const promptVersion = (content: number) => `${content}.${FRAME}`;
@@ -21,7 +21,7 @@ const FLOW: Record<SessionKind, string> = {
   'teach-back':
     'Ask me to explain, and let me talk for about two minutes without a word. Then ask up to three questions, about what was unclear, missing or wrong.',
   'challenge-drill':
-    'Pitch the case in three or four sentences, then write only: “You have 90 seconds. Your best question?” Answer the first question I ask as the owner of the design would, let me ask one more, then grade.',
+    'Pitch the designs one at a time, in their order, each as its owner. Tell a pitch in three or four sentences, without what is marked “if I ask”, then say only: “You have 90 seconds. Your best question?” Answer my question truthfully, with the facts alone, as an owner who still believes in the design, and say only: “One more?” Answer that one too and go straight on to the next pitch, also when I have no question. Until the grading never say or show how good a question was, or what I didn’t ask. After the third pitch grade at once.',
   'field-mission':
     'Ask which question I asked at work and what I was told. Work in general terms: if I name a company, a person or a customer, or paste a document, ask me to leave it out. Then help me read the answer: what it settled, what it left open, what to ask next.',
   'mock-review':
@@ -38,6 +38,30 @@ interface GuideLine {
 /** One line of the guide, with what each score looks like. */
 const guideLine = ({ dimension, scores }: GuideLine) =>
   `${dimension}. ${scores.map((text, score) => `${score}: ${text}`).join('; ')}`;
+
+/** What the session is about: one case, or a drill's pitches. */
+const matter = ({ case: only, pitches }: Session) =>
+  pitches.length === 0
+    ? ['# The case', only ?? '']
+    : pitches.flatMap((pitch, i) => [`# Pitch ${i + 1}`, pitch]);
+
+/** What the chat keeps to itself. In a drill the numbers are those of the pitches. */
+const secrets = ({ hiddenFlaws, pitches }: Session) =>
+  hiddenFlaws.length === 0
+    ? []
+    : [
+        pitches.length === 0 ? '# What is wrong with it' : '# What is wrong with each pitch',
+        'Keep this to yourself until the grading: don’t name it, hint at it or say how much there is. I have found one when I say how it fails or what that leads to.',
+        ...numbered(hiddenFlaws),
+      ];
+
+/** One grade for a whole drill, so that three pitches still give one score a line. */
+const overAll = ({ pitches }: Session) =>
+  pitches.length === 0
+    ? []
+    : [
+        `Give one score a line for all ${pitches.length} pitches together: judge each pitch by itself, a 0 where I asked nothing, and take the average, rounded to a whole number.`,
+      ];
 
 /** How to grade, as a step of its own. */
 export const gradingSteps = (when: string, guide: readonly string[]): string[] => [
@@ -80,19 +104,13 @@ export function sessionPrompt(
     HOLD_GROUND,
     '# How it goes',
     FLOW[session.kind],
-    '# The case',
-    session.case,
-    ...(hiddenFlaws.length === 0
-      ? []
-      : [
-          '# What is wrong with it',
-          'Keep this to yourself until the grading: don’t name it, hint at it or say how much there is. I have found one when I say how it fails or what that leads to.',
-          ...numbered(hiddenFlaws),
-        ]),
+    ...matter(session),
+    ...secrets(session),
     ...gradingSteps(
       'when I write “grade me”, or when the session has run its course',
       guide.map(guideLine),
     ),
+    ...overAll(session),
     ...(hiddenFlaws.length === 0 ? [] : ['Then say what I found and what I missed.']),
     ...(own.length === 0
       ? ['No decision counts as weak in this session: after W write 0.']

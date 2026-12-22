@@ -266,7 +266,7 @@ function Result({
       </section>
       {session.hiddenFlaws.length > 0 && (
         <section>
-          <h2>What was wrong with the design</h2>
+          <h2>What was wrong with the {session.pitches.length > 0 ? 'designs' : 'design'}</h2>
           <ul>
             {session.hiddenFlaws.map((flaw) => (
               <li key={flaw}>{flaw}</li>

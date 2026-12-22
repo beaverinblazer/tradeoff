@@ -3,6 +3,9 @@
 import { z } from 'zod';
 import { CodeNumber, Slug, Text, UnitNumber } from './common.ts';
 
+/** How many designs a challenge drill pitches, one after the other. */
+export const PITCHES = 3;
+
 /** One line of the scoring guide, with what each score from 0 to 4 looks like. */
 const GuideLine = z.strictObject({
   dimension: Text,
@@ -44,11 +47,13 @@ export const Session = z
     /** Who the AI is: written to the AI, not to the learner. */
     persona: Text,
     /**
-     * The design, pitch or task. The learner reads it before the start of a session they prepare for:
-     * your own design, a teach-back or a field mission.
+     * The design or task; a drill has its pitches instead. The learner reads it before the start of a
+     * session they prepare for: your own design, a teach-back or a field mission.
      */
-    case: Text,
-    /** Flaws the AI keeps to itself until the learner finds them. */
+    case: Text.optional(),
+    /** Drills only: the designs, in the order they are pitched. */
+    pitches: z.array(Text).default([]),
+    /** Flaws the AI keeps to itself until the grading. In a drill one for each pitch, in their order. */
     hiddenFlaws: z.array(Text).default([]),
     /** The result code carries one score per line, in this order. */
     guide: z.array(GuideLine).min(1).max(5),
@@ -58,6 +63,17 @@ export const Session = z
       ctx.addIssue({ code: 'custom', path: [path], message });
     };
     const { kind } = session;
+    const isDrill = kind === 'challenge-drill';
+    if (isDrill !== (session.case === undefined)) {
+      problem('case', 'every session but a drill, which has pitches, has a case');
+    }
+    const pitches = isDrill ? PITCHES : 0;
+    if (session.pitches.length !== pitches) {
+      problem('pitches', `a ${kind} has ${pitches} pitches, not ${session.pitches.length}`);
+    }
+    if (isDrill && session.hiddenFlaws.length !== PITCHES) {
+      problem('hiddenFlaws', 'a drill has one hidden flaw for each pitch');
+    }
     if (kind === 'boss-fight' && session.unit === undefined) {
       problem('unit', 'a boss fight closes a unit');
     }

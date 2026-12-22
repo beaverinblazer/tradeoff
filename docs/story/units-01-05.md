@@ -84,7 +84,7 @@ Restaurants now take their orders on that page, and the new plan promises 99.99%
 
 ### AI sessions of unit 1
 
-- After 1.4, **challenge drill**: someone pitches gift cards, from the first day in every currency of Europe. You have 90 seconds for your best question. Decision 1.
+- After 1.4, **challenge drill**, three pitches on decision 1: gift cards, from the first day in every currency of Europe; a booking calendar for houseboats, too small before it is finished; and dentists’ appointments, with room for ten times today and a signed contract for more.
 - After 1.8, **boss fight**: *The plan for Tartu*. Hidden flaws: it is built for a load that nobody has measured (1), it replaces the rented route planner with our own, with nobody to look after it (2), and it promises more than the partner it depends on (34).
 
 ## Unit 2: APIs

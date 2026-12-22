@@ -337,6 +337,18 @@ const course = () => ({
     case: 'FIXTURE: a made-up problem.',
     guide: [...guide, { ...guide[0], dimension: 'Scope' }],
   },
+  'sessions/fixture-drill.json': {
+    id: 'fixture-drill',
+    number: 4,
+    kind: 'challenge-drill',
+    title: 'FIXTURE: a challenge drill',
+    version: 1,
+    after: 'fixture-outage',
+    persona: 'You are three people, one after the other.',
+    pitches: ['FIXTURE: a pitch.', 'FIXTURE: another.', 'FIXTURE: a third.'],
+    hiddenFlaws: ['One made-up flaw', 'Another', 'A third'],
+    guide,
+  },
 });
 
 /** An episode's key: a scenario's without the sources. */

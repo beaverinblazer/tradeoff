@@ -231,13 +231,18 @@ goes, the grading step and the format of the result code (`app/src/sessions/prom
   episode, and the mock reviews come in the order of their checkpoints.
 - **`decisions`** are those it can find weak. The learner must have done their whole ladders by then, so the
   mock review of week 0 names none.
-- **Length.** The whole prompt fits 6,000 characters. The app's part takes about 2,000 of them, which
-  leaves about 4,000 for the persona, the case, the flaws and the guide.
+- **Length.** The whole prompt fits 6,000 characters. The app's part takes about 2,000 of them (a drill's
+  about 2,300), and the rest is for the persona, the case or pitches, the flaws and the guide.
 - **`case`** is on the learner's screen before the start in a `your-design`, a `teach-back` and a
   `field-mission`, so write it to the learner, with nothing that gives the grading away. In the other kinds
   only the chat reads it, and it tells the case itself.
+- **A drill has `pitches` and no `case`:** three designs, each from another business, in the order they are
+  told. Each is three or four sentences, then “If I ask:” with the facts a good question brings out, about
+  600 characters in all. Let the best question differ: in one the size is too large, in the next too
+  small. A fact that settles the matter at once says when it may be told (“only if I ask what is signed”).
 - **`hiddenFlaws`** are shown to the learner once the result is in: write each as a sentence that also
-  teaches. What gives a flaw away belongs here, never in `title` or a `dimension`.
+  teaches. What gives a flaw away belongs here, never in `title` or a `dimension`. A drill has one
+  for each pitch, in the same order, and each begins with what it is about (“The houseboats: …”).
 - **`guide`** has four lines in a boss fight and five in a mock review. The learner reads its words next to
   the scores, so they describe what was said, not the person.
 - **`version`** goes up with any change to the file. It is saved with each score, and scores from an older

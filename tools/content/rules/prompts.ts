@@ -16,7 +16,7 @@ export const prompts: Rule = ({ items }) => {
       : [
           problem(
             file,
-            'case',
+            value.pitches.length > 0 ? 'pitches' : 'case',
             `the whole prompt has ${length} characters; at most ${MAX_PROMPT} fit`,
           ),
         ];

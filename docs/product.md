@@ -81,7 +81,7 @@ Today is one button and takes 15–20 minutes. The time is budgeted in seconds p
 | Next episode | About 6 min | A story paragraph, the diagram, one exercise, and the next steps of a decision ladder |
 | New decisions | About 3 min | The first fresh scenarios of the decision the episode introduced |
 
-**After every three or four episodes** an AI session of about 15 minutes takes the place of that day's episode: about once a week for somebody who learns on four or five days a week. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. Mock reviews at the checkpoints are extra, at about 30 minutes each.
+**After every three or four episodes** an AI session takes the place of that day's episode: about once a week for somebody who learns on four or five days a week. It rotates between a boss fight at the end of each unit, a review of your own design, a teach-back, a challenge drill and a field-mission debrief. A boss fight and your own design take about 15 minutes, a teach-back, a drill and a field mission about 10. Mock reviews at the checkpoints are extra, at about 30 minutes each.
 
 **Missed days** don't pile up: reviews are capped, and Today picks up where you are.
 
@@ -225,7 +225,7 @@ Every session runs in the learner's own chat app: Claude or ChatGPT, on laptop o
 | Boss fight | End of each unit | The AI, as a confident senior engineer, presents a design with hidden flaws; you question it until you find them |
 | Your design | Every second unit | You sketch on paper and upload a photo; the AI reviews it as a principal engineer would |
 | Teach-back | In rotation | You explain a decision by voice in about 2 minutes; gaps and unclear parts are marked |
-| Challenge drill | In rotation | A design is pitched in a few sentences; you have 90 seconds to ask your first and best question, by voice |
+| Challenge drill | In rotation | Three designs on decisions already taught are pitched one after the other, in a few sentences each. For each you have 90 seconds for your best question, by voice, and may ask one more. How good the questions were is said only at the end, in one grade over all three |
 | Field mission | In rotation | You log a question you asked at work and the answer you got; the AI helps you read it |
 | Ask why | Any answered card | You ask about the card in front of you; its context goes along, and nothing comes back |
 | Mock review | Week 0, before the first episode, then at the three checkpoints | A full review on a held-out practice problem, about 30 minutes |

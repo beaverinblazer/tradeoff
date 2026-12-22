@@ -2,7 +2,7 @@
 // fixture and expects that problem and no other.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { Diagram, partsAt, stepsOf } from '../../content/schema/index.ts';
+import { Diagram, SessionKind, partsAt, stepsOf } from '../../content/schema/index.ts';
 import {
   type Changes,
   type FixturePath,
@@ -468,6 +468,42 @@ test('every session has a scoring guide', () => {
   );
 });
 const dimension = { dimension: 'Fixture', scores: ['none', 'little', 'some', 'good', 'strong'] };
+const three = ['One', 'Two', 'Three'];
+const drill = {
+  kind: 'challenge-drill',
+  unit: undefined,
+  case: undefined,
+  pitches: three,
+  hiddenFlaws: three,
+};
+accepted('a drill has three pitches, each with its flaw, and no case', BOSS, drill);
+for (const pitches of [undefined, three.slice(1), [...three, 'Four']]) {
+  const count = pitches?.length ?? 0;
+  refused(
+    `a drill does not have ${count} pitches`,
+    BOSS,
+    { ...drill, pitches },
+    'pitches',
+    `a challenge-drill has 3 pitches, not ${count}`,
+  );
+}
+for (const kind of SessionKind.options.filter((one) => one !== 'challenge-drill')) {
+  test(`a ${kind} has no pitches`, () => {
+    const found = problemsAfter(BOSS, { kind, pitches: three });
+    const reason = `a ${kind} has 0 pitches, not 3`;
+    assert.ok(found.some((one) => one.at === 'pitches' && one.reason === reason));
+  });
+}
+refused(
+  'a drill has one flaw for each pitch',
+  BOSS,
+  { ...drill, hiddenFlaws: ['One'] },
+  'hiddenFlaws',
+  'a drill has one hidden flaw for each pitch',
+);
+const CASE = 'every session but a drill, which has pitches, has a case';
+refused('a drill has no case', BOSS, { ...drill, case: 'Made up' }, 'case', CASE);
+refused('every other session has a case', BOSS, { case: undefined }, 'case', CASE);
 refused(
   'a boss fight is scored on four dimensions',
   BOSS,
@@ -596,7 +632,6 @@ const option = (i: number) => ({
 });
 const question = (i: number) => ({ id: `q-${i}`, text: 'Made up?', worth: 2, why: 'Made up' });
 const line = { dimension: 'Made up', scores: ['none', 'little', 'some', 'good', 'strong'] };
-const drill = { kind: 'challenge-drill', hiddenFlaws: [], unit: undefined };
 
 for (const [what, path, place, value, others] of [
   ['a decision has at least 2 options', DECISION, 'options', many(1, option)],

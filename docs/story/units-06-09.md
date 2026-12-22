@@ -166,7 +166,7 @@ The payment provider took thirty seconds for each answer. After five minutes no 
 
 ### AI sessions of unit 7
 
-- After 7.4, **challenge drill**: “If the menu service is down, the app reads the menus straight from the main database.” You have 90 seconds. Decision 25.
+- After 7.4, **challenge drill**, the first of three pitches: “If the menu service is down, the app reads the menus straight from the main database.” Decision 25.
 - After 7.8, **boss fight**: *Ready for the big Friday*. Hidden flaws: four layers that each try again (24), a limit that counts calls while one report costs as much as 500 of them (26), and a queue for people who leave after four seconds (27).
 
 ## Unit 8: Running and changing it

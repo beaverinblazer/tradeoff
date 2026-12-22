@@ -475,6 +475,7 @@ for (const [path, places] of [
   ['episodes/fixture-story.json', ['story', 'exercise.choices[0].text', 'exercise.key.why']],
   ['episodes/fixture-outage.json', ['exercise.symptoms']],
   ['sessions/fixture-boss.json', ['case', 'hiddenFlaws[0]']],
+  ['sessions/fixture-drill.json', ['pitches[0]', 'hiddenFlaws[0]']],
 ] as const) {
   test(`people in a scene may have a job title: ${path}`, () => {
     for (const place of places) {
@@ -617,6 +618,19 @@ refused(
   'case',
   'the whole prompt has 6001 characters; at most 6000 fit',
 );
+test('a drill’s prompt that is too long says so at its pitches', () => {
+  const drill = {
+    kind: 'challenge-drill',
+    unit: undefined,
+    case: undefined,
+    pitches: ['x'.repeat(6000), 'Two', 'Three'],
+    hiddenFlaws: ['One', 'Two', 'Three'],
+  };
+  assert.deepEqual(
+    problemsAfter(BOSS, drill).map(({ at }) => at),
+    ['pitches'],
+  );
+});
 test('the questions of the decisions count as part of the prompt', () => {
   const long = itemWith('decisions/13-fixture.json', { question: 'x'.repeat(6000) });
   const found = contentProblems(filesWith({ 'decisions/13-fixture.json': long }), TODAY);

@@ -57,6 +57,17 @@ export const FLAWS = [
   'FIXTURE: a repeated call sends a second courier',
 ];
 
+export const PITCHES = [
+  'FIXTURE: gift cards in every currency, by summer.',
+  'FIXTURE: a calendar that is written again.',
+  'FIXTURE: reminders by text message.',
+];
+export const PITCH_FLAWS = [
+  'FIXTURE: nobody has asked for the cards',
+  'FIXTURE: the calendar is full by May',
+  'FIXTURE: the reminders cost more than they save',
+];
+
 export const course: SessionCourse = {
   ...library,
   course: {
@@ -98,6 +109,12 @@ export const course: SessionCourse = {
       after: 'fixture-end',
       case: 'FIXTURE: explain in two minutes when nobody has to wait for an answer.',
     }),
-    session(6, 'challenge-drill', 'gift cards', { after: 'fixture-after', decisions: [] }),
+    session(6, 'challenge-drill', 'gift cards', {
+      after: 'fixture-after',
+      decisions: [],
+      case: undefined,
+      pitches: PITCHES,
+      hiddenFlaws: PITCH_FLAWS,
+    }),
   ],
 };

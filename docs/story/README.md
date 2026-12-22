@@ -111,6 +111,9 @@ drill**, a **teach-back** and a **field mission**, and the closing unit has a te
 only about decisions whose ladder is done by then. Every unit ends with a **boss fight**. So no two sessions in a
 row are of the same kind.
 
+A challenge drill pitches three designs. The units' files name the first; the other two are found when it is
+written, on decisions whose ladder is done by then, and each hides something else.
+
 That makes 40 sessions and 138 episodes. A session takes the place of that day's episode, so this is
 once a week for somebody who learns on four or five days a week.
 

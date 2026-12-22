@@ -2,24 +2,29 @@
   "id": "gift-cards-everywhere",
   "number": 2,
   "kind": "challenge-drill",
-  "title": "Gift cards for all of Europe",
+  "title": "Gift cards for all of Europe, and two more",
   "unit": 1,
   "after": "sixteen-times-the-first-month",
   "decisions": [1],
-  "persona": "You are a colleague in a food delivery company, full of energy and proud of a new idea. You like short answers. You are honest: if you don’t know something, you say so.",
-  "case": "We want to sell gift cards: you pay €30, and a friend can order dinner with it. We build it for every currency of Europe from the first day, with its own service and its own database, in four countries at once. “Then we never have to touch it again.” It takes five people seven months.\nIf I ask:\n- Today we deliver in one country, with one currency. A second country is “planned”, without a date.\n- Nobody has counted who wants a gift card. Eleven customers have written to ask for one.\n- A simple card for one currency would take two people three weeks. Adding currencies later: “perhaps a month, I haven’t looked.”\n- The number that made you choose this size: a study that says gift cards in Europe are a market of billions.",
+  "persona": "You are three people, one after the other, each from another company and proud of a new design. All three are full of energy and like short answers. They are honest: what they don’t know, they say.",
+  "pitches": [
+    "We are going to sell gift cards for our food deliveries: you pay €30, and a friend can order dinner with it. We build it for every currency of Europe from the first day, with its own service and its own database, in four countries at once. “Then we never have to touch it again.” It takes five people seven months.\nIf I ask:\n- Today we deliver in one country, with one currency. A second country is “planned”, without a date.\n- Nobody has counted who wants a gift card. Eleven customers have written to ask for one.\n- The size comes from a study: gift cards in Europe are a market of billions.\n- A card for one currency would take two people three weeks. Adding currencies later: “perhaps a month, I haven’t looked.”",
+    "On our site you rent a houseboat for a few nights. We are writing the booking calendar again, because nobody dares to change the old code. We take 2,200 bookings a week, and the new one can take 3,000. No castles in the air, and no machines that only keep the ducks warm! Three people finish it in four months.\nIf I ask:\n- A year ago it was 550 bookings a week, and six months ago 1,100. “It has been a lovely year.”\n- Nobody has worked out when 3,000 is reached.\n- When the calendar is full, guests can’t book. “Then they rent a caravan.”\n- Making it larger later means writing it again: four months more.",
+    "Our software books the appointments of 60 dentists and reminds their patients by text message. The new version has room for 600 dentists. Ten times as many, that is the rule, so for once nobody argued. Four people build it in two months, and the tooth on the start page can smile now.\nIf I ask:\n- In a normal month one or two dentists join.\n- The rule comes from a talk. “The speaker had very good slides.”\n- Only if I ask what is coming, or what is signed or certain: a chain with 1,500 dentists has signed. All of them start on 1 March. “There was cake. But that was the sales people, so I didn’t think of it here.”\n- When it is full, dentists can’t see who comes next.\n- Making room for more later takes three months."
+  ],
   "hiddenFlaws": [
-    "The size is a hope and not a number: eleven letters, and no date for the second country. Before you build for all of Europe, somebody has to say where the load comes from.",
-    "Changing it later is cheap: about a month. So there is no reason to pay seven months now, for five people, before the first card is sold."
+    "The gift cards: the size is a hope. It rests on eleven letters and a study, and adding a currency later costs about a month. So nothing is won by paying five people for seven months before the first card is sold.",
+    "The houseboats: the size is too small. Bookings double every six months, so 3,000 a week is reached in less than three months, and the calendar needs four to build. When growth is in the numbers and a new design takes months, leave room for about ten times.",
+    "The dentists: a signed contract brings 1,500 of them on 1 March, and there is room for 600. It is full on the first morning. A load with a signature and a date is no guess: be ready for all of it before that day."
   ],
   "guide": [
     {
-      "dimension": "The first question",
+      "dimension": "The best question",
       "scores": [
         "No question, or a lecture",
         "A question about a detail that changes nothing",
         "A fair question about cost or time, but not about why this size",
-        "Asks where the number of customers or countries comes from, or what it costs to add them later",
+        "Asks where the size comes from, how sure the load is, or what a larger one costs later",
         "Asks one of these so clearly that the plan can’t go on without an answer"
       ]
     },
@@ -29,10 +34,10 @@
         "No second question",
         "Changes the subject",
         "Asks for more of the same",
-        "Uses the answer: goes on to the other half, how sure it is or what waiting costs",
+        "Uses the answer: goes on to how sure it is, or to what waiting costs",
         "Uses it, and says which answer would change the plan, without drawing a new one"
       ]
     }
   ],
-  "version": 1
+  "version": 2
 }

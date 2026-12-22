@@ -63,6 +63,7 @@ const SCENE = new Set<string | number>([
   'story',
   'symptoms',
   'case',
+  'pitches',
   'hiddenFlaws',
   'why',
   'cost',

@@ -6,7 +6,7 @@ import { ask, cards, contestedFork, fork, library, messy } from '../cards/fixtur
 import { questionOf } from '../cards/question.ts';
 import { askPrompt } from './ask.ts';
 import { DEFEND_VERSION, canDefend, defendPrompt, defendResult } from './defend.ts';
-import { FLAWS, course } from './fixture.ts';
+import { FLAWS, PITCHES, PITCH_FLAWS, course } from './fixture.ts';
 import { FRAME, promptVersion, sessionPrompt } from './prompt.ts';
 
 const kindOf = (kind: Session['kind']): Session => {
@@ -23,7 +23,7 @@ describe('the prompt of a session', () => {
   const prompt = promptOf(boss);
 
   it('has the persona, the case, the hidden flaws and every line of the guide', () => {
-    for (const part of [boss.persona, boss.case, ...FLAWS]) expect(prompt).toContain(part);
+    for (const part of [boss.persona, boss.case ?? '?', ...FLAWS]) expect(prompt).toContain(part);
     for (const { dimension, scores } of boss.guide) {
       expect(prompt).toContain(dimension);
       for (const text of scores) expect(prompt).toContain(text);
@@ -68,8 +68,46 @@ describe('the prompt of a session', () => {
   });
 
   it('leaves the content two thirds of the 6,000 characters', () => {
-    const own = [boss.persona, boss.case, ...FLAWS, ...boss.guide.flatMap((one) => one.scores)];
+    const own = [
+      boss.persona,
+      boss.case ?? '?',
+      ...FLAWS,
+      ...boss.guide.flatMap((one) => one.scores),
+    ];
     expect(prompt.length - own.join('').length).toBeLessThan(2300);
+  });
+});
+
+describe('the prompt of a drill', () => {
+  const prompt = promptOf(kindOf('challenge-drill'));
+
+  it('has its three pitches in their order, each with its own flaw', () => {
+    PITCHES.forEach((pitch, i) => {
+      expect(prompt).toContain(`\n# Pitch ${i + 1}\n${pitch}\n`);
+      expect(prompt).toContain(`\n${i + 1}. ${PITCH_FLAWS[i] ?? '?'}\n`);
+    });
+    expect(prompt).not.toContain('# The case');
+    expect(prompt).not.toContain('undefined');
+  });
+
+  it('gives each pitch 90 seconds, one more question and a true answer', () => {
+    expect(prompt).toContain('Pitch the designs one at a time');
+    expect(prompt).toContain('You have 90 seconds. Your best question?');
+    expect(prompt).toContain('One more?');
+    expect(prompt).toContain('Answer my question truthfully');
+  });
+
+  it('says nothing about how good a question was until the grading', () => {
+    expect(prompt).toContain('with the facts alone, as an owner who still believes in the design');
+    expect(prompt).toContain('Until the grading never say or show how good a question was');
+  });
+
+  it('gives one grade over all three, which no other kind speaks of', () => {
+    expect(prompt).toContain('Give one score a line for all 3 pitches together');
+    expect(prompt.match(/^TR1-S06-.*$/gm)).toEqual(['TR1-S06-_._._._-W_-K_']);
+    for (const one of course.sessions.filter(({ kind }) => kind !== 'challenge-drill')) {
+      expect(promptOf(one), one.kind).not.toMatch(/pitch(es)? together|# Pitch/);
+    }
   });
 });
 
@@ -163,7 +201,7 @@ describe('Ask why', () => {
 /** Scores saved months apart are compared by these versions, so the words can't change under them. */
 describe('the version is raised with the words', () => {
   it('of a session’s prompt: with new words, raise FRAME and put its new hash here', () => {
-    expect([FRAME, hash(course.sessions.map(promptOf))]).toEqual([2, '019d60f487cb']);
+    expect([FRAME, hash(course.sessions.map(promptOf))]).toEqual([3, '2ff8fcc37efc']);
     expect(promptVersion(3)).toBe(`3.${FRAME}`);
   });
 
@@ -171,6 +209,6 @@ describe('the version is raised with the words', () => {
     const prompts = [fork, messy, contestedFork].flatMap((card) =>
       ['A', 'B'].map((option) => defendPrompt(card, { option }, library)),
     );
-    expect([DEFEND_VERSION, hash(prompts)]).toEqual(['1.2', '04ececd05f87']);
+    expect([DEFEND_VERSION, hash(prompts)]).toEqual(['1.3', '04ececd05f87']);
   });
 });

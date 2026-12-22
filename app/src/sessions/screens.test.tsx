@@ -18,7 +18,7 @@ import { planDay } from '../schedule/plan.ts';
 import { AfterCard } from './AfterCard.tsx';
 import { checkDigit } from './code.ts';
 import { DefendScreen } from './DefendScreen.tsx';
-import { FLAWS, course } from './fixture.ts';
+import { FLAWS, PITCH_FLAWS, course } from './fixture.ts';
 import { CONFIDENTIAL } from './kinds.ts';
 import { changeMemo, readMemo } from './memo.ts';
 import { sessionPrompt } from './prompt.ts';
@@ -244,6 +244,24 @@ describe('the session’s screen', () => {
     expect(page()).toContain('Mock review · about 30 minutes');
   });
 
+  it('says of every kind how long it takes: none promises more than it holds', async () => {
+    const all = course.episodes.map(({ id }) => id);
+    const told: Record<string, string | undefined> = {};
+    for (const { number, kind } of course.sessions) {
+      const { unmount } = await session(number, after(...all));
+      told[kind] = /about \d+ minutes/.exec(page())?.[0];
+      unmount();
+    }
+    expect(told).toEqual({
+      'mock-review': 'about 30 minutes',
+      'boss-fight': 'about 15 minutes',
+      'your-design': 'about 15 minutes',
+      'field-mission': 'about 10 minutes',
+      'teach-back': 'about 10 minutes',
+      'challenge-drill': 'about 10 minutes',
+    });
+  });
+
   it('a field mission says to keep work private, no other kind does', async () => {
     const all = course.episodes.map(({ id }) => id);
     for (const { number, kind } of course.sessions) {
@@ -258,7 +276,9 @@ describe('the session’s screen', () => {
     for (const one of course.sessions) {
       const { unmount } = await session(one.number, after(...all));
       const isPrepared = ['your-design', 'teach-back', 'field-mission'].includes(one.kind);
-      expect(page().includes(one.case), one.kind).toBe(isPrepared);
+      const told = one.case === undefined ? one.pitches : [one.case];
+      expect(told.length, one.kind).toBeGreaterThan(0);
+      for (const text of told) expect(page().includes(text), one.kind).toBe(isPrepared);
       unmount();
     }
   });
@@ -269,6 +289,14 @@ describe('the session’s screen', () => {
     for (const flaw of FLAWS) expect(page()).not.toContain(flaw);
     paste(CODE);
     for (const flaw of FLAWS) expect(page()).toContain(flaw);
+  });
+
+  it('a drill’s result says what was wrong with each of its designs', async () => {
+    changeMemo({ chat: 'claude' });
+    await session(6, after(...course.episodes.map(({ id }) => id)));
+    paste('TR1-S06-3.3.3.3-W0-K9');
+    expect(page()).toContain('What was wrong with the designs');
+    for (const flaw of PITCH_FLAWS) expect(page()).toContain(flaw);
   });
 
   it('the prompt is shown only after a warning that it gives the answers away', async () => {
@@ -324,7 +352,7 @@ describe('the way back', () => {
         weak: [13],
         scores: [4, 3, 2, 4],
         chat: 'claude',
-        prompt: '2.2',
+        prompt: '2.3',
         source: 'code',
       },
     ]);
@@ -509,7 +537,7 @@ describe('from a card', () => {
         confidence: 'high',
         scores: [4, 3, 2],
         chat: 'chatgpt',
-        prompt: '1.2',
+        prompt: '1.3',
         source: 'code',
       },
     ]);
