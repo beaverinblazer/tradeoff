@@ -1,0 +1,48 @@
+{
+  "id": "time-choir-and-warm-rooms",
+  "card": "compare",
+  "decision": 93,
+  "cases": [
+    {
+      "domain": "events",
+      "text": "A choir sings every Tuesday at 18:00 in Oslo. The first date went into everybody’s phone in September. In November half of the choir stands in front of a closed door at 17:00."
+    },
+    {
+      "domain": "stays",
+      "text": "In a holiday flat the heating comes on every day at 16:00, before the guests arrive. A server far away switches it on. Since the last Sunday in March it has come on at 17:00."
+    }
+  ],
+  "choices": [
+    {
+      "id": "place-not-kept",
+      "text": "The hour belongs to a place, and only its distance from the world’s time was kept"
+    },
+    {
+      "id": "every-week",
+      "text": "Something that comes back again and again was put in only once"
+    },
+    {
+      "id": "nobody-looked",
+      "text": "A clock on the wall was wrong, and nobody set it right"
+    },
+    {
+      "id": "far-from-there",
+      "text": "The computer stands in another country than the people"
+    }
+  ],
+  "key": {
+    "answer": "place-not-kept",
+    "why": "In September, 18:00 in Oslo was two hours ahead of the world’s time, and in November it is one. Whoever keeps “two hours ahead” gets 17:00. With the heating it is the same in spring, the other way round. The number was right on the day when it was written down. What should have been kept is the place, for the place knows when its clocks change. Where the computer stands doesn’t matter then.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "w3c-time-zones",
+        "for": "An offset holds for one day; a zone knows the changes"
+      },
+      {
+        "source": "rfc-5545",
+        "for": "Repeated events keep the clock time of their zone"
+      }
+    ]
+  }
+}

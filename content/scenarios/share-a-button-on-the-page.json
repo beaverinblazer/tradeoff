@@ -1,0 +1,24 @@
+{
+  "id": "share-a-button-on-the-page",
+  "card": "shift",
+  "decision": 97,
+  "domain": "public",
+  "option": "B",
+  "text": "Whoever asks the town for a place in a kindergarten gets an address by email. The page behind it shows how far the matter has got: “in review”. The address is dead after sixty days, when all places have been given out. Parents pass it on to grandparents.",
+  "newFact": "From spring on, the page also has a button: “We no longer need the place.” Whoever presses it is off the list, and the next child gets the place.",
+  "key": {
+    "answer": "less",
+    "why": "As long as the page only said “in review”, a grandmother with the address did no harm. Now everybody who has it can give away a child’s place, by mistake or not, and nobody could say who it was. That it ends after sixty days helps nothing against this. For looking, the address is still enough. For the button, parents should first show that they are the parents, for example with a code by email. And a mere visit to the page must never press it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "w3c-capability-urls",
+        "for": "What such an address may set in motion, and that a visit alone must change nothing"
+      },
+      {
+        "source": "azure-shared-access",
+        "for": "It isn’t possible to say directly who has used it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "time-a-hall-and-forty-thousand-screens",
+  "card": "fork",
+  "decision": 93,
+  "domain": "events",
+  "text": "A concert takes place in Lisbon in fourteen months. 900 people will sit in the hall, and 40,000 will watch on their screens, in thirty countries. The hall is rented from 19:00 to 23:00, and the last train leaves at 23:20. Portugal may stop changing its clocks before then, and nobody knows. The organiser sells both kinds of ticket today and wants to save when it begins. “Nearly everybody sits in front of a screen,” says a programmer, “and for them it is one moment in the world.”",
+  "reasons": [
+    {
+      "id": "hall-decides",
+      "text": "It begins when the clock of the hall says so, and everybody else follows"
+    },
+    {
+      "id": "most-on-screens",
+      "text": "For 40,000 of 40,900 it is one moment, wherever they are"
+    },
+    {
+      "id": "what-is-printed",
+      "text": "The ticket says 19:00, and nothing else has been agreed with anybody"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Count who can’t move. The hall is rented by the clock on its wall, and so are the band, the caretaker and the train. If Portugal changes its rules, the concert still begins at seven there, and then it is another moment for the 40,000. So save seven o’clock and Lisbon. The hour for each screen is worked out from it, again and again until that evening. The 40,000 are many, but they only need to be told.",
+    "cost": "The page for the screens must work out its hours anew if the rules change, and tell people.",
+    "whatFlips": "If there were no hall and the band played for the screens alone, one moment for all would be right.",
+    "reason": "hall-decides",
+    "decidedBy": [
+      "The hall is rented from 19:00 to 23:00",
+      "Portugal may stop changing its clocks before then"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "w3c-time-zones",
+        "for": "An event in a place needs its zone, because the rules can change before the day"
+      },
+      {
+        "source": "rfc-5545",
+        "for": "Clock time together with a zone"
+      }
+    ]
+  }
+}

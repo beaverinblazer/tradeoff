@@ -1,0 +1,53 @@
+{
+  "id": "one-rule-four-services",
+  "unit": 20,
+  "place": 2,
+  "title": "One rule, four services",
+  "story": "From the first of the month, the deposit on a bottle must stand on a line of its own. That is one rule. In our house it means four changes, for six services have to do with prices, and the code of each is kept apart from the others. It is like that every time. The four have to fit together, and last month the third one was forgotten. For two days the receipts were eleven cents higher than the baskets.\n\n“Eleven cents,” says Marek, “and four thousand letters.”\n\nTwo teams look after the six. Everybody may see everything, and hardly anybody wants to.",
+  "diagram": {
+    "id": "one-rule-four-services",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we change about where the code is kept?",
+    "choices": [
+      {
+        "id": "nothing",
+        "text": "Nothing, but we write a list of the four, to be ticked off"
+      },
+      {
+        "id": "library",
+        "text": "The rules move into a shared library, with a version for each service"
+      },
+      {
+        "id": "one-place",
+        "text": "All six move into one place"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "one-change",
+        "text": "One rule touches several of them each time, and can then be changed and tested as one"
+      },
+      {
+        "id": "own-pace",
+        "text": "Each service can take a new rule when it suits the team"
+      },
+      {
+        "id": "small-and-clear",
+        "text": "The code of each is small and clear, and it has grown that way for good reasons"
+      }
+    ],
+    "key": {
+      "answer": "one-place",
+      "reason": "one-change",
+      "why": "The four changes belong together, and only the walls between them make them four. In one place they are one change. It is read once and tested once, and the third can’t be forgotten, because the test for the receipt is red until it’s done. The library sounds like the same thing. But each service would still have to take the new version, and the one that forgets has the old rule: eleven cents again. The list of four has the same hole, with a pencil. The price is that the tests must learn which services a change touches, or everybody waits for all six.",
+      "runs": ["one-place", "one-place", "one-place"]
+    }
+  },
+  "ladder": {
+    "decision": 95,
+    "steps": [1, 2, 3]
+  }
+}

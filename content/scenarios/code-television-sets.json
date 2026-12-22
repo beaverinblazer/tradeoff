@@ -1,0 +1,40 @@
+{
+  "id": "code-television-sets",
+  "card": "fork",
+  "decision": 95,
+  "domain": "video",
+  "text": "A video site has twelve services, and also an app for old television sets. For the app, one needs the tools of the sets’ maker, which run only on a certain computer. Its tests need five hours, those of the services four minutes. In the last year, 700 changes were made to the services and 60 to the app. Three touched both. Nine people build the services, and two the app. They like each other, eat together, and would like to have everything in one place.",
+  "reasons": [
+    {
+      "id": "own-world",
+      "text": "The app shares hardly a change with the rest and needs its own tools"
+    },
+    {
+      "id": "one-team-feeling",
+      "text": "Eleven people who work so closely together should have one place for everything"
+    },
+    {
+      "id": "three-changes",
+      "text": "Three changes had to be made twice, and the next one could be forgotten"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Three of 760 changes touched both. For these three, all the others would have to live with tools that run on one certain computer, or with a machine that finds out for each change if the five hours are needed. Lunch together doesn’t need shared code. The three changes a year can be written on a list. If the app one day shares more than lunch with the services, that is the day to ask again.",
+    "cost": "Three times a year the same thing has to be changed in two places, in the right order.",
+    "whatFlips": "If the app could be built with the same tools, and every third change touched both, they would belong together.",
+    "reason": "own-world",
+    "decidedBy": ["Three touched both", "Its tests need five hours"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-monolithic-codebase",
+        "for": "Many places leave each team its own tools"
+      },
+      {
+        "source": "swe-book-version-control",
+        "for": "Separate places work where there is little that hangs together"
+      }
+    ]
+  }
+}

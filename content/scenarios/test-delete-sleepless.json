@@ -1,0 +1,40 @@
+{
+  "id": "test-delete-sleepless",
+  "card": "fork",
+  "decision": 96,
+  "domain": "community",
+  "text": "In an app for people who can’t sleep, members write to each other at night, 4,000 posts a day. About 300 posts a day are deleted, most of them the next morning. In the whole of last year, seven people asked to have one back. Twice, a post that its writer had deleted turned up again in a search, because of a mistake in the program. One of the two was read by the writer’s boss.",
+  "reasons": [
+    {
+      "id": "harm-if-kept",
+      "text": "People regret what they wrote, and it does harm if it turns up again"
+    },
+    {
+      "id": "seven-asked",
+      "text": "Some people do ask for a post back, so there should be a way"
+    },
+    {
+      "id": "who-wrote-what",
+      "text": "If there is a quarrel, somebody must be able to look up what was written"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Of more than 100,000 deleted posts, seven were wanted back. Two that were still there somewhere came to light again, and one of them did real harm. What doesn’t exist can’t be found by a mistake in a search. So it should go when the writer says so, and the backups should lose it soon after.",
+    "cost": "Seven people a year have lost a post for good.",
+    "whatFlips": "If hundreds a week deleted the wrong post and noticed it at once, a way back for some days would help more than it harms.",
+    "reason": "harm-if-kept",
+    "decidedBy": ["seven people asked to have one back", "turned up again in a search"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr-17",
+        "for": "Personal data has to go without undue delay when somebody asks and no reason to keep it remains"
+      },
+      {
+        "source": "brandur-soft-deletion",
+        "for": "Rows that are only marked are easily shown again by a query that forgets the mark"
+      }
+    ]
+  }
+}

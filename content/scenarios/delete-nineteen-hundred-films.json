@@ -1,0 +1,43 @@
+{
+  "id": "delete-nineteen-hundred-films",
+  "card": "fork",
+  "decision": 96,
+  "domain": "video",
+  "text": "People upload their films to a site and delete about 5,000 a day. Fifty people a week write that it was the wrong one, nearly always within three days. In April a mistake in the site’s own program deleted 1,900 films in an hour, and nobody noticed until the next morning. To keep all deleted films for a fortnight would cost €700 a month. To fetch one back from the backups takes a person an hour. The contract with the film-makers says that a deleted film must really be gone after thirty days.",
+  "reasons": [
+    {
+      "id": "mistakes-every-week",
+      "text": "People and programs delete the wrong film, and notice it within days"
+    },
+    {
+      "id": "gone-means-gone",
+      "text": "The contract says that a deleted film has to be gone"
+    },
+    {
+      "id": "backups-have-it",
+      "text": "Every film is in the backups anyway, so a second way to bring one back isn’t needed"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Fifty films a week at an hour each are more than one person’s whole week, and in April it would have been 1,900 hours. Against that stand €700 a month. If a deleted film disappears from the site at once but can come back for a fortnight, nearly everybody is helped with one click. After that a program really erases it, sixteen days before the contract asks for it. The backups remain for the day on which the storage itself burns down.",
+    "cost": "€700 a month, and every page must remember not to show these films.",
+    "whatFlips": "If only two people a year wrote, an hour with the backups would be cheaper than all of that.",
+    "reason": "mistakes-every-week",
+    "decidedBy": [
+      "Fifty people a week write that it was the wrong one",
+      "In April a mistake in the site’s own program deleted 1,900 films in an hour"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-data-integrity",
+        "for": "Marking first and erasing later protects against users and against one’s own programs"
+      },
+      {
+        "source": "google-aip-164",
+        "for": "A stated time until which something can come back"
+      }
+    ]
+  }
+}

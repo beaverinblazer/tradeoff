@@ -1,0 +1,59 @@
+{
+  "id": "table-for-eight",
+  "number": 42,
+  "kind": "boss-fight",
+  "title": "Table for eight",
+  "version": 1,
+  "unit": 20,
+  "after": "green-on-friday-red-on-monday",
+  "decisions": [93, 97, 98],
+  "persona": "You are an engineer in a food delivery company, thorough, cheerful and proud of your tests. You have built bookings for large groups in seven weeks. You like to say: “It’s all covered.” You answer openly, and you see a problem only when somebody shows you where it bites.",
+  "case": "Group bookings: one person books a table for eight or more, in one of twelve cities, up to two years ahead. The others get a link, see the table and choose their dishes. It goes live on Monday.\nFacts, if I ask:\n- The twelve cities lie in eight countries. In two of them the government is talking about giving up the change of clocks. A booking says when the guests come, and about 400 are more than half a year ahead.\n- If I ask how a time is stored: as the exact moment in UTC, worked out at the booking. “One rule for everything, so nobody has to think.” If I ask what the restaurant sees: that moment, shown by the rules of the day on which it looks.\n- If I ask what is in the link: a random address that nobody can guess. It shows names, dishes, allergies and the restaurant. Whoever has it can change or cancel the booking.\n- If I ask when it stops working: never. “People like to look at it again.” It goes round in group chats, with 20 people on average. In the trial, a table for twelve was cancelled three days before, and nobody knows by whom.\n- A deposit of €10 for each guest is paid through a payment provider. There are 600 tests, all green, and they take two minutes.\n- If I ask what answers the tests instead of the provider: a file with its answers, which somebody saved two years ago. If I ask who has compared it since: nobody. The provider has a practice system; it takes two seconds for each answer.\n- The restaurant gets each booking twice, on the screen and by email, and confirms it.",
+  "hiddenFlaws": [
+    "Every time is stored as an exact moment, worked out with today’s rules. If a country gives up changing its clocks, the restaurant’s screen shows the table an hour off, while the guests come by the clock on the wall. What was agreed is a time in a city, so that should be stored: the local time and the name of its zone.",
+    "Whoever has the link can change or cancel the booking, and it works for ever. It goes round in chats and shows names and allergies. It should end soon after the dinner, and let guests choose their dishes only. Changing or cancelling the table belongs to the one who booked, who shows who they are.",
+    "All 600 tests use answers of the provider that somebody saved two years ago, and nobody has compared them since. They can all be green while the first real payment fails. The file may stay for speed, but a few of the same tests should run against the practice system every night."
+  ],
+  "guide": [
+    {
+      "dimension": "Finding the riskiest point",
+      "scores": [
+        "Finds none",
+        "Has a bad feeling, but names no part",
+        "Finds one, by its name or by what it leads to",
+        "Finds two, and says how one of them would go wrong",
+        "Finds all three, and says which should be put right first"
+      ]
+    },
+    {
+      "dimension": "Asking for facts",
+      "scores": [
+        "Asks nothing, or only gives opinions",
+        "Asks in general: “Is it tested?”",
+        "Asks for one number or one record",
+        "Asks what is stored, who can use a link, or what a test really talks to",
+        "Asks for two of these, and uses the answers in the next question"
+      ]
+    },
+    {
+      "dimension": "Weighing the choices",
+      "scores": [
+        "Only says that something is wrong",
+        "Names another way, without its price",
+        "Says what one choice costs",
+        "Says for one point which way fits, and why",
+        "Does that for two points, says what each costs and what would change it"
+      ]
+    },
+    {
+      "dimension": "Leaving it with its owner",
+      "scores": [
+        "Takes over, or gives in at once",
+        "Tells the owner what to build",
+        "Asks, but answers the questions too",
+        "Asks, and stays with a point until it has a real answer",
+        "Does that, and ends with one or two things that the owner must find out"
+      ]
+    }
+  ]
+}

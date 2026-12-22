@@ -1,0 +1,79 @@
+{
+  "id": "where-did-my-desserts-go",
+  "title": "Where did my desserts go?",
+  "boxes": [
+    {
+      "id": "restaurant",
+      "label": "Restaurant",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "editor",
+      "label": "Menu page with “Delete”",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "menu",
+      "label": "Menu",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "support",
+      "label": "Support, with a photo",
+      "kind": "client",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "guests",
+      "label": "Guests",
+      "kind": "client",
+      "column": 2,
+      "row": 1,
+      "from": 1
+    }
+  ],
+  "arrows": [
+    {
+      "id": "press",
+      "start": "restaurant",
+      "end": "editor",
+      "label": "delete",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "away",
+      "start": "editor",
+      "end": "menu",
+      "label": "away",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "type-again",
+      "start": "support",
+      "end": "editor",
+      "label": "all again",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "guests-read",
+      "start": "guests",
+      "end": "menu",
+      "kind": "waits",
+      "from": 1
+    }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "decision": 98,
+  "setting": "The tests of the order service. Each step is about another thing that it depends on.",
+  "steps": [
+    {
+      "change": "Our own price calculator. It answers in a millisecond, always the same, and there is nothing to set up.",
+      "best": "C",
+      "why": "Something in its place would be one more thing to write, and it could be wrong. The calculator itself is just as fast. So the tests use it, and if it has a mistake, they notice.",
+      "youPay": "A mistake there makes our tests red too."
+    },
+    {
+      "change": "The payment provider. Its practice system takes three seconds for an answer and is sometimes down. For quick tests it publishes a small program that answers in the same way.",
+      "best": "A",
+      "why": "Hundreds of tests can’t wait three seconds each. The small program answers at once, and its owner looks after it. Every night, five of the same tests run against the practice system. If the two ever differ, we know by breakfast, and not from our customers.",
+      "youPay": "It can drift from the real one, so somebody must go on comparing."
+    },
+    {
+      "change": "The kitchen service, from the team next door. They change its answers every month, and would run a check of ours in their build.",
+      "best": "B",
+      "why": "With something in its place, our tests would stay green while next door everything changes. So we write down what we need: “for an order you send us a time and a state”. Our tests use that, and their build checks it. If they break it, they are the first to see it, before anything goes live.",
+      "youPay": "Both teams must keep it up, and it covers only what is written in it."
+    },
+    {
+      "change": "Our database. The last two faults lay in how it and our code behave together, and a few slow tests are fine.",
+      "best": "C",
+      "why": "Whatever stands in for a database is wrong just where databases are difficult: two changes at once, rules, the order of things. That is where our faults were. So a few tests start a real one, empty and small. It takes a minute, and the other tests stay as they are.",
+      "youPay": "Slower tests, and more to set up."
+    }
+  ],
+  "sources": [
+    {
+      "source": "swe-book-test-doubles",
+      "for": "The real thing if it is fast, predictable and easy to set up; otherwise something simpler that is checked against it"
+    },
+    {
+      "source": "swe-book-larger-testing",
+      "for": "What stands in can drift from the real one, and some faults show only when the two are together"
+    },
+    {
+      "source": "pact-when-to-use",
+      "for": "Recorded agreements work if both teams take part"
+    }
+  ]
+}

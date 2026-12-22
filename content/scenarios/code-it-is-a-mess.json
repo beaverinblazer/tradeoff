@@ -1,0 +1,53 @@
+{
+  "id": "code-it-is-a-mess",
+  "card": "ask",
+  "decision": 95,
+  "domain": "documents",
+  "text": "“The code of our services lies in twenty places, and that’s a mess,” says a team. “We are going to put everything into one. Is that all right?” That is all you are told. You have time for two questions.",
+  "questions": [
+    {
+      "id": "how-many-touch",
+      "text": "How many of last month’s changes touched more than one service?",
+      "worth": 3,
+      "why": "If hardly any did, there is little to gain. If every third one did, there is a lot."
+    },
+    {
+      "id": "who-looks-after",
+      "text": "Who will look after the tools when all the tests lie together?",
+      "worth": 3,
+      "why": "One place needs tools that know what a change can reach. If nobody does that, everybody soon waits for everything."
+    },
+    {
+      "id": "how-many-lines",
+      "text": "How many lines of code are there in all?",
+      "worth": 1,
+      "why": "It says something about the tools that will be needed, but not whether it’s worth it."
+    },
+    {
+      "id": "which-product",
+      "text": "Which product will you use for it?",
+      "worth": 0,
+      "why": "That comes later. So far nobody has said what is to get better."
+    },
+    {
+      "id": "others-too",
+      "text": "Do other companies of your size do it like that?",
+      "worth": 0,
+      "why": "They have other changes and other people. Their answer is no reason."
+    }
+  ],
+  "key": {
+    "why": "“A mess” is a feeling, and it may be a right one. The first question turns it into a number: how often do the walls get in the way? The second one asks for the price, which nobody mentions because it comes later. If both answers are good, the team should go ahead.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "swe-book-version-control",
+        "for": "When one place pays off, and when separate ones work"
+      },
+      {
+        "source": "google-monolithic-codebase",
+        "for": "What engineers gain and what the tools cost"
+      }
+    ]
+  }
+}

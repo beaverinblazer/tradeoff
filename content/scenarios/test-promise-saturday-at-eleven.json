@@ -1,0 +1,40 @@
+{
+  "id": "test-promise-saturday-at-eleven",
+  "card": "fork",
+  "decision": 49,
+  "domain": "public",
+  "text": "In the town hall there are six weddings each Saturday. Couples choose the day and hour on a page, and then fill in their papers, which takes about twelve minutes. One couple in five reads at the end that somebody else has taken the hour. In a trial, the hour was theirs as soon as they had clicked on it. But one in three never finished, and those hours stayed empty until a clerk noticed. On most Saturdays there is a second room, but it has no windows.",
+  "reasons": [
+    {
+      "id": "time-to-finish",
+      "text": "A couple needs some minutes to finish, and meanwhile nobody else should get the hour"
+    },
+    {
+      "id": "nothing-before-papers",
+      "text": "Nothing should be promised before all the papers are there"
+    },
+    {
+      "id": "second-room",
+      "text": "Two couples at the same hour are rare, and there is a second room"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "For twelve minutes only one couple can want this hour in peace. So keep it for them for perhaps twenty minutes. If the papers are there by then, it is theirs, and if not, it goes back by itself. That is the trial with an end to it. To look only when the papers are finished is what happens today, and one couple in five is sent away after twelve minutes of typing. And nobody wants to hear on their wedding day about a room without windows.",
+    "cost": "An hour that nobody will take looks taken for twenty minutes.",
+    "whatFlips": "If the papers took one click, it would be enough to look at that moment whether the hour is free.",
+    "reason": "time-to-finish",
+    "decidedBy": ["which takes about twelve minutes", "one in three never finished"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "building-on-quicksand",
+        "for": "A seat that is held for some minutes and then sold or let go"
+      },
+      {
+        "source": "stripe-limited-inventory",
+        "for": "Giving a buyer some minutes, and taking the thing back when they are over"
+      }
+    ]
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "id": "share-an-offer-for-six-readers",
+  "card": "fork",
+  "decision": 97,
+  "domain": "documents",
+  "text": "A firm sends its customers offers as pages with a long random address. The buyer passes it on inside the house, to about six people whom the firm doesn’t know. An offer is good for fourteen days, and then the prices change. In February a rival had an offer from last autumn in its hands and knew how the firm works out its prices. In a trial, readers had to ask for a code by email. Four of ten offers were then never opened by anybody but the buyer, and half as many were signed.",
+  "reasons": [
+    {
+      "id": "passed-on-for-now",
+      "text": "It should go round in these fourteen days, and not after them"
+    },
+    {
+      "id": "rival-reads",
+      "text": "A rival has had one in its hands, so the firm must know who reads the next one"
+    },
+    {
+      "id": "six-readers",
+      "text": "The more people read an offer, the better, so nothing should stand in the way"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Two things pull here. The six readers bring the signature, and half of the signatures are far more than a rival’s smile is worth. But the offer from autumn was of no use to any customer any more, only to the rival. So let the address go round freely for fourteen days, and then let it die with the prices. A rival who gets it in the first week can still read it. That is the part of the price that remains.",
+    "cost": "For fourteen days, whoever has the address can read the offer. And some buyers will come on the fifteenth.",
+    "whatFlips": "If one offer in the wrong hands cost the firm a whole customer, the code would be worth the lost signatures.",
+    "reason": "passed-on-for-now",
+    "decidedBy": ["An offer is good for fourteen days", "half as many were signed"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "w3c-capability-urls",
+        "for": "Such addresses should end when what they show is no longer needed"
+      },
+      {
+        "source": "aws-presigned-urls",
+        "for": "Until its end it works for everybody who has it"
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "id": "time-chargers-hold-their-breath",
+  "card": "fork",
+  "decision": 93,
+  "domain": "energy",
+  "text": "In four weeks, a large power station is switched off for a test. For twenty minutes the grid will be short of power. So a company has promised that its 90,000 car chargers, in four countries, will stop for just these twenty minutes. Each charger is told by a server when to stop. Drivers get a message beforehand, with the hour by the clock in their own country. In a trial, the chargers of one country stopped an hour late. For the grid they might as well not have been there.",
+  "reasons": [
+    {
+      "id": "all-together",
+      "text": "Machines in four countries must stop together, and no person has to come by a clock"
+    },
+    {
+      "id": "drivers-read-it",
+      "text": "The drivers read the hour on a clock in their own country, so that hour has to be right"
+    },
+    {
+      "id": "as-in-the-plan",
+      "text": "The hour in the plan is known to everybody, and more than that isn’t needed"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "There is one power station and one test, so there is one moment. All 90,000 chargers must stop then, whatever a clock near them says. The message for the drivers is made from it: 18:00 here, 19:00 there. If one country’s clocks change before that day, the message has to change, and not the stop. An hour with no country beside it is what went wrong in the trial.",
+    "cost": "Each message has to turn it into the hour of the driver’s country.",
+    "whatFlips": "If each driver could choose an hour for a pause at home, the clock at home would count.",
+    "reason": "all-together",
+    "decidedBy": [
+      "will stop for just these twenty minutes",
+      "the chargers of one country stopped an hour late"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-5545",
+        "for": "A form for one moment that is the same everywhere"
+      },
+      {
+        "source": "w3c-time-zones",
+        "for": "Moments on one common line, and how people in different places read them"
+      }
+    ]
+  }
+}

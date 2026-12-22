@@ -1,0 +1,44 @@
+{
+  "decision": 97,
+  "setting": "Pages that a customer passes on to somebody who has no account with us.",
+  "steps": [
+    {
+      "change": "One person orders lunch for the office. The others open a page and add their dishes.",
+      "best": "A",
+      "why": "The page should go round quickly, and a stranger who gets hold of it can order a soup at worst. Nobody can guess a long random address, and the person who made it can switch it off. To ask twelve people for a code would take longer than lunch.",
+      "youPay": "Whoever has it can use it. Switching it off shuts out all twelve."
+    },
+    {
+      "change": "The courier’s position on the way to somebody’s home. A friend will open the door.",
+      "best": "B",
+      "why": "This shows a home and a person on a bicycle. It matters for half an hour, and after that it is nobody’s business. So the link dies when the food is there. If it turns up in an old chat next year, it opens nothing.",
+      "youPay": "Some open it too late and have to ask. Until then, whoever has it can look."
+    },
+    {
+      "change": "A yearly statement of all orders, for a customer’s bookkeeper. We must be able to say who has opened it.",
+      "best": "C",
+      "why": "A link can’t tell you who holds it. Here we have to know. So the customer gives us the bookkeeper’s address, and we send a code there each time. A link that ends would only make the list of possible readers shorter.",
+      "youPay": "One more step, and some give up."
+    },
+    {
+      "change": "The menu for a party, which goes round a whole office. There is nothing private in it.",
+      "best": "A",
+      "why": "If the wrong person reads it, they get hungry. An end date would only annoy those who look late, and a code would annoy everybody. The careful ways are worth their trouble only where there is something to be careful about.",
+      "youPay": "Whoever has it can use it."
+    }
+  ],
+  "sources": [
+    {
+      "source": "w3c-capability-urls",
+      "for": "Secret links are easily passed on, should be the exception, should end, and can be withdrawn only for everybody"
+    },
+    {
+      "source": "azure-shared-access",
+      "for": "Whoever has such a link can use it, and it can’t be seen directly who did"
+    },
+    {
+      "source": "aws-presigned-urls",
+      "for": "A link with an end works again and again until then"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "id": "delete-three-wrong-lists",
+  "card": "fork",
+  "decision": 96,
+  "domain": "documents",
+  "text": "In a program for contracts, clerks delete about 200 drafts a day. A deleted draft gets a mark and can be brought back with one click. That has happened four times this year, and each time it saved an hour of writing. 140 queries read the drafts, and each has to leave out those with a mark. This year three forgot. One of them showed a customer a price that had been dropped long ago, which cost €9,000. If there is a quarrel, a draft must still be found for a year.",
+  "reasons": [
+    {
+      "id": "hardly-ever-back",
+      "text": "Hardly anybody wants one back, and each forgotten mark shows what should be gone"
+    },
+    {
+      "id": "four-were-glad",
+      "text": "Clerks do delete by mistake, and four of them were glad this year"
+    },
+    {
+      "id": "no-draft-no-harm",
+      "text": "A draft that no longer exists can’t turn up in any list"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The mark has helped four times and saved about four hours. It was forgotten three times, and once that cost €9,000. With 140 queries it will be forgotten again. Moved to a place of its own, a draft can’t slip into any list. If there is a quarrel, or a clerk is sorry, somebody can still look it up there, only not with one click. To delete it for good would be cleanest, but for a year it must still be found.",
+    "cost": "To bring one back takes a person some minutes, and the second place must be emptied when the year is over.",
+    "whatFlips": "If forty clerks a week wanted a draft back, the one click would be worth the care in every query.",
+    "reason": "hardly-ever-back",
+    "decidedBy": ["That has happened four times this year", "This year three forgot"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "brandur-soft-deletion",
+        "for": "The case against marks: they are forgotten, and hardly anything comes back"
+      },
+      {
+        "source": "sre-data-integrity",
+        "for": "The case for them: the main defence against deletion by mistake"
+      }
+    ]
+  }
+}

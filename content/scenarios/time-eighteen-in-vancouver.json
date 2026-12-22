@@ -1,0 +1,43 @@
+{
+  "id": "time-eighteen-in-vancouver",
+  "card": "fork",
+  "decision": 93,
+  "domain": "public",
+  "text": "Whoever turns eighteen may ask for a passport alone, also at an embassy far away. The program knows everybody’s birthday, and it saved each one as midnight at home, in Vienna. In Vancouver it is then three in the afternoon of the day before. So the embassy there sees 2 May on its screen for somebody who was born on 3 May, and that is what gets printed. A clerk proposes to save the embassy’s city with each birthday, so that the hours can be worked out.",
+  "reasons": [
+    {
+      "id": "same-everywhere",
+      "text": "A birthday is a day on the calendar, and it is the same one in every city"
+    },
+    {
+      "id": "embassy-city",
+      "text": "The day depends on where somebody stands when they ask"
+    },
+    {
+      "id": "one-line",
+      "text": "Every program can work with one common line, and only the screen is wrong"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Nobody is born “at midnight in Vienna, seen from Vancouver”. A birthday is 3 May, on paper and in every country. As soon as an hour is saved with it, some screen somewhere will turn it into another day. With the embassy’s city beside it, the hours could be worked out again, but only to get back to a day that everybody knew from the start. So save the day, and no more.",
+    "cost": "A day alone can’t be put in order with moments, and no machine can start by it without being told a place.",
+    "whatFlips": "If the passport became valid at one certain hour, somebody would have to say by whose clock.",
+    "reason": "same-everywhere",
+    "decidedBy": [
+      "saved each one as midnight at home",
+      "sees 2 May on its screen for somebody who was born on 3 May"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "w3c-time-zones",
+        "for": "A birthday stays the same wherever it is looked at"
+      },
+      {
+        "source": "rfc-5545",
+        "for": "A form without any zone"
+      }
+    ]
+  }
+}

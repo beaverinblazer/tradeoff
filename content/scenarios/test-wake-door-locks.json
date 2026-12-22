@@ -1,0 +1,40 @@
+{
+  "id": "test-wake-door-locks",
+  "card": "fork",
+  "decision": 38,
+  "domain": "stays",
+  "text": "14,000 holiday homes have a lock that opens with a code. To check a code, the locks use a certificate, and every year it has to be renewed. Tonight at 23:10 a program finds out that it ends at 07:00. After that, no code opens any door. To renew it takes somebody twenty minutes. The first people come to the office at eight. Tonight everything works, and no guest has noticed anything. Between seven and eight in the morning, about 300 guests come back from the baker’s.",
+  "reasons": [
+    {
+      "id": "sure-and-soon",
+      "text": "It will surely go wrong before eight, and it can still be stopped"
+    },
+    {
+      "id": "nobody-notices",
+      "text": "No guest notices anything now, so nobody has to get up"
+    },
+    {
+      "id": "guests-outside",
+      "text": "A person should get up when guests stand in front of a closed door, and not sooner"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "This isn’t a feeling, it is a time on a clock: at seven it is over, and the office opens at eight. Twenty minutes of work tonight save 300 people with warm rolls in front of closed doors. If one waits until the first guest rings, it is too late for the others. An hour of sleep is the price. The next certificate should be renewed weeks before, by a program, in daylight.",
+    "cost": "Somebody gets up in the night although nothing hurts yet.",
+    "whatFlips": "If it ended at noon, a note for the morning would be enough.",
+    "reason": "sure-and-soon",
+    "decidedBy": ["it ends at 07:00", "The first people come to the office at eight"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "sre-monitoring",
+        "for": "Wake people for what users feel, and for a cause only if it is certain and close"
+      },
+      {
+        "source": "sre-alerting-on-slos",
+        "for": "What should wake somebody, and what is a ticket for the day"
+      }
+    ]
+  }
+}

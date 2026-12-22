@@ -1,0 +1,43 @@
+{
+  "id": "share-results-to-a-wrong-number",
+  "card": "fork",
+  "decision": 97,
+  "domain": "clinics",
+  "text": "A laboratory sends 3,000 results a week to patients’ phones, as a message with a long random address. Behind it stands what was found in the blood. Patients have no account. In one message of forty, the number is wrong or belongs to somebody else by now. In a trial, patients had to type in their date of birth and a word that they had been given at the clinic. Then 8 in 100 gave up and rang the clinic, which takes five minutes each. Most people open the message within an hour.",
+  "reasons": [
+    {
+      "id": "wrong-hands",
+      "text": "A part of the messages goes to strangers, and they open them too"
+    },
+    {
+      "id": "within-an-hour",
+      "text": "Most open it within an hour, so a short life is enough"
+    },
+    {
+      "id": "eight-give-up",
+      "text": "Eight in a hundred give up, and a result that nobody reads helps nobody"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "One in forty of 3,000 is 75 a week, and each of them can open the page within the hour, just like a patient would. So it doesn’t help if the address dies in the evening: the stranger reads it at lunch. The page has to ask for something that only the patient knows. That costs 240 calls a week, or twenty hours at the desk. It is a lot of work, and still the better side of the bargain.",
+    "cost": "Twenty hours a week on the telephone, and patients who are annoyed.",
+    "whatFlips": "If the message only said “Your result is here, please call”, a stranger could read it without harm.",
+    "reason": "wrong-hands",
+    "decidedBy": [
+      "the number is wrong or belongs to somebody else by now",
+      "Behind it stands what was found in the blood"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-shared-access",
+        "for": "Whoever gets it can use it; it doesn’t know its owner"
+      },
+      {
+        "source": "w3c-capability-urls",
+        "for": "Why such an address isn’t enough where a leak does real harm"
+      }
+    ]
+  }
+}

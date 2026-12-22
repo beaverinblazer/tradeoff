@@ -1,0 +1,34 @@
+{
+  "id": "delete-an-account-on-sunday-night",
+  "card": "messy",
+  "decision": 96,
+  "domain": "community",
+  "text": "In an app for clubs, 400 people a day delete their account. One in nine is back within a week and asks for the old friends and photos. Now and then a stranger does it with a stolen phone. Those who leave want one thing above all: their name should be off every page at once. The rules of the app promise that after thirty days nothing is left. If somebody writes that everything has to go today, a clerk can start that by hand. This happens about twice a month.",
+  "constraints": [
+    "One in nine is back within a week",
+    "a stranger does it with a stolen phone",
+    "their name should be off every page at once",
+    "after thirty days nothing is left"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "To be off every page and to be gone are two things. The name can disappear in the same second, while the account still lies there for some weeks and can come back. One in nine is more than forty people a day, and a stolen phone would otherwise cost somebody their photos for good. After thirty days at the latest, a program really erases everything. Whoever wants that today says so and gets it today. Another place for old accounts would help nobody, for no law and no quarrel asks for them.",
+    "cost": "Every page must leave these people out, and the program that erases must never quietly stop.",
+    "whatFlips": "If hardly anybody came back, the account could go the same evening.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-aip-164",
+        "for": "To bring something back within a stated time, and to say when it is over"
+      },
+      {
+        "source": "gdpr-17",
+        "for": "If somebody asks for it, it has to go without undue delay"
+      },
+      {
+        "source": "sre-data-integrity",
+        "for": "Accounts are also deleted by thieves"
+      }
+    ]
+  }
+}

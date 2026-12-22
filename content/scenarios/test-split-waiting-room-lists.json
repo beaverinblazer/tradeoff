@@ -1,0 +1,43 @@
+{
+  "id": "test-split-waiting-room-lists",
+  "card": "fork",
+  "decision": 19,
+  "domain": "clinics",
+  "text": "The database of 90 clinics is 90% busy on Monday mornings. Its machine has eight processors. On 600 screens at the front desks, a page shows today’s patients, and each screen fetches the list anew every five seconds. Each time takes one processor for 50 milliseconds. Patients, appointments and bills change all the time, and the list is made from all three. A team could divide the data by clinic within five months. The number of clinics grows by one or two a year.",
+  "reasons": [
+    {
+      "id": "asked-too-often",
+      "text": "One list, asked for far too often, does most of the work"
+    },
+    {
+      "id": "own-place",
+      "text": "The list does most of the work, so it should move to a place of its own"
+    },
+    {
+      "id": "by-clinic",
+      "text": "Every question is about one clinic, so the data falls apart nicely"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "600 screens, every five seconds: that is 120 lists a second, at 50 milliseconds each. So six of the eight processors do nothing but this list. If the screens ask every thirty seconds, or only when something has changed, that is one processor instead of six, and the machine is less than a third busy. The clinics hardly grow. To give the list a place of its own means copying three tables that change all the time. And dividing the data would work, but it is five months for something that a line of code does.",
+    "cost": "A new patient may appear on the screen some seconds later. And the day may come when it does get full, so somebody must keep an eye on it.",
+    "whatFlips": "If the questions were as few and as light as they can be, and the clinics doubled each year, it would be time to divide them.",
+    "reason": "asked-too-often",
+    "decidedBy": [
+      "each screen fetches the list anew every five seconds",
+      "takes one processor for 50 milliseconds"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-sharding",
+        "for": "One larger machine is simpler for as long as it is enough"
+      },
+      {
+        "source": "notion-sharding-2021",
+        "for": "The dangers of dividing the data too soon, and what it costs"
+      }
+    ]
+  }
+}

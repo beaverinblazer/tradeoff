@@ -1,0 +1,36 @@
+{
+  "id": "test-again-two-more-machines",
+  "card": "fork",
+  "decision": 23,
+  "domain": "platform",
+  "text": "On a platform, programmers rent machines by the hour. A game’s program watches how many players there are, and orders: “two more”. Nothing and nobody else orders machines for this game. If no answer comes within ten seconds, the program orders again. About forty times a month there are two machines too many, and somebody finds them a day later. The platform belongs to another company. It takes two kinds of order, “two more” and “seven in all”, and no others.",
+  "reasons": [
+    {
+      "id": "how-many-in-all",
+      "text": "The program knows how many there should be, and may say so as often as it likes"
+    },
+    {
+      "id": "name-each-order",
+      "text": "The platform must be able to tell a new order from an old one"
+    },
+    {
+      "id": "rather-too-few",
+      "text": "A machine too many costs money each day, so an order should go out only once"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "“Two more” is dangerous to say twice. “Seven in all” isn’t: whoever hears it the second time already has seven and does nothing. Nobody else orders for this game, so no other wish can be overrun. To give each order a name of its own would work too, but this platform has no place for one. And an order that is sent only once is lost now and then, just when many players come.",
+    "cost": "The program must always know the whole number, and it must be the only one that says it.",
+    "whatFlips": "If a second program ordered machines for the same game, each would undo what the other had just ordered.",
+    "reason": "how-many-in-all",
+    "decidedBy": ["Nothing and nobody else orders machines for this game", "“seven in all”"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "aws-safe-retries",
+        "for": "Requests that do no harm if they come twice, and a name for each request where that isn’t possible"
+      }
+    ]
+  }
+}

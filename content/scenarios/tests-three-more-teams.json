@@ -1,0 +1,24 @@
+{
+  "id": "tests-three-more-teams",
+  "card": "shift",
+  "decision": 98,
+  "domain": "logistics",
+  "option": "B",
+  "text": "In a freight company, the service for bills asks the service for routes how long each trip was. The two teams have written down what such an answer must contain. The bills’ tests use it, and the routes’ tests check it with every change.",
+  "newFact": "Three more teams in the house begin to use the routes, each for something else. The routes team changes its answers every week and has given up asking around.",
+  "key": {
+    "answer": "more",
+    "why": "With one user, the routes team could still have gone across the corridor and asked. With four, nobody has in mind any more who needs what. Then it is worth all the more that a change turns red by itself and says for whom. Each of the three writes down what it needs, and the routes’ tests check that too. The work grows for all of them, but the quarrels would grow faster.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "pact-when-to-use",
+        "for": "It suits teams in one house, as long as those who provide can keep up with their users"
+      },
+      {
+        "source": "swe-book-larger-testing",
+        "for": "Without it there is no signal when the other side changes"
+      }
+    ]
+  }
+}

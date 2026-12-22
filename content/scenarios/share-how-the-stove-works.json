@@ -1,0 +1,30 @@
+{
+  "id": "share-how-the-stove-works",
+  "card": "messy",
+  "decision": 97,
+  "domain": "stays",
+  "text": "A holiday flat has a page that explains how the stove works, where the bins stand and when the ferry leaves. Forty groups of guests a year read it, also the cleaner and a neighbour with a spare key. There are no names on it and no code for the door. Last summer the page was open only until the guests had left. Five of them then wrote from the ferry: where does the key go? One guest once put the address on a page about the island. Then the host made a new one, and to tell everybody took an evening.",
+  "constraints": [
+    "also the cleaner and a neighbour with a spare key",
+    "There are no names on it and no code for the door",
+    "Five of them then wrote from the ferry",
+    "One guest once put the address on a page about the island"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "A stranger who reads this page knows how to light a stove. There is nothing on it that needs a wall, so every wall only shuts out people who should get in: the five on the ferry, the cleaner, the neighbour. If the address does go astray, it can be switched off and a new one made, as last year. That was one evening for a whole island. As long as the code for the door is never written on it, an address that nobody can guess is enough.",
+    "cost": "Whoever has the address can read the page, and a new one has to be sent to everybody.",
+    "whatFlips": "If the code for the door stood on it, the page would have to close when the guests leave.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "w3c-capability-urls",
+        "for": "Easy to pass on, and it can be withdrawn, but only for everybody"
+      },
+      {
+        "source": "azure-shared-access",
+        "for": "Whoever has it can use it"
+      }
+    ]
+  }
+}

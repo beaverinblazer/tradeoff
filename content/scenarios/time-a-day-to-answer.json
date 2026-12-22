@@ -1,0 +1,43 @@
+{
+  "id": "time-a-day-to-answer",
+  "card": "fork",
+  "decision": 93,
+  "domain": "stays",
+  "text": "A guest in Toronto asks for a flat in Rome. The host has twenty-four hours to say yes, and after that the request is over, and the guest’s money is free again. A program looks every minute which requests are over. On the last weekend of March, the clocks in Italy were set forward. That night, eleven hosts wrote to complain. One of them had pressed “Yes” after twenty-three and a half hours, and was told: “Too late.”",
+  "reasons": [
+    {
+      "id": "a-length",
+      "text": "Twenty-four hours are a length, and no clock on a wall changes that"
+    },
+    {
+      "id": "host-in-rome",
+      "text": "The host lives by the clock in Rome, so that clock must count"
+    },
+    {
+      "id": "day-and-hour",
+      "text": "The request came at a certain hour, and the same hour tomorrow is the end"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "If somebody asks on Saturday at two in the afternoon, the same hour on Sunday is only twenty-three hours away that weekend. A program that thinks in hours on a wall takes an hour away in spring and gives one away in autumn. But what was promised is a length of time. So take the moment of the request, add twenty-four hours and save that. The machine only has to compare it with now. For the host it is shown by the clock in Rome.",
+    "cost": "The host’s page has to turn it into an hour in Rome, and on two nights a year that hour surprises people.",
+    "whatFlips": "If the rule said “by noon on the next day”, the host’s clock would count.",
+    "reason": "a-length",
+    "decidedBy": [
+      "The host has twenty-four hours to say yes",
+      "A program looks every minute which requests are over"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-5545",
+        "for": "The difference between an hour on a clock and a point on a common line"
+      },
+      {
+        "source": "w3c-time-zones",
+        "for": "Working out lengths needs points on a common line"
+      }
+    ]
+  }
+}

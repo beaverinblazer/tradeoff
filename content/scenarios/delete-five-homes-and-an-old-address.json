@@ -1,0 +1,48 @@
+{
+  "id": "delete-five-homes-and-an-old-address",
+  "card": "compare",
+  "decision": 96,
+  "cases": [
+    {
+      "domain": "stays",
+      "text": "A host deleted one of six homes in May. In January the site writes: “Your six homes were booked on 900 nights.”"
+    },
+    {
+      "domain": "documents",
+      "text": "A lawyer deleted an account and comes back a year later. “This email address is taken,” says the page. No account can be found."
+    }
+  ],
+  "choices": [
+    {
+      "id": "one-forgot",
+      "text": "One part of the program still counts what the others no longer show"
+    },
+    {
+      "id": "too-early",
+      "text": "It was deleted before everything was finished"
+    },
+    {
+      "id": "wrong-button",
+      "text": "Somebody deleted something else than they meant to"
+    },
+    {
+      "id": "no-way-back",
+      "text": "Nobody can bring back what was deleted"
+    }
+  ],
+  "key": {
+    "answer": "one-forgot",
+    "why": "In both, the row is still there with a mark on it, and nearly every page leaves it out. The yearly letter doesn’t, and neither does the check for addresses. Such marks have to be remembered in each new query, by people who weren’t there when it was agreed. And in the second case there is one more question: why is anything still there after a year?",
+    "runs": [],
+    "sources": [
+      {
+        "source": "brandur-soft-deletion",
+        "for": "A forgotten mark shows deleted rows in some query sooner or later"
+      },
+      {
+        "source": "google-aip-164",
+        "for": "What is marked should have a day on which it really goes"
+      }
+    ]
+  }
+}

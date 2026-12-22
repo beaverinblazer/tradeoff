@@ -1,0 +1,24 @@
+{
+  "id": "green-on-friday-red-on-monday",
+  "unit": 20,
+  "place": 5,
+  "title": "Green on Friday, red on Monday",
+  "story": "On Friday all 1,340 tests of the order service are green, so on Monday morning it goes live. By ten past nine nobody can pay. The payment provider wants one more field with each payment, since the weekend. It had written to us about that in spring, and somebody had answered “thank you”.\n\nIn our tests nobody ever talks to the provider. That would take three seconds each time, and cost something. A small program of ours answers in its place. It is quick and friendly, and it always says yes.\n\n“I would like to work with somebody like that,” says Marek.",
+  "diagram": {
+    "id": "green-on-friday",
+    "step": 1
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the box through which Friday could look so good.",
+    "key": {
+      "answer": "player",
+      "why": "Our little program plays the provider as it was on the day when somebody wrote it. The provider has changed since, and nobody told the program. So on Friday the tests showed that our service gets on well with our own idea of the provider. That doesn’t make it a bad program: with the real one, 1,340 tests would wait for more than an hour. What was missing is somebody who compares the two. A handful of the same tests against the provider’s own practice system, every night, would have been red on Sunday. And letters from the provider should go to people who do more than say thank you.",
+      "runs": ["player", "player", "player"]
+    }
+  },
+  "ladder": {
+    "decision": 98,
+    "steps": [1, 2, 3, 4]
+  }
+}

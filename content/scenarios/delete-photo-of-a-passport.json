@@ -1,0 +1,43 @@
+{
+  "id": "delete-photo-of-a-passport",
+  "card": "fork",
+  "decision": 96,
+  "domain": "stays",
+  "text": "Before a stay, a guest sends the host a photo of a passport. The host compares the names and presses “Checked, delete”. That happens 7,000 times a day. If a host has pressed too soon, the guest sends the photo again, which takes a minute. Last year that was asked for about thirty times. A programmer would like to keep the photos for a week, hidden, “to be on the safe side”. Somebody else has read in the newspaper what a stolen photo of a passport costs: about €15.",
+  "reasons": [
+    {
+      "id": "worth-stealing",
+      "text": "What is kept can be stolen, and a new photo takes a minute"
+    },
+    {
+      "id": "pressed-too-soon",
+      "text": "Hosts do press too soon, and a week would give them time to notice it"
+    },
+    {
+      "id": "who-was-there",
+      "text": "Someone may ask later who has stayed in the house"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "“To be on the safe side” would mean that about 49,000 passports lie there at any time, 7,000 for each day of the week. For a thief that is more than half a million euros. On the other side stand thirty hosts a year, and each of them is helped by a new photo in a minute. So the photo should go when the host presses, and it shouldn’t get into any backup at all, or only for a short time.",
+    "cost": "Thirty times a year a guest has to take a photo again.",
+    "whatFlips": "If a photo couldn’t be had again, some days to take it back would be worth thinking about.",
+    "reason": "worth-stealing",
+    "decidedBy": [
+      "the guest sends the photo again, which takes a minute",
+      "That happens 7,000 times a day"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "gdpr-17",
+        "for": "Personal data that is no longer needed for its purpose has to go"
+      },
+      {
+        "source": "sre-data-integrity",
+        "for": "A long delay doesn’t suit data that must surely be gone soon"
+      }
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "id": "tests-kinder-than-life",
+  "card": "compare",
+  "decision": 98,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "In the tests of a shop, a program plays the bank and says yes in a millisecond. On the first day the bank takes nine seconds, and people press “Pay” three times."
+    },
+    {
+      "domain": "public",
+      "text": "In the tests of a tax form, a program plays the register of citizens. It knows Anna, Ben and Carl. On the first day Mrs. O’Neill-Şahin types in her name, and the form breaks."
+    }
+  ],
+  "choices": [
+    {
+      "id": "too-kind",
+      "text": "What answered in the tests was kinder than what answers in life"
+    },
+    {
+      "id": "too-few-tests",
+      "text": "There were too few tests, and more of the same would have helped"
+    },
+    {
+      "id": "other-side-changed",
+      "text": "The other side had changed something, and nobody had been told"
+    },
+    {
+      "id": "not-ours",
+      "text": "The mistake was made on the other side, and only they can put it right"
+    }
+  ],
+  "key": {
+    "answer": "too-kind",
+    "why": "The bank is slow and the register has long names, and both have always been so. But whoever writes a program that plays them thinks of a good day. A thousand more tests with Anna, Ben and Carl would all have been green. It has to learn the bad days too, slow answers, none at all, strange names. And now and then the same tests have to go to the bank and the register themselves.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "swe-book-larger-testing",
+        "for": "What stands in is written by somebody who can be wrong about the original"
+      },
+      {
+        "source": "swe-book-test-doubles",
+        "for": "It is worth as much as it behaves like the original"
+      }
+    ]
+  }
+}
