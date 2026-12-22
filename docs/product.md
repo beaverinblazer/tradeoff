@@ -50,7 +50,7 @@ The unit of learning is a **decision**: a fork that comes up again and again in 
 | 2 | Nobody waits any more: three other services only need to know | A queue or pub/sub | A broker to run; the news is a little late |
 | 3 | Analysts want to read last month's orders again | An event log, such as Kafka | Partitions, retention and its running cost |
 | 4 | An order may never be saved without being announced | A database table as an outbox, feeding the log | A table to empty; receivers still see repeats |
-| 5 | The next message is a question, and the customer waits for the answer | Back to a direct call | If the other side is down, so are we |
+| 5 | The kitchen may now refuse an order, and the customer must see that at once | Back to a direct call, to the kitchen | If the kitchen service is down, the order fails |
 
 Kafka matters only where it wins and where it loses. The outlines of all the ladders are in [`docs/ladders/`](ladders/README.md).
 

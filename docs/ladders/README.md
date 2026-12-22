@@ -15,8 +15,9 @@ a mistake.
 
 ## How to read a ladder
 
-- **Setting** stays the same through the steps. It is in the food-delivery company, but it is not the
-  story: a number or a detail in a step belongs to that step only.
+- **Setting** stays the same through the steps. Where each step is a new case, such as another kind of
+  data, it says so. It is in the food-delivery company, but it is not the story: a number or a detail
+  in a step belongs to that step only.
 - **What changes** is the one new thing. Each step starts from the step before: whatever it doesn't
   name stays as it was. Where the best choice needs more than that one thing, such as a team to run
   it, the step says that it is there. When a step moves on to other data or another task, what was
@@ -35,6 +36,9 @@ a mistake.
 
 ## Rules
 
+- One thing changes at each step, and most ladders keep one situation throughout. A step moves to
+  other data or another task only where the decision is really made anew for each one, and then the
+  Setting says so.
 - 3 to 5 steps; 6 only where the map has five options.
 - Every option wins at least once, and at least one step goes back.
 - No step's wording names its answer or points straight at it.

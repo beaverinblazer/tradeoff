@@ -725,11 +725,12 @@ and answer keys must find a source for each one they use.
 | **C.** Run open source ourselves | Load is large and steady, the skills are in the team, and the bill or the vendor's limits hurt |
 
 - **What decides:** is it our advantage; steady or spiky load; who is on call; cost at our size; how hard it is to leave.
-- **What flips it:** a bill that outgrows the cost of a team moves B to C; losing the one expert moves C to B.
+- **What flips it:** a bill that outgrows the cost of a team moves B to C; no longer having people who can run it moves C to B.
 - **Easily confused with:** 14 (splitting services is about our own code, not whose code); 50 (whose software it is, not what it runs on); 63 (a lower bill without changing who runs it); 69 (the same question for a model, where quality differs too); 79 (whether we need another system at all).
 - **Contested:** Microsoft's guide says to prefer a managed platform unless you need the control. 37signals expected to save at least $1.5 million a year (its own rough estimate, 2023) by moving to machines it owns, with a team of the same size, and still sees the cloud as right for young companies and very uneven load. They split on whether an established company gets its money's worth. This covers renting against owning the machines, not every managed service against running the same software ourselves.
 - **Sources:**
   - [Azure: use platform as a service](https://learn.microsoft.com/en-us/azure/architecture/guide/design-principles/managed-services) (docs): prefer a managed platform when you don't need control of the infrastructure.
+  - [Azure: Kubernetes at the edge](https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/choose-kubernetes-edge-compute-option) (docs): run it yourself when you need the control and your team can own its operations.
   - [37signals: we have left the cloud](https://world.hey.com/dhh/we-have-left-the-cloud-251760fb) (essay): the opposite case for owned machines, with expected savings, and when it does not hold.
 - **DDIA:** chapter 1.
 
@@ -769,7 +770,7 @@ and answer keys must find a source for each one they use.
 
 | Option | Wins when |
 | --- | --- |
-| **A.** It asks us every so often (polling) | Minutes of delay are fine, changes are few, or the other side cannot receive calls |
+| **A.** It asks us every so often (polling) | A long delay is fine, or the other side cannot receive calls |
 | **B.** We call it (webhook) | The other side is a server with an address, news should arrive soon, and asking would mostly find nothing new |
 | **C.** A connection stays open (WebSocket or streaming) | A person is watching a screen and updates come every few seconds |
 
@@ -964,6 +965,7 @@ and answer keys must find a source for each one they use.
 - **What decides:** number of teams reading; how long the data lives; who upgrades first; cost of one bad message.
 - **What flips it:** keeping events for replay rules out A; producers outside our builds move B to C; one producer and one consumer move C to A.
 - **Easily confused with:** 4 (API callers can stay on an old version; stored data cannot); 51 (rows in a table can be rewritten).
+- **No source yet:** A rests on no source, and Confluent says that [production needs its registry](https://docs.confluent.io/platform/current/schema-registry/why.html). Until one is found, A can't be the one right answer of a card.
 - **Sources:**
   - [Confluent: schema evolution](https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html) (docs): kinds of compatibility, and which side upgrades first in each.
   - [Protocol Buffers guide](https://protobuf.dev/programming-guides/proto3/) (docs): never reuse a field number; reserve deleted ones.
@@ -1027,11 +1029,12 @@ and answer keys must find a source for each one they use.
 | **C.** Shard the same tables over many machines, by hand or with a database that does it (such as Citus) | Writes or data outgrow the biggest sensible machine, and most requests fit in one shard |
 
 - **What decides:** is it reads or writes that hurt; months of headroom; do requests cross the split; time the move takes; team.
-- **What flips it:** a read problem moves C back to 6; a year of headroom shrinking to months moves A to C.
+- **What flips it:** a read problem moves C back to 6: copies and caches are the cheaper way to spread reads, though sharding spreads them too when each read names its shard key; a year of headroom shrinking to months moves A to C.
 - **Easily confused with:** 1 (the general question of scale); 6 (read load needs copies, not splits); 10 (a different kind of database may split by itself); 16 (more leaders for the same data add no write capacity); 20 (what to split by, once you do); 60 (splitting for separation, even when the data is small).
 - **Contested:** Sharding late means doing it under pressure, and sharding early means paying for it for years. Notion says it waited too long, but also lists the risks of doing it too soon.
 - **Sources:**
   - [MongoDB: sharding](https://www.mongodb.com/docs/manual/sharding/) (docs): bigger machine against many, the added complexity, and queries that must ask every shard.
+  - [Azure: PostgreSQL read replicas](https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas) (docs): copies for heavy reading where some delay is fine; not for heavy writing.
   - [Citus: what it is](https://docs.citusdata.com/en/stable/get_started/what_is_citus.html) (docs): PostgreSQL that shards tables over machines by itself.
   - [Notion: sharding Postgres, 2021](https://www.notion.com/blog/sharding-postgres-at-notion) (essay): why it became necessary, and the wish to have done it sooner.
 - **DDIA:** chapters 1, 2, 7, 8.
@@ -2125,8 +2128,8 @@ and answer keys must find a source for each one they use.
 | Option | Wins when |
 | --- | --- |
 | **A.** A session kept on the server | Access must end at once, and one system checks it |
-| **B.** A signed token that carries everything (such as JWT) | Many services check it, and waiting some minutes for it to expire is fine |
-| **C.** A short token plus a stored one to renew it | Many services check it, and access must end within minutes |
+| **B.** A signed token that carries everything (such as JWT) | Many services check it, and waiting until it expires, such as the end of a shift, is fine |
+| **C.** A short token plus a stored one to renew it | Many services check it, access must end within minutes, and nobody will sign in that often |
 
 - **What decides:** how fast access must end; how many services check; cost of a lookup.
 - **What flips it:** “shut this person out now” moves B to C or A; a fifth service that must ask the session store on every request moves A to C.

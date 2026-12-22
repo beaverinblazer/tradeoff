@@ -11,13 +11,13 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | One application checks it, and access must end the moment someone is shut out | **A** session on the server | A lookup on every request | OWASP: session management |
-| 2 | Twelve services check it, and asking one store each time is too slow. Being shut out a quarter of an hour late is fine | **B** signed token | It can't be taken back before it ends | OWASP: JSON Web Tokens |
-| 3 | A stolen courier's account must be shut within five minutes, and nobody will sign in again every five minutes | **C** short token plus a stored one | Renewing all the time, and stored tokens to replace at each use | OWASP: JSON Web Tokens; RFC 9700 |
+| 2 | Twelve services check it, and asking one store each time is too slow. People sign in once a shift, and it is fine if someone is shut out only when the shift ends | **B** signed token | It can't be taken back before it ends | OWASP: JSON Web Tokens |
+| 3 | A stolen courier's account must now be shut within five minutes. People still sign in once a shift | **C** short token plus a stored one | Renewing all the time, and stored tokens to replace at each use | OWASP: JSON Web Tokens; RFC 9700 |
 | 4 | It is the page where staff change bank details: one application checks it, and access must end at once | ↩ **A** session on the server | A lookup on every request | OWASP: session management |
 
 ### 43. How do people prove who they are when they sign in?
 
-**Setting:** signing in to the delivery company. We are able to run sign-in and account recovery safely.
+**Setting:** signing in to the delivery company. We are able to run sign-in and account recovery safely. Each step is about other people.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -58,7 +58,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | One small system and one team. Nothing in it is sensitive, and nothing outside can reach it | **A** the private network | Whoever gets in may call everything: a risk taken knowingly | NIST SP 800-207, which advises against it |
 | 2 | One restaurant chain's server must call it from outside | **B** a shared key | An owner for each key, and a way to replace it in minutes | Cloudflare, Thanksgiving 2023 |
 | 3 | The callers are forty services of six teams, and one that is broken into must not open the rest | **C** an identity of its own | Something that hands out and renews identities, and may not fail | Google Cloud: BeyondProd |
-| 4 | The next caller is outside again: one partner, whose system can only send a key | ↩ **B** a shared key | An owner for the key, and a way to replace it in minutes | Cloudflare, Thanksgiving 2023 |
+| 4 | The next caller is outside again: one partner, with an old system that can't renew anything by itself | ↩ **B** a shared key | An owner for the key, and a way to replace it in minutes | Cloudflare, Thanksgiving 2023 |
 
 ## Unit 7: When things are slow or full
 
@@ -70,7 +70,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | It asked for a price. The network drops a call now and then, asking twice is safe, and nobody above us retries | **B** retry with limits | A longer wait, and a little more load | AWS Builders' Library: timeouts and retries |
 | 2 | The price service is overloaded | **A** give up | The customer sees “try again later” | AWS Builders' Library: timeouts and retries; Google SRE book, ch. 22 |
-| 3 | The call was for the receipt by email: it must go out, but not now | **C** do it later | A queue to run, and a receipt that comes late or twice | [AWS Lambda: asynchronous retries](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html) |
+| 3 | The call was for the receipt by email. Nobody waits for it, but a customer without one complains | **C** do it later | A queue to run, and a receipt that comes late or twice | [AWS Lambda: asynchronous retries](https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html) |
 | 4 | The call reads a menu from one of three equal copies. None is overloaded, but one call in a hundred is very slow | **D** ask a second copy | A few more requests in all | The Tail at Scale |
 | 5 | At lunch all three copies are overloaded | ↩ **A** give up | Some menus don't open | The Tail at Scale; Google SRE book, ch. 22 |
 
@@ -81,8 +81,8 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | “People also ordered” is down | **B** the page without it | Some extra sales, and a page that must be built to live without its parts | [AWS: graceful degradation](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_graceful_degradation.html) |
-| 2 | The menu service is down. A menu from ten minutes ago is right for nearly everyone | **C** an older answer | Now and then a dish that is gone; say how old the menu is | Azure: circuit breaker |
-| 3 | The payment provider is down | **A** a clear error | Lost orders | needs a source: when a wrong answer is worse than none |
+| 2 | The menu service is down. Menus change once or twice a day | **C** an older answer | Now and then a dish that is gone; say how old the menu is | Azure: circuit breaker |
+| 3 | The payment provider is down | **A** a clear error | Lost orders | Azure: circuit breaker; [Stripe: low-level errors](https://docs.stripe.com/error-low-level.md) |
 | 4 | We add a second provider. It takes a tenth of the payments every day and can carry them all | ↩ **C** another path | Two contracts, two systems, and the work of keeping both in use | AWS Builders' Library: avoiding fallback |
 | 5 | To save money, the second provider got no more payments, and that was a year ago | ↩ **A** a clear error | Lost orders | AWS Builders' Library: avoiding fallback |
 
@@ -101,14 +101,14 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 27. More work arrives than we can do. What gives?
 
-**Setting:** the 12:00 rush, with every machine we have already running.
+**Setting:** the 12:00 rush, with every machine we have already running. The work is choosing which dishes to suggest to each person.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | The work is sending receipts. The rush lasts ten minutes, and a late receipt is still a receipt | **A** queue it | Everything in the queue is late | [Azure: queue-based load leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling); [AWS: fail fast and limit queues](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_fail_fast.html) |
-| 2 | The work is taking orders: people wait at the screen and leave after a few seconds | **B** refuse some early | Some are turned away, so decide whom first | AWS Builders' Library: load shedding |
-| 3 | The work is suggesting dishes, and people accept the plain list of best sellers | **C** do less for each | A worse page, and a second way of making it to keep in order | Google SRE book, ch. 21 |
-| 4 | Even with the plain list, twice as many ask as we can serve | ↩ **B** refuse some early | Some are turned away | AWS Builders' Library: load shedding; Google SRE book, ch. 21 |
+| 1 | The suggestions go into tomorrow's email, and the rush lasts ten minutes | **A** queue it | Everything in the queue is done later | [Azure: queue-based load leveling](https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling); [AWS: fail fast and limit queues](https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_mitigate_interaction_failure_fail_fast.html) |
+| 2 | They are now for the screen, where people leave after a few seconds | **B** refuse some early | Some are turned away, so decide whom first | AWS Builders' Library: load shedding |
+| 3 | In a trial, people ordered just as much when they saw the best sellers | **C** do less for each | A worse page, and a second way of making it to keep in order | Google SRE book, ch. 21 |
+| 4 | Even so, twice as many ask as we can serve | ↩ **B** refuse some early | Some are turned away | AWS Builders' Library: load shedding; Google SRE book, ch. 21 |
 
 ### 48. How far may one failure spread?
 
@@ -151,13 +151,13 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 51. How do we change the shape of a table that is in use?
 
-**Setting:** the orders database, in use day and night.
+**Setting:** the orders database, in use day and night. Each step is another change.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | A new column that may stay empty. The table is large, but the database adds such a column without rewriting it | **A** one direct change | A short limit on waiting for the lock, and trying again | PostgreSQL: ALTER TABLE; GoCardless, 2015 |
 | 2 | The address moves to a table of its own, while old and new code both run | **B** in steps | Weeks in which both places are written | Stripe: Online migrations at scale; [GitLab: avoiding downtime in migrations](https://docs.gitlab.com/development/database/avoiding_downtime_in_migrations/) |
-| 3 | A number column must become larger, which locks half a billion rows for hours. Both versions of the code can live with it, and there is room for a second copy | **C** rebuild a copy and swap | Twice the space for a while, and a tool with limits of its own | PostgreSQL: ALTER TABLE; gh-ost |
+| 3 | A number column must become larger, which locks half a billion rows for hours. Both versions of the code can live with it, and the disk is less than half full | **C** rebuild a copy and swap | Twice the space for a while, and a tool with limits of its own | PostgreSQL: ALTER TABLE; gh-ost |
 | 4 | The same change, on the table of 5,000 delivery zones | ↩ **A** one direct change | A lock for a moment | PostgreSQL: ALTER TABLE |
 
 ### 45. How do we get data back after someone destroys it?
@@ -186,7 +186,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 38. What wakes someone at night, and what can wait?
 
-**Setting:** alarms for the order system, which people use at all hours.
+**Setting:** alarms for the order system, which people use at all hours. Each step is another alarm, or a new fact about it.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -199,15 +199,15 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 21. How do we stop two requests from spoiling each other's change?
 
-**Setting:** the main database, which sees every change.
+**Setting:** how many portions a restaurant can still sell today.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | The last portion of a dish: the count may not fall below zero | **A** one atomic step | The rule must fit into one statement | PostgreSQL: transaction isolation |
-| 2 | Two people may edit the same menu text, for ten minutes each. It seldom happens | **C** check a version | The second one must look again and redo it | [RFC 9110: If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) |
-| 3 | A voucher budget that dozens of orders change in the same second, and our code must work something out between reading and saving | **B** lock the row | Everyone waits in line, and two locks can block each other | [PostgreSQL: explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) |
-| 4 | “At least one courier on duty in each zone”: a rule over many rows, changed from many places in the code | **D** serializable | Some transactions fail and must run again | PostgreSQL: transaction isolation |
-| 5 | “One courier for each order”: one unique value | ↩ **A** one atomic step | The rule must fit into one constraint | [PostgreSQL: constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) |
+| 1 | The count of one dish may not fall below zero | **A** one atomic step | The rule must fit into one statement | PostgreSQL: transaction isolation |
+| 2 | Our code must now work something out between reading the count and saving it. Two orders for the same dish at once are rare | **C** check a version | The second one must look again and redo it | [RFC 9110: If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) |
+| 3 | At lunch, dozens of orders for the same dish now arrive in the same second | **B** lock the row | Everyone waits in line, and two locks can block each other | [PostgreSQL: explicit locking](https://www.postgresql.org/docs/current/explicit-locking.html) |
+| 4 | The rule is now “at most fifty portions in all”, over the rows of every dish, and many places in the code change them | **D** serializable | Some transactions fail and must run again | PostgreSQL: transaction isolation |
+| 5 | The total now has a row of its own, and an order only takes its portions off it | ↩ **A** one atomic step | The rule must fit into one statement | PostgreSQL: transaction isolation; [PostgreSQL: constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) |
 
 ### 22. How do we keep one business step correct across several services?
 
@@ -218,12 +218,12 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | The order and its items sit in two services that could have one owner, and it must be all or nothing | **A** one database | The two can no longer go separate ways | [Azure: microservice boundaries](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries) |
 | 2 | The order must also be paid through an outside provider, and then reach the kitchen. The teams want to stay independent | **D** saga by events | Nobody sees the whole, and each step needs a way to undo it | Azure: saga |
 | 3 | There are now six steps, and support must see where an order is stuck | **C** saga with a conductor | One more part to build and keep running, and states that are undone later | Azure: saga |
-| 4 | The step is between two of our own databases, close together. Either can refuse, neither can be undone, both support a joint commit, and a short wait is fine | **B** two-phase commit | Waiting for each other, and locks that stay if the coordinator dies | PostgreSQL: PREPARE TRANSACTION; PostgreSQL wiki: atomic commit |
-| 5 | One team takes over both databases, and nothing stands against joining them | ↩ **A** one database | The two can no longer go separate ways | [Azure: microservice boundaries](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries) |
+| 4 | The step is between two of our own databases, close together, both on PostgreSQL. Either can refuse, neither can be undone, and a short wait is fine | **B** two-phase commit | Waiting for each other, and locks that stay if the coordinator dies | PostgreSQL: PREPARE TRANSACTION; PostgreSQL wiki: atomic commit |
+| 5 | One team takes over both databases | ↩ **A** one database | The two can no longer go separate ways | [Azure: microservice boundaries](https://learn.microsoft.com/en-us/azure/architecture/microservices/model/microservice-boundaries) |
 
 ### 23. How do we make sure a retry does not do it twice?
 
-**Setting:** messages and calls that may arrive twice.
+**Setting:** messages and calls that may arrive twice. Each step is a new case.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -235,18 +235,18 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 29. How do we make sure only one worker does this?
 
-**Setting:** jobs that several copies of the same program could pick up.
+**Setting:** what each restaurant earned today. Several copies of the same program could work it out.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | Clearing out old pictures every night: twice only wastes work | **B** lock with a time limit | Now and then two do it after all | Redis: distributed locks |
-| 2 | Writing the day's payout file. A worker froze, woke up after its lock had ended, and wrote over the newer file. The storage can refuse an old number | **C** lock plus rising number | Everything that is written to must check the number | Redis: distributed locks |
-| 3 | Giving an order to a courier: the result is one record | **A** database rule | It works only where the result is one record | [PostgreSQL: constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) |
-| 4 | Warming up the cache before lunch: twice only wastes work | ↩ **B** lock with a time limit | Now and then two do it after all | Redis: distributed locks |
+| 1 | It goes into one file a day, which people only read | **B** lock with a time limit | Now and then two do it after all | Redis: distributed locks |
+| 2 | The bank now pays from the file. A worker froze, woke up after its lock had ended, and wrote over the newer file. The storage can compare a value sent with each write | **C** lock plus rising number | Everything that is written to must check the number | Redis: distributed locks |
+| 3 | The result is no longer a file but one database record for each restaurant and day | **A** database rule | It works only where the result is one record | [PostgreSQL: constraints](https://www.postgresql.org/docs/current/ddl-constraints.html) |
+| 4 | It is a file again, and people only read it | ↩ **B** lock with a time limit | Now and then two do it after all | Redis: distributed locks |
 
 ### 49. Must this rule never be broken, or may we break it and repair it?
 
-**Setting:** promises made to customers and restaurants.
+**Setting:** promises made to customers and restaurants. Each step is another promise.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |

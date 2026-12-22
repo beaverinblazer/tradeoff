@@ -17,12 +17,12 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 61. What runs this big job over our data?
 
-**Setting:** jobs that read very much at once.
+**Setting:** jobs that read very much at once. Each step is another job.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Last month's delivery times: 40 GB once the rest is filtered out | **A** one machine | It must be run again from the start if it fails | Scalability! But at what COST? |
-| 2 | The question is now over all years. The data is already in the warehouse, and SQL can say it | **B** a query in the warehouse | A price for each run | [Snowflake: Snowpark](https://docs.snowflake.com/en/developer-guide/snowpark/index) |
+| 2 | Orders per district and month, over all years. Analysts already query this data every day where it lies | **B** a query in the warehouse | A price for each run | [Snowflake: Snowpark](https://docs.snowflake.com/en/developer-guide/snowpark/index) |
 | 3 | 200 TB of photos in file storage must go through our own program, which the warehouse can't run | **C** a cluster over files | A cluster that someone must look after | [AWS: when to use Athena](https://docs.aws.amazon.com/athena/latest/ug/when-should-i-use-ate.html) |
 | 4 | The cluster's next job reads 60 GB after filtering | ↩ **A** one machine | It must be run again from the start if it fails | Scalability! But at what COST? |
 
@@ -40,25 +40,25 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 62. Events can arrive late. When do we call a total final?
 
-**Setting:** totals over orders and deliveries.
+**Setting:** totals over orders and deliveries. Each step is another total.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | A wall screen with orders a minute. It only guides, and we measured that one event in a thousand is late | **C** drop what comes late | A total that is always slightly too low | Apache Flink: Windows; The Dataflow Model |
-| 2 | Deliveries per restaurant and day. Couriers' phones are offline for hours, and restaurants can take a correction | **B** publish now, correct later | Numbers that change after someone has read them | The Dataflow Model; Apache Flink: Windows |
-| 3 | Couriers' weekly pay: the bank transfer goes out once. What comes after it goes into next week's pay | **A** wait, then publish once | Everyone waits for the slowest phone | The Dataflow Model |
+| 2 | Deliveries per restaurant and day. Couriers' phones are offline for hours, and nobody minds if yesterday's number moves | **B** publish now, correct later | Numbers that change after someone has read them | The Dataflow Model; Apache Flink: Windows |
+| 3 | Couriers' weekly pay: a bank transfer can't be called back. What comes after it goes into next week's pay | **A** wait, then publish once | Everyone waits for the slowest phone | The Dataflow Model |
 | 4 | A preview of that pay, which couriers look at during the week | ↩ **B** publish now, correct later | Numbers that change after someone has read them | The Dataflow Model |
 
 ## Unit 16: Personal data
 
 ### 33. How long do we keep personal data, and in what form?
 
-**Setting:** what the company knows about customers and couriers, in the EU.
+**Setting:** what the company knows about customers and couriers, in the EU. Each step is about another kind of data, or a new use of it.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Couriers' routes: they settle complaints for a month, and after that only totals matter | **B** keep, then delete or summarise | A job that finds every copy, and questions we can no longer answer | GDPR, Article 5 |
-| 2 | Invoices, which bookkeeping law tells us to keep for years | **A** keep it | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17 |
+| 2 | Invoices: the law wants every detail for seven years, and a customer asks us to remove theirs now | **A** keep it | Storage to guard for years, and explaining it to people who ask to be erased | GDPR, Article 17 |
 | 3 | Customers' birth dates: “they may be useful one day” | **C** don't collect | An idea that comes later starts with no data | GDPR, Article 5 |
 | 4 | A birth date is now needed for orders with alcohol, until the order is handed over | ↩ **B** keep, then delete | A job that finds every copy | GDPR, Article 5 |
 
@@ -68,11 +68,11 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | Past delivery addresses, to plan where couriers wait: close to why we have them, and nobody is surprised | **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
+| 1 | Addresses that customers gave us for a delivery, used again to plan next week's routes | **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
 | 2 | A city wants to know how many meals go to each large district | **C** only totals | Less detail, and small numbers hidden | Working Party: anonymisation; NIST SP 800-188 |
-| 3 | The use is about people one by one: offers built from what each person ordered, which goes beyond what they expect. They can really say no | **B** ask first | Many will say no, and may change their mind | GDPR Article 6(4) |
-| 4 | The people are our couriers: their routes would show who is getting slow. They would be harmed by it, and can't freely say no | **D** don't | We don't learn it | GDPR recital 43; GDPR Article 6(4) |
-| 5 | The use is to warn customers who ordered a dish that has been called back, as anyone who ate it would expect | ↩ **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
+| 3 | The use is about people one by one: offers built from what each person ordered. Whoever says no still gets everything else | **B** ask first | Many will say no, and may change their mind | GDPR Article 6(4) |
+| 4 | The people are our couriers: their routes would show who is getting slow, and we decide who gets shifts | **D** don't | We don't learn it | GDPR recital 43; GDPR Article 6(4) |
+| 5 | The use is to call customers who ordered a dish that can make them ill | ↩ **A** it fits the old use | Saying so openly, and writing down why it fits | GDPR Article 6(4) |
 
 ### 66. May a machine decide this about a person?
 
@@ -89,7 +89,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 64. Who holds the key that can read this data?
 
-**Setting:** what the company stores about people.
+**Setting:** what the company stores about people. Each step is about other data, or a new need.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -121,7 +121,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 | --- | --- | --- | --- | --- |
 | 1 | We don't know yet whether any model can do it | **A** the largest | The highest price and the longest wait | OpenAI, A practical guide to building agents |
 | 2 | Our own tests now exist, the cheapest one we tried passes them, and there are a million messages a month | **B** a small one | Testing again whenever something changes | OpenAI, A practical guide to building agents; Anthropic, Choosing the right model |
-| 3 | One message in ten is a long dispute that the small one fails. A cheap check can tell which, and we have enough checked examples to tune it | **C** small first, large when needed | Two models and the check between them | FrugalGPT |
+| 3 | One message in ten is a long dispute that the small one fails. The first lines show which ones, and thousands of past ones are marked | **C** small first, large when needed | Two models and the check between them | FrugalGPT |
 | 4 | The disputes have changed, and the check can no longer tell them apart | ↩ **A** the largest | The highest price for every message | FrugalGPT |
 
 **Also right at step 1:** start with a small model and move up only where tests show a gap. Vendors advise both.
@@ -133,8 +133,8 @@ Moves fast: these six carry the map's dates for 67 to 72.
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | We want the strongest models, and load goes up and down | **A** hosted | A price for each call, and a model that is retired on the provider's date | OpenAI, API deprecations |
-| 2 | A new contract says that no message may reach an outside provider. A model we are free to download passes our tests | **B** our own servers | Machines to keep busy, and upgrades | Cost-benefit of on-premise LLM deployment |
-| 3 | Couriers need short phrases translated in a cellar with no connection, and a model that fits on their phones passes the tests for that | **C** on the user's device | A weaker model, and a large download | Chrome for Developers, Client-side AI |
+| 2 | A new contract says that no message may reach an outside provider. A weaker model, which anyone may use, passes our tests for this | **B** our own servers | Machines to keep busy, and upgrades | Cost-benefit of on-premise LLM deployment |
+| 3 | Couriers need short phrases translated in a cellar with no connection. An even weaker model passes our tests for that | **C** on the user's device | A weaker model, and a large download | Chrome for Developers, Client-side AI |
 | 4 | The next feature is used a few hundred times a day, and its texts may go to a provider under its terms | ↩ **A** hosted | A price for each call, and a model that is retired on the provider's date | Cost-benefit of on-premise LLM deployment; OpenAI, API deprecations |
 
 ### 70. The model's answers fall short. Do we put more in the prompt, look things up, or train it?
@@ -145,7 +145,7 @@ Moves fast: these six carry the map's dates for 67 to 72.
 | --- | --- | --- | --- | --- |
 | 1 | It doesn't know our refund rules, which are three pages long | **A** all in the prompt | Three pages sent with every question | OpenAI, Optimizing LLM accuracy |
 | 2 | It also needs the house rules of 40,000 restaurants | **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Lost in the Middle |
-| 3 | The facts are right now, but it still doesn't judge disputes the way our support team does, however we explain it. We have 2,000 good examples | **C** train them in | Training again when the model changes | OpenAI, Optimizing LLM accuracy |
+| 3 | The facts are right now, but it still doesn't judge disputes the way our support team does, however we explain it. We have 2,000 answers from that team | **C** train them in | Training again when the model changes | OpenAI, Optimizing LLM accuracy |
 | 4 | What it lacks is facts again: opening hours, which change every day | ↩ **B** look them up | A search that can miss the right page | Retrieval-Augmented Generation; Does Fine-Tuning LLMs on New Knowledge Encourage Hallucinations? |
 
 ### 71. Who judges whether the AI's answers are good enough to release?
@@ -166,9 +166,9 @@ Moves fast: these six carry the map's dates for 67 to 72.
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | A draft of a menu text, which the restaurant's owner reads and changes | **A** nothing, but marked as made by AI | A silly draft now and then | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai), only for the reverse: the risk rises when mistakes are hard to see |
-| 2 | An answer straight to a customer that names a refund. A sum that isn't in our table can be recognised | **B** an automatic check | A safe standard answer when the check says no | Moffatt v. Air Canada (essay only) |
-| 3 | An answer about allergies: a mistake is dangerous and hard to see. There are ten a day | **C** a person | Waiting, and the time of someone who knows | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai); [Anthropic: usage policy](https://www.anthropic.com/legal/aup) |
-| 4 | There are now 3,000 a day, approved without reading. Answers may only repeat lines from the list of ingredients word for word, so any other sentence can be recognised | ↩ **B** an automatic check | A safe standard answer more often | Anthropic, Claude Code auto mode; OWASP LLM05:2025 |
+| 2 | An answer straight to a customer that names a refund. A sum that isn't in our table can be recognised | **B** an automatic check | A safe standard answer when the check says no | Moffatt v. Air Canada (essay only); [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer |
+| 3 | An answer in free text about allergies: a mistake is dangerous and hard to see. There are ten a day, and a cook has time for them | **C** a person | Waiting, and the time of someone who knows | [Microsoft: overreliance on AI](https://learn.microsoft.com/en-us/ai/playbook/technology-guidance/overreliance-on-ai/overreliance-on-ai); [Anthropic: usage policy](https://www.anthropic.com/legal/aup) |
+| 4 | Such answers may now only repeat lines, word for word, from the ordered dish's own list of ingredients | ↩ **B** an automatic check | A safe standard answer more often | [Bedrock: automated reasoning checks](https://docs.aws.amazon.com/bedrock/latest/userguide/integrate-automated-reasoning-checks.html), only for checking first and falling back to a safe answer; OWASP LLM05:2025 |
 
 ## Unit 18: AI agents
 
@@ -176,7 +176,7 @@ Moves fast: these five carry the map's dates for 73 to 77.
 
 ### 73. Do we fix the steps, or let the model choose them?
 
-**Setting:** handling complaints.
+**Setting:** handling complaints. Each step is another task.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -187,25 +187,25 @@ Moves fast: these five carry the map's dates for 73 to 77.
 
 ### 74. One agent or several?
 
-**Setting:** larger jobs given to agents.
+**Setting:** larger jobs given to agents. Each step is another job.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Rewrite one restaurant's menu, where each change relies on the ones before | **A** one agent | It does one thing after another, within one memory | Anthropic, multi-agent research system; Cognition |
 | 2 | Compare the food rules of twenty cities: independent parts, a lot to read, nothing to change, and an answer that is worth much | **B** a leader with helpers | About 15 times the tokens of a chat (2025) | Anthropic, multi-agent research system |
-| 3 | Change the pay rules in our code: again each change relies on the ones before, and a missed mistake is costly | **C** a separate checker | A second run, and remarks that are not all right | Cognition (essay only) |
+| 3 | Change the pay rules in our code: again each change relies on the ones before, and a missed mistake is costly | **C** a separate checker | A second run, and remarks that are not all right | Cognition (essay only); [Claude Code: best practices](https://code.claude.com/docs/en/best-practices), only as a vendor's advice. The evidence is weak: a [2026 preprint](https://arxiv.org/html/2603.12123v2) found no clear gain over one review in the same session |
 | 4 | Plan one city's launch. Helpers tried it, and their choices don't fit together | ↩ **A** one agent | It does one thing after another, within one memory | Anthropic, multi-agent research system; Why Do Multi-Agent LLM Systems Fail? |
 
 **Split:** step 2. One side reports large gains for broad reading. The other finds the gains over one agent often small, and stays with **A**.
 
 ### 75. What may the agent do without asking a person?
 
-**Setting:** an agent that helps with support.
+**Setting:** an agent that helps with support. Each step is another act.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | It is new, and nobody knows yet how it behaves | **A** only read | People still do every act themselves | OWASP LLM06:2025 |
-| 2 | It has done well for a month, and the next act is a refund of up to 20 euros. The payment system can hold that limit | **B** act within limits | Some wrong refunds, each of them small | OWASP LLM06:2025; OpenAI, A practical guide to building agents |
+| 2 | It has done well for a month, and the next act is a refund. The payment system refuses anything above 20 euros | **B** act within limits | Some wrong refunds, each of them small | OWASP LLM06:2025; OpenAI, A practical guide to building agents |
 | 3 | The next act is closing a restaurant's account: costly and public, a few times a week | **C** ask each time | A person's time, and a wait | OWASP LLM06:2025; OpenAI, A practical guide to building agents |
 | 4 | The next act is correcting an address. It asks 300 times a day, and every request is approved unread | ↩ **B** act within limits | A few wrong corrections, which can be undone | Anthropic, Claude Code auto mode |
 
@@ -215,15 +215,15 @@ Moves fast: these five carry the map's dates for 73 to 77.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | It sums up public reviews for our staff. It sees nothing private and can send nothing, so the worst a planted line can do is a poor summary | **D** filter and watch | A silly summary now and then | Meta, Agents Rule of Two |
-| 2 | It should now thank reviewers by email, and could also read their orders, which it doesn't need for that | **A** take something away: the orders | A thank-you that knows nothing about the order | Meta, Agents Rule of Two |
+| 1 | It sums up public reviews for our staff. The worst a planted line can do is a poor summary | **D** filter and watch | A silly summary now and then | Meta, Agents Rule of Two |
+| 2 | It should now thank reviewers by email. It was given everything we know about them, their orders included | **A** take something away: the orders | A thank-you that knows nothing about the order | Meta, Agents Rule of Two |
 | 3 | It must answer questions about orders by email: strangers' text, private data and sending, thousands of times a day. What each message asks for fits a short form, and a poorer answer now and then is acceptable | **B** keep the reader apart | Some questions it can no longer answer | Design Patterns; CaMeL |
 | 4 | The questions are now disputes that fit no form, fifteen a day | **C** a person approves | A person reads each one before it goes out | Meta, Agents Rule of Two |
 | 5 | There are 900 a day, more than anyone can read. Most fit a form after all, and the rest may get a poorer answer | ↩ **B** keep the reader apart | Some disputes it can no longer answer | Design Patterns; Anthropic, Claude Code auto mode (from 75) |
 
 ### 77. What does the agent remember?
 
-**Setting:** the helper for restaurants.
+**Setting:** the helper for restaurants. Each step is another task.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |

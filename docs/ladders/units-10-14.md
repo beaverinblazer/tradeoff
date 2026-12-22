@@ -6,7 +6,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 53. What do people run: pages from the server, an app in the browser, or an installed app?
 
-**Setting:** the screens of the delivery company.
+**Setting:** the screens of the delivery company. Each step is about another screen.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -28,29 +28,29 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 55. Many people watch the same thing live. How does each change reach them?
 
-**Setting:** screens that move by themselves.
+**Setting:** one counter of free pizzas on a match night.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A chat between one customer and one courier | **A** every change to everyone | Work that grows with watchers times changes | Discord: Maxjourney (essay only) |
-| 2 | A map for the dispatch team: 400 couriers, each moving several times a second | **B** a summary every moment | The positions in between are never shown | Lightstreamer: General Concepts |
-| 3 | A match night: a million people watch one counter of free pizzas, and some seconds late is fine | **C** watchers fetch a shared copy | It is always some seconds old, and the same for all | Fastly: Request collapsing |
-| 4 | The staff channel of one city: thirty people, and each must get every message soon | ↩ **A** every change to everyone | Work that grows with watchers times changes | Discord: Maxjourney (essay only) |
+| 1 | Thirty people in the office watch it, and it changes a few times a minute | **A** every change to everyone | Work that grows with watchers times changes | [Azure SignalR: performance](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-concept-performance), only for the cost; Discord: Maxjourney |
+| 2 | The match begins, and the number changes hundreds of times a second | **B** a summary every moment | The numbers in between are never shown | Lightstreamer: General Concepts |
+| 3 | It is now on everyone's phone: a million people watch, and some seconds late is fine | **C** watchers fetch a shared copy | It is always some seconds old, and the same for all | Fastly: Request collapsing |
+| 4 | The match is over: only the thirty in the office still watch, and it changes a few times a minute | ↩ **A** every change to everyone | Work that grows with watchers times changes | [Azure SignalR: performance](https://learn.microsoft.com/en-us/azure/azure-signalr/signalr-concept-performance), only for the cost; Discord: Maxjourney |
 
 ### 56. How does video reach the people who watch it?
 
-**Setting:** video in the company's apps.
+**Setting:** a chef who cooks for the company's app.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A ten-second clip of a dish | **A** one file | One quality for every connection | [Apple: Using HTTP Live Streaming](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/StreamingMediaGuide/UsingHTTPLiveStreaming/UsingHTTPLiveStreaming.html), an archived page (2016) |
-| 2 | A forty-minute course for new couriers, watched on the tram | **B** short pieces in several qualities | Every quality must be made and stored | RFC 8216 |
-| 3 | A customer shows support a damaged order, and they talk about it | **C** a live two-way connection | Servers that hold each connection, and a higher cost for each viewer | Cloudflare Stream: WebRTC |
-| 4 | A chef cooks live for 20,000 people who only watch; ten seconds behind is fine | ↩ **B** short pieces in several qualities | Some seconds of delay | RFC 8216 |
+| 1 | A ten-second clip, which looks good enough in one quality on every phone | **A** one file | One quality for every connection | [Apple: Using HTTP Live Streaming](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/StreamingMediaGuide/UsingHTTPLiveStreaming/UsingHTTPLiveStreaming.html), an archived page (2016) |
+| 2 | The whole forty minutes, recorded, and watched on the tram | **B** short pieces in several qualities | Every quality must be made and stored | RFC 8216 |
+| 3 | The chef now cooks live, and the viewers talk with the chef | **C** a live two-way connection | Servers that hold each connection, and a higher cost for each viewer | Cloudflare Stream: WebRTC |
+| 4 | There are now 20,000 viewers, who only watch; ten seconds behind is fine | ↩ **B** short pieces in several qualities | Some seconds of delay | RFC 8216 |
 
 ### 94. Which way do large uploads travel?
 
-**Setting:** files that people send us.
+**Setting:** files that people send us. Each step is another kind of file.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -74,7 +74,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 58. How do we find what is nearby?
 
-**Setting:** the map behind the apps.
+**Setting:** the map behind the apps. Each step is another question to the map.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -109,7 +109,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 16. How many copies accept writes?
 
-**Setting:** the company runs in two regions, far apart.
+**Setting:** the company runs in two regions, far apart. Each step is about another kind of data.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -131,7 +131,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 18. How fresh must this read be?
 
-**Setting:** reads that could go to a copy of the database that is some seconds behind.
+**Setting:** reads that could go to a copy of the database that is some seconds behind. Each step is a new read.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -142,13 +142,13 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 28. Two places changed the same thing without seeing each other. Which change stays?
 
-**Setting:** data that is changed in two regions, or on two phones.
+**Setting:** data that is changed in two regions, or on two phones. Each step is about another kind of data.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | A person's choice of language: if one of two changes is lost, they set it again | **A** the last one | One change vanishes without a word | Cassandra: Dynamo architecture (from 16) |
 | 2 | A family's basket, filled on two phones | **B** merge by a rule | A dish that was taken out can come back | Dynamo |
-| 3 | The allergy notes of one customer, changed by two people at once: both matter, and no rule is safe | **C** keep both and ask | Someone must decide, and until then there are two | CouchDB: conflicts |
+| 3 | The allergy notes of one customer, changed by two people at once: one wrote “no nuts”, the other “nuts are fine, no milk” | **C** keep both and ask | Someone must decide, and until then there are two | CouchDB: conflicts |
 | 4 | A customer's account: it belongs to one country, and a longer trip from elsewhere is fine | **D** one home per record | A slower write from abroad, and none while the home region is cut off | [CockroachDB: regional tables](https://www.cockroachlabs.com/docs/stable/regional-tables); AWS: disaster recovery options (from 35) |
 | 5 | A courier's last position: only that courier's phone writes it | ↩ **A** the last one | An older position is gone, which is what we want | Cassandra: Dynamo architecture (from 16) |
 
@@ -174,19 +174,19 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | It fills a third of its machine and grows by a few percent a month | **A** not yet | A larger machine now and then, and one that everything depends on | MongoDB: sharding |
 | 2 | Couriers' positions now cause most of the writes, soon more than the machine can take, and nothing is joined with them | **B** some tables on their own | No change that covers both databases at once | [Azure: data partitioning](https://learn.microsoft.com/en-us/azure/well-architected/design-guides/partition-data) |
 | 3 | Writing orders alone will outgrow the largest sensible machine within months, and most requests are about one restaurant | **C** shard | A long move, questions that must ask every shard, and shards to balance | MongoDB: sharding; Citus: what it is |
-| 4 | A closer look shows that the load is reads, not writes | ↩ **A** not yet | Copies or a cache to look after instead (see 6) | [Azure: PostgreSQL read replicas](https://learn.microsoft.com/en-us/azure/postgresql/read-replica/concepts-read-replicas) |
+| 4 | New orders level off, and people reading old ones now fill the machine | ↩ **A** not yet | Copies or a cache to look after instead (see 6) | Azure: PostgreSQL read replicas; MongoDB: sharding, which says that sharding spreads reads too |
 
 **Split:** step 3, if there is still a year of room. One side starts now, since moving under pressure is worse. The other waits, since the price of sharding is paid every day from then on.
 
 ### 20. What do we split the data by?
 
-**Setting:** the data no longer fits one machine and will be split.
+**Setting:** data that no longer fits one machine and will be split. Each step is about another kind of data, or a new fact about it.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | Orders: nearly every request is about one restaurant, and none is huge | **A** customer | A question across restaurants asks every shard | Citus: choosing the column |
 | 2 | One chain now makes a fifth of all orders, too much for one shard | **D** combined key, the chain split further | Reading that chain means gathering its parts | DynamoDB: write sharding |
-| 3 | Receipts: each is read alone, by its id, and load must be even | **B** hashed id | No reading of neighbours | [MongoDB: hashed sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/) |
+| 3 | Receipts: each is read alone, by its id | **B** hashed id | No reading of neighbours | [MongoDB: hashed sharding](https://www.mongodb.com/docs/manual/core/hashed-sharding/) |
 | 4 | A price list by name of dish: read in stretches, from “pizza a” to “pizza z”, and new names land everywhere | **C** range | Some stretches get busy and must be split again | Bigtable: schema design |
 | 5 | The events of each order, read in the order in which they happened. Sorted by time alone, all new ones would land in one place | ↩ **D** combined key: hash the order, sort by time | No stretch of time across all orders | Bigtable: schema design |
 
@@ -198,10 +198,10 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | Two thousand small cafés, and the cost of each one matters most | **A** shared tables | One forgotten filter shows one café another's data, and restoring one alone is hard | Azure: tenancy patterns; Atlassian, April 2022 |
 | 2 | Eighty restaurant groups, each of which wants to be restored alone. The upkeep of every database is automated | **B** a database each | Every change of a table, eighty times | Azure: tenancy patterns |
-| 3 | A hospital caterer, whose contract says that nothing may be shared | **C** a full copy each | The highest cost, and one more system to release to | Azure Architecture Center: tenancy models |
-| 4 | Small cafés again, thousands of them, and upgrading their databases one by one has become the team's main work | ↩ **A** shared tables | Restoring one alone is hard | Citus: designing your SaaS database (essay only) |
+| 3 | The eighty groups have become three thousand, and upgrading their databases is now the team's main work | ↩ **A** shared tables | Restoring one alone gets hard, which they were used to | Citus: designing your SaaS database (essay only); [Azure: multitenant storage](https://learn.microsoft.com/en-us/azure/architecture/guide/multitenant/approaches/storage-data), only for how the work grows with the number of databases |
+| 4 | A hospital caterer joins, whose contract says that nothing may be shared | **C** a full copy each | The highest cost, and one more system to release to | Azure Architecture Center: tenancy models |
 
-**Split:** step 4. One side says that thousands of customers call for shared tables. The other keeps **B** at very large numbers, with better automation.
+**Split:** step 3. One side says that thousands of customers call for shared tables. The other keeps **B** at very large numbers, with better automation.
 
 ## Unit 14: Surviving, and what it costs
 
@@ -218,7 +218,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 37. How do we have enough machines for the peak, and what do we pay for it?
 
-**Setting:** the servers that take orders. The database can follow.
+**Setting:** the servers that take orders. The database can follow. Each step is another peak.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -236,5 +236,5 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | It rose by 40% in a year, and orders rose by 60% | **A** nothing | A large number to explain | FinOps Framework: unit economics |
 | 2 | A look inside: a third of the machines do nothing at night | **C** use less | Time to find them, and care not to stop something in use | FinOps Framework: usage optimization |
 | 3 | What is left runs all day, and will still be there in two years | **B** pay less for the same | A promise for one to three years | FinOps Framework: rate optimization; AWS: Savings Plans |
-| 4 | One part, traffic between zones, now makes a third of the bill. Changing the design would pay for itself in four months | **D** a cheaper design | Four months of engineers' time, and new faults | FinOps Framework: usage optimization |
+| 4 | One part, traffic between zones, now makes a third of the bill. The work to avoid it would pay for itself in four months | **D** a cheaper design | Four months of engineers' time, and new faults | FinOps Framework: usage optimization |
 | 5 | The next idea would take two people half a year and save 300 euros a month | ↩ **A** nothing | A bill that stays as it is | FinOps Framework: usage optimization |

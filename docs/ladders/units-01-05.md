@@ -10,11 +10,11 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | We open next month. Nobody knows how many will order, and the code is small enough to replace in weeks | **A** today's load | A known limit, and a redesign if we pass it | Sacrificial Architecture (essay only) |
+| 1 | We open next month. Nobody knows how many will order, and the code is small enough to replace in weeks | **A** today's load | A known limit, and a redesign if we pass it | Sacrificial Architecture (essay only); [Azure: cost optimization](https://learn.microsoft.com/en-us/azure/well-architected/cost-optimization/principles), only for not building past planned growth |
 | 2 | Orders have doubled every three months for a year; the code can still be replaced in weeks | **A** still | The same; watch how close the limit is | [Azure: performance efficiency](https://learn.microsoft.com/en-us/azure/well-architected/performance-efficiency/principles), only for waiting with large changes until real use is measured |
-| 3 | The code has grown: replacing it would now take half a year | **B** about 10× | Work now for load that is not here yet | Sacrificial Architecture (essay only) |
+| 3 | The code has grown: replacing it would now take half a year | **B** about 10× | Work now for load that is not here yet | [Jeff Dean, WSDM 2009 slides](https://static.googleusercontent.com/media/research.google.com/en//people/jeff/WSDM09-keynote.pdf); Sacrificial Architecture |
 | 4 | A signed contract brings 50 times the orders on 1 September | **C** the final scale | Months of work before the first extra order, and a costly mistake if the contract falls through | [Google SRE book, ch. 27](https://sre.google/sre-book/reliable-product-launches/), only for asking for capacity well ahead |
-| 5 | The same date, but for the offers page, which can be replaced in a week | ↩ **A** today's load | Doing it again later, which is cheap here | Scalability! But at what COST? |
+| 5 | The part in question is a new page for party orders. Nobody knows whether anyone will open it, and it can be replaced in a week | ↩ **A** today's load | Doing it again later, which is cheap here | Scalability! But at what COST? |
 
 ### 2. Do we build it, rent it as a managed service, or run open source ourselves?
 
@@ -25,8 +25,8 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | We need routes, as every delivery company does. Use is small and uneven | **B** managed service | A bill that grows with use, and the vendor's limits | Azure: use platform as a service |
 | 2 | Customers choose us for hot food from two kitchens on one bike, and nothing on the market plans that | **A** build | A team of our own, for years | [UK GovS 005: Digital](https://www.gov.uk/government/publications/government-functional-standard-govs-005-digital/government-functional-standard-govs-005-digital-html), only for building when no product meets a need |
 | 3 | Vendors now sell the same thing, as good as ours, so customers no longer choose us for it | ↩ **B** managed service | Moving over, and one more vendor to depend on | Azure: use platform as a service |
-| 4 | Use has become large and steady, and the bill is above what a team to run it would cost | **C** run it ourselves | Being on call, upgrades, spare machines | 37signals (essay only) |
-| 5 | The engineer who knew how to run it leaves | ↩ **B** managed service | The higher bill again | [Azure SQL: which kind](https://learn.microsoft.com/en-us/azure/azure-sql/azure-sql-iaas-vs-paas-what-is-overview?view=azuresql), only for running it yourself when the people for it are there |
+| 4 | Use has become large and steady, and the bill is above what a team to run it would cost | **C** run it ourselves | Being on call, upgrades, spare machines | 37signals (essay only), for the cost; Azure: Kubernetes at the edge, only for needing a team that can run it |
+| 5 | The engineer who knew how to run it leaves | ↩ **B** managed service | The higher bill again | Azure: Kubernetes at the edge, only for running it yourself when a team can own it |
 
 **Split:** step 4. One side stays with **B**, because an established company still gets its money's worth from a managed platform. The other takes **C**. Our sources split over machines, not over every managed service.
 
@@ -38,7 +38,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | A few thousand dishes, and in a test the database answers fast enough | **A** use what we run | Clumsier queries, and plainer ranking | PostgreSQL: full-text search (from 10); Choose Boring Technology |
 | 2 | A million dishes, and in a test the database is ten times too slow. A named team will look after what comes next | **B** add a new one beside it | A second system to learn, watch and repair for years | “One Size Fits All” |
-| 3 | The engine we added can't do what we need next, and a newer one can do that and all of its work. We will finish the move | **C** replace the old one | A move that must be finished; two systems until it is | Choose Boring Technology (essay only) |
+| 3 | The engine we added can't do what we need next. A newer one can, and it does everything the old one does. Two people have time for it until summer | **C** replace the old one | A move that must be finished; two systems until it is | [Software Engineering at Google, ch. 15](https://abseil.io/resources/swe-book/html/ch15.html); Choose Boring Technology |
 | 4 | The search in question is for our own staff: a small list, and in a test the main database is fast enough | ↩ **A** use what we run | A plainer search for staff | PostgreSQL: full-text search (from 10) |
 
 ### 34. How reliable does this have to be?
@@ -62,7 +62,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | The callers are restaurants' own programmers, with whatever tools they have | **A** REST | Some screens need several calls, and the contract is looser | Microsoft: gRPC compared with HTTP APIs |
 | 2 | The callers are our own services, which call each other all day and stream positions | **B** gRPC | Browsers can't call it directly, and people can't read it as it is | Microsoft: gRPC compared with HTTP APIs |
-| 3 | The callers are eight different screens, each with its own mix of data. One team can own the graph | **C** GraphQL | No caching by URL, and a limit needed on what one query may cost | GraphQL: caching |
+| 3 | The callers are eight different screens, each with its own mix of data. One team can look after the whole API | **C** GraphQL | No caching by URL, and a limit needed on what one query may cost | GraphQL: caching |
 | 4 | It opens to partners we don't know | ↩ **A** REST | Fixed answers again, which fit no screen perfectly | Microsoft: gRPC compared with HTTP APIs |
 
 ### 4. How do we change an API that others already use?
@@ -85,7 +85,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Its tills sit behind a firewall that lets no call in; a few minutes' delay is bearable | **A** they ask us | Many calls that find nothing, and news as old as the gap between them | GitHub: about webhooks |
 | 2 | The chain now has a server with an address | **B** we call them | Repeats, wrong order, and a way to catch up on what was missed | GitHub: about webhooks; Stripe: webhooks |
 | 3 | The receiver is a person at a kitchen screen that changes every few seconds | **C** an open connection | Connections to hold, and to open again after every drop | RFC 6455 |
-| 4 | The receiver is the tills' server again, but what it waits for is our list of holidays, which changes twice a year | ↩ **A** they ask us | Calls that nearly always find nothing | GitHub: about webhooks |
+| 4 | The receiver is the tills' server again, but what it waits for is our list of holidays, and hearing of a change a day late does no harm | ↩ **A** they ask us | A change that is seen late | GitHub: about webhooks |
 
 ### 91. How does a long list get split into pages?
 
@@ -102,12 +102,12 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 9. How are requests spread over our servers?
 
-**Setting:** several equal servers behind a balancer.
+**Setting:** several equal servers behind a balancer. The callers are our own services.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | The callers are trackers with a protocol of their own, not HTTP. Connections are short and alike | **A** by connection | The balancer can't see how much work each one brings | [Microsoft: gRPC performance](https://learn.microsoft.com/en-us/aspnet/core/grpc/performance), only for HTTP/1.1; other protocols: needs a source |
-| 2 | The callers are our own services, over gRPC: a few connections that stay open all day. Requests cost about the same | **B** by request, in turn | The balancer must read each request, so encryption ends there | Kubernetes blog: gRPC Load Balancing without Tears |
+| 1 | They open one short HTTP connection for each call, and the calls are all alike | **A** by connection | The balancer can't see how much work each one brings | [Microsoft: gRPC performance](https://learn.microsoft.com/en-us/aspnet/core/grpc/performance) |
+| 2 | They now keep a few connections open all day and send every call over them, as gRPC does. Calls still cost about the same | **B** by request, in turn | The balancer must read each request, so encryption ends there | Kubernetes blog: gRPC Load Balancing without Tears |
 | 3 | Some requests now take fifty times as long as others | **C** to the least busy | Counting work in progress, and taking out a broken server that answers fast with errors | Google SRE Book: Load Balancing in the Datacenter |
 | 4 | What makes a request slow is building a menu. Each server now keeps the menus it has built in memory | **D** by key | A lost server means building its menus again | Consistent Hashing with Bounded Loads |
 | 5 | One chain's menu has grown to a third of all requests | ↩ **C** to the least busy | Every server now builds that menu for itself | Consistent Hashing with Bounded Loads |
@@ -116,22 +116,22 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 6. How do we make reads fast for hot data?
 
-**Setting:** pages that are slow because of what they read from the main database.
+**Setting:** the page that lists a city's restaurants. It is slow because of what it reads from the main database.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | The restaurant page is slow, and the query plan shows that one query reads the whole table | **E** index and tune | A little more work on every write | PostgreSQL: indexes |
-| 2 | Every query is well served now, but at lunch the same 200 menus are read thousands of times a second. A minute old is fine | **A** cache with expiry | Menus up to a minute old, and a slow read after each expiry | AWS: caching strategies |
-| 3 | A sold-out dish must show on the very next read, which must be fast too. All menu changes go through one service | **B** write-through cache | Every change is written twice, also for menus that nobody opens | AWS: caching strategies |
-| 4 | The slow page is now the search page: hardly anyone filters the same way twice, and seconds old is fine | **C** read replicas | Whole copies to pay for, each a little behind | AWS: read replicas |
-| 5 | The slow page is now “best dishes of the month”: one fixed question that adds up millions of rows | **D** precomputed view | A result as old as its last refresh, and the work of refreshing | Azure: materialised view |
-| 6 | The slow page is now the support screen, where one new filter reads the whole table | ↩ **E** index and tune | One more index to keep up on every write | PostgreSQL: indexes |
+| 1 | The query plan shows that one query reads the whole table | **E** index and tune | A little more work on every write | PostgreSQL: indexes |
+| 2 | Every query is well served now, but at lunch the same few lists are read thousands of times a second. A minute old is fine | **A** cache with expiry | Lists up to a minute old, and a slow read after each expiry | AWS: caching strategies |
+| 3 | A restaurant that closes must be gone on the very next read, which must be fast too. All such changes go through one service | **B** write-through cache | Every change is written twice, also for lists that nobody opens | AWS: caching strategies |
+| 4 | The page now also shows each restaurant's average delivery time this month, added up from millions of rows. An hour old is fine | **D** precomputed view | A result as old as its last refresh, and the work of refreshing | Azure: materialised view |
+| 5 | People can now filter the page, and hardly anyone does it the same way twice. Some seconds old is now fine for all of it | **C** read replicas | Whole copies to pay for, each a little behind | AWS: read replicas |
+| 6 | Among the filters is a new one, for which the database reads the whole table | ↩ **E** index and tune | One more index to keep up on every write | PostgreSQL: indexes |
 
 **Also right at step 3:** delete the copy on every write (8 **B**), if one slow read after a change is acceptable.
 
 ### 7. Where does the cached copy live?
 
-**Setting:** things that are read far more often than they change.
+**Setting:** things that are read far more often than they change, one kind after another. Each step is a new case.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
@@ -149,7 +149,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 1 | Chains' own systems write menus straight into our database | **A** expiry | Wrong for up to the set time | AWS: caching strategies (from 6) |
 | 2 | All menu changes now go through our own code | **B** delete on write | One slow read after each change; a delete that fails leaves the old menu there, so keep an expiry too | Scaling Memcache at Facebook |
 | 3 | At 12:00 thousands ask for the same menu in the second it goes missing, and the database falls over | **D** serve old, refresh behind | Some people see the old menu a moment longer | RFC 5861; Scaling Memcache at Facebook |
-| 4 | What is cached is a photo: replaced now and then, never edited | **C** versioned key | Every page must learn the new name, and old files pile up | MDN: HTTP caching (from 7) |
+| 4 | What is cached is a photo of a dish. Restaurants upload another one now and then | **C** versioned key | Every page must learn the new name, and old files pile up | MDN: HTTP caching (from 7) |
 | 5 | It is menus again, in a quiet town, and a partner's system writes them into the database itself | ↩ **A** expiry | Wrong for up to the set time again | AWS: caching strategies (from 6) |
 
 **Also right at step 2:** write-through (6 **B**), when even the first read after a change must be fast.
@@ -164,7 +164,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | --- | --- | --- | --- | --- |
 | 1 | Orders: they point to customers, dishes and payments, and must change together with them | **A** relational | A change of shape needs planning, and all writes go to one machine | Azure: data store models |
 | 2 | Couriers' positions: tens of thousands of writes a second, always read by the courier's id | **C** wide-column or key-value | No joins, and no questions we didn't plan for | Bigtable |
-| 3 | Menus from hundreds of chains: read and saved whole, nearly every field differs, and too many for one machine. Each request names its restaurant | **B** document | Questions across menus are hard, and nothing checks the fields for us | Azure: data store models; PostgreSQL: JSON types |
+| 3 | Menus: many millions of them from all over the world, too many for one machine. Each is read and saved whole, nearly every field differs, and each request names its restaurant | **B** document | Questions across menus are hard, and nothing checks the fields for us | Azure: data store models; PostgreSQL: JSON types |
 | 4 | The same menus, but people search them by words and want the best match first; the database's own search was tried and falls short | **D** search engine beside it | A second copy to keep in step, and one more system | Azure: data store models; PostgreSQL: full-text search |
 | 5 | Accounts linked by shared cards and addresses: fraud checks follow those links all day, for a number of steps nobody knows | **E** graph | One more kind of store, with rarer skills | SQL Server: graph overview |
 | 6 | The same question, but asked twice a month | ↩ **A** relational | A slow, harder query now and then | PostgreSQL: recursive queries |
@@ -194,23 +194,23 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 
 ### 41. How should the storage engine write to disk?
 
-**Setting:** stores for orders and for couriers' positions.
+**Setting:** the store of couriers' positions.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | Orders: read far more than written, often a range of dates | **A** update in place | More disk space, and more written for each small change | Optimizing Space Amplification in RocksDB; MyRocks |
-| 2 | Every position of every courier: far more writes than reads, more than the disk can keep up with | **B** append and merge | Slower range reads, and merging in the background that can stall | MyRocks |
-| 3 | Only the newest position of each courier: it fits in memory, and the smallest delay is worth its price | **C** keep it all in memory | The price of memory, and the last second of writes in a crash | Redis: Persistence |
-| 4 | Past routes: few new ones, read in long ranges, and people feel the pauses that merging brings | ↩ **A** update in place | The larger disk again | MyRocks |
+| 1 | Few couriers so far. Writes are moderate, and people mostly read whole routes | **A** update in place | More disk space, and more written for each small change | Optimizing Space Amplification in RocksDB; MyRocks |
+| 2 | Every phone now sends its position each second, more writes than the disk can keep up with | **B** append and merge | Slower range reads, and merging in the background that can stall | MyRocks |
+| 3 | Only the newest position of each courier counts now. All of them fit in memory, the smallest delay is worth its price, and losing the last second does no harm | **C** keep it all in memory | The price of memory, and the last second of writes in a crash | Redis: Persistence |
+| 4 | Routes are kept again, but phones send only once a minute, and people who read routes feel every uneven delay | ↩ **A** update in place | The larger disk again | MyRocks |
 
 ### 12. Do we keep only the current state, or every change?
 
-**Setting:** what the company knows about its restaurants and couriers.
+**Setting:** what the company charges and pays.
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | A restaurant's choice of colours for its page: nobody will ask how it got there | **A** current state | The past is gone | Azure: event sourcing |
-| 2 | Dish prices: restaurants ask who changed one, and when | **B** state plus history | A second table, written together with the first | [SQL Server: temporal tables](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/overview) |
+| 1 | Dish prices. Nobody asks what a price used to be | **A** current state | The past is gone | Azure: event sourcing |
+| 2 | Restaurants now ask who changed a price, and when | **B** state plus history | A second table, written together with the first | [SQL Server: temporal tables](https://learn.microsoft.com/en-us/sql/relational-databases/tables/temporal/overview) |
 | 3 | Couriers' pay: past months must be worked out again whenever the rules change, and the team can carry the extra complexity | **C** events as the source | Old event formats to support for ever, slow rebuilding, and erasing one person gets hard | Azure: event sourcing |
 | 4 | New pay rules now count only from the day they start, so nothing past is worked out again. Couriers still ask what changed, and when | ↩ **B** state plus history | Rebuilding the past is no longer possible, only reading it | Azure: event sourcing |
 
@@ -240,7 +240,7 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | 2 | Nobody waits for an answer any more: couriers, messages and loyalty points only need to know, and orders come in bursts | **B** queue or pub/sub | A broker to run, repeats to handle, and news that is a little late | AWS SQS: visibility timeout |
 | 3 | Analysts want to read last month's orders again, from the start | **C** event log | Partitions, how long to keep events, and a higher running cost | Kafka: introduction |
 | 4 | Now and then an order is saved but never announced, because the service stopped in between. That may not happen | **D** outbox table, feeding **C** | A table to empty, and receivers that still see repeats | AWS: transactional outbox |
-| 5 | The next message is a question: is this address in our area? The customer waits for the answer | ↩ **A** direct call | If the other side is down, so are we | [Azure: interservice communication](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication) |
+| 5 | The kitchen may now refuse an order, and the customer must see that at once | ↩ **A** direct call, to the kitchen | If the kitchen service is down, the order fails; the others still hear through the log | [Azure: interservice communication](https://learn.microsoft.com/en-us/azure/architecture/microservices/design/interservice-communication) |
 
 **Also right at step 4:** the table alone, when there are few orders and nobody reads old events.
 
@@ -275,9 +275,9 @@ How to read these: [README](README.md). Options, conditions and sources: the [co
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
 | 1 | The tool for signing up restaurants: small, unused on Sundays, and easy to switch back | **A** all at once | A short break, and all the risk on one day | Azure: strangler fig |
-| 2 | The whole order system: large, but each request can be sent to the old or the new | **B** piece by piece | Two systems for a long time, with data to keep in step | Azure: strangler fig |
-| 3 | The piece that works out couriers' pay: a wrong sum is costly, the old sums are right, and working them out twice pays nobody twice | **C** run both and compare | Everything runs twice, and someone explains every difference | GitHub: move fast and fix things (essay only) |
-| 4 | The piece that charges cards: a second run would charge twice, and can't be held back | ↩ **B** piece by piece | Mistakes show only on real payments, so start with few | needs a source: what can't be run twice |
+| 2 | The whole order system: large, and every request to it passes one gateway | **B** piece by piece | Two systems for a long time, with data to keep in step | Azure: strangler fig |
+| 3 | The piece that works out couriers' pay. A wrong sum is costly, the old sums are right, and working out a sum moves no money | **C** run both and compare | Everything runs twice, and someone explains every difference | [Software Engineering at Google, ch. 14](https://abseil.io/resources/swe-book/html/ch14.html); GitHub: move fast and fix things |
+| 4 | The piece that charges cards: a second run would charge twice, and can't be held back | ↩ **B** piece by piece | Mistakes show only on real payments, so start with few | [Flagger: mirroring](https://docs.flagger.app/usage/deployment-strategies) |
 | 5 | The old system will be switched off in six weeks, before the pieces could be done | ↩ **A** all at once | All the risk on one day, so practise the switch and the way back | TSB bank, 2018, only for what a failed move costs |
 
 **Also right at step 3:** **C** inside **B**: compare this piece, then switch it.
