@@ -1,0 +1,18 @@
+{
+  "id": "how-a-copy-catches-up",
+  "area": "copies-and-splitting",
+  "title": "How a copy catches up",
+  "text": "A new copy can’t simply read all the tables: they change while it reads. So it starts from a backup. The backup knows at which place in the log of changes it was begun, and from there the copy reads the log until it has caught up. If its line is cut later, it goes on where it had stopped.\nThat only works while the main machine still has that part of the log. If it is gone, the copy starts again with a new backup. If the main machine keeps everything until the copy has read it, a copy that never comes back fills its disk.",
+  "decisions": [17, 18],
+  "sources": [
+    {
+      "source": "postgres-continuous-archiving",
+      "for": "A backup of a running database becomes whole by reading all the log written since it was begun"
+    },
+    {
+      "source": "postgres-warm-standby",
+      "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+    }
+  ],
+  "ddia": [6]
+}

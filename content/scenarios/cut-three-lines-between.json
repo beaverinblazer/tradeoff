@@ -1,0 +1,36 @@
+{
+  "id": "cut-three-lines-between",
+  "card": "note",
+  "note": "what-acting-as-one-costs",
+  "domain": "payments",
+  "text": "A maker of databases writes: “We have three separate lines between our cities. So our customers no longer have to choose. All copies always act as one, and they always answer.” In five years, two of the three lines were once down at the same time.",
+  "choices": [
+    {
+      "id": "true-now",
+      "text": "That is true, for a line is always left"
+    },
+    {
+      "id": "seldom-not-never",
+      "text": "The choice comes up less often, but it is still there, and someone has made it"
+    },
+    {
+      "id": "two-is-enough",
+      "text": "That would be true with only two lines as well"
+    },
+    {
+      "id": "third-city",
+      "text": "That would be true if there were a third city instead"
+    }
+  ],
+  "key": {
+    "answer": "seldom-not-never",
+    "why": "More lines make a cut rare, and that is worth its money. But one day all three are down, or a router between them. Then the database either says no or may be wrong. So ask the maker what it does then. An answer such as “that can’t happen” is one too, only not a good one.",
+    "runs": ["seldom-not-never", "seldom-not-never", "seldom-not-never"],
+    "sources": [
+      {
+        "source": "cap-perspectives",
+        "for": "When the line is cut, a service either answers and may be wrong, or stays right and doesn’t answer"
+      }
+    ]
+  }
+}

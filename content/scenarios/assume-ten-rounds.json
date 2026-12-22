@@ -1,0 +1,36 @@
+{
+  "id": "assume-ten-rounds",
+  "card": "note",
+  "note": "what-we-assume",
+  "domain": "public",
+  "text": "Five machines number the applications in a ministry. On Friday the network was so slow that the votes for a new leader came too late, ten times in a row. For four minutes no application got a number. Then all went on, and no number had been given twice. The minister’s office calls the design broken.",
+  "choices": [
+    {
+      "id": "is-broken",
+      "text": "They are right, for four minutes without a number mustn’t happen"
+    },
+    {
+      "id": "late-not-false",
+      "text": "The design did what it should: it was late, and not wrong"
+    },
+    {
+      "id": "was-lucky",
+      "text": "It was luck, for with ten votes there could have been ten leaders"
+    },
+    {
+      "id": "faster-votes",
+      "text": "It wasn’t made for voting, or it wouldn’t have needed ten tries"
+    }
+  ],
+  "key": {
+    "answer": "late-not-false",
+    "why": "That messages arrive soon is something this design needs only to get on. On Friday that didn’t hold, so it stood still. What must never happen, two equal numbers, doesn’t depend on it. Whether four minutes are too long is a good question. But then you need a better network, not a design that guesses.",
+    "runs": ["late-not-false", "late-not-false", "late-not-false"],
+    "sources": [
+      {
+        "source": "raft-paper",
+        "for": "Being right must not depend on timing; only getting on may"
+      }
+    ]
+  }
+}

@@ -105,8 +105,16 @@
   ],
   "confusedWith": [
     {
+      "decision": 16,
+      "why": "That one decides where a write may go, day by day. Two regions at work need an answer to it first."
+    },
+    {
       "decision": 25,
       "why": "That one is about one service that is gone while the rest works. Here everything in one place is gone at once."
+    },
+    {
+      "decision": 30,
+      "why": "That one is about one leader and its copies. Here a person or a program has to move everything, not only the database."
     },
     {
       "decision": 34,

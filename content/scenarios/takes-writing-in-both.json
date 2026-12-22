@@ -1,0 +1,57 @@
+{
+  "id": "takes-writing-in-both",
+  "card": "ask",
+  "decision": 16,
+  "domain": "payments",
+  "text": "“Both of our regions have to be able to write,” says a team at a payment company. “How do we set that up?” You have two questions.",
+  "questions": [
+    {
+      "id": "goes-wrong-today",
+      "text": "What goes wrong today when one of them has to write in the other?",
+      "worth": 3,
+      "why": "If it is a wait of 100 milliseconds that nobody feels, there is nothing to build. If a region stands still for hours, there is."
+    },
+    {
+      "id": "both-same-thing",
+      "text": "Can both change the same thing, and what breaks if they do?",
+      "worth": 3,
+      "why": "A balance that both may lower ends the plan. Two notes that can stand side by side don’t."
+    },
+    {
+      "id": "how-many-writes",
+      "text": "How many writes are there in a second?",
+      "worth": 1,
+      "why": "If there are too many for one machine, a second place for the same data doesn’t help: it has to do all of them too."
+    },
+    {
+      "id": "third-region",
+      "text": "Will there be a third region?",
+      "worth": 0,
+      "why": "What is hard about two is hard about three."
+    },
+    {
+      "id": "which-database",
+      "text": "Which database do they use?",
+      "worth": 0,
+      "why": "It decides how to set it up. So far nobody knows if it should be."
+    }
+  ],
+  "key": {
+    "why": "The team has brought the answer and left the reason at home. The first question looks for the pain: distance, or a cut line, or nothing. The second one finds out if two places may write at all.",
+    "runs": [
+      ["goes-wrong-today", "both-same-thing"],
+      ["both-same-thing", "goes-wrong-today"],
+      ["both-same-thing", "goes-wrong-today"]
+    ],
+    "sources": [
+      {
+        "source": "dynamodb-global-tables",
+        "for": "Two ways to write in several regions: tell the others later, or wait for another region at each write"
+      },
+      {
+        "source": "coordination-avoidance",
+        "for": "Which rules can be kept without asking each other, and which can’t"
+      }
+    ]
+  }
+}

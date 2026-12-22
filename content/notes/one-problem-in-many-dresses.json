@@ -1,0 +1,22 @@
+{
+  "id": "one-problem-in-many-dresses",
+  "area": "correctness-and-agreement",
+  "title": "One problem in many dresses",
+  "text": "Who holds the lock? Who leads? Which of two came first? In what order do all these messages count? It looks like four problems, and it is one: several machines must settle on one answer and never take it back, although some may be slow or dead.\nIf they can agree on one order for a list of entries, they have solved the rest as well: whoever’s wish stands first has the lock. So don’t build an answer for each dress. Solve it once, with something well tested. And learn to see it: it often comes without its name.",
+  "decisions": [29, 30],
+  "sources": [
+    {
+      "source": "failure-detectors",
+      "for": "Over a line without a time limit, a machine that has crashed can’t be told from one that is only very slow"
+    },
+    {
+      "source": "raft-paper",
+      "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+    },
+    {
+      "source": "chubby-paper",
+      "for": "A small store of five machines, used for choosing a leader and for names"
+    }
+  ],
+  "ddia": [10]
+}

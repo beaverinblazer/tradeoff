@@ -1,0 +1,36 @@
+{
+  "id": "wait-forty-small-theatres",
+  "card": "fork",
+  "decision": 17,
+  "domain": "events",
+  "text": "A firm sells tickets for forty small theatres. Its database has a copy in the next building, one second behind. In March the main machine died at five to eight in the evening. The copy took over, and fourteen people stood at the door with a ticket that nobody knew. To make that good cost €60 for each. It was the first time in four years. Four times a year the copy is restarted in the morning, for five minutes in which about two tickets are usually sold. The trip to it takes a millisecond. A third machine would cost €700 a month.",
+  "reasons": [
+    {
+      "id": "nearly-free",
+      "text": "To have each ticket in both buildings costs next to nothing here"
+    },
+    {
+      "id": "four-years",
+      "text": "Once in four years is too seldom to change anything"
+    },
+    {
+      "id": "must-go-on",
+      "text": "Selling may not stop at forty theatres just because a copy is being restarted"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "nearly-free",
+    "decidedBy": ["The trip to it takes a millisecond", "about two tickets are usually sold"],
+    "why": "Fourteen times €60 in four years is not much, and you could leave it at that, if the cure cost anything. It doesn’t: a millisecond for each ticket, and four mornings a year on which two people have to press again five minutes later. The third machine would save these eight buyers their five minutes, for €8,400.",
+    "cost": "Nobody can buy while the copy is down. If that ever lasts for an evening, somebody must be allowed to switch the waiting off.",
+    "whatFlips": "If the copy stood in another country, 60 milliseconds away, or were down every evening, it would be another sum.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "postgres-warm-standby",
+        "for": "Copies follow a little later unless you wait for them; waiting costs time, and writes stop if the copy is gone"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "clash-three-months-or-six",
+  "card": "compare",
+  "decision": 28,
+  "cases": [
+    {
+      "domain": "documents",
+      "text": "Two lawyers sit in two trains, both without a signal, and work on the same contract. One of them sets the notice period to three months. The other one sets it to six."
+    },
+    {
+      "domain": "public",
+      "text": "Two people from a town’s office visit the same farm on the same day. One of them notes about the well: “Drinking water.” The other one notes: “Not for drinking.” In the evening both tablets send what they have."
+    }
+  ],
+  "choices": [
+    {
+      "id": "not-in-the-data",
+      "text": "Only one can be right, and nothing in the two notes says which"
+    },
+    {
+      "id": "later-knows",
+      "text": "Whoever wrote later knew more"
+    },
+    {
+      "id": "both-can-stand",
+      "text": "Both notes can stay on the page, since they don’t disturb each other"
+    },
+    {
+      "id": "no-signal",
+      "text": "Both worked without a signal, and that has to be prevented"
+    }
+  ],
+  "key": {
+    "answer": "not-in-the-data",
+    "why": "There is no rule that gets three and six right, and none for the well. The middle would be four and a half months, and nobody wants that. The later one may be the one who knew less. And to keep both as if nothing had happened means that somebody drinks. The two people know why they wrote what they wrote. So keep both, say loudly that there are two, and ask.",
+    "runs": ["not-in-the-data", "not-in-the-data", "not-in-the-data"],
+    "sources": [
+      {
+        "source": "couchdb-conflicts",
+        "for": "Both versions are kept, one is shown, and putting them together is left to the program"
+      }
+    ]
+  }
+}

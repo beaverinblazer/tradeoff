@@ -1,0 +1,36 @@
+{
+  "id": "votes-seven-copies",
+  "card": "note",
+  "note": "counting-votes",
+  "domain": "video",
+  "text": "A video site stores in seven copies how far each person has watched a film. A write counts as soon as two copies have said yes, so that it is quick. When somebody opens the film on another device, it should always go on at the last place.",
+  "choices": [
+    {
+      "id": "two",
+      "text": "A read must ask two copies, as many as have said yes"
+    },
+    {
+      "id": "four",
+      "text": "A read must ask four copies, for that is more than half"
+    },
+    {
+      "id": "six",
+      "text": "A read must ask six copies"
+    },
+    {
+      "id": "all",
+      "text": "A read must ask all seven, because nobody knows which two have it"
+    }
+  ],
+  "key": {
+    "answer": "six",
+    "why": "The newest value may be in only two of the seven. Of five others, not one needs to have it. So only with six can you be sure that one of the two is among them: 2 + 6 is more than 7. Four would be enough if a write also waited for four. The quick write is paid for by whoever reads.",
+    "runs": ["six", "six", "six"],
+    "sources": [
+      {
+        "source": "cassandra-dynamo",
+        "for": "How many copies must answer a read or a write is chosen each time, and which change is the later one depends on clocks"
+      }
+    ]
+  }
+}

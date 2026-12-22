@@ -1,0 +1,40 @@
+{
+  "id": "takes-what-is-said-once",
+  "card": "fork",
+  "decision": 16,
+  "domain": "energy",
+  "text": "In one large city, 50,000 car chargers say every ten seconds if a car is plugged in. A charger says it once and forgets it. One machine writes everything down, and a second stands by. When the first one fails, forty seconds pass until the second has taken over. That happens about nine times a year. The city fines the firm €4,000 for each minute from which news is missing. A third machine costs €900 a month. On the map in the office a charger may be wrong for some seconds; whoever drives there sees the truth.",
+  "reasons": [
+    {
+      "id": "no-gap",
+      "text": "What isn’t taken now is lost, and a map that is wrong for seconds does no harm"
+    },
+    {
+      "id": "spread-the-load",
+      "text": "50,000 chargers are too many for one machine"
+    },
+    {
+      "id": "all-in-one-city",
+      "text": "All the chargers stand in one city, so the way to the database is short"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "no-gap",
+    "decidedBy": ["A charger says it once and forgets it", "forty seconds pass"],
+    "why": "Nine gaps of forty seconds touch at least nine minutes a year, and that is €36,000 in fines or more. A third machine costs €10,800. But it only helps if nobody has to take over: if every machine can write, two go on while the third is gone, and there is no gap. When two of them differ, the later news counts, and ten seconds later there is a newer one anyway.",
+    "cost": "A third machine, and now and then a map on which two machines tell two stories.",
+    "whatFlips": "If a charger kept its news until somebody had confirmed it, forty seconds would do no harm, and one machine with a second beside it would be enough.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "dynamo-paper",
+        "for": "Taking every write even while machines fail, and settling clashes later"
+      },
+      {
+        "source": "cassandra-dynamo",
+        "for": "Every copy takes writes, and of two changes the one with the later time counts"
+      }
+    ]
+  }
+}

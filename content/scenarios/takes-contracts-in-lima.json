@@ -1,0 +1,36 @@
+{
+  "id": "takes-contracts-in-lima",
+  "card": "fork",
+  "decision": 16,
+  "domain": "documents",
+  "text": "A law firm has offices in Lisbon and Lima. All contracts lie in one store in Lisbon. The program that both offices rent saves at every pause and lets nobody type until it has heard from the store. From Lima that takes a quarter of a second, and on bad afternoons several. Each of the 180 people there loses four minutes a day. A second store costs €1,100 a month. Both offices work on the same contract about five times a month. If both have changed the same sentence, a lawyer needs ten minutes to put it right.",
+  "reasons": [
+    {
+      "id": "near-and-seldom",
+      "text": "Lima waits all day, and the two offices seldom touch the same text"
+    },
+    {
+      "id": "most-in-one",
+      "text": "Contracts belong in one place, so that everybody sees the same text"
+    },
+    {
+      "id": "save-less",
+      "text": "The program saves far too often"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "near-and-seldom",
+    "decidedBy": ["loses four minutes a day", "about five times a month"],
+    "why": "180 people times four minutes are twelve hours of waiting each day. Against that stand €1,100 and at most fifty minutes of a lawyer’s time in a month. No rule here needs one place that sees every change: two versions of a sentence can lie side by side until somebody has read them.",
+    "cost": "A second store, and somebody who puts five contracts a month together.",
+    "whatFlips": "If both offices worked on the same contracts all day, the putting together would take longer than the waiting.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "dynamodb-global-tables",
+        "for": "Two ways to write in several regions: tell the others later, or wait for another region at each write"
+      }
+    ]
+  }
+}

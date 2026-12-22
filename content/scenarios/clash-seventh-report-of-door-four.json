@@ -1,0 +1,36 @@
+{
+  "id": "clash-seventh-report-of-door-four",
+  "card": "fork",
+  "decision": 28,
+  "domain": "events",
+  "text": "At a festival each door keeps a count of its own: one up for whoever comes in, one down for whoever leaves. Once a minute it reports: “Report 7: 412.” The reports travel by radio and by cable, whichever is free, and land in two databases, which tell each other what they have. Again and again one has report 7 when the other already has report 8, with 405. “If two numbers clash, they should be added up,” says a colleague who has just built a stock list. The team would like to be sure that no visitor gets lost.",
+  "reasons": [
+    {
+      "id": "one-door-counts",
+      "text": "Each door has only one voice, and its newer report contains the older one"
+    },
+    {
+      "id": "nobody-lost",
+      "text": "If both numbers are added up, no visitor can get lost"
+    },
+    {
+      "id": "two-databases",
+      "text": "Two databases that differ need a person who looks"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "one-door-counts",
+    "decidedBy": ["each door keeps a count of its own", "“Report 7: 412.”"],
+    "why": "412 and 405 aren’t two halves. The second number has the first in it, and then some people left. To add them would make 817 people out of 405, and to take the higher one would keep seven inside who have gone home. Only one writes: the door. So there is an older and a newer report, and the number on it says which is which, without any clock. In a stock list, two people take boxes from the same shelf, and there adding is right. What decides is what the number means.",
+    "cost": "Report 7 is gone. If somebody wants to know later how full it was at each minute, the reports must be kept as well.",
+    "whatFlips": "If two people counted at the same door, each for themselves, their numbers would have to be added.",
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "cassandra-dynamo",
+        "for": "Every copy takes writes, and of two changes the one with the later time counts, so all depends on the clocks"
+      }
+    ]
+  }
+}

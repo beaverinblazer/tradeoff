@@ -1,0 +1,18 @@
+{
+  "id": "what-we-assume",
+  "area": "correctness-and-agreement",
+  "title": "What we assume about machines and lines",
+  "text": "Every design takes something for granted. About lines: “each message arrives within a second”, or only “most do, and some take much longer”. About machines: “what is dead stays dead”, or “it comes back, and what was on its disk is still there”.\nThe second one of each pair is closer to the truth. Good designs, such as Raft, need quick messages only to get on. If they are slow for once, everything stands still, and nothing gets wrong. So ask of a design: which of its assumptions breaks first, and is the answer then late, or false?",
+  "decisions": [29, 30],
+  "sources": [
+    {
+      "source": "raft-paper",
+      "for": "A write counts once most machines have it, so one slow or dead machine doesn’t stop it"
+    },
+    {
+      "source": "failure-detectors",
+      "for": "Over a line without a time limit, a machine that has crashed can’t be told from one that is only very slow"
+    }
+  ],
+  "ddia": [9, 10]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "asleep-the-old-balance",
+  "card": "note",
+  "note": "a-program-that-stops",
+  "domain": "payments",
+  "text": "One of three machines looks after all gift cards. It answers questions about them from its memory. It stands still for twelve seconds. After ten, the others choose a new one, and that takes in two payments. Then the old one goes on, and the first thing it finds is a question: “How much is on card 81?”",
+  "choices": [
+    {
+      "id": "sends-on",
+      "text": "It sends the question on to the new one, for it isn’t in charge any more"
+    },
+    {
+      "id": "old-balance",
+      "text": "It may say what was on it before the two payments"
+    },
+    {
+      "id": "says-nothing",
+      "text": "It says nothing, because the others have shut it out"
+    }
+  ],
+  "key": {
+    "answer": "old-balance",
+    "why": "Nobody has told it yet that there is a new one. It feels as if it had been in charge without a break, and its memory is from twelve seconds ago. So before it answers, it should ask one of the others: “Am I still the one?” Then it would hear the news.",
+    "runs": ["old-balance", "old-balance", "old-balance"],
+    "sources": [
+      {
+        "source": "etcd-guarantees",
+        "for": "What it means that a read always gives the newest confirmed value, and that this costs a round of asking"
+      },
+      {
+        "source": "kleppmann-distributed-locking",
+        "for": "A program that stood still goes on in the belief that its lock is still good"
+      }
+    ]
+  }
+}

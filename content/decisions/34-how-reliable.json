@@ -94,6 +94,10 @@
   ],
   "confusedWith": [
     {
+      "decision": 30,
+      "why": "That one is a way to reach the target: whether a person is quick enough to switch, or machines must do it."
+    },
+    {
       "decision": 35,
       "why": "That is one of the dearest ways to reach a high target. This one asks whether you need it."
     },

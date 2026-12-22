@@ -1,0 +1,18 @@
+{
+  "id": "machines-that-lie",
+  "area": "correctness-and-agreement",
+  "title": "Machines that lie",
+  "text": "Nearly all designs take for granted that a machine tells the truth or says nothing. If some may say anything, one thing to one and another to the next, agreeing becomes much dearer. As long as messages aren’t signed, more than two thirds must be honest: to bear a single liar, you need four machines, not three. Signatures help, but only if the messages arrive in time.\nThat is needed where several owners decide together and don’t trust each other. In a data centre of one’s own, hardly anybody does it. A phone that sends false things isn’t this problem at all: nobody has to agree with it. The server checks what it says.",
+  "decisions": [30],
+  "sources": [
+    {
+      "source": "byzantine-generals",
+      "for": "With messages that aren’t signed, more than two thirds must be honest; with signatures and messages in time, any number of liars can be borne"
+    },
+    {
+      "source": "cloudflare-2020",
+      "for": "Most stores of this kind go without protection against liars, since the simpler way is quicker and easier to understand"
+    }
+  ],
+  "ddia": [9]
+}

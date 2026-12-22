@@ -1,0 +1,40 @@
+{
+  "id": "careful-what-goes-in",
+  "card": "note",
+  "note": "a-small-careful-store",
+  "domain": "logistics",
+  "text": "In a warehouse 300 robots drive about. The team has a small store in which every change is confirmed by three of five machines. Four things are looking for a place: where each robot is, which of two programs may steer the lift, what is on the shelves, and the photos of damaged boxes.",
+  "choices": [
+    {
+      "id": "robots",
+      "text": "The places of the robots, for a wrong place means a crash"
+    },
+    {
+      "id": "lift",
+      "text": "Who is in charge of the lift"
+    },
+    {
+      "id": "shelves",
+      "text": "What is on the shelves, for that must never be wrong"
+    },
+    {
+      "id": "photos",
+      "text": "The photos, for they are needed as evidence and may not get lost"
+    }
+  ],
+  "key": {
+    "answer": "lift",
+    "why": "That is one line, it seldom changes, and two programs with different opinions would break the lift. 300 places that change each second would wear out the store. What is on the shelves is important too. But important isn’t enough: it is large, and one database can look after it.",
+    "runs": ["lift", "lift", "lift"],
+    "sources": [
+      {
+        "source": "etcd-why",
+        "for": "Made for a few gigabytes that many machines must agree on, not for a program’s data"
+      },
+      {
+        "source": "chubby-paper",
+        "for": "A small store of five machines, used for choosing a leader and for names"
+      }
+    ]
+  }
+}

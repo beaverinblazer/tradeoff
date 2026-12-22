@@ -1,0 +1,39 @@
+{
+  "id": "takes-the-hall-in-durban",
+  "card": "fork",
+  "decision": 16,
+  "domain": "logistics",
+  "text": "A firm stores goods in Antwerp and in Durban, and writes down every pallet that is moved. The database stands in Antwerp. Each hall moves only its own pallets, but customers’ addresses are changed from both. The sea cable to Durban fails about four times a year, for five hours on average. Then the hall there stands still, which costs €9,000 an hour. A second cable by another way costs €260,000 a year, and a second database €70,000. In a trial of three months with two databases, eleven addresses were changed on both sides at the same time.",
+  "reasons": [
+    {
+      "id": "goes-on-alone",
+      "text": "The hall must go on while it is cut off, and two changes seldom meet"
+    },
+    {
+      "id": "long-way",
+      "text": "From Durban every write has a long way to go"
+    },
+    {
+      "id": "own-pallets",
+      "text": "Each hall knows best where its own pallets are, better than anybody in the other hall"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "goes-on-alone",
+    "decidedBy": [
+      "Then the hall there stands still",
+      "eleven addresses were changed on both sides"
+    ],
+    "why": "Four times five hours at €9,000 are €180,000 a year. That is less than a second cable and far more than a second database. So Durban writes down its own moves and tells Antwerp when it can. Pallets never clash, because each hall moves only its own. Addresses do, some forty times a year, and a clerk can ring up forty customers.",
+    "cost": "€70,000 a year, and a rule or a person for the addresses that were changed twice.",
+    "whatFlips": "If the cable failed for an hour a year, waiting for it would be cheaper than the second database.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "dynamodb-global-tables",
+        "for": "Two ways to write in several regions: tell the others later, or wait for another region at each write"
+      }
+    ]
+  }
+}

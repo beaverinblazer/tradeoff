@@ -1,0 +1,40 @@
+{
+  "id": "cut-the-lonely-third",
+  "card": "note",
+  "note": "what-acting-as-one-costs",
+  "domain": "public",
+  "text": "Three regions keep one list of car number plates. No plate may be given out twice. On Monday the line to the west is cut. The north and the south still hear each other. In the west, people stand at the counter, and the machine there is well.",
+  "choices": [
+    {
+      "id": "all-go-on",
+      "text": "All three can go on and put the lists together afterwards"
+    },
+    {
+      "id": "all-stop",
+      "text": "All three must stop, for none can ask all the others"
+    },
+    {
+      "id": "west-stops",
+      "text": "The two can go on, and the west has to send people home"
+    },
+    {
+      "id": "west-by-itself",
+      "text": "The west can go on, because its own machine is well"
+    }
+  ],
+  "key": {
+    "answer": "west-stops",
+    "why": "North and south are two of three, so nothing can be decided without one of them. The west can’t know what they are giving out just now. If it went on, one plate could be on two cars. If each region had numbers of its own from the start, “W 1000 to W 2000”, nobody would have to ask at all.",
+    "runs": ["west-stops", "west-stops", "west-stops"],
+    "sources": [
+      {
+        "source": "cap-perspectives",
+        "for": "When the line is cut, a service either answers and may be wrong, or stays right and doesn’t answer"
+      },
+      {
+        "source": "coordination-avoidance",
+        "for": "Which rules need the copies to talk to each other first, and which don’t"
+      }
+    ]
+  }
+}
