@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 1,
   "domain": "logistics",
-  "text": "A company stores goods. Trucks book their loading bay in its system, about 1,650 a day, and that number has hardly moved in two years. The system can take about 1,800. The last time the team replaced it, that took eight months. Two years ago, one large customer sent 1,500 of the trucks, and all the small ones together 150. A year ago it was 1,350 and 300, and today it is 1,050 and 600. The large customer says that it may be back at 1,500 one day.",
+  "text": "A company stores goods. Trucks book their loading bay in its system, about 1,650 a day, and that number has hardly moved in two years. The system can take about 1,800. The last time the team replaced it, that took eight months. Two years ago, one large customer sent 1,500 of the trucks, and all the small ones together 150. A year ago it was 1,350 and 300, and today it is 1,050 and 600. New small ones sign up every month, lately about ten. The large customer says that it may be back at 1,500 one day.",
   "reasons": [
     {
       "id": "growth-outweighs",
@@ -20,12 +20,36 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The total stands still only because two movements hide each other. The small ones double each year, so in a year they send 1,200 trucks. Even if the large one is down to 600 by then, the system is full. If it stays at 1,050, that takes only four months. A new design takes eight, so it is time to begin. Ten times today lasts for more than four years. That the large one may come back is a hope without a date.",
+    "why": "The total stands still only because two movements hide each other. The small ones send twice as many each year, and new ones keep coming. If the large one stays at 1,050, the system is full in four months. If it goes on shrinking as fast as they grow, they fill the system alone in about a year and a half. Nobody knows which it will be, and a new design takes eight months, so it is time to begin. Ten times today lasts for more than four years. That the large one may come back is a hope without a date.",
     "cost": "Room that stands empty at first. And one day the system must be replaced all the same.",
     "whatFlips": "If the small ones had stopped growing, or a new design took two weeks, today’s size with its limit written down would do.",
     "reason": "growth-outweighs",
     "decidedBy": ["1,350 and 300", "1,050 and 600", "that took eight months"],
-    "runs": ["B", "B", "B"],
+    "accepted": [
+      {
+        "answer": "A",
+        "why": "The system has to carry the total, and that has not moved for two years. What the small ones add, the large one takes away, and it has 1,050 trucks left to lose. If that goes on, there is room for about a year and a half, twice as long as a new design takes. So write the limit down, look at both numbers each month, and begin when the total starts to climb.",
+        "cost": "If the large one stops shrinking, the system is full in four months, and a new design takes eight.",
+        "whatFlips": "If the large one signed for its 1,050 trucks, only the growth would be left, and it would be time to begin.",
+        "reason": "level-for-two-years",
+        "decidedBy": [
+          "that number has hardly moved in two years",
+          "The system can take about 1,800"
+        ]
+      },
+      {
+        "answer": "C",
+        "why": "The small ones send twice as many each year, and each new design costs eight months. Ten times today is full again in four or five years, and then the work starts once more. Whoever builds for all the customers that could ever come does it only once.",
+        "cost": "Nobody knows how many will come, so the size is a guess, and most of it stands empty for years.",
+        "whatFlips": "If no more small ones signed up, nearly all of that room would have been built for nothing.",
+        "reason": "growth-outweighs",
+        "decidedBy": ["New small ones sign up every month", "that took eight months"]
+      }
+    ],
+    "contested": {
+      "why": "Both movements are in the numbers, but nobody can know if they will go on hiding each other. Some build for the one that grows, because eight months are long. Others go by the total, which has not moved, and write the limit down. And some would rather build only once."
+    },
+    "runs": ["A", "C", "B"],
     "sources": [
       {
         "source": "dean-wsdm-2009",

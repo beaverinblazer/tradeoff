@@ -259,9 +259,11 @@ a key or each other. `./tradeoff blind` does the paperwork; it calls no AI, and 
    stands, the directions of the shifts, the domains of each decision.
 
 A sheet mixes about twenty items of different decisions, never two cards of one note, and each run has them,
-their choices and their reasons in another order. An item is contested only if the runs differ. The second-best
-answers and the weighing show weak and easy cards even where all three agree. Estimates and outages have
-no place for their runs: say on the issue what they answered. Ladder steps are not on the sheets.
+their choices and their reasons in another order. An item is contested only if the runs differ. It is run
+again only after its text has changed, and the first three runs on the final text count, also when they
+split: runs that are drawn again until they agree say nothing. The second-best answers and the weighing show
+weak and easy cards even where all three agree. Estimates and outages have no place for their runs: say on
+the issue what they answered. Ladder steps are not on the sheets.
 
 ## Checking a diagram
 
