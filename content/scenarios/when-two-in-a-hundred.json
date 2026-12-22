@@ -3,7 +3,7 @@
   "card": "note",
   "note": "work-now-or-work-later",
   "domain": "video",
-  "text": "A site has 5 million films, each with a page of numbers. To work out one page takes a second. All of them ready every night would be 5 million seconds of work, too much. Two in a hundred films get 95 of 100 visits. Visitors of the others are few, and patient.",
+  "text": "A site has 5 million films, each with a page of numbers. To work out one page takes a second. The computers have time for about 500,000 pages in a night. Two in a hundred films get 95 of 100 visits. Visitors of the others are few, and patient.",
   "choices": [
     {
       "id": "only-the-two",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "only-the-two",
-    "why": "Two in a hundred are 100,000 films, and so 100,000 seconds a night: a fiftieth of the work, for 95 of 100 visits. The other visitors wait for a second. It isn’t all or nothing. If none were ready, a famous film would be worked out again and again, thousands of times a day. Once a week, all 5 million would be old, and most of them for nobody.",
+    "why": "Two in a hundred are 100,000 films. The computers manage that in a fifth of the night, and 95 of 100 visits find a page that is ready. The other visitors wait for a second. It isn’t all or nothing. If none were ready, a famous film would be worked out again and again, thousands of times a day. All 5 million would take ten nights, so not even once a week would do, and most of them would be for nobody.",
     "runs": ["only-the-two", "only-the-two", "only-the-two"],
     "sources": [
       {
