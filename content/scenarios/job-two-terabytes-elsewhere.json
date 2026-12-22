@@ -28,7 +28,7 @@
       "which takes five hours",
       "They have been in the analysts’ store for a long time"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "snowflake-snowpark",

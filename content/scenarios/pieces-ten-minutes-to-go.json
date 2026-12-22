@@ -21,7 +21,7 @@
   "key": {
     "answer": "some-minutes",
     "why": "What the machine was just doing is lost: a piece of three minutes. The part that hands them out gives it to another machine. The films that are done lie in the shared storage and stay done. With one long program on a single machine, everything would have begun again.",
-    "runs": [],
+    "runs": ["some-minutes", "some-minutes", "some-minutes"],
     "sources": [
       {
         "source": "mapreduce-2004",

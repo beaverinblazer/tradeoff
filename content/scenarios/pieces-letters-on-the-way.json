@@ -21,7 +21,7 @@
   "key": {
     "answer": "hundred-twice",
     "why": "The second machine begins piece 77 from the front, with shop number one. The sums can be repeated, since they only count at the end. An email is out in the world. So a piece should only work things out and write them down. The emails are sent by one program afterwards, which knows whom it has already written to.",
-    "runs": [],
+    "runs": ["hundred-twice", "hundred-twice", "hundred-twice"],
     "sources": [
       {
         "source": "mapreduce-2004",

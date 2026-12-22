@@ -43,7 +43,7 @@
       "answer": "from-the-store",
       "reason": "nobody-before-nine",
       "why": "Between midnight and nine, the map would glow for the cleaners. At nine it is looked at once, and for that the orders up to six o’clock are enough. If that is too old one day, let the store be filled at half past eight as well. The two weeks aren’t the dear part of the live map, the telephone at night is, year after year. With the stolen card it is the other way round: there somebody does something within seconds, and after three hours the sushi is eaten. So the same wish, “always up to date”, gets two different answers. What decides is not the number, but what happens next.",
-      "runs": []
+      "runs": ["from-the-store", "from-the-store", "from-the-store"]
     }
   },
   "ladder": {

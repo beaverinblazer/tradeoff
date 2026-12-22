@@ -21,7 +21,7 @@
   "key": {
     "answer": "copied-from-others",
     "why": "Each of its blocks also lies on two other machines, so everything can still be read. The machine that keeps the list notices that one has gone silent, and has the missing copies made from the others. With so many machines, one is broken quite often, so this must work without anybody getting up. It is no backup, though: whoever deletes a picture deletes all three.",
-    "runs": [],
+    "runs": ["copied-from-others", "copied-from-others", "copied-from-others"],
     "sources": [
       {
         "source": "hdfs-design",

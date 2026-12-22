@@ -28,7 +28,7 @@
       "guess the reason from the nine rows",
       "a membership ends in one place in its code"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "debezium-outbox",

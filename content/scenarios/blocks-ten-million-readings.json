@@ -21,7 +21,7 @@
   "key": {
     "answer": "over-an-hour",
     "why": "To read the 100 GB would take the hundred just ten seconds. But each has 100,000 files to open, at 50 thousandths of a second: 5,000 seconds, or 83 minutes. Faster disks would shorten the ten seconds. In a thousand files of 100 MB, the same readings would be read in some eleven seconds.",
-    "runs": [],
+    "runs": ["over-an-hour", "over-an-hour", "over-an-hour"],
     "sources": [
       {
         "source": "athena-optimize-data",

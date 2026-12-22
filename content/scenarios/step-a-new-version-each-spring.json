@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "To read along still works, and it still misses nothing. But a table that stood still for years now moves nearly every spring. With two months’ notice that can be managed, it is only work that comes back each year. The table was always somebody’s inside, and only looked like a promise. The messages are one. Whoever needs a true copy of every row will go on reading along. The map only wants to know what has left and what has arrived.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "postgres-logical-restrictions",

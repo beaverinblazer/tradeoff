@@ -21,7 +21,7 @@
   "key": {
     "answer": "keep-in-memory",
     "why": "Thirty times 200 GB are 6 TB of reading, for data that doesn’t change. The memory has room for it three times. More copies on the disks would make each of the thirty readings somewhat faster, and there would still be thirty. To write down a result now and then makes sense in a long job, but it makes it safer, not faster.",
-    "runs": [],
+    "runs": ["keep-in-memory", "keep-in-memory", "keep-in-memory"],
     "sources": [
       {
         "source": "spark-rdd-2012",

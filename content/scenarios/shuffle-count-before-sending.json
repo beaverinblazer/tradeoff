@@ -21,7 +21,7 @@
   "key": {
     "answer": "hundred-thousand",
     "why": "Each of the 50 machines has at most one count for each of the 2,000 towns: 100,000. Then 50 numbers for each town are added up, and that is all. It works because a sum of sums is the sum. It wouldn’t work in the same way for the middle value, the one that half of the answers lie below: that can’t be worked out from fifty middle values.",
-    "runs": [],
+    "runs": ["hundred-thousand", "hundred-thousand", "hundred-thousand"],
     "sources": [
       {
         "source": "mapreduce-2004",

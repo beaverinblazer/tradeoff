@@ -21,7 +21,7 @@
   "key": {
     "answer": "call-for-each-line",
     "why": "Nine minutes for 500 million lines are about a thousandth of a millisecond for each. That is what it takes to hand one value over to another program and get one back. It is row by row again, through the back door. Many databases can hand over a thousand values at once to such a rule. Then there are half a million calls, and not 500 million.",
-    "runs": [],
+    "runs": ["call-for-each-line", "call-for-each-line", "call-for-each-line"],
     "sources": [
       {
         "source": "monetdb-x100",

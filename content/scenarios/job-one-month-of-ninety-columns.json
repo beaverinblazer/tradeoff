@@ -28,7 +28,7 @@
       "a file for each month and each of the ninety columns",
       "two of the columns, for one month"
     ],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "cost-paper",

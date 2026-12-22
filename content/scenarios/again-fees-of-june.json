@@ -21,7 +21,7 @@
   "key": {
     "answer": "march-with-new-fees",
     "why": "The rounding is right now, and for 9,000 shops the fee is wrong. The job asks the table, and it answers with what is valid today. In March nobody could see that, as “today” and “then” were the same. A table of fees needs from when to when each was valid. Or each payment keeps the fee that was agreed.",
-    "runs": [],
+    "runs": ["march-with-new-fees", "march-with-new-fees", "march-with-new-fees"],
     "sources": [
       {
         "source": "airflow-backfill",

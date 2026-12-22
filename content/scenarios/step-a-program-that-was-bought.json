@@ -29,7 +29,7 @@
       "a lab and a pharmacy write into the same tables",
       "It must not be more than a minute old"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "debezium-features",

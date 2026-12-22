@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "80 terabytes are what they have, not what a report needs. Between the two there is often a factor of a thousand. And before anything is set up, ask what is already there.",
-    "runs": [],
+    "runs": [
+      ["where-it-lies", "how-much-is-read"],
+      ["how-much-is-read", "where-it-lies"],
+      ["how-much-is-read", "where-it-lies"]
+    ],
     "sources": [
       {
         "source": "cost-paper",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "gets-larger",
     "why": "Only 5 in 100 cells can be left out. For the other 95 there are now three numbers and not one: the hall, the goods, how many. So it is nearly three times as large. The form for empty grids pays for each cell that is there. It is worth it if there are few, and one should count them first.",
-    "runs": [],
+    "runs": ["gets-larger", "gets-larger", "gets-larger"],
     "sources": [
       {
         "source": "pandas-sparse",

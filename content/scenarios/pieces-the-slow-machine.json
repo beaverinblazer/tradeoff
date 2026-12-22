@@ -21,7 +21,7 @@
   "key": {
     "answer": "start-it-twice",
     "why": "With 100 machines the pieces take about ten minutes, and then everybody waits up to nine more for one. With 200 it would be five minutes, and then up to nine. On a second machine the last piece takes a minute, and whichever is first counts. If the slow one always came first, it would still hold a piece at the end, for it always has one.",
-    "runs": [],
+    "runs": ["start-it-twice", "start-it-twice", "start-it-twice"],
     "sources": [
       {
         "source": "mapreduce-2004",

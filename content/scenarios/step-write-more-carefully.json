@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "“More carefully” is an effort, not a design. The two ways out of it begin with the two best questions: can we simply make it anew, and does every change come past us at all?",
-    "runs": [],
+    "runs": [
+      ["who-else-writes", "how-long-anew"],
+      ["who-else-writes", "how-long-anew"],
+      ["who-else-writes", "how-long-anew"]
+    ],
     "sources": [
       {
         "source": "aws-transactional-outbox",

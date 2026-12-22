@@ -25,7 +25,7 @@
     "cost": "If the computer fails at one, the job has to begin again. There is time for that five times over.",
     "whatFlips": "If the results had to be there at a quarter to one, because the next job needs them, the 25 minutes would count.",
     "decidedBy": ["It took 70 minutes", "the clerks begin at seven"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "cost-paper",

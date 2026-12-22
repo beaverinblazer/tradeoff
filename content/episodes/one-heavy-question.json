@@ -43,7 +43,7 @@
       "answer": "own-store",
       "reason": "heavy-and-new",
       "why": "Three years of rain look the same with or without this morning. So the analysts can have a store of their own, made for reading very much at once, and the orders get their database back. At night there would be peace too. But twenty questions of forty minutes are more than thirteen hours, and whoever has an idea at ten would get the answer the next morning, and then have the next idea. A program that watches every order is quick, but it only knows what it was told to look for, and nobody knows today what tomorrow’s question is. The price: one more system, which somebody has to fill and look after.",
-      "runs": []
+      "runs": ["own-store", "own-store", "own-store"]
     }
   },
   "ladder": {

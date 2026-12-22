@@ -21,7 +21,7 @@
   "key": {
     "answer": "about-five-seconds",
     "why": "Before, it was a billion times 100 nanoseconds: 100 seconds. Now there are a million steps with 95 nanoseconds of finding out, a tenth of a second in all. But each reading still has to be added, and a billion times 5 nanoseconds are 5 seconds. So it is twenty times as fast, not a thousand times: what disappears is the talking about the work, not the work.",
-    "runs": [],
+    "runs": ["about-five-seconds", "about-five-seconds", "about-five-seconds"],
     "sources": [
       {
         "source": "monetdb-x100",

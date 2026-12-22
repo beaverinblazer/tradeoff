@@ -21,7 +21,7 @@
   "key": {
     "answer": "sixty-places",
     "why": "The reports read a few columns of very many patients. The page wants all columns of one. For that, a row in one piece is just right, and a store by column has to put it together from sixty. The page would name its columns, but that saves nothing if it names all of them. Fast and slow aren’t in the store, they are in what is asked of it.",
-    "runs": [],
+    "runs": ["sixty-places", "sixty-places", "sixty-places"],
     "sources": [
       {
         "source": "redshift-columnar-storage",

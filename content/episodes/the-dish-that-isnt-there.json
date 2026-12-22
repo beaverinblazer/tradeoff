@@ -43,7 +43,7 @@
       "answer": "follow-the-list",
       "reason": "one-way-in",
       "why": "Three in a hundred are about 90,000 dishes. To try again helps if the search says no. It doesn’t help if our program is stopped between the two, for then nobody is left to try. And if two changes to a dish overtake each other, both have worked and it is wrong all the same. To fill it over and over was right when it took four minutes. Now each new dish would wait a week. The database writes down every change anyway, in order, and if the search follows that list, it is some seconds behind and misses nothing. Once more, it has to be filled from the beginning. And from now on, let somebody compare a hundred dishes every night, so that next time we don’t hear of it from Vilnius.",
-      "runs": []
+      "runs": ["follow-the-list", "follow-the-list", "follow-the-list"]
     }
   },
   "ladder": {

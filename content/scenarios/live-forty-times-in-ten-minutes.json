@@ -33,7 +33,7 @@
   "key": {
     "answer": "right-and-too-late",
     "why": "Neither list has a mistake in it. After the third payment, or the twentieth refused ticket, somebody could have done something, and at five in the morning nobody can. Here the seconds are worth something, since there is somebody who would act: the card is blocked, a steward walks to gate 7. Without that, the same two lists would be early enough.",
-    "runs": [],
+    "runs": ["right-and-too-late", "right-and-too-late", "right-and-too-late"],
     "sources": [
       {
         "source": "azure-big-data-architectures",

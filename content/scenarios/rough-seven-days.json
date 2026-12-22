@@ -21,7 +21,7 @@
   "key": {
     "answer": "join-the-seven",
     "why": "Many people come on several days. If you add the seven numbers, somebody who comes every day counts seven times. Joined, the records behave as if one of them had seen the whole week. The names aren’t in it, that is true, but the traces are enough to see that it was the same person.",
-    "runs": [],
+    "runs": ["join-the-seven", "join-the-seven", "join-the-seven"],
     "sources": [
       {
         "source": "redis-hyperloglog",

@@ -43,7 +43,7 @@
       "answer": "thursday-once",
       "reason": "no-way-back",
       "why": "Three in a hundred are more than 700,000 deliveries a week, and somebody rode up a hill for each of them. On Thursday about 2,500 are still missing. Those go into the next Friday’s pay, and everybody knows this rule. To pay again whenever something turns up would mean many small transfers, and each of them would have to be exactly right, with no way back. The wait costs nobody a day, for the money goes out on Friday in any case. Couriers should know early what they have earned, that is true. But for that they need a number on their phone, with “not final yet” beside it. That one may change as often as it likes.",
-      "runs": []
+      "runs": ["thursday-once", "thursday-once", "thursday-once"]
     }
   },
   "ladder": {

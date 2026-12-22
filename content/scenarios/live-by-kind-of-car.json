@@ -26,7 +26,7 @@
   "key": {
     "answer": "answer-to-a-new-question",
     "why": "The program had read every report, and kept what it had been told to keep: a sum for each town and hour. The kinds of car went past it, two years long. From today it can count them too, and next winter there will be an answer. If the reports had gone into a store for analysis, this would be one more question to it. That is why many teams let the program run and also put each event away somewhere cheap.",
-    "runs": [],
+    "runs": ["answer-to-a-new-question", "answer-to-a-new-question", "answer-to-a-new-question"],
     "sources": [
       {
         "source": "azure-big-data-architectures",

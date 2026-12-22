@@ -21,7 +21,7 @@
   "key": {
     "answer": "no-names-in-it",
     "why": "The record has kept traces and not names. It can say “about 212”, and with the list of members “about 48 never came”. But to write to somebody you need to know who it is. Before you throw the names away, ask if somebody will want a list one day, and not only a number.",
-    "runs": [],
+    "runs": ["no-names-in-it", "no-names-in-it", "no-names-in-it"],
     "sources": [
       {
         "source": "redis-hyperloglog",

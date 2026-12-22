@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "Without the nightly filling, each mistake would stay for good, and that would be the end of this way. But the comparison does the same service: what went wrong by day is right again in the morning. It is even better in one respect, for it says how many homes differed. If one night there are 4,000 and not four, somebody hears of it.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "aws-transactional-outbox",

@@ -15,7 +15,7 @@
     "why": "Ten seconds sound like a program that counts along. But the question is tiny: 60,000 rows, 30 milliseconds. Ask it every two seconds, and the database spends less than a fiftieth of its time on it, and the guard’s number is two seconds old. And it is right by itself: if a scan is put right, the next answer is right too. What went wrong last year was a number prepared beforehand, and that is just what this isn’t. Whether something has to happen within seconds is half of the matter. The other half is how long the answer takes.",
     "cost": "The guard’s number hangs on the ticket system: if that stands still, so does the count.",
     "whatFlips": "If it were a city with 400 gates and 40 million scans a day, adding them up each time would take too long, and a program would have to keep count.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-big-data-architectures",

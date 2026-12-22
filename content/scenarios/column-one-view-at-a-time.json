@@ -21,7 +21,7 @@
   "key": {
     "answer": "collect-first",
     "why": "The amount is tiny. But each view goes to 40 places, so there are 120,000 small writes a second. If 100,000 views are written together, each column gets one large piece. That is why such stores are filled in batches. What was written a moment ago often waits somewhere else until there is enough of it.",
-    "runs": [],
+    "runs": ["collect-first", "collect-first", "collect-first"],
     "sources": [
       {
         "source": "redshift-columnar-storage",

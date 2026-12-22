@@ -21,7 +21,7 @@
   "key": {
     "answer": "put-together-each-night",
     "why": "By autumn there are more than 15 million files, and the report opens each one. Twice the machines would halve that, until there are twice as many forms. In a few files a day, there is hardly anything left to open. It works so easily because a form never changes. A folder for each town makes the report look in more places, and it needs them all anyway.",
-    "runs": [],
+    "runs": ["put-together-each-night", "put-together-each-night", "put-together-each-night"],
     "sources": [
       {
         "source": "athena-optimize-data",

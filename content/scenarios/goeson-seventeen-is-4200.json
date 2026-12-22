@@ -21,7 +21,7 @@
   "key": {
     "answer": "right-sums",
     "why": "It doesn’t write “plus €20”, it writes “the sum is €4,200”. Whoever says that twice has said the same. For a moment the page may jump back a little, and then the numbers are where they belong. So if a program can go back, let it send out things that may be said twice: the state, and not the change.",
-    "runs": [],
+    "runs": ["right-sums", "right-sums", "right-sums"],
     "sources": [
       {
         "source": "flink-fault-tolerance",

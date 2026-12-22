@@ -28,7 +28,7 @@
       "It charges €5 for each terabyte it reads",
       "Rented computers are €1 an hour each"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "aws-athena-when",

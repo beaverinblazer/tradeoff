@@ -9,7 +9,7 @@
   "key": {
     "answer": "less",
     "why": "The twenty were the only way, and now there are two, which cost about the same: €260 and three hours of an engineer, or €430 and nobody. That speaks a little for the store, for there is one thing less to know and to look after. But the twenty still do their work, and they do it well. So there is no hurry to move. If one began today, one would hardly buy the three hours.",
-    "runs": [],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "snowflake-snowpark",

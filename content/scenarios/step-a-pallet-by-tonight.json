@@ -25,7 +25,7 @@
     "cost": "By day the two lists differ in a few places, and nobody knows in which.",
     "whatFlips": "If filling the search took a week, two wrong places a day would add up to hundreds, and nobody would ever clear them away.",
     "decidedBy": ["a write to the search failed about once in 30,000 times", "is done each night"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "aws-transactional-outbox",

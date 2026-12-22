@@ -26,7 +26,7 @@
   "key": {
     "answer": "fixes-by-hand",
     "why": "The message is written by the program, and in July the program wasn’t asked. The database had seen all 1,200 changes, and before May the partners would have heard of them. What the site has gained is clear messages and free hands with its tables. In return, from now on there must be only one door, also for repairs. If a colleague has to go through the window, somebody has to write the 1,200 messages.",
-    "runs": [],
+    "runs": ["fixes-by-hand", "fixes-by-hand", "fixes-by-hand"],
     "sources": [
       {
         "source": "debezium-outbox",

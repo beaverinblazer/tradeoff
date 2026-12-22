@@ -9,7 +9,7 @@
   "key": {
     "answer": "more",
     "why": "Both halves speak for it. A bill that changes has become dear, so it is worth even more to send one that stays. And waiting has become cheap: the harbour can close after two days, and still write off no more than the €200. It would be a pity to leave it at seven out of habit. How long to wait follows from how late the reports come, so measure it again whenever the devices change.",
-    "runs": [],
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "dataflow-model",

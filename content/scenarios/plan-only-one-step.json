@@ -21,7 +21,7 @@
   "key": {
     "answer": "hardly-faster",
     "why": "The twenty times come from jobs that go over the same data many times: read it once, then keep it in memory. This job reads everything once and writes nearly everything once. Both have to be done with any engine. There may be other reasons to change, such as people who know it. This number isn’t one.",
-    "runs": [],
+    "runs": ["hardly-faster", "hardly-faster", "hardly-faster"],
     "sources": [
       {
         "source": "spark-rdd-2012",

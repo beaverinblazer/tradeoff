@@ -21,7 +21,7 @@
   "key": {
     "answer": "still-a-thousand",
     "why": "A billion comments belong to one club and go to one machine: 1,000 seconds. The others share the rest, 10 million each, and are done in ten seconds. With 200 it is five, and then they wait. What helps is to count first on each machine, and send only the counts, or to divide the goat over many machines.",
-    "runs": [],
+    "runs": ["still-a-thousand", "still-a-thousand", "still-a-thousand"],
     "sources": [
       {
         "source": "spark-sql-tuning",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "four-hundred",
     "why": "Two million times 50,000 are 100 billion cells. With 4 bytes each, that is 400 GB, and 998 of 1,000 cells are empty. The 200 million ratings with 12 bytes each are 2.4 GB. Four is less than twelve, but in one case one pays for what is there, and in the other for what could be.",
-    "runs": [],
+    "runs": ["four-hundred", "four-hundred", "four-hundred"],
     "sources": [
       {
         "source": "pandas-sparse",

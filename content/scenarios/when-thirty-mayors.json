@@ -21,7 +21,7 @@
   "key": {
     "answer": "much-more-work",
     "why": "Before, it was 30 times 2 seconds: one minute a day. Now it is 40,000 times 2 seconds: 80,000, nearly the whole day. And of the 40,000 tables, 30 are looked at. If the two seconds bother anybody, there are cheaper ways: to add only what has changed, or to make the table once an hour.",
-    "runs": [],
+    "runs": ["much-more-work", "much-more-work", "much-more-work"],
     "sources": [
       {
         "source": "noria-2018",

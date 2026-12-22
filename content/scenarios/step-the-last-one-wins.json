@@ -33,7 +33,7 @@
   "key": {
     "answer": "nobody-compares",
     "why": "In one case a change overtook another, in the other the search was away for a moment. There are more such ways, and nobody can close them all in a program that writes to two places. What the two have in common is what comes after: each side is content, and no part knows that they differ. If the calendar followed the database’s own order, or were made anew each night, both mistakes would have been gone soon.",
-    "runs": [],
+    "runs": ["nobody-compares", "nobody-compares", "nobody-compares"],
     "sources": [
       {
         "source": "aws-transactional-outbox",

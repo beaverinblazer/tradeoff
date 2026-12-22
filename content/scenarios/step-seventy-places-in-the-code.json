@@ -29,7 +29,7 @@
       "directly in the database",
       "To copy everything takes five hours"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "debezium-features",

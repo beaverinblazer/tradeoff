@@ -21,7 +21,7 @@
   "key": {
     "answer": "twelve",
     "why": "Between five steps there are four results that only the next step reads. Each is 1 TB in three copies, so four times three: 12 TB. The fifth is what one wanted, and its 3 TB are still written. Reading saves something too, 1 TB in each of the four cases. None of this makes the steps themselves any faster.",
-    "runs": [],
+    "runs": ["twelve", "twelve", "twelve"],
     "sources": [
       {
         "source": "spark-rdd-2012",

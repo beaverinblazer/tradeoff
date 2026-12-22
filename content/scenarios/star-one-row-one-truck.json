@@ -21,7 +21,7 @@
   "key": {
     "answer": "row-too-coarse",
     "why": "One row is one truck, and the question is about a thirtieth of it. A table of customers doesn’t help, because no row would know which one to point to. And if you add up whole trucks for each customer, the same truck counts up to thirty times. Had one row been one customer’s goods on one truck, both questions would have an answer.",
-    "runs": [],
+    "runs": ["row-too-coarse", "row-too-coarse", "row-too-coarse"],
     "sources": [
       {
         "source": "powerbi-star-schema",

@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "It was built because somebody had to start walking ten minutes before a truck came. Now nobody does. The plan is made in the evening, and for that it is enough to know once how things stand. That the trucks report twice as often makes the program dearer, not more useful. A screen in the canteen is nice, but nobody would build it for that.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "azure-big-data-architectures",

@@ -33,7 +33,7 @@
   "key": {
     "answer": "acted-before-correction",
     "why": "Both corrections were right, quick and sent to the right place. It didn’t help, because trucks had been sent and dinners cooked. A number that may still change is good for somebody who can change along with it. So don’t only ask how quickly we can correct. Ask when the reader stops being able to. Until then something like “at least 800, one office is missing” would have been worth more than either number.",
-    "runs": [],
+    "runs": ["acted-before-correction", "acted-before-correction", "acted-before-correction"],
     "sources": [
       {
         "source": "dataflow-model",

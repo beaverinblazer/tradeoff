@@ -21,7 +21,7 @@
   "key": {
     "answer": "yesterdays-prices",
     "why": "Yesterday’s table is still there, and one change makes it the valid one. A price from yesterday is nearly always a good price. Then the job can run for its five hours, and nobody waits for it. If it had written over the old prices, there would be nothing to go back to. So keep the last few versions, and practise the switch.",
-    "runs": [],
+    "runs": ["yesterdays-prices", "yesterdays-prices", "yesterdays-prices"],
     "sources": [
       {
         "source": "voldemort-read-only",

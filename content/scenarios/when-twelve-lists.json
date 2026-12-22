@@ -21,7 +21,7 @@
   "key": {
     "answer": "posting-is-slower",
     "why": "Each new list has made one page faster, and each time writing has paid for it. Nobody decided that posting may take four times as long, it came list by list. So ask of each one how often it is read, and if it may be brought up to date some seconds after the post is saved. Then whoever writes needn’t wait for it.",
-    "runs": [],
+    "runs": ["posting-is-slower", "posting-is-slower", "posting-is-slower"],
     "sources": [
       {
         "source": "noria-2018",

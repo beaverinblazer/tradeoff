@@ -21,7 +21,7 @@
   "key": {
     "answer": "others-than-before",
     "why": "To work a part out again gives the same only if the step always does the same with the same input. Drawing lots doesn’t. So the languages were counted from one selection, and a part of the topics from another, and nobody sees it in the result. Draw once, store the 10,000, and go on from there. Or fix the number from which the lots are drawn.",
-    "runs": [],
+    "runs": ["others-than-before", "others-than-before", "others-than-before"],
     "sources": [
       {
         "source": "spark-rdd-2012",

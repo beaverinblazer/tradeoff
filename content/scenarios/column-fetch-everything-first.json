@@ -21,7 +21,7 @@
   "key": {
     "answer": "name-the-two",
     "why": "The store can leave out what nobody wants, if somebody tells it. Here it is asked for everything, so it reads all 120 columns, puts the rows together and sends them across the network, and then 118 are thrown away. Two of 120 are less than 2% of that. Packing them smaller would help a little, and nothing would be left out.",
-    "runs": [],
+    "runs": ["name-the-two", "name-the-two", "name-the-two"],
     "sources": [
       {
         "source": "redshift-columnar-storage",

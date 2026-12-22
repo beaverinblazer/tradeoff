@@ -21,7 +21,7 @@
   "key": {
     "answer": "twice-as-much",
     "why": "Now there are two kinds of rows in one table: bookings and months. A sum over all of them counts each booking once by itself and once in its month. Nobody makes a mistake, and it is wrong all the same. Sums that were worked out beforehand are a good idea, in a table of their own.",
-    "runs": [],
+    "runs": ["twice-as-much", "twice-as-much", "twice-as-much"],
     "sources": [
       {
         "source": "powerbi-star-schema",

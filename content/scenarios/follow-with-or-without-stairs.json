@@ -21,7 +21,7 @@
   "key": {
     "answer": "second-one-beside",
     "why": "The second one can take its time. While it reads, guests go on using the first, and if something is wrong with it, nobody has seen it. From now on would mean that a home without stairs is found once its host next changes something, and that may be next year. Emptied and filled again, it would be right in the end, and guests would have no search until then.",
-    "runs": [],
+    "runs": ["second-one-beside", "second-one-beside", "second-one-beside"],
     "sources": [
       {
         "source": "kafka-design",

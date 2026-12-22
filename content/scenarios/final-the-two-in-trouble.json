@@ -9,7 +9,7 @@
   "key": {
     "answer": "much-less",
     "why": "One in 500 sounded like a small mistake that is the same everywhere. In fact the 298 healthy servers lose nothing, and the two that somebody should see lose nearly all. On the screen, they don’t look slow, they look quiet. So the program is blind exactly where it should see something. A small share is harmless only if it is spread evenly.",
-    "runs": [],
+    "runs": ["much-less", "much-less", "much-less"],
     "sources": [
       {
         "source": "flink-windows",

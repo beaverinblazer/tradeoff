@@ -28,7 +28,7 @@
       "these lines come from all servers alike, on bad days too",
       "Nobody has ever looked at a minute twice"
     ],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "flink-windows",

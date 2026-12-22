@@ -21,7 +21,7 @@
   "key": {
     "answer": "only-the-two",
     "why": "Two in a hundred are 100,000 films, and so 100,000 seconds a night: a fiftieth of the work, for 95 of 100 visits. The other visitors wait for a second. It isn’t all or nothing. If none were ready, a famous film would be worked out again and again, thousands of times a day. Once a week, all 5 million would be old, and most of them for nobody.",
-    "runs": [],
+    "runs": ["only-the-two", "only-the-two", "only-the-two"],
     "sources": [
       {
         "source": "noria-2018",

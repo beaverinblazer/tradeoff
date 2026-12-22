@@ -26,7 +26,7 @@
   "key": {
     "answer": "one-day-one-number",
     "why": "Both numbers were right on the day they were read, and the program has no mistake. That is what one gives up if a total may still move: it is no longer enough to say “Tuesday”, one has to say “Tuesday, as of Friday”. If the company had waited until Friday, there would have been one number, and on Wednesday none. It helps to write beside each number as of when it is, and from which day on it stays.",
-    "runs": [],
+    "runs": ["one-day-one-number", "one-day-one-number", "one-day-one-number"],
     "sources": [
       {
         "source": "dataflow-model",

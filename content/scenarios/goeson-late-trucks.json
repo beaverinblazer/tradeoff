@@ -21,7 +21,7 @@
   "key": {
     "answer": "messages-twice",
     "why": "It goes back to 14:07:00 and reads the 45 seconds again. In its own memory that is right, for that is as old as the saved point. The text messages are out, and nobody can take them back into the memory. So the sender needs a mark for each message, such as truck and hour, and leaves out what it has sent before.",
-    "runs": [],
+    "runs": ["messages-twice", "messages-twice", "messages-twice"],
     "sources": [
       {
         "source": "flink-fault-tolerance",

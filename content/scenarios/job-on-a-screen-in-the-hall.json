@@ -26,7 +26,7 @@
   "key": {
     "answer": "more-runs-for-nothing",
     "why": "The screen asks every ten minutes: 144 times a day, 4,300 times a month, €14 each. That makes the €60,000. On a computer that is paid by the month, the 4,300 runs would have cost what one costs. The store isn’t too dear, it only counts something else: not the machine, but what is read. So look at how often, before you look at how much. For this screen, one run an hour, kept for everybody, would do.",
-    "runs": [],
+    "runs": ["more-runs-for-nothing", "more-runs-for-nothing", "more-runs-for-nothing"],
     "sources": [
       {
         "source": "bigquery-spark-procedures",

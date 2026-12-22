@@ -21,7 +21,7 @@
   "key": {
     "answer": "dearer-price",
     "why": "The table has one row for Ghent, and since midnight it holds the new price. That there was another one, it no longer knows. As long as all chargers report at once, nobody notices. For Monday’s price, the table needs a second row, and in both rows from when to when. Then the program can ask with the time of the charge, and not with its own.",
-    "runs": [],
+    "runs": ["dearer-price", "dearer-price", "dearer-price"],
     "sources": [
       {
         "source": "flink-joins",

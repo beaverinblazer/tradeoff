@@ -21,7 +21,7 @@
   "key": {
     "answer": "pages-slow",
     "why": "That this storage reads more in a second than others is true if somebody reads a lot in one piece. Here thirty small things are wanted, and at once. And 40 million files are 40 million places on the list that one machine keeps in its memory. There was room, but it was room for something else. The reports don’t gain by it either.",
-    "runs": [],
+    "runs": ["pages-slow", "pages-slow", "pages-slow"],
     "sources": [
       {
         "source": "hdfs-design",

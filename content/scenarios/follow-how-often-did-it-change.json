@@ -21,7 +21,7 @@
   "key": {
     "answer": "cannot-from-this",
     "why": "To fill the search or a cache again, the last price is enough, and so this log is good for that. But a report about changes needs the changes. For many products there is one line left, and nobody can see how many there were before. What a log keeps decides which views can still be made from it one day. Think of the questions first, and then of the room.",
-    "runs": [],
+    "runs": ["cannot-from-this", "cannot-from-this", "cannot-from-this"],
     "sources": [
       {
         "source": "kafka-design",

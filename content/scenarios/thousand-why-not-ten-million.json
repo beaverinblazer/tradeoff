@@ -21,7 +21,7 @@
   "key": {
     "answer": "outside-the-cache",
     "why": "It looks up less often than ever, and there is just as much to add. But now each step fills the large, slow memory with ten million values and reads them from there again, and the processor waits. With a thousand, nearly nothing is left to save on looking up. So the best size is as large as the quick memory allows, and not as large as possible.",
-    "runs": [],
+    "runs": ["outside-the-cache", "outside-the-cache", "outside-the-cache"],
     "sources": [
       {
         "source": "monetdb-x100",

@@ -33,7 +33,7 @@
   "key": {
     "answer": "bringing-it-there",
     "why": "Faster computers would make the hour shorter, or the ten minutes, and nobody would notice. Three days and four hours are the way there. So first ask if the work can go to the data: a program weighs some kilobytes. It isn’t always possible, but it should be the first question, and not the number of computers.",
-    "runs": [],
+    "runs": ["bringing-it-there", "bringing-it-there", "bringing-it-there"],
     "sources": [
       {
         "source": "hdfs-design",

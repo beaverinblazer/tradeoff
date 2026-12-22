@@ -21,7 +21,7 @@
   "key": {
     "answer": "four-terabytes",
     "why": "40,000 concerts and 8,760 hours are 350 million records. Times 12 KB, that is about 4 TB. One record is small however many people come. But the number of records isn’t limited by that. In most hours hardly anybody looks at most concerts, and then a record in Redis is much smaller. Still, one for each day would answer nearly the same questions.",
-    "runs": [],
+    "runs": ["four-terabytes", "four-terabytes", "four-terabytes"],
     "sources": [
       {
         "source": "redis-hyperloglog",

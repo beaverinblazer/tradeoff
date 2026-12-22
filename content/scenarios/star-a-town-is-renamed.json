@@ -21,7 +21,7 @@
   "key": {
     "answer": "forty-rows",
     "why": "The town stands once for each charger, and the charges only point to it. So a correction in the small table holds for the past as well. That is just what you want for a mistake. If the forty had really moved to another town, the old charges should keep the old one, and then a charger needs two rows, each with its time.",
-    "runs": [],
+    "runs": ["forty-rows", "forty-rows", "forty-rows"],
     "sources": [
       {
         "source": "powerbi-star-schema",

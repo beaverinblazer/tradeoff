@@ -21,7 +21,7 @@
   "key": {
     "answer": "month-and-bank-wrong",
     "why": "The table for February was made on 1 March, from 28 daily tables, and one of them was wrong. Nobody has told it that this one has changed. Made from something means made at some time. So whoever works out one table again must know what hangs on it, and do that again too, in the right order. Some tools draw this chain. Without one, somebody has to know it.",
-    "runs": [],
+    "runs": ["month-and-bank-wrong", "month-and-bank-wrong", "month-and-bank-wrong"],
     "sources": [
       {
         "source": "airflow-backfill",

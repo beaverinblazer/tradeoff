@@ -25,7 +25,7 @@
     "cost": "€3,600 a month from shops that are gone, and shops that are surprised by a smaller payment.",
     "whatFlips": "If a shop sells only once, such as at a Christmas market, there is no next payment. For these one would wait.",
     "decidedBy": ["the company takes the sum off its next one", "300 shops went to another firm"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "dataflow-model",

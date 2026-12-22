@@ -21,7 +21,7 @@
   "key": {
     "answer": "nothing-for-this",
     "why": "To do a thousand things in one step, there have to be a thousand alike. A page is one row, and nearly all of its time goes into finding it. The thirty times are true for a sum over very many rows. A thousand readers at once are a thousand different questions, not one with a thousand values.",
-    "runs": [],
+    "runs": ["nothing-for-this", "nothing-for-this", "nothing-for-this"],
     "sources": [
       {
         "source": "monetdb-x100",

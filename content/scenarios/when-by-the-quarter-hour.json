@@ -21,7 +21,7 @@
   "key": {
     "answer": "worked-out-anew",
     "why": "What was kept ready was the answer to one question, and this is another. An hour divided by four gives four equal quarters, and hides just what people want to see. The readings are there, luckily, but for two years and all houses that is a long job. What is worked out when somebody asks can be asked in another way at any time. That is its advantage, and it is easily forgotten.",
-    "runs": [],
+    "runs": ["worked-out-anew", "worked-out-anew", "worked-out-anew"],
     "sources": [
       {
         "source": "noria-2018",

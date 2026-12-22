@@ -21,7 +21,7 @@
   "key": {
     "answer": "shown-comes-later",
     "why": "Of course the ad was shown first. But the message about it may take longer, above all when the servers have much to do. The order in which things happen and the one in which we hear of them are two orders. So the click should wait a while for its partner too. Only what has still found none after some minutes is worth a suspicion.",
-    "runs": [],
+    "runs": ["shown-comes-later", "shown-comes-later", "shown-comes-later"],
     "sources": [
       {
         "source": "flink-joins",

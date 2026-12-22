@@ -21,7 +21,7 @@
   "key": {
     "answer": "same-everywhere",
     "why": "To try again elsewhere helps against machines that fail. Here the machines are fine, and the data brings the program down, everywhere in the same way. With smaller pieces the same record would lie in piece 14. So after a few tries it should stop, and say which record it was. Then somebody can decide if it may be left out.",
-    "runs": [],
+    "runs": ["same-everywhere", "same-everywhere", "same-everywhere"],
     "sources": [
       {
         "source": "mapreduce-2004",

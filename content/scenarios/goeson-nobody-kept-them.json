@@ -21,7 +21,7 @@
   "key": {
     "answer": "four-minutes-gone",
     "why": "The program does go back to its saved point. But there is nothing from which it could read those minutes again: the messages went by over the line. So put something in front that keeps them for a few days, such as a log. That a program can be restarted safely is a promise that two make together, the program and whatever it reads from.",
-    "runs": [],
+    "runs": ["four-minutes-gone", "four-minutes-gone", "four-minutes-gone"],
     "sources": [
       {
         "source": "flink-fault-tolerance",

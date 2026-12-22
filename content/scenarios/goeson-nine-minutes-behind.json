@@ -21,7 +21,7 @@
   "key": {
     "answer": "four-and-a-half",
     "why": "It has nine minutes to read again, and at three times the speed that would be three. But while it reads, new events come in. In each minute it does three and gets one more, so it makes up for two. Nine divided by two are four and a half. If it could read only a little faster than they come in, it would be behind for hours. Then one saves more often.",
-    "runs": [],
+    "runs": ["four-and-a-half", "four-and-a-half", "four-and-a-half"],
     "sources": [
       {
         "source": "flink-fault-tolerance",

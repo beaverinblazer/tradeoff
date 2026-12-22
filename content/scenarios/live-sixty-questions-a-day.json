@@ -25,7 +25,7 @@
     "cost": "Numbers as old as the last load, and one more system that has to be filled every night.",
     "whatFlips": "If they asked ten light questions a day and needed today’s payments in each, the copy they have would be enough.",
     "decidedBy": ["No two of their questions are alike", "one takes 25 minutes"],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-analytical-processing",

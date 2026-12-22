@@ -14,7 +14,7 @@
     "why": "At 22:50 half of the votes would be missing, and nobody can say for whom. Two or three minutes later it is one in 300, a third of a percent, and even last year’s 1.1% wouldn’t have turned round because of that. There are eight minutes, so one choir sings once more. Then the result is read out, once, and it stays. The late ones get their 50 cents back. What this evening can’t bear is a winner who changes. It has been tried.",
     "cost": "Three minutes in which nobody knows it, and a few people whose votes don’t count.",
     "whatFlips": "If there were only ten seconds until the end of the show, one would have to vote earlier, or give the cup away on another day.",
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "dataflow-model",

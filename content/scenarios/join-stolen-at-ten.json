@@ -21,7 +21,7 @@
   "key": {
     "answer": "newest-knowledge",
     "why": "With a price, what was valid then is what was agreed. With a suspicion, the newest knowledge counts. The card may well have been stolen at 9:50, and nobody knew it yet. If the program asks for 9:58, it lets the payment through, although everybody knows better by now, and perhaps the goods are still in the shop. So “then or now” isn’t a question for the tool, but one for each table.",
-    "runs": [],
+    "runs": ["newest-knowledge", "newest-knowledge", "newest-knowledge"],
     "sources": [
       {
         "source": "flink-joins",

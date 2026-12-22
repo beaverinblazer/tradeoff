@@ -7,7 +7,7 @@
   "choices": [
     {
       "id": "all-cells-filled",
-      "text": "The grid that is handed on has no zeros left, so every cell is stored"
+      "text": "What the second one gets has no zeros left, so every cell is stored"
     },
     {
       "id": "only-the-filled",
@@ -21,7 +21,7 @@
   "key": {
     "answer": "all-cells-filled",
     "why": "300 billion cells were empty, and now there is a 1 in each. Whatever was small about this grid is gone. It is a small sum with a large effect, and it often happens by accident. In one step it would have been harmless: take the logarithm of 1 plus the value, only for the cells that are stored. For the others the result would be the logarithm of 1, and that is 0. So they stay empty.",
-    "runs": [],
+    "runs": ["all-cells-filled", "all-cells-filled", "all-cells-filled"],
     "sources": [
       {
         "source": "pandas-sparse",

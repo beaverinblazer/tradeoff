@@ -21,7 +21,7 @@
   "key": {
     "answer": "send-the-small-one",
     "why": "Nobody has to bring 4 TB together with 50 KB. If every machine has the list of halls, it looks up the town for its own visits, counts them, and sends only a few hundred counts. It takes some megabytes of network and not terabytes. To sort them each night would be the same work at another time.",
-    "runs": [],
+    "runs": ["send-the-small-one", "send-the-small-one", "send-the-small-one"],
     "sources": [
       {
         "source": "spark-sql-tuning",

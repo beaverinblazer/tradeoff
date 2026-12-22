@@ -21,7 +21,7 @@
   "key": {
     "answer": "set-none-aside",
     "why": "For the job, “none” is a customer like any other, and by far the largest: 300 million charges, all on one machine. And there they find nobody, since no customer has that number. So they needn’t travel at all. Count them where they lie, and add them at the end. A key that is far too full is often no customer, but a gap.",
-    "runs": [],
+    "runs": ["set-none-aside", "set-none-aside", "set-none-aside"],
     "sources": [
       {
         "source": "spark-sql-tuning",

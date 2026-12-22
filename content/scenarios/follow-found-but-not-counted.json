@@ -21,7 +21,7 @@
   "key": {
     "answer": "each-its-own-speed",
     "why": "They read the same thing in the same order, only not equally fast. So each view is right for some moment, and it isn’t the same moment. Usually nobody sees it. If two of them stand on one page, people do. Then the page can say as of when it is, or both parts are made from the same view.",
-    "runs": [],
+    "runs": ["each-its-own-speed", "each-its-own-speed", "each-its-own-speed"],
     "sources": [
       {
         "source": "kafka-design",

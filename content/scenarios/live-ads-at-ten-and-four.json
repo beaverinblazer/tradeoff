@@ -28,7 +28,7 @@
       "at ten, at one and at four, and never in between",
       "To fill it takes 25 minutes"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "azure-big-data-architectures",

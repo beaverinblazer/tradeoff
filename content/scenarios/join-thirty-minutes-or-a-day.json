@@ -21,7 +21,7 @@
   "key": {
     "answer": "about-350-gb",
     "why": "Half an hour is 1,800 seconds: 3.6 million searches, 3.6 GB. Two days are 96 times as long: about 350 GB. It remembers all of them, also those that never lead to anything, for it can’t know that beforehand. That may be worth it. But it is a price that somebody should have named before the program runs out of memory at night.",
-    "runs": [],
+    "runs": ["about-350-gb", "about-350-gb", "about-350-gb"],
     "sources": [
       {
         "source": "flink-joins",

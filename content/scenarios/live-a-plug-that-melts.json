@@ -25,7 +25,7 @@
     "cost": "A program that somebody has to look after at night, and an answer for reports that arrive late or not at all.",
     "whatFlips": "If the chargers could switch themselves off when they get hot, nobody would have to watch them from afar.",
     "decidedBy": ["it melts two minutes later", "that takes five minutes"],
-    "runs": [],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "azure-big-data-architectures",

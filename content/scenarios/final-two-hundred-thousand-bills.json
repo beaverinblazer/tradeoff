@@ -25,7 +25,7 @@
     "cost": "Three days on which nobody has a bill, also those whose meter reported in the first minute.",
     "whatFlips": "If the bill were a page on the phone and not a letter, a correction would cost next to nothing, and it could be shown on the first day.",
     "decidedBy": ["after three days 0.8%", "A wrong bill costs €7"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "dataflow-model",

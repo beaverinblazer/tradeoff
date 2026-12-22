@@ -25,7 +25,7 @@
     "cost": "The six numbers cost the main database some minutes one day. And if the board begins to ask new questions every day, this no longer works.",
     "whatFlips": "If the numbers were asked for all day long, and each time took 40 seconds from people who are just posting.",
     "decidedBy": ["the same six for three years", "at an hour when it has little to do"],
-    "runs": [],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "azure-analytical-processing",

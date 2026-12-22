@@ -21,7 +21,7 @@
   "key": {
     "answer": "new-and-old",
     "why": "What has been written over is gone, and the rest is from yesterday. For suggestions one can live with that. For prices it would be bad: two people see two, and both are right. If the new ones had been built aside, everybody would have yesterday’s this morning, and the job could simply begin again.",
-    "runs": [],
+    "runs": ["new-and-old", "new-and-old", "new-and-old"],
     "sources": [
       {
         "source": "voldemort-read-only",

@@ -21,7 +21,7 @@
   "key": {
     "answer": "both-together",
     "why": "The job does what it does every night: it adds. But the wrong March is already in the total. A job that says “the total for March is …” could run as often as one likes. One that says “plus …” can’t. So first set March to zero, or better: write the job so that it always makes a whole month and puts it in the place of the old one.",
-    "runs": [],
+    "runs": ["both-together", "both-together", "both-together"],
     "sources": [
       {
         "source": "airflow-backfill",

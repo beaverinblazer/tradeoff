@@ -44,7 +44,11 @@
   ],
   "key": {
     "why": "“Real time” is a wish about the number. Ask about the person: what do they do when it changes? And between yesterday and this very second lie many cheap steps, such as every hour.",
-    "runs": [],
+    "runs": [
+      ["what-next", "load-more-often"],
+      ["what-next", "load-more-often"],
+      ["what-next", "load-more-often"]
+    ],
     "sources": [
       {
         "source": "azure-big-data-architectures",

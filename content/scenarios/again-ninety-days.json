@@ -21,7 +21,7 @@
   "key": {
     "answer": "two-nights",
     "why": "Ninety days of 40 minutes are 60 hours. One after another, that would be ten nights of six hours. Five at a time, it is 12 hours, so two nights. That works because no day needs the result of another. If the job added each day to a running total, the days would have to wait for each other, and it would be the ten.",
-    "runs": [],
+    "runs": ["two-nights", "two-nights", "two-nights"],
     "sources": [
       {
         "source": "airflow-backfill",

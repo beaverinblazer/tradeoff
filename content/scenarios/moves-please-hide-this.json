@@ -21,7 +21,7 @@
   "key": {
     "answer": "new-knows-nothing",
     "why": "The table is thrown away each night, together with everything that people have changed in it. What comes from a job is remade, and what comes from people must be kept somewhere else. So “hidden” gets a table of its own, and the page looks into both, or the job reads it at night. A table that is switched may only have one author.",
-    "runs": [],
+    "runs": ["new-knows-nothing", "new-knows-nothing", "new-knows-nothing"],
     "sources": [
       {
         "source": "voldemort-read-only",

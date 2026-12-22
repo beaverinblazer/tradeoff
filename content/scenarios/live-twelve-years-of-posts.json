@@ -9,7 +9,7 @@
   "key": {
     "answer": "same",
     "why": "The table is ten times as large, and that looks like the moment for something new. But the question only ever reads seven days, and it finds them by the index. There is a tenth more to read in them: 3.3 seconds and not 3. How large a table is matters little, as long as nobody asks for all of it. The first question about all twelve years will be another matter.",
-    "runs": [],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "azure-analytical-processing",
