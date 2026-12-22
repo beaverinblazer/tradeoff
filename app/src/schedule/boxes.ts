@@ -23,7 +23,7 @@ export interface Place {
   answers: readonly Answer[];
 }
 
-const start = (day: LocalDay): Place => ({ box: 0, due: day, from: day, answers: [] });
+export const start = (day: LocalDay): Place => ({ box: 0, due: day, from: day, answers: [] });
 
 /** The place after an answer. A topic moves up only when its review counts; a wrong answer counts whenever it comes. */
 function answered(place: Place, answer: Answer): Place {

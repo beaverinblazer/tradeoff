@@ -14,22 +14,38 @@ export const MASTERED_BOX = 4;
 /** What a learner answers: a card of the content, or the AI pushing back on a choice. */
 export type AnswerKind = CardKind | 'defend';
 
-/** About how long each card takes, in seconds. */
-export const SECONDS: Record<AnswerKind, number> = {
-  fork: 30,
-  shift: 20,
-  ask: 30,
-  price: 15,
-  compare: 30,
-  note: 15,
-  messy: 60,
+/**
+ * How long a card or an episode takes is worked out from its words (cards/reading.ts) with these three.
+ * They are estimates: no learner was timed.
+ */
+export const WORDS_A_MINUTE = 220;
+/** For each thing a question asks for: an answer, a reason, a cost. */
+export const THINK_SECONDS = 10;
+/** For a number that has to be worked out. */
+export const RECKON_SECONDS = 30;
+/** For a look at an episode's diagram. */
+export const DIAGRAM_SECONDS = 15;
+/** What a card or an episode takes, about, where its own words can't be asked: it has left the course. */
+export const TYPICAL: Readonly<Record<AnswerKind | 'episode', number>> = {
+  fork: 95,
+  shift: 60,
+  ask: 75,
+  price: 60,
+  compare: 70,
+  note: 50,
+  messy: 95,
   defend: 90,
+  episode: 6 * 60,
 };
 
-/** The day's parts, in seconds. */
-export const REVIEW_SECONDS = 9 * 60;
-export const NEW_SECONDS = 3 * 60;
-export const EPISODE_SECONDS = 6 * 60;
+/** A day at its longest, in seconds: the reviews get what its other parts leave. */
+export const DAY_SECONDS = 20 * 60;
+/** The first cards of what an episode opens. */
+export const NEW_SECONDS = 4 * 60;
+/** When the reviews that wait would take longer than this, the day is theirs, without an episode. */
+export const HOLD_SECONDS = 15 * 60;
+/** But no more than so many days learned in a row. */
+export const REVIEW_DAYS_IN_A_ROW = 2;
 /** About how long each kind of AI session takes, from opening the chat to the code. */
 export const SESSION_SECONDS: Record<SessionKind, number> = {
   'boss-fight': 15 * 60,
@@ -43,11 +59,11 @@ export const SESSION_SECONDS: Record<SessionKind, number> = {
 export const PUT_OFF_DAYS = 7;
 /** After the course: an AI session is offered so many days after the last one, or after the last episode. */
 export const MONTH_DAYS = 30;
-/** After the course: reviews and the messy case together. */
-export const AFTER_COURSE_SECONDS = 5 * 60;
+/** After the course: reviews and the messy case together, at most. */
+export const AFTER_COURSE_SECONDS = 10 * 60;
 
-/** A card of a minute or more is slow, and a day has at most so many. */
-export const isSlow = (kind: AnswerKind) => SECONDS[kind] >= 60;
+/** A messy case and a Defend are slow, and a day has at most so many. */
+export const isSlow = (kind: AnswerKind) => kind === 'messy' || kind === 'defend';
 export const SLOW_A_DAY = 3;
 
 /** A topic answered wrong comes back after this many other cards. */

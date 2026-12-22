@@ -9,7 +9,7 @@ import type {
   Session,
 } from '@tradeoff/content/schema';
 import type { TopicId } from './history.ts';
-import { SESSION_SECONDS } from './rules.ts';
+import { type AnswerKind, SESSION_SECONDS, TYPICAL } from './rules.ts';
 
 /** The content the scheduler reads; the app's own content fits as it is. */
 export interface Content {
@@ -54,7 +54,17 @@ export interface PlannedSession {
   seconds: number;
 }
 
+/** About how long things take, in seconds. */
+export interface Times {
+  card: (card: { scenario: string; card: AnswerKind }) => number;
+  episode: (id: string) => number;
+}
+
+/** For who needs no more than the course's order. */
+const typical: Times = { card: ({ card }) => TYPICAL[card], episode: () => TYPICAL.episode };
+
 export interface Deck {
+  times: Times;
   /** In course order. */
   topics: readonly Topic[];
   /** In course order. */
@@ -74,7 +84,10 @@ export interface Deck {
 export const topicOf = (scenario: Content['scenarios'][number]): TopicId =>
   scenario.card === 'note' ? scenario.note : scenario.decision;
 
-export function deckOf({ course, decisions, notes, scenarios, episodes, sessions }: Content): Deck {
+export function deckOf(
+  { course, decisions, notes, scenarios, episodes, sessions }: Content,
+  times = typical,
+): Deck {
   const closingUnit = course.units.find((unit) => unit.kind === 'closing')?.number;
   const controls = new Set<TopicId>(
     decisions.filter((decision) => decision.unit === closingUnit).map(({ number }) => number),
@@ -150,6 +163,7 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
   const isMock = ({ kind }: Content['sessions'][number]) => kind === 'mock-review';
   const follows = ({ after }: Content['sessions'][number]) => place.get(after ?? '') ?? -1;
   return {
+    times,
     topics: topics.sort((a, b) => opens(a) - opens(b)),
     episodes: ordered.map(({ id, unit }) => ({ id, closing: unit === closingUnit })),
     // A mock review comes after the session that closes the unit.

@@ -4,10 +4,20 @@ import { describe, expect, it } from 'vitest';
 import { placesOf } from './boxes.ts';
 import { addDays } from './days.ts';
 import type { Content, Deck } from './deck.ts';
-import { Learner, decision, deckWith, episode, forks, session, topicsOf } from './fixture.ts';
+import {
+  Learner,
+  SECONDS,
+  decision,
+  deckWith,
+  episode,
+  forks,
+  session,
+  topicsOf,
+  EPISODE_SECONDS,
+} from './fixture.ts';
 import { firstTestOf } from './first-test.ts';
 import type { TopicId } from './history.ts';
-import { PUT_OFF_DAYS, REVIEW_SECONDS, NEW_SECONDS, SECONDS } from './rules.ts';
+import { DAY_SECONDS, NEW_SECONDS, PUT_OFF_DAYS, SESSION_SECONDS } from './rules.ts';
 import { waitingSessions } from './sessions.ts';
 
 const DAY = '2026-12-22';
@@ -360,16 +370,19 @@ it('a whole course that grows three times on the way leaves no day without an en
         // Every sixth answer is wrong.
         one.answers(card, ++cards % 6 === 0 ? 'wrong' : 'right');
         seconds += SECONDS[card.card];
-      } else if (due !== undefined) one.doesSession();
-      else if (next !== undefined) {
+      } else if (due !== undefined) {
+        one.doesSession();
+        seconds += SESSION_SECONDS['boss-fight'];
+      } else if (next !== undefined) {
         const firstLeft = one.deck.episodes.find(
           ({ id }) => !one.history.episodes.some((had) => had.episode === id),
         );
         expect(next).toBe(firstLeft?.id);
         one.does(next);
+        seconds += EPISODE_SECONDS;
       } else break;
     }
-    expect(seconds).toBeLessThanOrEqual(REVIEW_SECONDS + NEW_SECONDS + SECONDS.messy);
+    expect(seconds).toBeLessThanOrEqual(DAY_SECONDS);
     if (one.history.episodes.length === 60) break;
   }
   expect(one.history.episodes).toHaveLength(60);

@@ -16,8 +16,8 @@ import {
   recordEpisode,
   sessionsOnce,
 } from '../schedule/history.ts';
-import { type Asked, type Plan, type PlannedCard, planDay } from '../schedule/plan.ts';
-import { EPISODE_SECONDS, FIRST_DAY, PUT_OFF_DAYS, SECONDS } from '../schedule/rules.ts';
+import { type Asked, type Plan, type PlannedCard, planDay, secondsOf } from '../schedule/plan.ts';
+import { FIRST_DAY, PUT_OFF_DAYS } from '../schedule/rules.ts';
 import { type PutOff, isMockReviewOver } from '../schedule/sessions.ts';
 
 /** One thing to do. */
@@ -68,6 +68,8 @@ export interface Day {
     | undefined;
   /** How many Defends may still follow an answer today. */
   defends: number;
+  /** So many reviews wait that there is no episode today. */
+  isForReviews: boolean;
   /** The next episode is behind the final test. */
   waitsForTest: boolean;
   /** The first episode is done. */
@@ -81,9 +83,6 @@ export interface Day {
 }
 
 export type More = Exclude<Step, { card: PlannedCard }> & { seconds: number };
-
-const secondsOf = (cards: readonly Pick<Answer, 'card'>[]) =>
-  cards.reduce((sum, { card }) => sum + SECONDS[card], 0);
 
 /** The part of the day an answer was given in. A Defend is extra, and in none. */
 function partOf({ card, part }: Answer): DayPart['id'] | undefined {
@@ -163,8 +162,8 @@ export function dayOf(
       done: before.filter((answer, i) => partOf(answer) === id && flags[i] === false).length,
       left: cardsLeft.filter((isAgain) => !isAgain).length,
       again: cardsLeft.filter((isAgain) => isAgain).length,
-      secondsDone: secondsOf(given),
-      secondsLeft: secondsOf(left),
+      secondsDone: secondsOf(deck, given),
+      secondsLeft: secondsOf(deck, left),
     };
   };
   const whole = (id: DayPart['id'], title: string, seconds: number, isDone: boolean): DayPart => ({
@@ -181,7 +180,12 @@ export function dayOf(
   const sessionPart = (one: Session, isDone: boolean) =>
     whole('session', titleOf({ part: 'session', session: one }), secondsOfSession(one), isDone);
   const episodePart = (one: Episode, isDone: boolean) =>
-    whole('episode', titleOf({ part: 'episode', episode: one }), EPISODE_SECONDS, isDone);
+    whole(
+      'episode',
+      titleOf({ part: 'episode', episode: one }),
+      deck.times.episode(one.id),
+      isDone,
+    );
 
   const moreOf = (more: NonNullable<Plan['more']>): More | undefined => {
     if ('session' in more) {
@@ -192,7 +196,7 @@ export function dayOf(
     return {
       part: 'episode',
       episode: one,
-      seconds: EPISODE_SECONDS + secondsOf(openedBy(one)),
+      seconds: deck.times.episode(one.id) + secondsOf(deck, openedBy(one)),
     };
   };
 
@@ -237,6 +241,7 @@ export function dayOf(
       ),
     },
     defends: plan.defends,
+    isForReviews: plan.isForReviews,
     waitsForTest: plan.finalTest.length > 0,
     isCourseBegun: done.size > 0,
     isCourseDone: deck.episodes.every(({ id }) => done.has(id)),

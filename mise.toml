@@ -107,6 +107,11 @@ description = "Sheets for the blind runs of cards; then: blind report, blind cou
 quiet = true
 run = "node tools/blind.ts"
 
+[tasks.days]
+description = "Runs the whole course day by day for a made-up learner: how long the days are, what waits"
+quiet = true
+run = "node tools/days.ts"
+
 [tasks."check:secrets"]
 description = "gitleaks over the history HEAD holds: a secret in any commit fails"
 # --log-opts limits it to HEAD's history, so other branches in the clone don't decide this one.

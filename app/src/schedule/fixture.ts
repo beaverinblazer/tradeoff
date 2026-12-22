@@ -1,6 +1,6 @@
 // FIXTURE: a small made-up course, and a learner who goes through it by day and by answer.
 import type { CardKind, SessionKind } from '@tradeoff/content/schema';
-import { type Content, type Deck, deckOf } from './deck.ts';
+import { type Content, type Deck, type Times, deckOf } from './deck.ts';
 import {
   type Confidence,
   type History,
@@ -59,25 +59,45 @@ export const session = (
   decisions: number[] = [],
 ) => ({ number, after, kind, decisions });
 
+/** Round times, so that the rules are tested apart from what real cards take. */
+export const SECONDS = {
+  fork: 30,
+  shift: 20,
+  ask: 30,
+  price: 15,
+  compare: 30,
+  note: 15,
+  messy: 60,
+  defend: 90,
+} as const;
+export const EPISODE_SECONDS = 6 * 60;
+export const times: Times = {
+  card: ({ card }) => SECONDS[card],
+  episode: () => EPISODE_SECONDS,
+};
+
 /** A course of three units, the last one the closing unit. */
 export const deckWith = ({ course, ...content }: Partial<Content>): Deck =>
-  deckOf({
-    decisions: [],
-    notes: [],
-    scenarios: [],
-    episodes: [],
-    sessions: [],
-    ...content,
-    course: {
-      units: [
-        { number: 1, title: 'FIXTURE: first', kind: 'normal' },
-        { number: 2, title: 'FIXTURE: capstone', kind: 'capstone' },
-        { number: 3, title: 'FIXTURE: closing', kind: 'closing' },
-      ],
-      tests: { weekZero: [], final: [] },
-      ...course,
+  deckOf(
+    {
+      decisions: [],
+      notes: [],
+      scenarios: [],
+      episodes: [],
+      sessions: [],
+      ...content,
+      course: {
+        units: [
+          { number: 1, title: 'FIXTURE: first', kind: 'normal' },
+          { number: 2, title: 'FIXTURE: capstone', kind: 'capstone' },
+          { number: 3, title: 'FIXTURE: closing', kind: 'closing' },
+        ],
+        tests: { weekZero: [], final: [] },
+        ...course,
+      },
     },
-  });
+    times,
+  );
 
 /** An episode that is never done, so that the course is not over. */
 export const later = episode('later', 99);

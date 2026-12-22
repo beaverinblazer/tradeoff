@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { found } from '../cards/library.ts';
 import { fixtureContent } from '../content/fixture.ts';
 import { deckOf } from '../schedule/deck.ts';
+import { times } from '../schedule/fixture.ts';
 import {
   type Answer,
   type History,
@@ -15,7 +16,7 @@ import {
 import { type Day, aboutMinutes, dayOf, totals } from './day.ts';
 
 const content = fixtureContent();
-const deck = deckOf(content);
+const deck = deckOf(content, times);
 const [boss] = content.sessions;
 const session = found(boss, 'session');
 
@@ -106,7 +107,7 @@ describe('an AI session that is due', () => {
   const withSession = (history: History, now: Date, more: Partial<Session> = {}, putOff = {}) => {
     const one: Session = { ...session, after: 'fixture-weak-point', ...more };
     const course = { ...content, sessions: [one] };
-    return dayOf(course, deckOf(course), history, now, putOff);
+    return dayOf(course, deckOf(course, times), history, now, putOff);
   };
   const idsOf = ({ parts }: Day) => parts.map(({ id }) => id);
 
@@ -252,7 +253,7 @@ describe('the count of reviews when a decision also has a messy case or a Defend
   it('has its part of the day also when nothing is left but what comes once more', () => {
     const only = { ...content, scenarios: content.scenarios.filter((one) => one.card !== 'note') };
     const lost = recordAnswer(due(), { ...messy, result: 'wrong' }, at(DAY));
-    const { parts, next } = dayOf(only, deckOf(only), lost, at(DAY, 10));
+    const { parts, next } = dayOf(only, deckOf(only, times), lost, at(DAY, 10));
     expect(next).toMatchObject({ part: 'reviews', isAgain: true });
     expect(parts.find(({ id }) => id === 'reviews')).toMatchObject({ done: 0, left: 0, again: 1 });
   });

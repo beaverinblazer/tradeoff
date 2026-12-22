@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'preact/hooks';
+import { timesOf } from '../cards/reading.ts';
 import type { Content } from '../content/content.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { type LocalDay, localDay } from '../schedule/days.ts';
@@ -11,7 +12,7 @@ import { type Day, dayOf } from './day.ts';
 export type DayNow = (history?: History) => Day;
 
 export function useDayNow(content: Content, store: ProgressStore): DayNow {
-  const deck = useMemo(() => deckOf(content), [content]);
+  const deck = useMemo(() => deckOf(content, timesOf(content)), [content]);
   return useCallback(
     (history = store.state.history) => {
       const { putOff, asked } = readMemo();

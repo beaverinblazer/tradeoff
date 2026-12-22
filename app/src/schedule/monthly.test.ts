@@ -2,8 +2,8 @@
 import { describe, expect, it } from 'vitest';
 import { addDays } from './days.ts';
 import type { Deck } from './deck.ts';
-import { Learner, decision, deckWith, episode, forks, session } from './fixture.ts';
-import { MONTH_DAYS, PUT_OFF_DAYS, SECONDS } from './rules.ts';
+import { Learner, decision, deckWith, episode, forks, session, SECONDS } from './fixture.ts';
+import { MONTH_DAYS, PUT_OFF_DAYS } from './rules.ts';
 
 const DAY = '2026-12-22';
 const day = (n: number) => addDays(DAY, n);
@@ -66,13 +66,13 @@ describe('the session of the month', () => {
     expect(one.on(day(20 + MONTH_DAYS)).plan.monthly).toBeDefined();
   });
 
-  it('is beside the day: in none of its time, which stays about 5 minutes', () => {
+  it('is beside the day: in none of its time, which stays 10 minutes at most', () => {
     const large = courseOf(30, 3);
     const met = Object.fromEntries(range(30).map((n) => [n, 1]));
     const one = did(finished(large, met), { 1: 3, 2: 3, 3: 3 }, [1, 2, 3]).on(day(40));
     expect(one.plan).toMatchObject({ monthly: 1, session: undefined, episode: undefined });
-    expect(one.plan.seconds).toBeLessThanOrEqual(5 * 60);
-    expect(one.plan.seconds).toBeGreaterThan(5 * 60 - SECONDS.fork);
+    expect(one.plan.seconds).toBeLessThanOrEqual(10 * 60);
+    expect(one.plan.seconds).toBeGreaterThan(10 * 60 - SECONDS.fork);
   });
 
   it('is not there while an episode is still to do, and not when the course has grown', () => {

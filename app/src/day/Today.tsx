@@ -81,6 +81,9 @@ function Ahead({ day }: { day: Day }) {
           ? `Today takes ${aboutMinutes(secondsLeft)}.`
           : `${left === 0 ? 'Nearly done' : `${done} of ${done + left} done`}, ${aboutMinutes(secondsLeft)} left.`}
       </p>
+      {day.isForReviews && (
+        <p>Many reviews have come due, so today is for them. The story goes on after that.</p>
+      )}
       <Parts parts={day.parts} />
       <button type="button" class="button main" onClick={goOn}>
         {done === 0 ? 'Start' : 'Go on'}
