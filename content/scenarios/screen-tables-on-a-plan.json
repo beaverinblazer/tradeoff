@@ -1,0 +1,39 @@
+{
+  "id": "screen-tables-on-a-plan",
+  "card": "fork",
+  "decision": 53,
+  "domain": "documents",
+  "text": "Architects draw together in a program for plans. For hours they push walls and tables around with the mouse, and the picture has to follow the hand. An answer from the server takes a tenth of a second. 4,000 firms pay for the program. In 2,600 of them nobody may put anything on a computer without a form and two signatures, and that takes a month. Every second day something is corrected, and by noon all of them should have it.",
+  "reasons": [
+    {
+      "id": "follows-the-hand",
+      "text": "The picture can’t wait for the server, and most firms let nothing be installed"
+    },
+    {
+      "id": "hours-of-work",
+      "text": "A program for hours of work needs everything that a computer can give"
+    },
+    {
+      "id": "one-truth",
+      "text": "Several people draw at once, so the server must do the drawing"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "A hand moves on while the server is still answering, so the drawing has to happen on the computer in front of the architect. That could be an installed program too. But two in three customers would need a month and two signatures for it, and again for each correction. What the browser loads by itself needs neither.",
+    "cost": "The first opening takes longer, because the whole drawing program has to be loaded.",
+    "whatFlips": "If the plans became so large that a browser couldn’t move them any more, an installed program would be worth the signatures.",
+    "reason": "follows-the-hand",
+    "decidedBy": [
+      "the picture has to follow the hand",
+      "nobody may put anything on a computer without a form and two signatures"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "webdev-rendering",
+        "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and is then quick, also on later visits"
+      }
+    ]
+  }
+}

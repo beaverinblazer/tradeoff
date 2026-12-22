@@ -1,0 +1,44 @@
+{
+  "id": "screen-answer-within-the-hour",
+  "card": "fork",
+  "decision": 53,
+  "domain": "stays",
+  "text": "On a site for holiday homes, a host who doesn’t answer a guest within the hour loses the request. If the phone rings, 90 in 100 requests are answered in time. With an email it is 70. On an iPhone a website may ring only once it is on the home screen (iOS, December 2026). In a trial, 60 of 100 hosts let the website ring. An app from the store was put on the phone by 75 of 100. There are 20,000 requests a month, and each one answered in time is worth €8. The two apps would cost €9,000 a month.",
+  "reasons": [
+    {
+      "id": "few-more-ring",
+      "text": "For a few more hosts it would ring, and that brings in less than it costs"
+    },
+    {
+      "id": "must-ring",
+      "text": "Only something from the store can make a phone ring when it lies on the table"
+    },
+    {
+      "id": "every-request",
+      "text": "Each lost request is lost for good, so the way that reaches most hosts is right"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The app would ring for 15 hosts more in 100. Of their requests, 20 more in 100 would be answered in time. That is 3 in 100 of all requests: 600 a month, worth €4,800. The apps cost €9,000. What sounds like the one good reason for an installed app, that the phone rings, a website can do too by now, if the host lets it.",
+    "cost": "For 40 of 100 hosts it doesn’t ring, and they answer fewer requests in time.",
+    "whatFlips": "With 40,000 requests a month the apps would bring in €9,600, a little more than they cost.",
+    "reason": "few-more-ring",
+    "decidedBy": [
+      "60 of 100 hosts let the website ring",
+      "by 75 of 100",
+      "would cost €9,000 a month"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "apple-web-push",
+        "for": "On an iPhone, websites on the home screen can send push messages from iOS 16.4 on"
+      },
+      {
+        "source": "mdn-installable-web-apps",
+        "for": "How a web app gets onto the home screen"
+      }
+    ]
+  }
+}

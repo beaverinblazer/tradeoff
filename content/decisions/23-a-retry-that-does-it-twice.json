@@ -137,6 +137,10 @@
     {
       "decision": 90,
       "why": "That one names the record. A key names the attempt: the same wish keeps its key however often it is sent."
+    },
+    {
+      "decision": 54,
+      "why": "That one asks whether a phone may go on working without a connection. Whatever it sends later may arrive twice, and then this one counts."
     }
   ],
   "keepInMind": [

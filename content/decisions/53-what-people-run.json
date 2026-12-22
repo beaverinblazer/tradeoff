@@ -1,0 +1,161 @@
+{
+  "number": 53,
+  "unit": 10,
+  "area": "apps-and-real-time",
+  "question": "What do people run: pages from the server, an app in the browser, or an installed app?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Pages from the server",
+      "winsWhen": "People come from a search or a link, read or do one short thing, and the first view must be fast.",
+      "costs": "Each click asks the server again.",
+      "givenAwayBy": [
+        "server-side rendering",
+        "server-rendered",
+        "rendered on the server",
+        "SSR",
+        "static site",
+        "static pages",
+        "plain HTML"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "An app in the browser",
+      "winsWhen": "People work in it for a long time, each click should answer at once, and nothing has to run while it is closed.",
+      "costs": "A slower first opening, and more program on the device to load and look after.",
+      "givenAwayBy": [
+        "single-page app",
+        "single page app",
+        "SPA",
+        "PWA",
+        "progressive web app",
+        "web app",
+        "client-side rendering",
+        "browser app"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "An installed app",
+      "winsWhen": "It needs what a browser doesn’t give: work that goes on while the screen is off, a part of the device that web pages can’t use, or a place in the app store.",
+      "costs": "A version for each kind of phone, a review before each update, and old versions that stay in use.",
+      "givenAwayBy": [
+        "native app",
+        "native",
+        "installed app",
+        "iOS app",
+        "Android app",
+        "mobile app",
+        "app from the store"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "The first view",
+      "values": {
+        "A": "Soon: the page arrives finished",
+        "B": "Later: the program has to load first",
+        "C": "Only after it has been installed"
+      }
+    },
+    {
+      "name": "Each later click",
+      "values": {
+        "A": "A trip to the server",
+        "B": "Often at once",
+        "C": "Often at once"
+      }
+    },
+    {
+      "name": "While nobody looks at it",
+      "values": {
+        "A": "Nothing runs",
+        "B": "Very little, and it differs by browser",
+        "C": "Can go on, within the phone’s rules"
+      }
+    },
+    {
+      "name": "How a correction reaches people",
+      "values": {
+        "A": "With the next page",
+        "B": "With the next opening",
+        "C": "After the store’s review, when the phone updates"
+      }
+    },
+    {
+      "name": "How people get there",
+      "values": {
+        "A": "A tap on a link",
+        "B": "A tap on a link, and a longer wait",
+        "C": "A store, a download and a decision"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Do people come to read one thing, or to work?",
+    "The slow start against the quick clicks. How many clicks are there in one visit? Work out both.",
+    "What it needs from the device while nobody is looking at it.",
+    "How soon a correction must have reached everybody."
+  ],
+  "whatFlips": [
+    "Something that must go on with the screen off moves pages, or an app in the browser, to an installed app.",
+    "Hundreds of clicks a day by the same person move pages to an app in the browser.",
+    "A visitor who comes once, from a link, moves either app to pages.",
+    "“A mistake must be gone everywhere within the hour” moves an installed app to one of the others."
+  ],
+  "confusedWith": [
+    {
+      "decision": 3,
+      "why": "That is how a screen asks for its data. This is where the screen is made, and what people must have to see it."
+    },
+    {
+      "decision": 54,
+      "why": "Each of the three can do something without a connection, some more than others. Decide that for each action, not with the kind of app."
+    }
+  ],
+  "keepInMind": [
+    "One company can have all three. Decide it for each screen and for the people who use it.",
+    "The server can build the first page and the browser take over from there. But until the program has loaded, such a page looks ready and doesn’t answer.",
+    "What browsers may do changes every year, and not in all of them at once. Look it up for the phones that your users have, and write the date beside it."
+  ],
+  "lens": {
+    "questions": [
+      "Who opens it, from where, and how often?",
+      "How long until the first useful view, on an old phone and with a weak signal?",
+      "What does it do while nobody is looking at it?",
+      "You find a bad mistake at noon. Who still has it in the evening?"
+    ],
+    "warningSigns": [
+      "“We need an app”, and nobody can say what it would do that the website can’t.",
+      "People have to install something to read one page.",
+      "Seconds of loading for a page without a single button.",
+      "A rule that changes overnight is built into an app on people’s phones."
+    ],
+    "strongAnswer": "“Guests come from a search, look at two pages and go. So they get finished pages. Our own staff click 400 times a day, so for them we load the program once in the morning. Neither needs anything while the screen is off, so nobody has to install anything.”"
+  },
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "webdev-rendering",
+      "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and is then quick, also on later visits"
+    },
+    {
+      "source": "w3c-geolocation",
+      "for": "A web page gets the position only while it is visible"
+    },
+    {
+      "source": "apple-app-review",
+      "for": "Apple reviews every update of an app; 90% of reviews take less than 48 hours (December 2026)"
+    },
+    {
+      "source": "apple-web-push",
+      "for": "Websites can send push messages; on an iPhone only from iOS 16.4 on, and only once they are on the home screen"
+    },
+    {
+      "source": "mdn-installable-web-apps",
+      "for": "An app in the browser can be put on the home screen with an icon of its own"
+    }
+  ]
+}

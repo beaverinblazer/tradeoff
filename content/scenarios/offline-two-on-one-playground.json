@@ -1,0 +1,20 @@
+{
+  "id": "offline-two-on-one-playground",
+  "card": "shift",
+  "decision": 54,
+  "domain": "public",
+  "text": "Inspectors of a city check 400 playgrounds. In a good part of the parks there is no signal. Each playground has one inspector, who ticks off swings and screws on a tablet, and in the evening the tablet sends everything. If a swing isn’t safe, it is closed that day.",
+  "option": "C",
+  "newFact": "From May, two inspectors are responsible for each playground, and either of them may close a swing or open it again. In a trial month, in one playground out of ten, both had noted something about the same swing on the same day, and not the same thing. The signal is as it was.",
+  "key": {
+    "answer": "less",
+    "why": "They still have to work in the park, and there is still no signal there. So the need is the same. But now two tablets can say opposite things about one swing, and in the evening the system has to choose, or ask. In one playground out of ten that’s about 40 a month. It is bearable if “closed” always wins until both have spoken. But that has to be thought of and built, and before May it wasn’t needed.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "What is critical to the work is saved on the device first and sent later, and that brings conflicts to settle"
+      }
+    ]
+  }
+}

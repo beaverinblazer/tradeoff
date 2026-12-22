@@ -1,0 +1,146 @@
+{
+  "number": 54,
+  "unit": 10,
+  "area": "apps-and-real-time",
+  "question": "What can people do with no connection?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Nothing, and the app says so",
+      "winsWhen": "What was true ten minutes ago is worthless, or acting without the server is unsafe.",
+      "costs": "Work stops until there is a connection again.",
+      "givenAwayBy": [
+        "online only",
+        "online-only",
+        "needs a connection",
+        "you are offline",
+        "greyed out"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Read what was saved last time",
+      "winsWhen": "People have to look things up on the move, and seldom change anything.",
+      "costs": "It may be old, and it lies on a device that can be lost.",
+      "givenAwayBy": ["read-only", "read only", "saved copy", "cached copy", "offline copy"]
+    },
+    {
+      "id": "C",
+      "name": "Work, and send it later",
+      "winsWhen": "The work must go on where there is no signal, clashes are rare or can be put right, and a late no from the server is bearable.",
+      "costs": "A yes that can still become a no, and somebody has to be told.",
+      "givenAwayBy": [
+        "offline-first",
+        "offline first",
+        "local-first",
+        "sync later",
+        "synchronise",
+        "synchronize",
+        "queued writes",
+        "outbox",
+        "send it later",
+        "sent later"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "In the cellar",
+      "values": {
+        "A": "The work stops",
+        "B": "Looking up goes on",
+        "C": "All of it goes on"
+      }
+    },
+    {
+      "name": "What is on the device",
+      "values": {
+        "A": "Nothing that matters",
+        "B": "A copy that gets older",
+        "C": "A copy, and changes that nobody else knows of yet"
+      }
+    },
+    {
+      "name": "When the signal is back",
+      "values": {
+        "A": "Nothing to do",
+        "B": "Fetch what is new",
+        "C": "Send, sort out clashes, and pass on each no"
+      }
+    },
+    {
+      "name": "If the device is lost",
+      "values": {
+        "A": "A device is gone",
+        "B": "Whatever could be read is gone with it",
+        "C": "So is the work that was not sent yet"
+      }
+    },
+    {
+      "name": "How much there is to build",
+      "values": {
+        "A": "A clear message",
+        "B": "Saving, and showing how old it is",
+        "C": "Most of all: waiting changes, repeats, clashes, refusals"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What people want to do at that moment: look something up, or change it.",
+    "What a late “no” costs, against what the waiting costs. Work out both.",
+    "Can somebody else change the same thing meanwhile?",
+    "What may lie on a device that gets lost."
+  ],
+  "whatFlips": [
+    "Work that can’t wait, in a place without a signal, moves reading to working and sending later.",
+    "Money, the last seat, or anything that only the server can allow moves that one action back to waiting.",
+    "A value that is worthless after five minutes moves reading to an honest “no connection”.",
+    "Two people who change the same thing on most days move working to reading, or at least to a part for each."
+  ],
+  "confusedWith": [
+    {
+      "decision": 53,
+      "why": "A page, an app in the browser and an installed app can all do something without a connection. That one is about where the program lives."
+    },
+    {
+      "decision": 23,
+      "why": "Whatever is sent later may arrive twice. That one makes sure that it counts once."
+    }
+  ],
+  "keepInMind": [
+    "Decide it for each action, not once for the whole app. In the same app, looking up may work, confirming may be sent later, and paying may have to wait.",
+    "Say on the screen what is only on this device so far, and how old a saved copy is.",
+    "A browser may throw away what a web app has saved. With its tracking protection on, Safari does so after seven days of use in which nobody has touched the site (MDN, 2026)."
+  ],
+  "lens": {
+    "questions": [
+      "The signal goes in the middle of a tap. What does the person see?",
+      "The server refuses it three hours later. Who learns of it, and what can they still do?",
+      "Who else could have changed the same thing in those three hours?",
+      "The device is left on a train. What is on it?"
+    ],
+    "warningSigns": [
+      "“It works offline”, and nobody can say which actions.",
+      "A green tick for something that no server has seen yet.",
+      "A button that waits and waits, and the person taps it five times.",
+      "Everything is saved on every device, “to be on the safe side”."
+    ],
+    "strongAnswer": "“In the cellar the technician can read the list and tick things off, and the phone sends it later. Only one person works on a list, so there is nothing to clash. Ordering a spare part waits for the connection, because the last one may be gone. The screen shows which ticks are still on the phone only.”"
+  },
+  "checked": "2026-12-22",
+  "sources": [
+    {
+      "source": "android-offline-first",
+      "for": "Three ways to write: only online, for example a bank transfer; queued; or saved on the device first and sent later, with conflicts to settle"
+    },
+    {
+      "source": "local-first-software",
+      "for": "Working on one’s own copy suits documents and notes; banking, shops and ride-sharing are well served by a central system"
+    },
+    {
+      "source": "mdn-storage-quotas",
+      "for": "When browsers delete what a site has saved, and Safari’s seven days"
+    }
+  ],
+  "ddia": [6]
+}

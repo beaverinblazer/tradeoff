@@ -1,0 +1,30 @@
+{
+  "id": "offline-twelve-visits-a-day",
+  "card": "messy",
+  "decision": 54,
+  "domain": "clinics",
+  "text": "A nurse visits twelve people a day at home. In a third of the homes there is no signal. The nurse looks up what the patient gets, gives it, and writes it down. About once a week a doctor changes a dose while the nurse is already on the way. Twice a year somebody leaves a tablet behind. When the signal was gone last autumn, a nurse wrote a dose on paper and forgot to copy it, and the evening nurse gave the same medicine again. No two nurses are with one patient at the same time.",
+  "constraints": [
+    "In a third of the homes there is no signal",
+    "a doctor changes a dose while the nurse is already on the way",
+    "somebody leaves a tablet behind",
+    "wrote a dose on paper and forgot to copy it"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "What the nurse has given has been given, so it has to be written down there and then, signal or not. Paper has shown what happens otherwise. Two nurses never write about the same patient at once, so there is hardly anything to clash. The changed dose is the weak spot: the tablet must show when it last heard from the clinic, and the nurse rings up if that was too long ago. And only the twelve patients of the day are on it, locked, so that a lost tablet doesn’t lose the whole clinic.",
+    "cost": "Once in a while a nurse acts on a dose that changed an hour ago. And twelve patients’ data travel around on a tablet.",
+    "whatFlips": "If doctors changed doses many times a day, no dose could be given without asking first.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "What is critical to the work is saved on the device first and sent later, and that brings conflicts to settle"
+      },
+      {
+        "source": "local-first-software",
+        "for": "Working on one’s own copy lets the work go on, whatever the network does"
+      }
+    ]
+  }
+}

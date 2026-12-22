@@ -1,0 +1,36 @@
+{
+  "id": "screen-six-steps-for-a-dog",
+  "card": "fork",
+  "decision": 53,
+  "domain": "public",
+  "text": "Once a year, 300,000 people register their dog on a town’s website. The form has six steps. Today each step is fetched anew, and that takes a second. In a trial, the browser did all the work itself. Then a step took a fifth of a second, but the first one could be seen only after seven seconds, although the team had cut the program down to a third. People fill in the form once and come back a year later. A phone shop would list it for nothing, under “Pets”.",
+  "reasons": [
+    {
+      "id": "too-few-clicks",
+      "text": "Six quick steps don’t make up for the slow start"
+    },
+    {
+      "id": "each-step-waits",
+      "text": "Whoever fills in a form is working, so each step should answer at once"
+    },
+    {
+      "id": "found-again",
+      "text": "After a year nobody remembers the address, so it must be easy to find again"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Six steps of a second are six seconds of waiting. In the trial it was seven seconds for the first step and one more for the other five. So the quick clicks come too late: the visit is over before they have earned anything. For an app from the store, people would have to search, install and find it again, all for six steps a year.",
+    "cost": "Each step waits a second for the server.",
+    "whatFlips": "If people did forty steps in one visit, the seven seconds would be earned back several times over.",
+    "reason": "too-few-clicks",
+    "decidedBy": ["The form has six steps", "the first one could be seen only after seven seconds"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "webdev-rendering",
+        "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and is then quick, also on later visits"
+      }
+    ]
+  }
+}

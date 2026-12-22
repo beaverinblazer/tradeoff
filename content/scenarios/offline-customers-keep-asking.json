@@ -1,0 +1,53 @@
+{
+  "id": "offline-customers-keep-asking",
+  "card": "ask",
+  "decision": 54,
+  "domain": "documents",
+  "text": "“Our program has to work without a connection as well,” says a firm whose customers write and sign their contracts in it. “They keep asking for it.” That is all you are told. You have time for two questions.",
+  "questions": [
+    {
+      "id": "at-that-moment",
+      "text": "What do they want to do when the connection is gone: read, write or sign?",
+      "worth": 3,
+      "why": "Each of the three has its own answer. To read a saved contract is easy. A signature may have to wait."
+    },
+    {
+      "id": "a-late-no",
+      "text": "What if two people have changed the same contract by then, or the server says no?",
+      "worth": 3,
+      "why": "If that never happens, or can be put right with a phone call, they can work and send it later. If not, they can’t."
+    },
+    {
+      "id": "how-many-ask",
+      "text": "How many customers have asked for it?",
+      "worth": 1,
+      "why": "It says how much the work is worth, but not what has to be built."
+    },
+    {
+      "id": "how-large",
+      "text": "How much room does a contract take up on a phone?",
+      "worth": 0,
+      "why": "Very little. That won’t decide it."
+    },
+    {
+      "id": "which-store",
+      "text": "Which database would run on the phone?",
+      "worth": 0,
+      "why": "That comes when it’s clear what it has to keep."
+    }
+  ],
+  "key": {
+    "why": "“Works without a connection” can be three things: it says so, it shows what was saved, or it lets people go on. The first question finds out which of them is wanted, and for what. The second finds out if the last one is possible at all.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "Three ways to write, and reading without the network"
+      },
+      {
+        "source": "local-first-software",
+        "for": "Conflicts appear when several people edit the same thing without a connection"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "offline-free-charger-and-short-queue",
+  "card": "compare",
+  "decision": 54,
+  "cases": [
+    {
+      "domain": "energy",
+      "text": "In an underground car park, a driver wants to know if one of the two fast chargers on level 4 is free. The signal comes and goes behind the concrete. A car stays at a charger for about twenty minutes."
+    },
+    {
+      "domain": "events",
+      "text": "At half-time, 40,000 people leave their seats. On their phones they look up which of the twelve stands has a short queue. The network is overloaded and often gives no answer. After three minutes every queue has another length."
+    }
+  ],
+  "choices": [
+    {
+      "id": "old-is-worthless",
+      "text": "What was right a quarter of an hour ago is of no use to anybody"
+    },
+    {
+      "id": "so-many-at-once",
+      "text": "So many people want the same answer that it doesn’t come through"
+    },
+    {
+      "id": "walls-in-the-way",
+      "text": "The place itself keeps the signal out, and that won’t change"
+    },
+    {
+      "id": "one-can-have-it",
+      "text": "Two people may want the same thing, and one of them goes away empty"
+    }
+  ],
+  "key": {
+    "answer": "old-is-worthless",
+    "why": "Both could show the last answer that got through. The driver would go down to a charger that is taken by now, and the fan would join the longest queue. An old answer looks just like a new one, so it’s worse than none. Better say plainly that there is no connection.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "android-offline-first",
+        "for": "What an app does without a connection depends on the kind of data"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "screen-guests-expect-an-app",
+  "card": "ask",
+  "decision": 53,
+  "domain": "stays",
+  "text": "“We need an app,” says a chain of nine guest houses. “Our guests expect it. Everybody has one.” They have a website on which people look at rooms and book. You have time for two questions.",
+  "questions": [
+    {
+      "id": "what-more",
+      "text": "What should it do that the website can’t?",
+      "worth": 3,
+      "why": "This is the only good reason for an installation. If nobody has an answer, they need a better website."
+    },
+    {
+      "id": "how-often-back",
+      "text": "How many guests come back, and how often do they open it in between?",
+      "worth": 3,
+      "why": "An app has to earn its place on the phone. For one weekend every three years hardly anybody keeps one."
+    },
+    {
+      "id": "how-many-guests",
+      "text": "How many guests do you have a year?",
+      "worth": 1,
+      "why": "It says how much the app may cost, but not whether these guests would install one."
+    },
+    {
+      "id": "which-phones",
+      "text": "Shall we begin with iPhones or with the others?",
+      "worth": 0,
+      "why": "That comes after the question whether there should be an app at all."
+    },
+    {
+      "id": "who-has-one",
+      "text": "Which other guest houses have one?",
+      "worth": 0,
+      "why": "That others have one doesn’t say that it’s any use to them."
+    }
+  ],
+  "key": {
+    "why": "The chain has brought an answer, “an app”, and a reason that is none: everybody has one. What it should do, and for whom it is worth a place on the phone, decides everything. A key on the phone for guests who come each month would be a case for it. Looking at rooms once isn’t.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "webdev-rendering",
+        "for": "Pages that are mostly read need little program in the browser"
+      },
+      {
+        "source": "apple-app-review",
+        "for": "What an app in the store brings with it: a review of every update"
+      }
+    ]
+  }
+}

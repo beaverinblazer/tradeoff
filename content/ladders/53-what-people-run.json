@@ -1,0 +1,44 @@
+{
+  "decision": 53,
+  "setting": "The screens of the delivery company. Each step is about another screen.",
+  "steps": [
+    {
+      "change": "People come from a search to read the menu of one restaurant.",
+      "best": "A",
+      "why": "They want to see dishes, and they have never heard of us. A finished page shows them as soon as it arrives. An app in the browser would have to load itself first, for one look at one page. And an app from the store asks for a decision before they have seen a single dish.",
+      "youPay": "Each click asks the server again."
+    },
+    {
+      "change": "Restaurant staff open the order screen in the morning, keep it open all day and click hundreds of times.",
+      "best": "B",
+      "why": "Now the start happens once a day and the clicks hundreds of times. So it’s worth loading the program first, for then most clicks don’t have to wait for the server. Nobody has to install anything on the restaurant’s old computer, and a correction is there with the next opening.",
+      "youPay": "A slower first opening, and more program on the device."
+    },
+    {
+      "change": "Couriers must be followed while the phone is in the pocket and the screen is off.",
+      "best": "C",
+      "why": "A web page gets the position only while it is visible, and a phone in a pocket shows nothing. An installed app may go on, if the courier allows it. This is the kind of reason that is worth an installation.",
+      "youPay": "Each update is reviewed first, and old versions stay in use."
+    },
+    {
+      "change": "People tap on an advert to read one offer.",
+      "best": "A",
+      "why": "It is the first step again: a stranger, one page, a few seconds of patience. That we have a good app by now changes nothing for somebody who doesn’t have it.",
+      "youPay": "Each click asks the server again."
+    }
+  ],
+  "sources": [
+    {
+      "source": "webdev-rendering",
+      "for": "Pages built on the server show their content early and send little program; an app built in the browser must load its program first, and is then quick, also on later visits"
+    },
+    {
+      "source": "w3c-geolocation",
+      "for": "A web page gets the position only while it is visible"
+    },
+    {
+      "source": "apple-app-review",
+      "for": "Every update of an app is reviewed before it reaches people"
+    }
+  ]
+}
