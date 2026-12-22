@@ -169,9 +169,9 @@ What is saved is a log of what the learner did, with the learner's own calendar 
 
 **How progress is kept** (`app/src/progress/`):
 
-- **In the browser's IndexedDB,** each entry a record of its own, written to disk at once. Entries are only added, never changed or deleted, so two open tabs can't overwrite each other.
+- **In the browser's IndexedDB,** each entry a record of its own, written to disk at once. Entries are only added, never changed or deleted, so two open tabs can't overwrite each other. If the saved log goes while a tab is open, that tab saves what it holds again.
 - **What can't be read stays.** A damaged entry is counted, told and exported as it is, and the rest works. A log that a newer version saved, or that the browser can't open, is not written to.
-- **What can't be saved is said,** with what to do: storage is full, or a private window or a setting blocks it. Those answers stay in the tab, go into an export and are tried again, and the browser asks before the tab closes.
+- **What can't be saved is said,** with what to do: storage is full, or a private window or a setting blocks it. Those answers stay in the tab, go into an export and are tried again, and the browser asks before the tab closes, where it can.
 - **Export** gives a JSON file with the log and its version, and nothing that names the learner. **Import** checks the file, says what it will add, then puts both logs together with equal entries once, so the order of imports doesn't matter and a second one changes nothing.
 - **The browser may still clear it.** The app asks the browser to keep the data, at most once a week. It reminds the learner to export when something is new and the last copy is 14 days old, or 30 if the browser agreed; “Not now” is quiet for a week.
 

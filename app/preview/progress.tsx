@@ -4,7 +4,7 @@ import { render } from 'preact';
 import { App } from '../src/App.tsx';
 import { VERSION } from '../src/progress/log.ts';
 import { DATABASE } from '../src/progress/database.ts';
-import { ProgressStore, guardUnsaved } from '../src/progress/store.ts';
+import { ProgressStore } from '../src/progress/store.ts';
 import { emptyHistory, recordAnswer } from '../src/schedule/history.ts';
 import '../src/tokens.css';
 import '../src/app.css';
@@ -13,7 +13,6 @@ const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
 const store = new ProgressStore();
 void store.load();
-guardUnsaved(store);
 
 /** Made-up answers a minute apart, the last one now. */
 const answers = (count: number) => {

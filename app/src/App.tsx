@@ -2,7 +2,7 @@ import type { JSX } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
-import type { ProgressStore } from './progress/store';
+import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
 import { routeFromHash } from './routes';
 
@@ -38,6 +38,7 @@ function useRoute(onChange: () => void): Route {
 
 /** The shell: the name, the messages about progress, and the screen the hash names. */
 export function App({ store }: { store: ProgressStore }) {
+  useEffect(() => guardUnsaved(store), [store]);
   const main = useRef<HTMLElement>(null);
   // The keyboard and a screen reader start at the new screen, and it shows from its top.
   const [startAtTop] = useState(() => () => {

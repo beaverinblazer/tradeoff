@@ -9,12 +9,20 @@ export const DATABASE = 'tradeoff-progress';
 /** Why the browser can't open or keep the log. */
 export type Problem = 'blocked' | 'full' | 'newer' | 'broken';
 
+/** Local storage refuses by name what Chrome's database refuses as an unknown error. */
+function isSiteDataBlocked(): boolean {
+  try {
+    return localStorage.length < 0;
+  } catch (error) {
+    return error instanceof DOMException && error.name === 'SecurityError';
+  }
+}
+
 export function problemOf(error: unknown): Problem {
   const name = error instanceof Error || error instanceof DOMException ? error.name : '';
   if (name === 'QuotaExceededError') return 'full';
   if (name === 'VersionError') return 'newer';
-  if (name === 'SecurityError') return 'blocked';
-  return 'broken';
+  return name === 'SecurityError' || isSiteDataBlocked() ? 'blocked' : 'broken';
 }
 
 const failure = (error: DOMException | null) => error ?? new DOMException('stopped', 'AbortError');
@@ -29,18 +37,49 @@ const resultOf = <T>(request: IDBRequest<T>): Promise<T> =>
     };
   });
 
+/** How long the browser has to open the log before the learner is told that it can't. */
+export const OPENS_WITHIN = 10_000;
+
+interface Opened {
+  db: IDBDatabase;
+  /** There was no log, so it was made just now. */
+  isNew: boolean;
+}
+
 /** Opens the log, making it if there is none; without a version, whichever version is there. */
-async function open(version?: number): Promise<IDBDatabase> {
+async function open(version?: number): Promise<Opened> {
   const { indexedDB } = globalThis as { indexedDB?: IDBFactory | null };
   if (!indexedDB) throw new DOMException('no IndexedDB', 'SecurityError');
   const request = version ? indexedDB.open(DATABASE, version) : indexedDB.open(DATABASE);
-  request.onupgradeneeded = () => {
-    for (const list of LISTS) request.result.createObjectStore(list);
+  let isNew = false;
+  request.onupgradeneeded = ({ oldVersion }) => {
+    isNew = oldVersion === 0;
+    const { result: db } = request;
+    // An older log has its lists already, with everything in them.
+    for (const list of LISTS) if (!db.objectStoreNames.contains(list)) db.createObjectStore(list);
   };
-  return resultOf(request);
+  const opening = resultOf(request);
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const tooLate = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      // Should it still open, nobody is waiting for it.
+      opening.then(
+        (db) => {
+          db.close();
+        },
+        () => undefined,
+      );
+      reject(new DOMException('no answer', 'TimeoutError'));
+    }, OPENS_WITHIN);
+  });
+  try {
+    return { db: await Promise.race([opening, tooLate]), isNew };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
-async function allIn(db: IDBDatabase): Promise<{ version: number; lists: RawLists }> {
+async function allIn({ db }: Opened): Promise<{ version: number; lists: RawLists }> {
   try {
     const names = [...db.objectStoreNames];
     const stores = db.transaction(names);
@@ -58,19 +97,19 @@ export const readSaved = async (): Promise<RawLists> => (await allIn(await open(
 
 /** Everything saved, unchecked, whichever version saved it. */
 export async function readSavedByAny() {
-  const db = await open(VERSION).catch((error: unknown) => {
+  const opened = await open(VERSION).catch((error: unknown) => {
     if (problemOf(error) === 'newer') return open();
     throw error;
   });
-  return allIn(db);
+  return allIn(opened);
 }
 
 /**
- * Adds the entries that are not there yet, all or none, and says how many that was. It ends only
- * when the browser has written them to disk.
+ * Adds the entries that are not there yet, all or none, and says how many that was, and whether
+ * there was no log before. It ends only when the browser has written them to disk.
  */
-export async function add(log: History): Promise<number> {
-  const db = await open(VERSION);
+export async function add(log: History): Promise<{ added: number; isNew: boolean }> {
+  const { db, isNew } = await open(VERSION);
   try {
     let added = 0;
     await new Promise<void>((resolve, reject) => {
@@ -94,7 +133,7 @@ export async function add(log: History): Promise<number> {
         }
       }
     });
-    return added;
+    return { added, isNew };
   } finally {
     db.close();
   }

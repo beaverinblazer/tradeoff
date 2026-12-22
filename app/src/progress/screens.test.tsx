@@ -3,7 +3,7 @@ import { IDBFactory } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from '../App.tsx';
 import { emptyHistory } from '../schedule/history.ts';
-import { add } from './database.ts';
+import { DATABASE, add } from './database.ts';
 import { answer, answers, everyKind, fileOf } from './fixture.ts';
 import { VERSION } from './log.ts';
 import { ProgressStore } from './store.ts';
@@ -115,7 +115,29 @@ describe('import', () => {
   });
 });
 
+it('import waits until the saved log is open', async () => {
+  vi.stubGlobal('indexedDB', undefined);
+  await open('#/backup');
+  await says('You can import once your saved progress is open.');
+  expect(screen.queryByLabelText('Choose a file exported from Tradeoff')).toBeNull();
+});
+
 describe('export', () => {
+  it('says how many entries can’t be read, and that they go along', async () => {
+    await add({ ...answers(0, 3), episodes: [{ at: 'yesterday' } as never] });
+    await open('#/backup');
+    await says('1 more entry can’t be read; the file will hold that as it is.');
+  });
+
+  it('says so when it fails, and does not count', async () => {
+    await add(everyKind());
+    await open('#/backup');
+    vi.spyOn(store, 'export').mockRejectedValue(new Error('FIXTURE'));
+    fireEvent.click(button('Export to a file'));
+    await says('The export failed, and there is no file.');
+    expect(store.state.memo.exported).toBeUndefined();
+  });
+
   it('hands the browser a file with the whole log, and remembers the day', async () => {
     await add(everyKind());
     await open('#/backup');
@@ -169,6 +191,64 @@ describe('the messages above every screen', () => {
     await waitFor(() => {
       expect(document.activeElement).toBe(screen.getByRole('main'));
     });
+  });
+
+  /** A newer version takes the log over, as another tab would. */
+  const upgrade = () =>
+    new Promise<void>((resolve) => {
+      const request = indexedDB.open(DATABASE, VERSION + 1);
+      request.onsuccess = () => {
+        request.result.close();
+        resolve();
+      };
+    });
+  const actions = () =>
+    [...screen.getByRole('alert').querySelectorAll('button, a')].map((part) => part.textContent);
+
+  it('offer a reload when a newer version saved the log, not another try', async () => {
+    await add(answers(0, 3));
+    await upgrade();
+    await open('#/today');
+    await says('It is safe. Reload the page');
+    expect(actions()).toEqual(['Reload', 'Back up']);
+  });
+
+  it('put the copy before the reload when a reload would lose something', async () => {
+    await add(answers(0, 3));
+    await open('#/today');
+    await upgrade();
+    await store.record(answer(3));
+    await says(/Not saved yet: 1 answer\..*Before you reload, export to a file\./);
+    expect(page()).not.toMatch(/It is safe/);
+    expect(actions()).toEqual(['Back up', 'Reload']);
+  });
+
+  it('have the browser ask before a tab with something unsaved is closed', async () => {
+    await open('#/today');
+    const closing = () => !dispatchEvent(new Event('beforeunload', { cancelable: true }));
+    expect(closing()).toBe(false);
+    vi.stubGlobal('indexedDB', undefined);
+    await store.record(answer(0));
+    expect(closing()).toBe(true);
+  });
+
+  it('leave the reminder out while there is a problem, and on the back-up page', async () => {
+    vi.setSystemTime(new Date('2026-12-15T12:00:00.000Z'));
+    await add(answers(0, 3));
+    await open('#/today');
+    await waitFor(() => button('Not now'));
+    vi.stubGlobal('indexedDB', undefined);
+    await store.record(answer(3));
+    await waitFor(() => {
+      expect(screen.queryByRole('button', { name: 'Not now' })).toBeNull();
+    });
+    cleanup();
+    store.close();
+    vi.stubGlobal('indexedDB', new IDBFactory());
+    await add(answers(0, 3));
+    await open('#/backup');
+    await says('Here now: 3 answers.');
+    expect(screen.queryByRole('button', { name: 'Not now' })).toBeNull();
   });
 
   it('tell of entries that can’t be read until the learner has seen it', async () => {

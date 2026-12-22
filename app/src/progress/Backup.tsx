@@ -26,7 +26,11 @@ function ExportPart({ store }: { store: ProgressStore }) {
   const { history, memo, unreadable } = useProgress(store);
   const [said, setSaid] = useState('');
   const run = async () => {
-    const file = await store.export();
+    const file = await store.export().catch(() => 'failed' as const);
+    if (file === 'failed') {
+      setSaid('The export failed, and there is no file. Your progress is as it was. Try again.');
+      return;
+    }
     if (!file) {
       const { problem } = store.state;
       setSaid(
@@ -45,7 +49,7 @@ function ExportPart({ store }: { store: ProgressStore }) {
       <p>
         {sizeOf(history) > 0 && `Here now: ${whatIsIn(history)}. `}
         {unreadable > 0 &&
-          `${counted(unreadable, 'more entry', 'more entries')} can’t be read, and will be in the file as they are. `}
+          `${counted(unreadable, 'more entry', 'more entries')} can’t be read; the file will hold that as it is. `}
         {memo.exported
           ? `Your last export was on ${dayInWords(memo.exported.on)}.`
           : 'You have not exported yet.'}
@@ -74,9 +78,8 @@ function ImportPart({ store }: { store: ProgressStore }) {
   const { history, loaded } = useProgress(store);
   const [offer, setOffer] = useState<Offer>();
   const [said, setSaid] = useState('');
-  const [isAdding, setIsAdding] = useState(false);
   const saidRef = useRef<HTMLParagraphElement>(null);
-  // Its buttons go away with the offer, so the keyboard moves on to what was said.
+  // The buttons go away with the offer, so the keyboard moves on to what was said.
   const isDone = useRef(false);
   useEffect(() => {
     if (!isDone.current) return;
@@ -105,14 +108,13 @@ function ImportPart({ store }: { store: ProgressStore }) {
     setOffer({ name: file.name, ...content });
   };
   const add = async (log: History) => {
-    setIsAdding(true);
+    finish('Adding…');
     try {
       const added = await store.import(log);
       finish(`Done: ${counted(added, 'entry', 'entries')} added.`);
     } catch (error) {
       finish(`Nothing was added. ${PROBLEMS[problemOf(error)]}`);
     }
-    setIsAdding(false);
   };
 
   const more = offer && without(offer.log, history);
@@ -136,32 +138,24 @@ function ImportPart({ store }: { store: ProgressStore }) {
       )}
       <div role="status">
         {offer && more && (
-          <>
-            <p>
-              <strong>{offer.name}</strong>{' '}
-              {sizeOf(more) > 0 ? `adds ${whatIsIn(more)}.` : 'has nothing new to add.'}
-              {alreadyHere > 0 &&
-                ` ${counted(alreadyHere, 'entry', 'entries')} in it ${alreadyHere === 1 ? 'is' : 'are'} here already.`}
-              {offer.unreadable > 0 &&
-                ` ${counted(offer.unreadable, 'entry', 'entries')} in it can’t be read and will be left out, so keep the file.`}
-            </p>
-          </>
+          <p>
+            <strong>{offer.name}</strong>{' '}
+            {sizeOf(more) > 0 ? `adds ${whatIsIn(more)}.` : 'has nothing new to add.'}
+            {alreadyHere > 0 &&
+              ` ${counted(alreadyHere, 'entry', 'entries')} in it ${alreadyHere === 1 ? 'is' : 'are'} here already.`}
+            {offer.unreadable > 0 &&
+              ` ${counted(offer.unreadable, 'entry', 'entries')} in it can’t be read and will be left out, so keep the file.`}
+          </p>
         )}
       </div>
       {offer && more && sizeOf(more) > 0 && (
         <p class="actions">
-          <button
-            type="button"
-            class="button main"
-            disabled={isAdding}
-            onClick={() => void add(offer.log)}
-          >
+          <button type="button" class="button main" onClick={() => void add(offer.log)}>
             Add to my progress
           </button>
           <button
             type="button"
             class="button"
-            disabled={isAdding}
             onClick={() => {
               finish('Nothing was added.');
             }}

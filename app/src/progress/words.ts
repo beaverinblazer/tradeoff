@@ -38,6 +38,10 @@ export const PROBLEMS: Record<Problem, string> = {
     'Your browser can’t open your saved progress just now. Nothing was written over it. Try again, or close the browser and open it again.',
 };
 
+/** In place of the problem's own words when reloading would lose something. */
+export const NEWER_AND_UNSAVED =
+  'A newer version of Tradeoff has taken over your progress, so this tab can’t save to it any more. Before you reload, export to a file. Then reload the page and import that file.';
+
 export const REFUSALS: Record<Refusal, string> = {
   'too-large': 'This file is too large to be from Tradeoff.',
   'not-readable': 'The browser could not read this file. Choose it again.',

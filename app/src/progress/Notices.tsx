@@ -2,7 +2,7 @@ import type { ComponentChildren } from 'preact';
 import { sizeOf } from './log.ts';
 import type { ProgressStore } from './store.ts';
 import { useProgress } from './useProgress.ts';
-import { PROBLEMS, counted, dayInWords, whatIsIn } from './words.ts';
+import { NEWER_AND_UNSAVED, PROBLEMS, counted, dayInWords, whatIsIn } from './words.ts';
 import './progress.css';
 
 const BackUpLink = () => (
@@ -23,6 +23,8 @@ export function Notices({ store, onBackup }: { store: ProgressStore; onBackup: b
   const { problem, unsaved, unreadable, memo, history } = useProgress(store);
   const isNewlyUnreadable = unreadable > (memo.toldUnreadable ?? 0);
   const isLosing = sizeOf(unsaved) > 0;
+  // Then the copy comes before the reload.
+  const losesOnReload = isLosing && problem === 'newer';
   return (
     <>
       <div role="alert">
@@ -30,10 +32,11 @@ export function Notices({ store, onBackup }: { store: ProgressStore; onBackup: b
           <Notice isBad>
             <p>
               {isLosing && <strong>Not saved yet: {whatIsIn(unsaved)}. </strong>}
-              {PROBLEMS[problem]}
-              {isLosing && ' An export holds what is not saved.'}
+              {losesOnReload ? NEWER_AND_UNSAVED : PROBLEMS[problem]}
+              {isLosing && !losesOnReload && ' An export holds what is not saved.'}
             </p>
             <p class="actions">
+              {losesOnReload && !onBackup && <BackUpLink />}
               {problem === 'newer' ? (
                 <button
                   type="button"
@@ -53,7 +56,7 @@ export function Notices({ store, onBackup }: { store: ProgressStore; onBackup: b
                   Try again
                 </button>
               )}
-              {!onBackup && <BackUpLink />}
+              {!losesOnReload && !onBackup && <BackUpLink />}
             </p>
           </Notice>
         )}

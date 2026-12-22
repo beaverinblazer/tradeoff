@@ -35,7 +35,7 @@ export class ProgressStore {
     isKept: undefined,
     memo: readMemo(),
   };
-  /** Recorded in this tab, and not known to be saved. */
+  /** What this tab holds and the browser is not known to have saved; `history` has it too. */
   private pending = emptyHistory();
   private queue: Promise<void> = Promise.resolve();
   private readonly listeners = new Set<() => void>();
@@ -84,14 +84,16 @@ export class ProgressStore {
 
   /** Adds another log to this one, all of it or nothing, and says how many entries were new. */
   async import(log: History): Promise<number> {
-    const added = await add(log);
+    const { added } = await add(log);
     this.set({ history: join(this.state.history, log) });
     this.tellOtherTabs();
+    // The browser can save again, so what it could not save before is tried too.
+    await this.sync(false);
     return added;
   }
 
   /**
-   * The file to export: everything saved, as it is, and what is not saved yet. When the saved log
+   * The file to export: everything saved, as it is, and what only this tab holds. When the saved log
    * can't be read, or a newer version saved it and this tab has something unsaved, it is what this
    * tab holds. Undefined when there is nothing at all.
    */
@@ -104,8 +106,8 @@ export class ProgressStore {
     }
     const { version, lists } = saved;
     const all = { ...lists };
-    if (this.hasUnsaved) {
-      const more = without(this.pending, readLog(lists).log);
+    if (version === VERSION) {
+      const more = without(this.state.history, readLog(lists).log);
       for (const list of LISTS) all[list] = [...(lists[list] ?? []), ...more[list]];
     }
     const isEmpty = Object.values(all).every((entries) => entries.length === 0);
@@ -142,19 +144,29 @@ export class ProgressStore {
     this.set({ isKept });
   }
 
-  /** Saves what is pending, then reads if asked to or if that has not worked yet; one at a time. */
+  /** Saves what is pending. Nothing ever deletes an entry, so a new log means the old one is gone. */
+  private async save(): Promise<{ wasGone: boolean }> {
+    const writing = this.pending;
+    if (sizeOf(writing) === 0) return { wasGone: false };
+    const { added, isNew } = await add(writing);
+    this.pending = without(this.pending, writing);
+    if (added > 0) this.tellOtherTabs();
+    return { wasGone: isNew };
+  }
+
+  /**
+   * Saves what is pending, then reads if asked to, if that has not worked yet, or if the log was
+   * gone. What this tab holds and the saved log lacks is saved again. One at a time.
+   */
   private sync(read: boolean): Promise<void> {
     this.queue = this.queue.then(async () => {
       try {
-        const writing = this.pending;
-        if (sizeOf(writing) > 0) {
-          await add(writing);
-          this.pending = without(this.pending, writing);
-          this.tellOtherTabs();
-        }
-        if (read || !this.state.loaded) {
+        const { wasGone } = await this.save();
+        if (read || wasGone || !this.state.loaded) {
           const { log, unreadable } = readLog(await readSaved());
+          this.pending = without(this.state.history, log);
           this.set({ loaded: true, history: join(this.state.history, log), unreadable });
+          await this.save();
         }
         this.set({ ready: true, problem: undefined, unsaved: emptyHistory() });
       } catch (error) {
@@ -181,15 +193,26 @@ export class ProgressStore {
 
   private set(change: Partial<Progress>): void {
     this.state = { ...this.state, ...change };
-    for (const listener of this.listeners) listener();
+    for (const listener of this.listeners) {
+      try {
+        listener();
+      } catch (error) {
+        // A screen that fails must not stop the saving.
+        reportError(error);
+      }
+    }
   }
 }
 
 /** Has the browser ask before it closes or reloads a tab that holds something not saved. */
-export function guardUnsaved(store: ProgressStore): void {
-  addEventListener('beforeunload', (event) => {
+export function guardUnsaved(store: ProgressStore): () => void {
+  const ask = (event: Event) => {
     if (store.hasUnsaved) event.preventDefault();
-  });
+  };
+  addEventListener('beforeunload', ask);
+  return () => {
+    removeEventListener('beforeunload', ask);
+  };
 }
 
 /** The browser's say on site data; an older browser, or a page not on https, has none. */

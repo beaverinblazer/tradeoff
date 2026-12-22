@@ -1,9 +1,9 @@
 import { IDBFactory, IDBObjectStore, IDBTransaction } from 'fake-indexeddb';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { type History, emptyHistory } from '../schedule/history.ts';
-import { DATABASE, add, problemOf, readSaved } from './database.ts';
+import { DATABASE, OPENS_WITHIN, add, problemOf, readSaved } from './database.ts';
 import { readFile } from './file.ts';
-import { answer, answers, everyKind } from './fixture.ts';
+import { answer, answers, everyKind, fileOf } from './fixture.ts';
 import { LISTS, VERSION, join, keyOf, sizeOf } from './log.ts';
 import { ProgressStore, guardUnsaved } from './store.ts';
 
@@ -59,7 +59,7 @@ const damageOne = () =>
     transaction.objectStore('answers').put({ at: 'yesterday', note: 'FIXTURE' }, 'bad');
   });
 
-/** The browser refuses to write, from the `after`-th entry on. */
+/** The browser fails to add, with this error, from the `after`-th entry on. */
 const fail = (name: string, after = 0) => {
   // eslint-disable-next-line @typescript-eslint/unbound-method -- called with its own `this` below
   const real = IDBObjectStore.prototype.add;
@@ -69,16 +69,27 @@ const fail = (name: string, after = 0) => {
     ...args
   ) {
     calls += 1;
-    const request = real.apply(this, args);
-    if (calls > after) {
-      request.addEventListener('success', () => {
-        // What a browser does when the disk is full; only fake-indexeddb's own method can.
-        (this.transaction as unknown as { _abort: (error: string) => void })._abort(name);
-      });
-    }
-    return request;
+    if (calls <= after) return real.apply(this, args);
+    // Only fake-indexeddb's own method can make a request that fails as in a browser.
+    const transaction = this.transaction as unknown as {
+      _execRequestAsync: (request: { source: IDBObjectStore; operation: () => void }) => IDBRequest;
+    };
+    return transaction._execRequestAsync({
+      source: this,
+      operation: () => {
+        throw new DOMException('FIXTURE', name);
+      },
+    }) as never;
   });
 };
+
+/** What clearing the browser's data does. */
+const wipe = () =>
+  new Promise<void>((resolve) => {
+    indexedDB.deleteDatabase(DATABASE).onsuccess = () => {
+      resolve();
+    };
+  });
 
 const exportedBy = async (tab: ProgressStore) => {
   const file = await tab.export();
@@ -196,6 +207,14 @@ describe('two open tabs', () => {
     });
   });
 
+  it('show each other’s imports', async () => {
+    const [one, other] = [await openTab(), await openTab()];
+    await one.import(answers(0, 3));
+    await vi.waitFor(() => {
+      expect(other.state.history).toEqual(answers(0, 3));
+    });
+  });
+
   it('share that an export was made', async () => {
     const [one, other] = [await openTab(), await openTab()];
     await one.record(answer(0));
@@ -266,6 +285,63 @@ describe('a log from a newer version', () => {
   });
 });
 
+describe('a log from an older version', () => {
+  afterEach(() => {
+    vi.doUnmock('./log.ts');
+    vi.resetModules();
+  });
+
+  it('opens whole when the version is raised, and so does its file', async () => {
+    await add(answers(0, 3));
+    await damageOne();
+    vi.resetModules();
+    vi.doMock('./log.ts', async (original) => ({
+      ...(await original<typeof import('./log.ts')>()),
+      VERSION: VERSION + 1,
+    }));
+    const [later, laterFile] = [await import('./store.ts'), await import('./file.ts')];
+    const tab = new later.ProgressStore();
+    tabs.push(tab);
+    await tab.load();
+    expect(tab.state).toMatchObject({ problem: undefined, ready: true, unreadable: 1 });
+    await tab.record(answer(3));
+    expect(tab.state.history).toEqual(answers(0, 4));
+    const file = await exportedBy(tab);
+    expect(file.version).toBe(VERSION + 1);
+    expect(file.answers).toHaveLength(5);
+    expect(await laterFile.readFile(fileOf(everyKind()))).toEqual({
+      log: everyKind(),
+      unreadable: 0,
+    });
+  });
+});
+
+describe('when the saved log goes while a tab is open', () => {
+  it('an export has everything the tab holds', async () => {
+    const tab = await openTab();
+    await tab.record(answers(0, 5));
+    await wipe();
+    expect((await exportedBy(tab)).answers).toEqual(answers(0, 5).answers);
+  });
+
+  it('the next answer brings all of it back', async () => {
+    const tab = await openTab();
+    await tab.record(answers(0, 5));
+    await wipe();
+    await tab.record(answer(5));
+    expect(tab.hasUnsaved).toBe(false);
+    expect((await openTab()).state.history).toEqual(answers(0, 6));
+  });
+
+  it('what a tab holds and a read lacks is saved again', async () => {
+    const tab = await openTab();
+    await tab.record(answers(0, 5));
+    await wipe();
+    await tab.load();
+    expect((await openTab()).state.history).toEqual(answers(0, 5));
+  });
+});
+
 describe('when the browser can’t save', () => {
   it('a full disk loses nothing: the answers are counted, exported and saved later', async () => {
     const tab = await openTab();
@@ -286,7 +362,7 @@ describe('when the browser can’t save', () => {
 
   it('the browser asks before a tab with something unsaved is closed, and only then', async () => {
     const tab = await openTab();
-    guardUnsaved(tab);
+    const stop = guardUnsaved(tab);
     const closing = () => !dispatchEvent(new Event('beforeunload', { cancelable: true }));
     expect(closing()).toBe(false);
     fail('QuotaExceededError');
@@ -295,6 +371,51 @@ describe('when the browser can’t save', () => {
     vi.restoreAllMocks();
     await tab.load();
     expect(closing()).toBe(false);
+    stop();
+  });
+
+  it('an error of any other kind also counts as not saved', async () => {
+    const tab = await openTab();
+    const failing = fail('DataError');
+    await tab.record(answer(0));
+    expect(tab.state).toMatchObject({ problem: 'broken', unsaved: answer(0) });
+    failing.mockRestore();
+    expect((await readSaved()).answers).toEqual([]);
+  });
+
+  it('an import that works saves what was not saved before', async () => {
+    const tab = await openTab();
+    const full = fail('QuotaExceededError');
+    await tab.record(answer(0));
+    full.mockRestore();
+    await tab.import(answers(1, 3));
+    expect(tab.state).toMatchObject({ problem: undefined, unsaved: emptyHistory() });
+    expect((await openTab()).state.history).toEqual(answers(0, 3));
+  });
+
+  it('a browser that never answers is told as a log that can’t be opened', async () => {
+    const tab = await openTab();
+    vi.stubGlobal('indexedDB', { open: () => ({}) });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const saving = tab.record(answer(0));
+    await vi.advanceTimersByTimeAsync(OPENS_WITHIN);
+    await saving;
+    vi.useRealTimers();
+    expect(tab.state).toMatchObject({ problem: 'broken', unsaved: answer(0) });
+  });
+
+  it('a screen that fails does not stop the saving', async () => {
+    const report = vi.fn();
+    vi.stubGlobal('reportError', report);
+    const tab = await openTab();
+    tab.subscribe(() => {
+      throw new Error('FIXTURE');
+    });
+    await tab.record(answer(0));
+    await tab.record(answer(1));
+    expect(report).toHaveBeenCalled();
+    expect(tab.state.problem).toBeUndefined();
+    expect((await openTab()).state.history).toEqual(answers(0, 2));
   });
 
   it('trying again saves them', async () => {
@@ -324,6 +445,18 @@ describe('when the browser can’t save', () => {
     await tab.record(answer(0));
     expect(tab.state).toMatchObject({ problem: 'blocked', unsaved: answer(0) });
     expect((await exportedBy(tab)).answers).toEqual(answer(0).answers);
+  });
+
+  it('site data turned off in Chrome, which calls it an unknown error, is told as blocked', async () => {
+    vi.stubGlobal('indexedDB', {
+      open: () => {
+        throw new DOMException('denied', 'UnknownError');
+      },
+    });
+    vi.spyOn(globalThis, 'localStorage', 'get').mockImplementation(() => {
+      throw new DOMException('denied', 'SecurityError');
+    });
+    expect((await openTab()).state).toMatchObject({ problem: 'blocked', ready: true });
   });
 
   it('a log that can’t be opened is told, and an export has only what the tab holds', async () => {
@@ -469,7 +602,7 @@ it('an entry is saved under its content, so an equal one is the same record', as
   if (!entry) throw new Error('no entry');
   const turned = Object.fromEntries(Object.entries(entry).reverse()) as typeof entry;
   expect(keyOf(turned)).toBe(keyOf(entry));
-  expect(await add(answer(0))).toBe(1);
-  expect(await add({ ...emptyHistory(), answers: [turned] })).toBe(0);
+  expect(await add(answer(0))).toMatchObject({ added: 1 });
+  expect(await add({ ...emptyHistory(), answers: [turned] })).toMatchObject({ added: 0 });
   expect((await readSaved()).answers).toHaveLength(1);
 });
