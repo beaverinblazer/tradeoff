@@ -1,0 +1,35 @@
+{
+  "id": "signin-keys-to-production",
+  "card": "messy",
+  "decision": 43,
+  "domain": "platform",
+  "text": "With one tool, 800 programmers of a company put their work on the servers that customers use. All of them have a company account, and it is ended on the day they leave. About sixty people from other firms work with the tool too, and stay for some months. In March the system behind the company accounts was down for five hours, just when a broken version had to be taken back. In May a false page got the company passwords of six programmers. The tool has a list of users of its own, and 31 of them left long ago.",
+  "constraints": [
+    "it is ended on the day they leave",
+    "About sixty people from other firms",
+    "down for five hours, just when a broken version had to be taken back",
+    "a false page got the company passwords of six programmers",
+    "31 of them left long ago"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The tool can break everything that customers see, so nobody who has left may still get in. The company’s own list knows that, and the tool’s list has forgotten 31. So let the company accounts open the door, and give the sixty from outside such an account with an end date. The five hours in March need an answer too: two accounts for emergencies, kept in a safe and tried twice a year. And the false page is caught where the company signs people in, with a key instead of a password, for all its tools at once.",
+    "cost": "When the company accounts are down, only the two emergency accounts are left. Somebody has to look after those.",
+    "whatFlips": "If most of the users came from fifty other firms, the company’s list would know hardly any of them.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "entra-revoke-access",
+        "for": "Ending an account at the provider does not by itself end a session that the application has given out"
+      },
+      {
+        "source": "okta-2023",
+        "for": "A provider can be broken into itself, and some of its customers with it"
+      },
+      {
+        "source": "nist-authentication",
+        "for": "Passwords and codes that are typed in can be passed on by a false page; a key bound to the real address can’t"
+      }
+    ]
+  }
+}

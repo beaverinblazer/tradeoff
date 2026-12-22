@@ -1,0 +1,53 @@
+{
+  "id": "signin-button-for-documents",
+  "card": "ask",
+  "decision": 43,
+  "domain": "documents",
+  "text": "“From spring, everybody will sign in to our program for documents with a key in their phone,” says the team. “No more passwords! What do you think?” That is all you are told.",
+  "questions": [
+    {
+      "id": "lost-phone",
+      "text": "What does somebody do who has lost the phone?",
+      "worth": 3,
+      "why": "The way back is the second door. If an email is enough there, then the email is the real key to the account."
+    },
+    {
+      "id": "which-people",
+      "text": "Who are the users, and what devices and company accounts do they have?",
+      "worth": 3,
+      "why": "If they sit at shared computers, many can’t use it. If they work for firms with accounts of their own, the firm may want to sign them in."
+    },
+    {
+      "id": "how-many-stolen",
+      "text": "How many accounts were stolen last year?",
+      "worth": 1,
+      "why": "It says how urgent it is. It doesn’t say if this is the right cure for these people."
+    },
+    {
+      "id": "which-browser",
+      "text": "Which library do you use for it?",
+      "worth": 0,
+      "why": "A good question for the week in which it is built."
+    },
+    {
+      "id": "where-button",
+      "text": "Where on the page will the button be?",
+      "worth": 0,
+      "why": "It will be asked for hours, and it decides nothing."
+    }
+  ],
+  "key": {
+    "why": "The idea is good: a false page gets nothing out of a key. What nobody has said yet is for whom it doesn’t work, and what happens on the worst day. The first good question finds out how strong the lock really is. The second finds out if there is a door for everybody.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-authentication",
+        "for": "Getting back into an account needs a way of its own, and people should have two ways to sign in"
+      },
+      {
+        "source": "nist-authentication",
+        "for": "Passwords and codes that are typed in can be passed on by a false page; a key bound to the real address can’t"
+      }
+    ]
+  }
+}

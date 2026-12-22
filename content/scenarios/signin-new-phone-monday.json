@@ -1,0 +1,24 @@
+{
+  "id": "signin-new-phone-monday",
+  "card": "shift",
+  "decision": 43,
+  "domain": "clinics",
+  "text": "In an app for midwives, everybody signs in with a key in the phone. It never leaves that phone. Whoever gets a new one has to come to the office with a passport. That happens forty times a week, and some of them drive for two hours.",
+  "option": "B",
+  "newFact": "The phones can now copy the key to the owner’s next phone, protected by the owner’s account. The health authority has looked at it and allows it.",
+  "key": {
+    "answer": "more",
+    "why": "The sore point of such a key is the lost or the new phone. If the key moves to the new one by itself, most of the forty trips are no longer needed, and a false page still gets nothing. It has a small price: whoever gets into that account might get the key as well. For somebody who loses the phone and the account together, the passport stays.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-authentication",
+        "for": "Some keys can be copied to a person’s other devices, others never leave the one they were made on"
+      },
+      {
+        "source": "nist-authentication",
+        "for": "Getting back into an account needs a way of its own, and people should have two ways to sign in"
+      }
+    ]
+  }
+}

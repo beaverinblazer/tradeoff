@@ -1,0 +1,43 @@
+{
+  "id": "signin-names-of-the-gone",
+  "card": "fork",
+  "decision": 43,
+  "domain": "clinics",
+  "text": "A program for hospitals has 9,000 users in fourteen hospitals. Each has a password for it and a code from a phone. About 1,100 people a year change their job. The hospitals’ own offices know that on the same day, because they collect the badge and end the person’s hospital account. In June somebody counted: 214 accounts in the program belong to people who left long ago, and eleven of those had been used since. In the same month a false page caught four users.",
+  "reasons": [
+    {
+      "id": "their-own-list",
+      "text": "The hospitals know who works there, and only the program doesn’t"
+    },
+    {
+      "id": "caught-by-page",
+      "text": "Four people typed their password and code into a false page, and that must become impossible"
+    },
+    {
+      "id": "too-many-steps",
+      "text": "A password and a code are too much in a hospital, so people should sign in only once"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "The four on the false page are a problem, but the larger one is the 214. Any lock works well for somebody who still has the key, and a key in the phone would go on working for a nurse who left in March. The hospitals end each account on the last day. If they sign their people in, that counts for the program too. And what the hospital does against false pages then helps here as well.",
+    "cost": "If a hospital’s sign-in is down, nobody there gets in. And a session that is already open has to be ended by the program itself.",
+    "whatFlips": "If the users were single doctors without a hospital behind them, there would be no such list to ask.",
+    "reason": "their-own-list",
+    "decidedBy": [
+      "on the same day",
+      "214 accounts in the program belong to people who left long ago"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "entra-revoke-access",
+        "for": "Ending an account at the provider does not by itself end a session that the application has given out"
+      },
+      {
+        "source": "mandiant-snowflake-2024",
+        "for": "Passwords stolen years earlier still opened accounts that had no second factor"
+      }
+    ]
+  }
+}

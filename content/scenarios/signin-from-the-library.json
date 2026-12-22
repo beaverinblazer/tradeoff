@@ -1,0 +1,43 @@
+{
+  "id": "signin-from-the-library",
+  "card": "fork",
+  "decision": 43,
+  "domain": "public",
+  "text": "Four million people send in a tax return once a year, online. A fifth of them do it on a computer in a library or on a relative’s phone, and another quarter on a phone that is more than eight years old. The law says that the agency may not depend on an account that people have with a private company, and the state has none for them. Each February false pages catch about 2,000 people. A team of ninety looks after sign-in, and after everybody who is locked out.",
+  "reasons": [
+    {
+      "id": "every-device",
+      "text": "It must work on a device that isn’t their own, and with no account from anywhere else"
+    },
+    {
+      "id": "false-pages",
+      "text": "What counts most is that a false page gets nothing that it could use"
+    },
+    {
+      "id": "once-a-year",
+      "text": "People come once a year, so somebody else who sees them more often should sign them in"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Two thousand caught each February is a real harm, and a key in the phone would end it for those who can have one. So offer it. But what do all the others get? Nearly half of four million sit at a device that isn’t theirs or is too old. For them it must be something to type, with a second factor sent by post or worked out by a small device. The law has ruled out the third way.",
+    "cost": "Some of the 2,000 will be caught next February too, and ninety people go on helping those who are locked out.",
+    "whatFlips": "If the state gave everybody a digital identity of its own, the agency would no longer need a password.",
+    "reason": "every-device",
+    "decidedBy": [
+      "on a computer in a library or on a relative’s phone",
+      "may not depend on an account that people have with a private company"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-authentication",
+        "for": "Passwords and codes that are typed in can be passed on by a false page; a key bound to the real address can’t"
+      },
+      {
+        "source": "nist-authentication",
+        "for": "Getting back into an account needs a way of its own, and people should have two ways to sign in"
+      }
+    ]
+  }
+}

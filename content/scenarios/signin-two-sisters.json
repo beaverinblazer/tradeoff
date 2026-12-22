@@ -1,0 +1,44 @@
+{
+  "id": "signin-two-sisters",
+  "card": "fork",
+  "decision": 43,
+  "domain": "stays",
+  "text": "Two sisters run a site on which 300 farms rent out rooms. In spring somebody called, said they were a farmer and in a hurry, and got a new password on the phone. The next guests’ payments went to a stranger. One sister then wrote rules for how to recognise a real farmer. They are four pages long, and in summer nobody has time for them. All 300 farms keep their bookings in the calendar of one large provider, and sign in there each day. Forty of them grumble that this firm needn’t know everything.",
+  "reasons": [
+    {
+      "id": "way-back",
+      "text": "Whoever signs people in must also help those who are locked out, and here nobody can do that safely"
+    },
+    {
+      "id": "better-lock",
+      "text": "The money was lost because a password is a weak lock, so the farms need a stronger one"
+    },
+    {
+      "id": "daily-anyway",
+      "text": "The farmers are used to that provider’s page, so they will make fewer mistakes there"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "No password was guessed. The door that opened was the way back, and two people with a farm shop to run can’t guard it. A stronger lock doesn’t help either: a farmer who has lost the phone would call as well, in a hurry. So the way back must go to somebody who does nothing else, and all 300 farms already have an account there. That it is a habit makes it pleasant, but it isn’t the reason.",
+    "cost": "The sisters depend on that firm, and forty farms have to be persuaded.",
+    "whatFlips": "If a hundred of the farms had no such account, the sisters would have to run a sign-in themselves, and to pay somebody for the way back.",
+    "reason": "way-back",
+    "decidedBy": [
+      "got a new password on the phone",
+      "in summer nobody has time for them",
+      "sign in there each day"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "nist-authentication",
+        "for": "Getting back into an account needs a way of its own, and people should have two ways to sign in"
+      },
+      {
+        "source": "okta-2023",
+        "for": "A provider can be broken into itself, and some of its customers with it"
+      }
+    ]
+  }
+}

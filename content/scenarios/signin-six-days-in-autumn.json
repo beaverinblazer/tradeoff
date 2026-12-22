@@ -1,0 +1,24 @@
+{
+  "id": "signin-six-days-in-autumn",
+  "card": "shift",
+  "decision": 43,
+  "domain": "payments",
+  "text": "A company takes card payments for 700 chains of shops. Each chain signs its own staff in, with the provider it uses for everything else. The chains asked for that, since 4,000 people a month begin or leave there. The payment company keeps no passwords.",
+  "option": "C",
+  "newFact": "A provider that signs in 60 of the chains was broken into. For six days in autumn, strangers could come in as staff of three of them.",
+  "key": {
+    "answer": "less",
+    "why": "That is the price of leaving the door to somebody else: when they are broken into, so are you. For three chains that was bad, and paying out money may now need a second yes. But the reasons still stand. 4,000 people begin or leave every month, and only the chains know who. Passwords of the company’s own would have to be guarded too, and nobody says that it would do better.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "okta-2023",
+        "for": "A provider can be broken into itself, and some of its customers with it"
+      },
+      {
+        "source": "entra-revoke-access",
+        "for": "Ending an account at the provider does not by itself end a session that the application has given out"
+      }
+    ]
+  }
+}
