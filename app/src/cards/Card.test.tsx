@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { emptyHistory, recordAnswer } from '../schedule/history.ts';
 import { Card, type CardProps } from './Card.tsx';
 import { ask, cards, contestedFork, fork, library, messy, note, price, shift } from './fixture.ts';
-import { questionOf } from './question.ts';
+import { KIND_LINES, questionOf } from './question.ts';
 
 /** jsdom has no layout, so nothing to scroll. */
 const scrolled = vi.fn();
@@ -143,6 +143,16 @@ describe('a test', () => {
     expect(onAnswer).toHaveBeenCalledOnce();
     press('Enter');
     expect(onNext).toHaveBeenCalledOnce();
+  });
+
+  it('never explains its kind of card, which it does not name, though it is the first of it', () => {
+    const { container, unmount } = show(fork, { isNewKind: true });
+    expect(container.textContent).toContain(KIND_LINES.fork);
+    unmount();
+    const test = show(fork, { isNewKind: true, hidesAnswer: true });
+    expect(test.container.textContent).not.toContain(KIND_LINES.fork);
+    answerByTouch(fork);
+    expect(test.container.textContent).not.toContain(KIND_LINES.fork);
   });
 });
 
