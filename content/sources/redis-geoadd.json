@@ -1,0 +1,7 @@
+{
+  "id": "redis-geoadd",
+  "title": "Redis documentation: GEOADD",
+  "url": "https://redis.io/docs/latest/commands/geoadd/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

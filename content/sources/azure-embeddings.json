@@ -1,0 +1,7 @@
+{
+  "id": "azure-embeddings",
+  "title": "Microsoft: Generate embeddings for search queries and documents",
+  "url": "https://learn.microsoft.com/en-us/azure/search/vector-search-how-to-generate-embeddings",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

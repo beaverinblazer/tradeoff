@@ -1,0 +1,7 @@
+{
+  "id": "postgres-hot-updates",
+  "title": "PostgreSQL documentation: Heap-only tuples (HOT)",
+  "url": "https://www.postgresql.org/docs/current/storage-hot.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}
