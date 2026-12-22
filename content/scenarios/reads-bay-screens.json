@@ -24,9 +24,6 @@
       }
     ],
     "runs": ["A", "A", "A"],
-    "contested": {
-      "why": "Both choices make the list once every few seconds and show it to everybody. One side sees the same answer asked for 150 times a second, and keeps it. The other sees a heavy query of a known form, and prepares it. Here the two are nearly the same machine."
-    },
     "sources": [
       {
         "source": "aws-caching-strategies",

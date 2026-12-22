@@ -3,7 +3,7 @@
   "card": "note",
   "note": "ask-before-drawing",
   "domain": "platform",
-  "text": "The build servers are 70% busy, says a large screen in the corridor. It has said so for weeks. The programmers who wait for their builds call them slow. Nobody has asked how long they wait.",
+  "text": "The build servers are 70% busy, says a large screen in the corridor. It has said so for weeks. The programmers who wait for their builds call them slow.",
   "choices": [
     {
       "id": "measure-the-wait",

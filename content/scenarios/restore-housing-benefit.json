@@ -24,9 +24,6 @@
       }
     ],
     "runs": ["B", "B", "B"],
-    "contested": {
-      "why": "Each choice leaves one danger open. One side covers the accident that is likely and that the law speaks about. The other covers the one that is rare and can’t be put right. Experts weigh a likely small harm against a rare huge one differently."
-    },
     "sources": [
       {
         "source": "postgres-continuous-archiving",

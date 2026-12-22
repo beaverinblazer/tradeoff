@@ -3,7 +3,7 @@
   "card": "note",
   "note": "agent-tools-and-rights",
   "domain": "clinics",
-  "text": "A clinic wants a list each morning of the emails that need an answer today. The ready-made mail tool can read, send and delete. The assistant only needs the first.",
+  "text": "A clinic wants a list each morning of the emails that need an answer today. The ready-made mail tool can read, send and delete.",
   "choices": [
     {
       "id": "take-reading-only",

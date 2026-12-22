@@ -40,8 +40,8 @@
     "why": "How freely an agent may act depends on two things: can a wrong act be undone, and does something outside the agent hold it back? Everything else can be asked next week.",
     "runs": [
       ["take-it-back", "who-says-no"],
-      ["take-it-back", "who-says-no"],
-      ["take-it-back", "who-says-no"]
+      ["who-says-no", "take-it-back"],
+      ["who-says-no", "take-it-back"]
     ],
     "sources": [
       {

@@ -24,9 +24,6 @@
       }
     ],
     "runs": ["B", "B", "B"],
-    "contested": {
-      "why": "It depends on where you see the work. If it is the five questions, they are fixed, and code can ask them. If it is the search for proof, nobody can say beforehand where that leads. Guides from two makers of models lean in different directions for cases like this."
-    },
     "sources": [
       {
         "source": "anthropic-effective-agents",

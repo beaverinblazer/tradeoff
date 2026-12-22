@@ -62,6 +62,51 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 
 Not checked: whether the course is complete.
 
+## Writing an item
+
+Learnt from the sample, the first content written.
+
+**An order that works, for one decision:** open its sources and note what each one really says; then the
+page, the ladder, the cards, and last the episodes with their diagram. Then go through all of it in
+`./tradeoff dev`, 360px wide, before the next decision.
+
+**Text**
+
+- A scenario is shown as one paragraph, about 50 to 90 words. Stories and notes keep their line breaks (`\n`).
+- Begin with who does what, and give one odd, concrete detail (the choir, the brass bands). It is what
+  keeps two cards of a decision apart.
+- Say in plain words what a number leads to in the case, not that it is large.
+- Do the sums of each `why` again on paper: a day has about 100,000 seconds, and growth adds up quickly.
+- What is said of a source stays inside what it says. "About six hours" and "about 50 cases" are better
+  than a number the page doesn't have.
+
+**Cards**
+
+- A fork has one fact for each wrong option that makes it tempting, and one that rules it out. If the
+  second is missing, the blind runs call that option "nearly as good".
+- Exactly one reason decides. A second reason that is true and also speaks for the answer makes the card
+  unfair: turn it into one that is true but beside the point, or that is wrong.
+- A shift is `less` only if the choice still fits most of the case. If it has lost its ground, it is
+  `much-less`, and the runs will say so. Spread the directions: `same` and `more` are easily forgotten.
+- A note card is read as "It follows that …", so its choices are consequences, about equally long.
+- The last sentence of a scenario gives the most away. Often the card is better without it.
+- A ladder step can't hold a second right answer. Name it in the step's `why`, or mark the step as
+  contested if experts really split.
+
+**Diagrams**
+
+- Steps are numbered by the episode's place in its unit, so that episodes written later fit in between.
+- Put the part with the most arrows in the middle column, and what it reads in the right one.
+
+**The story's people** in the episodes written so far: Liis, one of the first three engineers, who thinks
+before speaking, and Marek, who says what others think. Neither has a pronoun or a title anywhere. The
+learner is "you", and leads the reviews.
+
+**The blind runs.** Give each run the text of the card as the learner sees it, with choices and reasons
+shuffled and numbered, since their ids can name the answer. Mix about twenty items of different decisions
+on a sheet, and never two cards of one note. Ask also for the second-best answer and why: that shows
+weak cards even where all three agree. An item is contested only if the runs differ.
+
 ## Checking a diagram
 
 1. `./tradeoff check:content` lays out every step of every diagram as the app does on a phone 360px

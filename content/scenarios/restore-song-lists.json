@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 45,
   "domain": "community",
-  "text": "Nine hundred choirs keep their song lists in a small app: what they rehearse, and for which concert. Most of them change something once a week. Last spring a faulty version of the app emptied the table on a Tuesday afternoon, and there was no backup at all. “Type in this week’s changes again? That’s ten minutes,” wrote one choir. “But the whole list took us years.” Two people look after the app in their evenings.",
+  "text": "Nine hundred choirs keep their song lists in a small app: what they rehearse, and for which concert. Most of them change something once a week. Last spring a faulty version of the app emptied the table on a Tuesday afternoon, and there was no backup at all. “Type in this week’s changes again? That’s ten minutes,” wrote one choir. “But all of it, from the papers in our cupboard? That took us every Sunday for a month.” Two people look after the app in their evenings.",
   "reasons": [
     {
       "id": "typed-again",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "A",
-    "why": "The years of work must never be lost again, but a day of it may be. The choir said so itself: ten minutes of typing. For that, one copy a night is enough, and two people can look after it in their evenings. To cover every minute would mean more to run and to watch, and it would save almost nobody anything.",
+    "why": "Nobody should have to type every Sunday for a month again, but a lost day is no drama. The choir said so itself: ten minutes. For that, one copy a night is enough, and two people can look after it in their evenings. Even if everything went at once, copy and all, the papers are still in the cupboard. To cover every minute would mean more to run and to watch, and it would save almost nobody anything.",
     "cost": "After an accident, some choirs type in what they changed that day.",
     "whatFlips": "If the app also took payments for concert tickets, a lost day couldn’t be typed in again.",
     "reason": "typed-again",

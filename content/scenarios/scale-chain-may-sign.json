@@ -24,9 +24,6 @@
       }
     ],
     "runs": ["A", "A", "A"],
-    "contested": {
-      "why": "The load has a size and a date, which speaks for building it. But it isn’t signed, which makes it a bet. How much a company may bet on one customer is a question about its business, and experts answer it differently."
-    },
     "sources": [
       {
         "source": "sre-launches",

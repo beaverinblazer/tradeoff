@@ -41,7 +41,7 @@
     "runs": [
       ["alone-at-night", "how-often-how-old"],
       ["alone-at-night", "how-often-how-old"],
-      ["alone-at-night", "how-often-how-old"]
+      ["how-often-how-old", "alone-at-night"]
     ],
     "sources": [
       {
