@@ -45,5 +45,10 @@ export const SLOW_A_DAY = 3;
 /** A topic answered wrong comes back after this many other cards. */
 export const AGAIN_GAP = 3;
 
+/** A question of the two tests: longer than a card of its kind, for nothing prepares for it. */
+export const TEST_QUESTION_SECONDS = 60;
+/** The first test stays open for so many days from the first episode. */
+export const FIRST_TEST_DAYS = 7;
+
 /** Fresh scenarios on a topic's first day. */
 export const FIRST_DAY = { decision: 3, note: 1 } as const;

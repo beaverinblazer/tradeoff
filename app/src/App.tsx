@@ -6,6 +6,7 @@ import { DayRun } from './day/DayRun';
 import { Today } from './day/Today';
 import { Decisions } from './decisions/Decisions';
 import { Growth } from './growth/Growth';
+import { TestScreen } from './measuring/TestScreen';
 import { Backup } from './progress/Backup';
 import { Notices } from './progress/Notices';
 import { type ProgressStore, guardUnsaved } from './progress/store';
@@ -47,6 +48,11 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   defend: ({ store, content }) => (
     <CourseGate content={content} title="Defend your choice">
       {(course) => <DefendScreen course={course} store={store} />}
+    </CourseGate>
+  ),
+  test: ({ store, content, detail }) => (
+    <CourseGate content={content} title="Test">
+      {(course) => <TestScreen which={detail} content={course} store={store} />}
     </CourseGate>
   ),
   decisions: ({ store, content, detail }) => (

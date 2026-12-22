@@ -4,7 +4,7 @@ import { type Target, links } from '../links.ts';
 const CONTROLS = 5;
 
 /** What belongs to the closing unit: the files, and the decisions and notes others could name. */
-function closingUnit({ course, items }: Content) {
+export function closingUnit({ course, items }: Content) {
   const unit = course.value.units.at(-1)?.number;
   const decisions = new Set(
     items.decisions.filter(({ value }) => value.unit === unit).map(({ value }) => value.number),

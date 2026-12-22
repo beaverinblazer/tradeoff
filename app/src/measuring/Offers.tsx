@@ -1,0 +1,154 @@
+// How the learner comes to the two tests: on Today, plainly said once, and never pushed.
+import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import type { Content } from '../content/content.ts';
+import { aboutMinutes } from '../day/day.ts';
+import type { ProgressStore } from '../progress/store.ts';
+import { useProgress } from '../progress/useProgress.ts';
+import type { LocalDay } from '../schedule/days.ts';
+import { deckOf } from '../schedule/deck.ts';
+import { counted } from '../progress/words.ts';
+import { readMemo } from '../sessions/memo.ts';
+import { firstTestChoice } from './choice.ts';
+import { secondsFor, testNow } from './tests.ts';
+import './measuring.css';
+
+interface OfferProps {
+  content: Content;
+  store: ProgressStore;
+  today: LocalDay;
+}
+
+/** Only once the log is here; before that everything would look unanswered. */
+const useTest = (which: 'first' | 'final', { content, store, today }: OfferProps) => {
+  const { history } = useProgress(store);
+  const deck = useMemo(() => deckOf(content), [content]);
+  return testNow(which, deck, history, today, readMemo().putOff);
+};
+
+export function FirstTestOffer(props: OfferProps) {
+  const { answered, left } = useTest('first', props);
+  const { history } = useProgress(props.store);
+  const [choice, setChoice] = useState(() => firstTestChoice.read());
+  /** Skipped on this visit, so it can still be taken back. */
+  const [isJustSkipped, setJustSkipped] = useState(false);
+  const status = useRef<HTMLParagraphElement>(null);
+  const hasChosen = useRef(false);
+  useEffect(() => {
+    // The button that was pressed is gone, and the keyboard with it.
+    if (hasChosen.current) status.current?.focus();
+  }, [choice]);
+
+  const choose = (one: 'later' | 'never') => {
+    firstTestChoice.write(one);
+    hasChosen.current = true;
+    setJustSkipped(one === 'never');
+    setChoice(one);
+  };
+
+  if (left.length === 0) return null;
+  const time = aboutMinutes(secondsFor(left.length));
+  if (choice === 'never') {
+    if (!isJustSkipped) return null;
+    return (
+      <div class="test-line">
+        <p ref={status} tabIndex={-1}>
+          Skipped for good. After the final test you will see how you do then, but not how far you
+          have come.
+        </p>
+        <button
+          type="button"
+          class="button"
+          onClick={() => {
+            choose('later');
+          }}
+        >
+          Undo
+        </button>
+      </div>
+    );
+  }
+  // Once the course has begun, it has been said.
+  if (choice === 'later' || history.episodes.length > 0) {
+    return (
+      <p class="test-line" ref={status} tabIndex={-1}>
+        The first test is open until the end of your first week.
+        <a href="#/test/first">
+          {answered > 0 ? 'Go on with it' : 'Take it'}: {counted(left.length, 'question')}
+        </a>
+      </p>
+    );
+  }
+  return (
+    <section class="test-offer">
+      <h2>
+        {answered > 0
+          ? `The first test: ${answered} of ${answered + left.length} done`
+          : 'Before you start: a first test'}
+      </h2>
+      <p>
+        It shows how you judge designs today. The final test, at the end of the course, asks the
+        same questions, so you can see how far you have come.
+      </p>
+      <p>
+        {counted(left.length, 'question')}, {time}. You see no answers yet. Not knowing is fine:
+        choose what seems best, and say that you are not sure. You can stop at any point and go on
+        later.
+      </p>
+      <p class="actions">
+        <a class="button" href="#/test/first">
+          {answered > 0 ? 'Go on with the test' : 'Take the first test'}
+        </a>
+        <button
+          type="button"
+          class="button"
+          onClick={() => {
+            choose('later');
+          }}
+        >
+          Not now
+        </button>
+        <button
+          type="button"
+          class="button"
+          onClick={() => {
+            choose('never');
+          }}
+        >
+          Skip it for good
+        </button>
+      </p>
+    </section>
+  );
+}
+
+/** `isNext`: nothing else of the day comes before it. */
+export function FinalTestOffer({ isNext, ...props }: OfferProps & { isNext: boolean }) {
+  const { answered, left } = useTest('final', props);
+  const { history } = useProgress(props.store);
+  if (left.length === 0) return null;
+  const hadFirst = history.answers.some(({ part }) => part === 'week-zero-test');
+  return (
+    <section class="test-offer">
+      <h2>
+        {answered > 0
+          ? `The final test: ${answered} of ${answered + left.length} done`
+          : 'The final test'}
+      </h2>
+      <p>
+        {hadFirst
+          ? 'It asks the same questions as the first test, so you can see how far you have come.'
+          : 'It shows how you judge new cases at the end of the course.'}{' '}
+        The last unit opens after it.
+      </p>
+      <p>
+        {counted(left.length, 'question')}, {aboutMinutes(secondsFor(left.length))}. You see how it
+        went after the last one. You can stop at any point and go on later.
+      </p>
+      <p class="actions">
+        <a class={isNext ? 'button main' : 'button'} href="#/test/final">
+          {answered > 0 ? 'Go on with the final test' : 'Start the final test'}
+        </a>
+      </p>
+    </section>
+  );
+}

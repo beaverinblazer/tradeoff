@@ -60,9 +60,14 @@ export interface Deck {
   /** The closing unit's decisions, untaught until the final test is done. */
   controls: ReadonlySet<TopicId>;
   finalTest: readonly string[];
+  /** The scenarios of the first test, before the course, each with what it is about. */
+  firstTest: readonly { scenario: string; topic: TopicId }[];
+  /** The episodes that teach each decision and note, also of those without practice. */
+  taughtBy: ReadonlyMap<TopicId, readonly string[]>;
 }
 
-const topicOf = (scenario: Content['scenarios'][number]): TopicId =>
+/** What a scenario is about: a decision, or a note. */
+export const topicOf = (scenario: Content['scenarios'][number]): TopicId =>
   scenario.card === 'note' ? scenario.note : scenario.decision;
 
 export function deckOf({ course, decisions, notes, scenarios, episodes, sessions }: Content): Deck {
@@ -93,39 +98,49 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
     }
   }
 
-  const topic = (id: TopicId, taughtBy: typeof ordered): Topic => ({
-    id,
-    taughtBy: taughtBy.map((episode) => episode.id),
-    cards: practice.get(id) ?? [],
-    confusedWith: confused.get(id) ?? new Set(),
-  });
   // Only the closing unit may open one of its own, whatever an earlier episode names.
   const mayTeach = (isControl: boolean) => (episode: { unit: number }) =>
     !isControl || episode.unit === closingUnit;
-  const topics = [
-    ...decisions.map(({ number }) =>
-      topic(
-        number,
-        ordered
-          .filter(mayTeach(controls.has(number)))
-          .filter((episode) => episode.ladder?.decision === number),
-      ),
+  const idsOf = (taught: typeof ordered) => taught.map(({ id }) => id);
+  const taughtBy = new Map<TopicId, readonly string[]>([
+    ...decisions.map(
+      ({ number }) =>
+        [
+          number,
+          idsOf(
+            ordered
+              .filter(mayTeach(controls.has(number)))
+              .filter((episode) => episode.ladder?.decision === number),
+          ),
+        ] as const,
     ),
-    ...notes.map((note) =>
-      topic(
-        note.id,
-        ordered
-          .filter(
-            mayTeach(
-              note.decisions.length > 0 && note.decisions.every((number) => controls.has(number)),
-            ),
-          )
-          .filter((episode) => episode.notes.includes(note.id))
-          // The first episode that shows a note teaches all of it.
-          .slice(0, 1),
-      ),
+    ...notes.map(
+      (note) =>
+        [
+          note.id,
+          idsOf(
+            ordered
+              .filter(
+                mayTeach(
+                  note.decisions.length > 0 &&
+                    note.decisions.every((number) => controls.has(number)),
+                ),
+              )
+              .filter((episode) => episode.notes.includes(note.id))
+              // The first episode that shows a note teaches all of it.
+              .slice(0, 1),
+          ),
+        ] as const,
     ),
-  ].filter(({ cards, taughtBy }) => cards.length > 0 && taughtBy.length > 0);
+  ]);
+  const topics = [...taughtBy]
+    .map(([id, episodesOf]): Topic => ({
+      id,
+      taughtBy: episodesOf,
+      cards: practice.get(id) ?? [],
+      confusedWith: confused.get(id) ?? new Set(),
+    }))
+    .filter((topic) => topic.cards.length > 0 && topic.taughtBy.length > 0);
 
   const place = new Map(ordered.map((episode, i) => [episode.id, i]));
   const opens = ({ taughtBy }: Topic) => place.get(taughtBy.at(-1) ?? '') ?? 0;
@@ -145,5 +160,10 @@ export function deckOf({ course, decisions, notes, scenarios, episodes, sessions
       })),
     controls,
     finalTest: course.tests.final,
+    firstTest: course.tests.weekZero.flatMap((id) => {
+      const scenario = scenarios.find((one) => one.id === id);
+      return scenario ? [{ scenario: id, topic: topicOf(scenario) }] : [];
+    }),
+    taughtBy,
   };
 }

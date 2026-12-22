@@ -46,6 +46,9 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
   `ai-features` and `ai-agents` must have it. It fails once it is more than six months old, even if
   nothing else changed: read the item again with its sources, then set the new date. A decision's date
   covers its ladder and scenarios too.
+- **The two tests** in `course.json` ask the same scenarios: `final` repeats `weekZero`, or is empty while
+  the closing unit has no episode. They need a question on each control and some on taught decisions, all
+  written for the tests alone. The more there are on both sides, the less chance decides the result.
 - **Controls** are the five decisions of the closing unit. Until then only the tests in
   `course.json` use them: nothing taught may name them, and neither may a mock review. The check sees
   references, not hints in the wording.

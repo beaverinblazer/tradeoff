@@ -60,7 +60,23 @@ const guide = ['Questions', 'Trade-offs', 'Failure', 'Role'].map((dimension) => 
   scores: ['none', 'little', 'some', 'good', 'strong'],
 }));
 
+/** A card kept for the tests: one on each control, and one on a taught decision. */
+const testCard = (number: number) => ({
+  ...card(`fixture-test-${number}`, 'price'),
+  decision: number,
+  option: 'A',
+  choices,
+  key: pick('first'),
+});
+const TESTED = [13, 90, 91, 92, 93, 94].map((number) => `fixture-test-${number}`);
+
 const course = () => ({
+  'scenarios/fixture-test-13.json': testCard(13),
+  'scenarios/fixture-test-90.json': testCard(90),
+  'scenarios/fixture-test-91.json': testCard(91),
+  'scenarios/fixture-test-92.json': testCard(92),
+  'scenarios/fixture-test-93.json': testCard(93),
+  'scenarios/fixture-test-94.json': testCard(94),
   'course.json': {
     units: [
       { number: 1, title: 'FIXTURE: first', kind: 'normal' },
@@ -71,7 +87,7 @@ const course = () => ({
       { id: 'payments', name: 'Payments' },
       { id: 'logistics', name: 'Logistics' },
     ],
-    tests: { weekZero: ['fixture-control'], final: ['fixture-fork'] },
+    tests: { weekZero: [...TESTED], final: [...TESTED] },
   },
   'sources/fixture-docs.json': {
     id: 'fixture-docs',

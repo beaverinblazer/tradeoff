@@ -10,6 +10,7 @@ import { cardPrompts, prompts } from './rules/prompts.ts';
 import { references } from './rules/references.ts';
 import { sessions } from './rules/sessions.ts';
 import { sources } from './rules/sources.ts';
+import { tests } from './rules/tests.ts';
 import { unique } from './rules/unique.ts';
 
 /** The rules between files. A new rule is one more function here. */
@@ -17,6 +18,7 @@ const RULES: readonly Rule[] = [
   unique,
   references,
   controls,
+  tests,
   sources,
   freshness,
   audience,

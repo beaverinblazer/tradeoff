@@ -1,46 +1,22 @@
-import type { ComponentChildren } from 'preact';
+import { useMemo } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
 import { useToday } from '../day/useDay.ts';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
 import type { LocalDay } from '../schedule/days.ts';
+import { deckOf } from '../schedule/deck.ts';
+import { testResults } from '../schedule/figures.ts';
+import { finalTestLeft, isFinalTestOver } from '../schedule/final-test.ts';
 import { type History, believable } from '../schedule/history.ts';
 import { COACHING } from '../sessions/words.ts';
 import { type SoFar, soFar } from './course.ts';
 import { FORGIVEN, daysLearned, streakOf } from './days.ts';
 import { type Figure, figuresOf } from './figures.ts';
+import { Row, shareOf } from './Row.tsx';
 import { type SessionScore, sessionScores } from './scores.ts';
+import { TestsPart } from './TestsPart.tsx';
 import './growth.css';
-
-/** A share as a bar. The number stands beside it in words, so a reader is not told it twice. */
-const Track = ({ percent }: { percent: number }) => (
-  <span class="track" aria-hidden="true">
-    <span style={{ width: `${percent}%` }} />
-  </span>
-);
-
-function Row({
-  label,
-  share,
-  children,
-}: {
-  label: string;
-  share?: number | undefined;
-  children: ComponentChildren;
-}) {
-  return (
-    <div>
-      <dt>{label}</dt>
-      <dd>
-        <span>{children}</span>
-        {share !== undefined && <Track percent={share} />}
-      </dd>
-    </div>
-  );
-}
-
-const shareOf = (part: number, all: number) => (all === 0 ? 0 : (100 * part) / all);
 
 function CoursePart({ where, episodes, decisions }: SoFar) {
   return (
@@ -134,16 +110,22 @@ interface GrowthProps {
 
 /** How far the learner is, and whether it works: memory, judgment and confidence. */
 export function GrowthView({ content, history, today }: GrowthProps) {
+  const deck = useMemo(() => deckOf(content), [content]);
   if (content.episodes.length === 0) {
     return <p class="empty">There is no course here yet, so there is nothing to show.</p>;
   }
   const near = believable(history, today);
   const course = soFar(content, history, today);
   const scores = sessionScores(content.sessions, near);
+  // Before that, a result could tell which questions the course leaves out.
+  const isTested =
+    isFinalTestOver(deck, history, today) &&
+    finalTestLeft(deck, history).length < deck.finalTest.length;
   return (
     <>
       <CoursePart {...course} />
       <DaysPart history={near} today={today} />
+      {isTested && <TestsPart results={testResults(deck, history)} />}
       <section>
         <h2>Is it working?</h2>
         {figuresOf(near, today, course.isFinished).map((figure) => (

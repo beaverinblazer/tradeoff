@@ -1,6 +1,7 @@
 // Today: what the day holds, how far the learner is, and the one button that runs it.
 import { useMemo } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
+import { FinalTestOffer, FirstTestOffer } from '../measuring/Offers.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
@@ -36,8 +37,11 @@ export function Today({ content, store }: DayProps) {
   return (
     <div class="day">
       <h1>Today</h1>
-      {day.next ? <Ahead day={day} /> : <Over day={day} />}
-      {day.waitsForTest && <p class="empty">The last unit opens after the final test.</p>}
+      <FirstTestOffer content={content} store={store} today={today} />
+      <FinalTestOffer content={content} store={store} today={today} isNext={!day.next} />
+      {day.next && <Ahead day={day} />}
+      {/* With the final test to do, it is not true that nothing is. */}
+      {!day.next && !(day.waitsForTest && day.parts.length === 0) && <Over day={day} />}
       {content.sessions.length > 0 && (
         <p>
           <a class="button" href="#/sessions">
