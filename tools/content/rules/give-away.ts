@@ -48,7 +48,7 @@ const VERB =
   '(?:runs?|running|operates?|operating|uses?|using|owns?|maintains?|hosts?|knows?|stores?|keeps?|generates?|builds?|sends?|pays? for|rel(?:y|ies) on)';
 /** What a team already has, or knows how to run, hints at what it should pick. Then the clause. */
 const ALREADY = new RegExp(
-  `\\b(?:already (?:has|have|had|${VERB})|(?:has|have) (?:run|used|operated|built|maintained)|(?:experienced?|expertise|skilled|familiar|comfortable|fluent) (?:with|in|at)(?: ${VERB})?)\\b([^.,;:]*)`,
+  `\\b(?:already (?:has|have|had|${VERB})|(?:has|have) (?:run|used|operated|built|maintained)|(?:experienced?|expertise|skilled|familiar|comfortable|fluent) (?:with|in|at)(?: ${VERB})?)\\b([^.,;:?!]*)`,
   'gi',
 );
 /** A product right after such a phrase: a capital letter, and no "in" or "on" before it. */
@@ -88,12 +88,16 @@ function alreadyThere(text: string, right: Pickable, wrong: readonly Pickable[])
 /** Somebody in the scene says what could be done, or the text itself calls something best. */
 const PROPOSAL = new RegExp(
   [
-    "(?:suggest(?:s|ed)?|propos(?:es?|ed)|recommend(?:s|ed)?|wonder(?:s|ed)?|not(?:es|ed) that|point(?:s|ed)? out|ask(?:s|ed)? (?:whether|if|why))\\b[^.;:]*?\\b(?:can|could|cannot just|can['’]t just|should|might|to just)",
+    "(?:suggest(?:s|ed)?|propos(?:es?|ed)|recommend(?:s|ed)?|wonder(?:s|ed)?|not(?:es|ed) that|point(?:s|ed)? out|ask(?:s|ed)? (?:whether|if|why))\\b[^.;:?!]*?\\b(?:can|could|cannot (?:just|simply)|can['’]t (?:just|simply)|not (?:just|simply)|should|might|to just)",
     // What a rule or a contract "says can" happen is no proposal.
-    '(?:says?|said|thinks?|thought)\\b[^.;:]*?\\b(?:could|should|might|to just)',
+    '(?:says?|said|thinks?|thought)\\b[^.;:?!]*?\\b(?:could|should|might|needs? to|to just)',
+    'should (?:just|simply)',
+    "(?:can|could|should)n?['’]t we",
+    'why not',
+    'better to',
     'best (?:answer|option|choice|solution|design|way)',
   ]
-    .map((words) => `\\b${words}\\b[^.;:]*`)
+    .map((words) => `\\b${words}\\b[^.;:?!]*`)
     .join('|'),
   'gi',
 );
