@@ -1,0 +1,32 @@
+{
+  "id": "column-fetch-everything-first",
+  "card": "note",
+  "note": "storing-by-column",
+  "domain": "platform",
+  "text": "A team keeps two years of measurements in a store by column, with 120 columns. A program of theirs fetches all rows with all of their columns, picks out two on its own computer, and draws a chart. It takes eleven minutes, and the team is disappointed with the store.",
+  "choices": [
+    {
+      "id": "name-the-two",
+      "text": "It would be much quicker if the program asked for the two only"
+    },
+    {
+      "id": "store-by-row",
+      "text": "For such a chart, a store by row would be the better one"
+    },
+    {
+      "id": "pack-it-smaller",
+      "text": "It would be much quicker if the columns were packed smaller"
+    }
+  ],
+  "key": {
+    "answer": "name-the-two",
+    "why": "The store can leave out what nobody wants, if somebody tells it. Here it is asked for everything, so it reads all 120 columns, puts the rows together and sends them across the network, and then 118 are thrown away. Two of 120 are less than 2% of that. Packing them smaller would help a little, and nothing would be left out.",
+    "runs": ["name-the-two", "name-the-two", "name-the-two"],
+    "sources": [
+      {
+        "source": "redshift-columnar-storage",
+        "for": "Stored by column, a query reads only the blocks of the columns it needs, and each column can be packed in its own way. For reading and writing whole records, rows are better"
+      }
+    ]
+  }
+}

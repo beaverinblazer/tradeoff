@@ -1,0 +1,32 @@
+{
+  "id": "moves-wrong-prices-at-seven",
+  "card": "note",
+  "note": "a-result-moves-in",
+  "domain": "stays",
+  "text": "Each night, a job of five hours works out the prices for 400,000 holiday homes. It builds them as a new table, and at six everybody is switched to it. At seven it turns out that a castle costs €9 a night. The mistake in the job is found quickly. What do guests get until the job is done again?",
+  "choices": [
+    {
+      "id": "yesterdays-prices",
+      "text": "Yesterday’s prices, once somebody switches back"
+    },
+    {
+      "id": "no-prices",
+      "text": "No prices for five hours, or the wrong ones"
+    },
+    {
+      "id": "correct-by-hand",
+      "text": "The new prices, with the worst of them put right by hand"
+    }
+  ],
+  "key": {
+    "answer": "yesterdays-prices",
+    "why": "Yesterday’s table is still there, and one change makes it the valid one. A price from yesterday is nearly always a good price. Then the job can run for its five hours, and nobody waits for it. If it had written over the old prices, there would be nothing to go back to. So keep the last few versions, and practise the switch.",
+    "runs": ["yesterdays-prices", "yesterdays-prices", "yesterdays-prices"],
+    "sources": [
+      {
+        "source": "voldemort-read-only",
+        "for": "LinkedIn built its nightly results aside, brought them over and switched at once, because loading them into the live store slowed it down. The old version stays for a quick way back"
+      }
+    ]
+  }
+}

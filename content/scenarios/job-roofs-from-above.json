@@ -1,0 +1,24 @@
+{
+  "id": "job-roofs-from-above",
+  "card": "shift",
+  "decision": 61,
+  "domain": "energy",
+  "text": "A company sells solar panels. Every week, a program of its own looks at 60 terabytes of pictures of roofs, on twenty computers that share them out. An engineer spends about three hours a week looking after the twenty. The analysts’ store can only answer questions about tables.",
+  "option": "C",
+  "newFact": "Since the last version, the analysts’ store can also run programs over pictures, where they lie. A test with the company’s own program gave the same results in the same time. A week costs €430 there, and the twenty cost €260.",
+  "key": {
+    "answer": "less",
+    "why": "The twenty were the only way, and now there are two, which cost about the same: €260 and three hours of an engineer, or €430 and nobody. That speaks a little for the store, for there is one thing less to know and to look after. But the twenty still do their work, and they do it well. So there is no hurry to move. If one began today, one would hardly buy the three hours.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "snowflake-snowpark",
+        "for": "Snowflake also runs programs in Python, Java and Scala, where the data lies, without a cluster beside it"
+      },
+      {
+        "source": "bigquery-spark-procedures",
+        "for": "BigQuery can run programs in Python, Java and Scala too, and charges for them in a way of its own"
+      }
+    ]
+  }
+}

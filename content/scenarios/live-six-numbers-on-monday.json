@@ -1,0 +1,40 @@
+{
+  "id": "live-six-numbers-on-monday",
+  "card": "fork",
+  "decision": 31,
+  "domain": "community",
+  "text": "Three people run an app for sports clubs. Every Monday by eight its board gets six numbers, the same six for three years: new members, posts, clubs that have gone quiet. From seven on the database looks for them, which takes six minutes, and until eight it has little else to do. There is twice as much to read each year. A colleague has tried a service made for such questions. It was set up in two days, needs two seconds, costs €700 a month, and has to be given the new data each night. The colleague has also shown how the six could move on a screen by the second.",
+  "reasons": [
+    {
+      "id": "doubles-each-year",
+      "text": "There is twice as much to read each year, and the hour doesn’t grow"
+    },
+    {
+      "id": "few-and-known",
+      "text": "The same six questions come once a week, at an hour when the database is free"
+    },
+    {
+      "id": "board-sees-now",
+      "text": "The board would see what is going on, and not what was"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "few-and-known",
+    "why": "Six minutes this year, then 12, 24 and 48: the hour is enough for three more years. In the fourth it will be too short, that is true. But the service is set up in two days, so there is no need to pay for it now. Until then it would cost €25,200, for a board that reads its numbers over breakfast, and it would be a second place where something can go wrong at night, for three people who already have one.",
+    "cost": "Somebody must look now and then how long the six minutes have become. And if the board begins to ask new questions every day, this no longer works.",
+    "whatFlips": "If the numbers were wanted all day long, each time would take six minutes from people who are just posting.",
+    "decidedBy": ["the same six for three years", "until eight it has little else to do"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "azure-analytical-processing",
+        "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+      },
+      {
+        "source": "postgres-materialized-views",
+        "for": "A sum that is worked out every night and read from a table: not current, and often that is enough"
+      }
+    ]
+  }
+}

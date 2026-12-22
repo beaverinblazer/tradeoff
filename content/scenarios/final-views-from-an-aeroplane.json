@@ -1,0 +1,43 @@
+{
+  "id": "final-views-from-an-aeroplane",
+  "card": "fork",
+  "decision": 62,
+  "domain": "video",
+  "text": "People load films onto their phones and watch them on a plane or in a hut in the mountains. The phones report the views when they are back online, up to three weeks later. For the whole site that is 7% of all views. For a film about how to fold a tent it is a third. Creators look at yesterday’s views each morning and decide what to film next. They are paid by other numbers, twice a year. Support gets forty letters a month: “Yesterday I had 900 views, and today, for the same day, 960. What is going on?”",
+  "reasons": [
+    {
+      "id": "forty-letters",
+      "text": "A number that has once been shown shouldn’t move: forty people a month write because of it"
+    },
+    {
+      "id": "early-and-more-later",
+      "text": "They want to know in the morning, and a few more views later do no harm"
+    },
+    {
+      "id": "seven-is-little",
+      "text": "Seven in a hundred are few enough for a number that is only a guide"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "early-and-more-later",
+    "why": "Whoever decides today what to film tomorrow has no use for a number that is done in three weeks. And whoever films tents would lose a third of the views for good: 7% is an average, and it hides them. So show what is there, and add what comes. The forty letters are the price. A line under the number helps: “Views from phones that were offline may still come in.” Nobody has decided anything wrong because of 60 views more.",
+    "cost": "Numbers that move, and letters from people who have noticed.",
+    "whatFlips": "If the creators were paid by this very number the next morning, one could not simply add to it later.",
+    "decidedBy": [
+      "For a film about how to fold a tent it is a third",
+      "Creators look at yesterday’s views each morning"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "dataflow-model",
+        "for": "One can never be sure to have seen all the data. How much to wait, and if a result is corrected later, is a trade between right, early and cheap, and it differs from use to use"
+      },
+      {
+        "source": "flink-windows",
+        "for": "Flink drops what comes too late, unless it is told otherwise. It can keep a window open for longer and send an updated result, or put the late ones aside"
+      }
+    ]
+  }
+}

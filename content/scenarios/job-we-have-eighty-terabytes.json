@@ -1,0 +1,63 @@
+{
+  "id": "job-we-have-eighty-terabytes",
+  "card": "ask",
+  "decision": 61,
+  "domain": "logistics",
+  "text": "“We have 80 terabytes of tracking data,” says a freight company. “So we need a cluster for our reports. Which one should we take?” That is all you are told.",
+  "questions": [
+    {
+      "id": "how-much-is-read",
+      "text": "How much of it does a report read?",
+      "worth": 3,
+      "why": "If it is one month and three columns, it may be some gigabytes. Then nobody needs many computers."
+    },
+    {
+      "id": "where-it-lies",
+      "text": "Where does the data lie, and can it be asked questions there?",
+      "worth": 3,
+      "why": "If it is in a store for analysis, the reports may be queries, and nothing has to be set up."
+    },
+    {
+      "id": "until-when",
+      "text": "When does a report have to be ready?",
+      "worth": 2,
+      "why": "It tells how much one computer may read. But without knowing how much there is to read, it isn’t worth much."
+    },
+    {
+      "id": "how-fast-it-grows",
+      "text": "How much tracking data is added each year?",
+      "worth": 1,
+      "why": "Good for the plan. But it is a part of the 80 that counts, not the 80."
+    },
+    {
+      "id": "who-knows-clusters",
+      "text": "Who has worked with a cluster before?",
+      "worth": 1,
+      "why": "Important if it has to be one. That is what isn’t clear yet."
+    },
+    {
+      "id": "which-is-fastest",
+      "text": "Which cluster was the fastest in the last comparison?",
+      "worth": 0,
+      "why": "That is their question, only longer."
+    }
+  ],
+  "key": {
+    "why": "80 terabytes are what they have, not what a report needs. Between the two there is often a factor of a thousand. And before anything is set up, ask what is already there.",
+    "runs": [
+      ["where-it-lies", "how-much-is-read"],
+      ["how-much-is-read", "where-it-lies"],
+      ["how-much-is-read", "where-it-lies"]
+    ],
+    "sources": [
+      {
+        "source": "cost-paper",
+        "for": "Several systems for many machines were slower than one well-written program on one good machine, in its tests of 2015 on graphs"
+      },
+      {
+        "source": "aws-athena-when",
+        "for": "A query for questions in SQL, without machines to look after. A cluster for programs of your own over extremely large data"
+      }
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "id": "moves-please-hide-this",
+  "card": "note",
+  "note": "a-result-moves-in",
+  "domain": "community",
+  "text": "Each night, an app for clubs builds a new table “clubs you may like”, and at five in the morning switches everybody to it. By day, people can tap on “don’t show me this”. Then the line is deleted from the table. On the next day many write: “I hid the knitting club yesterday, and it’s back!”",
+  "choices": [
+    {
+      "id": "new-knows-nothing",
+      "text": "The new table was made without what people had hidden by day"
+    },
+    {
+      "id": "switched-back",
+      "text": "Somebody has switched back to the table of the day before"
+    },
+    {
+      "id": "deleted-too-late",
+      "text": "They hid it after five, when the table had already been switched"
+    }
+  ],
+  "key": {
+    "answer": "new-knows-nothing",
+    "why": "The table is thrown away each night, together with everything that people have changed in it. What comes from a job is remade, and what comes from people must be kept somewhere else. So “hidden” gets a table of its own, and the page looks into both, or the job reads it at night. A table that is switched may only have one author.",
+    "runs": ["new-knows-nothing", "new-knows-nothing", "new-knows-nothing"],
+    "sources": [
+      {
+        "source": "voldemort-read-only",
+        "for": "LinkedIn built its nightly results aside, brought them over and switched at once, because loading them into the live store slowed it down. The old version stays for a quick way back"
+      }
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "working-out-the-past-again",
+  "area": "data-that-flows",
+  "title": "Working out the past again",
+  "text": "Sooner or later a formula turns out to be wrong, and a month has to be worked out again. That is possible if the events themselves were kept, and not only their sums. Then the job runs once more over the old days (backfill).\nThree things go wrong easily. The new result has to take the old one’s place, not be added to it. The job needs what was valid then, such as the prices of March. And whatever was made from the wrong numbers has to be worked out again too. It is best to build the new result beside the old one, compare them, and then switch.",
+  "decisions": [31, 62],
+  "sources": [
+    {
+      "source": "airflow-backfill",
+      "for": "A job is run again for days in the past, several at a time if one likes, and one says what happens to runs that are already there"
+    },
+    {
+      "source": "dbt-incremental-models",
+      "for": "If the formula changes, old and new rows no longer fit together. Then the table is built again from all the data, and what is made from it too"
+    }
+  ],
+  "ddia": [11, 13]
+}

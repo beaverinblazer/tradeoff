@@ -1,0 +1,32 @@
+{
+  "id": "pieces-the-slow-machine",
+  "card": "note",
+  "note": "who-runs-the-pieces",
+  "domain": "platform",
+  "text": "A job has 1,000 pieces of one minute each and runs on 100 machines. One of these has a damaged disk and is ten times slower. In the last minute, it takes one of the last pieces. All others are done, and wait. How is the job done sooner next time?",
+  "choices": [
+    {
+      "id": "start-it-twice",
+      "text": "The last pieces are also started on a machine that is free"
+    },
+    {
+      "id": "ten-each",
+      "text": "Each machine gets its ten pieces at the start, and then no more"
+    },
+    {
+      "id": "longer-pieces",
+      "text": "The job has 500 pieces of two minutes, and not 1,000 of one"
+    }
+  ],
+  "key": {
+    "answer": "start-it-twice",
+    "why": "With 100 machines the pieces take about ten minutes, and then everybody waits up to ten more for one. If that piece is also given to a second machine, it takes a minute there, and whichever is first counts: about eleven minutes instead of twenty, for next to nothing. With ten pieces for each machine from the start, the slow one alone would need 100 minutes. With pieces twice as long, it would need twenty for a single one. (With 200 machines it would be about ten, but for twice the machines.)",
+    "runs": ["start-it-twice", "start-it-twice", "start-it-twice"],
+    "sources": [
+      {
+        "source": "mapreduce-2004",
+        "for": "One part hands out the pieces and repeats those of a machine that has failed. The last ones are started twice; without that, sorting took 44% longer. Results only count when they are complete"
+      }
+    ]
+  }
+}

@@ -150,6 +150,10 @@
     {
       "decision": 79,
       "why": "A broker is one more system. A table in the database you run may be queue enough."
+    },
+    {
+      "decision": 32,
+      "why": "That one has the same data in two stores and keeps them in step. It can use the same trick: save the message together with the change."
     }
   ],
   "keepInMind": [

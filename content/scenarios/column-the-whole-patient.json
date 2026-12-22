@@ -1,0 +1,32 @@
+{
+  "id": "column-the-whole-patient",
+  "card": "note",
+  "note": "storing-by-column",
+  "domain": "clinics",
+  "text": "Nurses open the page of a patient, with all of the 60 things that are known about them. That happens 400 times a second. The clinic has just bought a store that keeps tables by column. For its reports, it is twenty times as fast. “Let’s put the page there too,” says somebody.",
+  "choices": [
+    {
+      "id": "sixty-places",
+      "text": "For each page it must fetch pieces from about sixty places"
+    },
+    {
+      "id": "also-faster",
+      "text": "The page gets faster too, though not twenty times"
+    },
+    {
+      "id": "only-what-is-named",
+      "text": "The page stays as fast as it was, since it names its columns"
+    }
+  ],
+  "key": {
+    "answer": "sixty-places",
+    "why": "The reports read a few columns of very many patients. The page wants all columns of one. For that, a row in one piece is just right, and a store by column has to put it together from sixty. The page would name its columns, but that saves nothing if it names all of them. Fast and slow aren’t in the store, they are in what is asked of it.",
+    "runs": ["sixty-places", "sixty-places", "sixty-places"],
+    "sources": [
+      {
+        "source": "redshift-columnar-storage",
+        "for": "Stored by column, a query reads only the blocks of the columns it needs, and each column can be packed in its own way. For reading and writing whole records, rows are better"
+      }
+    ]
+  }
+}

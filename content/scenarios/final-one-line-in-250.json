@@ -1,0 +1,40 @@
+{
+  "id": "final-one-line-in-250",
+  "card": "fork",
+  "decision": 62,
+  "domain": "platform",
+  "text": "A company’s servers write a line for each request. A program counts, minute by minute, how many of them failed, and rings somebody up if it is more than 5 in 100. Some lines come after their minute has been counted. The team has looked into it for three months: these lines come from all servers alike, never more than one in 250, on bad days too. But of the late ones, twice as many have failed. If the program kept each minute open for an hour, so that the late lines could still be added, it would need sixty times the memory, €3,000 a month. Nobody has ever looked at a minute twice.",
+  "reasons": [
+    {
+      "id": "must-be-complete",
+      "text": "An alarm can only be trusted if every line has been counted"
+    },
+    {
+      "id": "nearly-the-same",
+      "text": "With or without the late lines, the share is nearly the same"
+    },
+    {
+      "id": "late-ones-fail",
+      "text": "The late lines are the very ones that the alarm is looking for"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "nearly-the-same",
+    "why": "What rings is a share, not a sum. Say 5 in 100 of the lines in time have failed, and 10 in 100 of the late ones. With one late line in 250, the share of all is 5.02 in 100, and not 5.00. That the late ones fail twice as often sounds bad, and it moves the alarm by next to nothing, since they are so few. And they would be added to a minute that is long over. That somebody has measured how many there are, on bad days too, is what makes this safe.",
+    "cost": "Each minute’s count is up to 0.4% too low, for good, and somebody must measure now and then if it is still so little.",
+    "whatFlips": "If in a bad minute every third line came late, and most of those had failed, the alarm would be silent just when it is needed.",
+    "decidedBy": ["never more than one in 250, on bad days too", "twice as many have failed"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "flink-windows",
+        "for": "Flink drops what comes too late, unless it is told otherwise. It can keep a window open for longer and send an updated result, or put the late ones aside"
+      },
+      {
+        "source": "dataflow-model",
+        "for": "One can never be sure to have seen all the data. How much to wait, and if a result is corrected later, is a trade between right, early and cheap, and it differs from use to use"
+      }
+    ]
+  }
+}

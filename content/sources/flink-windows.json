@@ -1,0 +1,7 @@
+{
+  "id": "flink-windows",
+  "title": "Apache Flink: Windows",
+  "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/dev/datastream/operators/windows/",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "everything-follows-one-log",
+  "area": "data-that-flows",
+  "title": "Everything follows one log",
+  "text": "A search, a cache and a report can all be seen as the same thing: views of the same data, each made for another question. If every change goes into one log, in order, then each view reads it at its own speed and keeps itself up to date. None has to know of the others.\nIf a view is broken, or needs a new form, one makes a second one beside it, from the beginning of the log, and then switches over. For that, the log must keep everything, or at least the last value of each thing. And the views are always a little behind, each by another bit.",
+  "decisions": [32],
+  "sources": [
+    {
+      "source": "kafka-design",
+      "for": "A log can keep at least the last value for each key. From it, a cache or a search can be filled again after a failure"
+    },
+    {
+      "source": "azure-materialized-view",
+      "for": "A view made for one kind of question can be thrown away and built again from the original. It may be a little behind"
+    }
+  ],
+  "ddia": [12, 13]
+}

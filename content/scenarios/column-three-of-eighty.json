@@ -1,0 +1,32 @@
+{
+  "id": "column-three-of-eighty",
+  "card": "note",
+  "note": "storing-by-column",
+  "domain": "logistics",
+  "text": "A table with all shipments is 2 TB large and has 80 columns, all about equally wide. It is stored by column. A question adds up the weight by country for one year. It names three columns, and the table isn’t ordered by year.",
+  "choices": [
+    {
+      "id": "seventy-five",
+      "text": "The store reads about 75 GB"
+    },
+    {
+      "id": "two-thousand",
+      "text": "The store reads all 2 TB, since every row counts"
+    },
+    {
+      "id": "twenty-five",
+      "text": "The store reads about 25 GB, for one sum"
+    }
+  ],
+  "key": {
+    "answer": "seventy-five",
+    "why": "Three of 80 columns are about 4% of 2 TB: 75 GB. Of these three, all rows are read, for the store has to look at each year to see if it is the right one. If a table is laid down by year, it can leave out most of that as well.",
+    "runs": ["seventy-five", "seventy-five", "seventy-five"],
+    "sources": [
+      {
+        "source": "redshift-columnar-storage",
+        "for": "Stored by column, a query reads only the blocks of the columns it needs, and each column can be packed in its own way. For reading and writing whole records, rows are better"
+      }
+    ]
+  }
+}

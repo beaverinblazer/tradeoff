@@ -109,6 +109,10 @@
     {
       "decision": 37,
       "why": "That one has more machines of the same design ready for the busiest hour. This one asks whether the design itself is for the right size."
+    },
+    {
+      "decision": 61,
+      "why": "That one asks the same of a single job over data: how large is it really, and how many machines does it need?"
     }
   ],
   "keepInMind": [

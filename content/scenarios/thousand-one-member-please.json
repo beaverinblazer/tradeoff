@@ -1,0 +1,32 @@
+{
+  "id": "thousand-one-member-please",
+  "card": "note",
+  "note": "a-thousand-values-at-a-time",
+  "domain": "community",
+  "text": "An app for clubs shows a member’s page, 2,000 times a second. For each page, the database finds one row by its number. A new database, says its maker, works on a thousand values at once and is thirty times as fast at adding up.",
+  "choices": [
+    {
+      "id": "nothing-for-this",
+      "text": "For these pages it brings next to nothing"
+    },
+    {
+      "id": "thirty-times",
+      "text": "The pages open up to thirty times as fast"
+    },
+    {
+      "id": "after-a-thousand",
+      "text": "It helps as soon as there are a thousand readers at once"
+    }
+  ],
+  "key": {
+    "answer": "nothing-for-this",
+    "why": "To do a thousand things in one step, there have to be a thousand alike. A page is one row, and nearly all of its time goes into finding it. The thirty times are true for a sum over very many rows. A thousand readers at once are a thousand different questions, not one with a thousand values.",
+    "runs": ["nothing-for-this", "nothing-for-this", "nothing-for-this"],
+    "sources": [
+      {
+        "source": "monetdb-x100",
+        "for": "In a test from 2005, a database that goes row by row spent about a tenth of its time on the real work. Small vectors of about 1,000 values, which fit the processor’s cache, avoid that"
+      }
+    ]
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "blocks-faces-of-members",
+  "card": "note",
+  "note": "few-large-files",
+  "domain": "community",
+  "text": "An app for clubs has storage for very large files, as in this note, for its yearly reports. There is a lot of room left. So somebody puts the small photos of the members’ faces there too, 40 million of them. Each page of the app shows thirty.",
+  "choices": [
+    {
+      "id": "pages-slow",
+      "text": "The pages become slow, for each wants thirty little things at once"
+    },
+    {
+      "id": "pages-fast",
+      "text": "The pages become fast, for this storage reads more than any other in a second"
+    },
+    {
+      "id": "reports-gain",
+      "text": "The reports become faster, as more machines have something to do"
+    }
+  ],
+  "key": {
+    "answer": "pages-slow",
+    "why": "That this storage reads more in a second than others is true if somebody reads a lot in one piece. Here thirty small things are wanted, and at once. And 40 million files are 40 million places on the list that one machine keeps in its memory. There was room, but it was room for something else. The reports don’t gain by it either.",
+    "runs": ["pages-slow", "pages-slow", "pages-slow"],
+    "sources": [
+      {
+        "source": "hdfs-design",
+        "for": "Made for very large files and much reading in one go, not for quick answers. Files lie in blocks, usually of 128 MB, on several machines each, and one machine keeps the list of all files and blocks in its memory"
+      },
+      {
+        "source": "athena-optimize-data",
+        "for": "Many small files make a query slow. One larger file is read faster than many small ones with the same content"
+      }
+    ]
+  }
+}

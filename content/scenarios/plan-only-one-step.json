@@ -1,0 +1,32 @@
+{
+  "id": "plan-only-one-step",
+  "card": "note",
+  "note": "the-whole-plan-at-once",
+  "domain": "energy",
+  "text": "Every night a job reads all meter readings once, throws out the broken ones, and writes the rest back. It runs on an old system with two steps, and only needs the first. A colleague has read that a newer engine is up to twenty times as fast.",
+  "choices": [
+    {
+      "id": "hardly-faster",
+      "text": "It would gain far less, for there is nothing between its steps to save"
+    },
+    {
+      "id": "twenty-times",
+      "text": "It would be about twenty times as fast"
+    },
+    {
+      "id": "needs-memory",
+      "text": "It would be twenty times as fast if all readings fit into memory"
+    }
+  ],
+  "key": {
+    "answer": "hardly-faster",
+    "why": "The twenty times come from jobs that go over the same data many times: read it once, then keep it in memory. This job reads everything once and writes nearly everything once. Both have to be done with any engine. In the same test, the first time through the data was only moderately faster. There may be other reasons to change, such as people who know the new one. This number isn’t one.",
+    "runs": ["hardly-faster", "hardly-faster", "hardly-faster"],
+    "sources": [
+      {
+        "source": "spark-rdd-2012",
+        "for": "Between two MapReduce jobs, everything goes to shared storage, with copies. If one engine sees all the steps, it can keep results in memory and work out a lost part again from what it was made of. For work that goes over the same data again and again, that was up to 20 times as fast"
+      }
+    ]
+  }
+}

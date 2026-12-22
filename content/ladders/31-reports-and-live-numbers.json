@@ -1,0 +1,40 @@
+{
+  "decision": 31,
+  "setting": "Questions about the company’s orders.",
+  "steps": [
+    {
+      "change": "We want five numbers every morning, always the same ones. The table is small, and each number takes the database a few seconds.",
+      "best": "A",
+      "why": "The data is there, and the database hardly notices five short questions. A store for analysis would have to be filled, watched and paid for, and a program that watches every order even more so. For five numbers, a query and a cup of coffee will do.",
+      "youPay": "A little of the main database’s strength."
+    },
+    {
+      "change": "Now there are analysts. Their questions go through years of orders, they are different every day, and while one runs, new orders get slower.",
+      "best": "B",
+      "why": "The database is made for finding one order quickly, not for reading all of them. The questions are heavy, nobody knows today what tomorrow’s will be, and customers pay for them with their time. So the analysts get a store of their own, and it gets the orders every few hours. What soup did when it rained last year doesn’t change in the meantime.",
+      "youPay": "One more system, and numbers that are some hours old."
+    },
+    {
+      "change": "Another question: is this card stolen? It must be known before the card pays again, and that is often within half a minute. To tell, one has to see the card’s last payments all over the company.",
+      "best": "C",
+      "why": "Next to the last question, only one thing has changed: something happens within seconds. With a load every few hours, the thief has eaten and gone. And to go through the payments of the whole company for each new one is too much for the main database. So a program sees each payment as it comes in, and keeps in mind what each card has just done.",
+      "youPay": "A program that must run day and night, and events that come late."
+    },
+    {
+      "change": "Somebody would like the same for “orders in each district”, live on a map. It is looked at in the meeting at nine, and before that nobody does anything with it.",
+      "best": "B",
+      "why": "The way through the program would work here too, and it would be a lovely map. But between midnight and nine it moves for nobody. The analysts’ store has last night’s orders already. What decides is not how quickly a number can be had, but how quickly somebody does something with it.",
+      "youPay": "A map that shows how things were last night."
+    }
+  ],
+  "sources": [
+    {
+      "source": "azure-analytical-processing",
+      "for": "A database made for single orders isn’t made for analysis. Heavy, changing questions belong in a store of their own, which is brought up to date at slower intervals"
+    },
+    {
+      "source": "azure-big-data-architectures",
+      "for": "Batch for data at rest: right, and hours old. A stream for data in motion: quick, and at the cost of accuracy or of a second way through the system"
+    }
+  ]
+}

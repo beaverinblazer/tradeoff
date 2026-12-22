@@ -1,0 +1,32 @@
+{
+  "id": "shuffle-three-hundred-halls",
+  "card": "note",
+  "note": "the-same-key-the-same-machine",
+  "domain": "events",
+  "text": "A table has 4 TB of visits, one row for each ticket that was scanned. Another has the 300 halls with their towns, 50 KB in all. A job wants to know the number of visits for each town. It sorts both tables by hall and sends the rows of each hall to one machine.",
+  "choices": [
+    {
+      "id": "send-the-small-one",
+      "text": "Send the 50 KB to every machine, and leave the 4 TB where they are"
+    },
+    {
+      "id": "send-in-parts",
+      "text": "Send the 4 TB in smaller portions, so that the network can keep up"
+    },
+    {
+      "id": "sort-beforehand",
+      "text": "Sort the 4 TB by hall each night, so that the day’s job is shorter"
+    }
+  ],
+  "key": {
+    "answer": "send-the-small-one",
+    "why": "Nobody has to bring 4 TB together with 50 KB. If every machine has the list of halls, it looks up the town for its own visits, counts them, and sends only a few hundred counts. It takes some megabytes of network and not terabytes. To sort them each night would be the same work at another time.",
+    "runs": ["send-the-small-one", "send-the-small-one", "send-the-small-one"],
+    "sources": [
+      {
+        "source": "spark-sql-tuning",
+        "for": "Spark splits pieces that are much larger than the others, and sends a table of up to 10 MB whole to every machine, unless it is set otherwise"
+      }
+    ]
+  }
+}

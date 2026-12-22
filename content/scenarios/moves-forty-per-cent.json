@@ -1,0 +1,32 @@
+{
+  "id": "moves-forty-per-cent",
+  "card": "note",
+  "note": "a-result-moves-in",
+  "domain": "video",
+  "text": "Every night a job works out new suggestions for 80 million viewers, and writes them over the old ones in the live database, one after another, each saved by itself. Last night it stopped after two fifths, because the disk was full. In the morning the team looks at what the viewers see.",
+  "choices": [
+    {
+      "id": "new-and-old",
+      "text": "Some have new suggestions, and some have old ones"
+    },
+    {
+      "id": "all-old",
+      "text": "All have the old ones, for the job didn’t come to its end"
+    },
+    {
+      "id": "empty",
+      "text": "Three fifths have no suggestions at all, for theirs were still to come"
+    }
+  ],
+  "key": {
+    "answer": "new-and-old",
+    "why": "What has been written over is gone, and the rest is from yesterday. For suggestions one can live with that. For prices it would be bad: two people see two, and both are right. If the new ones had been built aside, everybody would have yesterday’s this morning, and the job could simply begin again.",
+    "runs": ["new-and-old", "new-and-old", "new-and-old"],
+    "sources": [
+      {
+        "source": "voldemort-read-only",
+        "for": "LinkedIn built its nightly results aside, brought them over and switched at once, because loading them into the live store slowed it down. The old version stays for a quick way back"
+      }
+    ]
+  }
+}

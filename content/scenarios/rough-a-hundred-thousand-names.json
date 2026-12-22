@@ -1,0 +1,32 @@
+{
+  "id": "rough-a-hundred-thousand-names",
+  "card": "note",
+  "note": "counting-roughly",
+  "domain": "public",
+  "text": "If 100,000 different people sign a petition, parliament must talk about it. To save room, the office counts the signatures with a record as in this note, off by about 1%. On the last evening it says 100,400.",
+  "choices": [
+    {
+      "id": "cannot-tell",
+      "text": "Nobody can say from this number if it is enough"
+    },
+    {
+      "id": "is-enough",
+      "text": "It is enough, with 400 to spare"
+    },
+    {
+      "id": "round-it",
+      "text": "It is enough if one rounds to full thousands"
+    }
+  ],
+  "key": {
+    "answer": "cannot-tell",
+    "why": "One percent of 100,000 is 1,000. So it may really be 99,500 or 101,300, and a law has one limit and no “about”. For a chart of the past weeks the record would have been fine. Where one name more or less decides, the names have to be kept.",
+    "runs": ["cannot-tell", "cannot-tell", "cannot-tell"],
+    "sources": [
+      {
+        "source": "redis-hyperloglog",
+        "for": "In Redis at most 12 KB for one count, with a typical error of 0.81%. The records can be joined, and they don’t hold the elements themselves"
+      }
+    ]
+  }
+}

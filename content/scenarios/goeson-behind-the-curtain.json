@@ -1,0 +1,36 @@
+{
+  "id": "goeson-behind-the-curtain",
+  "card": "note",
+  "note": "it-goes-back-a-little",
+  "domain": "logistics",
+  "text": "A program works out what each delivery costs, and sends it to the accounts within a second. Every ten minutes it saves its state. After a crash, some deliveries stood in the accounts twice. So now the accounts help: whatever arrives stays behind a curtain, and counts only when the program has saved its state the next time. What does that cost?",
+  "choices": [
+    {
+      "id": "up-to-ten-minutes",
+      "text": "A delivery is in the accounts up to ten minutes later than before"
+    },
+    {
+      "id": "sent-twice",
+      "text": "Each delivery has to be sent twice, once before and once after the curtain"
+    },
+    {
+      "id": "last-minutes-missing",
+      "text": "After a crash, the deliveries since the last saved state are missing for good"
+    }
+  ],
+  "key": {
+    "answer": "up-to-ten-minutes",
+    "why": "If the program crashes, whatever is behind the curtain is thrown away, and the program sends it again. So nothing is there twice, and nothing is missing. In return everything waits for the next saved state, on good days too, and there are many more of those. If the accounts can’t wait for ten minutes, the program has to save more often. For books that somebody reads in the evening, it costs nothing.",
+    "runs": ["up-to-ten-minutes", "up-to-ten-minutes", "up-to-ten-minutes"],
+    "sources": [
+      {
+        "source": "flink-kafka-connector",
+        "for": "Flink can write to Kafka in transactions that only count at its next saved point. Then nothing is seen twice after a restart, and everything is seen later"
+      },
+      {
+        "source": "flink-fault-tolerance",
+        "for": "After a failure, Flink goes back to its last saved point and reads from there again. “Exactly once” means that each event counts once in its own state, not that it is handled once. For the way out, the receiver must be able to take part or bear repeats"
+      }
+    ]
+  }
+}

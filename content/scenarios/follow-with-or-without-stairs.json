@@ -1,0 +1,36 @@
+{
+  "id": "follow-with-or-without-stairs",
+  "card": "note",
+  "note": "everything-follows-one-log",
+  "domain": "stays",
+  "text": "A site’s search reads the log of all changes to its homes. The log goes back to the beginning. Now guests should also be able to search for “no stairs”. That has been in the changes all along, but not in the search. How does it get there with the least harm to the guests?",
+  "choices": [
+    {
+      "id": "second-one-beside",
+      "text": "Fill a second search from the beginning of the log, and then switch over"
+    },
+    {
+      "id": "from-now-on",
+      "text": "Let the search take it in from now on, with each new change"
+    },
+    {
+      "id": "empty-and-refill",
+      "text": "Empty the search, and let it read the log once more from the start"
+    }
+  ],
+  "key": {
+    "answer": "second-one-beside",
+    "why": "The second one can take its time. While it reads, guests go on using the first, and if something is wrong with it, nobody has seen it. From now on would mean that a home without stairs is found once its host next changes something, and that may be next year. Emptied and filled again, it would be right in the end, and guests would have no search until then.",
+    "runs": ["second-one-beside", "second-one-beside", "second-one-beside"],
+    "sources": [
+      {
+        "source": "kafka-design",
+        "for": "A log can keep at least the last value for each key. From it, a cache or a search can be filled again after a failure"
+      },
+      {
+        "source": "azure-materialized-view",
+        "for": "A view made for one kind of question can be thrown away and built again from the original. It may be a little behind"
+      }
+    ]
+  }
+}

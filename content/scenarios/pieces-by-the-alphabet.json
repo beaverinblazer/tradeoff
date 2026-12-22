@@ -1,0 +1,32 @@
+{
+  "id": "pieces-by-the-alphabet",
+  "card": "note",
+  "note": "who-runs-the-pieces",
+  "domain": "payments",
+  "text": "A job reads 20 terabytes of payments in 2,000 pieces, on 100 machines. The data of each piece lies on three of them. All together, the machines can send each other 10 gigabytes a second. The part that hands out the pieces is new, and goes by the alphabet: the next piece to the next free machine.",
+  "choices": [
+    {
+      "id": "nearly-all-travels",
+      "text": "Nearly all of the data must travel, and that alone takes half an hour"
+    },
+    {
+      "id": "hardly-any-travels",
+      "text": "Hardly anything must travel, since each piece lies on three of the machines"
+    },
+    {
+      "id": "three-in-a-hundred",
+      "text": "Three pieces in a hundred must travel, and that takes a minute"
+    }
+  ],
+  "key": {
+    "answer": "nearly-all-travels",
+    "why": "A machine that gets a piece at random has its data in 3 of 100 cases. For the other 97 the data comes across the network: 19.4 terabytes at 10 gigabytes a second, 32 minutes. If the part that hands them out looks where the data lies, most machines read from their own disks, and the network has hardly anything to do. It is cheaper to send the work to the data than the data to the work.",
+    "runs": ["nearly-all-travels", "nearly-all-travels", "nearly-all-travels"],
+    "sources": [
+      {
+        "source": "mapreduce-2004",
+        "for": "The part that hands out the pieces looks where their data lies. In large jobs, most of it is then read on the same machine and takes no network"
+      }
+    ]
+  }
+}

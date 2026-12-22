@@ -9,7 +9,7 @@ How to read this, and the company's numbers over time: [README](README.md).
 
 ### 15.1 One heavy question
 
-Every morning somebody asks the orders database a question that nobody has asked before: “Which streets order soup when it rains?” Each question reads three years of orders, and while it runs, new orders get slower.
+Every morning somebody asks the orders database a question that nobody has asked before: “Which streets order soup when it rains?” Each question reads three years of orders, on all sixteen machines, and while it runs, new orders get slower. One more copy, or the second region's, would spare the orders, but the answer would take just as long.
 
 - **Ladder:** 31, steps 1–2
 - **Exercise (fork):** Where should such questions be answered: in a store of their own that gets the orders every few hours, in the orders database at night, or by a program that watches every order as it comes? *Answer:* in a store of their own. *Reason:* they are heavy and always new, and a few hours of age do no harm.
@@ -21,13 +21,13 @@ Every morning somebody asks the orders database a question that nobody has asked
 Two teams ask for numbers that are “always up to date”. One wants to stop a stolen card before it pays again. The other wants a map with the orders of each district, for the meeting at nine in the morning.
 
 - **Ladder:** 31, steps 3–4
-- **Exercise (fork):** How do we make the map: from every order as it comes, by asking the orders database each time, or from last night's copy? *Answer:* from last night's copy. *Reason:* nobody does anything with it before nine, and a program that runs all day must be looked after all day.
+- **Exercise (fork):** How do we make the map: from every order as it comes, by asking the orders database each time, or from the analysts' store, which gets the orders every three hours? *Answer:* from the analysts' store. *Reason:* nobody does anything with it before nine, and a program that runs day and night must be looked after day and night.
 - **Diagram:** adds the two teams, one with the cards and one with the map.
 - **Notes:** N89, N100
 
 ### 15.3 How much is a month?
 
-Someone asks for a cluster of twenty machines to work out last month's delivery times. There were 105 million deliveries, and about 400 bytes of each one matter.
+Someone asks for a cluster of twenty machines to work out last month's delivery times. There were 105 million deliveries. With its photo each has 2 MB, without it 12 KB, and about 400 bytes of each one matter.
 
 - **Ladder:** 61, steps 1–2
 - **Exercise (estimate):** One machine reads 1 GB a second. How long does it read? *Answer:* about 42 seconds (35 to 50).
@@ -36,25 +36,25 @@ Someone asks for a cluster of twenty machines to work out last month's delivery 
 
 ### 15.4 Every photo once more
 
-All our photos lie in the file storage: 200 terabytes. A new program of ours looks at every photo once, to find plates that are cut off at the edge. One machine gets through 3 terabytes a day.
+All our photos lie in the file storage: 200 terabytes. A new program of ours looks at every photo once, to find plates that are cut off at the edge. One machine gets through 3 terabytes a day, the largest one through 24, and the result is due in five days, when the new start page opens. It shows everybody other plates, so any of them can turn up.
 
 - **Ladder:** 61, steps 3–4
-- **Exercise (fork):** What runs this job: the largest machine we can rent, many machines that each take a share, or the analysts' store? *Answer:* many machines that each take a share. *Reason:* one machine would need two months, every photo stands alone, and the analysts' store can't run a program of our own.
+- **Exercise (fork):** What runs this job: the largest machine we can rent, many machines that each take a share, or the analysts' store? *Answer:* many machines that each take a share. *Reason:* even the largest machine would need more than eight days, every photo stands alone, and the analysts' store can't run a program of our own.
 - **Diagram:** adds the file storage with the photos.
 - **Notes:** N94, N95, N96
 
 ### 15.5 The dish that isn't there
 
-A dish has been on the menu since March, but the search doesn't know it. The same code saves every change twice, first in the main database and then in the search. Building the search anew now takes a week, and nobody can say since when it has been wrong, or in how many places.
+A dish has been on the menu since March, but the search doesn't know it. The same code saves every change twice, first in the menu store and then in the search. Building the search anew now takes a week, and nobody can say since when it has been wrong, or in how many places.
 
 - **Ladder:** 32, steps 1–3
-- **Exercise (fork):** What do we change: let the search follow the database's list of changes, save twice more carefully, or build the search anew every night? *Answer:* let it follow the database's list of changes. *Reason:* then a change can't reach one and miss the other.
+- **Exercise (fork):** What do we change: let the search follow the menu store's list of changes, save twice more carefully, or build the search anew every night? *Answer:* let it follow the menu store's list of changes. *Reason:* then a change can't reach one and miss the other.
 - **Diagram:** adds the search, with the second arrow from our code.
 - **Notes:** N102
 
 ### 15.6 Four teams read our tables
 
-Four other teams now read the changes of our tables too. Last week we split one column into two, and all four had a bad day. They don't want to know about columns. They want to know that an order was accepted.
+Four other teams now read the changes of our tables too: the thank-you mails, the complaints, the kitchens' forecast and the weekly pay. Last week we split one column into two, and all four had a bad day. They don't want to know about columns. They want to know that an order was accepted.
 
 - **Ladder:** 32, steps 4–5
 - **Exercise (fork):** What do we give them: a warning before every change, a copy of our tables each night, or messages that we write for them? *Answer:* messages that we write for them, saved together with the order. *Reason:* then our tables can change, and what we have told others stays the same.
@@ -63,10 +63,10 @@ Four other teams now read the changes of our tables too. Last week we split one 
 
 ### 15.7 The screen on the wall
 
-A screen on the wall shows how many orders came in during the last minute. At the peak it is 440 a second. We have measured that one order in a thousand reaches the screen's program too late to be counted.
+A screen on the wall shows how many orders came in during the last minute. At the peak it is 440 a second. We have measured that one order in a thousand reaches the screen's program too late to be counted. If the program waited a minute longer, it would be one in ten thousand.
 
 - **Ladder:** 62, steps 1–2
-- **Exercise (estimate):** By how many orders is the number for the busiest minute too low? *Answer:* about 26 (24 to 30), out of 26,400.
+- **Exercise (estimate):** If the program waited a minute longer, how many more orders would it count for the busiest minute? *Answer:* about 24 (22 to 25), out of 26,400, for a screen that is always a minute old.
 - **Diagram:** adds the screen, and the late orders beside it.
 - **Notes:** N101
 
@@ -82,7 +82,7 @@ Couriers are paid each Friday for the week before. Some phones were in cellars a
 ### AI sessions of unit 15
 
 - After 15.4, **teach-back**: explain in two minutes to somebody who wants “everything live” when that is worth it. Decision 31.
-- After 15.8, **boss fight**: *Numbers for every restaurant*. Hidden flaws: a cluster for a job that one machine does over lunch (61), a second copy that our own code keeps in step and nobody compares (32), and a final bill made from a total that still changes (62).
+- After 15.8, **boss fight**: *Numbers for every restaurant*. Hidden flaws: a cluster for a job that one machine does in minutes (61), a second copy that our own code keeps in step and nobody compares (32), and a final bill made from a total that still changes (62).
 
 ## Unit 16: Personal data
 

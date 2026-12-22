@@ -1,0 +1,32 @@
+{
+  "id": "thousand-why-not-ten-million",
+  "card": "note",
+  "note": "a-thousand-values-at-a-time",
+  "domain": "payments",
+  "text": "A database handles 1,000 values in each step. “If a thousand at once is so good,” says a colleague, “let’s take ten million.” In the test, the same question over all payments takes nearly three times as long.",
+  "choices": [
+    {
+      "id": "outside-the-cache",
+      "text": "Ten million don’t fit into the processor’s quick memory"
+    },
+    {
+      "id": "too-many-decisions",
+      "text": "It now has to look up more often what must be done"
+    },
+    {
+      "id": "more-to-add",
+      "text": "There is more to add up than there was before"
+    }
+  ],
+  "key": {
+    "answer": "outside-the-cache",
+    "why": "It looks up less often than ever, and there is just as much to add. But now each step fills the large, slow memory with ten million values and reads them from there again, and the processor waits. With a thousand, nearly nothing is left to save on looking up. So the best size is as large as the quick memory allows, and not as large as possible.",
+    "runs": ["outside-the-cache", "outside-the-cache", "outside-the-cache"],
+    "sources": [
+      {
+        "source": "monetdb-x100",
+        "for": "In a test from 2005, a database that goes row by row spent about a tenth of its time on the real work. Small vectors of about 1,000 values, which fit the processor’s cache, avoid that"
+      }
+    ]
+  }
+}
