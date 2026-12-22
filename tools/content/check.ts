@@ -5,7 +5,9 @@ import { controls } from './rules/controls.ts';
 import { freshness } from './rules/freshness.ts';
 import { giveAway } from './rules/give-away.ts';
 import { practice } from './rules/practice.ts';
+import { prompts } from './rules/prompts.ts';
 import { references } from './rules/references.ts';
+import { sessions } from './rules/sessions.ts';
 import { sources } from './rules/sources.ts';
 import { unique } from './rules/unique.ts';
 
@@ -18,6 +20,8 @@ const RULES: readonly Rule[] = [
   freshness,
   audience,
   practice,
+  sessions,
+  prompts,
   giveAway,
 ];
 

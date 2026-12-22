@@ -12,6 +12,7 @@ import {
   isTest,
 } from './history.ts';
 import { type Use, lastMet, pickCard } from './pick.ts';
+import { type PutOff, nextSession } from './sessions.ts';
 import {
   AFTER_COURSE_SECONDS,
   AGAIN_GAP,
@@ -32,7 +33,9 @@ export type PlannedCard = Pick<Answer, 'topic' | 'scenario' | 'card' | 'part'>;
 export interface Plan {
   reviews: PlannedCard[];
   messy: PlannedCard | undefined;
-  /** The next episode, unless one was done today. */
+  /** The number of the AI session that is due: it takes the episode's place. */
+  session: number | undefined;
+  /** The next episode, unless an episode or a session was done today, or a session is due. */
   episode: string | undefined;
   /** Scenarios of the final test still to answer: it comes between the capstone and the closing unit. */
   finalTest: readonly string[];
@@ -40,7 +43,7 @@ export interface Plan {
   fresh: PlannedCard[];
   /** How many Defend cards may still follow an answer today; each takes its time from the reviews. */
   defends: number;
-  /** About how long the cards and the episode take, without the final test and Defend cards. */
+  /** About how long the cards and the episode or the session take, without the final test and Defend cards. */
   seconds: number;
 }
 
@@ -193,7 +196,8 @@ function firstScenarios(open: readonly Open[], today: LocalDay): PlannedCard[] {
   return turns.flat();
 }
 
-export function planDay(deck: Deck, saved: History, today: LocalDay): Plan {
+/** `putOff`: the AI sessions the learner has put off, which let the next episode come first. */
+export function planDay(deck: Deck, saved: History, today: LocalDay, putOff: PutOff = {}): Plan {
   const history = believable(saved, today);
   const places = placesOf(deck, history);
   const open = deck.topics.flatMap((topic): Open[] => {
@@ -258,13 +262,17 @@ export function planDay(deck: Deck, saved: History, today: LocalDay): Plan {
   // Once the closing unit has begun, the test is over: a scenario added to it later would come too late.
   const isTestDue =
     next?.closing && !deck.episodes.some(({ id, closing }) => closing && done.has(id));
-  const finalTest = isTestDue ? deck.finalTest.filter((id) => !tested.has(id)) : [];
-  const hadEpisode = [...done.values()].some(({ day }) => day === today);
-  const episode = hadEpisode || finalTest.length > 0 ? undefined : next?.id;
+  // A session that waits comes before the final test, and before the closing unit.
+  const waiting = nextSession(deck, history, today, putOff);
+  const finalTest = isTestDue && !waiting ? deck.finalTest.filter((id) => !tested.has(id)) : [];
+  const hadEpisode = [...done.values(), ...history.sessions].some(({ day }) => day === today);
+  const session = hadEpisode ? undefined : waiting;
+  const episode = hadEpisode || session || finalTest.length > 0 ? undefined : next?.id;
 
   return {
     reviews,
     messy,
+    session: session?.number,
     episode,
     finalTest,
     fresh,
@@ -274,6 +282,7 @@ export function planDay(deck: Deck, saved: History, today: LocalDay): Plan {
     ),
     seconds:
       secondsOf([...reviews, ...(messy ? [messy] : []), ...fresh]) +
+      (session?.seconds ?? 0) +
       (episode === undefined ? 0 : EPISODE_SECONDS),
   };
 }

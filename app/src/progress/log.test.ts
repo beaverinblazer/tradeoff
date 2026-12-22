@@ -1,7 +1,8 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { type History, emptyHistory } from '../schedule/history.ts';
-import { answer, answers, everyKind } from './fixture.ts';
+import { type History, type Scoring, emptyHistory, recordSession } from '../schedule/history.ts';
+import { readFile } from './file.ts';
+import { answer, answers, everyKind, minute } from './fixture.ts';
 import { append, join, keyOf, readLog, sizeOf, without } from './log.ts';
 
 /** Every other entry of each list, starting at the first or the second. */
@@ -69,4 +70,34 @@ describe('reading a log', () => {
   it('a list that is not there is empty', () => {
     expect(readLog({})).toEqual({ log: emptyHistory(), unreadable: 0 });
   });
+});
+
+describe('a log saved by version 1, before sessions had scores', () => {
+  const when = { at: '2026-12-01T09:00:00.000Z', day: '2026-12-01' };
+  const later = { at: '2026-12-01T09:01:00.000Z' };
+  const card = { part: 'review', result: 'right', confidence: 'medium' };
+  const saved = {
+    answers: [
+      { ...when, topic: 1, scenario: 'fixture-0', card: 'fork', ...card },
+      { ...when, topic: 'a-note', scenario: 'fixture-1', card: 'defend', ...card, ...later },
+    ],
+    episodes: [{ ...when, episode: 'fixture-episode' }],
+    sessions: [{ ...when, session: 4, weak: [12, 19] }],
+  };
+
+  it('is read whole, and nothing in it changes', () => {
+    expect(readLog(saved)).toEqual({ log: saved, unreadable: 0 });
+  });
+
+  it('is read whole from its file too', async () => {
+    const file = new File([JSON.stringify({ app: 'tradeoff', version: 1, ...saved })], 'old.json');
+    expect(await readFile(file)).toEqual({ log: saved, unreadable: 0 });
+  });
+});
+
+it('two devices that saved the same scores at other moments keep both, for the scheduler to count once', () => {
+  const scoring: Scoring = { scores: [3, 2], chat: 'claude', prompt: '1.1', source: 'code' };
+  const on = (n: number) => recordSession(emptyHistory(), 4, [12], minute(n), scoring);
+  expect(join(on(1), on(2)).sessions).toHaveLength(2);
+  expect(join(on(1), on(1)).sessions).toHaveLength(1);
 });

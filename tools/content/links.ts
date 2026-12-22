@@ -4,7 +4,7 @@ import type { Content, Item } from './content.ts';
 
 export type Target =
   | { kind: 'decision' | 'ladder' | 'unit'; id: number }
-  | { kind: 'note' | 'source' | 'scenario' | 'diagram' | 'domain'; id: string };
+  | { kind: 'note' | 'source' | 'scenario' | 'diagram' | 'domain' | 'episode'; id: string };
 
 /** A reference in an item, and the unit or subject the item belongs to. */
 export interface Link {
@@ -89,6 +89,9 @@ export function links({ course, items }: Content): Link[] {
       ...(session.unit === undefined
         ? []
         : [{ at: 'unit', to: { kind: 'unit', id: session.unit } as const }]),
+      ...(session.after === undefined
+        ? []
+        : [{ at: 'after', to: { kind: 'episode', id: session.after } as const }]),
       ...decisionsAt(session.decisions),
     ]),
   ];

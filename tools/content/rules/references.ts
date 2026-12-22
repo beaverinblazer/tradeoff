@@ -13,6 +13,7 @@ function targets({ course, items }: Content): Record<Target['kind'], Set<number 
     source: new Set(items.sources.map(({ value }) => value.id)),
     scenario: new Set(items.scenarios.map(({ value }) => value.id)),
     diagram: new Set(items.diagrams.map(({ value }) => value.id)),
+    episode: new Set(items.episodes.map(({ value }) => value.id)),
   };
 }
 

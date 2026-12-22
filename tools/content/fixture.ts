@@ -267,7 +267,7 @@ const course = () => ({
         reason: 'first',
       },
     },
-    ladder: { decision: 13, steps: [1, 2] },
+    ladder: { decision: 13, steps: [1, 2, 3] },
     notes: ['fixture-facts'],
   },
   'episodes/fixture-flaw.json': {
@@ -309,7 +309,7 @@ const course = () => ({
       unit: 'requests per second',
       key: { low: 1, high: 10, why: 'A made-up sum' },
     },
-    ladder: { decision: 90, steps: [1] },
+    ladder: { decision: 90, steps: [1, 2] },
     notes: ['fixture-control'],
   },
   'sessions/fixture-boss.json': {
@@ -319,6 +319,7 @@ const course = () => ({
     title: 'FIXTURE: a boss fight',
     version: 1,
     unit: 1,
+    after: 'fixture-flaw',
     decisions: [13],
     persona: 'You are a senior engineer. Hold your ground.',
     case: 'FIXTURE: a made-up pitch.',
@@ -384,6 +385,23 @@ export const filesWith = (
 /** What the check says once one item of the fixture has changed. */
 export const problemsAfter = (path: FixturePath, changes: Changes, today = TODAY): Problem[] =>
   contentProblems(filesWith({ [path]: itemWith(path, changes) }), today);
+
+/** A test that the changes to one item are refused at one place, and may break other rules as well. */
+export function refusedAmongOthers(
+  name: string,
+  path: FixturePath,
+  changes: Changes,
+  at: string,
+  reason: string,
+) {
+  test(name, () => {
+    const found = problemsAfter(path, changes);
+    assert.ok(
+      found.some((one) => one.file === path && one.at === at && one.reason === reason),
+      JSON.stringify(found),
+    );
+  });
+}
 
 /** A test that the changes to one item are refused: at one place, for one reason. */
 export function refused(
