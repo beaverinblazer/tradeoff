@@ -120,6 +120,10 @@
     {
       "decision": 90,
       "why": "That one is about how ids are made. An id that grows with time is fine as an id, and bad as the beginning of an order to split by."
+    },
+    {
+      "decision": 58,
+      "why": "Cells of a map are one thing to split by. That one asks how to find what is near, also when everything lies on one machine."
     }
   ],
   "keepInMind": [

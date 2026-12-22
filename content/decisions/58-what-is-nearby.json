@@ -107,6 +107,10 @@
     {
       "decision": 11,
       "why": "An ordinary index puts rows in one order. A place has two directions at once, and that is why this is a decision of its own."
+    },
+    {
+      "decision": 20,
+      "why": "That one asks which machine a row lies on. Cells can answer that too, but here they are for finding what is near, also on a single machine."
     }
   ],
   "keepInMind": [
