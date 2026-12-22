@@ -21,11 +21,7 @@
   "key": {
     "answer": "names-or-not",
     "why": "Two people, two times of the day: whoever knows the team reads the name from the clock. A name is only one way to find somebody. A small team, an unusual hour or a rare tool will do as well. If one wants to know which tools are used, one doesn’t need the hour, and teams of two are counted together with others. Then it is about tools again.",
-    "runs": [
-      "names-or-not",
-      "names-or-not",
-      "names-or-not"
-    ],
+    "runs": ["names-or-not", "names-or-not", "names-or-not"],
     "sources": [
       {
         "source": "conseil-etat-warehouse",

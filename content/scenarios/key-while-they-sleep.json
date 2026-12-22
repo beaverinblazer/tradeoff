@@ -24,15 +24,8 @@
     "why": "Two sides, and one line between them. The assistant has to use the passes while people sleep, so the key can’t be only on their phones: one in three is off. The other firm has to keep the passes and their backups, and never has to read one. So the program encrypts them before they leave, and keeps the key where that firm can’t get at it. Locked disks would help against a thief in that firm’s building, and not against the firm itself. That nobody searches the passes makes it cheap.",
     "cost": "A key without which 30,000 people have to connect their mailbox again.",
     "whatFlips": "If the phones were always on and did the reading themselves, the passes could stay on them.",
-    "decidedBy": [
-      "another firm looks after",
-      "At night one phone in three is switched off"
-    ],
-    "runs": [
-      "B",
-      "B",
-      "B"
-    ],
+    "decidedBy": ["another firm looks after", "At night one phone in three is switched off"],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

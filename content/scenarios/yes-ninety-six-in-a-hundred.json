@@ -21,11 +21,7 @@
   "key": {
     "answer": "two-in-three",
     "why": "32 in 100 of 200,000 are 64,000. 192,000 pressed the green button. So 128,000 of them said yes to a button, and not to the question: two in three. A thousand people are enough to see a difference as large as that. The site has measured how tired people are after three pages. Whoever builds on these 192,000 will hear from them on the day when they find out.",
-    "runs": [
-      "two-in-three",
-      "two-in-three",
-      "two-in-three"
-    ],
+    "runs": ["two-in-three", "two-in-three", "two-in-three"],
     "sources": [
       {
         "source": "edpb-consent",

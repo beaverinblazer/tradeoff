@@ -23,11 +23,7 @@
         "whatFlips": "If the clerks found nine mistakes in ten, about 8 households a month would be hit, and then the €60,000 would speak for the program."
       }
     ],
-    "runs": [
-      "B",
-      "B",
-      "B"
-    ],
+    "runs": ["B", "B", "B"],
     "contested": {
       "why": "Both sides read the same test. One says: nearly half of the mistakes are found, and with more time it will be more. The other says: more than half get through, although everything was done right, and a signature makes them look correct. The second side pays €60,000 a month and gets rules that people can check for themselves. It depends on what weighs more, money of the city or six weeks without rent, and on whether one believes that the clerks will be as careful in the third year."
     },

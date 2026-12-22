@@ -21,11 +21,7 @@
   "key": {
     "answer": "more-in-the-end",
     "why": "Before, 100 customers made 110 calls of 300 seconds: 33,000 seconds. Now they make 135 of 260, and that is 35,100. Everybody has got quicker, and the work has become more. People do what the clock counts: they end the call. Nobody has lied and nobody was lazy. If one wants to know how good help is, one has to ask if the customer had to call again, and not look at somebody’s seconds.",
-    "runs": [
-      "more-in-the-end",
-      "more-in-the-end",
-      "more-in-the-end"
-    ],
+    "runs": ["more-in-the-end", "more-in-the-end", "more-in-the-end"],
     "sources": [
       {
         "source": "conseil-etat-warehouse",

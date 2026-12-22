@@ -33,11 +33,7 @@
   "key": {
     "answer": "given-for-one-thing",
     "why": "A page that parents look at isn’t a station, and a key isn’t a letterbox. In both cases there was a yes, and it was a yes to something else. The easy mistake is to keep only the yes, and not what it was for. So write both down: who agreed, and to what, in the words that they read.",
-    "runs": [
-      "given-for-one-thing",
-      "given-for-one-thing",
-      "given-for-one-thing"
-    ],
+    "runs": ["given-for-one-thing", "given-for-one-thing", "given-for-one-thing"],
     "sources": [
       {
         "source": "gdpr",

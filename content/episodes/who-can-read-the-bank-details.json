@@ -43,23 +43,12 @@
       "answer": "the-pay-program",
       "reason": "has-to-read",
       "why": "The disks keep out a thief who carries one of them away. The six don’t carry anything away, they open the table, and for them the disk opens everything, with a long key as with a short one. If only the couriers had the key, 145,000 phones would have to be awake on Friday morning, or nobody gets paid. So the program that pays encrypts the numbers before they go to the database, and only it can open them. The six see noise, and sleep better. We pay for it: nobody can search for half an account number any more, and the key needs a safe place, with a copy that isn’t in the same database. And against somebody who takes over the pay program itself, it doesn’t help.",
-      "runs": [
-        "the-pay-program",
-        "the-pay-program",
-        "the-pay-program"
-      ]
+      "runs": ["the-pay-program", "the-pay-program", "the-pay-program"]
     }
   },
   "ladder": {
     "decision": 64,
-    "steps": [
-      1,
-      2,
-      3,
-      4
-    ]
+    "steps": [1, 2, 3, 4]
   },
-  "notes": [
-    "where-the-data-may-live"
-  ]
+  "notes": ["where-the-data-may-live"]
 }

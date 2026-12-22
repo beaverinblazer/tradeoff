@@ -28,11 +28,7 @@
       "Doctors who saw the photo, the file and the program’s answer overlooked 8",
       "two minutes for each photo"
     ],
-    "runs": [
-      "B",
-      "B",
-      "B"
-    ],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "automated-decisions-guidelines",

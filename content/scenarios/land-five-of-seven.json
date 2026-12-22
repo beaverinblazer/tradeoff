@@ -21,11 +21,7 @@
   "key": {
     "answer": "errors-carry-names",
     "why": "40 in 500 are 8 in 100, and 8 in 100 of two million are 160,000 a day. The system was drawn as “only errors”, because nobody puts a customer into an error on purpose. It happens by itself: the program writes down what it was just doing. So follow the data and not the names of the boxes. Here the names can be taken out before the message leaves, and then the drawing is true.",
-    "runs": [
-      "errors-carry-names",
-      "errors-carry-names",
-      "errors-carry-names"
-    ],
+    "runs": ["errors-carry-names", "errors-carry-names", "errors-carry-names"],
     "sources": [
       {
         "source": "edpb-transfers",

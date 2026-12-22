@@ -21,11 +21,7 @@
   "key": {
     "answer": "counts-here",
     "why": "A yes to one’s employer is mostly worth little, and it is good that you thought of that. But it isn’t a law of nature. It is about what a no costs, and here it cost two days on the first floor. Two people really said no, and that is the best sign. If the film decided who may stay at the front desk, it would be different. The EU’s data protection board has nearly the same example.",
-    "runs": [
-      "counts-here",
-      "counts-here",
-      "counts-here"
-    ],
+    "runs": ["counts-here", "counts-here", "counts-here"],
     "sources": [
       {
         "source": "edpb-consent",

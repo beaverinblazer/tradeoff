@@ -33,11 +33,7 @@
   "key": {
     "answer": "only-signs",
     "why": "In the one case it is the 20 seconds and the page that has to be written. In the other there is time enough, but nothing to look at. Both end in the same place: a no isn’t possible, or costs too much, so there is none. Then the program decides, with a person’s name under it. 11 times in 90,000 doesn’t show how good a program is. It shows how hard it is to say no. Whoever wants a person to decide has to give them all three: the facts, the time and a no that costs nothing.",
-    "runs": [
-      "only-signs",
-      "only-signs",
-      "only-signs"
-    ],
+    "runs": ["only-signs", "only-signs", "only-signs"],
     "sources": [
       {
         "source": "automated-decisions-guidelines",

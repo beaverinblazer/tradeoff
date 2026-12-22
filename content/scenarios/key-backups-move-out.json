@@ -9,11 +9,7 @@
   "key": {
     "answer": "less",
     "why": "As long as the team did everything itself, there was nobody who had the database and not the page. Now there is: whoever starts a backup can open the tables, and the locked disks don’t mind. The most private part has moved out just in time, but the private phone numbers are still there. For those, the storage alone now fits less well. Either the program encrypts the numbers, or the other firm keeps the backups and doesn’t have to open them.",
-    "runs": [
-      "less",
-      "less",
-      "less"
-    ],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

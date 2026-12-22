@@ -45,18 +45,9 @@
   "key": {
     "why": "“Anyway” says that it is easy, and nobody had asked that. Two answers settle nearly everything: what people gave it for, and what the new use can do to them. If the two are close and nothing much can happen, tell people and do it.",
     "runs": [
-      [
-        "what-was-said",
-        "what-can-happen"
-      ],
-      [
-        "what-can-happen",
-        "what-was-said"
-      ],
-      [
-        "what-was-said",
-        "what-can-happen"
-      ]
+      ["what-was-said", "what-can-happen"],
+      ["what-can-happen", "what-was-said"],
+      ["what-was-said", "what-can-happen"]
     ],
     "sources": [
       {

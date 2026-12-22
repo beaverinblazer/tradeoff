@@ -29,11 +29,7 @@
       "In 240 of them stand fewer than five houses",
       "35 in 100 answered"
     ],
-    "runs": [
-      "C",
-      "C",
-      "C"
-    ],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "anonymisation-opinion",

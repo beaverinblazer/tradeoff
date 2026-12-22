@@ -9,11 +9,7 @@
   "key": {
     "answer": "same",
     "why": "The six months never had to do with the price of a disk. They come from the quarrels, and those come as early as ever. One guest in five years is a pity and not a purpose. Cheap storage is the usual way in which six months become six years: nobody decides it, and one day somebody else reads it all.",
-    "runs": [
-      "same",
-      "same",
-      "same"
-    ],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "gdpr",

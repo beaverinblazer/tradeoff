@@ -29,11 +29,7 @@
       "Two people who write the assistant’s answers",
       "hardly one of them had got a wrong answer"
     ],
-    "runs": [
-      "A",
-      "A",
-      "A"
-    ],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "gdpr",

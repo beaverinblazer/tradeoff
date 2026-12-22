@@ -26,11 +26,7 @@
   "key": {
     "answer": "database-counts",
     "why": "A database counts 800,000 rows in about a second, if it can read them. Here it sees 800,000 kinds of noise. So all of them have to travel to the program, and that takes a night. For one patient nobody notices. Before one encrypts a field, one should ask what else is done with it, and not only who reads it. If the health office asks each week, the program could keep a total for each day and district beside it, which says nothing about anybody.",
-    "runs": [
-      "database-counts",
-      "database-counts",
-      "database-counts"
-    ],
+    "runs": ["database-counts", "database-counts", "database-counts"],
     "sources": [
       {
         "source": "mongodb-client-side-encryption",

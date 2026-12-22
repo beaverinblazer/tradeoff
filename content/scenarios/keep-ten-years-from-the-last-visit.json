@@ -28,11 +28,7 @@
       "until ten years after that patient’s last visit",
       "She has an appointment in March, as every year, and so have two thirds of the others"
     ],
-    "runs": [
-      "A",
-      "A",
-      "A"
-    ],
+    "runs": ["A", "A", "A"],
     "sources": [
       {
         "source": "gdpr",

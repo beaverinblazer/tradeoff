@@ -45,18 +45,9 @@
   "key": {
     "why": "How the program works seems to be the first question, and it is the third. First comes what a mistake does to somebody, and if it can be undone. Then who would notice it, and could stop it. With these two, you know whether the program may close accounts by itself, may only hold back a purchase, or may only point.",
     "runs": [
-      [
-        "who-can-say-no",
-        "what-it-costs-them"
-      ],
-      [
-        "who-can-say-no",
-        "what-it-costs-them"
-      ],
-      [
-        "who-can-say-no",
-        "what-it-costs-them"
-      ]
+      ["who-can-say-no", "what-it-costs-them"],
+      ["who-can-say-no", "what-it-costs-them"],
+      ["who-can-say-no", "what-it-costs-them"]
     ],
     "sources": [
       {

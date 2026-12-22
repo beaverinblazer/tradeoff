@@ -21,11 +21,7 @@
   "key": {
     "answer": "page-nine-did-it",
     "why": "Hardly anybody looks at 180 homes and then at one more. So the mill wasn’t disliked, it wasn’t seen. A guess that decides how many people see something can’t be tested by how many book it. One could count bookings for each hundred people who saw it. Or give each new home two weeks on page one, by turns, and look then. Perhaps it is a wonderful mill.",
-    "runs": [
-      "page-nine-did-it",
-      "page-nine-did-it",
-      "page-nine-did-it"
-    ],
+    "runs": ["page-nine-did-it", "page-nine-did-it", "page-nine-did-it"],
     "sources": [
       {
         "source": "runaway-feedback-loops",

@@ -9,37 +9,21 @@
       "name": "Only what holds now (current state)",
       "winsWhen": "Nobody will ask how it came to be, or somebody else keeps the past already.",
       "costs": "The past is gone.",
-      "givenAwayBy": [
-        "current state",
-        "overwrite",
-        "overwritten"
-      ]
+      "givenAwayBy": ["current state", "overwrite", "overwritten"]
     },
     {
       "id": "B",
       "name": "What holds now, and a list of its changes (history table)",
       "winsWhen": "People ask who changed what and when, but the program works with what holds now.",
       "costs": "A second table, written in the same step as the first, that grows for ever.",
-      "givenAwayBy": [
-        "history table",
-        "audit log",
-        "audit trail",
-        "temporal table",
-        "change log"
-      ]
+      "givenAwayBy": ["history table", "audit log", "audit trail", "temporal table", "change log"]
     },
     {
       "id": "C",
       "name": "Only the changes, and the rest is worked out from them (event sourcing)",
       "winsWhen": "The past must be worked out again, often under new rules, and the team can carry the extra work.",
       "costs": "Old forms of events to support for ever, slow rebuilding, and it is hard to erase one person.",
-      "givenAwayBy": [
-        "event sourcing",
-        "event-sourced",
-        "event store",
-        "replay",
-        "CQRS"
-      ]
+      "givenAwayBy": ["event sourcing", "event-sourced", "event store", "replay", "CQRS"]
     }
   ],
   "dimensions": [
@@ -151,8 +135,5 @@
       "for": "A ledger whose entries are only ever added, with the balances stored beside them"
     }
   ],
-  "ddia": [
-    3,
-    12
-  ]
+  "ddia": [3, 12]
 }

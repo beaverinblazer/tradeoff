@@ -45,18 +45,9 @@
   "key": {
     "why": "“For legal reasons” ends most conversations, so begin one there. A law names things: these papers, so many years. Whatever it doesn’t name needs a purpose of its own, and the last time somebody used it shows if there is one.",
     "runs": [
-      [
-        "which-law",
-        "last-needed"
-      ],
-      [
-        "which-law",
-        "last-needed"
-      ],
-      [
-        "last-needed",
-        "which-law"
-      ]
+      ["which-law", "last-needed"],
+      ["which-law", "last-needed"],
+      ["last-needed", "which-law"]
     ],
     "sources": [
       {

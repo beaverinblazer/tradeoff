@@ -33,11 +33,7 @@
   "key": {
     "answer": "beside-it",
     "why": "Both have done the hard part right, and then put the key under the doormat. A thief who has the disk has the file, and whoever can open the table reads the last column. A key protects only as long as it is harder to get than what it opens. So it lies somewhere else, with rights of its own, and one tries out twice a year whether it can be found when it is urgent.",
-    "runs": [
-      "beside-it",
-      "beside-it",
-      "beside-it"
-    ],
+    "runs": ["beside-it", "beside-it", "beside-it"],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

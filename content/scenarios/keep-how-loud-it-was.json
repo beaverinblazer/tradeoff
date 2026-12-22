@@ -29,11 +29,7 @@
       "2 guests in 100 booked elsewhere",
       "each brings the site €90"
     ],
-    "runs": [
-      "C",
-      "C",
-      "C"
-    ],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "gdpr",

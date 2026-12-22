@@ -21,11 +21,7 @@
   "key": {
     "answer": "no-dirtier",
     "why": "16 of 80 and 4 of 20: both times it is one kitchen in five. At the harbour more was found because more was looked at. If 85 go there this year, they will find about 17, and on the hill 15 will find 3, and the program will feel sure of itself. So a plan can’t test itself. One has to count what was found for each visit, and send some inspectors where chance says.",
-    "runs": [
-      "no-dirtier",
-      "no-dirtier",
-      "no-dirtier"
-    ],
+    "runs": ["no-dirtier", "no-dirtier", "no-dirtier"],
     "sources": [
       {
         "source": "runaway-feedback-loops",

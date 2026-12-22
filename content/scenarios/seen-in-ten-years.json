@@ -21,11 +21,7 @@
   "key": {
     "answer": "yes-it-can",
     "why": "The box was for lost freight, and it saved lunches too. What it was for stands on a paper, and the data doesn’t know about it. Whether the buyer may use it is another question, and the drivers would like not to have to ask it. If the company had kept two weeks, as lost freight needs, there would be hardly anything to see. The best protection against a later owner is that it’s gone.",
-    "runs": [
-      "yes-it-can",
-      "yes-it-can",
-      "yes-it-can"
-    ],
+    "runs": ["yes-it-can", "yes-it-can", "yes-it-can"],
     "sources": [
       {
         "source": "conseil-etat-warehouse",

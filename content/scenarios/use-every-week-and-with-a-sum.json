@@ -9,11 +9,7 @@
   "key": {
     "answer": "less",
     "why": "Last week there were 14 in a village, and this week there are 15. Whoever lives there and has missed a neighbour since Tuesday now knows more than the office wanted to say. And if only one village is hidden, one takes the others from the sum and has its number. Totals are still the right kind of answer. But now it takes more: larger areas, rounded numbers, or a second village that is hidden too.",
-    "runs": [
-      "less",
-      "less",
-      "less"
-    ],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "nist-de-identifying",

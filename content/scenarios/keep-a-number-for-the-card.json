@@ -28,11 +28,7 @@
       "also 62 if it knows five years",
       "four purchases with shop and day were enough to find a certain person again"
     ],
-    "runs": [
-      "B",
-      "B",
-      "B"
-    ],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "gdpr",

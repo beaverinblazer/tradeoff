@@ -26,11 +26,7 @@
   "key": {
     "answer": "write-to-them",
     "why": "The city knows that it was 4,100, and not who. So it can only call into the square and hope. That is the price, and it had been small for years. The other side is still true: a list of everybody who can’t pay for heating is something that nobody should be able to steal. There is something in between: whoever wants to can leave an address and hear if something changes.",
-    "runs": [
-      "write-to-them",
-      "write-to-them",
-      "write-to-them"
-    ],
+    "runs": ["write-to-them", "write-to-them", "write-to-them"],
     "sources": [
       {
         "source": "gdpr",

@@ -21,11 +21,7 @@
   "key": {
     "answer": "never-seen",
     "why": "Whoever was refused has never had the chance to pay back. So the 40,000 say a lot about shops with a door, and nothing about those with wheels. All it knows about vans is still five loans, and two of them. That a rule was never proved wrong is worth little if it made sure of that itself. One could lend a small sum to a few vans, on purpose, and look.",
-    "runs": [
-      "never-seen",
-      "never-seen",
-      "never-seen"
-    ],
+    "runs": ["never-seen", "never-seen", "never-seen"],
     "sources": [
       {
         "source": "runaway-feedback-loops",

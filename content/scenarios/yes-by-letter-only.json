@@ -21,11 +21,7 @@
   "key": {
     "answer": "as-easy-back",
     "why": "A box to get in and a letter to get out: that is a door that opens to one side. In the EU the law puts it plainly: as easy to take back as to give. The three weeks aren’t good either, but they aren’t the reason why hardly anybody writes. It is worth the hour that it takes to build. People tick a box more gladly if they know that they can take the tick away.",
-    "runs": [
-      "as-easy-back",
-      "as-easy-back",
-      "as-easy-back"
-    ],
+    "runs": ["as-easy-back", "as-easy-back", "as-easy-back"],
     "sources": [
       {
         "source": "gdpr",

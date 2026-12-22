@@ -9,26 +9,14 @@
       "name": "Use it, and tell the people: the new use fits the old one",
       "winsWhen": "It is close to what the data was given for, people would expect it, and little can happen to them.",
       "costs": "Saying so openly, writing down why it fits, and stopping if somebody has a good reason against it.",
-      "givenAwayBy": [
-        "compatible purpose",
-        "fits the old use",
-        "compatible use",
-        "privacy notice"
-      ]
+      "givenAwayBy": ["compatible purpose", "fits the old use", "compatible use", "privacy notice"]
     },
     {
       "id": "B",
       "name": "Ask the people first, and take no for an answer",
       "winsWhen": "It is about single persons or goes further than they expect, and they can really say no.",
       "costs": "Many say no or nothing, and those who say yes are not like the rest.",
-      "givenAwayBy": [
-        "consent",
-        "opt in",
-        "opt-in",
-        "ask first",
-        "permission",
-        "ask the people"
-      ]
+      "givenAwayBy": ["consent", "opt in", "opt-in", "ask first", "permission", "ask the people"]
     },
     {
       "id": "C",
@@ -50,12 +38,7 @@
       "name": "Don’t use the data for this",
       "winsWhen": "People wouldn’t expect it and would be harmed or upset, and a yes wouldn’t count or can’t be had.",
       "costs": "We don’t learn it, and have to find another way.",
-      "givenAwayBy": [
-        "not use the data",
-        "leave it alone",
-        "refrain",
-        "keep our hands off"
-      ]
+      "givenAwayBy": ["not use the data", "leave it alone", "refrain", "keep our hands off"]
     }
   ],
   "dimensions": [
@@ -177,8 +160,5 @@
       "for": "In December 2026, the reform that would change the GDPR too was still waiting for a decision of Parliament’s committees"
     }
   ],
-  "ddia": [
-    1,
-    14
-  ]
+  "ddia": [1, 14]
 }

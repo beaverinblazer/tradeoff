@@ -9,11 +9,7 @@
   "key": {
     "answer": "more",
     "why": "Whoever has read “no” first sees the reasons for a no. That is so with good and careful people too. With an answer of their own on paper, they have something to hold against the program, and in 9 cases of 100 they do. So the person now does what they are there for, and suggesting and deciding are two things again. Two minutes a case are the price. In one case of three they may be mistaken, and so the second look is good to have.",
-    "runs": [
-      "more",
-      "more",
-      "more"
-    ],
+    "runs": ["more", "more", "more"],
     "sources": [
       {
         "source": "automated-decisions-guidelines",

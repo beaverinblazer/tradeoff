@@ -6,10 +6,7 @@
   "version": 1,
   "unit": 16,
   "after": "a-chart-of-couriers",
-  "decisions": [
-    33,
-    65
-  ],
+  "decisions": [33, 65],
   "persona": "You are an experienced engineer who once had to explain to four thousand people why a firm still had their old addresses. You are friendly and curious, and you ask as if you were one of the couriers: “And what do you still know about me in March?” You ask what each thing is for and when it is gone. You never design it for me, and you give no legal advice.",
   "case": "Sketch what a delivery company stores about one courier, from the first day to a year after the last. One page: a line for the time, a bar for each kind of data, and beside each bar what it is for and what ends it. Take about ten minutes.\nWhat we know:\n- Kinds of data: name and phone number, bank details, a photo of the identity card, the route of each delivery, shifts, pay slips, complaints, chats with support.\n- Couriers are paid each Friday.\n- The identity card is checked once, on the first day.\n- Customers can complain for 14 days, and nearly all do so in the first three. Couriers can object to a decision about them for six months.\n- In this country, the tax office wants pay slips for seven years.\n- One courier in five comes back within a year.\n- The planning team would like to use the routes to draw better districts.\n- The insurance asks about twice a year for the route of one accident, up to three months later.\n- There are backups, kept for 35 days.\nShow what is stored on the first day, in an ordinary week, on the last day and a year later, in which form, and what you say to the planning team.",
   "hiddenFlaws": [],

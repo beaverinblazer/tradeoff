@@ -28,11 +28,7 @@
       "30 million numbers of other people lie in the app",
       "Most of them have never heard of it"
     ],
-    "runs": [
-      "D",
-      "D",
-      "D"
-    ],
+    "runs": ["D", "D", "D"],
     "sources": [
       {
         "source": "gdpr",

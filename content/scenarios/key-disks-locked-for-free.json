@@ -9,11 +9,7 @@
   "key": {
     "answer": "same",
     "why": "The new lock keeps out somebody who carries a disk out of the building. The app’s own lock keeps out the people of the provider, who come in through the door and have a table opened for them. For them nothing has changed, with or without a certificate. So it is as needed as before. The two don’t compete: one stands below the other, and to have both costs hardly anything.",
-    "runs": [
-      "same",
-      "same",
-      "same"
-    ],
+    "runs": ["same", "same", "same"],
     "sources": [
       {
         "source": "owasp-cryptographic-storage",

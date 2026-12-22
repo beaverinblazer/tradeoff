@@ -37,13 +37,7 @@
       "name": "No score: decide by open rules, or not at all",
       "winsWhen": "Nobody can explain the score or show that it is fair, and to let it predict something else doesn’t cure that.",
       "costs": "More work by hand, and rules that people can read and get round.",
-      "givenAwayBy": [
-        "open rules",
-        "open rule",
-        "no score",
-        "without a score",
-        "published rules"
-      ]
+      "givenAwayBy": ["open rules", "open rule", "no score", "without a score", "published rules"]
     }
   ],
   "dimensions": [
@@ -183,7 +177,5 @@
       "for": "In December 2026, Parliament was still waiting for its committees’ decision"
     }
   ],
-  "ddia": [
-    14
-  ]
+  "ddia": [14]
 }

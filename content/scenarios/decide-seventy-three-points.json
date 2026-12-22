@@ -24,15 +24,8 @@
     "why": "The number keeps 20 people a year away who wouldn’t pay: €48,000. The 25 with a lawyer cost €75,000. But also without the sum: the employee sees a 73 and nothing that could speak against it. So the number decides, and the employee is its pen. The EU’s court said in 2023 of such scores that they are the decision, if those who get them let them play the determining role. With the list on the page, everybody can work out for themselves if it will be a no.",
     "cost": "20 more people a year who don’t pay, €48,000, and three pay slips to read for each applicant.",
     "whatFlips": "If the firm said what counts, and the employee saw the papers and could decide otherwise, the number could be one paper among others.",
-    "decidedBy": [
-      "The employee sees the number and nothing else",
-      "the firm doesn’t tell"
-    ],
-    "runs": [
-      "C",
-      "C",
-      "C"
-    ],
+    "decidedBy": ["The employee sees the number and nothing else", "the firm doesn’t tell"],
+    "runs": ["C", "C", "C"],
     "sources": [
       {
         "source": "gdpr",

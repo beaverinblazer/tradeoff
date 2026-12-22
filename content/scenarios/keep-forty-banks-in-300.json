@@ -9,11 +9,7 @@
   "key": {
     "answer": "less",
     "why": "For 260 firms nothing changes, and they still like it. For the 40 banks, the clock alone no longer does it. Somebody has to tell advice from a question about opening hours, and whatever is overlooked is erased on day 30, against the law. So the banks will want to keep more than they must, or have people look too. To keep all talks of all 300 for five years would be easy, and wrong. A set time still fits most of the case, only no longer all of it.",
-    "runs": [
-      "less",
-      "less",
-      "less"
-    ],
+    "runs": ["less", "less", "less"],
     "sources": [
       {
         "source": "gdpr",
