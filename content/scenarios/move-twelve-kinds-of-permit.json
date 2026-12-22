@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 39,
   "domain": "public",
-  "text": "An agency gives out twelve kinds of permit, about 2,000 a day, with a system that is nineteen years old. All applications pass one entrance, and it can send each kind wherever it is told to. In the new system the fishing permits are ready now, and building permits, the last, will be in two years. To run both costs €30,000 a month more than one. “So let’s wait and do it on one weekend,” says the treasurer. “That saves €720,000.” If the system stands still, clerks write permits by hand and manage 300 a day.",
+  "text": "An agency gives out twelve kinds of permit, about 2,000 a working day, with a system that is nineteen years old. A clerk needs ten minutes for each. All applications pass one entrance, and it can send each kind wherever it is told to. In the new system the fishing permits are ready now, and building permits, the last, will be in two years. To run both costs €30,000 a month more than one. “So let’s wait and do it on one weekend,” says the treasurer. “That saves €720,000.” If the system stands still, clerks write permits by hand and manage 300 a day. Whoever waits longer than a week gets the fee of €60 back. When a neighbouring country moved its permits on one weekend, it took five weeks until everything ran.",
   "reasons": [
     {
       "id": "one-kind-only",
@@ -20,11 +20,15 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The treasurer’s sum is right, and one line is missing in it. If all twelve kinds move on one weekend and it fails, 2,000 applications come in each day and 300 are done, so 1,700 a day are left lying: 34,000 after a month of work days. If the fishing permits fail alone, the clerks can do those by hand, and everybody learns something for the next kind. To work out each permit twice needs a new system that knows all twelve, and it doesn’t yet.",
+    "why": "The treasurer’s sum is right, and one line is missing in it. If all twelve kinds move on one weekend and it goes as it did next door, 1,700 applications a day are left lying for five weeks. Those of the first four weeks wait longer than a week: 34,000 fees of €60, or about €2 million. Even at one chance in two that is more than €720,000. If the fishing permits fail alone, the clerks can do those by hand, and everybody learns something for the next kind. To work out each permit twice would take the clerks 330 hours more every day.",
     "cost": "€720,000, and two years in which data has to be kept in step.",
-    "whatFlips": "If the old system had to be switched off within weeks, or both together cost millions, one well-practised weekend would be the better way.",
+    "whatFlips": "If both together cost €100,000 a month more, two years of that would be dearer than even a weekend that fails.",
     "reason": "one-kind-only",
-    "decidedBy": ["it can send each kind wherever it is told to", "manage 300 a day"],
+    "decidedBy": [
+      "manage 300 a day",
+      "gets the fee of €60 back",
+      "it took five weeks until everything ran"
+    ],
     "runs": ["B", "B", "B"],
     "sources": [
       {

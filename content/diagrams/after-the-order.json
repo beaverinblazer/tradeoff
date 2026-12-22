@@ -272,7 +272,7 @@
       "label": "Pay slips",
       "kind": "store",
       "column": 0,
-      "row": 2,
+      "row": 3,
       "from": 6
     },
     {
@@ -280,7 +280,7 @@
       "label": "New: couriers’ pay",
       "kind": "service",
       "column": 0,
-      "row": 3,
+      "row": 2,
       "from": 7
     },
     {
@@ -539,6 +539,13 @@
       "kind": "waits",
       "from": 6,
       "until": 6
+    },
+    {
+      "id": "old-pay",
+      "start": "old",
+      "end": "new-pay",
+      "kind": "waits",
+      "from": 7
     },
     {
       "id": "pay-slips",

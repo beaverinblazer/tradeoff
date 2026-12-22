@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 13,
   "domain": "logistics",
-  "text": "In a large warehouse every pallet that moves is reported, 700 times a second. Three programs work with these reports: the stock, the screens at the gates and the bills. In May the program for the bills counted wrongly for nine days. The reports of those days had long been used up, and four clerks worked out the bills by hand. In July a fourth program came along, for the insurer. It needed the movements of the last ninety days and had to begin with none.",
+  "text": "In a large warehouse every pallet that moves is reported, 700 times a second. Three programs work with these reports: the stock, the screens at the gates and the bills. A report is gone once all three have it. In May the program for the bills counted wrongly for nine days, and clerks worked them out by hand. Their overtime cost €9,000. In July a fourth program came along, for an insurer, who pays €5,000 a month from the day on which it can look back over ninety days. It had to begin with none. To keep ninety days of reports would cost €1,500 a month.",
   "reasons": [
     {
       "id": "wanted-again",
-      "text": "Reports are needed again long after they were first used"
+      "text": "What has been read once is wanted again later"
     },
     {
       "id": "four-receivers",
@@ -20,11 +20,15 @@
   ],
   "key": {
     "answer": "C",
-    "why": "Twice now somebody wanted old reports, and both times they were gone, because each was thrown away once it had been used. If they are kept for ninety days, the bills go back nine days and count again, and the insurer’s program starts at the beginning. Four receivers alone would be no reason: a queue can hand a copy to each of them. And that reports got lost, nobody has said.",
-    "cost": "Five billion reports to keep, and a system that is harder to run than a simple queue.",
-    "whatFlips": "If the bills could be corrected from the stock’s own records, and new programs were content to begin today, a queue would do.",
+    "why": "To keep the reports costs €18,000 a year. The nine wrong days alone don’t pay for that: they cost €9,000. But the insurer’s program could have earned from its first day, and three months without it are another €15,000. A year like this one pays for it. With ninety days of reports, the bills go back and count again, and a new program starts at the beginning. Four receivers alone would be no reason: a queue can hand a copy to each of them. And that reports got lost, nobody has said.",
+    "cost": "€1,500 a month for five billion reports, and a system that is harder to run than a simple queue.",
+    "whatFlips": "If new programs were content to begin today, €9,000 once would not pay for it, and a queue would do.",
     "reason": "wanted-again",
-    "decidedBy": ["had long been used up", "It needed the movements of the last ninety days"],
+    "decidedBy": [
+      "look back over ninety days",
+      "Their overtime cost €9,000",
+      "would cost €1,500 a month"
+    ],
     "runs": ["C", "C", "C"],
     "sources": [
       {

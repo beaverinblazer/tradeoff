@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 14,
   "domain": "community",
-  "text": "Five people build an app for clubs. In March it had a part for meetings. In April this became two, trips and training, because clubs treat them quite differently. In May the trips went together with the payments. For some weeks a tool refused every change in which one part reached into another. It refused 22 of thirty, because the borders had moved again, and now it is switched off. A new colleague wants to cut the app into services. “Now, while it is small,” says the colleague. “In two years it will be ten times the work.”",
+  "text": "Five people build an app for clubs. In March it had a part for meetings. In April this became two, trips and training, because clubs treat them quite differently. In May the trips went together with the payments. For six weeks a tool refused every change in which one part reached into another: 22 of thirty, because the borders had moved again. Now it is switched off. A new colleague wants to cut the app into services. “It would take three weeks now,” says the colleague, “and half a year in two years’ time.” In a trial, a change on both sides of a cut took half a day longer.",
   "reasons": [
     {
       "id": "still-moving",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "A",
-    "why": "The colleague is right that a cut gets dearer with time. But a cut in the wrong place is dearer still, and here every cut would have been wrong a month later. 22 of 30 changes went across the parts. Inside one program such a change is one piece of work; between services it would be several, in the right order. The tool had the same trouble on a smaller scale: it guarded borders that were gone a month later. Take it out again when the parts have kept their shape for a while.",
+    "why": "The colleague is right that a cut gets dearer with time: waiting costs 23 weeks of work. But 22 changes in six weeks, each half a day longer, are 11 days, and over two years that is about 38 weeks. And that is without moving the cuts themselves, each time a border turns out to be wrong. The tool had the same trouble on a smaller scale: it guarded borders that were gone a month later. Switch it on again when the parts have kept their shape for a while.",
     "cost": "The parts grow into each other, and somebody has to tidy up now and then.",
     "whatFlips": "If the parts stayed as they are for half a year and a second team came, borders inside the program would be worth their trouble.",
     "reason": "still-moving",
-    "decidedBy": ["In April this became two", "It refused 22 of thirty"],
+    "decidedBy": ["In April this became two", "22 of thirty", "took half a day longer"],
     "runs": ["A", "A", "A"],
     "sources": [
       {

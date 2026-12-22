@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 15,
   "domain": "payments",
-  "text": "In a payment company the form of some message changes forty times a month. 34 of these changes go through the common build, which refuses whatever old readers couldn’t read. Six come from a firm that was bought in spring and will build in its own way for another twenty months. Two of these six break something every month, and then four people are busy for two days. To move its builds now would take five people three months. A common place where every new form must be allowed first takes one person four days a month.",
+  "text": "In a payment company the form of some message changes forty times a month. 34 of these changes go through the common build, which refuses whatever old readers couldn’t read. Six come from a firm that was bought in spring and will build in its own way for another twenty months. Two of these six break something every month, and each time four people are busy for two days. To move its builds now would take five people three months. A common place where every new form must be allowed first takes one person four days a month.",
   "reasons": [
     {
       "id": "all-forty",

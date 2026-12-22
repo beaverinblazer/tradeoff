@@ -3,15 +3,15 @@
   "card": "fork",
   "decision": 39,
   "domain": "clinics",
-  "text": "Each night a program goes through 60,000 patients of a group of clinics and decides who gets a letter: a vaccination, a check-up, nothing. It is eleven years old, and no one knows all its rules. Every month doctors look at fifty of its decisions, and they haven’t found a mistake in years. A new program is going to take over. Whoever wrongly gets no letter doesn’t know that one was due. Any town’s patients can be sent to either program. What a program decides goes into a list first, and in the morning somebody sends the list to the post.",
+  "text": "Each night a program goes through the 60,000 patients of a group of clinics and decides who gets a letter: a vaccination, a check-up, nothing. Every month doctors look at fifty of its hardest decisions, and they haven’t found a mistake in years. A new program is going to take over. What is hard to get right, such as a child with two vaccination plans, is about one patient in 20,000. Any town’s patients can be sent to either program, and the smallest town has 1,200. What a program decides goes into a list first, and in the morning a clerk sends the list to the post.",
   "reasons": [
     {
-      "id": "old-list-is-right",
-      "text": "The old list shows where the new one is wrong, before a letter goes out"
+      "id": "rare-ones",
+      "text": "What is rare turns up only when all patients are looked at"
     },
     {
       "id": "one-small-town",
-      "text": "If one small town goes first, a mistake hits only a few people"
+      "text": "If one small town goes first, a mistake hits only a few patients"
     },
     {
       "id": "rules-first",
@@ -20,11 +20,11 @@
   ],
   "key": {
     "answer": "C",
-    "why": "To begin with a small town sounds careful. But then somebody would have to notice the mistakes, and a patient who gets no letter doesn’t. The old program knows who should get one. So let both make their list each night, post the old one, and lay the two next to each other. Each name that is only on one of them is a rule that nobody remembered. That does no harm, because a list is not yet a letter.",
+    "why": "To begin with a small town sounds careful. But among 1,200 patients there is most likely not one of the hard ones: it would go well and prove nothing. In all the towns together there are about three. The old program gets them right, as the doctors have seen. So let both make their list each night, post the old one, and lay the two next to each other. A name that is on only one of them is a rule that was forgotten, or a mistake of the new program. That does no harm, because a list is not yet a letter.",
     "cost": "Both run each night, and for some weeks somebody has to explain every name that differs.",
     "whatFlips": "If the program sent its letters by itself while deciding, everybody would get two, and the second run would have to be kept from the post first.",
-    "reason": "old-list-is-right",
-    "decidedBy": ["they haven’t found a mistake in years", "doesn’t know that one was due"],
+    "reason": "rare-ones",
+    "decidedBy": ["about one patient in 20,000", "the smallest town has 1,200"],
     "runs": ["C", "C", "C"],
     "sources": [
       {

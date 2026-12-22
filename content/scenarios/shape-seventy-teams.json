@@ -8,7 +8,7 @@
   "newFact": "Since autumn all seventy teams have used the same build, and it can run any check before a release.",
   "key": {
     "answer": "less",
-    "why": "The registry was there because no build saw the changes of all the teams. Now one does. It can refuse the same things, earlier, and nobody has to get up at night for it. The registry still does some good: it keeps all the old forms in one place, and whoever writes from outside one day would have to pass it. But the best reason for it has gone.",
+    "why": "The registry was there because no build saw the changes of all the teams. Now one does. It can refuse the same things, earlier, and nobody has to get up at night for it. So the best reason for the registry has gone. But not every reason: it keeps all the old forms in one place, and whoever writes from outside one day will have to pass it.",
     "runs": ["less", "less", "less"],
     "sources": [
       {

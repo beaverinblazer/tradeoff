@@ -1,0 +1,30 @@
+{
+  "id": "move-eight-weeks-left",
+  "card": "messy",
+  "decision": 39,
+  "domain": "clinics",
+  "text": "Forty clinics keep their patients’ records with one program. Each clinic opens only its own. The contract for the program ends in eight weeks. After that it costs €45,000 for each further week, however many clinics still use it. To move a clinic takes a night, and then two trainers have to be there from Monday to Friday. There are eight trainers. Two clinics once moved without any. Each stood still for a week, at €4,000 a day. The laboratory sends every result to one address; since spring it can also send each clinic’s results to an address of their own. “Eight weeks!” says the owner. “Then it can only be all forty on one weekend.”",
+  "constraints": [
+    "€45,000 for each further week",
+    "two trainers have to be there from Monday to Friday",
+    "at €4,000 a day",
+    "it can also send each clinic’s results to an address of their own"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Eight trainers can be in four clinics a week, so forty clinics take ten weeks, two more than the contract. That costs €90,000. On one weekend, four clinics would have their trainers and 36 would not: 36 weeks of standing still, at €20,000 each, are €720,000. Even to move 32 clinics in time and the last eight at once would cost €160,000. Old and new can live next to each other, since each clinic opens only its own records and gets its own results. To let both do the same work would save nothing: every clinic would need its trainers all the same, and would write down everything twice.",
+    "cost": "€90,000, and ten weeks in which some clinics work with the old program and some with the new one.",
+    "whatFlips": "If all forty worked with one common list of patients that couldn’t be kept in step, they would have to move together, whatever it cost.",
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-strangler-fig",
+        "for": "Moving piece by piece through a common entrance, and when that doesn’t fit"
+      },
+      {
+        "source": "tsb-2018",
+        "for": "What it costs when a new system fails on its first day"
+      }
+    ]
+  }
+}

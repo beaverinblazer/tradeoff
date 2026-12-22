@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 39,
   "domain": "stays",
-  "text": "Sixty hotels belong to one company, and each of their desks sells rooms in all of them. One program gives out the rooms. It is to be replaced. Nobody can change the old one any more, so it will never hear of a room that the new one has sold. In January most hotels are nearly empty, and at night there are about ten bookings an hour. The team has practised twice: moving the data took three hours, and going back took forty minutes. “Let’s begin with one hotel by the sea,” says one of them. “Then 59 are safe.”",
+  "text": "Sixty hotels belong to one company, and each of their desks sells rooms in all of them. One program gives out the rooms. It is to be replaced. Nobody can change the old one any more: it tells no other program what it has sold, and it will never hear of a room that the new one has sold. In January most hotels are nearly empty, and at night there are about ten bookings an hour. The team has practised twice: moving the data took three hours, and going back took forty minutes. For a week, the clerks of one hotel typed each booking into both. One in twelve differed, and each time it was a typing mistake. “Let’s begin with one hotel by the sea,” says one of them. “Then 59 are safe.”",
   "reasons": [
     {
       "id": "sold-by-both",
@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "A",
-    "why": "One hotel first sounds safe. But all sixty desks sell its rooms, and they would have to ask two programs, one of which knows nothing of the other. In the end two families stand in front of one door. So all sixty have to move in the same night. What makes this bearable are three facts: a quiet night in January, some thirty bookings in three hours that can be written on paper, and a way back that has been walked twice.",
+    "why": "One hotel first sounds safe. But all sixty desks sell its rooms, and they would have to ask two programs, one of which knows nothing of the other. In the end two families stand in front of one door. To let both do the same work and compare has been tried: people had to type everything twice, and what showed were their own mistakes, not those of the program. So all sixty move in the same night. What makes this bearable are a quiet night in January, some thirty bookings in three hours that can be written on paper, and a way back that has been walked twice.",
     "cost": "If something goes wrong, it goes wrong in sixty hotels at once, and the way back takes forty minutes.",
     "whatFlips": "If each desk sold only its own rooms, one hotel after another would be the calm way.",
     "reason": "sold-by-both",

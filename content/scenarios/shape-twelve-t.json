@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 15,
   "domain": "logistics",
-  "text": "The programs of 180 shipping companies write into the message system of a freight harbour: truck, gate, weight. How a message must look is described on a page with examples. The harbour’s own programs write there as well, and each of their builds is checked against the page. In March a shipping company began to send “12 t” as the weight, where 12000 had always stood. Nine programs of the harbour stopped, for four hours. The shipping company had tested its change, and on its own side everything was fine.",
+  "text": "The programs of 180 shipping companies write into the message system of a freight harbour: truck, gate, weight. How a message must look is described on a page with examples. The harbour has offered its check to all of them, and 150 run it in their builds. The other thirty change something about twice a year, and one change in ten doesn’t fit. In March one of them sent “12 t” as the weight, where 12000 had always stood. Nine programs of the harbour stopped, for four hours. A checkpoint could stand at the entrance. Its maker admits that it is down for two hours a year, and then nobody can send anything.",
   "reasons": [
     {
-      "id": "where-all-meet",
-      "text": "Nobody sees all the changes, except where the messages come in"
+      "id": "some-never-check",
+      "text": "Some never check, and only a place that all must pass can stop them"
     },
     {
       "id": "clearer-page",
@@ -15,19 +15,16 @@
     },
     {
       "id": "works-in-the-build",
-      "text": "The check in the build has kept the harbour’s own messages in order"
+      "text": "The check in the build works for nearly all, and the rest will follow"
     }
   ],
   "key": {
     "answer": "C",
-    "why": "The harbour’s check works, but it only sees the harbour’s programs. The other 180 build theirs where the harbour can’t look. A clearer page helps those who read it, and this one had tested and was content. The only place that all messages pass is the way in. A form that doesn’t fit is refused there, and the company that sent it learns of it at once, instead of nine programs that can do nothing about it.",
-    "cost": "A system that must always be there, for without it nobody can write in a new form.",
-    "whatFlips": "If the shipping companies only read and the harbour alone wrote, its check in the build would do.",
-    "reason": "where-all-meet",
-    "decidedBy": [
-      "The programs of 180 shipping companies write into the message system",
-      "on its own side everything was fine"
-    ],
+    "why": "The check in the build is good, and 150 companies use it. But the other thirty make about sixty changes a year, and six of those don’t fit. If each stops the harbour for as long as the one in March, that is 24 hours a year. The checkpoint is down for two. It refuses whatever doesn’t fit, and the company that sent it learns of it at once, instead of nine programs that can do nothing about it. A clearer page helps those who read it. The thirty have had a page and an offer.",
+    "cost": "A system that must always be there. When it is down, all 180 companies wait.",
+    "whatFlips": "If the thirty ran the harbour’s check in their builds too, that would be enough.",
+    "reason": "some-never-check",
+    "decidedBy": ["one change in ten doesn’t fit", "down for two hours a year"],
     "runs": ["C", "C", "C"],
     "sources": [
       {
