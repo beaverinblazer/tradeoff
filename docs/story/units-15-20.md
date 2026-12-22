@@ -381,6 +381,7 @@ On Friday every test of the order service passed. On Monday nobody could pay: th
 
 - **Ladder:** 98, steps 1–4
 - **Exercise (flaw):** Tap the part that told us on Friday that all was well. *Answer:* our program that answers in the provider's place.
+- **The end:** its answer closes the story as it began: somebody new puts a drawing with three boxes on the table, “Can we go live with this?”, and now everybody looks at you.
 - **Diagram:** the tests, the order service, the program that stands in and the real provider.
 - **Notes:** none
 

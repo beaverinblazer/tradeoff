@@ -2194,6 +2194,7 @@ Their ladders are in a [file of their own](ladders/controls.md).
 - **Sources:**
   - [Advantages and Disadvantages of a Monolithic Codebase](https://research.google/pubs/advantages-and-disadvantages-of-a-monolithic-codebase/) (paper): engineers value one repository for seeing and reusing code and for dependencies kept in one place; many repositories give freedom of tools, control of access and stability (read as its summary).
   - [Software Engineering at Google, ch. 16](https://abseil.io/resources/swe-book/html/ch16.html) (docs): one repository makes it easy to keep one version of everything, but is not the right answer for everyone; separate ones can work when the work is disconnected enough.
+  - [Software Engineering at Google, ch. 23](https://abseil.io/resources/swe-book/html/ch23.html) (docs): in one large place, a tool works out from what depends on a change which tests have to run.
 
 ### 96. What happens when a user deletes something?
 

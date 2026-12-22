@@ -19,7 +19,7 @@ Taught only in the closing unit, after the final test. Nothing that is taught be
 
 | Step | What changes | Best choice | What you pay | Rests on |
 | --- | --- | --- | --- | --- |
-| 1 | They are in one place, and every change waits for the tests of all six; a tool that tests only what a change touches takes a week | **A** one for everything | Tools that must stay fast as it grows | Monolithic Codebase; Software Engineering at Google, ch. 16 |
+| 1 | They are in one place, and every change waits for the tests of all six; a tool that tests only what a change touches takes a week | **A** one for everything | Tools that must stay fast as it grows | Monolithic Codebase; Software Engineering at Google, ch. 16 and 23 |
 | 2 | An outside firm takes over one service, and may see only that part | **B** one for each service | Shared code must be published and updated in each | Monolithic Codebase |
 | 3 | The firm has left, and each new pricing rule again means changes in four services | ↩ **A** one for everything | Tools that must stay fast as it grows | Monolithic Codebase; Software Engineering at Google, ch. 16 |
 

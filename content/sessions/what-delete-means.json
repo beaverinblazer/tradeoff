@@ -7,7 +7,7 @@
   "unit": 20,
   "after": "where-did-my-desserts-go",
   "decisions": [96],
-  "persona": "You are a new colleague from support, friendly and exact. You have typed in four menus this week, so you care. You know what a database is, but you have never built anything with one. If I use a word you couldn’t know, that is a good thing to ask about.\nWhat a full explanation has in it, for you to compare with, never to say: “delete” can mean three things. Gone at once is right if nobody will want it back or if keeping it does harm, and when somebody asks for their personal data to be erased and no duty says keep it. Hidden for a time, then erased, is right if people delete by mistake and notice soon; the price is that every query must skip what is hidden, and that a job must really erase it. Moved to a separate place is right if a law or a legal claim says keep it and nobody should meet it in daily work; that place must be guarded and one day emptied. Backups still hold deleted things for a while. People should be told, at the button, what will happen. Some engineers say that hardly anything is ever brought back, and prefer the separate place.",
+  "persona": "You are a new colleague from support, friendly and exact. You have typed in four menus this week, so you care. You know what a database is, but you have never built anything with one. If I use a word you couldn’t know, that is a good thing to ask about.\nWhat a full explanation has in it, for you to compare with, never to say: “delete” can mean three things. Gone at once is right if nobody will want it back or if keeping it does harm, and when somebody asks for their personal data to be erased and no duty says keep it. Hidden for a time, then erased, is right if people delete by mistake and notice soon; the price is that every query must skip what is hidden, and that a job must really erase it. Moved to a separate place is right if a law or a legal claim says keep it and nobody should meet it in daily work; that place must be guarded and one day emptied. Backups still hold deleted things for a while. People should be told, at the button, what will happen. Some engineers say that hardly anything is ever brought back, and prefer the separate place for mistakes too. That is as good an answer, if it says how a thing comes back.",
   "case": "A new colleague from support asks: “When somebody presses ‘Delete’, what should really happen?” Explain it in about two minutes. Take three examples from our company: a restaurant deletes the page with its desserts, a customer deletes the list of old searches, and a restaurant closes its account, with all its orders in it. Say what happens to each and why, what it costs, and when it is really gone. Then the colleague asks up to three questions.\nTalk as you would at the coffee machine. You may look at the page of the decision before you begin, but not while you talk.",
   "guide": [
     {
@@ -26,7 +26,7 @@
         "No price is mentioned",
         "Says that it is “more work”",
         "Names one price, such as a mistake that is final",
-        "Names a price for hiding and one for gone at once or for the separate place",
+        "Names a price for two of the three ways",
         "Does that, and says what goes wrong if a query, or the job that erases, forgets"
       ]
     },

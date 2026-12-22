@@ -3,11 +3,11 @@
   "card": "fork",
   "decision": 23,
   "domain": "platform",
-  "text": "On a platform, programmers rent machines by the hour. A game’s program watches how many players there are, and orders: “two more”. Nothing and nobody else orders machines for this game. If no answer comes within ten seconds, the program orders again. About forty times a month there are two machines too many, and somebody finds them a day later. The platform belongs to another company. It takes two kinds of order, “two more” and “seven in all”, and no others.",
+  "text": "On a platform, programmers rent machines by the hour. A game’s program watches how many players there are and orders what is missing: “two more”. Nothing and nobody else orders machines for this game. If no answer comes within ten seconds, it sends the order again. About forty times a month there are two machines too many, and somebody finds them a day later. Half of these times, the program had just been restarted. It writes nothing down, and begins each time by counting the players. If machines are missing for a minute, players are thrown out of the game. The platform belongs to the same company.",
   "reasons": [
     {
       "id": "how-many-in-all",
-      "text": "The program knows how many there should be, and may say so as often as it likes"
+      "text": "Nobody else orders, and the program can count at any time how many there should be"
     },
     {
       "id": "name-each-order",
@@ -20,11 +20,14 @@
   ],
   "key": {
     "answer": "A",
-    "why": "“Two more” is dangerous to say twice. “Seven in all” isn’t: whoever hears it the second time already has seven and does nothing. Nobody else orders for this game, so no other wish can be overrun. To give each order a name of its own would work too, but this platform has no place for one. And an order that is sent only once is lost now and then, just when many players come.",
+    "why": "“Two more” is dangerous to say twice. If the order says how many there should be in all, a second one finds them there and changes nothing. Nobody else orders for this game, so no other wish can be overrun. To give each order a name of its own helps as long as the program runs. After a restart it no longer knows the name and orders under a new one, and that is half of the cases. And an order that is sent only once is lost now and then, just when many players come.",
     "cost": "The program must always know the whole number, and it must be the only one that says it.",
     "whatFlips": "If a second program ordered machines for the same game, each would undo what the other had just ordered.",
     "reason": "how-many-in-all",
-    "decidedBy": ["Nothing and nobody else orders machines for this game", "“seven in all”"],
+    "decidedBy": [
+      "Nothing and nobody else orders machines for this game",
+      "It writes nothing down, and begins each time by counting the players"
+    ],
     "runs": ["A", "A", "A"],
     "sources": [
       {

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 98,
   "domain": "energy",
-  "text": "A program reads electricity meters over a cable. For its 500 tests, the maker of the meters gives away a program that behaves like one. It runs on every laptop and is brought up to date twice a year. In March it took a command that no real meter takes, and a technician had to drive to 300 houses. A meter itself costs €60. It answers within ten milliseconds, always in the same way. One lies on a desk. Once a cleaner unplugged it, and for a morning all tests were red. Eleven programmers work on it, some of them at home.",
+  "text": "A program reads electricity meters over a cable. For its 500 tests, the maker of the meters gives away a program that behaves like one. It runs on every laptop and is brought up to date twice a year. In March it took a command that no real meter takes, and a technician had to drive to 300 houses. A meter itself costs €60. It answers within ten milliseconds, always in the same way. In the team next door a cleaner once unplugged one, and for a morning all tests were red. Eleven programmers work on it, some of them at home.",
   "reasons": [
     {
       "id": "everybody-can",
