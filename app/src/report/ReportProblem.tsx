@@ -7,12 +7,15 @@ import { copyLater, copyNow } from '../sessions/clipboard.ts';
 import { type Reported, letterOn, mailLink } from './report.ts';
 import './report.css';
 
+/** How long the last message is gone before the next: the same words twice are not read out again. */
+const PAUSE = 100;
+
 /** The address reports go to; while it is empty, nothing here is shown. */
 export const ReportTo = createContext('');
 
-/** What it is about, to tell one from another on a page with several. */
+/** To tell one from another on a page with several; a test has one, and its title is a whole text. */
 const nameOf = ({ kind, title }: Reported) =>
-  title === undefined ? `this ${kind}` : `the ${kind} “${title}”`;
+  title === undefined || kind === 'test card' ? `this ${kind}` : `the ${kind} “${title}”`;
 
 export function ReportProblem({ about }: { about: Reported | undefined }) {
   const address = useContext(ReportTo);
@@ -22,6 +25,8 @@ export function ReportProblem({ about }: { about: Reported | undefined }) {
   const letter = letterOn(about, appVersion());
   const copy = async (what: string, text: string) => {
     const isCopied = copyNow(text) || (await copyLater(text));
+    setSaid('');
+    await new Promise((resolve) => setTimeout(resolve, PAUSE));
     setSaid(
       isCopied
         ? `The ${what} is copied.`
@@ -33,7 +38,8 @@ export function ReportProblem({ about }: { about: Reported | undefined }) {
       <summary class="ask">
         Report a problem<span class="unseen"> with {about ? nameOf(about) : 'the app'}</span>
       </summary>
-      <div class="letter">
+      {/* It takes the focus when its text is clicked, or Enter would be the card's and lead on. */}
+      <div class="letter" tabIndex={-1}>
         <p>
           This opens an email in your mail program: write what is wrong or unclear, and send it.
           Whoever reads it sees your mail address, but nothing about your answers or your progress.

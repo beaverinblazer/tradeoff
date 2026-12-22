@@ -164,8 +164,20 @@ build says `reports: no address in app/src/report/address.ts`.
    says where reports go, and stops at something that is not an address.
 3. On the live site, open Back up, then “Report a problem” at its end, and send yourself one.
 
-**Reading a report.** Its `About` line has the item: `card <id>` is `content/scenarios/<id>.json`, and an episode
-or a note is found by its id the same way. The version is the one in the live page's `<meta name="version">`,
+If you don't program, do step 1 and tell the coordinator the address: steps 2 and 3 are then done for you, up to
+the mail you send yourself.
+
+**Reading a report.** Its `About` line has the item:
+
+| It says | It is |
+| --- | --- |
+| `card <id>`, `defended card <id>` | `content/scenarios/<id>.json`; a defended card's prompt is made in `app/src/sessions/defend.ts` |
+| `test card, “…”` | The card in `content/scenarios/` with these opening words: search for the first few. It comes without its id, which could name an answer the test does not show |
+| `episode <id>`, `note <id>` | `content/episodes/<id>.json`, `content/notes/<id>.json`; an episode's `decision <number>, step <n>` is a step of the ladder in `content/ladders/` |
+| `decision <number>` | The file in `content/decisions/` whose name starts with the number |
+| `AI session <number>` | The file in `content/sessions/` with that `number` |
+
+The version is the one in the live page's `<meta name="version">`,
 unless the learner still had an older one. Whoever reads reports sees the sender's address: keep it out of
 issues and commits.
 

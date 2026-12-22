@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { whereReportsGo } from './build.ts';
+import config from '../../vite.config.ts';
+import { reportAddress, whereReportsGo } from './build.ts';
 import { type Reported, letterOn, mailLink } from './report.ts';
 
 const TO = 'reports@example.com';
@@ -54,7 +55,10 @@ describe('the email', () => {
   });
 
   it('a plus in the address stays one', () => {
-    expect(read(mailLink('a+b@example.com', letterOn(card, 'dev'))).to).toBe('a+b@example.com');
+    // Some programs read a bare one as a space.
+    expect(mailLink('a+b@example.com', letterOn(card, 'dev'))).toMatch(
+      /^mailto:a%2Bb@example\.com\?/,
+    );
   });
 
   it('is short enough for common mail programs, however long a title is', () => {
@@ -64,6 +68,10 @@ describe('the email', () => {
 });
 
 describe('the build', () => {
+  it('looks at the address each time, so that a mistyped one stops it', () => {
+    expect(config.plugins).toContain(reportAddress);
+  });
+
   it('says in one line that there is no address, and where to set one', () => {
     expect(whereReportsGo('')).toMatch(
       /^reports: no address in app\/src\/report\/address\.ts, .+$/,

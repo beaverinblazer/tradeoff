@@ -193,7 +193,7 @@ function Notes({ notes, content, onNext }: NotesProps) {
       tabIndex={-1}
       aria-labelledby={id}
       onKeyDown={({ key, target, repeat }) => {
-        const isOwn = target instanceof Element && target.closest('a, button, summary, textarea');
+        const isOwn = target instanceof Element && target.closest('a, button, .report');
         if (key === 'Enter' && !repeat && !isOwn) onNext();
       }}
     >

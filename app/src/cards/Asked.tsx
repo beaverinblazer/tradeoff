@@ -84,8 +84,8 @@ export function Asked(props: AskedProps) {
     const { key, target } = event;
     if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
     if (!(target instanceof Element)) return;
-    // On a link, a button or a text, Enter is that one's own; on the part that is already chosen, it answers.
-    const own = target.closest('a, button, summary, textarea');
+    // On a link, a button, a text or a report, Enter is that one's own; on the part that is already chosen, it answers.
+    const own = target.closest('a, button, summary, textarea, .report');
     const isChosen = own?.getAttribute('aria-pressed') === 'true' && missing === undefined;
     const isEnter = key === 'Enter' && (!own || isChosen);
     if (isAnswered) {

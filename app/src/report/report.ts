@@ -3,7 +3,8 @@
 /** What a report is about: only what the course calls it, never anything about the learner. */
 export interface Reported {
   kind: 'card' | 'test card' | 'defended card' | 'episode' | 'decision' | 'note' | 'AI session';
-  id: string | number;
+  /** Left out where it could name an answer that is not shown. */
+  id?: string | number;
   /** Where in it, such as one step of a ladder. */
   at?: string;
   title?: string;
@@ -25,7 +26,9 @@ export interface Letter {
 
 /** The email as the learner finds it, with room for their words; without `reported`, about the app. */
 export function letterOn(reported: Reported | undefined, version: string): Letter {
-  const name = reported ? `${reported.kind} ${reported.id}` : 'the app';
+  const name = reported
+    ? [reported.kind, reported.id].filter((one) => one !== undefined).join(' ')
+    : 'the app';
   const about = [
     name,
     ...(reported?.at === undefined ? [] : [reported.at]),

@@ -347,7 +347,7 @@ Nothing checks system design content the way Vabamorf checked Redel's Estonian, 
 - **No copied book text or figures:** DDIA is summarised in our own words.
 - **“Report a problem”** on every answered card, episode, decision page, concept note and AI session, and one about the app on the back-up page.
 
-**No human review before release.** The course ships, and learners' reports do the checking. With no server, a report cannot reach you by itself, so “Report a problem” opens an email in the learner's own mail program, with the item's id, the kind of screen and the app's version in it. The learner writes what is wrong and sends it, or copies the address and the text; nothing about their answers or progress is in it, and they are told that their mail address is seen. The address is made for this alone and stands in one setting; until it is there, the app offers no reports. Fixes go out as a new version of the site, which the app picks up on its next opening.
+**No human review before release.** The course ships, and learners' reports do the checking. With no server, a report cannot reach you by itself, so “Report a problem” opens an email in the learner's own mail program, with the item's id, the kind of screen and the app's version in it; a question of a test goes by its opening words, since its id could name the answer. The learner writes what is wrong and sends it, or copies the address and the text; nothing about their answers or progress is in it, and they are told that their mail address is seen. The address is made for this alone and stands in one setting; until it is there, the app offers no reports. Fixes go out as a new version of the site, which the app picks up on its next opening.
 
 ## How AI works without a server
 

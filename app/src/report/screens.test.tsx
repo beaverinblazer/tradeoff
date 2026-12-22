@@ -9,6 +9,7 @@ import { fixtureContent } from '../content/fixture.ts';
 import { DecisionsView } from '../decisions/Decisions.tsx';
 import { FULLEST, PLAIN, after, course as wholeCourse } from '../decisions/fixture.ts';
 import { Episode } from '../episode/Episode.tsx';
+import { TestScreen } from '../measuring/TestScreen.tsx';
 import { ProgressStore } from '../progress/store.ts';
 import { emptyHistory, recordEpisode, recordSession } from '../schedule/history.ts';
 import { checkDigit } from '../sessions/code.ts';
@@ -114,6 +115,14 @@ function throughEpisode(at: () => void) {
   at();
 }
 
+/** Everything done that comes before the final test. */
+const beforeFinalTest = () => {
+  const closing = content.course.units.at(-1)?.number;
+  return content.episodes
+    .filter(({ unit }) => unit !== closing)
+    .reduce((log, { id }) => recordEpisode(log, id, new Date()), emptyHistory());
+};
+
 const [session] = course.sessions;
 if (!session) throw new Error('the fixture has no session');
 const sessionLog = () =>
@@ -147,12 +156,41 @@ describe('where a problem can be reported', () => {
     }
   });
 
-  it('a question of a test has it too, once the answer is in', () => {
-    show(cardOf(first, true));
-    expect(reports()).toHaveLength(0);
-    answerIt();
-    expect(abouts()).toEqual([`test card ${first.id}`]);
-  });
+  it.each(['first', 'final'])(
+    'each question of the %s test has it too, by its opening words: its id could name the answer',
+    (which) => {
+      const { weekZero, final } = content.course.tests;
+      const asked = which === 'first' ? weekZero : final;
+      const log = which === 'first' ? emptyHistory() : beforeFinalTest();
+      expect(asked.length).toBeGreaterThan(0);
+      const store = storeWith(log);
+      vi.spyOn(store, 'record').mockImplementation((entry) => {
+        const { history } = store.state;
+        store.state = {
+          ...store.state,
+          history: { ...history, answers: [...history.answers, ...entry.answers] },
+        };
+        return Promise.resolve();
+      });
+      show(<TestScreen which={which} content={{ ...content, sessions: [] }} store={store} />);
+      const seen: string[] = [];
+      while (seen.length < asked.length) {
+        expect(reports()).toHaveLength(0);
+        const opening = document.querySelector('.scene p')?.textContent.slice(0, 40) ?? '';
+        answerIt();
+        const id = store.state.history.answers.at(-1)?.scenario ?? '';
+        seen.push(id);
+        expect(abouts()[0]?.startsWith(`test card, “${opening}`), opening).toBe(true);
+        expect(names()).toEqual(['Report a problem with this test card']);
+        expect(document.querySelector<HTMLAnchorElement>('.report a')?.href).toContain(
+          '?subject=Tradeoff%3A%20test%20card&',
+        );
+        expect(reports()[0]?.innerHTML).not.toContain(id);
+        fireEvent.click(screen.getByRole('button', { name: /^Next/ }));
+      }
+      expect(seen.toSorted()).toEqual([...asked].toSorted());
+    },
+  );
 
   it('an episode has it at each part once that is answered, and at each of its notes', () => {
     showEpisode();
@@ -324,10 +362,33 @@ describe('a report', () => {
     });
   });
 
+  it('says it again when the same is copied again, so that a screen reader reads it out', async () => {
+    showCard();
+    const heard: (string | undefined)[] = [];
+    const watch = new MutationObserver(() => heard.push(status()));
+    const line = reports()[0]?.querySelector('[role="status"]');
+    if (line) watch.observe(line, { childList: true, characterData: true, subtree: true });
+    for (const times of [1, 2]) {
+      fireEvent.click(screen.getByRole('button', { name: 'Copy the text' }));
+      await waitFor(() => {
+        expect(heard.filter((one) => one === 'The text is copied.')).toHaveLength(times);
+      });
+    }
+    expect(heard).toEqual(['The text is copied.', '', 'The text is copied.']);
+    watch.disconnect();
+  });
+
+  it('a click on its plain text leaves the focus in it', () => {
+    showCard();
+    const letter = document.querySelector<HTMLElement>('.report .letter');
+    letter?.focus();
+    expect(document.activeElement).toBe(letter);
+  });
+
   it('the keys pressed in it are its own, and do not lead on', () => {
     showCard();
     for (const part of reports()[0]?.querySelectorAll<HTMLElement>(
-      'summary, a, button, textarea',
+      'summary, .letter, a, button, textarea',
     ) ?? []) {
       part.focus();
       press('Enter');
@@ -337,7 +398,7 @@ describe('a report', () => {
     showEpisode();
     throughEpisode(() => undefined);
     for (const part of reports()[0]?.querySelectorAll<HTMLElement>(
-      'summary, a, button, textarea',
+      'summary, .letter, a, button, textarea',
     ) ?? []) {
       part.focus();
       press('Enter');
