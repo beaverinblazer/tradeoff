@@ -1,0 +1,43 @@
+{
+  "id": "split-now-or-in-three-years",
+  "card": "fork",
+  "decision": 19,
+  "domain": "documents",
+  "text": "Firms keep their contracts in a program with one database. It saves 4,000 changes a second, spread over all its tables, and 2% more each month. Its machine can take 9,000. Five people could divide the data over several machines in six months. In three years there will be twice as much of it, and then they would need nine. Once it is divided, looking after it keeps one person busy all the time. “Each month we wait makes it dearer,” says a colleague.",
+  "reasons": [
+    {
+      "id": "upkeep-is-dearer",
+      "text": "Three years of looking after it cost more than a longer move does"
+    },
+    {
+      "id": "dearer-each-month",
+      "text": "The move gets longer with every month, so today is the cheapest day for it"
+    },
+    {
+      "id": "busiest-first",
+      "text": "If the busiest table goes, the others have room for many years"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "upkeep-is-dearer",
+    "why": "The colleague is right, and it still doesn’t pay. Today the move takes 30 months of one person’s work, and in three years 45. So waiting costs 15. But whoever divides the data today is done in half a year, and then pays 30 for looking after it until that day. And is there room? 4,000 changes with 2% more each month are about 8,200 after three years, and the machine takes 9,000. It will be full in about 41 months, and the move will then need nine. So begin in two and a half years, and look at the numbers each spring.",
+    "cost": "A longer move later on, and until then one machine that everything depends on.",
+    "whatFlips": "If the changes doubled every year, the machine would be full in 14 months, and with six months of work ahead it would be time to begin soon.",
+    "decidedBy": [
+      "2% more each month",
+      "looking after it keeps one person busy all the time"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-sharding",
+        "for": "A larger machine has a practical limit; many machines share the load and are harder to run"
+      },
+      {
+        "source": "notion-sharding-2021",
+        "for": "A company’s own account of moving to many databases: what it took, and the wish to have begun sooner"
+      }
+    ]
+  }
+}

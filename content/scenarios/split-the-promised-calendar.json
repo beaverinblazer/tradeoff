@@ -1,0 +1,31 @@
+{
+  "id": "split-the-promised-calendar",
+  "card": "messy",
+  "decision": 19,
+  "domain": "community",
+  "text": "An app for clubs saves 10,000 changes a second, on the largest machine that can be bought. It takes 20,000. Each month brings 4% more. Nearly every request is about one club, and no table stands out. For six people, dividing the data by club takes seven months, and nothing else gets done meanwhile. After that, each new feature takes a fifth longer. The clubs have been promised a calendar, and have been waiting for two years. That is four months of work for the same six. A rival has had one since May.",
+  "constraints": [
+    "on the largest machine that can be bought",
+    "Each month brings 4% more",
+    "takes seven months, and nothing else gets done meanwhile",
+    "each new feature takes a fifth longer",
+    "The clubs have been promised a calendar"
+  ],
+  "key": {
+    "answer": "A",
+    "why": "At 4% more a month the machine is full in about 17 months. The calendar takes four and the move seven, which makes eleven. So there is time for both, one after the other, and six months to spare. Whoever moves first keeps the clubs waiting for a whole year, since the calendar then takes a fifth longer as well. But write the day on which the move begins on the wall, and don’t let the calendar grow.",
+    "cost": "The move begins with the machine nearly three fifths full, and it must not take much longer than planned.",
+    "whatFlips": "With 8% more each month the machine would be full in nine months, and the move would have to begin today.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-sharding",
+        "for": "A larger machine has a practical limit; many machines share the load and are harder to run"
+      },
+      {
+        "source": "notion-sharding-2021",
+        "for": "A company’s own account of moving to many databases: what it took, and the wish to have begun sooner"
+      }
+    ]
+  }
+}

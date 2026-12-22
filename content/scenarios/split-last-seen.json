@@ -1,0 +1,24 @@
+{
+  "id": "split-last-seen",
+  "card": "shift",
+  "decision": 19,
+  "domain": "community",
+  "text": "In 14 months the database of an app for chess clubs will have more to write than its machine can take. Dividing the data over several machines would keep the team busy for nine months. For now it has decided to wait and to do nothing of the kind.",
+  "option": "A",
+  "newFact": "Somebody has looked at what is being written. More than half of it is one field, “last seen”, which is saved with every tap. It was shown on a page that was taken away three years ago.",
+  "key": {
+    "answer": "more",
+    "why": "Take the field out, and more than half of all writing is gone by this evening. The machine then has room for much longer than 14 months. Before that, waiting was a small bet: with nine months of work ahead, there were five to spare. Now it is simply right. It is always worth asking what is being written before asking how many machines it needs.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-sharding",
+        "for": "A larger machine has a practical limit; many machines share the load and are harder to run"
+      },
+      {
+        "source": "azure-data-partitioning",
+        "for": "Data can be divided by the part of the business that uses it; work that needs several parts is slower and harder"
+      }
+    ]
+  }
+}

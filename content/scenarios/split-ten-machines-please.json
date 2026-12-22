@@ -1,0 +1,53 @@
+{
+  "id": "split-ten-machines-please",
+  "card": "ask",
+  "decision": 19,
+  "domain": "energy",
+  "text": "“Our database is full. We’d like to spread it over ten machines. Is that all right?” asks a team that runs car chargers. That is all you are told.",
+  "questions": [
+    {
+      "id": "what-fills-it",
+      "text": "What fills it: reading, writing or old data, and from which tables?",
+      "worth": 3,
+      "why": "Reading can go to copies, old data can be put away, and one greedy table can move out. Only if it is the writing of everything are ten machines a cure."
+    },
+    {
+      "id": "when-is-it-full",
+      "text": "How fast does it grow, and how much more could the largest machine take?",
+      "worth": 3,
+      "why": "“Full” may mean this machine, or any machine. If a larger one gives room for four years, nobody has to spread anything now."
+    },
+    {
+      "id": "one-charger",
+      "text": "Does nearly every request need the data of one charger only?",
+      "worth": 2,
+      "why": "If not, ten machines will be asked at once all day. It matters a lot, but only after it is clear that one machine isn’t enough."
+    },
+    {
+      "id": "which-product",
+      "text": "Which product would do the spreading?",
+      "worth": 1,
+      "why": "There are good ones, and it matters for the work. But first we need to know if there is anything to spread."
+    },
+    {
+      "id": "why-ten",
+      "text": "Why ten, and not eight or twelve?",
+      "worth": 0,
+      "why": "A few more or fewer are quickly added. The step from one to two is the large one."
+    }
+  ],
+  "key": {
+    "why": "“Full” is not yet a reason. Reading, writing and old data each have a cure of their own, and most of these are cheaper than ten machines. Then compare two dates: when even the largest machine is full, and when the work would be done.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "mongodb-sharding",
+        "for": "A larger machine has a practical limit; many machines share the load and are harder to run"
+      },
+      {
+        "source": "aws-read-replicas",
+        "for": "Copies take over reading, and are updated a little later"
+      }
+    ]
+  }
+}
