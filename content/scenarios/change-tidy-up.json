@@ -1,0 +1,57 @@
+{
+  "id": "change-tidy-up",
+  "card": "ask",
+  "decision": 4,
+  "domain": "platform",
+  "text": "“Next week we tidy up the interface of our log system,” says the team. “A few names get clearer. The content stays the same.” You have time for two questions.",
+  "questions": [
+    {
+      "id": "who-calls",
+      "text": "Who calls it, and can you change all of those programs yourselves?",
+      "worth": 3,
+      "why": "To the program that reads it, a renamed field is a missing field. If all the callers are the team’s own, they can change along. If not, the old names must stay."
+    },
+    {
+      "id": "still-read",
+      "text": "Which of the old names does somebody still read, according to the log?",
+      "worth": 3,
+      "why": "Perhaps nobody reads three of the five. A count tells which names can go, and how many people must be told about the others."
+    },
+    {
+      "id": "how-many-names",
+      "text": "How many names will be different?",
+      "worth": 1,
+      "why": "It says how much work it is. One missing name can stop a caller just as well as ten."
+    },
+    {
+      "id": "the-new-names",
+      "text": "What are the new names, and do they fit those of the other systems?",
+      "worth": 0,
+      "why": "Worth a look once it is clear that names can change at all."
+    },
+    {
+      "id": "which-evening",
+      "text": "On which evening do you switch over?",
+      "worth": 0,
+      "why": "That depends on the first two answers. Perhaps there is no such evening."
+    }
+  ],
+  "key": {
+    "why": "“The content stays the same” is true for the people who write it. For a program that reads the old name, the content is gone. So what matters is who reads, and what they read. The rest can wait.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "microsoft-service-versioning",
+        "for": "Whoever doesn’t control the callers can’t change them all at once; adding is safe only if they skip what they don’t know"
+      },
+      {
+        "source": "google-aip-180",
+        "for": "The strict rules are for callers who update when they like; an interface called only by its own team can judge for itself"
+      }
+    ]
+  }
+}

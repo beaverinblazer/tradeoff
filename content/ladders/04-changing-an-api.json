@@ -1,0 +1,52 @@
+{
+  "decision": 4,
+  "setting": "The order API of a food delivery company. Restaurants’ tills and old versions of the phone app call it.",
+  "steps": [
+    {
+      "change": "An order can now carry a note for the courier: “Third floor, the dog is friendly.” An order without one is still a good order.",
+      "best": "A",
+      "why": "Whoever doesn’t know the note leaves it out, or skips it, and everything goes on as before. No till has to be touched. It works only if callers really skip what they don’t know, so try it with the largest ones first.",
+      "youPay": "A field that stays for ever."
+    },
+    {
+      "change": "All seven amounts in an order change their meaning: they now include tax. A till that goes on adding the tax itself would print wrong bills.",
+      "best": "B",
+      "why": "The names stay and the numbers mean something else: an old till wouldn’t even notice. So whoever wants the new amounts must ask for them, and all others go on getting the old ones. You could also put seven new amounts beside the seven old. For a single one that is the better way. With seven, somebody will soon add up the wrong pair.",
+      "youPay": "Two versions to run and to test, and one day the work of ending the old one."
+    },
+    {
+      "change": "The same change, in a part that only two of our own services call. We can release both of them at the same moment.",
+      "best": "C",
+      "why": "A second version is there for callers who change when they like. Here there are only two, and both are yours. Change everything in one evening, look at the first orders, and nothing old is left behind.",
+      "youPay": "Two releases that must go out as one."
+    },
+    {
+      "change": "A partner’s till has begun to call that part too.",
+      "best": "B",
+      "why": "One caller from outside is enough. You can’t release its till, and perhaps its programmer comes only on Thursdays. So the old form stays until that till has changed.",
+      "youPay": "Two versions again, for a single caller."
+    }
+  ],
+  "sources": [
+    {
+      "source": "google-aip-180",
+      "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+    },
+    {
+      "source": "google-aip-180",
+      "for": "The strict rules are for callers who update when they like; an interface called only by its own team can judge for itself"
+    },
+    {
+      "source": "azure-service-api-design",
+      "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+    },
+    {
+      "source": "stripe-versioning",
+      "for": "Each account has a version that it stays on, and breaking changes come only in new major releases"
+    },
+    {
+      "source": "microsoft-service-versioning",
+      "for": "Whoever doesn’t control the callers can’t change them all at once; adding is safe only if they skip what they don’t know"
+    }
+  ]
+}

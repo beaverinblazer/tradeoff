@@ -1,0 +1,40 @@
+{
+  "id": "change-price-by-the-quarter-hour",
+  "card": "fork",
+  "decision": 4,
+  "domain": "energy",
+  "text": "Drivers can start and pay for charging in sixty apps of other companies. All of these use one interface, and in it each charging has one price per kilowatt-hour. From March the price will change every quarter of an hour, also while a car is charging. An app that shows another price than the one on the bill has to pay a fine. Some of the sixty companies need three weeks for a change, others need a year. The bill can go by a single price as long as a driver’s app knows no other.",
+  "reasons": [
+    {
+      "id": "no-true-price",
+      "text": "The old field holds one price, and soon there will be no single price that is true"
+    },
+    {
+      "id": "skip-the-list",
+      "text": "Apps skip what they don’t know, so a list of prices can stand beside the old field"
+    },
+    {
+      "id": "known-day",
+      "text": "The day in March is known to all sixty, so all of them can change on that day"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "A list of prices could be put beside the old field. But something must still stand in the old field, and whatever it is, it isn’t what the driver will pay. An old app would show it all the same, and pay the fine. So apps that know the list ask for the new form. The others keep the old one, and their drivers keep a single price that is true. And one day in March for all of them? Some need a year.",
+    "cost": "For a year or more, there are two ways to work out a bill, and both must be right.",
+    "whatFlips": "If the company wrote all sixty apps itself, it could change them and the interface on the same day.",
+    "reason": "no-true-price",
+    "decidedBy": ["also while a car is charging", "others need a year"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ]
+  }
+}

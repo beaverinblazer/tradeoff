@@ -1,0 +1,40 @@
+{
+  "id": "change-parent-abroad",
+  "card": "fork",
+  "decision": 4,
+  "domain": "public",
+  "text": "25 software firms make the programs with which people apply for child benefit, about 75,000 times a month. From 1 January, each application must say if a parent works abroad. If the answer is missing, a clerk writes a letter. Most of the firms bring out a new program only in spring. Applications for the old year don’t have the question, and may come in until June. Anyone whose program isn’t ready can apply on the agency’s own website.",
+  "reasons": [
+    {
+      "id": "missing-does-harm",
+      "text": "A missing answer costs a letter, and the old year still needs a form without the question"
+    },
+    {
+      "id": "one-more-question",
+      "text": "It is only one more question, and a program that doesn’t know it can leave it out"
+    },
+    {
+      "id": "date-in-the-law",
+      "text": "The law has one date for everybody, so all the firms have to change on that date"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "If the question may be left out, every program that isn’t ready leaves it out: until spring that is about 200,000 letters. So the new form insists on an answer. The old form can’t go away on 1 January, though, because applications for the old year still come in until June. It stays, for that year only. Whoever has an old program is told at once to use the website, and not six weeks later in a letter.",
+    "cost": "For half a year there are two forms, and two sets of rules to test. Many people will be sent to the website in January.",
+    "whatFlips": "If a missing answer simply meant “no”, the question could be left out, and one more field would do.",
+    "reason": "missing-does-harm",
+    "decidedBy": ["a clerk writes a letter", "may come in until June"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ]
+  }
+}

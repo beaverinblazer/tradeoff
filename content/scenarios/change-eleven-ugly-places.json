@@ -1,0 +1,43 @@
+{
+  "id": "change-eleven-ugly-places",
+  "card": "fork",
+  "decision": 4,
+  "domain": "payments",
+  "text": "3,100 shops read their payments through one interface. From now on, each payment must also show the fee of the card company. The team would like to use the moment, because the old answer has eleven ugly places: the date in two forms, three names for the same shop, a typing mistake from 2019. “Once and for all,” says one of them. The last time the company brought out a second version, four years ago, the first was to live for one more year. 900 shops still use it.",
+  "reasons": [
+    {
+      "id": "only-the-fee",
+      "text": "Only the fee is needed, and it disturbs no program that has never heard of it"
+    },
+    {
+      "id": "clean-now",
+      "text": "Eleven ugly places confuse every new shop, so they should go while the team is at it"
+    },
+    {
+      "id": "one-day-for-all",
+      "text": "Old mistakes get dearer every year, so all the shops should move on the same day"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "What is needed is one more line in the answer, and a program that doesn’t know it reads on. The eleven ugly places annoy people, but they work. To clean them up, the team would have to run a second answer beside the first, and the 900 shops show how long “one more year” is. Keep the list. One day something must change that can’t be added, and then the eleven can go with it.",
+    "cost": "The typing mistake from 2019 stays, and every new shop asks about it.",
+    "whatFlips": "If the fee changed what “amount” means in every payment, adding wouldn’t help, and the eleven could go at the same time.",
+    "reason": "only-the-fee",
+    "decidedBy": [
+      "each payment must also show the fee of the card company",
+      "900 shops still use it"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-aip-180",
+        "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+      },
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ]
+  }
+}

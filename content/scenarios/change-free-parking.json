@@ -1,0 +1,37 @@
+{
+  "id": "change-free-parking",
+  "card": "price",
+  "decision": 4,
+  "domain": "public",
+  "text": "An agency has had two versions of its interface for parking permits since last year. New programs use the second. The first is still there for forty small towns, and 4% of all permits come in through it. In March a clerk finds a mistake: with a certain kind of number plate, a permit costs nothing.",
+  "option": "B",
+  "choices": [
+    {
+      "id": "repair-once",
+      "text": "That a mistake is repaired and tested only once"
+    },
+    {
+      "id": "towns-go-on",
+      "text": "That the forty towns can go on working as they do now"
+    },
+    {
+      "id": "change-again",
+      "text": "That the second version can still get new fields later"
+    },
+    {
+      "id": "own-pace",
+      "text": "That the towns can choose for themselves when to move over"
+    }
+  ],
+  "key": {
+    "answer": "repair-once",
+    "why": "As long as both versions live, every mistake must be looked for twice, and so must every new law. 4% of the permits can easily cost half of the work. The other three things are just what the old version is kept for, or have nothing to do with it. Next to each old version belongs a number: what it costs us this month.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "azure-service-api-design",
+        "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ]
+  }
+}

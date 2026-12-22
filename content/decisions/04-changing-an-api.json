@@ -1,0 +1,159 @@
+{
+  "number": 4,
+  "unit": 2,
+  "area": "apis",
+  "question": "How do we change an API that others already use?",
+  "options": [
+    {
+      "id": "A",
+      "name": "Only add, never remove or rename",
+      "winsWhen": "The change can be made as an addition, and whoever leaves it out or skips it does no harm.",
+      "costs": "Fields that stay for ever, also the ones that turned out badly.",
+      "givenAwayBy": [
+        "only add",
+        "additive",
+        "backward compatible",
+        "backwards compatible",
+        "optional field",
+        "extra field",
+        "add a field"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Publish a new version and keep the old one running",
+      "winsWhen": "The change has to break something, and the callers change when it suits them.",
+      "costs": "Two versions to run, to test and to repair, until the last caller has left the old one.",
+      "givenAwayBy": [
+        "new version",
+        "second version",
+        "versioning",
+        "v2",
+        "version 2",
+        "deprecate",
+        "sunset"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Change both sides together",
+      "winsWhen": "Every caller is in our hands, and all of them can change at one moment.",
+      "costs": "Releases that must go out as one. A caller who was forgotten breaks that day.",
+      "givenAwayBy": [
+        "both sides together",
+        "change together",
+        "in lockstep",
+        "big bang",
+        "all in one go",
+        "coordinated release"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What may change",
+      "values": {
+        "A": "Only what can be skipped or left out without harm",
+        "B": "Anything",
+        "C": "Anything"
+      }
+    },
+    {
+      "name": "Who has to do something",
+      "values": {
+        "A": "We",
+        "B": "We now, and each caller when it can",
+        "C": "Everybody, at one moment"
+      }
+    },
+    {
+      "name": "What you carry afterwards",
+      "values": {
+        "A": "Every field you ever added",
+        "B": "The old version, for months or years",
+        "C": "Nothing"
+      }
+    },
+    {
+      "name": "If you forgot a caller",
+      "values": {
+        "A": "It goes on as before",
+        "B": "It goes on with the old version",
+        "C": "It breaks, or worse: it goes on with wrong numbers"
+      }
+    },
+    {
+      "name": "What it rests on",
+      "values": {
+        "A": "Callers skip what they don’t know",
+        "B": "Somebody counts who still uses the old one, and says when it ends",
+        "C": "You really know every caller"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Who owns the callers, and whether anybody can make them change. An old app on a phone can’t be made to.",
+    "Whether the change can be skipped: a new field can, a new meaning can’t.",
+    "What a caller does that has heard nothing of it: goes on, stops, or goes on with wrong numbers.",
+    "What a second version costs, for as long as the slowest caller needs."
+  ],
+  "whatFlips": [
+    "The first caller outside our hands moves “change both sides together” to a new version.",
+    "If leaving the new thing out does harm, adding is no longer enough: a new version.",
+    "So many old fields that new callers keep taking the wrong one move adding to a new version.",
+    "When the last outside caller has left, a new version is more than you need: change both sides together."
+  ],
+  "confusedWith": [
+    {
+      "decision": 3,
+      "why": "The style is chosen once. How to change the interface comes up every month, in every style."
+    },
+    {
+      "decision": 91,
+      "why": "How a list is paged is part of the interface, so changing it later is a change like any other, and seldom a harmless one."
+    }
+  ],
+  "keepInMind": [
+    "Write from the first day that callers must skip what they don’t know. Some won’t, so try it with the largest ones.",
+    "The worst change keeps the name and alters the meaning. Nothing fails, and every number is wrong.",
+    "Count the calls to the old version, by caller. Without that number nobody will ever dare to switch it off."
+  ],
+  "lens": {
+    "questions": [
+      "Who calls this, and how do you know that these are all?",
+      "What does a caller do that hears nothing of the change?",
+      "Which old version is still running, and who still uses it?",
+      "By which day must everybody have changed, and what happens the morning after?"
+    ],
+    "warningSigns": [
+      "“We just rename it, the content stays the same.”",
+      "An end date for the old version, and no one who has told the callers.",
+      "A field called “total”, and next to it “total_new” and “total_real”.",
+      "Somebody is sure that nobody uses it."
+    ],
+    "strongAnswer": "“The note is one more field, and whoever doesn’t know it skips it, so we add it. The tax changes what seven amounts mean, so that becomes a new version. 212 tills call the old one today. We look at that number every month, and we switch it off when it is zero, or next December.”"
+  },
+  "sources": [
+    {
+      "source": "google-aip-180",
+      "for": "New fields may be added if leaving them out changes nothing; taking away, renaming or changing the meaning breaks callers"
+    },
+    {
+      "source": "google-aip-180",
+      "for": "The strict rules are for callers who update when they like; an interface called only by its own team can judge for itself"
+    },
+    {
+      "source": "azure-service-api-design",
+      "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+    },
+    {
+      "source": "stripe-versioning",
+      "for": "Each account has a version that it stays on, and breaking changes come only in new major releases"
+    },
+    {
+      "source": "microsoft-service-versioning",
+      "for": "Whoever doesn’t control the callers can’t change them all at once; adding is safe only if they skip what they don’t know"
+    }
+  ],
+  "ddia": [5]
+}
