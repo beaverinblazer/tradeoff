@@ -36,6 +36,10 @@
     "runs": ["beforehand", "beforehand", "beforehand"],
     "sources": [
       {
+        "source": "prometheus-instrumentation",
+        "for": "The groups a number is split into are set in the program that counts, and are added there as they are needed"
+      },
+      {
         "source": "observability-one-source",
         "for": "Adding up when writing throws away what one would like to ask later"
       }
