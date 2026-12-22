@@ -143,6 +143,57 @@ async function doTheRest() {
   });
 }
 
+/** The next day of a course with 40 decisions more, all begun yesterday: more reviews than fit in a day. */
+async function withManyReviews(): Promise<Content> {
+  const many = Array.from({ length: 40 }, (_, i) => 40 + i);
+  const [fork] = content.scenarios.filter((one) => one.card === 'fork');
+  const [decision] = content.decisions;
+  const [first] = content.episodes;
+  const large: Content = {
+    ...content,
+    decisions: [
+      ...content.decisions,
+      ...many.map((number) => ({ ...found(decision, 'decision'), number, confusedWith: [] })),
+    ],
+    ladders: [
+      ...content.ladders,
+      ...many.map((decision) => ({ ...found(content.ladders[0], 'ladder'), decision })),
+    ],
+    scenarios: [
+      ...content.scenarios,
+      ...many.flatMap((decision) =>
+        [1, 2, 3].map((n) => ({
+          ...found(fork, 'fork'),
+          id: `many-${decision}-${n}`,
+          decision,
+        })),
+      ),
+    ],
+    episodes: [
+      ...content.episodes,
+      ...many.map((decision, i) => ({
+        ...found(first, 'episode'),
+        id: `many-${decision}`,
+        place: 100 + i,
+        ladder: { decision, steps: [1] },
+        notes: [],
+      })),
+    ],
+  };
+  const log = new ProgressStore();
+  await log.load();
+  let history = emptyHistory();
+  for (const topic of many) {
+    history = recordEpisode(history, `many-${topic}`, new Date());
+    const card = { topic, scenario: `many-${topic}-1`, card: 'fork', part: 'new' } as const;
+    history = recordAnswer(history, { ...card, result: 'right', confidence: 'low' }, new Date());
+  }
+  await log.record(history);
+  log.close();
+  vi.setSystemTime(new Date(2026, 11, 2, 9));
+  return large;
+}
+
 describe('a day', () => {
   it('is planned only once the log is read', async () => {
     location.hash = '#/today';
@@ -357,57 +408,47 @@ describe('a day', () => {
   });
 
   it('that has no episode because many reviews wait says why', async () => {
-    const many = Array.from({ length: 40 }, (_, i) => 40 + i);
-    const [fork] = content.scenarios.filter((one) => one.card === 'fork');
-    const [decision] = content.decisions;
-    const [first] = content.episodes;
-    const large: Content = {
-      ...content,
-      decisions: [
-        ...content.decisions,
-        ...many.map((number) => ({ ...found(decision, 'decision'), number, confusedWith: [] })),
-      ],
-      ladders: [
-        ...content.ladders,
-        ...many.map((decision) => ({ ...found(content.ladders[0], 'ladder'), decision })),
-      ],
-      scenarios: [
-        ...content.scenarios,
-        ...many.flatMap((decision) =>
-          [1, 2].map((n) => ({
-            ...found(fork, 'fork'),
-            id: `many-${decision}-${n}`,
-            decision,
-          })),
-        ),
-      ],
-      episodes: [
-        ...content.episodes,
-        ...many.map((decision, i) => ({
-          ...found(first, 'episode'),
-          id: `many-${decision}`,
-          place: 100 + i,
-          ladder: { decision, steps: [1] },
-          notes: [],
-        })),
-      ],
-    };
-    const log = new ProgressStore();
-    await log.load();
-    let history = emptyHistory();
-    for (const topic of many) {
-      history = recordEpisode(history, `many-${topic}`, new Date());
-      const card = { topic, scenario: `many-${topic}-1`, card: 'fork', part: 'new' } as const;
-      history = recordAnswer(history, { ...card, result: 'right', confidence: 'low' }, new Date());
-    }
-    await log.record(history);
-    log.close();
-    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    const large = await withManyReviews();
     await open('#/today', large);
     expect(page()).toContain('today is for them');
     expect(document.querySelector('.parts')?.textContent).not.toContain('Episode');
     expect(page()).toMatch(/Today takes about (19|20) minutes\./);
   });
+
+  it.each([
+    ['right', 0],
+    ['wrong', 4],
+  ] as const)(
+    'says at its end that other reviews come another day only when what was announced did not fit: %s',
+    async (first, wrongs) => {
+      const large = await withManyReviews();
+      const deck = deckOf(large, timesOf(large));
+      const log = new ProgressStore();
+      await log.load();
+      let { history } = log.state;
+      const planned = () => dayOf(large, deck, history, new Date());
+      const announced = planned().parts.find(({ id }) => id === 'reviews')?.left ?? 0;
+      let count = 0;
+      for (let { next } = planned(); next && 'card' in next; { next } = planned()) {
+        const result = count < wrongs ? first : 'right';
+        history = recordAnswer(
+          history,
+          { ...next.card, result, confidence: 'high' },
+          new Date(2026, 11, 2, 9, count),
+        );
+        count += 1;
+      }
+      const done = planned().parts.find(({ id }) => id === 'reviews')?.done ?? 0;
+      expect(done < announced).toBe(first === 'wrong');
+      await log.record(history);
+      log.close();
+      await open('#/today', large);
+      expect(page()).toContain('That’s it for today');
+      expect(page().includes('The day is full, so the other reviews come another day.')).toBe(
+        first === 'wrong',
+      );
+    },
+  );
 
   it('that crosses midnight stops at Today, and starts no other day by itself', async () => {
     await open();

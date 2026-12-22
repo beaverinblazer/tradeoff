@@ -150,7 +150,7 @@ interface OverProps {
   onTop: (go: () => void) => void;
 }
 
-/** Nothing is left: calm, and no word about other days. */
+/** Nothing is left: calm, and no word about days before or missed. */
 function Over({ day, onTop }: OverProps) {
   const { done } = totals(day);
   return (
@@ -168,6 +168,7 @@ function Over({ day, onTop }: OverProps) {
           </ul>
         </>
       )}
+      {day.isCutShort && <p>The day is full, so the other reviews come another day.</p>}
       {!day.isJustFinished && (
         <p>
           {day.isCourseDone

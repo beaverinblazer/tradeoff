@@ -70,6 +70,11 @@ export interface Day {
   defends: number;
   /** So many reviews wait that there is no episode today. */
   isForReviews: boolean;
+  /**
+   * Reviews that the day began with have no room any more: cards that come once more, or a Defend,
+   * took their time. How many would not add up: a shorter one can come in for a longer one.
+   */
+  isCutShort: boolean;
   /** The next episode is behind the final test. */
   waitsForTest: boolean;
   /** The first episode is done. */
@@ -219,6 +224,21 @@ export function dayOf(
     cards('new', 'New decisions', fresh),
   ].filter((part) => part.done + part.left + part.again > 0);
 
+  const isBefore = (one: { day: string }) => one.day < day;
+  const morning = planDay(
+    deck,
+    {
+      answers: near.answers.filter(isBefore),
+      episodes: near.episodes.filter(isBefore),
+      sessions: near.sessions.filter(isBefore),
+    },
+    day,
+    putOff,
+  );
+  const kept = new Set(
+    [...answers, ...plan.reviews, ...(plan.messy ? [plan.messy] : [])].map(({ topic }) => topic),
+  );
+
   const isAgain = (part: DayPart['id'], card: PlannedCard): boolean => {
     if (part === 'reviews') {
       return answers.findLast(({ topic }) => topic === card.topic)?.result === 'wrong';
@@ -249,6 +269,7 @@ export function dayOf(
     },
     defends: plan.defends,
     isForReviews: plan.isForReviews,
+    isCutShort: morning.reviews.some(({ topic }) => !kept.has(topic)),
     waitsForTest: plan.finalTest.length > 0,
     isCourseBegun: done.size > 0,
     isCourseDone: end !== undefined,
