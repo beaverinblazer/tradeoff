@@ -1,0 +1,48 @@
+{
+  "id": "pages-tax-office-and-chronicle",
+  "card": "compare",
+  "decision": 91,
+  "cases": [
+    {
+      "domain": "payments",
+      "text": "For the tax office, a shop needs all its payments of the last nine years, eleven million lines. It has to be there by the end of the month."
+    },
+    {
+      "domain": "community",
+      "text": "For its fiftieth birthday, a photo club wants the titles of all 200,000 pictures that its members have ever put online. A member will spend the winter making a book of them."
+    }
+  ],
+  "choices": [
+    {
+      "id": "all-and-no-hurry",
+      "text": "They want everything there is, and nobody sits in front of a screen until it comes"
+    },
+    {
+      "id": "date-to-keep",
+      "text": "There is a day by which it must be there, so it must not fail halfway"
+    },
+    {
+      "id": "grows-meanwhile",
+      "text": "New ones come in every day, and the reader must not see one of them twice"
+    },
+    {
+      "id": "exact-to-the-cent",
+      "text": "What they do with it has to be exact, so not a single line may be missing"
+    }
+  ],
+  "key": {
+    "answer": "all-and-no-hurry",
+    "why": "One is about money and has a date. The other is about photos and has a whole winter. But neither of them wants to look at a page. They want all of it, once, and an hour or a day makes no difference. So make a file while nobody waits, and tell them where it is. Thousands of pages, one after another, would be work for both sides.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "shopify-bulk-operations",
+        "for": "Whoever wants everything starts a job in the background and gets a file, instead of fetching page after page"
+      },
+      {
+        "source": "azure-async-request-reply",
+        "for": "For long work, answer “accepted” at once, with an address where the caller can see how it is going"
+      }
+    ]
+  }
+}

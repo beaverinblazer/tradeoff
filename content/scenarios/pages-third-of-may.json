@@ -1,0 +1,40 @@
+{
+  "id": "pages-third-of-may",
+  "card": "fork",
+  "decision": 91,
+  "domain": "payments",
+  "text": "An auditor goes through last year’s payments of a large shop: six million, a hundred at a time. The year is closed, and nothing in it changes any more. The first hundred are there in ten milliseconds. In the middle of the year a hundred take eight seconds, because the server counts past three million rows to get to them. The auditor usually begins somewhere, for example on 3 May, reads on for an hour, and writes down where it was.",
+  "reasons": [
+    {
+      "id": "counts-past",
+      "text": "The deeper one gets, the more rows are counted past before the first is shown"
+    },
+    {
+      "id": "nothing-moves",
+      "text": "Nothing changes any more, so what stood on page 30,000 will stand there tomorrow"
+    },
+    {
+      "id": "too-many-to-read",
+      "text": "Nobody can look at six million rows on a screen, so all of them belong in a file"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Nothing moves in a closed year, so that trouble is not there. But the counting is: three million rows for a hundred. If the auditor begins at 3 May and then always goes on after the last payment shown, an index leads straight to the place, in May as in December. “3 May, payment 4711” is also something one can write down.",
+    "cost": "No “page 30,000 of 60,000” any more. Only a date or a payment can be a place to begin.",
+    "whatFlips": "If the auditor wanted to add up all six million, a file would be the better thing to ask for.",
+    "reason": "counts-past",
+    "decidedBy": ["counts past three million rows", "reads on for an hour"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-limit-offset",
+        "for": "The rows that are skipped still have to be worked out, so a large offset can be slow"
+      },
+      {
+        "source": "slack-pagination",
+        "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+      }
+    ]
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "id": "pages-give-us-larger-pages",
+  "card": "ask",
+  "decision": 91,
+  "domain": "stays",
+  "text": "A travel agency reads the list of homes from a site for holiday homes. “It takes all night,” it writes. “Please give us larger pages.” That is all you know, and you have time for two questions.",
+  "questions": [
+    {
+      "id": "what-for",
+      "text": "Do you need the whole list each night, or only what has changed since yesterday?",
+      "worth": 3,
+      "why": "If only the changes matter, the night shrinks to a minute. If it really is the whole list, a file made for them is better than any page."
+    },
+    {
+      "id": "deep-pages",
+      "text": "How long does the first page take, and how long one near the end?",
+      "worth": 3,
+      "why": "If the late ones are much slower, the server counts past everything before them. Then larger pages help only a little, and another way to go on helps a lot."
+    },
+    {
+      "id": "homes-on-a-page",
+      "text": "How many homes are on a page now?",
+      "worth": 1,
+      "why": "With ten on a page, a hundred would help quickly. It doesn’t say why it takes all night, though."
+    },
+    {
+      "id": "how-large",
+      "text": "How large would you like the pages to be?",
+      "worth": 0,
+      "why": "That is the answer they already have in mind. First we need to know what the night is spent on."
+    },
+    {
+      "id": "start-earlier",
+      "text": "Could your program start earlier in the evening?",
+      "worth": 0,
+      "why": "Then it would be ready earlier, until the list has grown a little more."
+    }
+  ],
+  "key": {
+    "why": "The agency has brought a cure along with its complaint. A slow night can come from asking for too much, or from pages that get slower and slower. The two questions tell these apart, and in neither case are larger pages the first thing to do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-limit-offset",
+        "for": "The rows that are skipped still have to be worked out, so a large offset can be slow"
+      },
+      {
+        "source": "shopify-bulk-operations",
+        "for": "Whoever wants everything starts a job in the background and gets a file, instead of fetching page after page"
+      },
+      {
+        "source": "google-aip-158",
+        "for": "Pages are fetched with a token that says where to go on and that the caller can’t read; paging must be there from the start"
+      }
+    ]
+  }
+}

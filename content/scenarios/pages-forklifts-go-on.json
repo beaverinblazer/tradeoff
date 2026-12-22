@@ -1,0 +1,39 @@
+{
+  "id": "pages-forklifts-go-on",
+  "card": "fork",
+  "decision": 91,
+  "domain": "logistics",
+  "text": "Every morning a customer’s program fetches the list of all its boxes in a warehouse, 1.8 million of them, sorted by shelf. It gets 500 at a time, and each answer takes a second. Then it compares the sum with its own books. The sum is never right. While the program reads, forklifts carry some thousand boxes from one shelf to another. The program starts at four, and the customer needs the sum by nine.",
+  "reasons": [
+    {
+      "id": "one-moment",
+      "text": "It wants all of them, and all as they were at the same moment"
+    },
+    {
+      "id": "last-box-seen",
+      "text": "Boxes push each other along, so it must go on after the last one that it has read"
+    },
+    {
+      "id": "time-enough",
+      "text": "It takes one hour and there are five, so it can go on as it is and count twice"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "3,600 answers of one second are an hour, and for an hour the forklifts go on. A box that moves from shelf 9 to shelf 700 is counted twice, one that goes the other way not at all. To go on after the last box read doesn’t help, because the boxes themselves change their place in the list. The sum is right only if the whole list is taken at one moment. So the warehouse writes it into a file at four, and the customer fetches that.",
+    "cost": "A job each night, and room for the files. At nine the list is five hours old, but it is right for four o’clock.",
+    "whatFlips": "If the customer wanted only the boxes that came in since yesterday, some pages of new ones would be enough.",
+    "reason": "one-moment",
+    "decidedBy": [
+      "forklifts carry some thousand boxes from one shelf to another",
+      "each answer takes a second"
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "shopify-bulk-operations",
+        "for": "Whoever wants everything starts a job in the background and gets a file, instead of fetching page after page"
+      }
+    ]
+  }
+}

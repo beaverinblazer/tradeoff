@@ -1,0 +1,48 @@
+{
+  "decision": 91,
+  "setting": "Lists in the back office that a food delivery company offers its restaurants.",
+  "steps": [
+    {
+      "change": "One restaurant’s 80 dishes. The cook knows that the desserts are on page 3, and goes straight there.",
+      "best": "A",
+      "why": "Eighty dishes are read in no time, whatever page you want. And going straight to page 3 is just what the cook does. That a new dish may push another one to the next page hardly ever happens, and does no harm.",
+      "youPay": "It would get slow if the list grew long, and shift if it changed all the time."
+    },
+    {
+      "change": "The orders of a whole chain: two million of them, and new ones arrive at the top while people read.",
+      "best": "B",
+      "why": "With numbers, the database would count past a million rows to show the middle. And each new order pushes the last line of page 1 onto page 2. If the reader goes on after the last order seen, neither happens. Nobody wants page 14,310 of a list of orders. People want a date, and that still works.",
+      "youPay": "No jump to page 40."
+    },
+    {
+      "change": "Now the reader is the chain’s bookkeeping program. Every night it wants all of them.",
+      "best": "C",
+      "why": "Twenty thousand pages, one after another, take hours and have to begin again when one call fails. So let the chain order the whole list once. We write it into a file while nobody waits, and tell them when it is ready.",
+      "youPay": "A job and a file to look after, and data as old as the file."
+    },
+    {
+      "change": "The list is one day that is over: at most a hundred orders. People jump about in it to find the one with the wrong soup.",
+      "best": "A",
+      "why": "A hundred lines are quick from every side, and a day that is over gets no new orders. Neither trouble of the long list is left, and people want to jump. So the simplest way is right again.",
+      "youPay": "Nothing that matters at this length."
+    }
+  ],
+  "sources": [
+    {
+      "source": "postgres-limit-offset",
+      "for": "The rows that are skipped still have to be worked out, so a large offset can be slow"
+    },
+    {
+      "source": "google-aip-158",
+      "for": "Pages are fetched with a token that says where to go on and that the caller can’t read; paging must be there from the start"
+    },
+    {
+      "source": "slack-pagination",
+      "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+    },
+    {
+      "source": "shopify-bulk-operations",
+      "for": "Whoever wants everything starts a job in the background and gets a file, instead of fetching page after page"
+    }
+  ]
+}

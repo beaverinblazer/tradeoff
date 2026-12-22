@@ -1,0 +1,40 @@
+{
+  "id": "pages-two-missing-payouts",
+  "card": "fork",
+  "decision": 91,
+  "domain": "video",
+  "text": "A program keeps the books for film-makers. Every hour it asks a video site what has been paid out. In its first night it fetched all 60,000 payouts, and since then it has kept them. Forty new ones come in an hour, but after a prize was given there were 3,000 in one hour. The site gives a hundred at a time, the newest first, and the program takes the first hundred. In March two payouts were missing in the books. Nobody can say since when.",
+  "reasons": [
+    {
+      "id": "knows-where-it-was",
+      "text": "It has everything up to a certain payout, and needs what came later, however much that is"
+    },
+    {
+      "id": "forty-fit",
+      "text": "Forty new ones an hour fit into the first hundred, with room to spare"
+    },
+    {
+      "id": "books-complete",
+      "text": "Books must be complete, so it should get the whole list anew each time"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The program knows the last payout it has. If it can say “after this one”, it gets the forty, or on a prize day 3,000 in thirty steps, and it never has to guess. The first hundred are enough on most days. On the others something falls out at the bottom, and nobody hears it fall. All 60,000 anew each hour would be complete too, and it would be a lot of work for forty lines.",
+    "cost": "The program must keep the place where it was, and keep it safe. A payout that is changed later isn’t seen this way.",
+    "whatFlips": "If old payouts were often corrected, the program would have to look at the whole list again, once a night for example.",
+    "reason": "knows-where-it-was",
+    "decidedBy": ["since then it has kept them", "there were 3,000 in one hour"],
+    "runs": [],
+    "sources": [
+      {
+        "source": "google-aip-158",
+        "for": "Pages are fetched with a token that says where to go on and that the caller can’t read; paging must be there from the start"
+      },
+      {
+        "source": "slack-pagination",
+        "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+      }
+    ]
+  }
+}

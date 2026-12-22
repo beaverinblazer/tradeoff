@@ -1,0 +1,38 @@
+{
+  "id": "pages-one-step-to-m",
+  "card": "messy",
+  "decision": 91,
+  "domain": "community",
+  "text": "An association of choirs has a list of its 48,000 members, sorted by name, fifty at a time. In January 300 people join every hour. The office wants to get to “M” in one step when Mr Mägi is on the phone. At the top it says “page 1 of 960”. For that number the database counts everybody, which takes two seconds each time, and the board likes it. The same list is read by the program that prints the membership cards. In January it printed 31 cards twice.",
+  "constraints": [
+    "300 people join every hour",
+    "to get to “M” in one step",
+    "the board likes it",
+    "it printed 31 cards twice"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The 31 cards come from the new names: each one pushes all those after it along by one, and the program sees the last of a page again. If it goes on after the last name it has printed, nobody comes twice. The office can still get to “M” in one step: “after M” is a place too, and better than guessing that Mägi is on page 540. What the board likes can be counted once a night.",
+    "cost": "“Page 540” is gone. The number at the top is last night’s.",
+    "whatFlips": "If nobody joined while the cards are printed, the numbers could stay, and the office would be as happy as before.",
+    "accepted": [
+      {
+        "answer": "A",
+        "why": "People read this list, and only for them is it there: they jump, and they like to see how far they are. A page takes the database no time with 48,000 names. The cards are a task of their own, and could be printed once a day from the list of those who are new.",
+        "cost": "The two seconds of counting, and in January a name now and then appears twice.",
+        "whatFlips": "If the program that prints the cards can’t be changed, it goes on printing some twice."
+      }
+    ],
+    "runs": [],
+    "sources": [
+      {
+        "source": "slack-pagination",
+        "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+      },
+      {
+        "source": "postgres-limit-offset",
+        "for": "The rows that are skipped still have to be worked out, so a large offset can be slow"
+      }
+    ]
+  }
+}

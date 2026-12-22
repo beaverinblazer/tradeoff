@@ -1,0 +1,24 @@
+{
+  "id": "pages-twelve-comments",
+  "card": "shift",
+  "decision": 91,
+  "domain": "video",
+  "text": "Under each film on a video site are the comments, the newest first. Whoever scrolls down gets those that come after the last one shown. Under most films there are a dozen, and one more each day. “For twelve comments, page 1 and page 2 would do as well,” says a colleague, and would like to simplify it.",
+  "option": "B",
+  "newFact": "One film is in the news tonight. It gets 400 comments a minute.",
+  "key": {
+    "answer": "more",
+    "why": "For twelve comments the colleague is right: nobody would see a difference. Now seven new comments a second come in at the top. Read page 1 for ten seconds, and by then page 2 holds comments that are newer than those you have just read. “After the last one shown” doesn’t care how many have come in. And the site can’t know beforehand which film will be in the news.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "slack-pagination",
+        "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+      },
+      {
+        "source": "google-aip-158",
+        "for": "Pages are fetched with a token that says where to go on and that the caller can’t read; paging must be there from the start"
+      }
+    ]
+  }
+}

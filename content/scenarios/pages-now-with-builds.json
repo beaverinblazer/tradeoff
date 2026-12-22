@@ -1,0 +1,24 @@
+{
+  "id": "pages-now-with-builds",
+  "card": "shift",
+  "decision": 91,
+  "domain": "platform",
+  "text": "A page shows all 140 programs of a company, sorted by name, twenty at a time. People know that theirs is on page 4, and go straight there. About once a month a program is added.",
+  "option": "A",
+  "newFact": "The page will show every build of every program as well: 9,000 new ones a day, the newest on top.",
+  "key": {
+    "answer": "much-less",
+    "why": "The two things that spoke for page numbers are gone. After a year the list has three million lines, and the way to the far pages gets longer each day. A new line comes every ten seconds and pushes the others along. And nobody knows any more on which page something is. Whoever looks for a build scrolls back from the newest, or searches for the program first.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "postgres-limit-offset",
+        "for": "The rows that are skipped still have to be worked out, so a large offset can be slow"
+      },
+      {
+        "source": "slack-pagination",
+        "for": "Page numbers let people jump, but slow down with depth and show items twice when new ones arrive; a cursor does neither, and can’t jump"
+      }
+    ]
+  }
+}
