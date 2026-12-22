@@ -9,7 +9,7 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 
 | Folder or file | One item is | Its file name |
 | --- | --- | --- |
-| `course.json` | The units, the domains scenarios are set in, the scenarios of the two tests | |
+| `course.json` | The units, the [domains](../docs/domains.md) scenarios are set in, the scenarios of the two tests | |
 | `decisions/` | A decision and its page | `13-any-words.json`, by its number |
 | `ladders/` | A decision's ladder | `13-any-words.json`, by its decision's number |
 | `scenarios/` | One card with its answer key: fork, messy, shift, ask, price, compare or note | its `id` |
@@ -33,10 +33,14 @@ inferred from them. The app imports both from `@tradeoff/content/schema`.
 - **Answer keys** hold what the three independent runs answered. If a run differs from the answer,
   the item needs `contested` with the reason experts split, and the other answer goes in
   `accepted`, for partial credit. For a shift, only another direction counts as differing; for an ask
-  card, only questions worth less; neither has an `accepted` list.
+  card, only questions worth less; neither has an `accepted` list, and what a run answered earns
+  partial credit there once the item is contested.
 - **An accepted answer makes its own case.** It has the same fields as the answer itself: why, and
   on a fork its reason, deciding words, cost and what flips it. A learner who picks it and gives its
   reason is right about the reason, and a Defend card on it is judged by its own cost.
+- **Order.** The app shuffles reasons, choices and questions, so none may lean on its place ("all of
+  the above"). A fork's right option with another reason earns only partial credit, so exactly one
+  reason must be the one that decides.
 - **Quotes.** `decidedBy` and a messy case's `constraints` repeat the scenario's words exactly.
 - **Fast-moving content** has `checked`, the day it was last checked. Decisions and notes in
   `ai-features` and `ai-agents` must have it. It fails once it is more than six months old, even if
@@ -96,9 +100,10 @@ Shift and ask cards, and the story's episodes, are not checked.
 ### What to write
 
 - **`givenAwayBy`**, on every option of a decision, once: product names, abbreviations, and phrases
-  that say it outright, about five to eight. Always list the short forms of the option's name, those in
-  brackets too ("asynchronous", "async"): most names are too long to ever turn up whole. A product that fits two options goes under both. Leave out
-  ordinary words any scenario on the decision needs, such as "customer". It may be `[]`, but not missing.
+  that say it outright, about five to eight. Always list the short forms of the option's name, those
+  in brackets too ("asynchronous", "async"): most names are too long to ever turn up whole. A
+  product that fits two options goes under both. Leave out ordinary words any scenario on the
+  decision needs, such as "customer". It may be `[]`, but not missing.
 - **An option's name** is never one everyday word: "Don't" would be found in half the scenarios.
 - **A refused scenario is reworded.** Say what the fact does, not what it is called: "three engineers,
   no one free to run something new" instead of "already runs Redis".

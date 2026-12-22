@@ -58,7 +58,7 @@ Kafka matters only where it wins and where it loses. The outlines of all the lad
 
 **Judgment, not memorised answers.** An independent research review of this design found that, as first drafted, the cards would mostly train surface pattern matching. The reasons: the same scenario card comes back until its answer is memorised, answer keys turn “it depends” into dogma, and every card hands over the constraints that a reviewer's real job is to find. The method now answers each of those:
 
-- **Fresh scenarios.** The decision is scheduled, not the card, and each review shows a scenario you have not seen, from a different domain: payments, logistics, internal tools. Comparing cases with different surface stories is what transfers ([Gentner, Loewenstein and Thompson 2003](https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/learning-and-transfer-a-general-role-for-analogical-encoding)).
+- **Fresh scenarios.** The decision is scheduled, not the card, and each review shows a scenario you have not seen, from a different one of the [12 domains](domains.md): payments, logistics, clinics and so on. Comparing cases with different surface stories is what transfers ([Gentner, Loewenstein and Thompson 2003](https://www.kellogg.northwestern.edu/academics-research/research/detail/2003/learning-and-transfer-a-general-role-for-analogical-encoding)).
 - **Commit, then see.** You give your choice and one reason before the reveal. Reflecting on the reasons for and against each option improved later diagnosis in medicine ([Mamede et al. 2014](https://repub.eur.nl/pub/57485)), and seeing the contrast before the explanation helps it land ([Schwartz and Bransford 1998](https://www.wright.edu/sites/www.wright.edu/files/uploads/2017/Feb/event/Schwartz_Bransford_1998_TimeForTelling.pdf)).
 - **“It depends” stays “it depends”.** Where experts disagree, the card says so and gives partial credit, instead of claiming one right answer.
 - **Find the constraints.** Ask cards give a vague design and train the questions you would ask first.
@@ -153,6 +153,13 @@ The schedule tracks each **decision**, not each card, and every review draws a s
 | Defend | The AI pushes back on a choice; you answer in 60 seconds, by voice or text | The AI, against a fixed guide: constraint named, cost admitted, what would flip it | 1–2 min, at most 3 a day |
 
 Every answer also takes a quick confidence tap, so the app can see whether your confidence tracks your accuracy, a sign of judgment. A right answer counts as Good and a wrong one as Again, with Redel's intervals: 0, 1, 3, 7, 16, 35, 75 and 150 days.
+
+**How a card works** (`app/src/cards/`):
+
+- **Commit, then see.** The choice comes first, with a reason on a fork and the accepted cost, in the learner's own words, on a messy case. The confidence tap (low, medium, high) comes last and gives the answer; nothing can be changed after it.
+- **Right, partial, wrong.** An accepted answer is partial. So are the right option for another reason, the next answer over on a shift, and two questions worth at least half of what the best two are. Where experts split on a shift or an ask card, what one of the three runs answered is partial too. The cost named on a messy case is not graded: it stands next to the key's.
+- **After the answer:** the result, whether experts split, why, what it costs, what would flip it, and the source, with the deciding words marked in the scenario. An accepted answer makes its own case, and a wrong option says when it would win.
+- **Reasons, choices and questions are shuffled,** the same way every time for a scenario. Options keep their letters.
 
 **How the schedule decides** (`app/src/schedule/`, its numbers in `rules.ts`):
 
