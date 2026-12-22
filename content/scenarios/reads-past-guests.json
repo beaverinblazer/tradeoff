@@ -1,0 +1,43 @@
+{
+  "id": "reads-past-guests",
+  "card": "fork",
+  "decision": 6,
+  "domain": "stays",
+  "text": "On a site for holiday homes, every host has a page with all past guests. It is opened some hundred times a day. It takes eleven seconds, also at night when nobody else is there. The database goes through all twelve million bookings each time, to pick out the forty that belong to this host. Otherwise it has little to do. About four new bookings a minute are added.",
+  "reasons": [
+    {
+      "id": "one-search",
+      "text": "One search does far too much work, however few people are there"
+    },
+    {
+      "id": "rarely-opened",
+      "text": "The page is opened so rarely that eleven seconds hurt nobody"
+    },
+    {
+      "id": "same-list",
+      "text": "A host opens the same list again and again"
+    }
+  ],
+  "key": {
+    "answer": "E",
+    "why": "One host alone, in the middle of the night, waits eleven seconds. So it isn’t the crowd, it is the search: twelve million rows read to find forty. An index by host leads straight to the forty. A kept copy would hardly ever be used, because each host has a list of their own and opens it now and then.",
+    "cost": "A little more work for each new booking. At four a minute, nobody will feel it.",
+    "whatFlips": "If the page stayed quick for one host but slowed down at busy hours, the number of reads would be the problem, and not the search.",
+    "reason": "one-search",
+    "decidedBy": [
+      "also at night when nobody else is there",
+      "goes through all twelve million bookings each time"
+    ],
+    "runs": ["E", "E", "E"],
+    "sources": [
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      },
+      {
+        "source": "postgres-explain",
+        "for": "The query plan shows how much of a table is read"
+      }
+    ]
+  }
+}

@@ -1,0 +1,138 @@
+{
+  "id": "one-lunch",
+  "title": "One lunch, many servers",
+  "boxes": [
+    {
+      "id": "phones",
+      "label": "Phones",
+      "kind": "client",
+      "column": 1,
+      "row": 0,
+      "from": 1
+    },
+    {
+      "id": "balancer",
+      "label": "Balancer",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "server-one",
+      "label": "Server 1",
+      "kind": "service",
+      "column": 0,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "server-two",
+      "label": "Server 2",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "server-fifteen",
+      "label": "Server 15",
+      "kind": "service",
+      "column": 2,
+      "row": 2,
+      "from": 1
+    },
+    {
+      "id": "database",
+      "label": "Main database",
+      "kind": "store",
+      "column": 1,
+      "row": 3,
+      "from": 1
+    },
+    {
+      "id": "city-page",
+      "label": "City page",
+      "kind": "client",
+      "column": 2,
+      "row": 0,
+      "from": 3
+    },
+    {
+      "id": "deliveries",
+      "label": "Table of deliveries",
+      "kind": "store",
+      "column": 1,
+      "row": 4,
+      "from": 4
+    }
+  ],
+  "arrows": [
+    {
+      "id": "orders",
+      "start": "phones",
+      "end": "balancer",
+      "label": "orders",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "to-one",
+      "start": "balancer",
+      "end": "server-one",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "to-two",
+      "start": "balancer",
+      "end": "server-two",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "to-fifteen",
+      "start": "balancer",
+      "end": "server-fifteen",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "one-reads",
+      "start": "server-one",
+      "end": "database",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "two-reads",
+      "start": "server-two",
+      "end": "database",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "fifteen-reads",
+      "start": "server-fifteen",
+      "end": "database",
+      "kind": "waits",
+      "from": 1
+    },
+    {
+      "id": "lists",
+      "start": "city-page",
+      "end": "balancer",
+      "label": "list",
+      "kind": "waits",
+      "from": 3
+    },
+    {
+      "id": "average-time",
+      "start": "database",
+      "end": "deliveries",
+      "label": "adds up the times",
+      "kind": "waits",
+      "from": 4
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "reads-seats-left",
+  "card": "fork",
+  "decision": 6,
+  "domain": "events",
+  "text": "The front page of a ticket seller shows thirty concerts, and for each one how many seats are left. On Friday evenings it is opened 8,000 times a second. Finding the thirty numbers takes the database two milliseconds, and still it can’t keep up. The numbers needn’t be exact: whoever buys a ticket is told at that moment if the seat is free. Half a minute late does no harm.",
+  "reasons": [
+    {
+      "id": "same-thirty",
+      "text": "Everybody reads the same thirty numbers, and they may be a little old"
+    },
+    {
+      "id": "crowd-too-large",
+      "text": "So many readers are too many for one database, so more of them are needed"
+    },
+    {
+      "id": "changes-with-sales",
+      "text": "The numbers change with every sale, so every sale must bring them up to date"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "why": "Each read is quick. There are only far too many of them, and all of them ask for the same thirty numbers. Fetch them once, show them to everybody for half a minute, and thousands of reads become one. More databases would work too, but each of them would give the same answer thousands of times.",
+    "cost": "Now and then the page says “4 left” when the last seat has just gone.",
+    "whatFlips": "If each visitor saw other concerts, chosen for them alone, there would be hardly anything to share.",
+    "reason": "same-thirty",
+    "decidedBy": ["opened 8,000 times a second", "Half a minute late does no harm"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "What a cache that expires saves, and what it costs"
+      }
+    ]
+  }
+}

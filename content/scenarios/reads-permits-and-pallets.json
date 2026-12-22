@@ -1,0 +1,44 @@
+{
+  "id": "reads-permits-and-pallets",
+  "card": "compare",
+  "decision": 6,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "Each morning the mayors of 400 towns open a page: how many permits of each kind has my town given since January? For each town the answer is counted from millions of single decisions. Yesterday evening’s number is early enough."
+    },
+    {
+      "domain": "logistics",
+      "text": "A store keeps goods for 200 companies. Each of them can see how much space it used on average this month. The number comes from measurements of every shelf in every minute. Nobody needs the last hour in it."
+    }
+  ],
+  "choices": [
+    {
+      "id": "heavy-sum",
+      "text": "The hard part is the adding up, and everybody knows today what will be asked"
+    },
+    {
+      "id": "too-many-people",
+      "text": "The hard part is the crowd, for too many people come at the same moment"
+    },
+    {
+      "id": "always-new",
+      "text": "The hard part is that everybody asks something different"
+    },
+    {
+      "id": "to-the-second",
+      "text": "The hard part is that the number must be right to the second"
+    }
+  ],
+  "key": {
+    "answer": "heavy-sum",
+    "why": "Four hundred mayors and 200 companies are no crowd. What takes time is the adding up of millions of small things into one number. The sums are known, and nobody minds if the last hour is missing. So they can be done before anybody asks.",
+    "runs": ["heavy-sum", "heavy-sum", "heavy-sum"],
+    "sources": [
+      {
+        "source": "azure-materialized-view",
+        "for": "A prepared result helps when the sums are heavy and their form is known, and it can be a little old"
+      }
+    ]
+  }
+}

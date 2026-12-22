@@ -1,0 +1,57 @@
+{
+  "id": "reads-slow-member-list",
+  "card": "ask",
+  "decision": 6,
+  "domain": "community",
+  "text": "The page with a club’s members is slow. “We’d like to put a cache in front of it,” says the team. “Is that all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "alone-at-night",
+      "text": "How long does it take when only one person opens it?",
+      "worth": 3,
+      "why": "If one person alone waits too, the query is slow, and a copy would only hide that. If it is quick at quiet hours, there are too many reads."
+    },
+    {
+      "id": "how-often-how-old",
+      "text": "How often is the same list opened, and how old may it be?",
+      "worth": 3,
+      "why": "A copy helps only if the same list is read again before it changes. And somebody has to say how late is too late."
+    },
+    {
+      "id": "how-many-clubs",
+      "text": "How many clubs are there?",
+      "worth": 1,
+      "why": "It says how many lists there would be, but not how often each of them is read."
+    },
+    {
+      "id": "which-cache",
+      "text": "Which cache do you have in mind?",
+      "worth": 0,
+      "why": "That comes later. First we need to know if any cache would help."
+    },
+    {
+      "id": "page-colours",
+      "text": "Will the page look different afterwards?",
+      "worth": 0,
+      "why": "It won’t, and nobody has asked for that. It has nothing to do with the slowness."
+    }
+  ],
+  "key": {
+    "why": "The team has brought an answer, and nobody has said what the question is. A slow page has two very different causes: one heavy query, or too many light ones. The first good question tells them apart. The second one says if a copy could be used at all.",
+    "runs": [
+      ["alone-at-night", "how-often-how-old"],
+      ["alone-at-night", "how-often-how-old"],
+      ["alone-at-night", "how-often-how-old"]
+    ],
+    "sources": [
+      {
+        "source": "postgres-explain",
+        "for": "The query plan shows how much of a table is read"
+      },
+      {
+        "source": "aws-caching-strategies",
+        "for": "What a cache that expires saves, and what it costs"
+      }
+    ]
+  }
+}

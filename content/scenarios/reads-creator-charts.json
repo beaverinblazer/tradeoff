@@ -1,0 +1,40 @@
+{
+  "id": "reads-creator-charts",
+  "card": "fork",
+  "decision": 6,
+  "domain": "video",
+  "text": "Everybody who puts videos on a video site has a page with five charts: views by day, by country, by age, by phone and by time watched. The five have been the same for years. For one person the database adds up as many as 80 million rows. That took a minute, and after two weeks of work on the queries it takes twenty seconds. Most people look once a week. They would be content with the numbers up to last night.",
+  "reasons": [
+    {
+      "id": "heavy-known-sum",
+      "text": "It is always the same large sum, and last night’s result is good enough"
+    },
+    {
+      "id": "more-power",
+      "text": "Twenty seconds for one page show that the database is too small"
+    },
+    {
+      "id": "looked-at-again",
+      "text": "People come back to their charts, so the last result can be shown again"
+    }
+  ],
+  "key": {
+    "answer": "D",
+    "why": "Adding up 80 million rows takes time, however well the query is written. But everybody knows today which five sums will be asked for tomorrow. So they can be done at night, and the page reads a few finished numbers. A copy kept from the last visit would be a week old, or gone, just when it is needed.",
+    "cost": "The charts end last night. And the sums are done for everybody, also for those who never look.",
+    "whatFlips": "If people could put together charts of their own, nobody would know which sums to do.",
+    "reason": "heavy-known-sum",
+    "decidedBy": [
+      "adds up as many as 80 million rows",
+      "The five have been the same for years",
+      "numbers up to last night"
+    ],
+    "runs": ["D", "D", "D"],
+    "sources": [
+      {
+        "source": "azure-materialized-view",
+        "for": "A prepared result helps when the sums are heavy and their form is known, and it can be a little old"
+      }
+    ]
+  }
+}

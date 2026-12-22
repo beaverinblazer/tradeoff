@@ -1,0 +1,32 @@
+{
+  "id": "cache-night-report",
+  "card": "note",
+  "note": "what-a-full-cache-throws-away",
+  "domain": "stays",
+  "text": "A cache is full of the homes that guests look at most. When it needs room, it throws out what nobody has touched for the longest time. At four in the morning a report reads every one of 900,000 homes once, through the same cache. At seven the first guests arrive.",
+  "choices": [
+    {
+      "id": "slow-morning",
+      "text": "The first hours of the day are slow, because the favourite homes are gone"
+    },
+    {
+      "id": "quick-morning",
+      "text": "The morning is quicker than usual, because every home has just been read"
+    },
+    {
+      "id": "no-change",
+      "text": "Nothing changes, because the favourites are read far more often"
+    }
+  ],
+  "key": {
+    "answer": "slow-morning",
+    "why": "This rule looks only at when something was last touched, not how often. After the report, the homes touched last are the ones it read last, whether anybody likes them or not. A rule that counts reads would have kept the favourites. So would a report that doesn’t use the cache.",
+    "runs": ["slow-morning", "slow-morning", "slow-morning"],
+    "sources": [
+      {
+        "source": "redis-eviction",
+        "for": "A cache has a limit, and a rule for what goes when it is reached: by last use, by how often it is used, at random, or nothing at all"
+      }
+    ]
+  }
+}

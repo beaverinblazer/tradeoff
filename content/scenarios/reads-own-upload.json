@@ -1,0 +1,37 @@
+{
+  "id": "reads-own-upload",
+  "card": "price",
+  "decision": 6,
+  "domain": "video",
+  "text": "A video site has one main database and three copies of it. All pages that show lists now read from the copies, and the site has become quick again. Somebody uploads a film, is told “Saved!” and goes back to “My videos”.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "own-change",
+      "text": "That people always find what they have just saved"
+    },
+    {
+      "id": "quick-lists",
+      "text": "That long lists open quickly"
+    },
+    {
+      "id": "one-copy-breaks",
+      "text": "That the site goes on when one of the copies breaks"
+    },
+    {
+      "id": "different-questions",
+      "text": "That people may search and sort as they like"
+    }
+  ],
+  "key": {
+    "answer": "own-change",
+    "why": "The film is in the main database, but the list comes from a copy, and the copies follow a little later. So for a moment the film seems to be lost, and some people will upload it again. Often it helps to read one’s own videos from the main database for a short while after a change.",
+    "runs": ["own-change", "own-change", "own-change"],
+    "sources": [
+      {
+        "source": "aws-read-replicas",
+        "for": "Copies take over reads, and are updated a little later"
+      }
+    ]
+  }
+}

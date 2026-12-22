@@ -1,0 +1,39 @@
+{
+  "id": "reads-team-members",
+  "card": "fork",
+  "decision": 6,
+  "domain": "community",
+  "text": "In an app for sports clubs, every photo and every message first asks one question: is this person in the team? That is 20,000 questions a second, about the same few thousand teams, and more than the database can take. A photo may wait five milliseconds for the answer. If somebody has been taken out of a children’s team, the next question must already get a no. There is one small program through which people join and leave.",
+  "reasons": [
+    {
+      "id": "next-one-is-right",
+      "text": "The very next answer must be right and quick, and one program makes all the changes"
+    },
+    {
+      "id": "same-teams",
+      "text": "The same few thousand teams are asked for all day, and members seldom change"
+    },
+    {
+      "id": "too-many",
+      "text": "There are too many questions for one database, so they must be shared out"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "The questions repeat, so a kept answer helps. But one that is a minute old would show children’s photos to somebody who has just been taken out. Since all joining and leaving goes through one program, it can write each change into the copy as well. Then the next question is answered correctly, and in time.",
+    "cost": "Each change is written twice, also for teams that nobody looks at. And if the second write fails, somebody must notice at once.",
+    "whatFlips": "If clubs could change their teams in other programs too, the copy would miss changes, and nobody would know.",
+    "reason": "next-one-is-right",
+    "decidedBy": [
+      "the next question must already get a no",
+      "one small program through which people join and leave"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-caching-strategies",
+        "for": "Writing to the cache with every change keeps it up to date, and also fills it with things nobody reads"
+      }
+    ]
+  }
+}

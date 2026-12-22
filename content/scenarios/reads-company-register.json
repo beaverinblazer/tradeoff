@@ -1,0 +1,40 @@
+{
+  "id": "reads-company-register",
+  "card": "fork",
+  "decision": 6,
+  "domain": "public",
+  "text": "Anybody may search the country’s register of companies: by name, town, founder, year, trade, or any mixture of these. Hardly two searches are alike. Each takes about eight milliseconds, and two people have spent a month on making it that quick. Since banks may search too, there are 6,000 a second, and the database is at its limit. A few hundred companies are added or changed each day. If they show up some seconds late, nobody minds.",
+  "reasons": [
+    {
+      "id": "never-the-same",
+      "text": "The searches are quick but never the same, and there are too many of them"
+    },
+    {
+      "id": "hardly-changes",
+      "text": "The register hardly changes, so an answer stays right for a long time"
+    },
+    {
+      "id": "still-too-slow",
+      "text": "Eight milliseconds are too long at 6,000 searches a second"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Each search is as quick as it will get, and there are simply too many for one machine. An answer that was kept for the next person would rarely be asked for again, although it would stay right for days. So several databases with the same content share the searches among them, and a few seconds’ delay is allowed.",
+    "cost": "Two or three more databases to pay for. Now and then a new company can’t be found for some seconds.",
+    "whatFlips": "If most of the 6,000 asked for the same few hundred companies, keeping those answers would be far cheaper.",
+    "reason": "never-the-same",
+    "decidedBy": ["Hardly two searches are alike", "the database is at its limit"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "aws-read-replicas",
+        "for": "Copies take over reads, and are updated a little later"
+      },
+      {
+        "source": "postgres-indexes",
+        "for": "An index finds rows without going through the whole table, and adds work to every change"
+      }
+    ]
+  }
+}
