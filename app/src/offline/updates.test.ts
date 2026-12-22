@@ -149,7 +149,11 @@ describe('a new version', () => {
 
   it('is not seen in the first copy of the version that is open', async () => {
     workers.controller = null;
+    const fetching = vi.fn(fetch);
+    vi.stubGlobal('fetch', fetching);
     await start();
+    // Without a worker the page would be downloaded a second time to look.
+    expect(fetching).not.toHaveBeenCalled();
     workers.controller = {};
     await takesOver('v1');
     go('#/today', '#/day');

@@ -20,7 +20,7 @@ async function checked(
   path: string,
   response: Response | undefined,
 ): Promise<Response | undefined> {
-  if (!response?.ok) return undefined;
+  if (!response) return undefined;
   const bytes = await response.arrayBuffer();
   if (!(await isFrom(release, path, bytes))) return undefined;
   // A response of its own: a redirected one can't answer for a page. The bytes are unpacked by now.

@@ -18,7 +18,6 @@ const versionIn = (page: Document) =>
 /** The version that opens when this page is loaded again. */
 async function nextVersion(): Promise<string | undefined> {
   const response = await fetch('/', { cache: 'no-cache' });
-  if (!response.ok) return undefined;
   return versionIn(new DOMParser().parseFromString(await response.text(), 'text/html'));
 }
 
