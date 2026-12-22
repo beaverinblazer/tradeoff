@@ -21,7 +21,7 @@
   "key": {
     "answer": "old-price",
     "why": "The table is built with care, and asked at midnight it gave the best answer that it had: the old price. The new one came ten hours later, and the program had long moved on. It doesn’t go back by itself because a table has changed. So there are two times: from when a price holds, and from when we know it. Prices should be typed in before they hold. If that goes wrong, somebody has to work out Tuesday once more.",
-    "runs": [],
+    "runs": ["old-price", "old-price", "old-price"],
     "sources": [
       {
         "source": "flink-joins",

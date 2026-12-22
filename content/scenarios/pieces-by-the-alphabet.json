@@ -21,7 +21,7 @@
   "key": {
     "answer": "nearly-all-travels",
     "why": "A machine that gets a piece at random has its data in 3 of 100 cases. For the other 97 the data comes across the network: 19.4 terabytes at 10 gigabytes a second, 32 minutes. If the part that hands them out looks where the data lies, most machines read from their own disks, and the network has hardly anything to do. It is cheaper to send the work to the data than the data to the work.",
-    "runs": [],
+    "runs": ["nearly-all-travels", "nearly-all-travels", "nearly-all-travels"],
     "sources": [
       {
         "source": "mapreduce-2004",

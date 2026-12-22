@@ -29,7 +29,7 @@
       "the store charges €1,000",
       "each run costs €100"
     ],
-    "runs": [],
+    "runs": ["B", "B", "B"],
     "sources": [
       {
         "source": "snowflake-snowpark",

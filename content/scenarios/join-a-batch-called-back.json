@@ -7,21 +7,21 @@
   "choices": [
     {
       "id": "monday-and-wednesday",
-      "text": "Monday for the price, and Wednesday for the batch"
+      "text": "Monday for the price, Wednesday for the batch"
     },
     {
       "id": "monday-for-both",
-      "text": "Monday for both, since that is when it was sold"
+      "text": "Monday for price and batch, since that is when it was sold"
     },
     {
       "id": "wednesday-for-both",
-      "text": "Wednesday for both, since that is when the program hears of it"
+      "text": "Wednesday for price and batch, since the program hears of it then"
     }
   ],
   "key": {
     "answer": "monday-and-wednesday",
     "why": "The customer has paid what it cost on Monday, and nothing that happens later changes that. But the medicine was just as bad on Monday, only nobody knew it yet. Whoever looks up what was known then lets the customer go on taking it. So “then or now” isn’t a question for the tool, and not even one for the program. Each table has its own answer: what was agreed counts as it was, and what we have learnt counts as it is.",
-    "runs": [],
+    "runs": ["monday-and-wednesday", "monday-and-wednesday", "monday-and-wednesday"],
     "sources": [
       {
         "source": "flink-joins",

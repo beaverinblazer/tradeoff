@@ -21,7 +21,7 @@
   "key": {
     "answer": "one-of-two",
     "why": "One permit fewer: the number goes down by one, and that is all. But if the one that goes was the dearest, which one is it now? The number that was kept ready doesn’t know, for it has forgotten all the others. A number that is kept ready can only follow a change if the old number and the change are enough to make the new one. For a count and a sum they are, in both directions. For the largest and the smallest only when something is added.",
-    "runs": [],
+    "runs": ["one-of-two", "one-of-two", "one-of-two"],
     "sources": [
       {
         "source": "noria-2018",

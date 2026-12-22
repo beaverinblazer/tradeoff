@@ -21,7 +21,7 @@
   "key": {
     "answer": "list-early-number-late",
     "why": "The list is read some five million times before it changes. If it is made once and kept, that is five million times less work. With the number it is the other way round: it changes 150 times between two readers, so 149 of 150 would be worked out for nobody. It is the same page and the same readers. What decides is how often something is read before it is new again. (If the number may be a few seconds old, that is cheaper still.)",
-    "runs": [],
+    "runs": ["list-early-number-late", "list-early-number-late", "list-early-number-late"],
     "sources": [
       {
         "source": "noria-2018",

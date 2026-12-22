@@ -21,7 +21,7 @@
   "key": {
     "answer": "up-to-ten-minutes",
     "why": "If the program crashes, whatever is behind the curtain is thrown away, and the program sends it again. So nothing is there twice, and nothing is missing. In return everything waits for the next saved state, on good days too, and there are many more of those. If the accounts can’t wait for ten minutes, the program has to save more often. For books that somebody reads in the evening, it costs nothing.",
-    "runs": [],
+    "runs": ["up-to-ten-minutes", "up-to-ten-minutes", "up-to-ten-minutes"],
     "sources": [
       {
         "source": "flink-kafka-connector",
