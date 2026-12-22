@@ -1,0 +1,32 @@
+{
+  "id": "acting-three-programs",
+  "card": "note",
+  "note": "an-app-that-acts-for-you",
+  "domain": "clinics",
+  "text": "A doctor’s practice has typed its password for the lab’s page into three programs. One fetches results, one writes letters, one sends bills. From June on, the practice no longer trusts the one for letters.",
+  "choices": [
+    {
+      "id": "all-three-out",
+      "text": "A new password shuts all three out"
+    },
+    {
+      "id": "lab-can-tell",
+      "text": "The lab can shut out this one, since it sees which program is asking"
+    },
+    {
+      "id": "delete-it",
+      "text": "It is enough to delete the program from the computers of the practice"
+    }
+  ],
+  "key": {
+    "answer": "all-three-out",
+    "why": "All three show the same password, so to the lab each of them is simply the practice. And deleting the program doesn’t take the password away from its maker, who may have kept it. If each program had its own yes, the practice could take back one and leave two.",
+    "runs": ["all-three-out", "all-three-out", "all-three-out"],
+    "sources": [
+      {
+        "source": "rfc-6749",
+        "for": "The user signs in at the service itself, and the other app gets a token for a part of it, never the password"
+      }
+    ]
+  }
+}

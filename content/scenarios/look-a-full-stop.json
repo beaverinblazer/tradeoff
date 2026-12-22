@@ -1,0 +1,36 @@
+{
+  "id": "look-a-full-stop",
+  "card": "note",
+  "note": "when-we-look-at-customers-data",
+  "domain": "documents",
+  "text": "In a program for contracts, whoever in support opens a customer’s file has to type in a reason first. The team shows its numbers for last month: 1,000 files opened, 1,000 reasons. A customer asks to see them. In 900 cases the reason is a single full stop.",
+  "choices": [
+    {
+      "id": "nobody-reads",
+      "text": "Nobody has read the reasons until now, and support knows it"
+    },
+    {
+      "id": "each-was-needed",
+      "text": "Each look was needed, or support would not have taken the trouble to type"
+    },
+    {
+      "id": "field-is-useless",
+      "text": "The field can go, since it obviously has no use"
+    }
+  ],
+  "key": {
+    "answer": "nobody-reads",
+    "why": "People type a full stop when they have learnt that a full stop will do. The field can be useful, but not by itself: somebody has to look at twenty of the reasons each week, and ask. It would help to link each look to the customer’s question. Then nobody has to type, and one can see what has no question behind it.",
+    "runs": ["nobody-reads", "nobody-reads", "nobody-reads"],
+    "sources": [
+      {
+        "source": "owasp-logging",
+        "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+      },
+      {
+        "source": "azure-customer-lockbox",
+        "for": "How one company lets its support look at customers’ data: a request with a reason, a yes, and only for a while"
+      }
+    ]
+  }
+}

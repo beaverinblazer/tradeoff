@@ -1,0 +1,7 @@
+{
+  "id": "circleci-2023",
+  "title": "CircleCI: Incident report for the security incident of January 4, 2023",
+  "url": "https://circleci.com/blog/jan-4-2023-incident-report/",
+  "kind": "postmortem",
+  "opened": "2026-12-22"
+}

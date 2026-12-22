@@ -1,0 +1,36 @@
+{
+  "id": "after-open-since-march",
+  "card": "note",
+  "note": "the-first-day-after-a-break-in",
+  "domain": "payments",
+  "text": "In September a payment company finds a hole in its program and closes it on the same day. It was there since March, and through it one could read the bank details of 12,000 shops. The program doesn’t write down who reads them. The draft of the letter to the shops says: “We have no sign that anybody did.”",
+  "choices": [
+    {
+      "id": "as-if-all",
+      "text": "The company has to act as if all 12,000 had been read"
+    },
+    {
+      "id": "no-sign-no-leak",
+      "text": "The company can take it that nobody read them, or there would be some sign"
+    },
+    {
+      "id": "only-if-complaints",
+      "text": "The company has to look only at those shops that have complained of something odd"
+    }
+  ],
+  "key": {
+    "answer": "as-if-all",
+    "why": "The sentence in the draft is true, and it misleads. There is no sign because nobody wrote anything down, for six months. It would be worth something if there were a log and it were empty. So the letter should say what could be read, since when, and that nobody can tell if it was.",
+    "runs": ["as-if-all", "as-if-all", "as-if-all"],
+    "sources": [
+      {
+        "source": "nist-incident-response",
+        "for": "Containing a break-in, keeping the evidence, and finding out how far it went"
+      },
+      {
+        "source": "gdpr-33",
+        "for": "The authority is told within 72 hours of noticing, unless a risk to people is unlikely; the rest may follow in steps"
+      }
+    ]
+  }
+}

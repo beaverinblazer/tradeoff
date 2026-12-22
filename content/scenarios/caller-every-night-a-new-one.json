@@ -1,0 +1,20 @@
+{
+  "id": "caller-every-night-a-new-one",
+  "card": "shift",
+  "decision": 47,
+  "domain": "logistics",
+  "text": "Eight carriers fetch their freight papers from a warehouse with their own programs. Each has a secret key. Replacing one means two phone calls and a day on which nothing works, so it is done once a year. Last year one of the keys was found in an old email.",
+  "option": "B",
+  "newFact": "The warehouse has found a way: each carrier’s program can now fetch a new key by itself every night. For one hour both work, then the old one is ended.",
+  "key": {
+    "answer": "more",
+    "why": "What spoke against the keys was the replacing. It hurt, so nobody did it, and a key in an old email went on working for months. Now it works until the next night, and nobody has to call anybody. With eight carriers there was never much else against it. Whoever steals tonight’s key still has a day, though, and may even fetch the next one. So somebody should look if one of the eight suddenly asks from two places.",
+    "runs": ["more", "more", "more"],
+    "sources": [
+      {
+        "source": "owasp-secrets-management",
+        "for": "A secret needs an owner and a way to be replaced quickly: both keys work for a while, then the old one is ended"
+      }
+    ]
+  }
+}

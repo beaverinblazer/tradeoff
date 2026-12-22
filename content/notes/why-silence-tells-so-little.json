@@ -1,0 +1,18 @@
+{
+  "id": "why-silence-tells-so-little",
+  "area": "failure-and-overload",
+  "title": "Why silence tells you so little",
+  "text": "You ask another machine, and no answer comes. Perhaps the question got lost. Perhaps it is waiting in a queue. Perhaps the other machine has stopped, or it is thinking, or it did everything and only its answer got lost. From here, all of that looks the same.\nSo when a time limit runs out, you know one thing: that you have stopped waiting. That is not a no. It is an “I don’t know”, and a program needs a plan for that as well: ask what happened, or do again what does no harm twice.",
+  "decisions": [24],
+  "sources": [
+    {
+      "source": "aws-distributed-challenges",
+      "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+    },
+    {
+      "source": "stripe-low-level-errors",
+      "for": "After a lost connection, or an error on the other side, it isn’t clear whether the work was done"
+    }
+  ],
+  "ddia": [9]
+}

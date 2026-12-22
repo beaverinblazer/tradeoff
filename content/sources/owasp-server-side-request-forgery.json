@@ -1,0 +1,7 @@
+{
+  "id": "owasp-server-side-request-forgery",
+  "title": "OWASP: Server-Side Request Forgery Prevention Cheat Sheet",
+  "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

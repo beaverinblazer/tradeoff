@@ -1,0 +1,36 @@
+{
+  "id": "strangers-code-only-dates",
+  "card": "note",
+  "note": "code-we-did-not-write",
+  "domain": "payments",
+  "text": "The program that pays out money to 8,000 shops uses a library of forty lines. It writes dates so that they look nice. Twice a year the team looks at the large libraries. Beside this one it says: “only dates”.",
+  "choices": [
+    {
+      "id": "whatever-we-can",
+      "text": "Whoever takes it over can pay out money"
+    },
+    {
+      "id": "wrong-dates",
+      "text": "Whoever takes it over can do no more than write wrong dates"
+    },
+    {
+      "id": "forty-lines",
+      "text": "It is the safest of all, as in forty lines anybody would see something strange"
+    }
+  ],
+  "key": {
+    "answer": "whatever-we-can",
+    "why": "Forty lines are what it has today. The next version can have as many as it likes, and it runs inside the payout program, with all its rights. What a library is for says nothing about what it can do. Perhaps the forty lines are better written by the team itself.",
+    "runs": ["whatever-we-can", "whatever-we-can", "whatever-we-can"],
+    "sources": [
+      {
+        "source": "slsa-threats",
+        "for": "Where a stranger’s code can get into what we build, dependencies among them"
+      },
+      {
+        "source": "owasp-supply-chain",
+        "for": "A list of all that is in there, fixed versions, and watching for known holes"
+      }
+    ]
+  }
+}

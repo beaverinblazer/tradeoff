@@ -1,0 +1,43 @@
+{
+  "id": "straight-from-the-main-database",
+  "number": 16,
+  "kind": "challenge-drill",
+  "title": "Straight from the main database, and two more",
+  "version": 1,
+  "unit": 7,
+  "after": "the-other-contract",
+  "decisions": [24, 25],
+  "persona": "You are three people, one after the other, each from another company and proud of a new design. All three are full of energy and like short answers. They are honest: what they don’t know, they say.",
+  "pitches": [
+    "We deliver food. Our menus come from a service of their own, and last month it was down for an hour. That won’t happen to us again. If the menu service is down, the app now reads the menus straight from the main database. “They are all in there anyway!”\nIf I ask:\n- At lunch the menu service gives out 5,000 menus a second.\n- The main database also takes the orders. If I ask what it can carry: about 800 more reads a second. “But it is a very good database.”\n- If I ask whether it has been tried: once, at night, by one person. “It was lovely.”\n- Menus change once or twice a day. The app throws the last menu away when it is closed.",
+    "We print posters, and our program orders the paper by itself. If the paper mill doesn’t answer within five seconds, the program orders again, five times at most. So we never run out. It took one person two weeks, and the presses haven’t stood still since.\nIf I ask:\n- The mill usually answers in one second. If I ask about slow days: on Monday mornings it takes eight.\n- An order is one truck, for €9,000. The orders carry no number of their own.\n- Only if I ask what the mill does with a second order, or what happened last Monday: five trucks came. “We have a lot of paper now. We thought the mill had made a mistake.”\n- There is paper in the hall for six days.",
+    "We sell tickets for a museum on the web. Our new page is honest: if anything on it doesn’t work, people see a clear message and no half page. “Nobody likes half a page.” There are the free places, the payment, the weather for the day, and a little film about dinosaurs.\nIf I ask:\n- The weather comes from a free service. If I ask how often it is down: about two hours a week, mostly on Saturdays.\n- On a Saturday we sell 400 tickets an hour, at €15.\n- If I ask what people do when they see the message: some call. Most of them go to the zoo.\n- To sell a ticket we need the free places and the payment. “But the dinosaurs are very popular.”"
+  ],
+  "hiddenFlaws": [
+    "The menus: the second way leads through the one thing that everybody needs. 5,000 reads a second go to a database that has room for 800, so an hour without menus becomes an hour without orders. The last menu, kept on the phone or beside the menu service, would harm nobody.",
+    "The paper: no answer is not a no. On Mondays the mill needs eight seconds, so the program orders again although the first order was taken, and each one is a truck for €9,000. Without a number that marks an order as the same one, the program must not send it twice. And with paper for six days nobody has to hurry.",
+    "The museum: the weather takes the whole page with it. For two hours a week nobody can buy a ticket, about €12,000, because of a small sun in the corner. Free places and payment are needed. The rest can be missing, if the page says so."
+  ],
+  "guide": [
+    {
+      "dimension": "The best question",
+      "scores": [
+        "No question, or a lecture",
+        "A question about a detail that changes nothing",
+        "A fair question about cost or time, but not about the moment when something fails",
+        "Asks what the other side does or can carry in that moment, or whether the way has been used",
+        "Asks one of these so clearly that the plan can’t go on without an answer"
+      ]
+    },
+    {
+      "dimension": "What you made of the answer",
+      "scores": [
+        "No second question",
+        "Changes the subject",
+        "Asks for more of the same",
+        "Uses the answer: goes on to what it leads to for customers or for money",
+        "Uses it, and says which answer would change the plan, without drawing a new one"
+      ]
+    }
+  ]
+}

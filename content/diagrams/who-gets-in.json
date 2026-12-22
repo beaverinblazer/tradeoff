@@ -1,0 +1,563 @@
+{
+  "id": "who-gets-in",
+  "title": "Who gets in",
+  "boxes": [
+    {
+      "id": "phones",
+      "label": "Phones",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 1,
+      "until": 5
+    },
+    {
+      "id": "gateway",
+      "label": "Gateway",
+      "kind": "service",
+      "column": 0,
+      "row": 1,
+      "from": 1
+    },
+    {
+      "id": "order-service",
+      "label": "Orders",
+      "kind": "service",
+      "column": 1,
+      "row": 0,
+      "from": 1,
+      "until": 5
+    },
+    {
+      "id": "menu-service",
+      "label": "Menus",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "payment-service",
+      "label": "Payments",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "courier-service",
+      "label": "Couriers",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "sign-in-store",
+      "label": "Sign-in store",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 1,
+      "until": 4
+    },
+    {
+      "id": "courier-phone",
+      "label": "Courier’s phone",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "false-page",
+      "label": "False page",
+      "kind": "external",
+      "column": 1,
+      "row": 2,
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "restaurants",
+      "label": "Owners",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "report-service",
+      "label": "Sales report",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 4,
+      "until": 5
+    },
+    {
+      "id": "sales",
+      "label": "Sales",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "back-office",
+      "label": "Back office",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 5,
+      "until": 6
+    },
+    {
+      "id": "receipts",
+      "label": "Receipts",
+      "kind": "service",
+      "column": 1,
+      "row": 3,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "support-page",
+      "label": "Support page",
+      "kind": "service",
+      "column": 1,
+      "row": 4,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "rules-orders",
+      "label": "Its own rules",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "rules-office",
+      "label": "Its own rules",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "rules-report",
+      "label": "Its own rules",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "rules-receipts",
+      "label": "Its own rules",
+      "kind": "store",
+      "column": 2,
+      "row": 3,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "rules-support",
+      "label": "Its own rules",
+      "kind": "store",
+      "column": 2,
+      "row": 4,
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "owner",
+      "label": "Owner",
+      "kind": "client",
+      "column": 0,
+      "row": 0,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "bookkeeper",
+      "label": "Book-keeper",
+      "kind": "client",
+      "column": 0,
+      "row": 2,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "two-restaurants",
+      "label": "Two of the nine",
+      "kind": "store",
+      "column": 2,
+      "row": 0,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "seven-restaurants",
+      "label": "The other seven",
+      "kind": "store",
+      "column": 2,
+      "row": 2,
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "chain-server",
+      "label": "Chain’s server",
+      "kind": "external",
+      "column": 0,
+      "row": 2,
+      "from": 7
+    },
+    {
+      "id": "orders-again",
+      "label": "Orders",
+      "kind": "service",
+      "column": 1,
+      "row": 1,
+      "from": 7
+    },
+    {
+      "id": "order-table",
+      "label": "Order table",
+      "kind": "store",
+      "column": 2,
+      "row": 1,
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "photo-service",
+      "label": "Small photos",
+      "kind": "service",
+      "column": 1,
+      "row": 2,
+      "from": 8
+    },
+    {
+      "id": "pay-service",
+      "label": "Couriers’ pay",
+      "kind": "service",
+      "column": 2,
+      "row": 1,
+      "from": 8
+    },
+    {
+      "id": "library",
+      "label": "Free library",
+      "kind": "external",
+      "column": 1,
+      "row": 3,
+      "from": 8
+    },
+    {
+      "id": "bank",
+      "label": "Bank",
+      "kind": "external",
+      "column": 2,
+      "row": 2,
+      "from": 8
+    }
+  ],
+  "arrows": [
+    {
+      "id": "phones-ask",
+      "start": "phones",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 1,
+      "until": 5
+    },
+    {
+      "id": "to-orders",
+      "start": "gateway",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 1,
+      "until": 3
+    },
+    {
+      "id": "to-orders-too",
+      "start": "gateway",
+      "end": "order-service",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "to-menus",
+      "start": "gateway",
+      "end": "menu-service",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "to-payments",
+      "start": "gateway",
+      "end": "payment-service",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "to-couriers",
+      "start": "gateway",
+      "end": "courier-service",
+      "kind": "waits",
+      "from": 1,
+      "until": 2
+    },
+    {
+      "id": "orders-ask-who",
+      "start": "order-service",
+      "end": "sign-in-store",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "menus-ask-who",
+      "start": "menu-service",
+      "end": "sign-in-store",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "payments-ask-who",
+      "start": "payment-service",
+      "end": "sign-in-store",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "couriers-ask-who",
+      "start": "courier-service",
+      "end": "sign-in-store",
+      "kind": "waits",
+      "from": 1,
+      "until": 1
+    },
+    {
+      "id": "signing-in",
+      "start": "gateway",
+      "end": "sign-in-store",
+      "kind": "waits",
+      "from": 2,
+      "until": 4
+    },
+    {
+      "id": "shows-proof",
+      "start": "courier-phone",
+      "end": "gateway",
+      "label": "proof",
+      "kind": "waits",
+      "from": 2,
+      "until": 3
+    },
+    {
+      "id": "courier-types",
+      "start": "courier-phone",
+      "end": "false-page",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "page-passes-on",
+      "start": "false-page",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 3,
+      "until": 3
+    },
+    {
+      "id": "owners-ask",
+      "start": "restaurants",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "to-report",
+      "start": "gateway",
+      "end": "report-service",
+      "kind": "waits",
+      "from": 4,
+      "until": 5
+    },
+    {
+      "id": "reads-sales",
+      "start": "report-service",
+      "end": "sales",
+      "kind": "waits",
+      "from": 4,
+      "until": 4
+    },
+    {
+      "id": "to-back-office",
+      "start": "gateway",
+      "end": "back-office",
+      "kind": "waits",
+      "from": 5,
+      "until": 6
+    },
+    {
+      "id": "to-receipts",
+      "start": "gateway",
+      "end": "receipts",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "to-support",
+      "start": "gateway",
+      "end": "support-page",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "orders-rules",
+      "start": "order-service",
+      "end": "rules-orders",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "office-rules",
+      "start": "back-office",
+      "end": "rules-office",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "report-rules",
+      "start": "report-service",
+      "end": "rules-report",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "receipts-rules",
+      "start": "receipts",
+      "end": "rules-receipts",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "support-rules",
+      "start": "support-page",
+      "end": "rules-support",
+      "kind": "waits",
+      "from": 5,
+      "until": 5
+    },
+    {
+      "id": "owner-asks",
+      "start": "owner",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "bookkeeper-asks",
+      "start": "bookkeeper",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "opens-two",
+      "start": "back-office",
+      "end": "two-restaurants",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "opens-seven",
+      "start": "back-office",
+      "end": "seven-restaurants",
+      "kind": "waits",
+      "from": 6,
+      "until": 6
+    },
+    {
+      "id": "chain-fetches",
+      "start": "chain-server",
+      "end": "gateway",
+      "kind": "waits",
+      "from": 7
+    },
+    {
+      "id": "fetches-orders",
+      "start": "gateway",
+      "end": "orders-again",
+      "kind": "waits",
+      "from": 7
+    },
+    {
+      "id": "reads-orders",
+      "start": "orders-again",
+      "end": "order-table",
+      "kind": "waits",
+      "from": 7,
+      "until": 7
+    },
+    {
+      "id": "orders-photos",
+      "start": "orders-again",
+      "end": "photo-service",
+      "kind": "waits",
+      "from": 8
+    },
+    {
+      "id": "orders-pay",
+      "start": "orders-again",
+      "end": "pay-service",
+      "kind": "does-not-wait",
+      "from": 8
+    },
+    {
+      "id": "library-comes-in",
+      "start": "library",
+      "end": "photo-service",
+      "kind": "does-not-wait",
+      "from": 8
+    },
+    {
+      "id": "pays",
+      "start": "pay-service",
+      "end": "bank",
+      "kind": "waits",
+      "from": 8
+    }
+  ]
+}

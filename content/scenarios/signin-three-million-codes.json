@@ -1,0 +1,48 @@
+{
+  "id": "signin-three-million-codes",
+  "card": "fork",
+  "decision": 43,
+  "domain": "community",
+  "text": "In an app for hobby photographers, thieves open about 900 accounts a week. They have the right passwords, which people also used on some other site that was broken into. A code by text message as a second step would stop that. But members sign in three million times a month, each message costs five cents, and the app earns €90,000 a month. In a trial with a code from an extra app, four in a hundred set it up. All members use the app on a phone, and the phones are at most four years old. Whoever is locked out talks to one of twelve people, who ask about the member’s pictures.",
+  "reasons": [
+    {
+      "id": "nothing-to-reuse",
+      "text": "There must be nothing left that people could use elsewhere too, and it may not cost anything each time"
+    },
+    {
+      "id": "large-provider",
+      "text": "A large provider knows better how to recognise a stolen password than twelve people do"
+    },
+    {
+      "id": "stricter-passwords",
+      "text": "Members choose bad passwords, so these must become longer and be checked against lists"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Three million messages at five cents are €150,000 a month, more than the app earns. The extra app costs nothing, but 96 of 100 don’t want it. A key in the phone solves both: it is made for this app alone, so no other site can lose it, and to use it costs neither money nor a second step. The phones are new enough. A large provider would work as well, if the members had an account there; the case doesn’t say so. And a stricter password can be stolen elsewhere just the same.",
+    "cost": "The twelve people get more to do: whoever loses a phone needs a way back that can’t be talked open.",
+    "whatFlips": "If a third of the members came with old phones or shared computers, many of them would be left outside the door.",
+    "reason": "nothing-to-reuse",
+    "decidedBy": [
+      "which people also used on some other site",
+      "each message costs five cents",
+      "at most four years old"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "owasp-credential-stuffing",
+        "for": "Passwords stolen from one site are tried on others; a second factor or a passkey stops most of that"
+      },
+      {
+        "source": "nist-authentication",
+        "for": "Passwords and codes that are typed in can be passed on by a false page; a key bound to the real address can’t"
+      },
+      {
+        "source": "nist-authentication",
+        "for": "Getting back into an account needs a way of its own, and people should have two ways to sign in"
+      }
+    ]
+  }
+}

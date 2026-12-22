@@ -1,0 +1,48 @@
+{
+  "id": "reach-one-large-customer",
+  "card": "compare",
+  "decision": 48,
+  "cases": [
+    {
+      "domain": "events",
+      "text": "A ticket seller has eight complete systems, and each serves some of the organisers. When the third one failed in May, the other seven went on as they should. But the football league is in the third. Seven visitors in ten found nothing that evening."
+    },
+    {
+      "domain": "platform",
+      "text": "A platform for programmers has divided its customers among twenty systems. On Wednesday number twelve stood still. “One customer affected,” said the report. That customer has 11,000 programmers. All the others together have 5,000."
+    }
+  ],
+  "choices": [
+    {
+      "id": "shared-part",
+      "text": "All the systems hang on the same part, and that was what failed"
+    },
+    {
+      "id": "several-needed",
+      "text": "Much of the work needs several systems at the same time"
+    },
+    {
+      "id": "all-at-once",
+      "text": "New versions reach all systems in the same moment"
+    },
+    {
+      "id": "one-is-most",
+      "text": "One customer is larger than all the others together, and is in one system"
+    }
+  ],
+  "key": {
+    "answer": "one-is-most",
+    "why": "The cuts were made between customers, and one customer is most of the people. So the systems look like eighths and twentieths, and one of them is really more than half. Count people, not systems. And then either the large customer gets divided too, by leagues or by teams, or everybody says honestly how far a failure can reach.",
+    "runs": ["one-is-most", "one-is-most", "one-is-most"],
+    "sources": [
+      {
+        "source": "aws-cells",
+        "for": "Complete copies for a part of the customers keep a fault or a bad release from reaching the others"
+      },
+      {
+        "source": "azure-sharding",
+        "for": "Parts that are divided by customer can become very unequal, because customers are"
+      }
+    ]
+  }
+}

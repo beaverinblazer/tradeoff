@@ -1,0 +1,48 @@
+{
+  "id": "limit-a-fresh-name",
+  "card": "compare",
+  "decision": 26,
+  "cases": [
+    {
+      "domain": "documents",
+      "text": "A program for documents makes 50 printable copies free for every new account. An account needs only an email address. Somebody has made 900 mailboxes in one night, and with them 45,000 copies of recipe books."
+    },
+    {
+      "domain": "public",
+      "text": "A swimming pool gives away places in its courses on the web. Each address may ask 20 times an hour. Parents who share their office’s line reach that before lunch. A program that asks from another address each time has already taken 60 places. It rents 100,000 addresses for a few euros."
+    }
+  ],
+  "choices": [
+    {
+      "id": "too-high",
+      "text": "The limit is so high that nobody honest ever reaches it"
+    },
+    {
+      "id": "cheap-to-have",
+      "text": "What is counted can be had again and again for next to nothing"
+    },
+    {
+      "id": "unequal-work",
+      "text": "One request costs far more than another, but each counts as one"
+    },
+    {
+      "id": "shared-name",
+      "text": "Several honest people share what is counted, and are stopped together"
+    }
+  ],
+  "key": {
+    "answer": "cheap-to-have",
+    "why": "A limit is only as good as what it counts. Mailboxes and addresses cost next to nothing, so whoever wants more takes a new one, and every count starts at zero. Lower limits would hit the honest first, as with the parents. Count something that is hard to have twice: a payment card, a contract, the child’s number at the town hall.",
+    "runs": ["cheap-to-have", "cheap-to-have", "cheap-to-have"],
+    "sources": [
+      {
+        "source": "cloudflare-rate-limits",
+        "for": "Counting by address at the edge, and that visitors behind one address are counted together"
+      },
+      {
+        "source": "aws-fairness",
+        "for": "A limit needs to know which caller a request belongs to"
+      }
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "id": "what-a-connection-promises",
+  "area": "failure-and-overload",
+  "title": "What a connection promises",
+  "text": "A connection between two programs promises this much: what arrives, arrives in the right order and without gaps. If a piece gets lost, it is sent again.\nIt doesn’t promise that anything arrives, or by when. Lines are full, machines are busy, and there is no longest delay. So no time limit is the right one. A short one takes the slow for dead, and with a long one you wait for the dead.\nAnd “received” is said by the other machine, not by the program on it. Whether the work is done, only that program can say, in an answer of its own.",
+  "decisions": [24],
+  "sources": [
+    {
+      "source": "rfc-9293",
+      "for": "What a TCP connection promises: bytes in order and without gaps while it lasts; when it gives up; that checks on a quiet line are optional and off by default"
+    },
+    {
+      "source": "end-to-end-arguments",
+      "for": "That a message was delivered is not what a program needs to know: only the program at the other end can say that the work is done"
+    },
+    {
+      "source": "aws-timeouts-retries",
+      "for": "A time limit is chosen from how long answers really take, and by how many wrong alarms are bearable"
+    }
+  ],
+  "ddia": [9]
+}

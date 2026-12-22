@@ -1,0 +1,53 @@
+{
+  "id": "the-other-contract",
+  "unit": 7,
+  "place": 4,
+  "title": "The other contract",
+  "story": "Friday, a quarter past twelve, and the payment provider is down. This time it isn’t slow. It is gone.\n\nSomebody remembers that there is a second one. The contract was signed two years ago, and the last payment went through it a year ago. “Shall we switch over?”\n\nMarek remembers something else. Last autumn we let some customers eat first and pay the next day. One in eight never paid. An order is €20, and about €2 of that stays with us.",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What do we do now?",
+    "choices": [
+      {
+        "id": "switch-now",
+        "text": "Send all payments to the second provider"
+      },
+      {
+        "id": "charge-tomorrow",
+        "text": "Take the orders and charge people tomorrow"
+      },
+      {
+        "id": "tell-people",
+        "text": "Tell people clearly that paying doesn’t work"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "paid-for",
+        "text": "The contract is there and paid for, and this is the day it was made for"
+      },
+      {
+        "id": "most-will-pay",
+        "text": "People are hungry now, and seven in eight will pay tomorrow"
+      },
+      {
+        "id": "a-long-year",
+        "text": "In a year a lot has changed, and nobody knows whether this way still works"
+      }
+    ],
+    "key": {
+      "answer": "tell-people",
+      "reason": "a-long-year",
+      "why": "Perhaps the second provider works. But keys run out, addresses move, and our own code has changed since. Friday at noon is the worst hour to find out, with other people’s money. If it takes the money and we don’t notice, we have two problems. Charging tomorrow sounds generous: of eight orders one isn’t paid, that is €20 lost, and the eight leave us €16. So tell people before they have chosen their pizza. And from Monday on the second one gets some payments every day, or we end the contract.",
+      "runs": ["tell-people", "tell-people", "tell-people"]
+    }
+  },
+  "ladder": {
+    "decision": 25,
+    "steps": [4, 5]
+  }
+}

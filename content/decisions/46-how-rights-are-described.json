@@ -1,0 +1,136 @@
+{
+  "number": 46,
+  "unit": 6,
+  "area": "security-and-privacy",
+  "question": "How do we describe who may do what?",
+  "options": [
+    {
+      "id": "A",
+      "name": "By roles: a person has a role, and the role has rights",
+      "winsWhen": "There are a few clear jobs, and each has the same rights over every record of a kind.",
+      "costs": "Each exception asks for one more role.",
+      "givenAwayBy": ["by roles", "role-based", "RBAC", "a role for each"]
+    },
+    {
+      "id": "B",
+      "name": "By rules about facts: country, amount, time, department",
+      "winsWhen": "Rights depend on facts about the person, the record or the moment, and nobody needs a quick list of who may open a thing.",
+      "costs": "It is hard to say who can open a given thing.",
+      "givenAwayBy": [
+        "attributes",
+        "attribute-based",
+        "ABAC",
+        "rules about facts",
+        "policy language"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "By links: owner of, member of, shared with",
+      "winsWhen": "People share single things with each other, and rights pass down through folders, teams or accounts.",
+      "costs": "A store of links that every check must ask.",
+      "givenAwayBy": [
+        "relationships",
+        "relationship-based",
+        "ReBAC",
+        "by links",
+        "Zanzibar",
+        "access control list",
+        "ACL"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What a right hangs on",
+      "values": {
+        "A": "The job",
+        "B": "Facts, looked at in that moment",
+        "C": "Who is linked with what"
+      }
+    },
+    {
+      "name": "Who gives it",
+      "values": {
+        "A": "An administrator",
+        "B": "Nobody: the facts do",
+        "C": "Often the owner of the thing"
+      }
+    },
+    {
+      "name": "Who can open this?",
+      "values": {
+        "A": "Everybody with these roles",
+        "B": "Hard to say beforehand",
+        "C": "Follow the links back"
+      }
+    },
+    {
+      "name": "How it grows old",
+      "values": {
+        "A": "Roles for single cases",
+        "B": "Rules that nobody can read together",
+        "C": "Links that nobody takes away"
+      }
+    },
+    {
+      "name": "What each check needs",
+      "values": {
+        "A": "The person’s roles",
+        "B": "Fresh facts from several places",
+        "C": "A walk along the links"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Does one person have different rights over two records of the same kind?",
+    "Who gives the right: we, the facts, or the owner of the thing?",
+    "Must somebody be able to say who can open this one thing?",
+    "How often a new role is invented, and for how many people."
+  ],
+  "whatFlips": [
+    "A role with the name of one customer or one project in it moves roles to links or to rules.",
+    "“Share this with a colleague” moves roles to links.",
+    "An amount, a time of day or a country in the sentence moves roles or links to rules about facts."
+  ],
+  "confusedWith": [
+    {
+      "decision": 44,
+      "why": "That one asks where the check is made. How the rights are written down is another question, and any of these can be checked in any place."
+    }
+  ],
+  "keepInMind": [
+    "They mix. A role can be one fact among others in a rule, and “member of the bookkeepers” is a link.",
+    "OWASP’s guide prefers rules or links for applications, because roles begin well and multiply. A few clear jobs are still a few clear jobs.",
+    "Whatever you choose: nothing is allowed unless something allows it."
+  ],
+  "lens": {
+    "questions": [
+      "How many roles are there, and how many have only one person in them?",
+      "Who can open this one record? How long does it take to find out?",
+      "Somebody changes teams today. What do they lose, and who sees to it?",
+      "Which rule needs a fact that is an hour old?"
+    ],
+    "warningSigns": [
+      "Roles named “bookkeeper north” and “bookkeeper north, without salaries”.",
+      "People collect roles, and nobody ever gives one back.",
+      "A rule with nine conditions that only its author can explain.",
+      "“Just make them administrators for now.”"
+    ],
+    "strongAnswer": "“A trainer sees the teams they train, and what belongs to those teams. So we store one link from the trainer to the team, and everything else follows from it. We have three roles besides, for our own office, and they haven’t changed since we opened.”"
+  },
+  "sources": [
+    {
+      "source": "nist-attribute-access",
+      "for": "Roles can multiply until many of them have only a few members; rules about facts can use the time and the place"
+    },
+    {
+      "source": "zanzibar",
+      "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+    },
+    {
+      "source": "owasp-authorization",
+      "for": "Prefers rules about facts or links to roles for applications, since roles are simple at first and multiply as a product grows"
+    }
+  ]
+}

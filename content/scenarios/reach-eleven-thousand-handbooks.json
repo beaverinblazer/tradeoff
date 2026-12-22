@@ -1,0 +1,36 @@
+{
+  "id": "reach-eleven-thousand-handbooks",
+  "card": "fork",
+  "decision": 48,
+  "domain": "assistant",
+  "text": "An assistant answers questions for 600 companies. 40 workers take whatever comes next: a question, which takes two seconds, or a new handbook to read in, which takes 90. On most days 20 handbooks come in. On Monday a chain of hotels joined and handed over 11,000 of them. For almost seven hours nobody got an answer. The chain had expected its handbooks to be ready by Thursday.",
+  "reasons": [
+    {
+      "id": "once-only",
+      "text": "In two years it has happened once, with one unusually large customer"
+    },
+    {
+      "id": "answers-cant-wait",
+      "text": "Reading in can wait and a question can’t, and until now they stand in one line"
+    },
+    {
+      "id": "a-part-hit",
+      "text": "If the companies were spread over several systems, only some of them would have noticed"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "answers-cant-wait",
+    "why": "11,000 times 90 seconds, shared by 40 workers, are almost seven hours. If only eight workers read in handbooks, it takes about a day and a half, and the chain wanted them by Thursday. Meanwhile 32 workers answer questions as if nothing had happened. With five complete systems of eight workers each, 120 companies would have stood still for a day and a half. And the next large customer is only a question of time.",
+    "cost": "On most days the eight have little to do, and the questions can’t have them.",
+    "whatFlips": "If a faulty handbook made the whole program crash, and not only kept it busy, separate workers wouldn’t be enough.",
+    "decidedBy": ["a question, which takes two seconds", "handed over 11,000 of them"],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "azure-bulkhead",
+        "for": "A pool for each kind of work or customer keeps one of them from using up all the room, and leaves some of it idle"
+      }
+    ]
+  }
+}

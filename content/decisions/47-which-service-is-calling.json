@@ -1,0 +1,151 @@
+{
+  "number": 47,
+  "unit": 6,
+  "area": "security-and-privacy",
+  "question": "How does one service know that another is allowed to call it?",
+  "options": [
+    {
+      "id": "A",
+      "name": "It is inside our private network, and that is enough",
+      "winsWhen": "It is one small system of one team, nothing in it is sensitive, and nothing outside can reach it.",
+      "costs": "Whoever gets in may call everything: a risk taken knowingly.",
+      "givenAwayBy": [
+        "private network is enough",
+        "network is enough",
+        "trust the network",
+        "trusts the network",
+        "perimeter",
+        "firewall",
+        "VPN"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "It sends a secret key",
+      "winsWhen": "There are few callers, often outside, and each key has an owner and can be replaced in minutes.",
+      "costs": "An owner for each key, and a way to replace it in minutes.",
+      "givenAwayBy": ["secret key", "shared key", "API key", "shared secret", "a key for each"]
+    },
+    {
+      "id": "C",
+      "name": "It has a short-lived identity of its own",
+      "winsWhen": "Many services call each other, and one that is broken into must not open the rest.",
+      "costs": "Something that hands out and renews identities, and may not fail.",
+      "givenAwayBy": [
+        "identity of its own",
+        "own identity",
+        "workload identity",
+        "mutual TLS",
+        "mTLS",
+        "certificate",
+        "certificates",
+        "service mesh",
+        "SPIFFE"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "One service is broken into",
+      "values": {
+        "A": "Everything in the network is open",
+        "B": "Whatever its keys open, until they are replaced",
+        "C": "What this one service may call, for as long as it is held"
+      }
+    },
+    {
+      "name": "Who is calling?",
+      "values": {
+        "A": "Nobody knows",
+        "B": "Whoever has the key",
+        "C": "This service, and no other"
+      }
+    },
+    {
+      "name": "A secret leaks",
+      "values": {
+        "A": "There is none",
+        "B": "It works until somebody replaces it",
+        "C": "It is worthless soon, by itself"
+      }
+    },
+    {
+      "name": "What there is to look after",
+      "values": {
+        "A": "The border of the network",
+        "B": "A list of keys and their owners",
+        "C": "The part that hands out identities"
+      }
+    },
+    {
+      "name": "A caller from outside",
+      "values": {
+        "A": "Not possible",
+        "B": "Easy for both sides",
+        "C": "Possible, if the other side can do it too"
+      }
+    }
+  ],
+  "whatDecides": [
+    "What an intruder in one service could do in all the others.",
+    "How many callers there are, and how many keys that makes.",
+    "Who owns each key, and how long it takes to replace it. Ask when that was last done."
+  ],
+  "whatFlips": [
+    "A second team, or bought software, in the same network moves trust in the network to an identity for each service.",
+    "Keys that nobody dares to replace move to identities that renew themselves.",
+    "A partner outside with an old system moves the identity back to a key, for this one caller."
+  ],
+  "confusedWith": [
+    {
+      "decision": 43,
+      "why": "That one is about people at a door. Programs forget no password and fall for no false page, but nobody notices when their key is stolen."
+    },
+    {
+      "decision": 44,
+      "why": "This one asks if the service may call at all. If the person behind it may see this record is the next question."
+    }
+  ],
+  "keepInMind": [
+    "This proves which service is calling, and not for which user. If the answer depends on the user, pass on a proof of the user as well, one that the next service can check. A bare number in the request proves nothing.",
+    "A key that nobody uses any more is the most dangerous one: nobody will notice who does.",
+    "The first choice is a risk that somebody has to take knowingly. NIST advises against it in general."
+  ],
+  "lens": {
+    "questions": [
+      "Suppose somebody is inside the smallest of your services. What can they call?",
+      "Who owns this key, and when was it last replaced? How long did it take?",
+      "The invoice service gets a request for invoice 88. How does it know for whom?",
+      "What stops when the part that hands out identities stops?"
+    ],
+    "warningSigns": [
+      "“It’s only internal.”",
+      "One key in forty configuration files.",
+      "A list of keys with a column “owner” in which it says “team”.",
+      "A user’s number in a header, and every service believes it."
+    ],
+    "strongAnswer": "“Each service gets a proof of who it is from the platform, good for an hour, and renews it by itself. The payout service takes calls from two others and turns away the rest. We tried it from the photo service: it gets a no. The one partner outside has a key, Ana looks after it, and in March replacing it took six minutes.”"
+  },
+  "sources": [
+    {
+      "source": "nist-zero-trust",
+      "for": "Being on the private network should earn no trust by itself; whoever gets in there can move on without hindrance"
+    },
+    {
+      "source": "google-beyondprod",
+      "for": "Each service has an identity of its own, and a separate short ticket carries the user’s; so a service that is broken into can do less"
+    },
+    {
+      "source": "cloudflare-2023",
+      "for": "One token and three accounts for programs had leaked, were not replaced because they were thought to be unused, and let a stranger in"
+    },
+    {
+      "source": "owasp-microservices-security",
+      "for": "Services prove themselves with certificates or short tokens, and handing these out and renewing them is the hard part; the user’s identity is passed on separately"
+    },
+    {
+      "source": "rfc-8693",
+      "for": "A service can swap a token for a new one, to call another service on a user’s behalf"
+    }
+  ]
+}

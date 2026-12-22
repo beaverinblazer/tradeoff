@@ -1,0 +1,17 @@
+{
+  "id": "code-we-did-not-write",
+  "area": "security-and-privacy",
+  "title": "Code we did not write",
+  "text": "Most of what our program runs was written by strangers. We choose ten libraries, and they bring hundreds of others with them. Each may do whatever our program may do. If one is taken over, the next build fetches it.\nSo let the build itself write down everything that is in there. Fix the versions, and take a new one on purpose, not by chance. But do take new ones, because old versions keep their holes. And give each program only the rights it needs, for one day a stranger will use them.",
+  "decisions": [47],
+  "sources": [
+    {
+      "source": "slsa-threats",
+      "for": "Where a stranger’s code can get into what we build, dependencies among them"
+    },
+    {
+      "source": "owasp-supply-chain",
+      "for": "A list of all that is in there, fixed versions, and watching for known holes"
+    }
+  ]
+}

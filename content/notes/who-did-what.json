@@ -1,0 +1,13 @@
+{
+  "id": "who-did-what",
+  "area": "security-and-privacy",
+  "title": "Who did what",
+  "text": "Something odd was changed. Who was it, and when? A log can say, if all have an account of their own, and if nobody it writes about can change it. So a copy goes at once to a place where not even the administrators can change or delete anything.\nWrite down who did what, to which record, when, and if it worked. Leave out passwords, tokens and whole records. Many people read logs, and they would read those too.",
+  "decisions": [44, 46],
+  "sources": [
+    {
+      "source": "owasp-logging",
+      "for": "What to write down and what never to, and protecting the log from being changed or read by the wrong people"
+    }
+  ]
+}

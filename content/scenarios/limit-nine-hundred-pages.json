@@ -1,0 +1,41 @@
+{
+  "id": "limit-nine-hundred-pages",
+  "card": "price",
+  "decision": 26,
+  "domain": "assistant",
+  "text": "An assistant answers questions about documents. Each customer has an allowance, counted in pages, and the service looks at how many pages a document has before it goes to the model. On Friday a customer’s program sent the same 900-page contract 40,000 times, and was told “allowance used up” nearly every time. The model had little to do. The service’s own servers were at their limit all day.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "shared-address",
+      "text": "That two customers who send from the same address have to share one limit"
+    },
+    {
+      "id": "short-like-long",
+      "text": "That a short question uses up as much as a long document"
+    },
+    {
+      "id": "refused-not-free",
+      "text": "That a call has already cost something by the time it is refused"
+    },
+    {
+      "id": "wait-their-turn",
+      "text": "That honest customers have to wait until it is their turn"
+    }
+  ],
+  "key": {
+    "answer": "refused-not-free",
+    "why": "The service can only count the pages once the document is there. 40,000 times 900 pages were sent, taken in, opened and counted, and then refused. The model was well protected, and the servers in front of it were not. A limit that measures the cost sits deep inside, so it needs a coarse one in front: a simple number of calls a minute would have ended this in the first minute.",
+    "runs": ["refused-not-free", "refused-not-free", "refused-not-free"],
+    "sources": [
+      {
+        "source": "azure-throttling",
+        "for": "A no has to be cheap; what is counted should be what is really short"
+      },
+      {
+        "source": "sre-handling-overload",
+        "for": "To refuse a request isn’t free either: with enough of them, the refusing alone can overload a server"
+      }
+    ]
+  }
+}

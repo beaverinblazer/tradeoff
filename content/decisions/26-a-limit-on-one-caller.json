@@ -1,0 +1,129 @@
+{
+  "number": 26,
+  "unit": 7,
+  "area": "failure-and-overload",
+  "question": "Where does a limit on one caller belong, and what does it count?",
+  "options": [
+    {
+      "id": "A",
+      "name": "At the edge, by network address",
+      "winsWhen": "Strangers send a great deal, and nobody knows who they are.",
+      "costs": "Everybody behind one address is shut out together. And whoever has many addresses gets past it.",
+      "givenAwayBy": ["at the edge", "by address", "IP address", "firewall", "WAF", "per address"]
+    },
+    {
+      "id": "B",
+      "name": "At the gateway, by customer",
+      "winsWhen": "You know who is calling, each customer has a plan, and all calls cost about the same.",
+      "costs": "Every caller needs a name or a key, and all gateways have to count together.",
+      "givenAwayBy": [
+        "at the gateway",
+        "by customer",
+        "per customer",
+        "API key",
+        "quota",
+        "per tenant"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Inside the service, by cost or by work in progress",
+      "winsWhen": "One call can cost hundreds of times as much as another.",
+      "costs": "The call has already come in and cost something, and its cost has to be measured.",
+      "givenAwayBy": [
+        "inside the service",
+        "by cost",
+        "work in progress",
+        "concurrency limit",
+        "in flight",
+        "cost units"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "What it knows about the caller",
+      "values": {
+        "A": "An address, and little else",
+        "B": "Which customer it is, and what they pay for",
+        "C": "What this call is going to cost"
+      }
+    },
+    {
+      "name": "What a refusal costs you",
+      "values": {
+        "A": "Next to nothing",
+        "B": "A little: the call is read and looked up",
+        "C": "More: it has come all the way"
+      }
+    },
+    {
+      "name": "Whom it hits by mistake",
+      "values": {
+        "A": "People who share an address",
+        "B": "Shops that share one customer’s key",
+        "C": "Hardly anybody, if the cost is measured well"
+      }
+    },
+    {
+      "name": "What gets past it",
+      "values": {
+        "A": "Whoever has thousands of addresses",
+        "B": "A few very expensive calls",
+        "C": "A flood that hurts before the service is reached"
+      }
+    }
+  ],
+  "whatDecides": [
+    "Whether you know who is calling.",
+    "Whether the calls cost about the same.",
+    "What it costs only to say no, and who can afford to.",
+    "Whose mistake it is, and who suffers from it."
+  ],
+  "whatFlips": [
+    "As soon as callers have to sign in, count customers and not addresses.",
+    "When one kind of call costs hundreds of times as much as the others, a number of calls says nothing.",
+    "If saying no is what brings the gateway down, the limit has to move further out."
+  ],
+  "confusedWith": [
+    {
+      "decision": 27,
+      "why": "That one is about everybody together being too much. This one keeps a single caller from taking everybody else’s share."
+    }
+  ],
+  "keepInMind": [
+    "Large systems have all three, and each stops something else.",
+    "Say no cheaply, and say when to come back. Otherwise callers ask again at once.",
+    "Let customers see how much they have used, before they hit the limit.",
+    "Look first at what your callers do today. A new limit nearly always hits somebody you like."
+  ],
+  "lens": {
+    "questions": [
+      "Whom do we want to stop, and how do we recognise them?",
+      "What does the most expensive call cost, compared with the cheapest?",
+      "Who else is hit by this limit?",
+      "What does a caller see who is above it?"
+    ],
+    "warningSigns": [
+      "A round number of calls a minute, and nobody knows what a call costs.",
+      "One limit for all customers together, so that one can use it up.",
+      "A limit by address where whole offices share one.",
+      "“Nobody has broken a rule, and the database is still full.”"
+    ],
+    "strongAnswer": "“Strangers are stopped at the edge, by address, because we know nothing else about them. Partners have a plan, and the gateway counts for each one. And a partner may have two yearly reports in progress at once, because one report costs as much as 500 normal calls. Whoever is refused is told when to ask again.”"
+  },
+  "sources": [
+    {
+      "source": "cloudflare-rate-limits",
+      "for": "At the edge, requests can be counted by address; many people can share one, and callers above the limit are blocked for a while"
+    },
+    {
+      "source": "aws-fairness",
+      "for": "Limits for each customer keep one from taking the others’ share; expensive calls need a limit of their own or are charged by what they cost"
+    },
+    {
+      "source": "azure-throttling",
+      "for": "Limits at the edge, at the gateway and in the application; several counters that must agree; count what is really short, such as work in progress"
+    }
+  ]
+}

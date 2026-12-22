@@ -1,0 +1,40 @@
+{
+  "id": "again-sofa-questions",
+  "card": "messy",
+  "decision": 24,
+  "domain": "assistant",
+  "text": "A furniture shop’s assistant uses a model that belongs to another company. Today that company has too much to do: one question in five gets no answer at all, and the others take four seconds. After ten seconds the assistant stops waiting. People close the window after about 25. Nine in ten have given their email address. A question to the model costs two cents. If a person has to answer instead, it costs €4. The assistant can’t use another model. What does it do after ten seconds of silence?",
+  "constraints": [
+    "one question in five gets no answer at all",
+    "People close the window after about 25",
+    "Nine in ten have given their email address"
+  ],
+  "key": {
+    "answer": "B",
+    "why": "Ten seconds, a pause of one or two, and ten more: that fits into the 25. Of 100 people, 20 hear nothing the first time, and 4 after the second. So one more try, no third. The other company is overloaded, and every fifth question comes twice now, which doesn’t help it. That is why it stays at one, and why it stops when more than half get nothing.",
+    "cost": "Some people wait 15 seconds or more, and an overloaded company gets a fifth more questions from us.",
+    "whatFlips": "If three questions in five got no answer, the second try would mostly fail as well, and add to the trouble. Then write to people later.",
+    "accepted": [
+      {
+        "answer": "C",
+        "why": "The other company has too much to do, and whoever asks again makes it worse. Nine in ten have given an address, so tell them at once that the answer comes by email, and ask the model when it has time again.",
+        "cost": "A fifth of all people leave without an answer, and some buy their sofa elsewhere. And one in ten has given no address.",
+        "whatFlips": "If hardly anyone had given an address, there would be nowhere to send the answer."
+      }
+    ],
+    "contested": {
+      "why": "The other side is overloaded, and the rule says not to ask it again then. But four in five still get an answer, so one more try helps most people. Some count what the customer gains, others what the other side suffers if everybody thinks like that."
+    },
+    "runs": ["C", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "Trying again is good for rare, short faults, and makes an overloaded side worse"
+      },
+      {
+        "source": "sre-handling-overload",
+        "for": "Tries are limited in number and as a share of all requests; when much of the other side is overloaded, don’t try again"
+      }
+    ]
+  }
+}

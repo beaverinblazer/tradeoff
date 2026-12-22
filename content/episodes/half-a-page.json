@@ -1,0 +1,61 @@
+{
+  "id": "half-a-page",
+  "unit": 7,
+  "place": 3,
+  "title": "Half a page",
+  "story": "The menu service has been down for ten minutes, and it will take a while longer. The page on which people order is made of three parts: the menu, the box “People also ordered”, and the payment. It waits for all three before it draws anything. So at the moment every customer gets a white page.\n\n“It has never loaded so fast,” says Marek.\n\nRestaurants change their menus once or twice a day. For each restaurant, the order service still has the last menu that it was given.",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 3
+  },
+  "exercise": {
+    "kind": "fork",
+    "question": "What should people see until the menu service is back?",
+    "choices": [
+      {
+        "id": "clear-error",
+        "text": "An error that says what is wrong"
+      },
+      {
+        "id": "last-menu",
+        "text": "The last menu we have, and from when it is"
+      },
+      {
+        "id": "rest-of-page",
+        "text": "The page without its menu"
+      }
+    ],
+    "reasons": [
+      {
+        "id": "nearly-right",
+        "text": "What we still have is nearly always right"
+      },
+      {
+        "id": "never-shown",
+        "text": "We have never shown people anything old before, and something may go wrong"
+      },
+      {
+        "id": "other-two-work",
+        "text": "The other two parts of the page are working as usual"
+      }
+    ],
+    "key": {
+      "answer": "last-menu",
+      "reason": "nearly-right",
+      "why": "A menu changes once or twice a day, so one from this morning is right for nearly everybody. Say from when it is, and a customer who misses a dish knows why. The page without its menu is a page on which nobody can order. And an error is honest, but it sends everybody away because of a few dishes. Experts differ here: some don’t trust a second way that is hardly ever used. They have a point, so use it now and then on a quiet morning.",
+      "accepted": [
+        {
+          "answer": "clear-error",
+          "reason": "never-shown",
+          "why": "A second way that has never been used often fails too, and then there are two things to repair instead of one. An error that says what is wrong is simple, and it always works. Whoever thinks like this puts the work into a menu service that doesn’t go down."
+        }
+      ],
+      "runs": ["last-menu", "last-menu", "last-menu"]
+    }
+  },
+  "ladder": {
+    "decision": 25,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["part-of-it-works"]
+}

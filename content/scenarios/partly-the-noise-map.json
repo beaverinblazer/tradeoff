@@ -1,0 +1,32 @@
+{
+  "id": "partly-the-noise-map",
+  "card": "note",
+  "note": "part-of-it-works",
+  "domain": "public",
+  "text": "A city works out a map of its street noise every night. 400 machines need seven hours for it, and each needs the others’ results all the time. Every 20 minutes they save where they are. About once a week one machine fails.",
+  "choices": [
+    {
+      "id": "stop-and-resume",
+      "text": "All may stop, replace the one and go on, and lose hardly more than 20 minutes"
+    },
+    {
+      "id": "must-go-on",
+      "text": "The other 399 have to be able to finish the map without it"
+    },
+    {
+      "id": "start-anew",
+      "text": "The night is lost, because each machine needs the results of all the others"
+    }
+  ],
+  "key": {
+    "answer": "stop-and-resume",
+    "why": "Nobody is waiting for the map at night. So it may do what a shop never can: stop everything, put in another machine and go on from the last saved state. That is much simpler than a program that can live with missing parts. First ask whether everybody may stop for a moment.",
+    "runs": ["stop-and-resume", "stop-and-resume", "stop-and-resume"],
+    "sources": [
+      {
+        "source": "nersc-checkpoint",
+        "for": "Long calculations save their state from time to time and go on from there after a failure"
+      }
+    ]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "id": "without-the-view",
+  "card": "fork",
+  "decision": 25,
+  "domain": "events",
+  "text": "A ticket page shows for every seat a photo of the view from there. The photos come from another company, whose service is down for some hours every month. On one such evening, of every 100 people who usually buy only 96 did, so about €5,000 didn’t come in. The hall was rebuilt in summer, and the stage is now on the other side. Last year’s photos are still on a disk. In spring a man who had seen no photo sat behind a pillar and wanted his money back.",
+  "reasons": [
+    {
+      "id": "old-photos",
+      "text": "A photo from last year still tells people more than none at all"
+    },
+    {
+      "id": "pillar",
+      "text": "Whoever buys without having seen the view may end up behind a pillar"
+    },
+    {
+      "id": "came-for-a-seat",
+      "text": "Nearly everybody buys a seat even if there is no photo"
+    }
+  ],
+  "key": {
+    "answer": "B",
+    "reason": "came-for-a-seat",
+    "why": "People come for a seat, and 96 in 100 take one without a photo. An error would lose not €5,000 but the whole evening, more than €100,000. The old photos show a stage that isn’t there any more, so they would send people to the wrong seats with great confidence. The man behind the pillar is one refund.",
+    "cost": "About €5,000 on such an evening, and now and then somebody behind a pillar.",
+    "whatFlips": "If the hall had not been rebuilt, last year’s photos would still be right, and showing them would bring the €5,000 back.",
+    "decidedBy": [
+      "of every 100 people who usually buy only 96 did",
+      "the stage is now on the other side"
+    ],
+    "runs": ["B", "B", "B"],
+    "sources": [
+      {
+        "source": "aws-graceful-degradation",
+        "for": "Show the rest when a part that isn’t needed is missing"
+      }
+    ]
+  }
+}

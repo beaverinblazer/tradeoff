@@ -1,0 +1,7 @@
+{
+  "id": "azure-bulkhead",
+  "title": "Azure Architecture Center: Bulkhead pattern",
+  "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

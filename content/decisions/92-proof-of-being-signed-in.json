@@ -1,0 +1,152 @@
+{
+  "number": 92,
+  "unit": 6,
+  "area": "security-and-privacy",
+  "question": "Where does the proof that a user is signed in live?",
+  "options": [
+    {
+      "id": "A",
+      "name": "On the server (a session that every check looks up)",
+      "winsWhen": "Access must end at once, and one system does the checking.",
+      "costs": "A look-up on every request, in a store that everybody depends on.",
+      "givenAwayBy": [
+        "server-side session",
+        "session on the server",
+        "session store",
+        "session id",
+        "session cookie",
+        "Redis",
+        "Memcached"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "In a signed token that says everything itself",
+      "winsWhen": "Many services check it, and it does no harm if somebody is shut out only when it runs out.",
+      "costs": "It can’t be taken back before it runs out.",
+      "givenAwayBy": [
+        "JWT",
+        "JSON Web Token",
+        "signed token",
+        "self-contained token",
+        "stateless",
+        "stateless token",
+        "signature"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "In a short token, with a stored one to renew it",
+      "winsWhen": "Many services check it, access must end within minutes, and nobody will sign in that often.",
+      "costs": "Renewing all the time, and stored tokens that are replaced at each use.",
+      "givenAwayBy": [
+        "refresh token",
+        "renewal token",
+        "token rotation",
+        "short-lived token",
+        "access token",
+        "access and refresh token"
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "When somebody is shut out",
+      "values": {
+        "A": "At the next click",
+        "B": "When the token runs out",
+        "C": "At the next renewal, some minutes later"
+      }
+    },
+    {
+      "name": "What each check needs",
+      "values": {
+        "A": "A look at the store",
+        "B": "Only a key to check the signature",
+        "C": "Only a key, and a look at the store at each renewal"
+      }
+    },
+    {
+      "name": "If the store is down",
+      "values": {
+        "A": "Nobody gets any further",
+        "B": "Nobody can sign in; the others go on",
+        "C": "The others go on until their next renewal"
+      }
+    },
+    {
+      "name": "What a stolen proof is worth",
+      "values": {
+        "A": "Everything, until you end it",
+        "B": "Everything, until it runs out",
+        "C": "Some minutes; the stored one is worth more"
+      }
+    },
+    {
+      "name": "What there is to look after",
+      "values": {
+        "A": "The store",
+        "B": "The keys that sign",
+        "C": "The store, the keys and the renewing"
+      }
+    }
+  ],
+  "whatDecides": [
+    "How soon access must end after you press the button. Ask for a number.",
+    "How many services check, how often, and what one look-up costs them.",
+    "How often people can be asked to sign in again."
+  ],
+  "whatFlips": [
+    "“Shut this person out now” moves a token that lasts for hours to a short one, or to a session.",
+    "A dozen services that must all ask the same store at every request move a session to a short token.",
+    "People who sign in again every few minutes anyway need no stored token: a signed one may simply run out."
+  ],
+  "confusedWith": [
+    {
+      "decision": 43,
+      "why": "That one is about the moment of signing in. This is about what every request shows afterwards."
+    },
+    {
+      "decision": 44,
+      "why": "The proof says who somebody is. What they may do is asked there, and asked again."
+    }
+  ],
+  "keepInMind": [
+    "Signing out must end something on the server. If only the phone forgets the proof, a stolen copy still works.",
+    "A signed token can be read by whoever holds it. The signature only shows that nobody has changed it.",
+    "One system can use two of these: a token for most pages, and a look at the store for the few that move money.",
+    "In a browser, keep the proof in a cookie that the scripts on the page can’t read. Then a stranger’s script on our page can’t carry it off."
+  ],
+  "lens": {
+    "questions": [
+      "You close an account at noon. When is the last click that still works?",
+      "What does each service have to ask, and whom, before it answers?",
+      "What do people notice when the sign-in store is down for five minutes?",
+      "What happens when a stored token is used twice?"
+    ],
+    "warningSigns": [
+      "A token that is good for thirty days, and no word on how to end it.",
+      "“We have no sessions” next to a list of ended tokens that is read at every request.",
+      "Signing out deletes something on the phone, and nothing on our side."
+    ],
+    "strongAnswer": "“Fourteen services check the proof, about 50,000 times a second, so none of them asks anybody. The token is good for five minutes. Shut an account, and five minutes later the last door is closed. Our support has tried it twice this year.”"
+  },
+  "sources": [
+    {
+      "source": "owasp-session-management",
+      "for": "The session is ended on the server; deleting the cookie does not stop a stolen copy. A cookie can be hidden from the scripts on the page"
+    },
+    {
+      "source": "owasp-json-web-tokens",
+      "for": "A signed token that must end early needs a stored list, and then it is no longer checked by itself alone"
+    },
+    {
+      "source": "owasp-microservices-security",
+      "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+    },
+    {
+      "source": "rfc-9700",
+      "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+    }
+  ]
+}

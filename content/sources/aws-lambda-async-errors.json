@@ -1,0 +1,7 @@
+{
+  "id": "aws-lambda-async-errors",
+  "title": "AWS Lambda: how errors and retries are handled in asynchronous calls",
+  "url": "https://docs.aws.amazon.com/lambda/latest/dg/invocation-async-error-handling.html",
+  "kind": "docs",
+  "opened": "2026-12-22"
+}

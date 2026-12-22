@@ -1,0 +1,40 @@
+{
+  "id": "without-the-list-of-payers",
+  "card": "fork",
+  "decision": 25,
+  "domain": "video",
+  "text": "Before a film starts, the player asks whether this viewer has paid for the month. The service that knows has been down since eight, and the repair will take until midnight. 300,000 people want to see a film tonight. The film company allows no film for people who have never paid. Each night a list of the 2 million who have paid is written to a disk, for the bookkeepers. On a normal day about 3,000 people join or leave.",
+  "reasons": [
+    {
+      "id": "no-film-unchecked",
+      "text": "The film company forbids it, so as long as nobody can check, no film may start"
+    },
+    {
+      "id": "hardly-changed",
+      "text": "Hardly anybody among the 2 million has joined or left since the list was written last night"
+    },
+    {
+      "id": "film-matters",
+      "text": "People come for the film, so the player can simply leave out the question"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "hardly-changed",
+    "why": "3,000 of 2 million is one in 700. So of tonight’s 300,000 about 450 may get a wrong answer: some who have just left see one more film, and some who have just joined have to wait or write to us. Those who have never paid aren’t on the list, so the film company gets what it asked for. An error would send 300,000 people away because of 450. And without the question anybody could watch.",
+    "cost": "About 450 wrong answers in one evening, and a second way that has to be tried out before it is needed.",
+    "whatFlips": "If the list were three months old, or half of all viewers paid only for one evening, it would be wrong too often.",
+    "decidedBy": ["a list of the 2 million who have paid", "about 3,000 people join or leave"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-circuit-breaker",
+        "for": "While a service is down, answer with an error, an older or default value, or another way, depending on the case"
+      },
+      {
+        "source": "aws-graceful-degradation",
+        "for": "Show the rest when a part that isn’t needed is missing"
+      }
+    ]
+  }
+}

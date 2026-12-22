@@ -1,0 +1,43 @@
+{
+  "id": "who-grandparents-album",
+  "card": "fork",
+  "decision": 46,
+  "domain": "community",
+  "text": "In an app for sports clubs, a team makes albums of its photos. There are two million of them. In 96 of 100 cases exactly the people who are in the team may look at them. For the other albums, parents have let in others who have an account but aren’t in the team: a grandfather, last year’s trainer, the photographer. The program compares two facts now, the team of the person and the team of the album. For the others there is a list of exceptions in the code, and it gets longer every week.",
+  "reasons": [
+    {
+      "id": "one-by-one",
+      "text": "The parents decide person by person, and no fact about these people explains it"
+    },
+    {
+      "id": "nearly-all",
+      "text": "Nearly all albums follow one simple rule, so the few others can stay exceptions"
+    },
+    {
+      "id": "a-new-kind",
+      "text": "Grandfathers and photographers are kinds of people, so each kind gets its own rights"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Four in a hundred doesn’t sound like much. Of two million it is 80,000 albums, each with its own handful of people. Nothing about a grandfather says which album he may see. Somebody has let him in, and that is what must be written down: this person, this album. The 96 fit into the same picture: the album belongs to a team, and whoever is a member of the team may look.",
+    "cost": "Each look at a photo now has to follow a link or two, and somebody must take links away again.",
+    "whatFlips": "If albums could be seen by the team and by nobody else, comparing two facts would be enough.",
+    "reason": "one-by-one",
+    "decidedBy": [
+      "a grandfather, last year’s trainer, the photographer",
+      "it gets longer every week"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "zanzibar",
+        "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+      },
+      {
+        "source": "owasp-authorization",
+        "for": "Prefers rules about facts or links to roles for applications, since roles are simple at first and multiply as a product grows"
+      }
+    ]
+  }
+}

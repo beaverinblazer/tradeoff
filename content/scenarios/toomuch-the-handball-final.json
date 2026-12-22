@@ -1,0 +1,36 @@
+{
+  "id": "toomuch-the-handball-final",
+  "card": "fork",
+  "decision": 27,
+  "domain": "video",
+  "text": "1.4 million people are watching the handball final live. A sharp picture needs 8 megabits a second for each of them. The company’s lines can send out 5 million megabits a second, and more can’t be had tonight. At 3 megabits the picture is good on a phone and a little soft on a big screen. 100,000 viewers have paid for the best picture. In last year’s final one viewer in thirty switched off when the picture went soft.",
+  "reasons": [
+    {
+      "id": "paid-for-it",
+      "text": "Whoever has paid for the best picture has a right to it, so the others must go"
+    },
+    {
+      "id": "one-in-thirty",
+      "text": "A soft picture makes people switch off, so it is better to send fewer good ones"
+    },
+    {
+      "id": "soft-for-most",
+      "text": "Nearly everybody stays for a soft picture, and then all of them fit"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "reason": "soft-for-most",
+    "why": "1.4 million times 8 are 11.2 million megabits, and there is room for 5. At full sharpness 625,000 people would see the final and 775,000 would not. At 3 megabits all of them fit: 4.2 million. Perhaps one in thirty leaves, about 47,000. And nobody has to break a promise: 100,000 sharp pictures and 1.3 million soft ones are 4.7 million, and that fits too.",
+    "cost": "A softer picture for 1.3 million people, and some of them switch off.",
+    "whatFlips": "If two million more came, even the soft picture would be too much. Then some would have to be turned away after all.",
+    "decidedBy": ["one viewer in thirty switched off", "5 million megabits a second"],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "sre-handling-overload",
+        "for": "Under overload, a simpler and cheaper answer is better than none"
+      }
+    ]
+  }
+}

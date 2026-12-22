@@ -1,0 +1,30 @@
+{
+  "id": "why-did-the-menus-stop",
+  "unit": 7,
+  "place": 8,
+  "title": "Why did the menus stop?",
+  "story": "Wednesday, in the middle of lunch. The payment provider is there, but it takes thirty seconds for each answer. Less than half a minute later no menu opens either, anywhere, though menus have nothing to do with paying.\n\nMarek has looked at the menu service three times. “It is well,” says Marek. “It is bored. Nobody asks it anything.”\n\nAbout 21 orders a second are coming in, and each one has to be paid.",
+  "diagram": {
+    "id": "friday-twelve-o-clock",
+    "step": 8
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "Tap the box through which the trouble got from paying to the menus.",
+    "key": {
+      "answer": "workers",
+      "why": "400 workers do everything that comes in: menus, picks, payments. Whoever takes a payment now stands there for thirty seconds. 21 a second for thirty seconds would need 630 workers, so after about twenty seconds all 400 are waiting for the provider. Then nobody is left to ask for a menu, and the menu service is bored. A slow part is worse than a dead one: a dead one says no at once, and the worker is free again. Give paying some workers of its own, and a time limit.",
+      "accepted": [
+        {
+          "answer": "provider",
+          "why": "That is where the trouble began, and a time limit on calls to it would have helped a lot. But the provider has never met a menu. The trouble got to the menus through what both of them share."
+        }
+      ],
+      "runs": ["workers", "workers", "workers"]
+    }
+  },
+  "ladder": {
+    "decision": 48,
+    "steps": [1, 2, 3, 4]
+  }
+}

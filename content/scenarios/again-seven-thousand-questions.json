@@ -1,0 +1,40 @@
+{
+  "id": "again-seven-thousand-questions",
+  "card": "fork",
+  "decision": 24,
+  "domain": "energy",
+  "text": "From six to seven in the evening people come home and plug in their cars. In that hour the chargers ask 7,000 times a second what electricity costs right now, and the four equal servers can together answer 6,000. A charger that hears nothing shows “no price at the moment”, and people write to complain. So last week the chargers of one street were allowed to ask a second time, and nearly all of them got their price. The price is only for the display. The bill is made at night, from the meter.",
+  "reasons": [
+    {
+      "id": "takes-anothers",
+      "text": "The servers give out no more answers than before, so each second try takes one from somebody else"
+    },
+    {
+      "id": "street-did-it",
+      "text": "In one street nearly everybody got a price with a second try, so it will be the same in the whole city"
+    },
+    {
+      "id": "other-three",
+      "text": "When one server doesn’t answer in time, one of the other three still can"
+    }
+  ],
+  "key": {
+    "answer": "A",
+    "reason": "takes-anothers",
+    "why": "6,000 answers a second are all there are, so 1,000 chargers go without, whoever they are. In the test one street got its prices because it asked twice and all the others only once. If everybody does it, 7,000 questions become 8,000 and more, and still 6,000 are answered. In truth a few less, because the servers also work on questions that nobody waits for any more. The other copies are no way out: all four are full. So stop after one try and say so. The bill is right all the same.",
+    "cost": "For an hour, one charger in seven shows no price, and people go on complaining.",
+    "whatFlips": "If the four servers could answer 20,000 a second and some questions got lost on the line, a second try would help everybody and not only one street.",
+    "decidedBy": ["7,000 times a second", "together answer 6,000"],
+    "runs": ["A", "A", "A"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "Trying again is good for rare, short faults, and makes an overloaded side worse"
+      },
+      {
+        "source": "sre-handling-overload",
+        "for": "When all copies are overloaded, don’t ask again: the error goes up"
+      }
+    ]
+  }
+}

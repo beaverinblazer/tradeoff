@@ -1,0 +1,35 @@
+{
+  "id": "caller-machine-from-2003",
+  "card": "messy",
+  "decision": 47,
+  "domain": "payments",
+  "text": "At a payment company, 45 services of eight teams work in one network. In a test in May, somebody got from the service for help pages to the one that pays out money, and nothing stopped them. Two years ago a line that many services shared had to be changed, and that took eleven weeks. The payouts may stand still for at most four minutes a month. The part that would hand out proofs, each good for twelve hours, is new to everybody. The accounts are on a machine from 2003. It can send one fixed line with each call, and nobody can change that.",
+  "constraints": [
+    "from the service for help pages to the one that pays out money",
+    "that took eleven weeks",
+    "may stand still for at most four minutes a month",
+    "is new to everybody",
+    "It can send one fixed line with each call"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Between the help pages and the money there was nothing at all, and with 45 services one is always weaker than the rest. A fixed line for each caller would stop the help pages too. But when one is stolen, it has to be changed quickly, and here that took eleven weeks. So the services get proofs that run out by themselves. The four minutes speak against a new part that everybody needs. But if a proof is good for twelve hours and is renewed after six, that part can be gone for a while and no payout stops. Begin with the service that pays out and the few that may call it. The machine from 2003 keeps a fixed line, with an owner, and it opens one door only.",
+    "cost": "A new part that everybody will depend on, and an exception that somebody has to look after until the machine is gone.",
+    "whatFlips": "If only three services called the payouts, and a line could be changed within an hour, a line for each would be enough, and nobody would have to run anything new.",
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "google-beyondprod",
+        "for": "Each service has an identity of its own, and a separate short ticket carries the user’s; so a service that is broken into can do less"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Services prove themselves with certificates or short tokens, and handing these out and renewing them is the hard part; the user’s identity is passed on separately"
+      },
+      {
+        "source": "nist-zero-trust",
+        "for": "Being on the private network should earn no trust by itself; whoever gets in there can move on without hindrance"
+      }
+    ]
+  }
+}

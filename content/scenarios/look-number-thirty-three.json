@@ -1,0 +1,32 @@
+{
+  "id": "look-number-thirty-three",
+  "card": "note",
+  "note": "when-we-look-at-customers-data",
+  "domain": "payments",
+  "text": "Support at a payment company opens a shop’s account 3,000 times a month and sees everything: names, sales, bank details. In 2,400 cases the shop only wanted to know why a card had been refused. The bank sends a number for each refusal, and there are 33 of them. So far, support finds it only in the account.",
+  "choices": [
+    {
+      "id": "four-in-five",
+      "text": "Four looks in five could be spared, if support saw the number without the account"
+    },
+    {
+      "id": "faster-yes",
+      "text": "Support needs somebody who says yes quickly, for 3,000 looks a month"
+    },
+    {
+      "id": "all-had-a-reason",
+      "text": "Nothing has to change, since there was a question behind each of the 3,000"
+    }
+  ],
+  "key": {
+    "answer": "four-in-five",
+    "why": "2,400 of 3,000 are four in five. A small page that shows the number and what it means is enough for those, and there is nothing private on it. That leaves 600, twenty a day, and for so few a second person can really look and say yes. With 3,000 they would soon click without reading.",
+    "runs": ["four-in-five", "four-in-five", "four-in-five"],
+    "sources": [
+      {
+        "source": "azure-customer-lockbox",
+        "for": "How one company lets its support look at customers’ data: a request with a reason, a yes, and only for a while"
+      }
+    ]
+  }
+}

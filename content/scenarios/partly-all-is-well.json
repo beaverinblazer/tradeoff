@@ -1,0 +1,36 @@
+{
+  "id": "partly-all-is-well",
+  "card": "note",
+  "note": "part-of-it-works",
+  "domain": "platform",
+  "text": "At three in the morning a platform’s watching program reports: “All 300 servers answer.” It runs in the same building as the servers. At the same time half of all customers write that nothing opens.",
+  "choices": [
+    {
+      "id": "customers-wrong",
+      "text": "The trouble must be on the customers’ side, because all servers answer"
+    },
+    {
+      "id": "both-right",
+      "text": "Both can be right, because they look from different places"
+    },
+    {
+      "id": "watcher-broken",
+      "text": "The watching program must be broken, because half of the customers can’t be wrong"
+    }
+  ],
+  "key": {
+    "answer": "both-right",
+    "why": "The program walks across the corridor, and the customers come through the whole internet. If a line outside is cut, one sees nothing of it and the others see nothing else. In a large system there is no place from which you see all of it. So look from where the customers are as well.",
+    "runs": ["both-right", "both-right", "both-right"],
+    "sources": [
+      {
+        "source": "slack-cells",
+        "for": "A fault in which the parts of one system disagreed about what was working"
+      },
+      {
+        "source": "aws-distributed-challenges",
+        "for": "A call can fail at every step on the way there and back, and the caller can’t tell which: the result is unknown"
+      }
+    ]
+  }
+}

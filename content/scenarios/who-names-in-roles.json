@@ -1,0 +1,48 @@
+{
+  "id": "who-names-in-roles",
+  "card": "compare",
+  "decision": 46,
+  "cases": [
+    {
+      "domain": "platform",
+      "text": "A tool for programmers has 1,300 roles, among them “reads project Heron” and “changes project Heron”. Two are added with each new project. The team is proud that a script does that by itself."
+    },
+    {
+      "domain": "stays",
+      "text": "An agency looks after 700 holiday houses. When a new cleaner starts at a house, the office makes a role, such as “cleaner, house at the lake”. When the cleaner goes, the role is left over. There are 2,600 by now."
+    }
+  ],
+  "choices": [
+    {
+      "id": "one-thing-each",
+      "text": "Each role is about one single thing, so it is really a link in disguise"
+    },
+    {
+      "id": "never-removed",
+      "text": "Roles are made and never taken away, so somebody has to go through them and clear them up"
+    },
+    {
+      "id": "made-by-hand",
+      "text": "Roles are made by hand, so a program should make them"
+    },
+    {
+      "id": "too-many-staff",
+      "text": "So many people come and go that no list can keep up with them"
+    }
+  ],
+  "key": {
+    "answer": "one-thing-each",
+    "why": "A role should say what kind of work somebody does. “Heron” and “the house at the lake” are not kinds of work, they are things. The role says that this person belongs to that thing, and this is a link. Written down as one, it needs two kinds, “reads” and “cleans”, instead of thousands of names. That old roles are left lying about is true only at the agency, and in a good week somebody could clear them up. The next ones would be there by Monday.",
+    "runs": ["one-thing-each", "one-thing-each", "one-thing-each"],
+    "sources": [
+      {
+        "source": "nist-attribute-access",
+        "for": "Roles can multiply until many of them have only a few members; rules about facts can use the time and the place"
+      },
+      {
+        "source": "zanzibar",
+        "for": "Rights as links between people, groups and things; a folder passes them on to what is in it, and one can ask who has access"
+      }
+    ]
+  }
+}

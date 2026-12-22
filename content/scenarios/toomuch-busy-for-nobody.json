@@ -1,0 +1,48 @@
+{
+  "id": "toomuch-busy-for-nobody",
+  "card": "compare",
+  "decision": 27,
+  "cases": [
+    {
+      "domain": "video",
+      "text": "During a live match, each player asks for the next six seconds of film. If nothing comes within four seconds, it lets go and asks again, for a lower quality. The servers are at their limit and answer after seven seconds. They have sent out more film than ever, and most screens stand still."
+    },
+    {
+      "domain": "public",
+      "text": "It is the last day on which parents can register a child for school. The city’s form takes forty seconds to open. After ten seconds or so people press the button again. The server makes every form it has been asked for, one after the other, and is busy all evening. 300 of 9,000 forms are sent in."
+    }
+  ],
+  "choices": [
+    {
+      "id": "short-rush",
+      "text": "It is a short rush, and if everybody waits a little, it is soon over"
+    },
+    {
+      "id": "same-for-all",
+      "text": "Everybody asks for the same thing, and it is made anew for each of them"
+    },
+    {
+      "id": "too-small",
+      "text": "The servers are too small even for an ordinary day"
+    },
+    {
+      "id": "nobody-waits",
+      "text": "The servers work hard on answers for which nobody is waiting any more"
+    }
+  ],
+  "key": {
+    "answer": "nobody-waits",
+    "why": "The servers have never worked so hard, and hardly anybody gets anything. By the time an answer is ready, the one who asked has let go and asked again. So every machine does work that goes straight into the bin, and each new attempt makes the line longer. Here it helps to refuse early, and to throw away what is already too late. Fewer answers begun means more answers that arrive.",
+    "runs": ["nobody-waits", "nobody-waits", "nobody-waits"],
+    "sources": [
+      {
+        "source": "aws-load-shedding",
+        "for": "Refuse early what is too much, the least important first, and don’t work on what is already too late"
+      },
+      {
+        "source": "aws-queue-backlogs",
+        "for": "A system can be fully busy with work that has become useless because its caller has given up"
+      }
+    ]
+  }
+}

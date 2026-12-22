@@ -1,0 +1,32 @@
+{
+  "id": "bots-forty-seconds",
+  "card": "note",
+  "note": "bots-with-good-manners",
+  "domain": "events",
+  "text": "8,000 tickets were sold in 40 seconds. The program ran without a single error, every ticket was paid for, and nobody bought more than the four that are allowed. The next day 5,000 of them are on offer elsewhere, for three times the price.",
+  "choices": [
+    {
+      "id": "who-buys-how",
+      "text": "The bots show only in who buys, and how"
+    },
+    {
+      "id": "a-hole",
+      "text": "There has to be a hole in the program, through which the bots came in"
+    },
+    {
+      "id": "more-machines",
+      "text": "With more machines, the fans would have got their fair share"
+    }
+  ],
+  "key": {
+    "answer": "who-buys-how",
+    "why": "Nothing was broken, not even a rule. The bots did what the page is made for, 1,250 times or more, each time as somebody else. More machines would have served them even faster. It shows if you put the buyers side by side: accounts from last week, one kind of device, three seconds from start to payment.",
+    "runs": ["who-buys-how", "who-buys-how", "who-buys-how"],
+    "sources": [
+      {
+        "source": "owasp-automated-threats",
+        "for": "Bots that use a page as it was meant to be used, such as buying up tickets"
+      }
+    ]
+  }
+}

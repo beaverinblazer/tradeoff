@@ -1,0 +1,25 @@
+{
+  "id": "somebody-elses-friday",
+  "unit": 6,
+  "place": 4,
+  "title": "Somebody else’s Friday",
+  "story": "The owner of a restaurant in Narva opens the sales report and sees a wonderful Friday: 212 orders. It is the Friday of the place across the street. The owner was signed in properly and had only changed one number in the address of the page, a 7 into an 8.\n\nThe owner rings us up, which is kind, and mentions that the neighbours sell a lot of soup. “But how did they get past the gateway?” asks Marek. “Through the front,” says Liis. “With a valid ticket.”",
+  "diagram": {
+    "id": "who-gets-in",
+    "step": 4
+  },
+  "exercise": {
+    "kind": "flaw",
+    "question": "The gateway checks that people are signed in. Tap the box that should have asked one more question.",
+    "key": {
+      "answer": "report-service",
+      "why": "The gateway did its work: this was somebody we know. But it sees only an address with a number in it, and doesn’t know whose number that is. The report service knows. It fetched the sales of restaurant 8 for the owner of restaurant 7, and never asked if the two belong together. The table gave what it was asked for. To be signed in is a ticket for the building, not for every room in it.",
+      "runs": ["report-service", "report-service", "report-service"]
+    }
+  },
+  "ladder": {
+    "decision": 44,
+    "steps": [1, 2, 3]
+  },
+  "notes": ["text-that-turns-into-a-command"]
+}

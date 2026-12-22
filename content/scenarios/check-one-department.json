@@ -1,0 +1,20 @@
+{
+  "id": "check-one-department",
+  "card": "shift",
+  "decision": 44,
+  "domain": "documents",
+  "text": "Firms write their documents in a shared program. Each firm has administrators, and only they reach the pages for users and bills. The gateway checks that before a request goes any further. Behind it, the services ask nothing more about it.",
+  "option": "A",
+  "newFact": "Large firms want administrators who look after the people of one department, and see nothing of the others.",
+  "key": {
+    "answer": "much-less",
+    "why": "“Is an administrator” is a fact about the caller, and the gateway can know that. “Looks after this person’s department” needs the person who is to be changed, and the gateway sees only a number in an address. So the main check has to move to where the people are kept. The gateway may go on turning away everybody who isn’t an administrator at all.",
+    "runs": ["much-less", "much-less", "much-less"],
+    "sources": [
+      {
+        "source": "owasp-microservices-security",
+        "for": "The gateway makes an early, coarse check; each service still checks access to its own records"
+      }
+    ]
+  }
+}

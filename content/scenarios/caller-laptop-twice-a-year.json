@@ -1,0 +1,20 @@
+{
+  "id": "caller-laptop-twice-a-year",
+  "card": "shift",
+  "decision": 47,
+  "domain": "energy",
+  "text": "Three programs of one team work out when the lamps in a town’s parks go on and off. They run in a small network without a way in from outside, and answer whoever calls. If a lamp burns too long, it costs a few cents.",
+  "option": "A",
+  "newFact": "The lamps’ maker may now come twice a year and plug a laptop into this network for a day, with a colleague of the team beside them.",
+  "key": {
+    "answer": "less",
+    "why": "The network was enough because only the three programs were in it. For two days a year that is no longer true: the laptop has been in many other networks and may bring something along that its owner knows nothing about. The colleague beside them sees the person, not what the laptop sends. But what is there to take is the same: a lamp that burns too long, for a few cents. So it holds a little less, and it isn’t over. Write the two days down, and look at the times of the lamps when the laptop has gone.",
+    "runs": ["less", "less", "less"],
+    "sources": [
+      {
+        "source": "nist-zero-trust",
+        "for": "Being on the private network should earn no trust by itself; whoever gets in there can move on without hindrance"
+      }
+    ]
+  }
+}

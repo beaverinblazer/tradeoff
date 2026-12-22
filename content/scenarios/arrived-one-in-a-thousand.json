@@ -1,0 +1,32 @@
+{
+  "id": "arrived-one-in-a-thousand",
+  "card": "note",
+  "note": "what-a-connection-promises",
+  "domain": "payments",
+  "text": "A team has measured how long the answers of a card service take on good days. 999 of 1,000 come within 800 milliseconds, so that is the time limit now. There are a million calls a day, and on this day nothing is broken.",
+  "choices": [
+    {
+      "id": "really-lost",
+      "text": "Whatever takes longer than the limit has really been lost"
+    },
+    {
+      "id": "hardly-ever",
+      "text": "The limit will hardly ever be reached on such a day"
+    },
+    {
+      "id": "thousand-a-day",
+      "text": "About 1,000 calls are given up although their answer is on its way"
+    }
+  ],
+  "key": {
+    "answer": "thousand-a-day",
+    "why": "One in 1,000 of a million is 1,000, on the best of days. The answers come, only a little late. That may well be the right limit. But whoever chooses it chooses those 1,000 as well, and has to know what happens to them. There is no limit that catches the dead and none of the slow.",
+    "runs": ["thousand-a-day", "thousand-a-day", "thousand-a-day"],
+    "sources": [
+      {
+        "source": "aws-timeouts-retries",
+        "for": "A time limit is chosen from how long answers really take, and by how many wrong alarms are bearable"
+      }
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "signin-once-a-year",
+  "card": "compare",
+  "decision": 43,
+  "cases": [
+    {
+      "domain": "public",
+      "text": "70,000 people renew their fishing licence online each April. Seven in ten press “I’ve forgotten my password” first. Many of them share one computer at the fishing club."
+    },
+    {
+      "domain": "community",
+      "text": "On a site for former pupils, everybody signs in before the big party, which takes place every five years. Hardly anybody still has the phone from last time. Half of them have a new email address too."
+    }
+  ],
+  "choices": [
+    {
+      "id": "way-back-is-door",
+      "text": "Nearly all of them come in by the way back, so that is the door to build well"
+    },
+    {
+      "id": "crowd-at-once",
+      "text": "Everybody comes in the same few weeks, so signing in has to carry a crowd"
+    },
+    {
+      "id": "shared-device",
+      "text": "Several people use one device, so nothing personal may stay on it"
+    },
+    {
+      "id": "must-change",
+      "text": "What they were given has got old, so they should have to renew it every year"
+    }
+  ],
+  "key": {
+    "answer": "way-back-is-door",
+    "why": "It makes little difference how good the lock is if nearly everybody comes through the side door. An angler has forgotten the password, a former pupil has lost the phone and the address. So the work belongs into the way back: a code by post, a second person who vouches, or a proof made anew each time. The shared computer is only at the fishing club, and 70,000 people in a month are no crowd.",
+    "runs": ["way-back-is-door", "way-back-is-door", "way-back-is-door"],
+    "sources": [
+      {
+        "source": "nist-authentication",
+        "for": "Getting back into an account needs a way of its own, and people should have two ways to sign in"
+      }
+    ]
+  }
+}
