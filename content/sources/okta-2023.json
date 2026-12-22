@@ -1,0 +1,7 @@
+{
+  "id": "okta-2023",
+  "title": "Okta: Unauthorized access to the support case system, root cause (2023)",
+  "url": "https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/",
+  "kind": "postmortem",
+  "opened": "2026-12-22"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "proof-guests-who-stay-away",
+  "card": "messy",
+  "decision": 92,
+  "domain": "stays",
+  "text": "On a site for holiday homes, nine services check who is signed in, 40,000 times a second. Guests come about twice a year. When the site once signed everybody out, a third of them didn’t come back that season. Each week some 200 accounts are stolen. A program notices that within five minutes and closes the account. The thief writes to the hosts and asks for money, and the first message goes out after about twenty minutes. The store for sign-ins is restarted every Tuesday, which takes three minutes, and in those three minutes nobody can do anything on the site.",
+  "constraints": [
+    "nine services check who is signed in, 40,000 times a second",
+    "a third of them didn’t come back that season",
+    "the first message goes out after about twenty minutes",
+    "in those three minutes nobody can do anything on the site"
+  ],
+  "key": {
+    "answer": "C",
+    "why": "Three wishes pull in three directions. The guests want to stay signed in for half a year, the thief must be out within twenty minutes, and on Tuesdays the store is gone for three. A proof for ten minutes, renewed after five, does all of it: five minutes to notice and ten to run out are fifteen, so the thief is out in time, nobody has to sign in, and a restart of three minutes falls between two renewals. And the nine services stop asking 40,000 times a second.",
+    "cost": "The renewing has to be built well: a stored proof for half a year is what a thief will want next, so it is replaced at each use.",
+    "whatFlips": "If a thief asked for money in the first minute, ten minutes would be too long, and each message to a host would have to look at the store.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-9700",
+        "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+      }
+    ]
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "id": "proof-cutters-and-payouts",
+  "card": "shift",
+  "decision": 92,
+  "domain": "video",
+  "text": "A film company works with 400 cutters. They sign in each morning, and the proof they get is good for twelve hours. Sixteen programs check it by themselves: for the pictures, the sound, the subtitles. When somebody leaves, the account is closed, and the programs stay open for them until the evening. In four years nobody has complained.",
+  "option": "B",
+  "newFact": "From Monday there is a seventeenth program. In it, cutters enter the bank account to which their pay is sent.",
+  "key": {
+    "answer": "less",
+    "why": "For sixteen programs nothing has changed, and the evening is still early enough there. But with a stolen phone somebody could now send another person’s pay elsewhere, for up to twelve hours. So the seventeenth has to ask at that moment whether the account is still open, or want the password once more. The choice still fits most of the work, but no longer all of it.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-json-web-tokens",
+        "for": "A signed token that must end early needs a stored list, and then it is no longer checked by itself alone"
+      },
+      {
+        "source": "owasp-session-management",
+        "for": "The session is ended on the server; deleting the cookie does not stop a stolen copy"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "id": "proof-tokens-for-clubs",
+  "card": "ask",
+  "decision": 92,
+  "domain": "community",
+  "text": "“We’d like to replace our sessions with tokens,” says the team of an app for clubs. “Everybody does that now. Is it all right?” That is all you are told.",
+  "questions": [
+    {
+      "id": "how-soon",
+      "text": "When you throw somebody out, how soon must the last page be closed to them?",
+      "worth": 3,
+      "why": "If the answer is “at once”, a token that says everything itself is out. If it is “by tonight”, it may be the simplest way."
+    },
+    {
+      "id": "how-many-check",
+      "text": "How many programs check who is signed in, and how often?",
+      "worth": 3,
+      "why": "One program can ask a store each time and be done. A dozen that all ask for every click are the reason why tokens exist."
+    },
+    {
+      "id": "how-long-now",
+      "text": "How long does a session last today?",
+      "worth": 1,
+      "why": "Good to know, but it says how it is and not how it must be."
+    },
+    {
+      "id": "which-library",
+      "text": "Which library would you use for the tokens?",
+      "worth": 0,
+      "why": "That matters once we know that tokens solve something here."
+    },
+    {
+      "id": "how-large",
+      "text": "How large does such a token get?",
+      "worth": 0,
+      "why": "A small question about a thing that may not be needed at all."
+    }
+  ],
+  "key": {
+    "why": "“Everybody does that” is no reason, but it doesn’t make tokens wrong either. Two facts decide: how soon somebody must be out, and how many ask. With one program, tokens would solve a problem that the team doesn’t have, and bring one that it doesn’t have yet.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "owasp-json-web-tokens",
+        "for": "A signed token that must end early needs a stored list, and then it is no longer checked by itself alone"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+      }
+    ]
+  }
+}

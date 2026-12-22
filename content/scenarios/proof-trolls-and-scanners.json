@@ -1,0 +1,48 @@
+{
+  "id": "proof-trolls-and-scanners",
+  "card": "compare",
+  "decision": 92,
+  "cases": [
+    {
+      "domain": "community",
+      "text": "In an app for 200,000 clubs, each message passes through 18 programs. Whoever is thrown out for insults goes on insulting for as long as the app lets them. The clubs find ten minutes bearable, and a day not at all."
+    },
+    {
+      "domain": "logistics",
+      "text": "In a warehouse, 900 people scan goods all day long, and 30 programs want to know who is scanning. Now and then a scanner leaves with a truck. The insurer pays if it is dead within a quarter of an hour. Nobody types a password with gloves on."
+    }
+  ],
+  "choices": [
+    {
+      "id": "neither-end",
+      "text": "To ask each time is too much, and to wait until the evening is too long"
+    },
+    {
+      "id": "hard-to-type",
+      "text": "The people there can hardly be asked to sign in again during the day"
+    },
+    {
+      "id": "comes-back",
+      "text": "Whoever is shut out comes back a minute later under a new name"
+    },
+    {
+      "id": "device-goes",
+      "text": "It is the device that must be shut out, and not the person who used it"
+    }
+  ],
+  "key": {
+    "answer": "neither-end",
+    "why": "The gloves are only in the warehouse, and the new name only in the clubs. What the two share are the two ends: many programs that can’t all ask at each step, and a limit of ten or fifteen minutes. That is the case for a short proof that is renewed in the background. If one of the two ends were missing, something simpler would do.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-9700",
+        "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+      },
+      {
+        "source": "owasp-microservices-security",
+        "for": "Asking about a token at each request shows at once that it was ended, but adds a delay and a dependency; checking it alone does neither"
+      }
+    ]
+  }
+}

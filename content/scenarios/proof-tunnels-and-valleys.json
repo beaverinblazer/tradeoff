@@ -1,0 +1,37 @@
+{
+  "id": "proof-tunnels-and-valleys",
+  "card": "price",
+  "decision": 92,
+  "domain": "stays",
+  "text": "In an app for mountain huts, the phone gets a proof that is good for ten minutes, and a stored one with which it fetches the next. Each time, the stored one is replaced as well. If an old one turns up again, the app takes it for stolen and signs the guest out. About 300 guests a day write that they were signed out for no reason. Hardly any of them live in cities. Many were on a train.",
+  "option": "C",
+  "choices": [
+    {
+      "id": "poor-signal",
+      "text": "That a guest whose signal is poor stays signed in"
+    },
+    {
+      "id": "lost-phone",
+      "text": "That a lost phone can be shut out within minutes"
+    },
+    {
+      "id": "check-alone",
+      "text": "That each service can check the proof by itself"
+    },
+    {
+      "id": "two-devices",
+      "text": "That a guest can use a phone and a tablet side by side"
+    }
+  ],
+  "key": {
+    "answer": "poor-signal",
+    "why": "The phone asks for a new proof, the server replaces the stored one, and then the train goes into a tunnel. The answer never arrives. When the signal is back, the phone asks once more, with the only stored proof it has. That is the old one, and to the server this looks just like a thief. So the rule does what it should, and hits the wrong people. It helps to accept the last one again for a few seconds, or to tie the stored proof to the phone.",
+    "runs": [],
+    "sources": [
+      {
+        "source": "rfc-9700",
+        "for": "Short access tokens limit what a stolen one is worth; a stored token is replaced at each use, and one that turns up twice ends the sign-in"
+      }
+    ]
+  }
+}
