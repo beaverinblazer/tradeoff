@@ -1,0 +1,43 @@
+{
+  "id": "style-forty-one-answers",
+  "card": "fork",
+  "decision": 3,
+  "domain": "community",
+  "text": "The app of a company for sports clubs runs on phones, on the trainers’ tablets, on the website and on a screen in the clubhouse. Last year its makers asked the six people behind the interface for 41 new answers, and waited nine days for each on average. 33 of the 41 are used by one single screen. On Sunday evenings, 90,000 people open the clubs’ public pages, nearly all of them the same few hundred. These are finished pages, and a network company hands out copies of them. “Don’t touch anything, because of Sunday,” says a colleague.",
+  "reasons": [
+    {
+      "id": "new-mix-each-time",
+      "text": "Every new screen wants another mix, and today each mix means waiting for another team"
+    },
+    {
+      "id": "copies-on-sundays",
+      "text": "On Sundays the copies carry the load, so all answers must stay ones that can be copied"
+    },
+    {
+      "id": "many-kinds",
+      "text": "Four kinds of devices call it all day, so their clients should be made by a tool"
+    }
+  ],
+  "key": {
+    "answer": "C",
+    "why": "33 answers were made for one screen each. So the screens differ, and every wish goes through the same six people. If a screen can say for itself which fields it wants, its makers no longer have to ask. There is one team that can look after the whole, and it now spends its time on limits and on slow queries, not on the hundredth special answer. And Sunday? What the network company copies are finished pages. How a page got its data before it was finished makes no difference to the copy.",
+    "cost": "Ordinary web caches no longer help. The six people must limit what one query may cost.",
+    "whatFlips": "If most of the 41 answers were used by several screens, a few fixed ones would do, and nobody would wait for a new one.",
+    "reason": "new-mix-each-time",
+    "decidedBy": [
+      "waited nine days for each on average",
+      "33 of the 41 are used by one single screen"
+    ],
+    "runs": ["C", "C", "C"],
+    "sources": [
+      {
+        "source": "azure-service-api-design",
+        "for": "Letting the caller choose the fields fits callers with very different needs; simple, fixed questions don’t need it"
+      },
+      {
+        "source": "graphql-security",
+        "for": "One query can ask for very much, so it needs limits; a list of allowed queries doesn’t work for callers you don’t know"
+      }
+    ]
+  }
+}

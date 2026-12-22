@@ -12,10 +12,10 @@
       "why": "To the program that reads it, a renamed field is a missing field. If all the callers are the team’s own, they can change along. If not, the old names must stay."
     },
     {
-      "id": "still-read",
-      "text": "Which of the old names does somebody still read, according to the log?",
+      "id": "still-used",
+      "text": "Which of the old names does somebody still use?",
       "worth": 3,
-      "why": "Perhaps nobody reads three of the five. A count tells which names can go, and how many people must be told about the others."
+      "why": "Perhaps nobody uses some of them. The log only shows who calls, so this has to be asked. It tells which names can go, and who must be told about the others."
     },
     {
       "id": "how-many-names",
@@ -39,9 +39,9 @@
   "key": {
     "why": "“The content stays the same” is true for the people who write it. For a program that reads the old name, the content is gone. So what matters is who reads, and what they read. The rest can wait.",
     "runs": [
-      ["who-calls", "still-read"],
-      ["who-calls", "still-read"],
-      ["who-calls", "still-read"]
+      ["who-calls", "still-used"],
+      ["who-calls", "still-used"],
+      ["who-calls", "still-used"]
     ],
     "sources": [
       {

@@ -132,7 +132,7 @@
       "A query language for three screens that all show the same.",
       "Partners get the interface that was made for our own services, “because it is there”."
     ],
-    "strongAnswer": "“Forty partners call it, and we don’t choose their tools, so it is REST. Between our own two services we measured 30 milliseconds of packing in each order, so there it is gRPC. One company, two decisions.”"
+    "strongAnswer": "“Forty partners call it, and we don’t choose their tools, so it is REST. Between our own two services, a third of each call was packing, so there it is gRPC. One company, two decisions.”"
   },
   "sources": [
     {

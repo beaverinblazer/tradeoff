@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "C",
-    "why": "One second is what people need, and 30,000 phones asking every second are 30,000 questions, six times what the servers can take. At 5,000 a second, each phone gets its turn every six seconds, and then every fourth click goes wrong. The seller does know first. But a phone has no address that could be called, so the phone must open the line, and the seat map goes down it.",
+    "why": "One second is what people need, and 30,000 phones asking every second are 30,000 questions, six times what the servers can take. The seller does know first. But a phone has no address that could be called, so the phone must open the line. Once a second the seller puts the seats that are gone into one short message, and sends the same one down every line. That is 30,000 as well, but nothing has to be asked, looked up or put together for each phone. There is another honest way: a network company hands out a copy for one second, and the phones go on asking. Then the map can be two seconds old.",
     "cost": "30,000 lines to hold on one morning a week. If a server stops, its thousands of phones all come back at once.",
     "whatFlips": "If seats were given out by the system and not chosen on a map, a phone would have nothing to watch, and one question at the end would do.",
     "reason": "changes-while-they-look",

@@ -3,7 +3,7 @@
   "card": "fork",
   "decision": 3,
   "domain": "stays",
-  "text": "A site for holiday homes tells 3,000 travel pages which days are free. On a January evening they ask 20,000 times a second, and nearly always about the same 500 homes in the Alps. Before anybody pays, the site checks the days once more. A network company stands between the site and the world, and already keeps copies of the site’s photos and pages. No two travel pages show the same: one wants the days and the price, another also photos, a third only the days.",
+  "text": "A site for holiday homes tells 3,000 travel pages which days are free. It has 80,000 homes. On a January evening the travel pages ask 20,000 times a second, and 18,000 of these questions are about 500 homes in the Alps. Before anybody pays, the site checks the days once more. A network company delivers the site’s photos and pages all over the world. No two travel pages show the same: one wants the days and the price, another also photos, a third only the days.",
   "reasons": [
     {
       "id": "kept-on-the-way",
@@ -20,13 +20,13 @@
   ],
   "key": {
     "answer": "A",
-    "why": "Five hundred homes, asked for 20,000 times a second: nearly every answer has just been given to somebody else. If each home has its own address, the network company can hand out the copy, and the site hears very little of it. A copy that is some minutes old does no harm, because the days are checked again before anybody pays. Packed messages would be smaller, but all 20,000 would still arrive. And freely chosen fields make every question a little different, which spoils the copies.",
+    "why": "18,000 questions about 500 homes: each home is asked for 36 times in every second, and the answer is always the same. If each home has its own address, the network company can keep that answer as it keeps a photo, and the site hears very little of it. A copy that is some minutes old does no harm, because the days are checked again before anybody pays. Packed messages would be smaller, but all 20,000 would still arrive. And freely chosen fields make every question a little different, which spoils the copies.",
     "cost": "Pages that show only the days get the photos’ addresses too, and throw them away.",
     "whatFlips": "If each page asked about other homes and other dates every time, there would be nothing to keep, and the style would have to be chosen for another reason.",
     "reason": "kept-on-the-way",
     "decidedBy": [
-      "the same 500 homes in the Alps",
-      "already keeps copies of the site’s photos and pages"
+      "18,000 of these questions are about 500 homes in the Alps",
+      "A network company delivers the site’s photos and pages"
     ],
     "runs": ["A", "A", "A"],
     "sources": [

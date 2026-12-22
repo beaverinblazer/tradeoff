@@ -26,10 +26,6 @@
       {
         "source": "microsoft-grpc-comparison",
         "for": "gRPC sends small messages, streams in both directions and generates its clients; browsers can’t call it directly, and people can’t read its messages as they are"
-      },
-      {
-        "source": "protobuf-json",
-        "for": "Large whole numbers are sent as text, because many programs silently lose their last digits"
       }
     ]
   }

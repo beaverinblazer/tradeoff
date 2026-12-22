@@ -5,7 +5,7 @@
   "cases": [
     {
       "domain": "payments",
-      "text": "Once or twice a month, a buyer tells the bank: “I never ordered this.” The shop’s server must hear of it, and the shop then has seven days to send its proof."
+      "text": "Once or twice a month, a bank reports that a card was stolen. The shop’s server must hear of it before the parcel goes out, and a truck leaves every hour."
     },
     {
       "domain": "energy",
@@ -15,15 +15,15 @@
   "choices": [
     {
       "id": "rare-and-sudden",
-      "text": "It happens so seldom that nearly every question would be for nothing"
+      "text": "It happens seldom and can’t wait, so nearly every question would be for nothing"
     },
     {
-      "id": "hours-count",
-      "text": "Each hour costs something, so the news must not lie around"
+      "id": "gone-is-gone",
+      "text": "What has left the house can’t be fetched back, so the news must be there before"
     },
     {
-      "id": "days-to-answer",
-      "text": "There are days to answer, so the news has time as well"
+      "id": "person-in-the-end",
+      "text": "Somebody has to drive there, so in the end a person must hear of it"
     },
     {
       "id": "many-at-once",
@@ -32,7 +32,7 @@
   ],
   "key": {
     "answer": "rare-and-sudden",
-    "why": "One has seven days, the other one hour. What they share is how seldom it happens: a program that asks every ten minutes would ask thousands of times for a single piece of news. Both receivers have a server that can be called. So let it be called when there is something to say, and let it ask once a night in case a call got lost.",
+    "why": "In one case a parcel must stay, in the other an electrician must go. What they share is that the news is rare and has an hour at most. Whoever wants to hear of it in time by asking must ask every few minutes, thousands of times for a single piece of news. Both receivers have a server that can be called. So let it be called when there is something to say, and let it ask once a night in case a call got lost.",
     "runs": ["rare-and-sudden", "rare-and-sudden", "rare-and-sudden"],
     "sources": [
       {

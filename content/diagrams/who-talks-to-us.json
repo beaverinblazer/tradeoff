@@ -154,6 +154,13 @@
       "end": "application",
       "kind": "waits",
       "from": 6
+    },
+    {
+      "id": "we-call-the-chain",
+      "start": "application",
+      "end": "chain-server",
+      "kind": "waits",
+      "from": 6
     }
   ]
 }

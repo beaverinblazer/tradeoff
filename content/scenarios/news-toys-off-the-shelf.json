@@ -20,7 +20,7 @@
   ],
   "key": {
     "answer": "A",
-    "why": "If each program asks when the shop opens and once more at noon, every toy is off the shelf in time. That is 40,000 questions a day, less than one a second. Nearly all of them find nothing, and it doesn’t matter, because they cost next to nothing. To call the shops would be quicker on paper. But many a laptop has no address and is shut at night, and somebody at the agency would have to run after 20,000 of them.",
+    "why": "If each program asks when the shop opens and once more at noon, every toy is off the shelf in time. That is 40,000 questions a day. Even if all the shops ask within ten minutes at nine, it is about thirty a second. Nearly all of them find nothing, and it doesn’t matter, because they cost next to nothing. To call the shops would be quicker on paper. But many a laptop has no address and is shut at night, and somebody at the agency would have to run after 20,000 of them.",
     "cost": "A shop can sell a toy for some hours after it was put on the list.",
     "whatFlips": "If each shop had a server of its own and the law said “within the hour”, the agency should call them.",
     "reason": "until-tomorrow",

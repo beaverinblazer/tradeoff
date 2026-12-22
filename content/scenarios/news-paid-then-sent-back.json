@@ -25,7 +25,7 @@
   ],
   "key": {
     "answer": "once-in-order",
-    "why": "First “sent back” came, and then, after a second try, “paid”. The program took the last line for the truth. Calls can overtake each other, and one that seemed to have failed is sent again. So a receiver needs the number of each event, to leave out what it has seen, and should ask for the present state before it writes a letter.",
+    "why": "“Sent back” came twice. The first call seemed to have failed, so it was sent again, and the program wrote a second line: €40 in, €40 out, €40 out. Calls can also overtake each other. So a receiver needs the number of each event, to leave out what it has seen, and should ask for the present state before it writes a letter.",
     "runs": ["once-in-order", "once-in-order", "once-in-order"],
     "sources": [
       {

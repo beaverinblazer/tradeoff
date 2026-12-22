@@ -29,7 +29,7 @@
       },
       {
         "source": "protobuf-json",
-        "for": "Large whole numbers are sent as text, because many programs silently lose their last digits"
+        "for": "Its JSON format has no place for unknown fields, and a reader refuses them unless told otherwise"
       }
     ]
   }

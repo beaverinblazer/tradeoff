@@ -12,7 +12,7 @@
   ],
   "key": {
     "answer": "B",
-    "why": "The 31 cards come from the new names: each one pushes all those after it along by one, and the program sees the last of a page again. If it goes on after the last name it has printed, nobody comes twice. The office can still get to “M” in one step: “after M” is a place too, and better than guessing that Mägi is on page 540. What the board likes can be counted once a night.",
+    "why": "The 31 cards come from the new names: each one pushes all those after it along by one, and the program sees the last of a page again. If it goes on after the last member it has printed, nobody comes twice. The office can still get to “M” in one step: “after M” is a place too, and better than guessing that Mägi is on page 540. What the board likes can be counted once a night.",
     "cost": "“Page 540” is gone. The number at the top is last night’s.",
     "whatFlips": "If nobody joined while the cards are printed, the numbers could stay, and the office would be as happy as before.",
     "accepted": [

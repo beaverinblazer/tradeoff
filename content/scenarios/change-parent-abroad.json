@@ -11,7 +11,7 @@
     },
     {
       "id": "one-more-question",
-      "text": "It is only one more question, and a program that doesn’t know it can leave it out"
+      "text": "It is one more question, and only applications for the new year need it"
     },
     {
       "id": "date-in-the-law",
@@ -34,6 +34,16 @@
       {
         "source": "azure-service-api-design",
         "for": "A breaking change needs a new version beside the old one; each version costs work, testing and care, and outside callers are hard to move"
+      }
+    ],
+    "accepted": [
+      {
+        "answer": "A",
+        "reason": "one-more-question",
+        "decidedBy": ["Applications for the old year don’t have the question"],
+        "why": "The form stays one. The agency asks for the answer only where the year is the new one, and refuses such an application without it. Old programs go on for the old year. For the firms it comes to the same, and there is less to run.",
+        "cost": "The rule hides in a field that looks optional, and a firm may learn of it from the first refusal.",
+        "whatFlips": "If the new year changed more than one question, one form with two sets of rules would become a trap."
       }
     ]
   }

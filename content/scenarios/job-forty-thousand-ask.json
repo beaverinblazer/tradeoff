@@ -3,25 +3,25 @@
   "card": "note",
   "note": "answer-now-work-later",
   "domain": "public",
-  "text": "On the last evening, 40,000 people send off their tax return. Working one out takes about an hour. The programs of all of them now ask once a second: “Ready yet?” The servers have hardly any time left for the tax.",
+  "text": "On the last evening, 40,000 tax returns were waiting to be worked out. They had come in one by one, over some hours. The programs that sent them asked once a second: “Ready yet?”, and the servers hardly got to the tax. Next year the answer will be: “Not yet. Ask again in thirty minutes.”",
   "choices": [
     {
-      "id": "say-when",
-      "text": "The first answer should also say when it is worth asking again"
+      "id": "about-twenty",
+      "text": "With as many returns, about twenty questions a second are left"
     },
     {
-      "id": "more-servers",
-      "text": "The servers that answer “not yet” should get more machines"
+      "id": "thirteen-hundred",
+      "text": "With as many returns, about 1,300 questions a second are left"
     },
     {
-      "id": "refuse-questions",
-      "text": "The servers should give no answer to anybody who asks too early"
+      "id": "all-at-once",
+      "text": "With as many returns, there are still 40,000 in one second, twice an hour"
     }
   ],
   "key": {
-    "answer": "say-when",
-    "why": "The programs aren’t rude. Nobody told them that it takes an hour. With “ask again in thirty minutes”, 40,000 questions a second become about twenty, and nothing has to be bought. To stay silent makes it worse, since a program that gets no answer mostly asks once more.",
-    "runs": ["say-when", "say-when", "say-when"],
+    "answer": "about-twenty",
+    "why": "Thirty minutes are 1,800 seconds, and 40,000 divided by 1,800 is about 22. The 1,300 come from dividing by thirty, as if the minutes were seconds. The returns come in one by one, so their questions stay spread out. If all of them had been told at the same moment, they would really come back at the same moment. Then it helps to give each a slightly different time.",
+    "runs": ["about-twenty", "about-twenty", "about-twenty"],
     "sources": [
       {
         "source": "azure-async-request-reply",
