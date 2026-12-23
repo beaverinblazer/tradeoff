@@ -13,6 +13,20 @@
   margin: 0;
 }
 
+/* Quiet: a line of text, with a button as high as a finger needs. */
+.new-home {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-3);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.new-home p {
+  flex: 1 1 14rem;
+}
+
 .day .under {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

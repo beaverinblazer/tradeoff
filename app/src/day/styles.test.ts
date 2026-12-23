@@ -9,6 +9,7 @@ describe('the day’s styles', () => {
   it('a heading and the words at the end of its line go under each other on a phone', () => {
     expect(rule('.day .line')).toContain('flex-wrap: wrap');
     expect(rule('.week')).toContain('flex-wrap: wrap');
+    expect(rule('.new-home')).toContain('flex-wrap: wrap');
   });
 
   it('how far the course is stands on Today only beside the day, where a laptop has room', () => {

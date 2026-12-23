@@ -38,6 +38,7 @@ import {
   withBegun,
 } from './day.ts';
 import { Finished } from './Finished.tsx';
+import { NewHome } from './NewHome.tsx';
 import { NotReady } from './NotReady.tsx';
 import { useDayNow, useToday } from './useDay.ts';
 import { Week } from './Week.tsx';
@@ -107,6 +108,7 @@ export function Today({ content, store }: DayProps) {
       ) : (
         <Main {...{ content, history, day, begun, near, isAhead, onTop }} />
       )}
+      <NewHome />
       <div class="under">
         {parts.length > 0 && (
           <section>
@@ -186,7 +188,7 @@ function Main({ content, history, near, day, begun, isAhead, onTop }: MainProps)
       <Hero {...over} title="Welcome to Tradeoff" kind="welcome">
         <p>
           Learn to judge system designs: when to choose one over another, and what that choice
-          costs.
+          costs. The course is free and needs no account.
         </p>
         <p>First comes “{day.next.episode.title}”.</p>
         <Ahead day={day} begun={begun} />

@@ -8,6 +8,7 @@ import { KIND_LINES } from '../cards/question.ts';
 import { timesOf } from '../cards/reading.ts';
 import type { Content } from '../content/content.ts';
 import { fixtureContent } from '../content/fixture.ts';
+import * as home from '../home.ts';
 import { readSaved } from '../progress/database.ts';
 import { ProgressStore } from '../progress/store.ts';
 import { deckOf, topicOf } from '../schedule/deck.ts';
@@ -694,6 +695,16 @@ describe('a screen where something runs', () => {
 });
 
 const UNIT = ['fixture-lunch', 'fixture-weak-point', 'fixture-busy-second', 'fixture-outage'];
+
+it('Today at the old address tells of the new one after the blue card, and elsewhere does not', async () => {
+  await open();
+  expect(document.querySelector('.new-home')).toBeNull();
+  cleanup();
+  store.close();
+  vi.spyOn(home, 'isOldHome').mockReturnValue(true);
+  await open();
+  expect(document.querySelector('.hero')?.nextElementSibling?.className).toBe('new-home');
+});
 
 describe('the first day', () => {
   const WELCOME = 'Welcome to Tradeoff';
