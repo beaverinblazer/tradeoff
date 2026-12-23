@@ -1,14 +1,28 @@
 // What the replay of an update rests on: the site that changes under one address, and the comparing.
 import assert from 'node:assert/strict';
+import { spawnSync } from 'node:child_process';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
+import { fileURLToPath } from 'node:url';
 import { serve } from './chrome.mjs';
 import { changedIn } from './saved.mjs';
 
+const REPLAY = fileURLToPath(new URL('./replay.mjs', import.meta.url));
 const scratch = mkdtempSync(join(tmpdir(), 'tradeoff-replay-test-'));
 after(() => rmSync(scratch, { recursive: true, force: true }));
+
+test('a commit that is not here, as the live one once the history was written anew, is said plainly', () => {
+  const { status, stderr } = spawnSync(process.execPath, [REPLAY, 'f'.repeat(40)], {
+    encoding: 'utf8',
+  });
+  assert.equal(status, 1);
+  assert.equal(
+    stderr,
+    `No commit ${'f'.repeat(40)} here. Name one to begin at: ./tradeoff replay <commit>\n`,
+  );
+});
 
 function release(name) {
   mkdirSync(join(scratch, name, 'assets'), { recursive: true });

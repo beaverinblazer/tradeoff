@@ -11,7 +11,22 @@ import { changedIn, savedBy } from './saved.mjs';
 const root = fileURLToPath(new URL('..', import.meta.url));
 const LIVE = 'https://tradeoffapp.pages.dev/version.txt';
 
-const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8' }).trim();
+const git = (...args) =>
+  execFileSync('git', args, {
+    cwd: root,
+    encoding: 'utf8',
+    stdio: ['ignore', 'pipe', 'pipe'],
+  }).trim();
+
+/** The commit it names. The live one may be gone from here, once the history was written anew. */
+function commitOf(name) {
+  try {
+    return git('rev-parse', '--verify', '--end-of-options', `${name}^{commit}`);
+  } catch {
+    console.error(`No commit ${name} here. Name one to begin at: ./tradeoff replay <commit>`);
+    process.exit(1);
+  }
+}
 
 /** Builds a commit in a clone of its own, so that this checkout stays as it is. */
 function built(commit, folder) {
@@ -96,7 +111,7 @@ async function play(from, to) {
 }
 
 const [from = (await (await fetch(LIVE)).text()).trim(), to = 'HEAD'] = process.argv.slice(2);
-const commits = [from, to].map((one) => git('rev-parse', '--verify', `${one}^{commit}`));
+const commits = [from, to].map(commitOf);
 if (commits[0] === commits[1]) throw new Error('both are the same commit: there is no update');
 const folder = mkdtempSync(join(tmpdir(), 'tradeoff-replay-'));
 try {
