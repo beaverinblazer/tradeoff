@@ -54,6 +54,9 @@ function workerProblems(site) {
   if (!page.includes(`<meta name="version" content="${release.version}">`)) {
     problems.push('index.html does not name the version of sw.js');
   }
+  if (!release.name || !page.includes(`<meta name="version-name" content="${release.name}">`)) {
+    problems.push('index.html and sw.js do not call the version by the same name');
+  }
   const kept = filesIn(site).filter((file) => file !== 'index.html' && !NEVER_KEPT.test(file));
   for (const file of kept) {
     const hash = createHash('sha256')

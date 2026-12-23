@@ -26,7 +26,8 @@ function site(files) {
 const without = (files, name) =>
   Object.fromEntries(Object.entries(files).filter(([n]) => n !== name));
 const pages = {
-  'index.html': '<meta name="version" content="v1"><p>app</p>',
+  'index.html':
+    '<meta name="version" content="v1"><meta name="version-name" content="1"><p>app</p>',
   'device-test/index.html': '<p>device test</p>\n',
 };
 /** With the worker that the build writes for these files. */
@@ -34,7 +35,7 @@ const withWorker = (files, change = (kept) => kept) => {
   const kept = Object.entries(files)
     .filter(([name]) => /^(assets|icons)\/|^manifest/.test(name))
     .map(([name, text]) => [`/${name}`, createHash('sha256').update(text).digest('hex')]);
-  const release = { version: 'v1', files: change(Object.fromEntries(kept)) };
+  const release = { version: 'v1', name: '1', files: change(Object.fromEntries(kept)) };
   return { ...files, 'sw.js': `self.release=${JSON.stringify(release)};\ncode` };
 };
 const good = withWorker(pages);
@@ -139,9 +140,17 @@ test('a worker that keeps the device test page, version.txt or a file that is no
 });
 
 test('a page and a worker of different versions are refused, for no one could install it', () => {
-  const files = { ...good, 'index.html': '<meta name="version" content="v2">' };
+  const page = pages['index.html'].replace('"v1"', '"v2"');
+  const files = { ...good, 'index.html': page };
   assert.deepEqual(siteProblems(site(files), publicDir), [
     'index.html does not name the version of sw.js',
+  ]);
+});
+
+test('a page and a worker that call the version by different names are refused', () => {
+  const page = pages['index.html'].replace('"1"', '"2"');
+  assert.deepEqual(siteProblems(site({ ...good, 'index.html': page }), publicDir), [
+    'index.html and sw.js do not call the version by the same name',
   ]);
 });
 

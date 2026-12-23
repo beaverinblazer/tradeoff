@@ -3,14 +3,15 @@ import { readFileSync, readdirSync, statSync, writeFileSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { type Plugin, build } from 'vite';
-import { type Release, hashOf, versionTag } from './release.ts';
+import { nameFrom } from './name.ts';
+import { type Release, hashOf, nameTag, releaseLine, versionTag } from './release.ts';
 import { OFFLINE } from './switch.ts';
 
 /** Always asked of the site itself: the device test page, the deploy's commit, the worker. */
 const NOT_THE_APP = /^(device-test\/|version\.txt$|sw\.js$)/;
 
-/** What a built app is made of; its page then names the version. */
-export async function releaseOf(site: string): Promise<Release> {
+/** What a built app is made of; its page then says the version and its name. */
+export async function releaseOf(site: string, name: string): Promise<Release> {
   const paths = readdirSync(site, { recursive: true, encoding: 'utf8' })
     .filter((path) => statSync(join(site, path)).isFile())
     .map((path) => relative(site, join(site, path)).split(sep).join('/'))
@@ -21,12 +22,16 @@ export async function releaseOf(site: string): Promise<Release> {
     files[`/${path}`] = await hashOf(new Uint8Array(readFileSync(join(site, path))));
   }
   const pageFile = join(site, 'index.html');
-  const page = readFileSync(pageFile, 'utf8');
-  if (!page.includes(versionTag('dev'))) throw new Error(`${pageFile} has no version to fill in`);
+  const template = readFileSync(pageFile, 'utf8');
+  if (![versionTag('dev'), nameTag('dev')].every((tag) => template.includes(tag))) {
+    throw new Error(`${pageFile} has no version to fill in`);
+  }
+  // The name is part of the page: a release with another one is another version.
+  const page = template.replace(nameTag('dev'), nameTag(name));
   const all = new TextEncoder().encode(JSON.stringify([page, files]));
   const version = (await hashOf(all)).slice(0, 16);
   writeFileSync(pageFile, page.replace(versionTag('dev'), versionTag(version)));
-  return { version, files };
+  return { version, name, files };
 }
 
 /** The worker's own code in one plain script: not every browser takes a worker with imports. */
@@ -48,9 +53,9 @@ async function workerCode(): Promise<string> {
 }
 
 /** Writes sw.js; with `isOffline` false, one that removes itself. */
-export async function writeWorker(site: string, isOffline: boolean): Promise<void> {
-  const release = await releaseOf(site);
-  const first = `self.release=${JSON.stringify(isOffline ? release : null)};`;
+export async function writeWorker(site: string, isOffline: boolean, name: string): Promise<void> {
+  const release = await releaseOf(site, name);
+  const first = releaseLine(isOffline ? release : null);
   writeFileSync(join(site, 'sw.js'), `${first}\n${await workerCode()}`);
 }
 
@@ -60,6 +65,6 @@ export const serviceWorker: Plugin = {
   // Once everything is written, the files of app/public with it.
   async writeBundle({ dir }) {
     if (dir === undefined) throw new Error('the build has no folder');
-    await writeWorker(dir, OFFLINE);
+    await writeWorker(dir, OFFLINE, nameFrom(fileURLToPath(new URL('..', import.meta.url))));
   },
 };

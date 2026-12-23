@@ -5,13 +5,24 @@
 export const PAGE = '/';
 
 export interface Release {
+  /** Made from its contents: what tells it from every other one. */
   version: string;
+  /** What people call it: "412 · 23 December 2026". */
+  name: string;
   /** Every file of the app but the page, by its address, with the SHA-256 of its bytes. */
   files: Readonly<Record<string, string>>;
 }
 
-/** How the page names its version. The build puts it in place of "dev". */
+/** How the page says its version, and its name. The build puts them in place of "dev". */
 export const versionTag = (version: string) => `<meta name="version" content="${version}">`;
+export const nameTag = (name: string) => `<meta name="version-name" content="${name}">`;
+
+/** The first line of sw.js; null in the worker that only removes itself. */
+export const releaseLine = (release: Release | null) => `self.release=${JSON.stringify(release)};`;
+
+/** The name of the version that a site's sw.js brings, if it says one. */
+export const nameInWorker = (code: string) =>
+  /^self\.release=\{"version":"[^"]*","name":"([^"]*)"/.exec(code)?.[1];
 
 export async function hashOf(bytes: Uint8Array<ArrayBuffer> | ArrayBuffer): Promise<string> {
   const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));

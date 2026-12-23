@@ -28,7 +28,7 @@ export async function releaseOf(version: string, site: Site): Promise<Release> {
     if (/^\/(assets|icons)\//.test(path))
       files[path] = await hashOf(new TextEncoder().encode(text));
   }
-  return { version, files };
+  return { version, name: `${version} · 1 December 2026`, files };
 }
 
 const TYPES: Readonly<Record<string, string>> = { js: 'text/javascript', svg: 'image/svg+xml' };
