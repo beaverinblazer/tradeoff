@@ -2,6 +2,7 @@
 import type { ComponentChildren } from 'preact';
 import { useLayoutEffect, useMemo } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
+import { type Begun, begunIn } from '../episode/place.ts';
 import { placeIn } from '../growth/course.ts';
 import { daysLearned } from '../growth/days.ts';
 import { Hero } from '../look/Hero.tsx';
@@ -9,7 +10,13 @@ import { PageHead } from '../look/Head.tsx';
 import type { IconName } from '../look/Icon.tsx';
 import { Meter, shareOf } from '../look/Meter.tsx';
 import { Row, Rows } from '../look/Rows.tsx';
-import { FinalTestOffer, FirstTestOffer } from '../measuring/Offers.tsx';
+import {
+  FinalTestOffer,
+  FirstTestOffer,
+  isHalfDone,
+  useFinalTest,
+  useFirstTest,
+} from '../measuring/Offers.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
@@ -22,10 +29,13 @@ import {
   type DayPart,
   type Step,
   aboutMinutes,
+  isEpisode,
   minutesIn,
   newSince,
+  partsDone,
   titleOf,
   totals,
+  withBegun,
 } from './day.ts';
 import { Finished } from './Finished.tsx';
 import { NotReady } from './NotReady.tsx';
@@ -43,7 +53,19 @@ export function Today({ content, store }: DayProps) {
   const [today, look] = useToday();
   const dayNow = useDayNow(content, store);
   // Worked out again when the log or the date changes.
-  const day = useMemo(() => (ready ? dayNow() : undefined), [ready, history, today, dayNow]);
+  const [day, begun] = useMemo(() => {
+    if (!ready) return [];
+    const day = dayNow();
+    const begun = begunIn(content);
+    // Another tab, or an import, may have ended it meanwhile.
+    const isOver = believable(history, day.day).episodes.some(
+      (one) => one.episode === begun?.episode.id,
+    );
+    return begun && !isOver ? [withBegun(day, begun), begun] : [day];
+  }, [ready, history, today, dayNow, content]);
+  const test = { content, store, today };
+  const firstTest = useFirstTest(test);
+  const finalTest = useFinalTest(test);
   const finished = day?.isCourseDone ? day.episodes.all : undefined;
   useLayoutEffect(() => {
     if (finished !== undefined) changeMemo({ finished });
@@ -59,24 +81,44 @@ export function Today({ content, store }: DayProps) {
   const isAhead = day.next !== undefined && !day.isOnTop;
   const isTestNext = day.waitsForTest && !day.next;
   const parts = isAhead ? day.parts : day.parts.filter((part) => part.done > 0);
-  const test = { content, store, today };
+  // A test that is half done goes on first, unless the learner is in the day already or put it off.
+  const isDayBegun = begun !== undefined || totals(day).done > 0;
+  const isFirstNext = !isDayBegun && firstTest.choice === undefined && isHalfDone(firstTest);
+  const isFinalNext = isTestNext || (!isDayBegun && isHalfDone(finalTest));
+  const firstOffer = (
+    <FirstTestOffer
+      test={firstTest}
+      isCourseBegun={history.episodes.length > 0}
+      isNext={isFirstNext}
+    />
+  );
+  const finalOffer = (
+    <FinalTestOffer test={finalTest} content={content} history={history} isNext={isFinalNext} />
+  );
   return (
     <div class="day wide">
       <PageHead title="Today">
         <span class="brand">Tradeoff</span>
       </PageHead>
-      {isTestNext ? (
-        <FinalTestOffer {...test} isNext />
+      {isFinalNext ? (
+        finalOffer
+      ) : isFirstNext ? (
+        firstOffer
       ) : (
-        <Main {...{ content, history, day, near, isAhead, onTop }} />
+        <Main {...{ content, history, day, begun, near, isAhead, onTop }} />
       )}
       <div class="under">
         {parts.length > 0 && (
           <section>
             <h2>{isAhead ? 'Your day' : isTestNext ? 'That’s it for today' : 'You did'}</h2>
             <Parts parts={parts} />
-            {/* The blue card is the test's then, so it has no place there. */}
+            {/* The blue card is the test's then, so these have no place there. */}
             {isTestNext && <CutShort day={day} />}
+            {isAhead && (isFinalNext || isFirstNext) && (
+              <button type="button" class="button" onClick={goOn}>
+                Start the day
+              </button>
+            )}
           </section>
         )}
         <div class="side">
@@ -86,8 +128,8 @@ export function Today({ content, store }: DayProps) {
               <CourseSoFar {...day.episodes} />
             </>
           )}
-          <FirstTestOffer {...test} />
-          {!isTestNext && <FinalTestOffer {...test} />}
+          {!isFirstNext && firstOffer}
+          {!isFinalNext && finalOffer}
           {day.mockReview && <MockOffer key={day.day} {...day.mockReview} />}
           {day.monthly && <MonthlyOffer key={day.day} {...day.monthly} />}
         </div>
@@ -103,6 +145,7 @@ interface MainProps {
   /** The log without what a wrong clock dated far ahead. */
   near: History;
   day: Day;
+  begun: Begun | undefined;
   /** Something of the day itself is left. */
   isAhead: boolean;
   /** Goes on, if it is still the day on the screen. */
@@ -110,7 +153,7 @@ interface MainProps {
 }
 
 /** The blue card: the end of the course, a welcome, what comes next, or that the day is done. */
-function Main({ content, history, near, day, isAhead, onTop }: MainProps) {
+function Main({ content, history, near, day, begun, isAhead, onTop }: MainProps) {
   const added = newSince(day, readMemo().finished);
   const over = unitOf(content, history, day);
   const news = added > 0 && (
@@ -125,8 +168,8 @@ function Main({ content, history, near, day, isAhead, onTop }: MainProps) {
         content={content}
         history={near}
         sessionsLeft={day.sessionsLeft}
-        ahead={isAhead && <Ahead day={day} />}
-        over={!isAhead && <Over day={day} onTop={onTop} />}
+        ahead={isAhead && <Ahead day={day} begun={begun} />}
+        over={!isAhead && <Over day={day} begun={begun} onTop={onTop} />}
       />
     );
   }
@@ -134,11 +177,11 @@ function Main({ content, history, near, day, isAhead, onTop }: MainProps) {
     return (
       <Hero {...over} title={isDone(day) ? 'That’s it for today' : 'Nothing is due today'}>
         {news}
-        <Over day={day} onTop={onTop} />
+        <Over day={day} begun={begun} onTop={onTop} />
       </Hero>
     );
   }
-  if (!day.isCourseBegun && day.next.part === 'episode') {
+  if (!day.isCourseBegun && !begun && day.next.part === 'episode') {
     return (
       <Hero {...over} title="Welcome to Tradeoff" kind="welcome">
         <p>
@@ -146,7 +189,7 @@ function Main({ content, history, near, day, isAhead, onTop }: MainProps) {
           costs.
         </p>
         <p>First comes “{day.next.episode.title}”.</p>
-        <Ahead day={day} />
+        <Ahead day={day} begun={begun} />
       </Hero>
     );
   }
@@ -156,7 +199,7 @@ function Main({ content, history, near, day, isAhead, onTop }: MainProps) {
       {day.isForReviews && (
         <p>Many reviews have come due, so today is for them. The story goes on after that.</p>
       )}
-      <Ahead day={day} />
+      <Ahead day={day} begun={begun} />
     </Hero>
   );
 }
@@ -185,24 +228,42 @@ const goOn = () => {
 };
 
 /** How far the day is, and the button that runs it. */
-function Ahead({ day }: { day: Day }) {
+function Ahead({ day, begun }: { day: Day; begun: Begun | undefined }) {
   const { done, left, secondsDone, secondsLeft } = totals(day);
+  const time = aboutMinutes(secondsLeft);
+  /** The episode that comes next, when it is half done. */
+  const inIt = begun && isEpisode(day.next, begun) ? begun : undefined;
   return (
     <>
       <div class="far">
-        <Meter percent={shareOf(secondsDone, secondsDone + secondsLeft)} />
+        <Meter
+          percent={
+            inIt ? shareOf(inIt.done, inIt.all) : shareOf(secondsDone, secondsDone + secondsLeft)
+          }
+        />
         <p>
-          {done === 0
-            ? `Today takes ${aboutMinutes(secondsLeft)}.`
-            : `${left === 0 ? 'Nearly done' : `${done} of ${done + left} done`}, ${aboutMinutes(secondsLeft)} left.`}
+          {inIt
+            ? `${partsDone(inIt)}. Today takes ${time} more.`
+            : done === 0
+              ? `Today takes ${time}.`
+              : `${left === 0 ? 'Nearly done' : `${done} of ${done + left} done`}, ${time} left.`}
         </p>
       </div>
+      {!inIt && <HalfDone begun={begun} />}
       <button type="button" class="button main" onClick={goOn}>
-        {done === 0 ? 'Start' : 'Go on'}
+        {done === 0 && !begun ? 'Start' : 'Go on'}
       </button>
     </>
   );
 }
+
+/** An episode begun that something else comes before. */
+const HalfDone = ({ begun }: { begun: Begun | undefined }) =>
+  begun ? (
+    <p>
+      “{begun.episode.title}” goes on where you left it: {partsDone(begun)}.
+    </p>
+  ) : null;
 
 const ICONS: Readonly<Record<DayPart['id'], IconName>> = {
   reviews: 'review',
@@ -289,11 +350,12 @@ const CutShort = ({ day }: { day: Day }) =>
 
 interface OverProps {
   day: Day;
+  begun: Begun | undefined;
   onTop: MainProps['onTop'];
 }
 
 /** Nothing is left: calm, and no word about days before or missed. */
-const Over = ({ day, onTop }: OverProps): ComponentChildren => (
+const Over = ({ day, begun, onTop }: OverProps): ComponentChildren => (
   <>
     <CutShort day={day} />
     {!day.isJustFinished && (
@@ -303,12 +365,13 @@ const Over = ({ day, onTop }: OverProps): ComponentChildren => (
           : 'What comes next is here when you are.'}
       </p>
     )}
-    <OnTop day={day} onTop={onTop} />
+    <HalfDone begun={begun} />
+    <OnTop day={day} begun={begun} onTop={onTop} />
   </>
 );
 
 /** For a learner with time left: an offer of what comes next, or what they went on with. */
-function OnTop({ day: { day, parts, next, more }, onTop }: OverProps) {
+function OnTop({ day: { day, parts, next, more }, begun, onTop }: OverProps) {
   if (next) {
     return (
       <>
@@ -349,7 +412,7 @@ function OnTop({ day: { day, parts, next, more }, onTop }: OverProps) {
             });
           }}
         >
-          One more episode
+          {begun && isEpisode(more, begun) ? 'Go on' : 'One more episode'}
         </button>
       )}
     </>

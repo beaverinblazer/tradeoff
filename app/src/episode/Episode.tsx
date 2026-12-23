@@ -10,7 +10,6 @@ import type { Content } from '../content/content.ts';
 import { Diagram } from '../diagram/Diagram.tsx';
 import { ReportProblem } from '../feedback/Feedback.tsx';
 import {
-  type Part,
   answersAt,
   diagramOf,
   exerciseFeedback,
@@ -20,10 +19,9 @@ import {
   partsOf,
   stepFeedback,
   stepQuestion,
-  stillFits,
   tappable,
 } from './parts.ts';
-import { type Place, forgetPlace, readPlace, writePlace } from './place.ts';
+import { type Place, behind, forgetPlace, placeIn, writePlace } from './place.ts';
 import './episode.css';
 
 export interface EpisodeProps {
@@ -31,25 +29,8 @@ export interface EpisodeProps {
   content: Content;
   /** At its end, once. */
   onDone: () => void;
-  /** How much of it is behind the learner, from 0 to 1, whenever a part begins. */
+  /** How much of it is behind the learner, from 0 to 1: at the start, and with each part done. */
   onShare?: (share: number) => void;
-}
-
-/** Where the learner left this episode, unless it has changed since. */
-function placeIn(episode: EpisodeItem, parts: readonly Part[], content: Content): Place {
-  const start = { episode: episode.id, at: 0, given: [] };
-  const place = readPlace(episode.id);
-  if (!place || place.at >= parts.length) return start;
-  const drawn = diagramOf(episode, content);
-  const isWhole = parts.slice(0, place.at + 1).every((part, i) => {
-    const given = place.given[i];
-    if (!given) return i === place.at;
-    if (part.is === 'notes') return false;
-    return part.is === 'exercise'
-      ? stillFits(exerciseQuestion(episode), given, drawn ? tappable(episode, drawn.diagram) : [])
-      : stillFits(stepQuestion(part), given, []);
-  });
-  return isWhole ? place : start;
 }
 
 /** Another episode starts anew. */
@@ -59,7 +40,7 @@ function OneEpisode({ episode, content, onDone, onShare }: EpisodeProps) {
   const [parts] = useState(() => partsOf(episode, content));
   const [place, setPlace] = useState(() => placeIn(episode, parts, content));
   const isDone = useRef(false);
-  const share = place.at / parts.length;
+  const share = behind(place) / parts.length;
   useLayoutEffect(() => {
     onShare?.(share);
   }, [share]);

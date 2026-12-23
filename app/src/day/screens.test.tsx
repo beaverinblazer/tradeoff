@@ -375,7 +375,7 @@ describe('a day', () => {
     await waitFor(() => {
       expect(title()).toBe('Today');
     });
-    await start();
+    await start('Go on');
     expect(page()).toContain('Step 1 of 4');
   });
 
@@ -536,6 +536,101 @@ describe('the blue card', () => {
   });
 });
 
+describe('an episode that is half done', () => {
+  const card = () => found(document.querySelector<HTMLElement>('.hero') ?? undefined, 'blue card');
+  const width = () => card().querySelector('.track > span')?.getAttribute('style');
+  /** Through one part of the episode that is on the screen, and back to Today. */
+  const halfDo = async () => {
+    answerIt();
+    press('Enter');
+    location.hash = '#/today';
+    await waitFor(card);
+  };
+
+  it('is what the blue card names, with how much of it is done, and not the welcome, the first one too', async () => {
+    await open('#/day');
+    await halfDo();
+    for (const again of [false, true]) {
+      if (again) await reload();
+      expect(within(card()).getByRole('heading').textContent).toMatch(/twelve o’clock/);
+      expect(card().textContent).not.toContain('Welcome');
+      expect(card().textContent).toMatch(
+        /1 of 4 parts done\. Today takes about \d+ minutes? more\./,
+      );
+      expect(width()).toBe('width: 25%;');
+      expect(within(card()).getByRole('button').textContent).toBe('Go on');
+      expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
+      expect(document.querySelector('.parts li')?.textContent).toContain('1 of 4 parts done');
+    }
+  });
+
+  it('counts a part from its answer on, on Today and in the episode', async () => {
+    await open('#/day');
+    const bar = () => screen.getByRole<HTMLProgressElement>('progressbar').value;
+    expect(bar()).toBe(0);
+    answerIt();
+    const now = bar();
+    expect(now).toBeGreaterThan(0);
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(card().textContent).toContain('1 of 4 parts done');
+    });
+    await start('Go on');
+    expect(bar()).toBe(now);
+  });
+
+  it('only opened, or with a pick that was not given, it is not begun', async () => {
+    await open('#/day');
+    press('a');
+    location.hash = '#/today';
+    expect(await screen.findByRole('button', { name: 'Start' })).toBeTruthy();
+    expect(card().textContent).toContain('Welcome');
+  });
+
+  it('is named too when reviews come before it, which the button goes on with', async () => {
+    await seed('fixture-lunch');
+    await open('#/day');
+    for (let i = 0; i < 2; i++) {
+      answerIt();
+      press('Enter');
+    }
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    localStorage.setItem(
+      'tradeoff-episode',
+      JSON.stringify({ episode: 'fixture-weak-point', at: 0, given: [{ picks: ['server'] }] }),
+    );
+    await reload();
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(title()).toBe('Today');
+    });
+    expect(within(card()).getByRole('heading').textContent).toBe('Reviews');
+    expect(card().textContent).toMatch(
+      /“FIXTURE.*” goes on where you left it: 1 of \d parts done\./,
+    );
+    expect(within(card()).getByRole('button').textContent).toBe('Go on');
+  });
+
+  it('that has been ended elsewhere since is not named any more', async () => {
+    await open('#/day');
+    await halfDo();
+    await act(() => store.record(recordEpisode(emptyHistory(), 'fixture-lunch', new Date())));
+    expect(page()).not.toMatch(/parts done/);
+  });
+
+  it('asked for on top of the day, it is named with what is done of it', async () => {
+    await open();
+    await start();
+    await doTheRest();
+    fireEvent.click(screen.getByRole('button', { name: 'One more episode' }));
+    await screen.findByRole('progressbar');
+    await halfDo();
+    expect(card().textContent).toContain('That’s it for today');
+    expect(card().textContent).toMatch(/goes on where you left it: 1 of \d parts done/);
+    expect(within(card()).getByRole('button').textContent).toBe('Go on');
+  });
+});
+
 describe('the days learned', () => {
   it('are counted in a row through a short break, and a day without learning is never named', async () => {
     const log = new ProgressStore();
@@ -582,7 +677,7 @@ describe('a screen where something runs', () => {
       expect(title()).toBe('Today');
     });
     expect(tabs()).toBeTruthy();
-    await start();
+    await start('Go on');
     expect([heading(), document.querySelector('.bar p')?.textContent]).toEqual([at, left]);
   });
 

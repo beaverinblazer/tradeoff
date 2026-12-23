@@ -4,41 +4,37 @@ import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
 import { aboutMinutes } from '../day/day.ts';
 import { Hero } from '../look/Hero.tsx';
+import { Meter, shareOf } from '../look/Meter.tsx';
 import { Tile } from '../look/Rows.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import type { LocalDay } from '../schedule/days.ts';
 import { deckOf } from '../schedule/deck.ts';
+import type { History } from '../schedule/history.ts';
 import { counted } from '../progress/words.ts';
 import { readMemo } from '../sessions/memo.ts';
 import { firstTestChoice } from './choice.ts';
-import { secondsFor, testNow } from './tests.ts';
+import { type TestNow, secondsFor, testNow } from './tests.ts';
 import './measuring.css';
 
-interface OfferProps {
+interface TestProps {
   content: Content;
   store: ProgressStore;
   today: LocalDay;
 }
 
-/** Only once the log is here; before that everything would look unanswered. */
-const useTest = (which: 'first' | 'final', { content, store, today }: OfferProps) => {
+/** Means something only once the log is here; before that everything looks unanswered. */
+const useTest = (which: 'first' | 'final', { content, store, today }: TestProps): TestNow => {
   const { history } = useProgress(store);
   const deck = useMemo(() => deckOf(content), [content]);
   return testNow(which, deck, history, today, readMemo().putOff);
 };
 
-/** Once it has been said: a small card, without the reasons for it. */
-const TestLine = ({ children }: { children: ComponentChildren }) => (
-  <section class="test-line panel">
-    <Tile icon="flag" />
-    <div>{children}</div>
-  </section>
-);
+export const useFinalTest = (props: TestProps) => useTest('final', props);
 
-export function FirstTestOffer(props: OfferProps) {
-  const { answered, left } = useTest('first', props);
-  const { history } = useProgress(props.store);
+/** The first test, with what the learner says to its offer, wherever on Today that stands. */
+export function useFirstTest(props: TestProps) {
+  const test = useTest('first', props);
   const [choice, setChoice] = useState(() => firstTestChoice.read());
   /** Skipped on this visit, so it can still be taken back. */
   const [isJustSkipped, setJustSkipped] = useState(false);
@@ -48,14 +44,66 @@ export function FirstTestOffer(props: OfferProps) {
     // The button that was pressed is gone, and the keyboard with it.
     if (hasChosen.current) status.current?.focus();
   }, [choice]);
-
   const choose = (one: 'later' | 'never') => {
     firstTestChoice.write(one);
     hasChosen.current = true;
     setJustSkipped(one === 'never');
     setChoice(one);
   };
+  return { ...test, choice, choose, isJustSkipped, status };
+}
 
+export const isHalfDone = ({ answered, left }: TestNow) => answered > 0 && left.length > 0;
+
+const soFar = ({ answered, left }: TestNow) => `${answered} of ${answered + left.length} done`;
+
+interface OfferProps {
+  title: string;
+  test: TestNow;
+  /** Nothing of the day comes before it, so it is the one main thing. */
+  isNext: boolean;
+  children: ComponentChildren;
+}
+
+/** A test in the blue card, or in a card beside it; of one that is half done, how far it is. */
+function Offer({ title, test, isNext, children }: OfferProps) {
+  const { answered, left } = test;
+  const isBegun = answered > 0;
+  const name = isBegun ? `${title}: ${soFar(test)}` : title;
+  const inside = (
+    <>
+      {isBegun && <Meter percent={shareOf(answered, answered + left.length)} />}
+      {children}
+    </>
+  );
+  if (isNext) return <Hero title={name}>{inside}</Hero>;
+  return (
+    <section class="offer panel">
+      <header>
+        <Tile icon="flag" />
+        <h2>{name}</h2>
+      </header>
+      {inside}
+    </section>
+  );
+}
+
+/** Once it has been said: a small card, without the reasons for it. */
+const TestLine = ({ children }: { children: ComponentChildren }) => (
+  <section class="test-line panel">
+    <Tile icon="flag" />
+    <div>{children}</div>
+  </section>
+);
+
+interface FirstTestProps {
+  test: ReturnType<typeof useFirstTest>;
+  isCourseBegun: boolean;
+  isNext: boolean;
+}
+
+export function FirstTestOffer({ test, isCourseBegun, isNext }: FirstTestProps) {
+  const { answered, left, choice, choose, isJustSkipped, status } = test;
   if (left.length === 0) return null;
   const time = aboutMinutes(secondsFor(left.length));
   if (choice === 'never') {
@@ -81,11 +129,12 @@ export function FirstTestOffer(props: OfferProps) {
     );
   }
   // Once the course has begun, it has been said.
-  if (choice === 'later' || history.episodes.length > 0) {
+  if (!isNext && (choice === 'later' || isCourseBegun)) {
     return (
       <TestLine>
         <p ref={status} tabIndex={-1}>
           The first test is open until the end of your first week.
+          {answered > 0 && ` ${soFar(test)}.`}
         </p>
         <p class="actions">
           <a class="button" href="#/test/first">
@@ -105,15 +154,11 @@ export function FirstTestOffer(props: OfferProps) {
     );
   }
   return (
-    <section class="offer panel">
-      <header>
-        <Tile icon="flag" />
-        <h2>
-          {answered > 0
-            ? `The first test: ${answered} of ${answered + left.length} done`
-            : 'Before you start: a first test'}
-        </h2>
-      </header>
+    <Offer
+      title={answered > 0 ? 'The first test' : 'Before you start: a first test'}
+      test={test}
+      isNext={isNext}
+    >
       <p>
         It shows how you judge designs today. The final test, at the end of the course, asks the
         same questions, so you can see how far you have come.
@@ -124,7 +169,7 @@ export function FirstTestOffer(props: OfferProps) {
         later.
       </p>
       <p class="actions">
-        <a class="button" href="#/test/first">
+        <a class={isNext ? 'button main' : 'button'} href="#/test/first">
           {answered > 0 ? 'Go on with the test' : 'Take the first test'}
         </a>
         <button
@@ -146,7 +191,7 @@ export function FirstTestOffer(props: OfferProps) {
           Skip it for good
         </button>
       </p>
-    </section>
+    </Offer>
   );
 }
 
@@ -165,22 +210,23 @@ export function whatItAsks(again: number, others: number): string {
     : `It asks ${what}.`;
 }
 
-/** `isNext`: nothing else of the day comes before it, so it is the one main thing. */
-export function FinalTestOffer({ isNext = false, ...props }: OfferProps & { isNext?: boolean }) {
-  const { answered, left } = useTest('final', props);
-  const { history } = useProgress(props.store);
+interface FinalTestProps {
+  test: TestNow;
+  content: Content;
+  history: History;
+  isNext: boolean;
+}
+
+export function FinalTestOffer({ test, content, history, isNext }: FinalTestProps) {
+  const { answered, left } = test;
   if (left.length === 0) return null;
   const first = new Set(
     history.answers.flatMap((one) => (one.part === 'week-zero-test' ? [one.scenario] : [])),
   );
-  const asked = props.content.course.tests.final;
+  const asked = content.course.tests.final;
   const again = asked.filter((id) => first.has(id)).length;
-  const title =
-    answered > 0
-      ? `The final test: ${answered} of ${answered + left.length} done`
-      : 'The final test';
-  const about = (
-    <>
+  return (
+    <Offer title="The final test" test={test} isNext={isNext}>
       <p>{whatItAsks(again, asked.length - again)} The last unit opens after it.</p>
       <p>
         {counted(left.length, 'question')}, {aboutMinutes(secondsFor(left.length))}. You see how it
@@ -191,16 +237,6 @@ export function FinalTestOffer({ isNext = false, ...props }: OfferProps & { isNe
           {answered > 0 ? 'Go on with the final test' : 'Start the final test'}
         </a>
       </p>
-    </>
-  );
-  if (isNext) return <Hero title={title}>{about}</Hero>;
-  return (
-    <section class="offer panel">
-      <header>
-        <Tile icon="flag" />
-        <h2>{title}</h2>
-      </header>
-      {about}
-    </section>
+    </Offer>
   );
 }

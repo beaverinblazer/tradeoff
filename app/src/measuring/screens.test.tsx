@@ -192,6 +192,68 @@ describe('the offer of the first test', () => {
   });
 });
 
+describe('a test that is half done', () => {
+  const card = () => document.querySelector<HTMLElement>('.hero');
+  const mains = () =>
+    [...document.querySelectorAll('.button.main')].map((one) => one.textContent.trim());
+  const width = () => card()?.querySelector('.track > span')?.getAttribute('style');
+
+  it('is the blue card, with how much of it is done, and the day can still be started', async () => {
+    await open('#/test/first');
+    answers(3);
+    await goTo('#/today');
+    expect(card()?.querySelector('h2')?.textContent).toBe('The first test: 3 of 7 done');
+    expect(width()).toMatch(/^width: 42\.8/);
+    expect(mains()).toEqual(['Go on with the test']);
+    expect(page()).not.toContain('Welcome');
+    fireEvent.click(screen.getByRole('button', { name: 'Start the day' }));
+    await waitFor(() => {
+      expect(title()).toMatch(/^Episode/);
+    });
+  });
+
+  it('put off, it gives the blue card back to the day, and says in its line how far it is', async () => {
+    await open('#/test/first');
+    answers(3);
+    await goTo('#/today');
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    expect(card()?.textContent).toContain('Welcome');
+    const line = document.querySelector('.test-line');
+    expect(line?.textContent).toContain('3 of 7 done');
+    expect(line?.contains(document.activeElement)).toBe(true);
+    expect(mains()).toEqual(['Start']);
+  });
+
+  it('stands beside the day once that is begun, which is half done as well', async () => {
+    await open('#/test/first');
+    answers(3);
+    await goTo('#/today');
+    fireEvent.click(screen.getByRole('button', { name: 'Start the day' }));
+    await waitFor(() => {
+      expect(title()).toMatch(/^Episode/);
+    });
+    answerIt();
+    press('Enter');
+    await goTo('#/today');
+    expect(card()?.textContent).toMatch(/\d of \d parts done/);
+    expect(document.querySelector('.offer')?.textContent).toContain('The first test: 3 of 7 done');
+    expect(mains()).toEqual(['Go on']);
+  });
+
+  it('is the blue card for the final test too, also on a day with reviews', async () => {
+    localStorage.setItem('tradeoff-sessions', JSON.stringify({ putOff: { 1: '2026-12-02' } }));
+    await seed(course());
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/test/final');
+    answers(2);
+    await goTo('#/today');
+    expect(card()?.querySelector('h2')?.textContent).toBe('The final test: 2 of 7 done');
+    expect(width()).toMatch(/^width: 28\.5/);
+    expect(mains()).toEqual(['Go on with the final test']);
+    expect(screen.getByRole('button', { name: 'Start the day' })).toBeTruthy();
+  });
+});
+
 describe('a test', () => {
   it('shows no answer, only that it is in, and saves each as the test’s own', async () => {
     await open('#/test/first');

@@ -4,6 +4,7 @@ import type { Episode, Session } from '@tradeoff/content/schema';
 import { found } from '../cards/library.ts';
 import type { Content } from '../content/content.ts';
 import { episodeName } from '../episode/parts.ts';
+import type { Begun } from '../episode/place.ts';
 import { episodesDone } from '../schedule/boxes.ts';
 import { type LocalDay, addDays, localDay } from '../schedule/days.ts';
 import type { Deck } from '../schedule/deck.ts';
@@ -314,6 +315,29 @@ export function dayOf(
     more: plan.more && moreOf(plan.more),
   };
 }
+
+export const partsDone = ({ done, all }: Begun) => `${done} of ${all} parts done`;
+
+/** The day as Today tells it: what is behind the learner in an episode they have begun is done. */
+export function withBegun(day: Day, begun: Begun): Day {
+  const title = titleOf({ part: 'episode', episode: begun.episode });
+  const share = begun.done / begun.all;
+  const parts = day.parts.map((part) =>
+    part.title === title
+      ? {
+          ...part,
+          about: `${episodeName(begun.episode)}, ${partsDone(begun)}`,
+          secondsDone: share * part.secondsLeft,
+          secondsLeft: (1 - share) * part.secondsLeft,
+        }
+      : part,
+  );
+  return { ...day, parts };
+}
+
+/** Whether that is the episode. */
+export const isEpisode = (step: Step | More | undefined, { episode }: Begun) =>
+  step?.part === 'episode' && step.episode.id === episode.id;
 
 /**
  * How many episodes have come since the learner finished the course, until they do one of them.
