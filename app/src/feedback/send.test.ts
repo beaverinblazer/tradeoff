@@ -63,7 +63,7 @@ describe('what is sent', () => {
     // The whole of it: a file's own name, a clock or a screen size would show here.
     expect(received).toEqual([
       {
-        repo: 'beaverinblazer/app-feedback',
+        repo: 'beaverinblazer/tradeoff',
         title: 'Tradeoff: The key is <wrong>',
         description: 'The key\nis \\<wrong\\>\n\n**About:** card fixture\\_fork',
         category: 'bug',

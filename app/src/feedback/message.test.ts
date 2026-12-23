@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { asTyped, headlineOf, lineOn } from './message.ts';
+import { MOST_WORDS, asTyped, headlineOf, lineOn } from './message.ts';
 
 describe('what a message is about', () => {
   it('has the kind of screen, the item’s id, where in it, and its title', () => {
@@ -30,6 +30,21 @@ describe('the words as Markdown', () => {
     expect(asTyped('# 1 List<Order> a*b*c `x` [y] <!-- &lt; $z$ |~ d_e_f \\')).toBe(
       '\\# 1 List\\<Order\\> a\\*b\\*c \\`x\\` \\[y\\] \\<!-- \\&lt; \\$z\\$ \\|\\~ d\\_e\\_f \\\\',
     );
+  });
+
+  it('call nobody at GitHub and lead to no issue, which a backslash alone does not stop', () => {
+    expect(asTyped('@Transactional on #3 or gh-3, me@example.com, a @ b, C# or @_x')).toBe(
+      '@<!-- -->Transactional on #<!-- -->3 or gh-<!-- -->3, me@<!-- -->example.com, a @ b, C\\# or @<!-- -->\\_x',
+    );
+  });
+
+  it('fit into an issue even when every sign of them is escaped', () => {
+    const longest = Math.max(
+      ...['@a', '#1', '@@', '<'].map(
+        (one) => asTyped(one.repeat(5000).slice(0, MOST_WORDS)).length,
+      ),
+    );
+    expect(longest).toBeLessThan(60_000);
   });
 
   it('leave a web address whole, so that it can be followed', () => {

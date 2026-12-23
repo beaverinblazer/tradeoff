@@ -28,7 +28,7 @@ export interface Message {
   about: About | undefined;
 }
 
-/** An issue holds 65,536 characters, and escaping may double ours. */
+/** An issue holds 65,536 characters, and escaping makes ours at most six times as long. */
 export const MOST_WORDS = 5000;
 const LONGEST_TITLE = 140;
 const LONGEST_HEADLINE = 70;
@@ -56,9 +56,13 @@ export const headlineOf = (words: string) =>
 
 /**
  * Words as Markdown that shows them as they were typed: a "List<Order>" would lose its end, and a
- * "# 3" would become a heading. Web addresses stay whole, so they can be followed.
+ * "# 3" would become a heading. Web addresses stay whole, so they can be followed. An
+ * "@Transactional" would call the person of that name at GitHub, and "#3" or "GH-3" lead to issue
+ * 3, even after a backslash: an empty comment in them, which nobody sees, keeps them words.
  */
 export const asTyped = (words: string) =>
-  words.replaceAll(/https?:\/\/[^\s<>]+|[\\`*_[\]<>#|~&$]/g, (found) =>
-    found.length > 1 ? found : `\\${found}`,
+  words.replaceAll(
+    /(https?:\/\/[^\s<>]+)|([@#](?=\w)|\bGH-(?=\d))|[\\`*_[\]<>#|~&$]/gi,
+    (sign: string, address?: string, calls?: string) =>
+      address ?? (calls === undefined ? `\\${sign}` : `${calls}<!-- -->`),
   );

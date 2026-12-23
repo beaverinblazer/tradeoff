@@ -57,10 +57,14 @@ export function Privacy() {
             no name or address with it, so we can’t write back.
           </p>
           <p>
-            It goes to BugDrop, a service that puts it into a private place of ours at GitHub, where
-            it stays until we delete it. BugDrop sees your internet address and your kind of
-            browser, as any website does, and says that it keeps the address for about 15 minutes,
-            against floods of messages, and your message not at all.
+            It goes to BugDrop, a service that makes a page of it in our public project at GitHub.
+            Anybody can read your words there, open your files and copy them. We can delete them,
+            but they may stay in GitHub’s history.
+          </p>
+          <p>
+            BugDrop sees your internet address and your kind of browser, as any website does, and
+            says that it keeps the address for about 15 minutes, against floods of messages, and
+            your message not at all.
           </p>
           <p>
             Place and camera data are taken out of a picture before it is sent. A video or a PDF

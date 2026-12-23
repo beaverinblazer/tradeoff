@@ -73,8 +73,22 @@ describe('the form for feedback', () => {
       'What is sent: your choice above, your words, your files, which note it is about and the app’s version. Nothing about you, your answers or your progress.',
     );
     expect(page()).toContain('It goes through the BugDrop service to GitHub.');
-    expect(page()).toContain('leave out names, addresses and other personal data');
+    expect(page()).toContain(
+      'leave out names, addresses and other personal data, in your files too',
+    );
     expect(page()).toContain('we can’t write back');
+  });
+
+  it('says beside Send, before it is pressed, that anybody can read the message and its files', () => {
+    show();
+    const button = screen.getByRole('button', { name: 'Send' });
+    const said = button.previousElementSibling;
+    expect(said?.textContent).toBe(
+      'Anybody can read your message and open its files on GitHub. They may stay in its history even if we delete them.',
+    );
+    // A screen reader says it with the button.
+    expect(button.getAttribute('aria-describedby')).toBe(said?.id);
+    expect(page()).not.toMatch(/private/i);
   });
 
   it('shows nothing while there is no service', () => {

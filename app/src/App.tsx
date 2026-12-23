@@ -9,13 +9,12 @@ import { Decisions } from './decisions/Decisions';
 import { GiveFeedback } from './feedback/Feedback';
 import { Growth } from './growth/Growth';
 import { Help } from './help/Help';
-import { How } from './help/How';
 import { Icon } from './look/Icon';
+import { Later } from './Later';
 import { TestScreen } from './measuring/TestScreen';
 import { Nowhere } from './Nowhere';
 import { Backup } from './progress/Backup';
 import { CopyReminder, Notices } from './progress/Notices';
-import { Privacy } from './progress/Privacy';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
 import {
@@ -38,6 +37,10 @@ interface ScreenProps {
   /** Which one of the screen's things the address names. */
   detail: string | undefined;
 }
+
+// Two pages of text that are read once at most.
+const loadHow = async () => (await import('./help/How')).How;
+const loadPrivacy = async () => (await import('./progress/Privacy')).Privacy;
 
 const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   today: ({ store, content }) => (
@@ -83,12 +86,14 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   help: Help,
   how: ({ content }) => (
     <CourseGate content={content} title="How Tradeoff works">
-      {(course) => <How episodes={course.episodes.length} />}
+      {(course) => (
+        <Later load={loadHow} name="This page" given={{ episodes: course.episodes.length }} />
+      )}
     </CourseGate>
   ),
   backup: Backup,
   feedback: GiveFeedback,
-  privacy: Privacy,
+  privacy: () => <Later load={loadPrivacy} name="This page" given={{}} />,
   unknown: Nowhere,
 };
 

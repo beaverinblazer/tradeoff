@@ -1,7 +1,8 @@
 // Where feedback is offered: a page under Help, and “Report a problem”, folded and quiet, on what a
 // learner has answered. The form itself is loaded once somebody opens it.
-import { type ComponentType, createContext } from 'preact';
-import { useContext, useEffect, useState } from 'preact/hooks';
+import { createContext } from 'preact';
+import { useContext, useState } from 'preact/hooks';
+import { Later } from '../Later.tsx';
 import { Nowhere } from '../Nowhere.tsx';
 import { PageHead } from '../look/Head.tsx';
 import { Row, Rows } from '../look/Rows.tsx';
@@ -16,38 +17,9 @@ interface FormProps {
   about: About | undefined;
 }
 
-function LaterForm({ about }: FormProps) {
-  const [form, setForm] = useState<{ Form: ComponentType<FormProps> } | 'failed'>();
-  useEffect(() => {
-    if (form !== undefined) return;
-    import('./FeedbackForm.tsx').then(
-      ({ FeedbackForm }) => {
-        setForm({ Form: FeedbackForm });
-      },
-      () => {
-        setForm('failed');
-      },
-    );
-  }, [form]);
-  if (form === undefined) return <p role="status">Loading…</p>;
-  if (form !== 'failed') return <form.Form about={about} />;
-  return (
-    <>
-      <p role="status">The form could not be loaded. Are you offline?</p>
-      <p>
-        <button
-          type="button"
-          class="button"
-          onClick={() => {
-            setForm(undefined);
-          }}
-        >
-          Try again
-        </button>
-      </p>
-    </>
-  );
-}
+const loadForm = async () => (await import('./FeedbackForm.tsx')).FeedbackForm;
+
+const LaterForm = (given: FormProps) => <Later load={loadForm} name="The form" given={given} />;
 
 /** To tell one from another on a page with several; a test has one, and its title is a whole text. */
 const nameOf = ({ kind, title }: About) =>
