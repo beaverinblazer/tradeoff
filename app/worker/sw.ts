@@ -27,7 +27,12 @@ if (release) {
     if (path === PAGE) event.waitUntil(repair(release).catch(() => undefined));
   });
 } else {
-  self.addEventListener('install', () => void self.skipWaiting());
+  self.addEventListener('install', (event) => {
+    // It has nothing to fetch, and Chrome can forget a worker that asks to take over while the one
+    // before it is still answering for the page: it asks a second later.
+    const second = new Promise((resolve) => setTimeout(resolve, 1000));
+    event.waitUntil(second.then(() => self.skipWaiting()));
+  });
   self.addEventListener('activate', (event) => {
     event.waitUntil(forget().then(() => self.registration.unregister()));
   });

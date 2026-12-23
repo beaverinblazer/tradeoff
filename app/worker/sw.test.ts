@@ -258,11 +258,17 @@ describe('the device', () => {
 });
 
 describe('the worker that switches offline off', () => {
-  it('takes over at once, deletes the copies, removes itself and answers for nothing', async () => {
+  it('takes over after a second, so that the old one has answered, removes all, and answers for nothing', async () => {
     const device = new Device({});
     await device.update('v1');
     const worker = await device.worker(null);
-    await worker.install();
+    vi.useFakeTimers();
+    const installed = worker.install();
+    await vi.advanceTimersByTimeAsync(999);
+    expect(worker.calls).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1);
+    await installed;
+    vi.useRealTimers();
     await worker.activate();
     expect(worker.calls).toEqual(['skipWaiting', 'unregister']);
     expect([...device.caches.keys()]).toEqual([]);

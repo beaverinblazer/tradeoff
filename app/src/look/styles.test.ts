@@ -32,6 +32,7 @@ describe('the shared look', () => {
     for (const words of ['.row .words', '.hero .top > div']) {
       expect(rule(words), words).toMatch(/flex: 1 1 [78]rem/);
     }
+    expect(rule('.hero .actions > *'), 'as wide as its words').toContain('flex: 1 1 auto');
   });
 
   it('a bar is still there where the system picks the colours', () => {
