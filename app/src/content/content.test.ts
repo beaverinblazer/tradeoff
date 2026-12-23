@@ -8,6 +8,7 @@ import { questionOf } from '../cards/question.ts';
 import { deckOf } from '../schedule/deck.ts';
 import { readContent } from './content.ts';
 import { FIXTURE_DAY, fixtureContent, fixtureFiles } from './fixture.ts';
+import { loadFiles } from './files.ts';
 import { loadContent } from './load.ts';
 
 describe('reading the course', () => {
@@ -49,7 +50,7 @@ describe('reading the course', () => {
     const names = readdirSync(root, { recursive: true, encoding: 'utf8' }).filter(
       (name) => /^(course|[a-z]+\/[^/]+)\.json$/.test(name) && !name.startsWith('node_modules'),
     );
-    const { files } = await import('./files.ts');
+    const files = await loadFiles();
     expect(Object.keys(files).sort()).toEqual(names.sort());
     for (const name of names) {
       expect(files[name]).toEqual(JSON.parse(readFileSync(new URL(name, root), 'utf8')));

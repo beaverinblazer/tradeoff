@@ -11,8 +11,8 @@ export function NewHome() {
   return (
     <div class="new-home">
       <p>
-        Tradeoff’s home is now <a href={HOME}>{HOME.slice(0, -1)}</a>. To bring your progress along,{' '}
-        <a href="#/backup">export it here</a> and <a href={`${HOME}#/backup`}>import it there</a>.
+        Tradeoff’s home is now <a href={HOME}>{HOME}</a>. To bring your progress along,{' '}
+        <a href="#/backup">export it here</a> and <a href={`${HOME}/#/backup`}>import it there</a>.
       </p>
       <button
         type="button"

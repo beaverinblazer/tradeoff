@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { expect, it } from 'vitest';
 import { readContent } from '../content/content.ts';
-import { files } from '../content/files.ts';
+import { loadFiles } from '../content/files.ts';
 import { lineOn } from '../feedback/message.ts';
 import { cards, library } from './fixture.ts';
 import { reportedCard } from './reported.ts';
@@ -14,8 +14,8 @@ it('a report on a card in a test has its opening words and never its id', () => 
   }
 });
 
-it('the opening words of each question in the course’s two tests are those of no other card', () => {
-  const content = readContent(files);
+it('the opening words of each question in the course’s two tests are those of no other card', async () => {
+  const content = readContent(await loadFiles());
   if (!content) return;
   const { weekZero, final } = content.course.tests;
   const words = content.scenarios.map((scenario) => ({

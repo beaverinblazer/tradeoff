@@ -1,6 +1,6 @@
 // What a built site must hold to be found by searches, and to look right where its link is shared:
 // one home address, one page to list, true words in it without JavaScript, and nothing from elsewhere.
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 
 /** The app's one home. What is served at its older address names this one too. */
@@ -9,6 +9,9 @@ const OLD_HOME = 'tradeoffapp.pages.dev';
 
 /** What the search engines' own rules forbid without real reviews behind it. */
 const MADE_UP_PRAISE = /aggregateRating|reviewRating|"review"|ratingValue|interactionStatistic/i;
+
+/** Google reads no more than this of a file, unpacked: a script cut off there does not run. */
+const MOST_READ = 2_000_000;
 
 const textOf = (html) =>
   html
@@ -181,6 +184,15 @@ function filesProblems(site) {
   return problems;
 }
 
+/** Scripts of which a search engine would get only a part, and with it a page where nothing loads. */
+function sizeProblems(site) {
+  const assets = join(site, 'assets');
+  return (existsSync(assets) ? readdirSync(assets) : [])
+    .map((file) => [file, statSync(join(assets, file)).size])
+    .filter(([, size]) => size > MOST_READ)
+    .map(([file, size]) => `assets/${file} has ${size} bytes: Google reads only ${MOST_READ}`);
+}
+
 /** Why searches would not find `site` (a built app), or show it wrongly, as lines; none for a good one. */
 export function searchProblems(site) {
   const page = existsSync(join(site, 'index.html'))
@@ -191,5 +203,6 @@ export function searchProblems(site) {
       ? ['missing: index.html']
       : [headProblems, wordsProblems, dataProblems, elsewhereProblems].flatMap((one) => one(page))),
     ...filesProblems(site),
+    ...sizeProblems(site),
   ];
 }

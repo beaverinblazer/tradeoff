@@ -1,12 +1,17 @@
-// The content files, in a chunk of their own: only load.ts imports this, once the shell is drawn.
+// The content files, in chunks of their own. They are three, as Google reads no more than the first
+// 2 MB of a file: with one for the whole course it would list a page that says that nothing loaded.
 const ROOT = '../../../content/';
 
-const found = {
-  ...import.meta.glob('../../../content/course.json', { eager: true, import: 'default' }),
-  ...import.meta.glob('../../../content/*/*.json', { eager: true, import: 'default' }),
-};
-
 /** What each file holds, by its path under content/. Nothing in it is checked yet. */
-export const files: Readonly<Record<string, unknown>> = Object.fromEntries(
-  Object.entries(found).map(([path, item]) => [path.replace(ROOT, ''), item]),
-);
+export async function loadFiles(): Promise<Readonly<Record<string, unknown>>> {
+  const parts = await Promise.all([
+    import('./course.ts'),
+    import('./scenarios-a.ts'),
+    import('./scenarios-m.ts'),
+  ]);
+  return Object.fromEntries(
+    parts
+      .flatMap((part) => Object.entries(part.default))
+      .map(([path, item]) => [path.replace(ROOT, ''), item]),
+  );
+}

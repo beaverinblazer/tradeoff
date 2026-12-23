@@ -33,7 +33,7 @@ const NEVER_KEPT =
 const MADE_UP = 'FIXTURE';
 
 /** What a first visit loads before it shows a screen, compressed: on purpose is it ever made more. */
-export const FIRST_LOAD = 105_450;
+export const FIRST_LOAD = 105_460;
 
 const filesIn = (dir) =>
   readdirSync(dir, { recursive: true, encoding: 'utf8' })

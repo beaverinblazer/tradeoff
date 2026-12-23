@@ -36,7 +36,7 @@ it('the served text shows only where scripts are off, so nobody sees or hears it
 it('every whole address in the page is the home address, which the app names too', () => {
   const others = [...html.matchAll(/https?:\/\/[^"\s]+/g)]
     .map(([address]) => address)
-    .filter((address) => !address.startsWith(HOME) && address !== 'https://schema.org');
+    .filter((address) => !address.startsWith(`${HOME}/`) && address !== 'https://schema.org');
   expect(others).toEqual([]);
-  expect(page.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(HOME);
+  expect(page.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(`${HOME}/`);
 });

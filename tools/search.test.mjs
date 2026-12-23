@@ -1,6 +1,6 @@
 // The rules for being found, each against the app's own page and files with one thing changed.
 import assert from 'node:assert/strict';
-import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
@@ -173,4 +173,15 @@ test('the page loads nothing from another site', () => {
   ]) {
     refuses('index.html', /elsewhere\.test.*not a file of the site/, head(more));
   }
+});
+
+test('no file of the app is longer than what Google reads of one, or it would list a page where nothing loaded', () => {
+  const dir = site();
+  mkdirSync(join(dir, 'assets'));
+  writeFileSync(join(dir, 'assets/a.js'), 'x'.repeat(2_000_000));
+  assert.deepEqual(searchProblems(dir), []);
+  writeFileSync(join(dir, 'assets/b.js'), 'x'.repeat(2_000_001));
+  assert.deepEqual(searchProblems(dir), [
+    'assets/b.js has 2000001 bytes: Google reads only 2000000',
+  ]);
 });

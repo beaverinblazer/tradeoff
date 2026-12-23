@@ -21,9 +21,7 @@ describe('the line about the new address', () => {
       'Tradeoff’s home is now https://tradeoff.beaverinblazer.site.',
     );
     const to = (name: string) => screen.getByRole('link', { name }).getAttribute('href');
-    expect(to('https://tradeoff.beaverinblazer.site')).toBe(
-      'https://tradeoff.beaverinblazer.site/',
-    );
+    expect(to('https://tradeoff.beaverinblazer.site')).toBe('https://tradeoff.beaverinblazer.site');
     expect(to('export it here')).toBe('#/backup');
     expect(to('import it there')).toBe('https://tradeoff.beaverinblazer.site/#/backup');
   });
