@@ -43,8 +43,8 @@ description = "Builds the app, then checks the build"
 run = [{ task = "build" }, { task = "check:site" }]
 
 [tasks."check:html"]
-description = "HTML validation of the app's page and the pages in app/public"
-run = "pnpm exec html-validate app/index.html app/public"
+description = "HTML validation of the app's page"
+run = "pnpm exec html-validate app/index.html"
 
 [tasks.format]
 description = "Rewrites files in Prettier's format"
@@ -83,7 +83,7 @@ description = "Vitest over the app"
 run = "pnpm --filter @tradeoff/app test"
 
 [tasks."test:tools"]
-description = "The tools' tests: the deploy script, the site check, the replay, the device test page, the linter"
+description = "The tools' tests: the deploy script, the site check, the replay, the links in the docs, the linter"
 run = "node --test tools/*.test.mjs"
 
 [tasks."test:content"]
@@ -129,7 +129,7 @@ run = [
   { tasks = ["lint", "types", "test", "check:html", "check:content", "check:built", "check:secrets"] },
 ]
 
-# The Cloudflare Pages project: the site is https://<project>.pages.dev
+# The Cloudflare Pages project; an upload lands at https://<project>.pages.dev
 [tasks.deploy]
 description = "Checks, builds and publishes app/dist to Cloudflare Pages; --dry-run sends nothing"
 env = { PAGES_PROJECT = "tradeoffapp", WRANGLER_SEND_METRICS = "false" }

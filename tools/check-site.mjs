@@ -3,11 +3,8 @@ import { fileURLToPath } from 'node:url';
 import { searchProblems } from './search.mjs';
 import { siteProblems } from './site.mjs';
 
-const at = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
-const problems = [
-  ...siteProblems(at('app/dist'), at('app/public')),
-  ...searchProblems(at('app/dist')),
-];
+const site = fileURLToPath(new URL('../app/dist', import.meta.url));
+const problems = [...siteProblems(site), ...searchProblems(site)];
 for (const problem of problems) console.error(problem);
 if (problems.length > 0) process.exitCode = 1;
 else console.log('app/dist is fit to publish');

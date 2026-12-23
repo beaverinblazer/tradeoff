@@ -8,11 +8,10 @@ import { type Release, hashOf, nameTag, releaseLine, versionTag } from './releas
 import { OFFLINE } from './switch.ts';
 
 /**
- * Always asked of the site itself: the device test page, the deploy's commit, the worker, and what is
- * for others than the app: search engines, shared links, whoever opens an address that is none.
+ * Always asked of the site itself: the deploy's commit, the worker, and what is for others than the
+ * app: search engines, shared links, whoever opens an address that is none.
  */
-const NOT_THE_APP =
-  /^(device-test\/|(version\.txt|sw\.js|robots\.txt|sitemap\.xml|share\.png|404\.html)$)/;
+const NOT_THE_APP = /^(version\.txt|sw\.js|robots\.txt|sitemap\.xml|share\.png|404\.html)$/;
 
 /** What a built app is made of; its page then says the version and its name. */
 export async function releaseOf(site: string, name: string): Promise<Release> {

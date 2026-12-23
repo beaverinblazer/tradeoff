@@ -84,7 +84,7 @@ describe('what is sent', () => {
         metadata: {
           appVersion: 'abc123',
           viewport: { width: 0, height: 0 },
-          url: 'https://tradeoffapp.pages.dev/',
+          url: 'https://tradeoff.beaverinblazer.site/',
           timestamp: 'not sent',
         },
       },

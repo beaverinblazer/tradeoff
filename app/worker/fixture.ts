@@ -19,7 +19,6 @@ export const siteOf = (version: string, course = 'one'): Site => ({
   '/icons/icon.svg': '<svg/>',
   '/sw.js': `the worker of ${version}`,
   '/version.txt': version,
-  '/device-test/': 'the device test',
 });
 
 export async function releaseOf(version: string, site: Site): Promise<Release> {

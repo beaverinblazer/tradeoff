@@ -1,9 +1,6 @@
-# The HTML pages follow the HTML validator's style, not Prettier's; the device test page ships
-# exactly as written; the docs are prose, not code.
+# The app's pages follow the HTML validator's style, not Prettier's; the docs are prose, not code.
 app/index.html
 app/public/404.html
-app/public/device-test/
-docs/
 *.md
 pnpm-lock.yaml
 dist/

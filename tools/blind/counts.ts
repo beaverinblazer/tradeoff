@@ -1,4 +1,4 @@
-// What the ten rules for writing want counted, over any number of cards.
+// What the rules for writing want counted, over any number of cards.
 import type { CardKind, Scenario } from '../../content/schema/index.ts';
 import type { BlindItem } from './items.ts';
 

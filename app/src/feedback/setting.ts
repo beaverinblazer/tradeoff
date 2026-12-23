@@ -1,4 +1,5 @@
 // Where feedback goes, and the coffee link: the one place to set, switch or change either.
+import { HOME } from '../home.ts';
 
 /** The service that takes a message, and what it is told about the app. */
 export interface Service {
@@ -16,7 +17,7 @@ export const SERVICE: Service = {
   address: 'https://bugdrop.neonwatty.workers.dev/api/feedback',
   repository: 'beaverinblazer/tradeoff',
   app: 'Tradeoff',
-  site: 'https://tradeoffapp.pages.dev/',
+  site: `${HOME}/`,
 };
 
 /** While it is false, the app offers no feedback and says nothing about it. */

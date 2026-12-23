@@ -42,7 +42,7 @@ export PNPM_CONFIG_STORE_DIR="$cache/pnpm-store" # on the checkout's disk, so pn
 export PNPM_CONFIG_CACHE_DIR="$cache/pnpm"
 
 if ! command -v mise >/dev/null 2>&1; then
-  echo "tradeoff: mise isn't installed: brew install mise (README, Setup)" >&2
+  echo "tradeoff: mise isn't installed: brew install mise (README, Run it on your own computer)" >&2
   exit 1
 fi
 if [ "$#" -eq 0 ]; then

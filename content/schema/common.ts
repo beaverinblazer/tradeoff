@@ -39,7 +39,7 @@ export const DdiaChapters = z.array(z.int().min(1).max(14)).min(1);
 /** Experts split on this: why they do. */
 export const Contested = z.strictObject({ why: Text });
 
-/** The areas of the course, as in the plan. */
+/** The areas of the course. */
 export const Area = z.enum([
   'scale-and-choosing',
   'apis',

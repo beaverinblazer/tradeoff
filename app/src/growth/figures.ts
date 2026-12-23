@@ -1,4 +1,4 @@
-// What the figures of the plan say about this learner, in plain sentences. The numbers themselves
+// What the figures say about this learner, in plain sentences. The numbers themselves
 // come from the scheduler's figures.ts; here is which days they cover and what they mean.
 import { type LocalDay, addDays } from '../schedule/days.ts';
 import { type Tally, calibration, reviewAccuracy, seenAgainstUnseen } from '../schedule/figures.ts';
