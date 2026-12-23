@@ -1,0 +1,199 @@
+/* The form for feedback. It stands on a page of its own, and folded on cards and pages with looks of
+   their own, so each rule names .feedback as well. */
+.feedback {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+  /* A long file name breaks instead of widening the page. */
+  overflow-wrap: anywhere;
+}
+
+.feedback p {
+  margin: 0;
+}
+
+.feedback .kinds {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-2);
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+
+.feedback .kind {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(1.5 * var(--touch));
+  border: 2px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feedback .kind:has(:checked) {
+  border-color: var(--accent);
+}
+
+/* All of its tile, so that a screen reader's touch finds it, and unseen. */
+.feedback .kind input,
+.feedback .add input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.feedback label {
+  color: var(--text);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.feedback textarea {
+  display: block;
+  width: 100%;
+  margin-top: var(--space-2);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: var(--space-3);
+  color: var(--text);
+  /* Below 16px, a phone zooms in on it. */
+  font: var(--text-base) / 1.5 var(--font);
+  resize: vertical;
+}
+
+.feedback textarea::placeholder {
+  opacity: 1;
+  color: var(--muted);
+}
+
+.feedback .files {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+.feedback .add {
+  display: flex;
+  position: relative;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch);
+  border: 1px dashed var(--muted);
+  border-radius: var(--radius);
+  padding: var(--space-2) var(--space-3);
+  color: var(--accent);
+}
+
+.feedback .add:has([aria-disabled='true']) {
+  opacity: 0.6;
+}
+
+.feedback ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.feedback li .name {
+  flex: 1;
+  min-width: 0;
+}
+
+.feedback li .size {
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.feedback li button,
+.feedback .more {
+  min-height: var(--touch);
+  border: 0;
+  background: none;
+  padding: 0 var(--space-2);
+  color: var(--accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.feedback .more {
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+  background: var(--surface);
+  padding: 0 var(--space-3);
+}
+
+.feedback .aside {
+  display: grid;
+  gap: var(--space-2);
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.feedback .warns {
+  color: var(--text);
+}
+
+.feedback .send {
+  min-height: calc(1.2 * var(--touch));
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--accent);
+  padding: 0 var(--space-3);
+  color: var(--on-accent);
+  font: 700 1.0625rem / 1.3 var(--font);
+  cursor: pointer;
+}
+
+.feedback .send[aria-disabled='true'] {
+  opacity: 0.6;
+  cursor: default;
+}
+
+/* Nothing to say takes no room, and stays in the page for a screen reader to watch. */
+.feedback [role='status']:empty {
+  margin-top: calc(-1 * var(--space-2));
+}
+
+.feedback .thanks {
+  font-weight: 600;
+}
+
+/* It takes the focus when it comes, which needs no ring. */
+.feedback .thanks:focus {
+  outline: none;
+}
+
+.feedback .kind:has(:focus-visible),
+.feedback .add:has(:focus-visible),
+.feedback textarea:focus-visible,
+.feedback button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Read out, not seen. */
+.feedback .unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
