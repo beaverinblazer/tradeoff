@@ -138,7 +138,9 @@ the weak decisions come back as reviews the next day. If the code gets lost, you
   open in a browser that doesn't have your progress.
 - **Nothing depends on one vendor.** The prompt holds everything, in at most 6,000 characters, and it is
   always on the clipboard in case a pre-filled link stops working. Of these links only the one into Claude's
-  desktop app is official; the others worked on a laptop in December 2026.
+  desktop app is
+  [official](https://support.claude.com/en/articles/14729294-open-claude-desktop-with-a-link); the others
+  worked on a laptop in December 2026.
 - **The AI is told to hold its ground,** and to grade in a separate step, with your own words as evidence.
   You could still talk it into a better score. So scores are coaching notes, not measurements.
 - **Never paste documents of your employer,** and look up its rules on AI tools.

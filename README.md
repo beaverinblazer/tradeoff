@@ -4,7 +4,7 @@
 
 Tradeoff teaches judgment, not definitions: not what Kafka is, but when and why you would choose it over
 something else, what that choice costs, and which questions to ask when someone else proposes it. It is for
-senior engineers and hands-on leads who want to lead design decisions.
+people who build software and want to lead design decisions.
 
 It is free and needs no account. Your progress stays in your browser, and the app works offline once you
 have opened it.
