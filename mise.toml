@@ -43,8 +43,8 @@ description = "Builds the app, then checks the build"
 run = [{ task = "build" }, { task = "check:site" }]
 
 [tasks."check:html"]
-description = "HTML validation of the app's page"
-run = "pnpm exec html-validate app/index.html"
+description = "HTML validation of the app's page and the pages in app/public"
+run = "pnpm exec html-validate app/index.html app/public"
 
 [tasks.format]
 description = "Rewrites files in Prettier's format"
