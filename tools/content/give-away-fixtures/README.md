@@ -37,7 +37,7 @@ or "gives it away". One number for each reader:
 | Notes of the course | | 0, 0 of 15 |
 
 - Over units 1 to 18, one reader each flagged 90 of 1,140 items. Of two more readers, who got only those 90, both
-  agreed on 60 and one on 13. The writer and the reviewer reworded 32 of the 90. So the further readers confirm more than they sort out.
+  agreed on 60 and one on 13. In the end 32 of the 90 were reworded. So the further readers confirm more than they sort out.
 - A flag on a compare card says the least: readers often flag the fact that both cases share, and the card
   needs that one.
 - Shift and ask cards, estimates, outages and weak points of a drawing were not measured, so

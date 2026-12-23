@@ -1,4 +1,4 @@
-// What the ten rules want counted.
+// What the rules for writing want counted.
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import type { Changes, FixturePath } from '../content/fixture.ts';

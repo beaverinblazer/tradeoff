@@ -1,44 +1,32 @@
 # Tradeoff: how to work here
 
-Tradeoff is a public, static web app that teaches system design trade-off judgment: when and why
-to choose one design over another. It is for senior engineers and hands-on leads who want to lead
-design decisions; it teaches the technical side only.
-What it is and how it gets built: `docs/product.md`. It is built once, then released to the public
-in one go, so everything ships finished: content, tests, docs.
+Tradeoff is a public, static web app that teaches system design trade-off judgment: when and why to choose
+one design over another. It is for senior engineers and hands-on leads who want to lead design decisions; it
+teaches the technical side only. It is online at <https://tradeoff.beaverinblazer.site>, and this repository
+is public. So everything ships finished: content, tests, docs.
 
 ## Where things are
-- `docs/product.md`: the product and the plan. `docs/proofs/`: the Phase 0 tests and their results.
-- `content/`: the course as data (JSON) and its Zod schemas; `content/README.md` says how to write
-  it. `tools/content/`: the content check and its rules; `tools/blind/`: the sheets and
-  reports of the blind runs (`./tradeoff blind`).
-- `docs/course-map.md`: the decisions the course teaches, by number, and the 5 controls it keeps for
-  the closing unit.
-- `docs/domains.md`: the 12 domains practice scenarios are set in, and which fit each decision.
-- `docs/ladders/`: an outline of each decision's ladder, a few files by unit; the controls' ladders are
-  apart, in `controls.md`.
-- `docs/story/`: the course as one story, an outline of every episode and AI session, a few files by
-  unit; its README has the company's numbers over time, which every episode must fit.
-- `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
-  test page, served as it is; `app/preview/` shows the content's diagrams and made-up examples in
-  the dev server, not built); `app/src/content/` loads the course, for every screen;
-  `app/src/look/` has the icons, the shared parts and their styles, `app/src/help/` Help;
-  `app/src/schedule/` decides what comes back when, as pure functions; `app/src/cards/` has the card
-  screens and their grading; `app/src/day/` is Today and the running day, `app/src/episode/` the
-  episode screen; `app/src/decisions/` the list of decisions and their pages, `app/src/growth/` the
-  progress screen; `app/src/measuring/` the first and the final test; `app/src/sessions/` has the AI sessions: prompts, result codes and screens;
-  `app/src/feedback/` is “Give feedback”, “Report a problem” and the coffee link, with their one
-  setting; `app/src/progress/` saves, exports and imports the learner's log, and only ever
-  adds to it. `app/worker/` is the service worker that keeps the app on the device, and
-  `app/src/offline/` the page's side of it; read the README's "Offline and new versions" before
-  changing either. `tools/`: the deploy script, the site check, the replay of an update and their tests. `mise.toml` and
-  `./tradeoff`: every command.
+- `README.md`: for visitors, what it is and how to run it. `docs/how-it-works.md`: the method, the schedule
+  and its reasons, the AI sessions, the areas the course covers, how the content is kept right.
+- `docs/development.md`: every folder of the code, the commands, and the rules that hold in more than one
+  place. `docs/releasing.md`: deploying, undoing, offline use and updates; read it before changing
+  `app/worker/` or `app/src/offline/`. `docs/feedback.md`: learners' messages, and what to do about personal
+  data and spam in them.
+- `content/`: the course as data (JSON) and its Zod schemas; `content/README.md` says how to write it, has
+  the company's numbers over time, which every episode must fit, the domains scenarios are set in, and what
+  nothing may teach before the last unit. `tools/content/`: the content check and its rules; `tools/blind/`:
+  the sheets and reports of the blind runs (`./tradeoff blind`).
+- `app/`: the web app (Preact, TypeScript, Vite), with its service worker in `app/worker/`; `app/preview/`
+  shows made-up examples in the dev server, not built. `app/src/progress/` saves, exports and imports the
+  learner's log, and only ever adds to it. `tools/`: the deploy script, the site check, the replay of an
+  update and their tests. `mise.toml` and `./tradeoff`: every command.
 
 ## Hard rules
-- No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages at
-  `tradeoffapp.pages.dev` (a direct-upload project, not connected to GitHub). Progress lives in the
-  learner's browser only.
-- The one secret is the Cloudflare deploy token, in the clone's gitignored `.env`
-  (`~/Downloads/tradeoff/.env`): never committed, never printed, never in logs.
+- No server, no database, no accounts, no API keys. The site is static on Cloudflare Pages (the
+  direct-upload project `tradeoffapp`, not connected to GitHub). Progress lives in the learner's browser
+  only.
+- The one secret is the Cloudflare deploy token, in the clone's gitignored `.env`: never committed, never
+  printed, never in logs.
 - AI sessions run in the learner's own chat app (Claude or ChatGPT). The app copies a
   self-contained prompt and opens the chat; the result comes back as a short result code pasted
   into the app. Nothing depends on one vendor or on custom assistants.
@@ -49,8 +37,8 @@ in one go, so everything ships finished: content, tests, docs.
   `./tradeoff exec <command>` for a one-off. A script worth running twice becomes a task.
 
 ## Content rules
-- The course is complete system design, not only data: every area in `docs/product.md`, AI features
-  and agents included. A topic is a decision or a concept note with practice, never left out.
+- The course is complete system design, not only data: every area in `docs/how-it-works.md`, AI features and
+  agents included. A topic is a decision or a concept note with practice, never left out.
 - Learner-facing text never names a job title as its audience: no "manager" or "EM".
 - The coordinator and a reviewer judge whether the topics are right and complete; the owner is
   the learner, and is asked only what a learner can judge (clear, enjoyable, right length).
@@ -94,9 +82,10 @@ in one go, so everything ships finished: content, tests, docs.
 - **Joining**: after the reviewer agrees, the builder merges `main` into its branch, runs
   `./tradeoff check`, pushes onto `main` (`git push origin HEAD:main`; a rejected push means merge
   again; never force), comments and closes the issue. No pull requests unless the owner asks.
-- **Deploying**: the site changes only when the coordinator runs `./tradeoff deploy` in the clone,
-  on the owner's word, after `./tradeoff live-ids` and a commit of its list. A bad release is undone by reverting it on `main` and deploying again, never by
-  a rollback in Cloudflare (README, "Undoing a bad release").
+- **Deploying**: the site changes only when the coordinator runs `./tradeoff deploy` in the clone, on the
+  owner's word, after `./tradeoff live-ids` and a commit of its list. A bad release is undone by reverting
+  it on `main` and deploying again, never by a rollback in Cloudflare (`docs/releasing.md`, "Undoing a bad
+  release").
 - **Cleaning up**: once an issue is on `main`, the coordinator archives its sessions and deletes
   their merged branches, after checking that nothing in them is uncommitted or missing from `main`.
 - Commits: small, Conventional Commits (`feat:`, `fix:`, `content:`, `docs:`) with the issue

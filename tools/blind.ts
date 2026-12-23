@@ -3,7 +3,7 @@
 //   ./tradeoff blind report [batch]  the runs' answers next to the keys (the newest batch)
 //   ./tradeoff blind direct [--readers n] [id…]  sheets for readers who know the answer: is it given away?
 //   ./tradeoff blind direct report   what all of these readers said
-//   ./tradeoff blind count [id…]     what the ten rules want counted (--all: the whole course)
+//   ./tradeoff blind count [id…]     what the rules want counted (--all: the whole course)
 import { execFileSync } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { basename, join, resolve } from 'node:path';
