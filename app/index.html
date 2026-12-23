@@ -6,24 +6,50 @@
     <meta name="color-scheme" content="light dark">
     <meta name="theme-color" content="#fbfaf7" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#141412" media="(prefers-color-scheme: dark)">
-    <meta name="description" content="Learn system design as trade-offs: when and why to choose one design over another.">
+    <title>Tradeoff: learn system design as trade-offs</title>
+    <meta name="description" content="A free system design course in your browser: when and why to choose one design over another, in 15 to 20 minutes a day. No account needed.">
+    <link rel="canonical" href="https://tradeoff.beaverinblazer.site/">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Tradeoff">
+    <meta property="og:url" content="https://tradeoff.beaverinblazer.site/">
     <meta property="og:title" content="Tradeoff: learn system design as trade-offs">
-    <meta property="og:description" content="A free course in your browser: when and why to choose one design over another, in 15 to 20 minutes a day.">
+    <meta property="og:description" content="A free system design course in your browser: when and why to choose one design over another, in 15 to 20 minutes a day. No account needed.">
+    <meta property="og:image" content="https://tradeoff.beaverinblazer.site/share.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Learn system design as trade-offs, beside a pair of scales.">
+    <meta name="twitter:card" content="summary_large_image">
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          { "@type": "WebSite", "name": "Tradeoff", "url": "https://tradeoff.beaverinblazer.site/" },
+          {
+            "@type": "WebApplication",
+            "name": "Tradeoff",
+            "url": "https://tradeoff.beaverinblazer.site/",
+            "description": "A free system design course in your browser: when and why to choose one design over another, in 15 to 20 minutes a day. No account needed.",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "Any",
+            "offers": { "@type": "Offer", "price": 0 }
+          }
+        ]
+      }
+    </script>
     <meta name="version" content="dev">
     <meta name="version-name" content="dev">
     <link rel="manifest" href="/manifest.webmanifest">
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
-    <title>Tradeoff</title>
     <style>
       /* Here, not in the app's stylesheet, for that may be what does not load. */
-      .waiting p, noscript p { margin: 16px; }
+      .waiting p { margin: 16px; }
+      /* What Tradeoff is, for whoever comes without JavaScript; the others get the app itself. */
+      .about { display: none; }
       .late { visibility: hidden; animation: come 0s 8s forwards; }
       @keyframes come { to { visibility: visible; } }
     </style>
-    <noscript><style>.waiting { display: none; }</style></noscript>
+    <noscript><style>.waiting { display: none; } .about { display: block; }</style></noscript>
   </head>
   <body>
     <div id="app">
@@ -31,7 +57,13 @@
         <p>Loading Tradeoff…</p>
         <p class="late">This takes longer than it should. Check your connection, then <a href="/">load it again</a>.</p>
       </div>
-      <noscript><p>Tradeoff needs JavaScript, and this browser has it turned off. Turn it on for this site, then <a href="/">load it again</a>.</p></noscript>
+      <main class="about screen">
+        <h1>Learn system design as trade-offs</h1>
+        <p>Tradeoff is a free course that teaches you to judge system designs: when and why to choose one over another, and what that choice costs.</p>
+        <p>You follow a company as it grows from one server to millions of users, and decide with it: caching, queues, databases, microservices, security, real time, search, AI agents. What you have learned comes back as cards with other cases, until it stays.</p>
+        <p>It is for people who build software and want to lead design decisions, or to question them well. A day takes 15 to 20 minutes. There is no account, and your progress stays in your browser.</p>
+        <noscript><p>Tradeoff needs JavaScript, and this browser has it turned off. Turn it on for this site, then <a href="/">load it again</a>.</p></noscript>
+      </main>
     </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

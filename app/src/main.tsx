@@ -11,14 +11,12 @@ import { COFFEE_ADDRESS, SERVICE, TAKES_FEEDBACK } from './feedback/setting';
 import { coverApp } from './offline/Updating';
 import { keepUpToDate, versionName } from './offline/updates';
 import { ProgressStore } from './progress/store';
-import { isElsewhere } from './routes';
 
 const root = document.getElementById('app');
 if (!root) throw new Error('index.html has no #app');
 const store = new ProgressStore();
 void store.load();
 const content = loadContent();
-if (isElsewhere(location.pathname)) history.replaceState(null, '', '/#/unknown');
 root.textContent = '';
 render(
   <FeedbackTo.Provider value={TAKES_FEEDBACK ? sendTo(SERVICE, versionName) : undefined}>

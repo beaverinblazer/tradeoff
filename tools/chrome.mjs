@@ -13,11 +13,12 @@ const TYPES = {
   '.png': 'image/png',
   '.webmanifest': 'application/manifest+json',
   '.txt': 'text/plain',
+  '.xml': 'application/xml',
 };
 
 /**
  * Serves `site.folder`, which can be changed on the way: that is a deploy. As Cloudflare Pages does,
- * it answers with the app's page for what is not there. `site.wait`, if set, holds up an address.
+ * it answers with 404.html for what is not there; without one, with the app's page. `site.wait`, if set, holds up an address.
  */
 export async function serve(folder) {
   const close = () => {
@@ -31,8 +32,10 @@ export async function serve(folder) {
       await site.wait?.(pathname);
       const wanted = join(site.folder, normalize(pathname));
       const isThere = existsSync(wanted) && statSync(wanted).isFile();
-      const file = isThere ? wanted : join(site.folder, 'index.html');
-      response.writeHead(200, {
+      const none = join(site.folder, '404.html');
+      const isNone = !isThere && pathname !== '/' && existsSync(none);
+      const file = isThere ? wanted : isNone ? none : join(site.folder, 'index.html');
+      response.writeHead(isNone ? 404 : 200, {
         'content-type': TYPES[extname(file)] ?? 'application/octet-stream',
         'cache-control': 'public, max-age=0, must-revalidate',
       });

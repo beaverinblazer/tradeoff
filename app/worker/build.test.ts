@@ -39,6 +39,12 @@ describe('the release', () => {
     expect(Object.keys(files)).toEqual(['/assets/index-aaaaaaaa.js', '/icons/icon.svg']);
   });
 
+  it('has nothing that is for search engines and shared links, which no learner needs offline', async () => {
+    const others = { 'robots.txt': '', 'sitemap.xml': '', 'share.png': '', '404.html': '' };
+    const { files } = await releaseOf(site({ ...good, ...others }), NAME);
+    expect(Object.keys(files)).toEqual(['/assets/index-aaaaaaaa.js', '/icons/icon.svg']);
+  });
+
   it('is another version when any file or the page changes, and the same when nothing does', async () => {
     const first = await versionOf(good);
     expect(await versionOf(good)).toBe(first);

@@ -1,6 +1,7 @@
 import { cleanup, render, screen, waitFor, within } from '@testing-library/preact';
 import { render as draw } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import html from '../index.html?raw';
 import { App } from './App';
 import { course } from './decisions/fixture';
 import { ProgressStore } from './progress/store';
@@ -138,7 +139,7 @@ describe('the title', () => {
   it('is each screen’s own, and follows the address', async () => {
     vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
     render(<App store={store} content={none} />);
-    expect(document.title).toBe('Today · Tradeoff');
+    expect(document.title).toBe(titleFromHash(''));
     location.hash = '#/decisions/13';
     await waitFor(() => {
       expect(document.title).toBe('Decision 13 · Tradeoff');
@@ -168,6 +169,13 @@ describe('the title', () => {
     ].map((one) => `#/${one}`);
     expect(new Set(hashes.map(titleFromHash)).size).toBe(hashes.length);
   });
+});
+
+it('the bare address keeps the title it was served with, which search engines list', () => {
+  const served = new DOMParser().parseFromString(html, 'text/html').title;
+  expect(served).toContain('system design');
+  expect(titleFromHash('')).toBe(served);
+  expect(titleFromHash('#/today')).toBe('Today · Tradeoff');
 });
 
 describe('the title of what isn’t there', () => {

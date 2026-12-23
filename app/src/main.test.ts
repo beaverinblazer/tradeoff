@@ -1,4 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
+import html from '../index.html?raw';
 
 const keepUpToDate =
   vi.fn<
@@ -28,17 +29,17 @@ vi.mock('./progress/store', () => ({
 
 beforeEach(() => {
   vi.resetModules();
-  document.body.innerHTML = '<div id="app"><p>Loading Tradeoff…</p></div>';
+  document.body.innerHTML = new DOMParser().parseFromString(html, 'text/html').body.innerHTML;
 });
 afterEach(() => {
   vi.unstubAllEnvs();
   keepUpToDate.mockReset();
 });
 
-it('the built app takes the place of the loading line, and keeps itself on the device', async () => {
+it('the built app takes the place of the loading line and of the served text, and keeps itself on the device', async () => {
   vi.stubEnv('PROD', true);
   await import('./main');
-  expect(document.body.textContent).toBe('the app');
+  expect(document.body.textContent.trim()).toBe('the app');
   expect(keepUpToDate).toHaveBeenCalledOnce();
   const options = keepUpToDate.mock.calls[0]?.[0];
   expect(options?.loaded).toBe(content);
@@ -63,18 +64,7 @@ it('the updating screen covers the whole app', async () => {
   expect(document.getElementById('app')?.inert).toBe(true);
   expect(document.body.textContent).toContain('Updating Tradeoff…');
   screen?.end();
-  expect(document.body.textContent).toBe('the app');
-});
-
-it('an address beside the page becomes one that says there is nothing', async () => {
-  history.replaceState(null, '', '/foo');
-  await import('./main');
-  expect(location.pathname + location.hash).toBe('/#/unknown');
-  vi.resetModules();
-  history.replaceState(null, '', '/index.html#/progress');
-  await import('./main');
-  expect(location.pathname + location.hash).toBe('/index.html#/progress');
-  history.replaceState(null, '', '/');
+  expect(document.body.textContent.trim()).toBe('the app');
 });
 
 it('the dev server has no worker, which would keep old code', async () => {

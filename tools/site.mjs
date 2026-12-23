@@ -21,16 +21,19 @@ export const ALLOWED = [
   /^sw\.js$/,
   /^manifest\.webmanifest$/,
   /^icons\/[\w-]+\.(png|svg)$/,
+  // For search engines, for a link that is shared, and for an address that is none.
+  /^(robots\.txt|sitemap\.xml|share\.png|404\.html)$/,
 ];
 
 /** What the worker must not keep a copy of, itself among them: these are always asked of the site. */
-const NEVER_KEPT = /^(device-test\/|version\.txt$|sw\.js$)/;
+const NEVER_KEPT =
+  /^(device-test\/|(version\.txt|sw\.js|robots\.txt|sitemap\.xml|share\.png|404\.html)$)/;
 
 /** Every made-up item says so in its text. */
 const MADE_UP = 'FIXTURE';
 
 /** What a first visit loads before it shows a screen, compressed: on purpose is it ever made more. */
-export const FIRST_LOAD = 105_000;
+export const FIRST_LOAD = 105_450;
 
 const filesIn = (dir) =>
   readdirSync(dir, { recursive: true, encoding: 'utf8' })

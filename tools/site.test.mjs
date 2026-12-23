@@ -130,6 +130,19 @@ test('a worker that lacks a file of the app, or has another one, is refused', ()
   }
 });
 
+const FOR_OTHERS = ['robots.txt', 'sitemap.xml', 'share.png', '404.html'];
+
+test('what is for search engines and shared links is allowed, and the worker must not keep it', () => {
+  const files = { ...good, ...Object.fromEntries(FOR_OTHERS.map((name) => [name, 'x'])) };
+  assert.deepEqual(siteProblems(site(files), publicDir), []);
+  for (const name of FOR_OTHERS) {
+    const keeping = withWorker(pages, (kept) => ({ ...kept, [`/${name}`]: 'x' }));
+    assert.deepEqual(siteProblems(site({ ...keeping, [name]: 'x' }), publicDir), [
+      `sw.js wants /${name}, which must not be kept`,
+    ]);
+  }
+});
+
 test('a worker that keeps the device test page, version.txt or a file that is not there is refused', () => {
   for (const path of ['/device-test/index.html', '/version.txt', '/sw.js', '/assets/gone.js']) {
     const files = withWorker(pages, (kept) => ({ ...kept, [path]: 'x' }));

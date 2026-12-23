@@ -49,8 +49,12 @@ const NAMES: Record<Route, string> = {
 
 export const titled = (name: string) => `${name} · Tradeoff`;
 
+/** The app's own address, with no screen named: what a search engine and a bookmark call it. */
+const HOME_TITLE = 'Tradeoff: learn system design as trade-offs';
+
 /** What the tab, the history and a screen reader call the screen a hash names. */
 export function titleFromHash(hash: string): string {
+  if (hash === '') return HOME_TITLE;
   const route = routeFromHash(hash);
   const detail = detailFromHash(hash);
   const name =
@@ -63,9 +67,6 @@ export function titleFromHash(hash: string): string {
           : NAMES[route];
   return titled(name);
 }
-
-/** An address beside the app's own page, for which the site answers with that page: "/foo". */
-export const isElsewhere = (path: string) => path !== '/' && path !== '/index.html';
 
 /** Which one of the screen's things a hash names: 13 in "#/decisions/13". */
 export function detailFromHash(hash: string): string | undefined {

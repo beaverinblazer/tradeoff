@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <!-- The picture of a shared link, app/public/share.png. Made from this page, on a Mac:
+       "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new
+       --window-size=1200,630 --force-device-scale-factor=1 --screenshot=app/public/share.png
+       "file://$PWD/app/preview/share.html" -->
+  <head>
+    <meta charset="UTF-8" />
+    <title>The picture of a shared link</title>
+    <style>
+      body {
+        display: flex;
+        align-items: center;
+        gap: 56px;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        padding: 0 80px;
+        overflow: hidden;
+        background: #1f5fbf;
+        color: #fff;
+        font-family:
+          system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      p {
+        margin: 0;
+      }
+      .name {
+        color: #ffe9a8;
+        font-size: 40px;
+        font-weight: 700;
+      }
+      .says {
+        margin: 20px 0 28px;
+        font-size: 76px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.08;
+      }
+      .more {
+        color: #dbe7fa;
+        font-size: 34px;
+        line-height: 1.35;
+      }
+      span {
+        white-space: nowrap;
+      }
+      svg {
+        flex: none;
+        width: 380px;
+      }
+    </style>
+  </head>
+  <body>
+    <div>
+      <p class="name">Tradeoff</p>
+      <p class="says">Learn system design as <span>trade-offs</span></p>
+      <p class="more">A free course in your browser,<br />15 to 20 minutes a day</p>
+    </div>
+    <svg viewBox="80 130 352 270">
+      <path d="M256 268 326 388H186Z" fill="#fff" />
+      <g transform="rotate(-12 256 256)">
+        <rect x="96" y="240" width="320" height="28" rx="14" fill="#fff" />
+        <rect x="112" y="152" width="80" height="80" rx="12" fill="#ffe9a8" />
+        <circle cx="364" cy="196" r="36" fill="#fff" />
+      </g>
+    </svg>
+  </body>
+</html>

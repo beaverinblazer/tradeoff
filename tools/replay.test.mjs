@@ -49,6 +49,24 @@ test('a deploy puts another release at the same address, which answers with its 
   }
 });
 
+test('a release with a page for what is not there answers with it, and 404, as Pages does', async () => {
+  const folder = release('three');
+  writeFileSync(join(folder, '404.html'), 'no such page');
+  const site = await serve(folder);
+  const get = async (path) => {
+    const response = await fetch(new URL(path, site.url));
+    return [response.status, await response.text()];
+  };
+  try {
+    assert.deepEqual(await get('/'), [200, 'page three']);
+    for (const path of ['/foo', '/foo/', '/assets/gone.js']) {
+      assert.deepEqual(await get(path), [404, 'no such page'], path);
+    }
+  } finally {
+    site.close();
+  }
+});
+
 const before = {
   log: { answers: ['a', 'b'], episodes: ['e'], sessions: [] },
   small: { 'tradeoff-episode': '{"at":1}' },

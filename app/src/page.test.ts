@@ -2,6 +2,7 @@
 import { expect, it } from 'vitest';
 import html from '../index.html?raw';
 import { nameTag } from '../worker/release.ts';
+import { HOME } from './home.ts';
 
 const page = new DOMParser().parseFromString(html, 'text/html');
 
@@ -25,11 +26,17 @@ it('the version is “dev” until a build names it', () => {
   expect(html).toContain(nameTag('dev'));
 });
 
-it('a shared link has a title and a description, and no picture from another site', () => {
-  const og = (name: string) =>
-    page.querySelector<HTMLMetaElement>(`meta[property="og:${name}"]`)?.content;
-  expect(og('title')).toContain('Tradeoff');
-  expect(og('description')).toContain('15 to 20 minutes a day');
-  expect(og('image')).toBeUndefined();
-  expect(html).not.toMatch(/https?:\/\//);
+it('the served text shows only where scripts are off, so nobody sees or hears it beside the app', () => {
+  const about = page.querySelectorAll('#app > .about');
+  expect(about).toHaveLength(1);
+  expect(page.querySelector('head > style')?.textContent).toContain('.about { display: none; }');
+  expect(page.querySelector('head noscript')?.innerHTML).toContain('.about { display: block; }');
+});
+
+it('every whole address in the page is the home address, which the app names too', () => {
+  const others = [...html.matchAll(/https?:\/\/[^"\s]+/g)]
+    .map(([address]) => address)
+    .filter((address) => !address.startsWith(HOME) && address !== 'https://schema.org');
+  expect(others).toEqual([]);
+  expect(page.querySelector('link[rel=canonical]')?.getAttribute('href')).toBe(HOME);
 });
