@@ -4,10 +4,12 @@ import './app.css';
 import { render } from 'preact';
 import { App } from './App';
 import { loadContent } from './content/load';
-import { keepUpToDate } from './offline/updates';
+import { CoffeeAt } from './feedback/Coffee';
+import { FeedbackTo } from './feedback/Feedback';
+import { isSending, sendTo } from './feedback/send';
+import { COFFEE_ADDRESS, SERVICE, TAKES_FEEDBACK } from './feedback/setting';
+import { appVersion, keepUpToDate } from './offline/updates';
 import { ProgressStore } from './progress/store';
-import { REPORT_ADDRESS } from './report/address';
-import { ReportTo } from './report/ReportProblem';
 import { isElsewhere } from './routes';
 
 const root = document.getElementById('app');
@@ -18,11 +20,13 @@ const content = loadContent();
 if (isElsewhere(location.pathname)) history.replaceState(null, '', '/#/unknown');
 root.textContent = '';
 render(
-  <ReportTo.Provider value={REPORT_ADDRESS}>
-    <App store={store} content={content} />
-  </ReportTo.Provider>,
+  <FeedbackTo.Provider value={TAKES_FEEDBACK ? sendTo(SERVICE, appVersion) : undefined}>
+    <CoffeeAt.Provider value={COFFEE_ADDRESS}>
+      <App store={store} content={content} />
+    </CoffeeAt.Provider>
+  </FeedbackTo.Provider>,
   root,
 );
 if (import.meta.env.PROD) {
-  keepUpToDate({ loaded: content, hasUnsaved: () => store.hasUnsaved });
+  keepUpToDate({ loaded: content, hasUnsaved: () => store.hasUnsaved || isSending() });
 }

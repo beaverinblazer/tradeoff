@@ -2,7 +2,8 @@
 // of the build.
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
-import { FeedbackForm, FeedbackTo } from '../src/feedback/FeedbackForm.tsx';
+import { FeedbackTo } from '../src/feedback/Feedback.tsx';
+import { FeedbackForm } from '../src/feedback/FeedbackForm.tsx';
 import type { About } from '../src/feedback/message.ts';
 import { sendHere } from './send.ts';
 import '../src/tokens.css';

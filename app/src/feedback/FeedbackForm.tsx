@@ -1,11 +1,11 @@
 // "Give feedback": a message of a few words and files, which makes an issue in our private
 // repository. It has no name or mail address in it, and nothing goes out before Send is pressed.
-import { createContext } from 'preact';
 import type { TargetedEvent } from 'preact';
 import { useContext, useEffect, useId, useRef, useState } from 'preact/hooks';
+import { Icon, type IconName } from '../look/Icon.tsx';
+import { FeedbackTo } from './Feedback.tsx';
 import { ACCEPTED, MOST_FILES, check } from './files.ts';
 import { type About, KINDS, type Kind, MOST_WORDS, type Sendable } from './message.ts';
-import type { Send } from './send.ts';
 import {
   AS_IT_WAS,
   FAILURES,
@@ -22,15 +22,14 @@ import {
 } from './words.ts';
 import './feedback.css';
 
-/** What takes a message; while there is none, nothing here is shown. */
-export const FeedbackTo = createContext<Send | undefined>(undefined);
-
 interface Added {
   key: number;
   name: string;
   isAsItWas: boolean;
   sendable: Sendable;
 }
+
+const ICONS: Record<Kind, IconName> = { problem: 'warning', idea: 'idea', question: 'chat' };
 
 const megabytes = (bytes: number) =>
   bytes < 100_000
@@ -125,12 +124,12 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
 
   if (step === 'sent') {
     return (
-      <div class="feedback">
+      <div class="message">
         <p class="thanks" tabIndex={-1} ref={thanks}>
           {THANKS}
         </p>
         <p>
-          <button type="button" class="more" onClick={again}>
+          <button type="button" class="button" onClick={again}>
             Write another
           </button>
         </p>
@@ -139,7 +138,7 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
   }
   const { asks, hint } = KIND_WORDS[kind];
   return (
-    <form class="feedback" noValidate onSubmit={(event) => void submit(event)}>
+    <form class="message" noValidate onSubmit={(event) => void submit(event)}>
       <fieldset class="kinds" disabled={isSending}>
         <legend class="unseen">What it is</legend>
         {KINDS.map((one) => (
@@ -152,6 +151,7 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
                 setKind(one);
               }}
             />
+            <Icon name={ICONS[one]} size={28} />
             {KIND_WORDS[one].name}
           </label>
         ))}
@@ -172,6 +172,7 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
       </p>
       <div class="files">
         <label class="add">
+          <Icon name="clip" size={20} />
           Add a picture or file
           <input
             type="file"
@@ -195,6 +196,7 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
                 <span class="size">{megabytes(file.sendable.content.size)}</span>
                 <button
                   type="button"
+                  class="button plain"
                   aria-label={`Remove ${file.name}`}
                   disabled={step !== 'writing'}
                   onClick={() => {
@@ -213,12 +215,15 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
         </p>
         {files.some(({ isAsItWas }) => isAsItWas) && <p class="aside warns">{AS_IT_WAS}</p>}
       </div>
-      <div class="aside">
-        <p>{whatIsSent(about?.kind)}</p>
-        <p>{HOW_IT_GOES}</p>
+      <div class="aside sent">
+        <Icon name="lock" size={20} />
+        <div>
+          <p>{whatIsSent(about?.kind)}</p>
+          <p>{HOW_IT_GOES}</p>
+        </div>
       </div>
       {/* It keeps the focus while it sends, so it is not disabled. */}
-      <button type="submit" class="send" aria-disabled={step !== 'writing'}>
+      <button type="submit" class="button main send" aria-disabled={step !== 'writing'}>
         {isSending ? 'Sending…' : 'Send'}
       </button>
       <p role="status" class="said">

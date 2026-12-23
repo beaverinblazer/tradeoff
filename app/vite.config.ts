@@ -3,11 +3,10 @@ import { defineConfig } from 'vitest/config';
 import { feedbackStandIn } from './preview/service.ts';
 import { watchContent } from './preview/watch.ts';
 import { feedbackSetting } from './src/feedback/build.ts';
-import { reportAddress } from './src/report/build.ts';
 import { serviceWorker } from './worker/build.ts';
 
 export default defineConfig({
-  plugins: [preact(), watchContent, feedbackStandIn, feedbackSetting, reportAddress, serviceWorker],
+  plugins: [preact(), watchContent, feedbackStandIn, feedbackSetting, serviceWorker],
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'preview/**/*.test.{ts,tsx}', 'worker/**/*.test.ts'],

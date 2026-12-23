@@ -2,7 +2,7 @@
 // an episode's exercise and a ladder's step are all one of these.
 import type { ComponentChildren, RefObject } from 'preact';
 import { useLayoutEffect, useId, useRef, useState } from 'preact/hooks';
-import type { Reported } from '../report/report.ts';
+import type { About } from '../feedback/message.ts';
 import type { Confidence } from '../schedule/history.ts';
 import { AnsweredCard, FeedbackView } from './FeedbackView.tsx';
 import type { Feedback } from './feedback.ts';
@@ -26,7 +26,7 @@ interface CommonProps {
   /** Undefined: the learner is told only that the answer is in. */
   feedbackOf: (given: Given) => Feedback | undefined;
   /** What the learner can report once it is answered. */
-  reported: Reported;
+  reported: About;
   /** The learner has read the answer. */
   onNext: () => void;
   /** More to do once the feedback is there, above Next. */

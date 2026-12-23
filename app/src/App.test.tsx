@@ -70,6 +70,7 @@ describe('the tabs', () => {
     ['#/how', 'Help', 'true'],
     ['#/backup', 'Help', 'true'],
     ['#/privacy', 'Help', 'true'],
+    ['#/feedback', 'Help', 'true'],
   ])('say where the learner is: %s', (hash, name, how) => {
     location.hash = hash;
     render(<App store={store} content={none} />);
@@ -143,7 +144,16 @@ describe('the title', () => {
         'defend',
         'test/first',
       ],
-      ...['test/final', 'decisions', 'decisions/1', 'progress', 'backup', 'privacy', 'nowhere'],
+      ...[
+        'test/final',
+        'decisions',
+        'decisions/1',
+        'progress',
+        'backup',
+        'feedback',
+        'privacy',
+        'nowhere',
+      ],
     ].map((one) => `#/${one}`);
     expect(new Set(hashes.map(titleFromHash)).size).toBe(hashes.length);
   });

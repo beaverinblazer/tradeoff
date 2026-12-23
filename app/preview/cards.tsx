@@ -5,7 +5,7 @@ import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { Card, type CardProps } from '../src/cards/Card.tsx';
 import { cards, library } from '../src/cards/fixture.ts';
-import { ReportTo } from '../src/report/ReportProblem.tsx';
+import { Offered } from './offered.tsx';
 
 /** One card after another. The address names the first (#fixture-ask), and what is reported shows. */
 function Preview() {
@@ -40,8 +40,8 @@ function Preview() {
 const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
 render(
-  <ReportTo.Provider value="reports@example.com">
+  <Offered>
     <Preview />
-  </ReportTo.Provider>,
+  </Offered>,
   root,
 );

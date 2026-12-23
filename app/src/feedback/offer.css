@@ -1,0 +1,68 @@
+/* Where feedback and the coffee link are offered. “Report a problem” stands in cards and on pages
+   with looks of their own, so its rules name .report as well and win over theirs. */
+.report {
+  color: var(--muted);
+  font-size: var(--text-small);
+  overflow-wrap: anywhere;
+}
+
+/* Its own kind of box, for the arrow that says it opens; other folded things draw theirs. */
+.report .ask {
+  display: list-item;
+  list-style: revert;
+  width: fit-content;
+  min-height: var(--touch);
+  padding: 12px 0;
+  color: var(--muted);
+  cursor: pointer;
+}
+
+.report .ask:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* The note or page it stands in has its margins already. */
+details.report[open] > .inside {
+  margin: 0;
+}
+
+.report .inside:focus {
+  outline: none;
+}
+
+.coffee {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  border-radius: var(--radius-card);
+  background: var(--highlight);
+  padding: 1.25rem;
+  color: var(--highlight-text);
+}
+
+.coffee > div {
+  flex: 1 1 10rem;
+  min-width: 0;
+}
+
+.coffee h2,
+.coffee p {
+  margin: 0;
+}
+
+.coffee h2 {
+  margin-bottom: var(--space-1);
+  font-size: var(--text-part);
+}
+
+.coffee .button {
+  flex: 1 0 100%;
+  border-color: transparent;
+  background: var(--highlight-text);
+  color: var(--highlight);
+}
+
+.coffee .button:focus-visible {
+  outline-color: var(--highlight-text);
+}

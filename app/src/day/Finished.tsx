@@ -3,6 +3,7 @@ import type { Session } from '@tradeoff/content/schema';
 import type { ComponentChildren } from 'preact';
 import { useMemo } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
+import { CoffeeLine } from '../feedback/Coffee.tsx';
 import { daysLearned } from '../growth/days.ts';
 import { Hero } from '../look/Hero.tsx';
 import { counted } from '../progress/words.ts';
@@ -63,6 +64,7 @@ export function Finished({ content, history, sessionsLeft, ahead, over }: Finish
         {sessionsLeft.length > 0 ? left : 'What'} stays is small: reviews on the days they are due,{' '}
         {aboutMinutes(AFTER_COURSE_SECONDS)} at most, and once a month an AI session, if you like.
       </p>
+      <CoffeeLine />
     </div>
   );
 }

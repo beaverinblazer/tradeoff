@@ -6,11 +6,13 @@ import { DayRun } from './day/DayRun';
 import { SessionOfDay } from './day/SessionOfDay';
 import { Today } from './day/Today';
 import { Decisions } from './decisions/Decisions';
+import { GiveFeedback } from './feedback/Feedback';
 import { Growth } from './growth/Growth';
 import { Help } from './help/Help';
 import { How } from './help/How';
 import { Icon } from './look/Icon';
 import { TestScreen } from './measuring/TestScreen';
+import { Nowhere } from './Nowhere';
 import { Backup } from './progress/Backup';
 import { CopyReminder, Notices } from './progress/Notices';
 import { Privacy } from './progress/Privacy';
@@ -85,18 +87,9 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
     </CourseGate>
   ),
   backup: Backup,
+  feedback: GiveFeedback,
   privacy: Privacy,
-  unknown: () => (
-    <>
-      <h1>No such page</h1>
-      <p>There is nothing at this address.</p>
-      <p>
-        <a class="button main" href="#/today">
-          Go to Today
-        </a>
-      </p>
-    </>
-  ),
+  unknown: Nowhere,
 };
 
 /** The four tabs: at the bottom of a phone, a menu at the side of a laptop. */
@@ -167,8 +160,8 @@ export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
         <Missing.Provider value={setMissing}>
           <Screen store={store} content={content} detail={detailFromHash(hash)} />
         </Missing.Provider>
-        {/* Not in the middle of a lesson or a test. */}
-        {!isRunning && route !== 'backup' && <CopyReminder store={store} />}
+        {/* Not in the middle of a lesson, a test or a message, which it would lead away from. */}
+        {!isRunning && route !== 'backup' && route !== 'feedback' && <CopyReminder store={store} />}
       </main>
     </div>
   );

@@ -6,7 +6,7 @@ import { decisionOf, optionOf } from '../cards/library.ts';
 import { RunBar } from '../look/Head.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
-import { ReportProblem } from '../report/ReportProblem.tsx';
+import { ReportProblem } from '../feedback/Feedback.tsx';
 import { localDay } from '../schedule/days.ts';
 import { type ChatApp, believable, emptyHistory, recordAnswer } from '../schedule/history.ts';
 import type { CodeResult } from './code.ts';

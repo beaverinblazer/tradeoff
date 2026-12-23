@@ -2,8 +2,8 @@
 import type { Source } from '@tradeoff/content/schema';
 import type { ComponentChildren, RefObject } from 'preact';
 import { WhenOffline } from '../offline/WhenOffline.tsx';
-import { ReportProblem } from '../report/ReportProblem.tsx';
-import type { Reported } from '../report/report.ts';
+import { ReportProblem } from '../feedback/Feedback.tsx';
+import type { About } from '../feedback/message.ts';
 import { type Feedback, type Group, RESULT_WORDS, type Row } from './feedback.ts';
 import { Sign } from './Sign.tsx';
 
@@ -108,7 +108,7 @@ interface EndProps {
   headingRef: RefObject<HTMLHeadingElement | null>;
   onNext: () => void;
   /** What the learner can report here. */
-  reported: Reported;
+  reported: About;
 }
 
 /** What every answered card has: a heading that takes the focus, the way on, and a way to report it. */

@@ -3,7 +3,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 const keepUpToDate = vi.fn<(options: { loaded: unknown; hasUnsaved: () => boolean }) => void>();
 const content = Promise.resolve(undefined);
 let isUnsaved = false;
-vi.mock('./offline/updates', () => ({ keepUpToDate }));
+let isSending = false;
+vi.mock('./feedback/send', () => ({ isSending: () => isSending, sendTo: () => undefined }));
+vi.mock('./offline/updates', () => ({ keepUpToDate, appVersion: () => 'dev' }));
 vi.mock('./content/load', () => ({ loadContent: () => content }));
 vi.mock('./App', () => ({ App: () => 'the app' }));
 vi.mock('./progress/store', () => ({
@@ -33,6 +35,10 @@ it('the built app takes the place of the loading line, and keeps itself on the d
   expect(options?.loaded).toBe(content);
   expect(options?.hasUnsaved()).toBe(false);
   isUnsaved = true;
+  expect(options?.hasUnsaved()).toBe(true);
+  isUnsaved = false;
+  // A message on its way, which a new version's reload would cut off.
+  isSending = true;
   expect(options?.hasUnsaved()).toBe(true);
 });
 

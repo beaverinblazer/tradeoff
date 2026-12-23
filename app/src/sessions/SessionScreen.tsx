@@ -6,7 +6,7 @@ import { RunBar } from '../look/Head.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { dayInWords } from '../progress/words.ts';
-import { ReportProblem } from '../report/ReportProblem.tsx';
+import { ReportProblem } from '../feedback/Feedback.tsx';
 import { deckOf } from '../schedule/deck.ts';
 import { localDay } from '../schedule/days.ts';
 import { isFinalTestOver } from '../schedule/final-test.ts';

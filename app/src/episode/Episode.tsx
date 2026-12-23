@@ -8,7 +8,7 @@ import type { Given } from '../cards/grade.ts';
 import { sourcesOf } from '../cards/library.ts';
 import type { Content } from '../content/content.ts';
 import { Diagram } from '../diagram/Diagram.tsx';
-import { ReportProblem } from '../report/ReportProblem.tsx';
+import { ReportProblem } from '../feedback/Feedback.tsx';
 import {
   type Part,
   answersAt,

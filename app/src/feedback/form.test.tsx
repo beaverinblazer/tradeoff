@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/preact';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { FeedbackForm, FeedbackTo } from './FeedbackForm.tsx';
+import { FeedbackTo } from './Feedback.tsx';
+import { FeedbackForm } from './FeedbackForm.tsx';
 import type { About } from './message.ts';
 import { PDF, PHOTO, fileOf } from './samples.ts';
 import type { Send } from './send.ts';
@@ -69,7 +70,7 @@ describe('the form for feedback', () => {
   it('says before it is sent what is sent, by which services, and that nobody can write back', () => {
     show({ kind: 'note', id: 'x' });
     expect(page()).toContain(
-      'What is sent: your words, your files, which note it is about and the app’s version. Nothing about you, your answers or your progress.',
+      'What is sent: your choice above, your words, your files, which note it is about and the app’s version. Nothing about you, your answers or your progress.',
     );
     expect(page()).toContain('It goes through the BugDrop service to GitHub.');
     expect(page()).toContain('leave out names, addresses and other personal data');

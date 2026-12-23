@@ -9,7 +9,6 @@ import { contestedFork, fork, library, messy } from '../src/cards/fixture.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
 import { useProgress } from '../src/progress/useProgress.ts';
-import { ReportTo } from '../src/report/ReportProblem.tsx';
 import type { Confidence } from '../src/schedule/history.ts';
 import { addDays, localDay } from '../src/schedule/days.ts';
 import { deckOf } from '../src/schedule/deck.ts';
@@ -21,6 +20,7 @@ import { course } from '../src/sessions/fixture.ts';
 import { readMemo } from '../src/sessions/memo.ts';
 import { SessionScreen } from '../src/sessions/SessionScreen.tsx';
 import { Sessions } from '../src/sessions/Sessions.tsx';
+import { Offered } from './offered.tsx';
 
 const store = new ProgressStore();
 void store.load();
@@ -152,8 +152,8 @@ function Preview() {
 const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
 render(
-  <ReportTo.Provider value="reports@example.com">
+  <Offered>
     <Preview />
-  </ReportTo.Provider>,
+  </Offered>,
   root,
 );

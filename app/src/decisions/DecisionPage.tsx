@@ -6,7 +6,7 @@ import { Icon } from '../look/Icon.tsx';
 import { Row, Rows } from '../look/Rows.tsx';
 import { WhenOffline } from '../offline/WhenOffline.tsx';
 import { dayInWords } from '../progress/words.ts';
-import { ReportProblem } from '../report/ReportProblem.tsx';
+import { ReportProblem } from '../feedback/Feedback.tsx';
 import { type Listed, type Standing, whenItComes } from './standing.ts';
 
 interface PartProps {

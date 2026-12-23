@@ -10,7 +10,7 @@ import { reportedCard } from '../cards/reported.ts';
 import { Sign } from '../cards/Sign.tsx';
 import type { Content } from '../content/content.ts';
 import { counted } from '../progress/words.ts';
-import { ReportProblem } from '../report/ReportProblem.tsx';
+import { ReportProblem } from '../feedback/Feedback.tsx';
 import type { LocalDay } from '../schedule/days.ts';
 import { type Deck, topicOf } from '../schedule/deck.ts';
 import { answersIn } from '../schedule/figures.ts';

@@ -14,9 +14,9 @@ import {
   upToFinalTest,
 } from '../src/decisions/fixture.ts';
 import { ProgressStore } from '../src/progress/store.ts';
-import { ReportTo } from '../src/report/ReportProblem.tsx';
 import { type LocalDay, addDays, localDay } from '../src/schedule/days.ts';
 import { type History, emptyHistory } from '../src/schedule/history.ts';
+import { Offered } from './offered.tsx';
 
 const days = (from: LocalDay, to: LocalDay) =>
   Math.round((Date.parse(`${to}T00:00Z`) - Date.parse(`${from}T00:00Z`)) / 86_400_000);
@@ -84,8 +84,8 @@ function Preview() {
 const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');
 render(
-  <ReportTo.Provider value="reports@example.com">
+  <Offered>
     <Preview />
-  </ReportTo.Provider>,
+  </Offered>,
   root,
 );

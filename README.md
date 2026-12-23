@@ -161,27 +161,37 @@ version made from the contents of every file, and the list of the files with a h
 The dev server has no worker. To try one, run `./tradeoff build` and `./tradeoff preview`; the browser
 then keeps that build for `localhost:4173` until you clear its site data.
 
-## Reports from learners
+## Feedback from learners
 
-A learner can report a wrong or unclear item: a folded “Report a problem” stands under every answered card,
-at each part of an episode, on a decision's page, at each concept note and in an AI session, and on the
-back-up page there is one about the app. It opens an email in their own mail program, which they finish and
-send themselves; without one they copy the address and the text. The email names the item, the kind of screen
-and the app's version, and nothing about the learner. `app/src/report/` has all of it.
+“Give feedback” on Help takes a problem, an idea or a question, and a folded “Report a problem” stands under
+every answered card, at each part of an episode, on a decision's page, at each concept note, in an AI session
+and on the back-up page. Both are one form: a few words and up to 5 files. It goes to
+[BugDrop](https://github.com/bugdrophq/bugdrop), a free service that makes a GitHub issue of it in the private
+repository `beaverinblazer/app-feedback`, labelled `bug`, `enhancement` or `question` (and `bugdrop`, which the service
+adds). The title begins with the app's name, since other apps may use the same repository. `app/src/feedback/`
+has all of it, and `setting.ts` there everything to set.
 
-**Setting the address.** Reports are off until there is one: the app then says nothing about them, and the
-build says `reports: no address in app/src/report/address.ts`.
+**What is sent** is made in one place, `bodyOf` in `send.ts`: the kind, the words, the files, the item, the kind
+of screen and the app's version. A file goes out without the learner's name for it, and place, camera and
+comments are cut out of pictures (`pictures.ts`); a video or PDF goes as it is, and the form says so. The service
+makes no issue without a screen size and prints a page and a time, so it is told 0×0, the site's address and “not
+sent”. Whoever changes any of this changes the words of the form (`words.ts`) and the privacy page too.
 
-1. Make a new mail address for this alone, or a forwarding address that can be switched off. Never a personal
-   one: everybody can read it in the app and in this repository.
-2. Put it between the quotes in `app/src/report/address.ts`, commit it to `main` and deploy (below). The build
-   says where reports go, and stops at something that is not an address.
-3. On the live site, open Help, then Back up and move, then “Report a problem” at its end, and send yourself one.
+**Switching it on.** While `TAKES_FEEDBACK` is `false`, the app shows nothing about feedback, and the build says
+`feedback: switched off`.
 
-If you don't program, do step 1 and tell the coordinator the address: steps 2 and 3 are then done for you, up to
-the mail you send yourself.
+1. The owner installs the GitHub App [neonwatty-bugdrop](https://github.com/apps/neonwatty-bugdrop) for the
+   repository `beaverinblazer/app-feedback` alone.
+   <https://bugdrop.neonwatty.workers.dev/api/check/beaverinblazer/app-feedback> then says `"installed":true`.
+2. Set `TAKES_FEEDBACK` to `true`, commit it to `main` and deploy (below). The build says where feedback goes, and
+   stops at an address or a repository that is none.
+3. On the live site send one message with a picture, and look for the issue. If it does not arrive, switch it
+   off again.
 
-**Reading a report.** Its `About` line has the item:
+**The coffee link** is one line of its own: put the address of the page in `COFFEE_ADDRESS`. It then shows on
+Help and at the end of the course; while it is empty, nothing about it does.
+
+**Reading a message.** The issue has the learner's words, a line `About`, the files and, folded, the version. `About` has the item, or `the app`:
 
 | It says | It is |
 | --- | --- |
@@ -191,17 +201,25 @@ the mail you send yourself.
 | `decision <number>` | The file in `content/decisions/` whose name starts with the number |
 | `AI session <number>` | The file in `content/sessions/` with that `number` |
 
-The version is the one in the live page's `<meta name="version">`,
-unless the learner still had an older one. Whoever reads reports sees the sender's address: keep it out of
-issues and commits.
+The version is the one in the live page's `<meta name="version">`, unless the learner still had an older one.
+Files lie on the branch `bugdrop-screenshots` of the same repository: closing an issue does not delete them.
+Nobody can write back. If a message has personal data in it, delete the issue and its files.
 
-**When it gets spam.** First let the mail service filter it: every real report has `Tradeoff:` in its subject,
-though one copied by hand may have only the `About:` line. If that is not enough, make another address, set it
-and deploy, and switch the old one off some weeks later, since an app that was not opened meanwhile still shows
-it. To stop reports altogether, set the address to `''` and deploy.
+**When it gets spam.** The service lets 20 messages in 15 minutes through from one internet address and 50 an hour
+for the repository, and has no other filter. The repository's name can be read in the app, so anybody can send
+there without it. If it gets too much, suspend or remove the GitHub App in the repository's settings: that stops
+everything at once, and the form then says that messages are not taken. Then set `TAKES_FEEDBACK` to `false` and
+deploy. The code is not in that repository, so nothing else is touched.
 
-With `./tradeoff dev` running, the preview pages show it with a made-up address, for example
-<http://localhost:5173/preview/cards.html>.
+**Another service, or another app.** The form knows only the type `Send`. For another service, write its request
+and its answers into `send.ts` and its address into `setting.ts`; then change `stand-in.ts`, which plays the
+service in the tests, the words in `words.ts` and the privacy page. BugDrop can also run on an account of your own
+(`SELF_HOSTING.md` in its repository): then only the address changes. For another app, copy `app/src/feedback/`,
+change `setting.ts` and `words.ts`, and give `About` in `message.ts` that app's own kinds.
+
+With `./tradeoff dev` running, <http://localhost:5173/preview/feedback.html> has the form with each answer the
+service can give, and shows what was sent. The other preview pages have feedback and the coffee link switched on.
+All of them send to the stand-in, never to the real service.
 
 ## Undoing a bad release
 

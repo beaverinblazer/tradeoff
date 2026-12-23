@@ -7,9 +7,9 @@ import { App } from '../src/App.tsx';
 import { fixtureContent } from '../src/content/fixture.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
-import { ReportTo } from '../src/report/ReportProblem.tsx';
 import { emptyHistory, recordEpisode, recordSession } from '../src/schedule/history.ts';
 import { promptVersion } from '../src/sessions/prompt.ts';
+import { Offered } from './offered.tsx';
 
 /** How many days this page is ahead of the clock. */
 const KEY = 'preview-days-ahead';
@@ -76,9 +76,9 @@ const actions: Record<string, () => void> = {
 
 render(
   <>
-    <ReportTo.Provider value="reports@example.com">
+    <Offered>
       <App store={store} content={content} />
-    </ReportTo.Provider>
+    </Offered>
     <footer class="screen">
       {Object.entries(actions).map(([name, act]) => (
         <button key={name} type="button" onClick={act}>

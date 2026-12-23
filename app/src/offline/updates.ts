@@ -24,7 +24,7 @@ async function nextVersion(): Promise<string | undefined> {
   return versionIn(new DOMParser().parseFromString(await response.text(), 'text/html'));
 }
 
-/** Screens with something in the middle: a card, an episode, a test, a chat's result, a file. */
+/** Screens with something in the middle: a card, an episode, a test, a chat's result, a file, a message. */
 const IS_BUSY: Record<Route, boolean> = {
   today: false,
   day: true,
@@ -37,6 +37,7 @@ const IS_BUSY: Record<Route, boolean> = {
   help: false,
   how: false,
   backup: true,
+  feedback: true,
   privacy: false,
   unknown: false,
 };

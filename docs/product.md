@@ -359,9 +359,9 @@ Nothing checks system design content the way Vabamorf checked Redel's Estonian, 
 - **“It depends” is written as its conditions**, never as an absolute.
 - **Numbers are marked approximate**, with the year.
 - **No copied book text or figures:** DDIA is summarised in our own words.
-- **“Report a problem”** on every answered card, episode, decision page, concept note and AI session, and one about the app on the back-up page.
+- **“Report a problem”** on every answered card, episode, decision page, concept note and AI session, and one about the app on the back-up page. “Give feedback” on Help takes a problem, an idea or a question.
 
-**No human review before release.** The course ships, and learners' reports do the checking. With no server, a report cannot reach you by itself, so “Report a problem” opens an email in the learner's own mail program, with the item's id, the kind of screen and the app's version in it; a question of a test goes by its opening words, since its id could name the answer. The learner writes what is wrong and sends it, or copies the address and the text; nothing about their answers or progress is in it, and they are told that their mail address is seen. The address is made for this alone and stands in one setting; until it is there, the app offers no reports. Fixes go out as a new version of the site, which the app picks up on its next opening.
+**No human review before release.** The course ships, and learners' reports do the checking. With no server, a report cannot reach you by itself, so a form in the app sends it through a free service, [BugDrop](https://github.com/bugdrophq/bugdrop), which makes a GitHub issue of it in a private repository of its own, never the one with the code. It takes a few words and up to 5 files, with no account, name or mail address, so nobody can write back. With them go only the kind, the item's id, the kind of screen and the app's version; a question of a test goes by its opening words, since its id could name the answer. Nothing about the learner's answers or progress is in it, and place and camera data are taken out of pictures. The form says all this before anything is sent. The service and the repository stand in one setting, with a switch; while it is off, the app says nothing about feedback. Fixes go out as a new version of the site, which the app picks up on its next opening.
 
 ## How AI works without a server
 
@@ -404,9 +404,11 @@ A clickable link back was considered and rejected:
 - **A Claude page:** lives on claude.ai, not your domain.
 - **Custom GPTs, Projects:** retired, changing, or not shareable publicly.
 
-**Privacy.** Nothing is collected and there are no cookies, so the privacy note is short. It is on Help (`app/src/progress/Privacy.tsx`) and says what is saved and where, that nothing of it is sent, that Cloudflare sees ordinary web requests, and that sessions happen in your own chat app under its own terms. While reports have an address, it also says what whoever reads one sees. A change to what the app saves or sends changes the note in the same commit.
+**Privacy.** Nothing is collected and there are no cookies, so the privacy note is short. It is on Help (`app/src/progress/Privacy.tsx`) and says what is saved and where, that nothing of it is sent, that Cloudflare sees ordinary web requests, and that sessions happen in your own chat app under its own terms. While feedback is switched on, it also says what a message holds, which services it goes through and what they see. A change to what the app saves or sends changes the note in the same commit.
 
-**Around the screens.** Four tabs lead to them: Today, Decisions, Progress and Help, at the bottom of a phone and at the side of a laptop. Help has how Tradeoff works, the back-up and privacy. The look is the one agreed in [`docs/look/`](look/README.md): one main thing per screen, line icons beside words, the device's own font, light and dark. Each screen has a title of its own in the tab and the history. An address that nothing is at says so and leads to Today. Without JavaScript, or when the app's script doesn't come within 8 seconds, the page says so and offers to load again. A shared link shows a title and a description, and no picture.
+**The coffee link.** The course is free. One plain link on Help and one at the end of the course lead to a page where somebody can pay for a coffee; never in a lesson, and nothing of that page is loaded in the app. While its address is empty, nothing about it shows.
+
+**Around the screens.** Four tabs lead to them: Today, Decisions, Progress and Help, at the bottom of a phone and at the side of a laptop. Help has how Tradeoff works, the back-up, privacy, feedback and the coffee link. The look is the one agreed in [`docs/look/`](look/README.md): one main thing per screen, line icons beside words, the device's own font, light and dark. Each screen has a title of its own in the tab and the history. An address that nothing is at says so and leads to Today. Without JavaScript, or when the app's script doesn't come within 8 seconds, the page says so and offers to load again. A shared link shows a title and a description, and no picture.
 
 **How it is built:**
 
@@ -439,7 +441,7 @@ One caution on the two tests that ran: the same model family wrote the material,
 4. **Week-0 mock review** during the sample week, to set your baseline.
 5. **All the content,** in batches, each checked against its sources, with answer keys from three independent runs, the give-away check, and a reader who looks for answers told in other words.
 6. **Public release** on Cloudflare, on one domain.
-7. **Feedback:** learners' reports arrive as emails, and fixes ship as new versions.
+7. **Feedback:** learners' reports arrive as GitHub issues, and fixes ship as new versions.
 
 ## Risks and open questions
 
@@ -448,7 +450,7 @@ The biggest risk is an app that makes you good at cards but not at design review
 | Risk | What limits it |
 | --- | --- |
 | Memorising card answers instead of reasoning | The decision is scheduled, never the card; fresh scenarios; the weekly memorisation check |
-| Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check, and a reader who knows the answer; sources opened and checked; learners' reports by email, and quick fixes |
+| Dogmatic or wrong answers taught as fact, with no human review | Keys from three independent runs; contested items taught as contested; the give-away check, and a reader who knows the answer; sources opened and checked; learners' reports from the app, and quick fixes |
 | Teaching AI advice that is out of date | The lasting choice is taught, not the product; the date of the last check is shown; checked again after six months |
 | A course so long that people stop | The basics come first and are useful on their own; the day stays at 15–20 minutes |
 | Strong card scores, weak judgment | Ask cards, messy cases, AI sessions; held-out mocks and untrained decisions |
@@ -462,4 +464,4 @@ The biggest risk is an app that makes you good at cards but not at design review
 **Open questions**
 
 - [ ] Which domain name will it use?
-- [ ] Which email address do reports go to? By email is decided; the address is still to be made (README, "Reports from learners").
+- [ ] When is feedback switched on? The form is built; the service still has to be connected to its repository, and one real message has to arrive (README, "Feedback from learners").

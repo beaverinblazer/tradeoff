@@ -20,7 +20,7 @@ export const SERVICE: Service = {
 };
 
 /** While it is false, the app offers no feedback and says nothing about it. */
-export const TAKES_FEEDBACK = false;
+export const TAKES_FEEDBACK = false as boolean;
 
 /** The page where someone can pay for a coffee. While it is empty, nothing about it shows. */
 export const COFFEE_ADDRESS = '';

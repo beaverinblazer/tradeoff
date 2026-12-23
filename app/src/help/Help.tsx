@@ -1,6 +1,9 @@
-// Help: how the app works, the back-up and privacy, each a page of its own.
+// Help: how the app works, the back-up, privacy and feedback, each a page of its own, and the coffee link.
+import { Coffee } from '../feedback/Coffee.tsx';
+import { TellUs } from '../feedback/Feedback.tsx';
 import { PageHead } from '../look/Head.tsx';
 import { Row, Rows } from '../look/Rows.tsx';
+import './help.css';
 
 export const Help = () => (
   <div class="help">
@@ -20,6 +23,7 @@ export const Help = () => (
       />
       <Row icon="lock" title="Privacy" about="What is saved, and where" href="#/privacy" />
     </Rows>
-    {/* The place for feedback and the coffee link: each a section of its own, under this. */}
+    <TellUs />
+    <Coffee />
   </div>
 );

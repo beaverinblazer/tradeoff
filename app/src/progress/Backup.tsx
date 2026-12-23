@@ -2,7 +2,7 @@ import type { TargetedEvent } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { PageHead } from '../look/Head.tsx';
 import { fetchNewest } from '../offline/updates.ts';
-import { ReportProblem } from '../report/ReportProblem.tsx';
+import { ReportProblem } from '../feedback/Feedback.tsx';
 import type { History } from '../schedule/history.ts';
 import { problemOf } from './database.ts';
 import { readFile } from './file.ts';

@@ -13,6 +13,7 @@ const Route = z.enum([
   'help',
   'how',
   'backup',
+  'feedback',
   'privacy',
   'unknown',
 ]);
@@ -41,6 +42,7 @@ const NAMES: Record<Route, string> = {
   help: 'Help',
   how: 'How Tradeoff works',
   backup: 'Back up and move',
+  feedback: 'Give feedback',
   privacy: 'Privacy',
   unknown: 'No such page',
 };
@@ -88,6 +90,7 @@ const TAB_OF: Record<Route, Tab | 'none' | undefined> = {
   help: 'help',
   how: 'help',
   backup: 'help',
+  feedback: 'help',
   privacy: 'help',
   unknown: undefined,
 };
