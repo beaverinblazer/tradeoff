@@ -1,4 +1,4 @@
-import { cleanup, render, screen, waitFor } from '@testing-library/preact';
+import { cleanup, render, screen, waitFor, within } from '@testing-library/preact';
 import { render as draw } from 'preact';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
@@ -18,7 +18,7 @@ afterEach(() => {
 describe('app shell', () => {
   it('shows the name and a Today screen with its heading', () => {
     render(<App store={store} content={none} />);
-    expect(screen.getByRole('link', { name: 'Tradeoff' })).toBeTruthy();
+    expect(screen.getAllByText('Tradeoff').length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Today');
   });
 
@@ -38,11 +38,87 @@ describe('app shell', () => {
     render(<App store={store} content={none} />);
     location.hash = '#/backup';
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Back up');
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Back up and move');
     });
     expect(document.activeElement).toBe(screen.getByRole('main'));
     expect(scroll).toHaveBeenCalledWith(0, 0);
-    expect(screen.getByRole('link', { current: 'page' }).textContent).toBe('Back up');
+  });
+});
+
+describe('the tabs', () => {
+  const tabs = () => within(screen.getByRole('navigation', { name: 'Main' })).getAllByRole('link');
+  const current = () => tabs().filter((one) => one.hasAttribute('aria-current'));
+
+  it('are four, each an icon and a word', () => {
+    render(<App store={store} content={none} />);
+    expect(tabs().map((one) => one.textContent)).toEqual([
+      'Today',
+      'Decisions',
+      'Progress',
+      'Help',
+    ]);
+    for (const one of tabs()) expect(one.querySelector('svg[aria-hidden]')).toBeTruthy();
+  });
+
+  it.each([
+    ['#/today', 'Today', 'page'],
+    ['#/sessions', 'Today', 'true'],
+    ['#/decisions', 'Decisions', 'page'],
+    ['#/decisions/13', 'Decisions', 'true'],
+    ['#/progress', 'Progress', 'page'],
+    ['#/help', 'Help', 'page'],
+    ['#/how', 'Help', 'true'],
+    ['#/backup', 'Help', 'true'],
+    ['#/privacy', 'Help', 'true'],
+  ])('say where the learner is: %s', (hash, name, how) => {
+    location.hash = hash;
+    render(<App store={store} content={none} />);
+    expect(current().map((one) => [one.textContent, one.getAttribute('aria-current')])).toEqual([
+      [name, how],
+    ]);
+  });
+
+  it('at an address that nothing is at name none', () => {
+    location.hash = '#/foo';
+    render(<App store={store} content={none} />);
+    expect(current()).toEqual([]);
+  });
+});
+
+describe('Help', () => {
+  it('leads to how it works, the back-up and privacy, and each leads back', async () => {
+    vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
+    for (const [name, title] of [
+      ['How Tradeoff works', 'How Tradeoff works'],
+      ['Back up and move', 'Back up and move'],
+      ['Privacy', 'Privacy'],
+    ] as const) {
+      location.hash = '#/help';
+      render(<App store={store} content={Promise.resolve(course)} />);
+      location.hash =
+        within(screen.getByRole('main')).getByRole('link', { name }).getAttribute('href') ?? '';
+      await waitFor(() => {
+        expect(screen.getByRole('heading', { level: 1 }).textContent).toBe(title);
+      });
+      const back = await screen.findByRole('link', { name: 'Back to Help' });
+      expect(back.getAttribute('href')).toBe('#/help');
+      cleanup();
+    }
+  });
+
+  it('says how long the course takes, where it is saved and that a break is fine', async () => {
+    location.hash = '#/how';
+    render(<App store={store} content={Promise.resolve(course)} />);
+    await waitFor(() => {
+      expect(screen.getByRole('main').textContent).toContain(
+        `in ${course.episodes.length} short episodes`,
+      );
+    });
+    const text = screen.getByRole('main').textContent;
+    expect(text).toContain('A day takes 15 to 20 minutes, and the first ones are shorter');
+    expect(text).toContain('about eight to ten months, or a year if many answers go wrong');
+    expect(text).toContain('saved on this device only');
+    expect(text).toContain('A break is fine');
   });
 });
 
@@ -56,7 +132,17 @@ describe('the title', () => {
       expect(document.title).toBe('Decision 13 · Tradeoff');
     });
     const hashes = [
-      ...['today', 'day', 'session/7', 'session/8', 'sessions', 'defend', 'test/first'],
+      ...[
+        'today',
+        'day',
+        'help',
+        'how',
+        'session/7',
+        'session/8',
+        'sessions',
+        'defend',
+        'test/first',
+      ],
       ...['test/final', 'decisions', 'decisions/1', 'progress', 'backup', 'privacy', 'nowhere'],
     ].map((one) => `#/${one}`);
     expect(new Set(hashes.map(titleFromHash)).size).toBe(hashes.length);
@@ -83,7 +169,7 @@ describe('the title of what isn’t there', () => {
     await goes('#/decisions/1', 'Decision 1');
     await goes('#/decisions/998', 'No such decision');
     await goes('#/session/999', 'No such AI session');
-    await goes('#/backup', 'Back up');
+    await goes('#/backup', 'Back up and move');
     ready.close();
   });
 
@@ -111,12 +197,10 @@ describe('an address that nothing is at', () => {
 });
 
 describe('the privacy note', () => {
-  it('is linked from every screen, and says what is saved, where, and what others see', async () => {
+  it('is on Help, and says what is saved, where, and what others see', async () => {
     vi.spyOn(globalThis, 'scrollTo').mockImplementation(() => undefined);
-    location.hash = '#/backup';
+    location.hash = '#/privacy';
     render(<App store={store} content={none} />);
-    const link = screen.getByRole('link', { name: 'Privacy' });
-    location.hash = link.getAttribute('href') ?? '';
     await waitFor(() => {
       expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Privacy');
     });

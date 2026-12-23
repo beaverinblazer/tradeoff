@@ -215,8 +215,8 @@ describe('a day', () => {
     expect(page()).toContain('Today takes about 3 minutes.');
     const parts = [...document.querySelectorAll('.parts li')].map((one) => one.textContent);
     expect(parts).toHaveLength(2);
-    expect(parts[0]).toContain('twelve o’clock');
-    expect(parts[1]).toContain('2 cards');
+    expect(parts[0]).toMatch(/twelve o’clock.*2 min$/);
+    expect(parts[1]).toMatch(/2 cards.*1 min$/);
   });
 
   it('is done from start to finish by keys, and again on the next days', async () => {
@@ -288,10 +288,11 @@ describe('a day', () => {
     cleanup();
     store.close();
     await open('#/day');
-    while (!document.querySelector('.bar')?.textContent.startsWith('Episode')) {
+    for (let i = 0; i < 30 && !title().startsWith('Episode'); i += 1) {
       answerIt();
       press('Enter');
     }
+    expect(title()).toMatch(/^Episode/);
     await store.record(recordEpisode(emptyHistory(), 'fixture-weak-point', new Date()));
     for (let i = 0; i < 3; i += 1) {
       answerIt();
@@ -355,9 +356,9 @@ describe('a day', () => {
     await open();
     await start();
     await doTheRest();
-    const did = document.querySelector('section ul')?.textContent;
-    expect(did).toContain('2 cards on new decisions');
-    expect(did).not.toMatch(/minute/);
+    const did = document.querySelector('.parts')?.textContent;
+    expect(did).toContain('New decisions2 cardsDone');
+    expect(did).not.toMatch(/min\b|minute/);
   });
 
   it('goes on after a reload where the learner was', async () => {
@@ -475,28 +476,123 @@ describe('a day', () => {
   });
 });
 
+describe('the blue card', () => {
+  const card = () => found(document.querySelector<HTMLElement>('.hero') ?? undefined, 'blue card');
+
+  it('comes first, with the unit, what is next, how far the day is and the one main button', async () => {
+    await seed('fixture-lunch');
+    await open();
+    expect(document.querySelector('.day')?.children[1]).toBe(card());
+    expect(card().querySelector('.over')?.textContent).toBe('Unit 1: FIXTURE: first');
+    expect(within(card()).getByRole('heading').textContent).toBe('New decisions');
+    expect(card().textContent).toMatch(/1 of 3 done, about \d+ minutes? left\./);
+    expect(card().querySelector('.track > span')?.getAttribute('style')).toMatch(/width: \d\d/);
+    expect(document.querySelectorAll('.button.main')).toHaveLength(1);
+    expect(within(card()).getByRole('button').textContent).toBe('Go on');
+  });
+
+  it('is followed by the parts of the day, then the days learned', async () => {
+    await seed('fixture-lunch');
+    await open();
+    const order = ['.hero', '.parts', '.week'].map((one) =>
+      found(document.querySelector(one) ?? undefined, one),
+    );
+    for (const [i, one] of order.slice(1).entries()) {
+      const before = found(order[i], 'the one before');
+      expect(before.compareDocumentPosition(one) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
+  });
+});
+
+describe('the days learned', () => {
+  it('are counted in a row through a short break, and a day without learning is never named', async () => {
+    const log = new ProgressStore();
+    await log.load();
+    const on = (day: number) => new Date(2026, 10, day, 9);
+    let history = emptyHistory();
+    for (const [i, day] of [26, 27, 30].entries()) {
+      history = recordEpisode(history, found(UNIT[i], 'episode'), on(day));
+    }
+    await log.record(history);
+    log.close();
+    await open();
+    expect(page()).toContain('3 days in a row');
+    expect(page()).toContain('A break is fine');
+    const said = [...document.querySelectorAll('.week li:not([aria-hidden])')];
+    expect(said.map((one) => one.textContent)).toEqual([
+      'Thu, learned',
+      'Fri, learned',
+      'Mon, learned',
+      'Today',
+    ]);
+  });
+
+  it('are not there before there are any', async () => {
+    await open();
+    expect(document.querySelector('.week')).toBeNull();
+  });
+});
+
+describe('a screen where something runs', () => {
+  const tabs = () => screen.queryByRole('navigation', { name: 'Main' });
+
+  it('has a cross, a bar and the time left in place of the tabs, and leaving loses nothing', async () => {
+    await open();
+    expect(tabs()).toBeTruthy();
+    await start();
+    expect(tabs()).toBeNull();
+    answerIt();
+    press('Enter');
+    const [at, left] = [heading(), document.querySelector('.bar p')?.textContent];
+    expect(left).toMatch(/^about \d+ minutes? left$/);
+    fireEvent.click(screen.getByRole('link', { name: 'Back to Today' }));
+    await waitFor(() => {
+      expect(title()).toBe('Today');
+    });
+    expect(tabs()).toBeTruthy();
+    await start();
+    expect([heading(), document.querySelector('.bar p')?.textContent]).toEqual([at, left]);
+  });
+
+  it.each(['#/day', '#/session/1', '#/defend', '#/test/first', '#/test/final'])(
+    'has no tabs, and always the way out: %s',
+    async (hash) => {
+      await open(hash);
+      expect(tabs()).toBeNull();
+      expect(screen.getByRole('link', { name: 'Back to Today' }).getAttribute('href')).toBe(
+        '#/today',
+      );
+    },
+  );
+});
+
 const UNIT = ['fixture-lunch', 'fixture-weak-point', 'fixture-busy-second', 'fixture-outage'];
 
 describe('the first day', () => {
   const WELCOME = 'Welcome to Tradeoff';
 
-  it('opens with what Tradeoff is, how long a day takes and where it is saved, in a few sentences', async () => {
+  it('opens with what Tradeoff is and what comes first, in the card that starts it', async () => {
     await open();
-    const welcome = screen.getByRole('heading', { name: WELCOME }).parentElement;
-    const text = welcome?.querySelector('p')?.textContent ?? '';
-    expect(text).toMatch(/judge system designs/);
-    expect(text).toMatch(/A day takes 15 to 20 minutes, and the first ones are shorter/);
-    expect(text).toMatch(/saved on this device only/);
-    expect(text).toContain(`in ${content.episodes.length} short episodes`);
-    expect(text).toMatch(
-      /the whole course takes about eight to ten months, or a year if many answers go wrong/,
-    );
-    expect(text.match(/\.( |$)/g)).toHaveLength(5);
-    expect(screen.getByRole('link', { name: 'Import your progress' }).getAttribute('href')).toBe(
-      '#/backup',
-    );
+    const card = document.querySelector<HTMLElement>('.hero');
+    const inside = within(found(card ?? undefined, 'card'));
+    expect(inside.getByRole('heading', { name: WELCOME })).toBeTruthy();
+    expect(inside.getByText(/^Learn to judge system designs/)).toBeTruthy();
+    expect(inside.getByText(/^First comes “.*twelve o’clock”\.$/)).toBeTruthy();
+    expect(inside.getByRole('button', { name: 'Start' })).toBeTruthy();
+    // Short: the button is on the first screen of a small phone.
+    expect((card?.textContent ?? '').length).toBeLessThan(260);
     // Before anything that is asked of the learner.
     expect(document.querySelector('.day h2')?.textContent).toBe(WELCOME);
+  });
+
+  it('leads to how Tradeoff works and to an import, which the days after it no longer do', async () => {
+    await open();
+    const to = (name: string) => screen.queryByRole('link', { name })?.getAttribute('href');
+    expect(to('How Tradeoff works')).toBe('#/how');
+    expect(to('Import your progress')).toBe('#/backup');
+    await act(() => store.record(recordEpisode(emptyHistory(), 'fixture-lunch', new Date())));
+    expect(to('How Tradeoff works')).toBeUndefined();
+    expect(to('Import your progress')).toBeUndefined();
   });
 
   it('keeps its welcome until the first episode is done, and not longer', async () => {
@@ -528,8 +624,9 @@ describe('the first day', () => {
       expect(page()).toContain('Nearly done, about 1 minute left.');
     });
     const part = document.querySelector('.parts li:last-child');
-    expect(part?.textContent).toContain('2 of 2 done, 1 once more, about 1 minute');
-    expect(part?.classList.contains('done')).toBe(false);
+    expect(part?.textContent).toContain('2 of 2 done, 1 once more');
+    expect(part?.textContent).toMatch(/1 min$/);
+    expect(part?.querySelector('.tile.done')).toBeNull();
   });
 
   it('says only what comes once more when nothing else of the reviews was due', async () => {
@@ -546,9 +643,7 @@ describe('the first day', () => {
     await open('#/today', only);
     await act(() => store.record(recordAnswer(log, messy, on(31))));
     await waitFor(() => {
-      expect(document.querySelector('.parts li')?.textContent).toBe(
-        'Reviews1 once more, about 1 minute',
-      );
+      expect(document.querySelector('.parts li')?.textContent).toBe('Reviews1 once more1 min');
     });
   });
 });
@@ -590,9 +685,12 @@ describe('a mock review', () => {
     cleanup();
     store.close();
     await open('#/today', withMocks);
-    const card = offer()?.parentElement?.textContent;
+    const card = offer()?.closest('.offer')?.textContent;
     expect(card).toContain('FIXTURE: mock 0, about 30 minutes in your own chat app');
     expect(card).toContain('you can see what has changed');
+    // After the day's parts and the days learned.
+    const [week, own] = [document.querySelector('.week'), found(offer() ?? undefined, 'offer')];
+    expect(week?.compareDocumentPosition(own)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     expect(document.querySelector('.parts')?.textContent).toBe(without);
     expect(page()).toContain(takes);
     expect([...document.querySelectorAll('.button.main')].map((one) => one.textContent)).toEqual([
@@ -647,7 +745,7 @@ describe('a mock review', () => {
     await doTheRest();
     expect(page()).toContain('That’s it for today');
     expect(screen.getByRole('button', { name: 'One more episode' })).toBeTruthy();
-    expect(offer()?.parentElement?.textContent).toContain('FIXTURE: mock 1, about 30 minutes');
+    expect(offer()?.closest('.offer')?.textContent).toContain('FIXTURE: mock 1, about 30 minutes');
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
     expect(document.activeElement?.textContent).toMatch(
       /^The mock review is put off.*Today offers it again in a week/,
@@ -739,7 +837,7 @@ describe('the session of the month', () => {
     expect(offer()).toBeNull();
     expect(page()).not.toContain('Once a month: ');
     await offeredOn(31);
-    const card = offer()?.parentElement?.textContent;
+    const card = offer()?.closest('.offer')?.textContent;
     expect(card).toContain('FIXTURE: a boss fight, about 15 minutes in your own chat app');
     expect(card).toContain('You did it on 1 December 2026.');
     expect(card).toContain('Your day counts as done without it.');
@@ -778,7 +876,7 @@ describe('the session of the month', () => {
       expect(offer()).toBeNull();
     });
     expect(document.querySelector('.parts')?.textContent).toContain(
-      'AI session: FIXTURE: a boss fightDone',
+      'FIXTURE: a boss fightAI sessionDone',
     );
   });
 });
@@ -814,7 +912,7 @@ describe('the end of the course', () => {
     await seed(...ALL);
     await open('#/day');
     await doTheRest();
-    const said = screen.getByRole('heading', { name: FINISHED }).parentElement?.textContent;
+    const said = document.querySelector('.finished')?.textContent;
     expect(said).toContain(
       `${ALL.length} episodes and ${content.decisions.length} decisions, on 2 days`,
     );
@@ -822,30 +920,29 @@ describe('the end of the course', () => {
     expect(button('See both tests')).toBe('#/test/final');
     expect(said).toContain(`${aboutMinutes(AFTER_COURSE_SECONDS)} at most`);
     expect(said).toContain('once a month an AI session');
-    expect(said).not.toContain('something for today');
     // Only once: the usual words on a course that is over stand for the days after it.
     expect(page()).toContain('That’s it for today');
     expect(page()).not.toContain('You have done every episode');
   });
 
-  it('is said while the day still has cards too, and that they are there', async () => {
+  it('is said while the day still has cards too, with the button that leads to them', async () => {
     await seenBoth();
     await seed(...ALL.slice(0, -1));
     await open();
     expect(page()).not.toContain(FINISHED);
     await act(() => store.record(recordEpisode(emptyHistory(), ALL.at(-1) ?? '', new Date())));
     expect(page()).toContain(FINISHED);
-    expect(page()).toContain('There is something for today, below.');
+    expect(page()).not.toContain('That’s it for today');
     expect(screen.getByRole('button', { name: /Start|Go on/ })).toBeTruthy();
   });
 
-  it('does not point to a day below that is done, when the last episode was asked for on top', async () => {
+  it('says that the day is done, when the last episode was asked for on top', async () => {
     await seed(...ALL);
     changeMemo({ asked: { day: '2026-12-01', episode: ALL.at(-1) ?? '' } });
     await open();
     expect(page()).toContain(FINISHED);
+    expect(page()).toContain('That’s it for today');
     expect(page()).toContain('You can go on where you left off');
-    expect(page()).not.toContain('something for today');
   });
 
   it('counts no day of learning that a clock far ahead had dated', async () => {
@@ -994,7 +1091,7 @@ describe('one more episode', () => {
     expect(page()).toContain('That’s it for today');
     expect(page()).toContain('You can go on with Episode 1.2');
     expect(screen.getByRole('button', { name: 'Go on' }).classList.contains('main')).toBe(false);
-    expect(document.querySelector('section ul')?.textContent).not.toContain('Episode 1.2');
+    expect(document.querySelector('.parts')?.textContent).not.toContain('Episode 1.2');
     await start('Go on');
     expect(title()).toBe('Episode 1.2');
   });
@@ -1071,7 +1168,7 @@ describe('the AI session that is due', () => {
     await seed(...UNIT, 'fixture-short');
     vi.setSystemTime(new Date(2026, 11, 2, 9));
     await open();
-    expect(page()).toContain('AI session: FIXTURE: a boss fight');
+    expect(page()).toContain('FIXTURE: a boss fightAI session');
     fireEvent.click(await screen.findByRole('button', { name: 'Start' }));
     await waitFor(() => {
       expect(location.hash).toBe('#/session/1');

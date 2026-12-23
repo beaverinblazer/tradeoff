@@ -1,3 +1,6 @@
+// First, so that a screen's own styles come after them.
+import './tokens.css';
+import './app.css';
 import { render } from 'preact';
 import { App } from './App';
 import { loadContent } from './content/load';
@@ -6,8 +9,6 @@ import { ProgressStore } from './progress/store';
 import { REPORT_ADDRESS } from './report/address';
 import { ReportTo } from './report/ReportProblem';
 import { isElsewhere } from './routes';
-import './tokens.css';
-import './app.css';
 
 const root = document.getElementById('app');
 if (!root) throw new Error('index.html has no #app');

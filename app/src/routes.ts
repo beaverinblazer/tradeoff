@@ -10,6 +10,8 @@ const Route = z.enum([
   'test',
   'decisions',
   'progress',
+  'help',
+  'how',
   'backup',
   'privacy',
   'unknown',
@@ -36,7 +38,9 @@ const NAMES: Record<Route, string> = {
   test: 'Test',
   decisions: 'Decisions',
   progress: 'Progress',
-  backup: 'Back up',
+  help: 'Help',
+  how: 'How Tradeoff works',
+  backup: 'Back up and move',
   privacy: 'Privacy',
   unknown: 'No such page',
 };
@@ -66,3 +70,26 @@ export function detailFromHash(hash: string): string | undefined {
   const detail = partsOf(hash)[1];
   return detail === '' ? undefined : detail;
 }
+
+/** The tabs, in their order, each with its icon of the same name. */
+export const TABS = ['today', 'decisions', 'progress', 'help'] as const;
+type Tab = (typeof TABS)[number];
+
+/** The tab a screen stands under; `none` runs from start to end and has a way out in their place. */
+const TAB_OF: Record<Route, Tab | 'none' | undefined> = {
+  today: 'today',
+  day: 'none',
+  session: 'none',
+  sessions: 'today',
+  defend: 'none',
+  test: 'none',
+  decisions: 'decisions',
+  progress: 'progress',
+  help: 'help',
+  how: 'help',
+  backup: 'help',
+  privacy: 'help',
+  unknown: undefined,
+};
+export const tabOf = (route: Route) => TAB_OF[route];
+export const nameOf = (route: Route) => NAMES[route];

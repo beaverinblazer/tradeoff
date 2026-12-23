@@ -3,18 +3,29 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { CourseGate } from './content/CourseGate';
 import type { Content } from './content/content';
 import { DayRun } from './day/DayRun';
+import { SessionOfDay } from './day/SessionOfDay';
 import { Today } from './day/Today';
 import { Decisions } from './decisions/Decisions';
 import { Growth } from './growth/Growth';
+import { Help } from './help/Help';
+import { How } from './help/How';
+import { Icon } from './look/Icon';
 import { TestScreen } from './measuring/TestScreen';
 import { Backup } from './progress/Backup';
-import { Notices } from './progress/Notices';
+import { CopyReminder, Notices } from './progress/Notices';
 import { Privacy } from './progress/Privacy';
 import { type ProgressStore, guardUnsaved } from './progress/store';
 import type { Route } from './routes';
-import { detailFromHash, routeFromHash, titleFromHash, titled } from './routes';
+import {
+  TABS,
+  detailFromHash,
+  nameOf,
+  routeFromHash,
+  tabOf,
+  titleFromHash,
+  titled,
+} from './routes';
 import { DefendScreen } from './sessions/DefendScreen';
-import { SessionScreen } from './sessions/SessionScreen';
 import { Sessions } from './sessions/Sessions';
 import { Missing } from './title';
 
@@ -33,13 +44,13 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
     </CourseGate>
   ),
   day: ({ store, content }) => (
-    <CourseGate content={content} title="Today">
+    <CourseGate content={content} title="Today" isRunning>
       {(course) => <DayRun content={course} store={store} />}
     </CourseGate>
   ),
   session: ({ store, content, detail }) => (
-    <CourseGate content={content} title="AI session">
-      {(course) => <SessionScreen number={Number(detail)} course={course} store={store} />}
+    <CourseGate content={content} title="AI session" isRunning>
+      {(course) => <SessionOfDay number={Number(detail)} course={course} store={store} />}
     </CourseGate>
   ),
   sessions: ({ store, content }) => (
@@ -48,12 +59,12 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
     </CourseGate>
   ),
   defend: ({ store, content }) => (
-    <CourseGate content={content} title="Defend your choice">
+    <CourseGate content={content} title="Defend your choice" isRunning>
       {(course) => <DefendScreen course={course} store={store} />}
     </CourseGate>
   ),
   test: ({ store, content, detail }) => (
-    <CourseGate content={content} title="Test">
+    <CourseGate content={content} title="Test" isRunning>
       {(course) => <TestScreen which={detail} content={course} store={store} />}
     </CourseGate>
   ),
@@ -65,6 +76,12 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   progress: ({ store, content }) => (
     <CourseGate content={content} title="Progress">
       {(course) => <Growth content={course} store={store} />}
+    </CourseGate>
+  ),
+  help: Help,
+  how: ({ content }) => (
+    <CourseGate content={content} title="How Tradeoff works">
+      {(course) => <How episodes={course.episodes.length} />}
     </CourseGate>
   ),
   backup: Backup,
@@ -82,12 +99,28 @@ const screens: Record<Route, (props: ScreenProps) => JSX.Element> = {
   ),
 };
 
-/** The links beside the name. */
-const LINKS: readonly { route: Route; text: string }[] = [
-  { route: 'decisions', text: 'Decisions' },
-  { route: 'progress', text: 'Progress' },
-  { route: 'backup', text: 'Back up' },
-];
+/** The four tabs: at the bottom of a phone, a menu at the side of a laptop. */
+function Tabs({ route, isInside }: { route: Route; isInside: boolean }) {
+  const own = tabOf(route);
+  return (
+    <nav class="tabs" aria-label="Main">
+      <strong>Tradeoff</strong>
+      {TABS.map((tab) => (
+        <a
+          key={tab}
+          href={`#/${tab}`}
+          // A screen under a tab is in it, but is not the tab's own.
+          {...(tab === own ? { 'aria-current': tab === route && !isInside ? 'page' : 'true' } : {})}
+        >
+          <span>
+            <Icon name={tab} />
+          </span>
+          <span>{nameOf(tab)}</span>
+        </a>
+      ))}
+    </nav>
+  );
+}
 
 /** The address's hash, followed as it changes. */
 function useHash(onChange: () => void): string {
@@ -107,7 +140,7 @@ function useHash(onChange: () => void): string {
   return hash;
 }
 
-/** The shell: the name, the messages about progress, and the screen the hash names. */
+/** The shell: the tabs, the messages about progress, and the screen the hash names. */
 export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
   useEffect(() => guardUnsaved(store), [store]);
   const main = useRef<HTMLElement>(null);
@@ -125,35 +158,18 @@ export function App({ store, content }: Omit<ScreenProps, 'detail'>) {
   }, [title]);
   const route = routeFromHash(hash);
   const Screen = screens[route];
+  const isRunning = tabOf(route) === 'none';
   return (
     <div class="shell">
-      <header class="masthead">
-        <nav>
-          <a class="name" href="#/today">
-            Tradeoff
-          </a>
-          {LINKS.map((link) => (
-            <a
-              key={link.route}
-              href={`#/${link.route}`}
-              {...(route === link.route ? { 'aria-current': 'page' } : {})}
-            >
-              {link.text}
-            </a>
-          ))}
-        </nav>
-      </header>
+      {!isRunning && <Tabs route={route} isInside={detailFromHash(hash) !== undefined} />}
       <main class="screen" ref={main} tabIndex={-1}>
         <Notices store={store} onBackup={route === 'backup'} />
         <Missing.Provider value={setMissing}>
           <Screen store={store} content={content} detail={detailFromHash(hash)} />
         </Missing.Provider>
+        {/* Not in the middle of a lesson or a test. */}
+        {!isRunning && route !== 'backup' && <CopyReminder store={store} />}
       </main>
-      <footer class="foot">
-        <a href="#/privacy" {...(route === 'privacy' ? { 'aria-current': 'page' } : {})}>
-          Privacy
-        </a>
-      </footer>
     </div>
   );
 }

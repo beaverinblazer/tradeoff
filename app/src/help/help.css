@@ -1,0 +1,28 @@
+/* How Tradeoff works. */
+.how {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.how .page-head,
+.how p {
+  margin: 0;
+}
+
+.how section {
+  display: flex;
+  gap: 0.875rem;
+  padding: 0.875rem;
+}
+
+.how h2 {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-base);
+}
+
+/* As high as a finger needs. */
+.how a:not(.way) {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+}

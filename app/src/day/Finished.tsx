@@ -1,8 +1,10 @@
 // The end of the course, on Today: what was done, how the tests went, and what stays.
 import type { Session } from '@tradeoff/content/schema';
+import type { ComponentChildren } from 'preact';
 import { useMemo } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
 import { daysLearned } from '../growth/days.ts';
+import { Hero } from '../look/Hero.tsx';
 import { counted } from '../progress/words.ts';
 import { deckOf } from '../schedule/deck.ts';
 import { testResults } from '../schedule/figures.ts';
@@ -15,11 +17,13 @@ interface FinishedProps {
   history: History;
   /** The AI sessions of the course that are still to come. */
   sessionsLeft: readonly Session[];
-  /** The day still has cards, or a session. */
-  hasMore: boolean;
+  /** What the day still has, with its button: it stands in the card, under what was done. */
+  ahead: ComponentChildren;
+  /** Or that it is over, and what may be gone on with. */
+  over: ComponentChildren;
 }
 
-export function Finished({ content, history, sessionsLeft, hasMore }: FinishedProps) {
+export function Finished({ content, history, sessionsLeft, ahead, over }: FinishedProps) {
   const { final, both } = useMemo(() => testResults(deckOf(content), history), [content, history]);
   const isTested = final.taught.answers + final.controls.answers > 0;
   const isCompared = both.first.taught.answers + both.first.controls.answers > 0;
@@ -29,16 +33,20 @@ export function Finished({ content, history, sessionsLeft, hasMore }: FinishedPr
       ? `One AI session of the course is left: ${titles}. After that, what`
       : `${sessionsLeft.length} AI sessions of the course are left: ${titles}. After that, what`;
   return (
-    <section class="finished">
-      <h2>You have finished the course</h2>
-      <p>
-        {counted(content.episodes.length, 'episode')} and{' '}
-        {counted(content.decisions.length, 'decision')}, on{' '}
-        {counted(daysLearned(history).length, 'day')} of learning. The next drawing on the table
-        comes from your own work.
-      </p>
+    <div class="finished">
+      <Hero title="You have finished the course">
+        <p>
+          {counted(content.episodes.length, 'episode')} and{' '}
+          {counted(content.decisions.length, 'decision')}, on{' '}
+          {counted(daysLearned(history).length, 'day')} of learning. The next drawing on the table
+          comes from your own work.
+        </p>
+        {over && <p>That’s it for today.</p>}
+        {ahead}
+        {over}
+      </Hero>
       {isTested && (
-        <>
+        <section class="panel offer">
           <p>
             {isCompared
               ? 'Your two tests stand side by side, and you can now read their questions with the answers.'
@@ -49,13 +57,12 @@ export function Finished({ content, history, sessionsLeft, hasMore }: FinishedPr
               {isCompared ? 'See both tests' : 'See the final test'}
             </a>
           </p>
-        </>
+        </section>
       )}
       <p>
         {sessionsLeft.length > 0 ? left : 'What'} stays is small: reviews on the days they are due,{' '}
         {aboutMinutes(AFTER_COURSE_SECONDS)} at most, and once a month an AI session, if you like.
       </p>
-      {hasMore && <p>There is something for today, below.</p>}
-    </section>
+    </div>
   );
 }

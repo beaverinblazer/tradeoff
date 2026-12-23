@@ -34,6 +34,8 @@ const IS_BUSY: Record<Route, boolean> = {
   test: true,
   decisions: false,
   progress: false,
+  help: false,
+  how: false,
   backup: true,
   privacy: false,
   unknown: false,

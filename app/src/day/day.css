@@ -1,43 +1,126 @@
-/* Today's list, and the bar over a running day. */
-.day > section h2 {
-  margin: 0 0 var(--space-2);
-  font-size: 1.25rem;
+/* Today. */
+.day {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.375rem;
 }
 
-.day > p {
-  margin: 0 0 var(--space-3);
+.day .page-head {
+  margin-bottom: -0.5rem;
 }
 
-.welcome p {
-  margin: 0 0 var(--space-4);
+.day p {
+  margin: 0;
 }
 
-.finished p {
-  margin: 0 0 var(--space-3);
+.day .under {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.375rem;
 }
 
-/* As high as a finger needs. */
-.welcome a {
-  display: inline-flex;
+.day .under h2 {
+  margin: 0;
+  font-size: var(--text-part);
+}
+
+.day .under > section:not(.offer),
+.day .side,
+.day .side > section:not(.offer),
+.finished {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
+.day .side {
+  gap: 1.375rem;
+}
+
+.day .side:empty {
+  display: none;
+}
+
+/* A heading, and a few words at the end of its line. */
+.day .line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0 var(--space-3);
+}
+
+.day .aside {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.week {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week li {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
   align-items: center;
-  min-height: var(--touch);
+  gap: 6px;
+  color: var(--muted);
+  font-size: var(--text-tiny);
+}
+
+/* A day without learning is a small dot. */
+.week li > span:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border: 0.75rem solid var(--bg);
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.week .ahead > span:first-child {
+  border: 2px dashed var(--line);
+  background: none;
+}
+
+.week .now {
+  color: var(--text);
+  font-weight: var(--strong);
+}
+
+.week .now > span:first-child {
+  border: 2px solid var(--accent);
+  background: none;
+}
+
+.week .learned > span:first-child {
+  border: 0;
+  background: var(--highlight);
+  color: var(--highlight-text);
+}
+
+.week .line-icon {
+  stroke-width: 2.4;
 }
 
 /* What Today offers beside the day: a test, an AI session. */
 .offer {
-  margin-bottom: var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
   padding: var(--space-3);
 }
 
-.offer p {
-  margin: 0 0 var(--space-3);
-}
-
-.offer p:last-child {
-  margin: 0;
+.offer header {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
 }
 
 /* It takes the focus in place of the button that was pressed. */
@@ -45,69 +128,31 @@
   outline: none;
 }
 
-.parts {
-  margin: 0 0 var(--space-4);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-  padding: 0 var(--space-3);
-  list-style: none;
+/* A phone has it on the progress screen. */
+.day .side > section.course-so-far {
+  display: none;
 }
 
-/* A long title and its time go under each other on a phone. */
-.parts li {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  padding: var(--space-2) 0;
-  overflow-wrap: anywhere;
-}
+@media (min-width: 64rem) {
+  .day,
+  .day .side {
+    gap: 1.75rem;
+  }
 
-.parts li + li {
-  border-top: 1px solid var(--line);
-}
+  .day .under {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-5);
+    grid-template-rows: auto 1fr;
+    align-items: start;
+  }
 
-.parts .much,
-.parts .done {
-  color: var(--muted);
-}
+  /* The column at the side is as long as it needs, without holes in the other. */
+  .day .side {
+    grid-row: 1 / span 2;
+    grid-column: 2;
+  }
 
-.day .button.main {
-  min-width: 10rem;
-}
-
-.day .button.main + p,
-.day > section + p,
-.day > section + section,
-.day > .button.main + section {
-  margin-top: var(--space-3);
-}
-
-.bar {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 0 var(--space-3);
-  margin-bottom: var(--space-3);
-  color: var(--muted);
-  font-size: var(--text-small);
-}
-
-.screen .bar h1 {
-  margin: 0;
-  color: var(--text);
-  font-size: var(--text-small);
-}
-
-.bar p {
-  margin: 0;
-}
-
-.bar progress {
-  flex: 1 0 100%;
-  height: 8px;
-  margin-top: var(--space-1);
-  accent-color: var(--accent);
+  .day .side > section.course-so-far {
+    display: grid;
+  }
 }

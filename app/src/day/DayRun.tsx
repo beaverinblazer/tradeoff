@@ -8,6 +8,7 @@ import { questionOf } from '../cards/question.ts';
 import type { Content } from '../content/content.ts';
 import { Episode } from '../episode/Episode.tsx';
 import { episodeName, stillFits } from '../episode/parts.ts';
+import { RunBar } from '../look/Head.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import {
@@ -20,14 +21,14 @@ import {
 import { AfterCard } from '../sessions/AfterCard.tsx';
 import { answered } from './answered.ts';
 import { type Day, type Step, aboutMinutes, totals } from './day.ts';
-import { type DayProps, NotReady } from './Today.tsx';
+import { NotReady } from './NotReady.tsx';
+import type { DayProps } from './Today.tsx';
 import { type DayNow, useDayNow } from './useDay.ts';
-import './day.css';
 
 /** Planned only once the log is here: before that, everything would look new. */
 export function DayRun(props: DayProps) {
   const { ready } = useProgress(props.store);
-  return ready ? <Run {...props} /> : <NotReady store={props.store} />;
+  return ready ? <Run {...props} /> : <NotReady store={props.store} isRunning />;
 }
 
 /** In place of this screen, so that Back does not lead into a day that is over. */
@@ -94,7 +95,7 @@ function Run({ content, store }: DayProps) {
 
   if (!next || next.part === 'session') return null;
   return (
-    <div class="day">
+    <>
       <Bar day={day} step={next} share={share} />
       <StepScreen
         key={count}
@@ -107,7 +108,7 @@ function Run({ content, store }: DayProps) {
         onNext={onNext}
         onShare={setShare}
       />
-    </div>
+    </>
   );
 }
 
@@ -125,19 +126,21 @@ function Bar({ day, step, share }: { day: Day; step: StepHere; share: number }) 
   // In time, as the text says it: an episode is one thing, and most of the day.
   const secondsShared = share * (part?.secondsLeft ?? 0);
   return (
-    <header class="bar">
-      <h1>
-        {title}
-        {part && count > 1 && !isAgain && ` ${part.done + 1} of ${count}`}
-        {isAgain && ', once more'}
-      </h1>
-      <p>{aboutMinutes(secondsLeft - secondsShared)} left</p>
-      <progress
-        aria-label="Today so far"
-        value={secondsDone + secondsShared}
-        max={secondsDone + secondsLeft}
-      />
-    </header>
+    <RunBar
+      so={{
+        label: 'Today so far',
+        done: secondsDone + secondsShared,
+        all: secondsDone + secondsLeft,
+        left: `${aboutMinutes(secondsLeft - secondsShared)} left`,
+      }}
+      title={
+        <>
+          {title}
+          {part && count > 1 && !isAgain && ` ${part.done + 1} of ${count}`}
+          {isAgain && ', once more'}
+        </>
+      }
+    />
   );
 }
 
