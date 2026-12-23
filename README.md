@@ -173,15 +173,16 @@ repository is public, so anybody can read the message and its files: the form sa
 privacy page too. `app/src/feedback/`
 has all of it, and `setting.ts` there everything to set.
 
-**What is sent** is made in one place, `bodyOf` in `send.ts`: the kind, the words, the files, the item, the kind
-of screen and the app's version. A file goes out without the learner's name for it, and place, camera and
-comments are cut out of pictures (`pictures.ts`); a video or PDF goes as it is, and the form says so. The service
-makes no issue without a screen size and prints a page and a time, so it is told 0×0, the site's address and “not
-sent”. A name after an `@` and a number after a `#` go out so that GitHub makes no link of them: a Java
-`@Transactional` would otherwise call the person of that name. Whoever changes any of this changes the words of the form (`words.ts`) and the privacy page too.
+**What is sent** is made in one place, `bodyOf` in `send.ts`: the kind, the words, the files, the item, the
+kind of screen and the app's version. A file goes out without the learner's name for it, and place, camera and
+comments are cut out of pictures (`pictures.ts`); a video or PDF goes as it is, and the form says so. The
+service makes no issue without a screen size and prints a page and a time, so it is told 0×0, the site's
+address and “not sent”. A name after an `@` and a number after a `#` go out so that GitHub makes no link of
+them: a Java `@Transactional` would otherwise call the person of that name. Whoever changes any of this
+changes the words of the form (`words.ts`) and the privacy page too.
 
-**Switching it on and off.** It is on. While `TAKES_FEEDBACK` is `false`, the app shows nothing about feedback, and the build says
-`feedback: switched off`.
+**Switching it on and off.** It is on. While `TAKES_FEEDBACK` is `false`, the app shows nothing about
+feedback, and the build says `feedback: switched off`.
 
 1. The owner installs the GitHub App [neonwatty-bugdrop](https://github.com/apps/neonwatty-bugdrop) for the
    repository `beaverinblazer/tradeoff` alone.
@@ -194,7 +195,8 @@ sent”. A name after an `@` and a number after a `#` go out so that GitHub make
 **The coffee link** is one line of its own: put the address of the page in `COFFEE_ADDRESS`. It then shows on
 Help and at the end of the course; while it is empty, nothing about it does.
 
-**Reading a message.** The issue has the learner's words, a line `About`, the files and, folded, the version. `About` has the item, or `the app`:
+**Reading a message.** The issue has the learner's words, a line `About`, the files and, folded, the version.
+`About` has the item, or `the app`:
 
 | It says | It is |
 | --- | --- |
@@ -234,13 +236,14 @@ the first one comes. The issue shows them from there, and closing or deleting it
    [Its support](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository)
    may help where the data can't be made harmless otherwise. A copy that somebody took is out of reach.
 
-**When it gets spam.** The service lets 20 messages in 15 minutes through from one internet address and 50 an hour
-for the repository, and has no other filter. The repository's name can be read in the app, so anybody can send
-there without it. Spam stands in public under our name, so delete it, and the branch if it came with files, as
-above. If it gets too much, suspend or uninstall the GitHub App in the owner's account (Settings, Applications,
-Installed GitHub Apps, Configure): that stops everything at once, and the form then says that messages are not taken. Then set `TAKES_FEEDBACK` to `false` and
-deploy. The App may write to this repository, `main` included, so remove it too if the service is ever broken
-into or given up; then look at what it wrote (`git log origin/main`).
+**When it gets spam.** The service lets 20 messages in 15 minutes through from one internet address and 50 an
+hour for the repository, and has no other filter. The repository's name can be read in the app, so anybody can
+send there without it. Spam stands in public under our name, so delete it, and the branch if it came with
+files, as above. If it gets too much, suspend or uninstall the GitHub App in the owner's account (Settings,
+Applications, Installed GitHub Apps, Configure): that stops everything at once, and the form then says that
+messages are not taken. Then set `TAKES_FEEDBACK` to `false` and deploy. The App may write to this repository,
+`main` included, so remove it too if the service is ever broken into or given up; then look at what it wrote
+(`git log origin/main`).
 
 **Another service, or another app.** The form knows only the type `Send`. For another service, write its request
 and its answers into `send.ts` and its address into `setting.ts`; then change `stand-in.ts`, which plays the

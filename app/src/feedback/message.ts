@@ -57,12 +57,12 @@ export const headlineOf = (words: string) =>
 /**
  * Words as Markdown that shows them as they were typed: a "List<Order>" would lose its end, and a
  * "# 3" would become a heading. Web addresses stay whole, so they can be followed. An
- * "@Transactional" would call the person of that name at GitHub, and "#3" lead to issue 3, even
- * after a backslash: an empty comment in them, which nobody sees, keeps them words.
+ * "@Transactional" would call the person of that name at GitHub, and "#3" or "GH-3" lead to issue
+ * 3, even after a backslash: an empty comment in them, which nobody sees, keeps them words.
  */
 export const asTyped = (words: string) =>
   words.replaceAll(
-    /(https?:\/\/[^\s<>]+)|([@#](?=\w))|[\\`*_[\]<>#|~&$]/g,
+    /(https?:\/\/[^\s<>]+)|([@#](?=\w)|\bGH-(?=\d))|[\\`*_[\]<>#|~&$]/gi,
     (sign: string, address?: string, calls?: string) =>
       address ?? (calls === undefined ? `\\${sign}` : `${calls}<!-- -->`),
   );

@@ -33,8 +33,8 @@ describe('the words as Markdown', () => {
   });
 
   it('call nobody at GitHub and lead to no issue, which a backslash alone does not stop', () => {
-    expect(asTyped('@Transactional on #3, me@example.com, a @ b, C# or @_x')).toBe(
-      '@<!-- -->Transactional on #<!-- -->3, me@<!-- -->example.com, a @ b, C\\# or @<!-- -->\\_x',
+    expect(asTyped('@Transactional on #3 or gh-3, me@example.com, a @ b, C# or @_x')).toBe(
+      '@<!-- -->Transactional on #<!-- -->3 or gh-<!-- -->3, me@<!-- -->example.com, a @ b, C\\# or @<!-- -->\\_x',
     );
   });
 

@@ -73,7 +73,9 @@ describe('the form for feedback', () => {
       'What is sent: your choice above, your words, your files, which note it is about and the app’s version. Nothing about you, your answers or your progress.',
     );
     expect(page()).toContain('It goes through the BugDrop service to GitHub.');
-    expect(page()).toContain('leave out names, addresses and other personal data');
+    expect(page()).toContain(
+      'leave out names, addresses and other personal data, in your files too',
+    );
     expect(page()).toContain('we can’t write back');
   });
 
