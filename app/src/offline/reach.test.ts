@@ -9,7 +9,7 @@ function withImports(file: URL, seen = new Map<string, string>()): Map<string, s
   if (seen.has(file.href)) return seen;
   const code = readFileSync(file, 'utf8');
   seen.set(file.href, code);
-  for (const [, path = ''] of code.matchAll(/(?:from|import) '(\.[^']+\.tsx?)'/g)) {
+  for (const [, path = ''] of code.matchAll(/(?:from\s*|import[\s(]*)['"`](\.[^'"`]+\.tsx?)/g)) {
     withImports(new URL(path, file), seen);
   }
   return seen;

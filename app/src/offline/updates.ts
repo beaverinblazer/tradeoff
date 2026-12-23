@@ -12,7 +12,7 @@ const HOUR = 60 * MINUTE;
 export const WAITS = 10_000;
 /** How long the updating screen stays at least, so that it can be read. */
 export const SEEN = 1_200;
-const TRIED = 'tradeoff-tried-version';
+const TRIED = 'tradeoff-tried-versions';
 
 /** Undefined in an older browser, and on a page that is not on https. */
 const workers = () => (navigator as { serviceWorker?: ServiceWorkerContainer }).serviceWorker;
@@ -64,19 +64,19 @@ export function isBetween(from: Route, to: Route): boolean {
   return from !== 'backup' && !(IS_BUSY[from] && IS_BUSY[to]);
 }
 
-/** Once for each version: if the reload does not bring it, another would not either. */
-function isTried(version: string): boolean {
+/** The versions that have run in this tab, or should have; undefined where nothing is remembered. */
+function readTried(): string[] | undefined {
   try {
-    return sessionStorage.getItem(TRIED) === version;
+    return sessionStorage.getItem(TRIED)?.split(' ') ?? [];
   } catch {
-    return true;
+    return undefined;
   }
 }
 
-/** Whether it is remembered; without that a version could be tried for ever. */
-function setTried(version: string): boolean {
+/** Whether they are remembered; without that a version could be tried for ever. */
+function setTried(versions: Iterable<string>): boolean {
   try {
-    sessionStorage.setItem(TRIED, version);
+    sessionStorage.setItem(TRIED, [...versions].join(' '));
     return true;
   } catch {
     return false;
@@ -149,13 +149,21 @@ export function keepUpToDate({
   const look = async () => {
     if (container.controller) next = await nextVersion().catch(() => undefined);
   };
-  /** The version to go over to, if there is one that has not been tried. */
-  const newer = () =>
-    next?.id !== undefined && next.id !== mine && !isTried(next.id) ? next.id : undefined;
+  /**
+   * The version to go over to, if there is one. Each is tried once: where the reload does not bring
+   * it, another would not either, and while a deploy spreads the old and the new may come in turn.
+   */
+  const newer = () => {
+    const tried = readTried();
+    const id = next?.id;
+    return tried && id !== undefined && id !== mine && !tried.includes(id) ? id : undefined;
+  };
   /** Goes over to it, or says that it can't. */
   const goOver = () => {
     const version = newer();
-    if (version === undefined || hasUnsaved() || !setTried(version)) return false;
+    if (version === undefined || hasUnsaved()) return false;
+    const tried = new Set([...(readTried() ?? []), ...(mine === undefined ? [] : [mine]), version]);
+    if (!setTried(tried)) return false;
     reload();
     return true;
   };
@@ -178,7 +186,8 @@ export function keepUpToDate({
     else screen.name(next?.name);
     const arrival = coming && settled(coming).then(look);
     await Promise.race([Promise.all([arrival, pause(SEEN)]), pause(WAITS)]);
-    if (hasBegun || !goOver()) screen.end();
+    // A tap or a key on the screen began nothing: the app under it takes none.
+    if (!goOver()) screen.end();
   };
 
   // Registering again costs nothing, and starts over when the first download failed.

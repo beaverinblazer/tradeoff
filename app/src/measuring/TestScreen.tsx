@@ -17,6 +17,7 @@ import { testResults } from '../schedule/figures.ts';
 import { isFinalTestOver, mayReadAnswers } from '../schedule/final-test.ts';
 import { emptyHistory, recordAnswer } from '../schedule/history.ts';
 import { readMemo } from '../sessions/memo.ts';
+import { firstTestChoice } from './choice.ts';
 import { type Which, secondsFor, testNow } from './tests.ts';
 import './measuring.css';
 
@@ -119,6 +120,8 @@ function Test({ which, content, store }: TestProps) {
             (one) => one.part === part && one.scenario === next,
           );
           if (isKnown) return;
+          // Who goes on with it has not put it off any more: Today names it first again.
+          if (which === 'first' && firstTestChoice.read() === 'later') firstTestChoice.forget();
           const asked = { topic: topicOf(scenario), scenario: next, card: scenario.card, part };
           const chosen = { picks: [...picks], ...(reason === undefined ? {} : { reason }) };
           void store.record(

@@ -167,8 +167,9 @@ version made from the contents of every file, its name, and the list of the file
   when the learner moves to another screen: never on a card, in an episode or in a test, between the day and a
   session, or with something unsaved. A new screen has to be listed there as one that may be interrupted or not:
   without it the types don't pass.
-- **A version is tried once in a tab.** If the page that loads is still the old one, it is not loaded again for that
-  version, so nothing reloads for ever.
+- **A version is tried once in a tab.** The tab remembers every version that ran in it or was tried. If the page
+  that loads is still the old one, or the old and the new come in turn while a deploy spreads, it is not loaded
+  again for one of those, so nothing reloads for ever.
 - **The learner's log** is not the update's: the worker and the page's side touch only the caches named
   `tradeoff-app-…`, one for each version, and `tradeoff-used`, which says which of them was in use last (the last
   two are kept), and one line in the tab's session storage. Tests hold that none of that code can reach the

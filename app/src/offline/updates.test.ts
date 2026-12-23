@@ -381,6 +381,52 @@ describe('at the opening', () => {
     expect(reload).toHaveBeenCalledOnce();
   });
 
+  it('two versions that come in turn, as while a deploy spreads, do not reload for ever', async () => {
+    for (const [mine, other] of [
+      ['v1', 'v2'],
+      ['v2', 'v1'],
+      ['v1', 'v2'],
+    ] as const) {
+      document.head.innerHTML = tagsOf(mine);
+      served = other;
+      await start();
+      await vi.advanceTimersByTimeAsync(SEEN);
+      go('#/today', '#/day');
+      stop();
+    }
+    expect(reload).toHaveBeenCalledOnce();
+    // The next release is a new one again, and after it the old ones are still known.
+    served = 'v3';
+    await start();
+    await vi.advanceTimersByTimeAsync(SEEN);
+    expect(reload).toHaveBeenCalledTimes(2);
+    stop();
+    document.head.innerHTML = tagsOf('v3');
+    served = 'v2';
+    await start();
+    await vi.advanceTimersByTimeAsync(SEEN);
+    expect(reload).toHaveBeenCalledTimes(2);
+  });
+
+  it.each(['click', 'keydown'])(
+    'a %s on the updating screen begins nothing, and the new version opens',
+    async (type) => {
+      const { arrives } = deploy('v2');
+      await start();
+      expect(screen.isThere).toBe(true);
+      document.body.dispatchEvent(new Event(type, { bubbles: true }));
+      await vi.advanceTimersByTimeAsync(SEEN);
+      await arrives();
+      expect(reload).toHaveBeenCalledOnce();
+    },
+  );
+
+  it('the screen does not come over something that is not saved', async () => {
+    deploy('v2');
+    await start({ hasUnsaved: () => true });
+    expect(screen.shown).toBe(0);
+  });
+
   it('a browser that remembers nothing for the tab is never reloaded, for it could go on for ever', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
       throw new DOMException('blocked', 'SecurityError');

@@ -224,6 +224,19 @@ describe('a test that is half done', () => {
     expect(mains()).toEqual(['Start']);
   });
 
+  it('put off before it was begun, it leads all the same, as beginning it ended that', async () => {
+    await open();
+    fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
+    fireEvent.click(screen.getByRole('link', { name: /Take it/ }));
+    await waitFor(() => {
+      expect(title()).toContain('question 1');
+    });
+    answers(3);
+    await goTo('#/today');
+    expect(card()?.querySelector('h2')?.textContent).toBe('The first test: 3 of 7 done');
+    expect(mains()).toEqual(['Go on with the test']);
+  });
+
   it('stands beside the day once that is begun, which is half done as well', async () => {
     await open('#/test/first');
     answers(3);
