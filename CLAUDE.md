@@ -21,6 +21,7 @@ in one go, so everything ships finished: content, tests, docs.
 - `app/`: the web app (Preact, TypeScript, Vite; `app/public/device-test/` is the standalone device
   test page, served as it is; `app/preview/` shows the content's diagrams and made-up examples in
   the dev server, not built); `app/src/content/` loads the course, for every screen;
+  `app/src/look/` has the icons, the shared parts and their styles, `app/src/help/` Help;
   `app/src/schedule/` decides what comes back when, as pure functions; `app/src/cards/` has the card
   screens and their grading; `app/src/day/` is Today and the running day, `app/src/episode/` the
   episode screen; `app/src/decisions/` the list of decisions and their pages, `app/src/growth/` the

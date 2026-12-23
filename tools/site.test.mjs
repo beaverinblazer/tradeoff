@@ -1,11 +1,11 @@
 // The site check's rules, each against a small built site in a scratch folder.
 import assert from 'node:assert/strict';
-import { createHash } from 'node:crypto';
+import { createHash, randomBytes } from 'node:crypto';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { after, test } from 'node:test';
-import { siteProblems } from './site.mjs';
+import { FIRST_LOAD, siteProblems } from './site.mjs';
 
 const scratch = mkdtempSync(join(tmpdir(), 'tradeoff-site-'));
 after(() => rmSync(scratch, { recursive: true, force: true }));
@@ -156,4 +156,23 @@ test('the worker that removes itself is fit to publish', () => {
     siteProblems(site({ ...pages, 'sw.js': 'self.release=null;\ncode' }), publicDir),
     [],
   );
+});
+
+test('a build whose first load has grown too heavy is refused, and the course is not counted', () => {
+  const heavy = randomBytes(FIRST_LOAD).toString('base64');
+  const build = (page) =>
+    siteProblems(
+      site(
+        withWorker({
+          ...pages,
+          'index.html': `${pages['index.html']}${page}`,
+          'assets/index-abcd1234.js': heavy,
+        }),
+      ),
+      publicDir,
+    );
+  assert.deepEqual(build(''), []);
+  const [problem, ...others] = build('<script src="/assets/index-abcd1234.js"></script>');
+  assert.match(problem, /^a first visit loads \d+ bytes/);
+  assert.deepEqual(others, []);
 });

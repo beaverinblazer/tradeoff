@@ -11,18 +11,17 @@
 
 .how section {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.875rem;
   padding: 0.875rem;
+}
+
+.how section > div {
+  flex: 1 1 10rem;
+  min-width: 0;
 }
 
 .how h2 {
   margin: 0 0 var(--space-1);
   font-size: var(--text-base);
-}
-
-/* As high as a finger needs. */
-.how a:not(.way) {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch);
 }

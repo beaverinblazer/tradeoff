@@ -23,8 +23,15 @@ describe('the shared look', () => {
       expect(rule(part), part).toContain('overflow-wrap: anywhere');
     }
     expect(rule('.row .words')).toContain('min-width: 0');
-    expect(rule('.actions')).toContain('flex-wrap: wrap');
-    expect(rule('.bar')).toContain('flex-wrap: wrap');
+  });
+
+  it('with large letters the parts of a line go under each other, before a word is broken', () => {
+    for (const line of ['.actions', '.bar', '.row', '.hero .top']) {
+      expect(rule(line), line).toContain('flex-wrap: wrap');
+    }
+    for (const words of ['.row .words', '.hero .top > div']) {
+      expect(rule(words), words).toMatch(/flex: 1 1 [78]rem/);
+    }
   });
 
   it('a bar is still there where the system picks the colours', () => {

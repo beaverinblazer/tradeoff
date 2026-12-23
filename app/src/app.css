@@ -81,10 +81,21 @@ a:focus-visible {
   background: var(--soft);
 }
 
-/* A phone on its side has no room to give away. */
-@media (max-height: 26rem) {
+/* A phone on its side, or with large letters, has no room to give away. */
+@media (max-height: 26rem), (max-width: 15rem) {
   .tabs {
     position: static;
+  }
+
+  html:has(.tabs) {
+    scroll-padding-bottom: 0;
+  }
+}
+
+/* Two and two, where four do not fit. */
+@media (max-width: 15rem) {
+  .tabs a {
+    min-width: 50%;
   }
 }
 

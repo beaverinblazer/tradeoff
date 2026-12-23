@@ -1,6 +1,7 @@
 /* The back-up page, the privacy note and the messages about progress. */
 .notice {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.875rem;
   padding: 0.875rem;
 }
@@ -14,7 +15,7 @@
 }
 
 .notice > div {
-  flex: 1;
+  flex: 1 1 10rem;
   min-width: 0;
 }
 

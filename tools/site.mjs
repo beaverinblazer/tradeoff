@@ -3,6 +3,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, sep } from 'node:path';
+import { gzipSync } from 'node:zlib';
 
 const DEVICE_TEST = 'device-test/index.html';
 
@@ -27,6 +28,9 @@ const NEVER_KEPT = /^(device-test\/|version\.txt$|sw\.js$)/;
 
 /** Every made-up item says so in its text. */
 const MADE_UP = 'FIXTURE';
+
+/** What a first visit loads before it shows a screen, compressed: on purpose is it ever made more. */
+export const FIRST_LOAD = 105_000;
 
 const filesIn = (dir) =>
   readdirSync(dir, { recursive: true, encoding: 'utf8' })
@@ -63,6 +67,18 @@ function workerProblems(site) {
   return problems;
 }
 
+/** The page and the files it names itself; the course comes after them. */
+function firstLoadProblems(site) {
+  const page = readFileSync(join(site, 'index.html'), 'utf8');
+  const named = [...page.matchAll(/(?:src|href)="\/(assets\/[^"]+)"/g)].map((m) => m[1]);
+  const size = ['index.html', ...named]
+    .filter((file) => existsSync(join(site, file)))
+    .reduce((sum, file) => sum + gzipSync(readFileSync(join(site, file))).length, 0);
+  return size > FIRST_LOAD
+    ? [`a first visit loads ${size} bytes before it shows a screen, over ${FIRST_LOAD}`]
+    : [];
+}
+
 /** Why `site` (a built app) must not be published, as lines; none for a good one. */
 export function siteProblems(site, publicDir) {
   const problems = [];
@@ -80,6 +96,8 @@ export function siteProblems(site, publicDir) {
     const source = readFileSync(join(publicDir, DEVICE_TEST));
     if (!built.equals(source)) problems.push(`${DEVICE_TEST} differs from app/public`);
   }
-  if (existsSync(join(site, 'index.html'))) problems.push(...workerProblems(site));
+  if (existsSync(join(site, 'index.html'))) {
+    problems.push(...workerProblems(site), ...firstLoadProblems(site));
+  }
   return problems;
 }

@@ -56,7 +56,10 @@ export const How = ({ episodes }: { episodes: number }) => (
     </Part>
     <Part icon="save" title="Your progress">
       What you do is saved on this device only, with no account. Coming from another device?{' '}
-      <a href="#/backup">Import your progress</a>.
+      <a class="in-text" href="#/backup">
+        Import your progress
+      </a>
+      .
     </Part>
   </div>
 );
