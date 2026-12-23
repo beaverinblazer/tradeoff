@@ -6,6 +6,7 @@ of model changes.
 
 | Set | What it holds | Fair to whom |
 |---|---|---|
+| `first-set.json` | the first 16 scenarios written for the course, on two decisions; three name their answer without meaning to | nobody any more: the content check was made because of them |
 | `set-a.json`, `set-b.json` | forks, price and compare cards, spoiled and clean; the content check was shaped on them | the direct reader |
 | `set-c.json` | the same, written after the check was finished | the check. Kinder to the direct reader, whose question was written with the list of what the check misses here in mind |
 | `notes.json` | twelve note cards of the course, each spoiled by one sentence, written by an agent that didn't know the reader's question | the direct reader |

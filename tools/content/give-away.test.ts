@@ -1,5 +1,5 @@
 // The give-away rule: each part of it on made-up lines, then what it catches and misses on whole
-// scenarios, those of Phase 0 and the ones in give-away-fixtures/.
+// scenarios, the ones in give-away-fixtures/.
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
@@ -446,68 +446,17 @@ function mistakes(batch: Batch) {
   };
 }
 
-const proof = (name: string) =>
-  readFileSync(new URL(`../../docs/proofs/${name}`, import.meta.url), 'utf8');
-
-/** The two decisions of Phase 0, with the course's names; their words are those of its options. */
-const PHASE_0 = [
-  {
-    number: 61,
-    options: [
-      ['A', 'Direct call', ['synchronous call', 'HTTP', 'gRPC']],
-      ['B', 'Queue or pub/sub', ['message queue', 'pub/sub', 'RabbitMQ', 'SQS', 'SNS']],
-      ['C', 'Event log', ['Kafka', 'Kinesis']],
-      ['D', 'Outbox table', ['outbox', 'table polled as a queue']],
-    ],
-  },
-  {
-    number: 62,
-    options: [
-      ['A', 'Cache with expiry', ['cache-aside', 'TTL', 'Redis']],
-      ['B', 'Write-through cache', ['write-through']],
-      ['C', 'Read replicas', ['replica']],
-      ['D', 'Precomputed view', ['materialized view']],
-      ['E', 'Tune the database', ['index']],
-    ],
-  },
-] as const;
-
-test('it catches the 3 give-aways of Phase 0 and passes the 13 clean scenarios', () => {
-  const answers = new Map(
-    [...proof('author_key.md').matchAll(/^### (D\d-S\d) .*\n- Best: \*\*([A-E])\*\*/gm)].map(
-      ([, id = '', answer]) => [id, answer as OptionId],
-    ),
-  );
-  const spoiled = ['D1-S8', 'D2-S1', 'D2-S8'];
-  const batch: Batch = {
-    decisions: PHASE_0.map(({ number, options }) => ({
-      number,
-      options: options.map(([id, name, givenAwayBy]) => ({
-        id,
-        name,
-        winsWhen: 'Not written in Phase 0',
-        givenAwayBy,
-      })),
-    })),
-    scenarios: [...proof('scenarios.md').matchAll(/^### (D(\d)-S\d)\n(.+)$/gm)].map(
-      ([, id = '', number, text = '']) => ({
-        id: id.toLowerCase(),
-        decision: 60 + Number(number),
-        text,
-        answer: answers.get(id) ?? 'A',
-        spoiled: spoiled.includes(id),
-      }),
-    ),
-    choiceCards: [],
-  };
-  assert.equal(batch.scenarios.length, 16);
-  assert.deepEqual(mistakes(batch), { missed: [], falseAlarms: [] });
-});
-
 const batch = (name: string) =>
   JSON.parse(
     readFileSync(new URL(`./give-away-fixtures/${name}.json`, import.meta.url), 'utf8'),
   ) as Batch;
+
+test('it catches the 3 give-aways of the first set and passes its 13 clean scenarios', () => {
+  const first = batch('first-set');
+  assert.equal(first.scenarios.length, 16);
+  assert.equal(first.scenarios.filter(({ spoiled }) => spoiled).length, 3);
+  assert.deepEqual(mistakes(first), { missed: [], falseAlarms: [] });
+});
 
 /**
  * What the check gets wrong, card by card, so that a change to the rule shows what it gains and loses.
