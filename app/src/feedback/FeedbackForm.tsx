@@ -147,6 +147,10 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
               type="radio"
               name={`${id}-kind`}
               checked={one === kind}
+              onKeyDown={(event) => {
+                // Here it would send what may be half written.
+                if (event.key === 'Enter') event.preventDefault();
+              }}
               onChange={() => {
                 setKind(one);
               }}

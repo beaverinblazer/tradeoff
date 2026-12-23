@@ -78,6 +78,13 @@ describe('a JPEG', () => {
     ]);
   });
 
+  it('loses the small preview that its first part may hold', () => {
+    const preview = segment(0xe0, [...JFIF.slice(4, 16), 2, 1, ...ascii('abcdef')]);
+    expect(clean('image/jpeg', [...START, ...preview, ...SCAN, ...END])).toEqual([
+      ...[...START, ...JFIF, ...SCAN, ...END],
+    ]);
+  });
+
   it('that was cut short in its picture goes out as far as it goes', () => {
     expect(clean('image/jpeg', [...START, ...TABLE, ...SCAN])).toEqual([
       ...[...START, ...TABLE, ...SCAN, ...END],

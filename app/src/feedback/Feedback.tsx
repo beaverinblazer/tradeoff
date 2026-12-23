@@ -5,7 +5,7 @@ import { useContext, useEffect, useState } from 'preact/hooks';
 import { Nowhere } from '../Nowhere.tsx';
 import { PageHead } from '../look/Head.tsx';
 import { Row, Rows } from '../look/Rows.tsx';
-import type { About } from './message.ts';
+import { type About, lineOn } from './message.ts';
 import type { Send } from './send.ts';
 import './offer.css';
 
@@ -53,10 +53,12 @@ function LaterForm({ about }: FormProps) {
 const nameOf = ({ kind, title }: About) =>
   title === undefined || kind === 'test card' ? `this ${kind}` : `the ${kind} “${title}”`;
 
-export function ReportProblem({ about }: FormProps) {
-  const isOn = useContext(FeedbackTo) !== undefined;
+/** Anew for each thing it is about: words written about one must not go out as about the next. */
+export const ReportProblem = ({ about }: FormProps) =>
+  useContext(FeedbackTo) === undefined ? null : <Folded key={lineOn(about)} about={about} />;
+
+function Folded({ about }: FormProps) {
   const [wasOpened, setWasOpened] = useState(false);
-  if (!isOn) return null;
   return (
     <details
       class="report"

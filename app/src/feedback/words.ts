@@ -21,7 +21,7 @@ export const KIND_WORDS: Record<Kind, { name: string; asks: string; hint: string
 export const FAILURES: Record<Failure, string> = {
   offline: 'You are offline, so nothing was sent. Send it again when you are back online.',
   unreachable:
-    'The service gave no answer. Try again, with fewer or smaller files if you added some. If you use an ad or tracking blocker, it may be what stops it.',
+    'The service gave no answer, so your message may not have arrived. Try again, with fewer or smaller files if you added some. If you use an ad or tracking blocker, it may be what stops it.',
   unclear:
     'No clear answer came back, so your message may have arrived or not. Sending it again does no harm.',
   tooMany: 'Too many messages came in lately. Send it again in an hour.',

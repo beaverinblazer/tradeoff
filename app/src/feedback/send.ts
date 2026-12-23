@@ -96,6 +96,8 @@ export const sendTo =
   async (message) => {
     going++;
     let time: AbortSignal | undefined;
+    // Asked before: a connection lost on the way says nothing about whether the message arrived.
+    const wasOffline = !navigator.onLine;
     try {
       const body = await bodyOf(message, service, version());
       time = AbortSignal.timeout(wait(body.length));
@@ -112,7 +114,7 @@ export const sendTo =
       return await outcomeOf(response);
     } catch {
       if (time?.aborted) return 'unclear';
-      return navigator.onLine ? 'unreachable' : 'offline';
+      return wasOffline ? 'offline' : 'unreachable';
     } finally {
       going--;
     }

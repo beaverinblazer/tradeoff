@@ -94,6 +94,15 @@ describe('the form for feedback', () => {
     expect(box().value).toBe('');
   });
 
+  it('does not send on Enter in the choice of kind, where the words may be half written', () => {
+    show();
+    for (const radio of screen.getAllByRole('radio')) {
+      // False says that the browser is kept from what it does by itself, which is to send.
+      expect(fireEvent.keyDown(radio, { key: 'Enter' })).toBe(false);
+      expect(fireEvent.keyDown(radio, { key: 'ArrowRight' })).toBe(true);
+    }
+  });
+
   it('sends nothing without words, says so, and goes to where they are missing', () => {
     show();
     write('  \n ');

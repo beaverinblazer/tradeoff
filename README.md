@@ -203,7 +203,12 @@ Help and at the end of the course; while it is empty, nothing about it does.
 
 The version is the one in the live page's `<meta name="version">`, unless the learner still had an older one.
 Files lie on the branch `bugdrop-screenshots` of the same repository: closing an issue does not delete them.
-Nobody can write back. If a message has personal data in it, delete the issue and its files.
+Nobody can write back.
+
+**When a message has personal data in it,** delete the issue, and the whole branch `bugdrop-screenshots` if it is
+in a file: a file deleted by itself stays in the branch's history. The files of the other messages go with it, so
+save those you need first; the service makes the branch anew for the next file. GitHub may keep the old commits for
+a while, for whoever knows their address and may see the repository; its support can remove them for good.
 
 **When it gets spam.** The service lets 20 messages in 15 minutes through from one internet address and 50 an hour
 for the repository, and has no other filter. The repository's name can be read in the app, so anybody can send

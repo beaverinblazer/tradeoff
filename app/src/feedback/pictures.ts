@@ -52,13 +52,21 @@ const onlyTurn = (turn: number) =>
 
 const isRestart = (marker: number) => marker >= 0xd0 && marker <= 0xd7;
 
+/** A JPEG's first part as it is without the small preview it may end in: 18 bytes. */
+function withoutPreview(jfif: Bytes): Bytes {
+  const part = jfif.slice(0, 18);
+  part.set([0, 16], 2);
+  part.set([0, 0], 16);
+  return part;
+}
+
 /** Of the parts for programs, those a picture's colours need. */
 function isOfJpeg(marker: number, segment: Bytes): boolean {
   const isForPrograms = (marker >= 0xe0 && marker <= 0xef) || marker === 0xfe;
   if (!isForPrograms) return true;
   const name = textAt(segment, 4, 12);
   return (
-    (marker === 0xe0 && name.startsWith('JFIF\0')) ||
+    (marker === 0xe0 && name.startsWith('JFIF\0') && segment.length >= 18) ||
     (marker === 0xe2 && name.startsWith('ICC_PROFILE\0')) ||
     (marker === 0xee && name.startsWith('Adobe'))
   );
@@ -83,7 +91,7 @@ function ofJpeg(bytes: Bytes): Bytes | undefined {
       const turn = turnOf(segment);
       if (turn > UPRIGHT) parts.push(onlyTurn(turn));
     } else if (isOfJpeg(marker, segment)) {
-      parts.push(segment);
+      parts.push(marker === 0xe0 ? withoutPreview(segment) : segment);
     }
     at = end;
     if (marker !== 0xda) continue;

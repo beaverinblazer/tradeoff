@@ -463,6 +463,22 @@ describe('a report', () => {
     ]);
   });
 
+  it('begins anew when the screen goes on to another item: no words are sent as about that one', async () => {
+    const { history, day } = after('teach-1');
+    const page = (number: number) => (
+      <FeedbackTo.Provider value={send}>
+        <DecisionsView content={wholeCourse} history={history} today={day} detail={`${number}`} />
+      </FeedbackTo.Provider>
+    );
+    const { rerender } = render(page(FULLEST));
+    const form = await open(reports().at(-1));
+    fireEvent.input(form.getByRole('textbox'), { target: { value: 'About the first' } });
+    rerender(page(PLAIN));
+    expect(reports().at(-1)?.open).toBe(false);
+    const next = await open(reports().at(-1));
+    expect(next.getByRole<HTMLTextAreaElement>('textbox').value).toBe('');
+  });
+
   it('a click on its plain text leaves the focus in it', async () => {
     showCard();
     await open(reports()[0]);

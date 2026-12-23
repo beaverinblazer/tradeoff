@@ -7,6 +7,7 @@ import { PDF, PHOTO, PHOTO_CLEANED, fileOf } from './samples.ts';
 import { isSending, sendTo } from './send.ts';
 import { SERVICE } from './setting.ts';
 import { standIn } from './stand-in.ts';
+import { FAILURES } from './words.ts';
 
 const { received, answer } = standIn();
 const seen: { method: string | undefined; headers: IncomingHttpHeaders }[] = [];
@@ -161,6 +162,14 @@ describe('what comes back', () => {
   it('without a connection it is told as offline', async () => {
     vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(false);
     expect(await send('gone')(message)).toBe('offline');
+  });
+
+  it('a connection lost on the way is not told as if nothing was sent', async () => {
+    const onLine = vi.spyOn(navigator, 'onLine', 'get').mockReturnValue(true);
+    const outcome = send('gone')(message);
+    onLine.mockReturnValue(false);
+    expect(await outcome).toBe('unreachable');
+    expect(FAILURES.unreachable).toContain('may not have arrived');
   });
 
   it('is known to be on its way only while it is', async () => {
