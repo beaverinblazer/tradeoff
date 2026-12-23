@@ -37,8 +37,8 @@ export function Privacy() {
         <p>
           Cloudflare, which hosts this site, sees ordinary web requests, as on any website: your
           internet address, your kind of browser, which files it asks for, and that a request has
-          failed. The app asks for its files when you open it, and looks for a new version now and
-          then.
+          failed. The app asks for its files and for a new version when you open it, and looks again
+          now and then.
         </p>
         <p>
           An AI session runs in your own chat app, Claude or ChatGPT, under its terms. The app opens

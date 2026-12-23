@@ -43,6 +43,7 @@ sigstore, so the first pnpm install fails its attestation check. Don't turn veri
 | `blind` | Sheets for the blind runs that make the cards’ answer keys, and what they answered; sheets for readers who look for answers given away ([`content/README.md`](content/README.md)) |
 | `days` | Runs the whole course day by day for a made-up learner and tells how long the days are, how many reviews wait and when it is done; `./tradeoff days 0.6 0.3` is one who gets 60% right and misses 30% of the days. Run it after a change to the schedule or to many cards (about a minute) |
 | `check` | Everything: lint, types, tests, HTML validation, the content check, a build with its site check (what may be in it, and how much a first visit loads) and a secrets scan, the independent parts at the same time (about 5 seconds) |
+| `replay` | Plays an update from the live release to this commit in Chrome: does the new version open, and is all progress still there (“Offline and new versions”) |
 | `exec <command>` | A one-off command with the pinned tools: `./tradeoff exec pnpm why preact` |
 | `wrangler`, `live-ids`, `deploy` | Cloudflare's tool; publishing (below) |
 
@@ -79,7 +80,8 @@ with its id, as in `cards.html#fixture-ask`. Under `Card` is `Asked`, the questi
 focus and feedback; an episode's exercise and its ladder steps are asked through it too.
 
 `app/src/episode/` is the episode screen. `parts.ts` has its parts, questions and grading as pure
-functions; `place.ts` keeps where the learner is in it, in local storage, apart from the log.
+functions; `place.ts` keeps where the learner is in it, in local storage, apart from the log, and tells Today
+which episode is half done.
 
 `app/src/day/` is Today (`#/today`) and the running day (`#/day`). `day.ts` says, as a pure function,
 what the day holds, how far it is and what comes next; it is worked out again from the log after each
@@ -87,6 +89,9 @@ answer, so nothing about the day itself is saved. `answered.ts` keeps the card w
 the screen, in local storage, for a reload. With `./tradeoff dev` running,
 <http://localhost:5173/preview/day.html> is the app on the made-up course, with buttons for the next
 day, a month later and a fresh start.
+
+The blue card shows what is half done, with how much of it is, and says “Go on”: an episode that was begun, or
+else a test. The test gives way when the learner puts it off or has begun the day; it then stands beside it.
 
 Today also has what is offered beside the day: the two tests, in `day.mockReview` a mock review, and after
 the course the session of the month in `day.monthly` (`monthlySession` in `app/src/schedule/sessions.ts`; how it
@@ -137,9 +142,13 @@ After the first visit the app opens and runs with no network, and it can be inst
 icons are in `app/public/`. The icon is `icons/icon.svg`; the PNGs are made from it, on a Mac with
 `sips -s format png -z 192 192 icon.svg --out icon-192.png`.
 
-`app/worker/` is the service worker. The build writes it as `sw.js`: its first line is the release, a
-version made from the contents of every file, and the list of the files with a hash of each.
+`app/worker/` is the service worker. The build writes it as `sw.js`: its first line is the release, with a
+version made from the contents of every file, its name, and the list of the files with a hash of each.
 
+- **What a version is called.** “412 · 23 December 2026”: how many commits led to it, and the date of the last
+  (`app/worker/name.ts`). The build takes both from git and writes them into the page, so every deploy is a new
+  version. With a shallow clone or no git it says “without a number”. Help shows the name at its end, and the
+  updating screen and a learner's report have the same one. The hash, not the name, tells versions apart.
 - **What it answers for.** Only the files in its list, and what is in `assets/`. The device test page,
   `version.txt` and everything else go to the site, as if there were no worker.
 - **A version is whole or not used.** It is downloaded beside the one in use, each file checked against
@@ -147,16 +156,30 @@ version made from the contents of every file, and the list of the files with a h
   page). What did not change comes from the copy before it, so the course is downloaded again only when
   it changed. A download that stops goes on the next time; until it is whole the old version stays.
 - **When it takes over.** As soon as it is whole, for every page opened after that, so nothing can hold it
-  up: no open tab, no broken page. A tab that is open keeps running what it has loaded, and goes over when
-  the learner moves to another screen (`app/src/offline/updates.ts`): never on a card, in an episode or
-  in a test, between the day and a session, or with something unsaved. A new screen has to be listed there
-  as one that may be interrupted or not: without it the types don't pass.
-- **How it is found.** The browser asks for `sw.js` when a page opens; an open app asks too, after loading,
-  every hour while it is on the screen, when it is looked at again after an hour and when it is back online. So a learner who opens
-  the app after a deploy starts on the old version, and has the new one some seconds later, at the next
-  screen.
-- **The learner's log** is not the worker's: it only touches the caches named `tradeoff-app-…`, one for
-  each version, and `tradeoff-used`, which says which of them was in use last. It keeps the last two.
+  up: no open tab, no broken page.
+- **At the opening it opens by itself** (`app/src/offline/updates.ts`). The page looks for a new version at once.
+  If one is on its way, the updating screen (`Updating.tsx`) covers the app with its name, and the page loads
+  again, at the same address, when it is here. After 10 seconds, or when the download fails, the screen goes and
+  the old version goes on. It never comes over something the learner has begun: a click, a key or a word since the
+  opening is enough, and so is something unsaved. A first visit is no update.
+- **After that, between two screens.** An app that is open looks every hour while it is on the screen, when it is
+  back online, and when it is brought back to the front, but then not more than once a minute. What it finds opens
+  when the learner moves to another screen: never on a card, in an episode or in a test, between the day and a
+  session, or with something unsaved. A new screen has to be listed there as one that may be interrupted or not:
+  without it the types don't pass.
+- **A version is tried once in a tab.** If the page that loads is still the old one, it is not loaded again for that
+  version, so nothing reloads for ever.
+- **The learner's log** is not the update's: the worker and the page's side touch only the caches named
+  `tradeoff-app-…`, one for each version, and `tradeoff-used`, which says which of them was in use last (the last
+  two are kept), and one line in the tab's session storage. Tests hold that none of that code can reach the
+  database or local storage, and that a log left by each version of it opens whole
+  (`app/src/progress/released.test.tsx`; whoever raises `VERSION` adds the one before).
+
+**Try an update before it is deployed:** `./tradeoff replay` builds the live release and the commit checked out, and
+plays a learner in Chrome who has begun the first test and the first episode when the new one takes the old one's
+place. It says how the new version opened, and fails if anything of theirs is gone (about 20 seconds; uncommitted
+changes are not in it). `./tradeoff replay <commit>` begins at another release. It looks for Chrome where a Mac has
+it, else set `CHROME`.
 
 The dev server has no worker. To try one, run `./tradeoff build` and `./tradeoff preview`; the browser
 then keeps that build for `localhost:4173` until you clear its site data.
@@ -201,7 +224,8 @@ Help and at the end of the course; while it is empty, nothing about it does.
 | `decision <number>` | The file in `content/decisions/` whose name starts with the number |
 | `AI session <number>` | The file in `content/sessions/` with that `number` |
 
-The version is the one in the live page's `<meta name="version">`, unless the learner still had an older one.
+The version is the name that Help shows, “412 · 23 December 2026”: older than the live one if the learner had not
+got that yet. `git rev-list --count <commit>` gives a commit's number.
 Files lie on the branch `bugdrop-screenshots` of the same repository: closing an issue does not delete them.
 Nobody can write back.
 
@@ -262,6 +286,8 @@ To see what would be sent (the commit and the files), with no token and nothing 
 ```bash
 ./tradeoff deploy --dry-run
 ```
+
+To see that learners keep their progress through the update, `./tradeoff replay`.
 
 Then, on the owner's word, from the clone. The first command adds what is new to
 `tools/content/live-ids.json`, the list of the ids that are online; commit it and push it to `main`

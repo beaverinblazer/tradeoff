@@ -267,6 +267,17 @@ describe('at the opening', () => {
     expect(screen.isThere).toBe(true);
   });
 
+  it('a version that took over while the page was looking opens too', async () => {
+    workers.updating = () => {
+      served = 'v2';
+      return Promise.resolve();
+    };
+    await start();
+    expect(screen.isThere).toBe(true);
+    await vi.advanceTimersByTimeAsync(SEEN);
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
   it('a slow download holds nobody up for more than 10 seconds, and opens later between two screens', async () => {
     expect(WAITS).toBe(10_000);
     const { arrives } = deploy('v2');

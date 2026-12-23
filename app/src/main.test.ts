@@ -9,9 +9,11 @@ const keepUpToDate =
     }) => void
   >();
 const content = Promise.resolve(undefined);
+const sendTo = vi.fn<(service: unknown, version: () => string) => undefined>();
 let isUnsaved = false;
 let isSending = false;
-vi.mock('./feedback/send', () => ({ isSending: () => isSending, sendTo: () => undefined }));
+vi.mock('./feedback/send', () => ({ isSending: () => isSending, sendTo }));
+vi.mock('./feedback/setting', () => ({ TAKES_FEEDBACK: true, COFFEE_ADDRESS: '', SERVICE: {} }));
 vi.mock('./offline/updates', () => ({ keepUpToDate, versionName: () => 'dev' }));
 vi.mock('./content/load', () => ({ loadContent: () => content }));
 vi.mock('./App', () => ({ App: () => 'the app' }));
@@ -47,6 +49,11 @@ it('the built app takes the place of the loading line, and keeps itself on the d
   // A message on its way, which a new version's reload would cut off.
   isSending = true;
   expect(options?.hasUnsaved()).toBe(true);
+});
+
+it('a problem report names the version as Help does', async () => {
+  await import('./main');
+  expect(sendTo.mock.lastCall?.[1]()).toBe('dev');
 });
 
 it('the updating screen covers the whole app', async () => {

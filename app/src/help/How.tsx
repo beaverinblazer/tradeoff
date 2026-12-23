@@ -55,7 +55,8 @@ export const How = ({ episodes }: { episodes: number }) => (
       row go on through a break of up to {FORGIVEN} days.
     </Part>
     <Part icon="save" title="Your progress">
-      What you do is saved on this device only, with no account. Coming from another device?{' '}
+      What you do is saved on this device only, with no account. A new version of the app opens by
+      itself, and your progress stays. Coming from another device?{' '}
       <a class="in-text" href="#/backup">
         Import your progress
       </a>

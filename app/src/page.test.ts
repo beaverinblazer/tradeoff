@@ -1,6 +1,7 @@
 // The page itself, before the app is on it: app/index.html as it is written.
 import { expect, it } from 'vitest';
 import html from '../index.html?raw';
+import { nameTag } from '../worker/release.ts';
 
 const page = new DOMParser().parseFromString(html, 'text/html');
 
@@ -18,6 +19,10 @@ it('when the script does not come, a way to load again shows after some seconds,
   const css = page.querySelector('head > style')?.textContent;
   expect(css).toMatch(/\.late \{ visibility: hidden; animation: come 0s 8s forwards; \}/);
   expect(css).toMatch(/@keyframes come \{ to \{ visibility: visible; \} \}/);
+});
+
+it('the version is “dev” until a build names it', () => {
+  expect(html).toContain(nameTag('dev'));
 });
 
 it('a shared link has a title and a description, and no picture from another site', () => {

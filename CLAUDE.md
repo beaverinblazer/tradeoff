@@ -30,7 +30,7 @@ in one go, so everything ships finished: content, tests, docs.
   setting; `app/src/progress/` saves, exports and imports the learner's log, and only ever
   adds to it. `app/worker/` is the service worker that keeps the app on the device, and
   `app/src/offline/` the page's side of it; read the README's "Offline and new versions" before
-  changing either. `tools/`: the deploy script, the site check and their tests. `mise.toml` and
+  changing either. `tools/`: the deploy script, the site check, the replay of an update and their tests. `mise.toml` and
   `./tradeoff`: every command.
 
 ## Hard rules
