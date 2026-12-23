@@ -1,9 +1,10 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { readCss, rulesOf } from '../css-rules.ts';
+import { leastHeight, readCss, rulesOf } from '../css-rules.ts';
 
 const css = readCss(new URL('./decisions.css', import.meta.url));
-const [narrow = '', wide = ''] = css.split('@media (min-width: 48rem) {');
+const [narrow = '', ...wider] = css.split(/@media \(min-width: 64rem\) \{/);
+const wide = wider.join('');
 const rule = rulesOf(narrow);
 
 describe('the decisions’ styles', () => {
@@ -19,9 +20,9 @@ describe('the decisions’ styles', () => {
     expect(rule('.decisions thead')).toContain('clip-path: inset(50%)');
   });
 
-  it('on a wide one it is a table, no wider than the window, and the names are its header', () => {
+  it('on a wide one it is a table, no wider than its screen, and the names are its header', () => {
     expect(rulesOf(wide)('.decisions table')).toContain('display: table');
-    expect(rulesOf(wide)('.decisions table')).toContain('width: min(100vw');
+    expect(rulesOf(wide)('.decisions table')).toContain('width: min(100%');
     expect(rulesOf(wide)('.decisions thead')).toContain('display: table-header-group');
     expect(rulesOf(wide)('.decisions .which')).toContain('display: none');
   });
@@ -31,8 +32,8 @@ describe('the decisions’ styles', () => {
   });
 
   it('everything that is tapped is at least a touch target tall', () => {
-    for (const tapped of ['a', 'summary']) {
-      expect(rule(`.decisions ${tapped}`), tapped).toContain('min-height: var(--touch)');
+    for (const tapped of ['.back a', '.sources a', 'summary']) {
+      expect(leastHeight(rule(`.decisions ${tapped}`)), tapped).toBeGreaterThanOrEqual(44);
     }
   });
 
