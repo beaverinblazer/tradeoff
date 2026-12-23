@@ -16,15 +16,15 @@ describe('how far the course is', () => {
   it('says the unit, the episodes done and the decisions open', () => {
     const text = show(after('teach-1', 'teach-2'));
     expect(text).toContain('You are in unit 1: Scale and choosing.');
-    expect(text).toContain('Episodes done2 of 138');
-    expect(text).toContain('Decisions open2 of 82');
+    expect(text).toContain('2 of 138 episodes');
+    expect(text).toContain('2 of 82 decisions open');
   });
 
   it('before the final test it says that is next, not what the closing unit is called', () => {
     const text = show(upToFinalTest());
     expect(text).toContain('The final test is next.');
     expect(text).not.toContain('What the test asked');
-    expect(text).toContain('Decisions open82 of 82');
+    expect(text).toContain('82 of 82 decisions open');
     cleanup();
     const tested = upToFinalTest().answers(testCard('test-90', 90)).answers(testCard('test-1', 1));
     expect(show(tested)).toContain('You are in unit 20');
@@ -47,15 +47,37 @@ describe('how far the course is', () => {
       one.on(day).meets(1, `d-1-${i + 1}`);
     }
     const text = show(one);
-    expect(text).toContain('Decisions open2 of 82');
-    expect(text).toMatch(/after 16 days or more1 of 82/);
+    expect(text).toContain('2 of 82 decisions open');
+    expect(text).toMatch(/decisions open1 settled/);
   });
 
-  it('a bar is as long as its share, and the number beside it is what is read out', () => {
+  it('begins with the ring and the figures, then the units, and leaves out no part after them', () => {
     show(after('teach-1'));
-    const [episodes] = document.querySelectorAll('.track');
-    expect(episodes?.getAttribute('aria-hidden')).toBe('true');
-    expect(parseFloat(episodes?.querySelector('span')?.style.width ?? '')).toBeCloseTo(100 / 138);
+    const titles = [...(document.querySelector('.glance')?.parentElement?.children ?? [])].map(
+      (one) => one.querySelector('h1, h2, .title')?.textContent ?? one.className,
+    );
+    expect(titles).toEqual(['glance', 'The course', 'Is it working?', 'Keep a copy']);
+  });
+
+  it('has each unit as a bar with its number, and a named check where all of it is done', () => {
+    const own = course.episodes.filter(({ unit }) => unit === 1).map(({ id }) => id);
+    show(after(...own, 'teach-6'));
+    const [first, second, third] = document.querySelectorAll('.units li');
+    expect(first?.textContent).toBe('1. Scale and choosing ');
+    expect(first?.querySelector('svg')?.getAttribute('aria-label')).toBe('Done');
+    expect(first?.querySelector('.track > span')?.getAttribute('style')).toMatch(/width: 100%/);
+    expect(second?.textContent).toMatch(/1 of \d+$/);
+    expect(second?.classList.contains('begun')).toBe(true);
+    expect(third?.textContent).toMatch(/0 of \d+$/);
+  });
+
+  it('the last unit has its name only after the final test', () => {
+    const last = () => [...document.querySelectorAll('.units li')].at(-1)?.textContent;
+    show(upToFinalTest());
+    expect(last()).toMatch(/^20\. The last unit, after the final test/);
+    cleanup();
+    show(upToFinalTest().answers(testCard('test-90', 90)).answers(testCard('test-1', 1)));
+    expect(last()).toMatch(/^20\. What the test asked/);
   });
 
   it('says so plainly when there is no course yet', () => {
@@ -67,23 +89,23 @@ it('what a clock far ahead dated counts for nothing before its day', () => {
   const one = after('teach-1').on('2027-06-01').does('teach-2');
   for (let i = 1; i <= 20; i++) one.meets(i, `d-${i}-1`);
   const text = show(one.on('2026-12-23'));
-  expect(text).toContain('Episodes done1 of 138');
-  expect(text).toContain('1 day so far.');
+  expect(text).toContain('1 of 138 episodes');
+  expect(text).toContain('1 day learned');
   expect(text).toContain('there are none yet');
 });
 
 describe('the days learned', () => {
   it('a streak says what it forgives', () => {
     const text = show(after('teach-1').on('2026-12-26').does('teach-2'));
-    expect(text).toContain('2 days so far. Your streak is 2 days of learning.');
+    expect(text).toContain('2 days in a row2 days learned');
     expect(text).toContain('through a break of up to 3 days');
   });
 
   it('a long break is not scolded or counted, and the days learned stay', () => {
     const text = show(after('teach-1', 'teach-2').on('2027-03-01'));
-    expect(text).toContain('1 day so far.');
+    expect(text).toContain('1 day learned');
     expect(text).toContain('What you learned waits for you');
-    expect(text).not.toMatch(/streak|miss|lost|broke/i);
+    expect(text).not.toMatch(/streak|in a row|miss|lost|broke/i);
   });
 
   it('nobody has learned yet on the first day', () => {
@@ -277,10 +299,10 @@ it('nothing is counted before the saved log is open', async () => {
   const store = new ProgressStore();
   render(<Growth store={store} content={course} />);
   expect(screen.getByText('Opening your progress…')).toBeTruthy();
-  expect(screen.queryByText('Days learned')).toBeNull();
+  expect(screen.queryByText('days learned')).toBeNull();
   void store.load();
   await waitFor(() => {
-    expect(screen.getByText('Days learned')).toBeTruthy();
+    expect(screen.getByText('days learned')).toBeTruthy();
   });
   store.close();
 });

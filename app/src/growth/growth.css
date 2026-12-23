@@ -1,12 +1,23 @@
 /* The progress screen. */
+.growth {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-4);
+}
+
+.growth .page-head {
+  margin-bottom: -0.5rem;
+}
+
 .growth section {
-  margin-top: var(--space-4);
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
 }
 
 .growth h2 {
-  margin: var(--space-3) 0 var(--space-2);
-  font-size: 1.125rem;
+  margin: 0;
+  font-size: var(--text-part);
 }
 
 .growth h3 {
@@ -15,11 +26,8 @@
 }
 
 .growth p {
-  margin: var(--space-2) 0;
-}
-
-.growth .big {
-  font-size: var(--text-title);
+  max-width: var(--measure);
+  margin: 0;
 }
 
 .growth .aside {
@@ -27,18 +35,99 @@
   font-size: var(--text-small);
 }
 
+.growth .numbers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3) 1.375rem;
+}
+
+.growth .numbers ul {
+  display: grid;
+  flex: 1 1 9rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem var(--space-3);
+  max-width: 26rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.growth .numbers li {
+  display: flex;
+  flex-direction: column;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.growth .numbers li strong {
+  color: var(--text);
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+
+.growth .units {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3) 3rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.growth .units li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 0.75rem;
+}
+
+.growth .units .name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.growth .units .begun .name {
+  font-weight: var(--strong);
+}
+
+.growth .units .much {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.growth .units .whole:not(.track) {
+  display: flex;
+  color: var(--right);
+}
+
+.growth .units .line-icon {
+  stroke-width: 2.4;
+}
+
+.growth .units .track {
+  flex: 1 0 100%;
+}
+
+.growth .figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
+}
+
 .growth .figure {
-  margin-top: var(--space-3);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
   padding: var(--space-3);
 }
 
 .growth dl {
   display: grid;
-  gap: var(--space-2);
-  margin: var(--space-3) 0;
+  gap: 0.75rem;
+  margin: var(--space-1) 0;
 }
 
 .growth dt {
@@ -48,22 +137,8 @@
 
 .growth dd {
   display: grid;
-  gap: var(--space-1);
+  gap: 6px;
   margin: 0;
-}
-
-.growth .track {
-  display: block;
-  height: 8px;
-  border-radius: 4px;
-  background: var(--line);
-}
-
-.growth .track > span {
-  display: block;
-  height: 100%;
-  border-radius: 4px;
-  background: var(--accent);
 }
 
 /* Not a flex box, which would lose the arrow that says it opens. */
@@ -79,15 +154,17 @@
   outline-offset: 2px;
 }
 
-/* Colours the system picks for itself would hide the bar. */
-@media (forced-colors: active) {
-  .growth .track {
-    border: 1px solid CanvasText;
+@media (min-width: 64rem) {
+  .growth .numbers {
+    gap: 2.5rem;
   }
 
-  .growth .track > span {
-    background: CanvasText;
-    forced-color-adjust: none;
+  .growth .units {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .growth .figures {
+    grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
   }
 }
 
@@ -101,6 +178,10 @@
 
 .growth .test-answers h3 {
   margin: var(--space-3) 0 var(--space-2);
+}
+
+.growth .test-answers {
+  max-width: var(--measure);
 }
 
 .growth .test-answers .card {
@@ -117,11 +198,6 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-3);
   padding-bottom: var(--space-3);
-}
-
-.growth .card section {
-  margin: 0;
-  border: 0;
 }
 
 .growth .card p,
