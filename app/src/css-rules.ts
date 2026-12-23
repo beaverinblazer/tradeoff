@@ -12,3 +12,10 @@ export function rulesOf(css: string): (selector: string) => string {
       .map(([, , body = '']) => body)
       .join('');
 }
+
+/** The height a rule asks for at least, in px at the usual text size; 0 if it asks for none. */
+export function leastHeight(rule: string): number {
+  const value = /min-height: ([^;]+);/.exec(rule)?.[1] ?? '';
+  if (value === 'var(--touch)') return 44;
+  return parseFloat(value) * (value.endsWith('rem') ? 16 : 1) || 0;
+}
