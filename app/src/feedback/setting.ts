@@ -23,4 +23,4 @@ export const SERVICE: Service = {
 export const TAKES_FEEDBACK = true as boolean;
 
 /** The page where someone can pay for a coffee. While it is empty, nothing about it shows. */
-export const COFFEE_ADDRESS = '';
+export const COFFEE_ADDRESS = 'https://buymeacoffee.com/beaverinblazer';
