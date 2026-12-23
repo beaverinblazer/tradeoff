@@ -237,6 +237,14 @@ describe('a test that is half done', () => {
     expect(mains()).toEqual(['Go on with the test']);
   });
 
+  it('skipped for good, it stays so, also when it is opened by its address and answered', async () => {
+    localStorage.setItem('tradeoff-first-test', '"never"');
+    await open('#/test/first');
+    answers(3);
+    await goTo('#/today');
+    expect(page()).not.toMatch(/first test/i);
+  });
+
   it('stands beside the day once that is begun, which is half done as well', async () => {
     await open('#/test/first');
     answers(3);
