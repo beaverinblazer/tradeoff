@@ -1,11 +1,18 @@
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 
-const keepUpToDate = vi.fn<(options: { loaded: unknown; hasUnsaved: () => boolean }) => void>();
+const keepUpToDate =
+  vi.fn<
+    (options: {
+      loaded: unknown;
+      hasUnsaved: () => boolean;
+      cover: () => { end: () => void };
+    }) => void
+  >();
 const content = Promise.resolve(undefined);
 let isUnsaved = false;
 let isSending = false;
 vi.mock('./feedback/send', () => ({ isSending: () => isSending, sendTo: () => undefined }));
-vi.mock('./offline/updates', () => ({ keepUpToDate, appVersion: () => 'dev' }));
+vi.mock('./offline/updates', () => ({ keepUpToDate, versionName: () => 'dev' }));
 vi.mock('./content/load', () => ({ loadContent: () => content }));
 vi.mock('./App', () => ({ App: () => 'the app' }));
 vi.mock('./progress/store', () => ({
@@ -40,6 +47,16 @@ it('the built app takes the place of the loading line, and keeps itself on the d
   // A message on its way, which a new version's reload would cut off.
   isSending = true;
   expect(options?.hasUnsaved()).toBe(true);
+});
+
+it('the updating screen covers the whole app', async () => {
+  vi.stubEnv('PROD', true);
+  await import('./main');
+  const screen = keepUpToDate.mock.calls[0]?.[0].cover();
+  expect(document.getElementById('app')?.inert).toBe(true);
+  expect(document.body.textContent).toContain('Updating Tradeoff…');
+  screen?.end();
+  expect(document.body.textContent).toBe('the app');
 });
 
 it('an address beside the page becomes one that says there is nothing', async () => {

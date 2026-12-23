@@ -1,7 +1,9 @@
-// Help: how the app works, the back-up, privacy and feedback, each a page of its own, and the coffee link.
+// Help: how the app works, the back-up, privacy and feedback, each a page of its own, the coffee link and
+// the version.
 import { Coffee } from '../feedback/Coffee.tsx';
 import { TellUs } from '../feedback/Feedback.tsx';
 import { PageHead } from '../look/Head.tsx';
+import { versionName } from '../offline/updates.ts';
 import { Row, Rows } from '../look/Rows.tsx';
 import './help.css';
 
@@ -25,5 +27,6 @@ export const Help = () => (
     </Rows>
     <TellUs />
     <Coffee />
+    <p class="version">Version {versionName()}</p>
   </div>
 );

@@ -75,7 +75,9 @@ describe('the built worker', () => {
 
   it('is one plain script with its release in the first line', async () => {
     const code = await built(true);
-    expect(code).toMatch(/^self\.release=\{"version":"[0-9a-f]{16}","name":"[^"]+","files":\{.*\}\};\n/);
+    expect(code).toMatch(
+      /^self\.release=\{"version":"[0-9a-f]{16}","name":"[^"]+","files":\{.*\}\};\n/,
+    );
     expect(code).not.toMatch(/\b(import|export|require)\b/);
   });
 

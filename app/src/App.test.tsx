@@ -107,6 +107,17 @@ describe('Help', () => {
     }
   });
 
+  it('says at its end which version this is', () => {
+    location.hash = '#/help';
+    const tag = document.head.appendChild(document.createElement('meta'));
+    Object.assign(tag, { name: 'version-name', content: '412 · 23 December 2026' });
+    render(<App store={store} content={Promise.resolve(course)} />);
+    tag.remove();
+    expect(document.querySelector('.help > :last-child')?.textContent).toBe(
+      'Version 412 · 23 December 2026',
+    );
+  });
+
   it('says how long the course takes, where it is saved and that a break is fine', async () => {
     location.hash = '#/how';
     render(<App store={store} content={Promise.resolve(course)} />);

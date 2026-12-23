@@ -7,6 +7,8 @@ import { serviceWorker } from './worker/build.ts';
 
 export default defineConfig({
   plugins: [preact(), watchContent, feedbackStandIn, feedbackSetting, serviceWorker],
+  // The page has no preload links, so nothing for a first visit to load for older browsers' sake.
+  build: { modulePreload: { polyfill: false } },
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'preview/**/*.test.{ts,tsx}', 'worker/**/*.test.ts'],

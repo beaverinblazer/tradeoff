@@ -13,6 +13,12 @@
   font-size: var(--text-part);
 }
 
+.help .version {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
 /* How Tradeoff works. */
 .how {
   display: grid;

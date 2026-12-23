@@ -1,21 +1,23 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { WAITS, fetchNewest, isBetween, keepUpToDate } from './updates.ts';
+import { nameTag, releaseLine, versionTag } from '../../worker/release.ts';
+import { SEEN, WAITS, fetchNewest, isBetween, keepUpToDate, versionName } from './updates.ts';
 
-const HOUR = 3_600_000;
+const MINUTE = 60_000;
+const HOUR = 60 * MINUTE;
 
 /** The browser's side: which version its worker serves, and what the page asked of it. */
 class Workers extends EventTarget {
   controller: object | null = {};
   asked: string[] = [];
   updating: () => Promise<void> = () => Promise.resolve();
-  registration = {
+  registration = Object.assign(new EventTarget(), {
     installing: null as (EventTarget & { state: string }) | null,
     waiting: null,
     update: () => {
       this.asked.push('update');
       return this.updating();
     },
-  };
+  });
   register = (url: string, options: object) => {
     this.asked.push(`register ${url} ${JSON.stringify(options)}`);
     return Promise.resolve(this.registration);
@@ -24,9 +26,26 @@ class Workers extends EventTarget {
 }
 
 let workers: Workers;
+/** The version whose page the worker in use answers with, and the one on the site. */
 let served: string;
+let onSite: string;
 let stop: () => void = () => undefined;
 const reload = vi.fn();
+/** The updating screen: what it says of the version, and whether it was taken away. */
+const screen = { shown: 0, name: '' as string | undefined, isThere: false };
+const cover = () => {
+  Object.assign(screen, { shown: screen.shown + 1, name: undefined, isThere: true });
+  return {
+    name: (name: string | undefined) => {
+      screen.name = name;
+    },
+    end: () => {
+      screen.isThere = false;
+    },
+  };
+};
+const nameOf = (version: string) => `${version.slice(1)} · 1 December 2026`;
+const tagsOf = (version: string) => versionTag(version) + nameTag(nameOf(version));
 
 const settle = () => vi.advanceTimersByTimeAsync(0);
 /** A new version takes over as the page's worker. */
@@ -34,6 +53,34 @@ async function takesOver(version: string) {
   served = version;
   workers.dispatchEvent(new Event('controllerchange'));
   await settle();
+}
+/** A new version is on the site, and the browser finds it: it is on its way from now on. */
+function deploy(version: string) {
+  onSite = version;
+  const worker = Object.assign(new EventTarget(), { state: 'installing' });
+  const set = (state: string) => {
+    worker.state = state;
+    worker.dispatchEvent(new Event('statechange'));
+  };
+  workers.updating = () => {
+    if (worker.state === 'installing') workers.registration.installing = worker;
+    return Promise.resolve();
+  };
+  return {
+    worker,
+    /** Its copy is whole. */
+    arrives: async () => {
+      workers.registration.installing = null;
+      await takesOver(version);
+      set('activated');
+      await settle();
+    },
+    fails: async () => {
+      workers.registration.installing = null;
+      set('redundant');
+      await settle();
+    },
+  };
 }
 const go = (from: string, to: string) =>
   dispatchEvent(
@@ -47,7 +94,7 @@ interface Start {
   loaded?: Promise<unknown>;
 }
 async function start({ hasUnsaved = () => false, loaded = Promise.resolve() }: Start = {}) {
-  stop = keepUpToDate({ loaded, hasUnsaved, reload });
+  stop = keepUpToDate({ loaded, hasUnsaved, cover, reload });
   await settle();
 }
 
@@ -55,10 +102,18 @@ beforeEach(() => {
   vi.useFakeTimers();
   workers = new Workers();
   served = 'v1';
+  onSite = 'v1';
+  Object.assign(screen, { shown: 0, name: undefined, isThere: false });
   Object.defineProperty(navigator, 'serviceWorker', { value: workers, configurable: true });
-  document.head.innerHTML = '<meta name="version" content="v1">';
-  vi.stubGlobal('fetch', () =>
-    Promise.resolve(new Response(`<meta name="version" content="${served}">`)),
+  document.head.innerHTML = tagsOf('v1');
+  vi.stubGlobal('fetch', (address: string) =>
+    Promise.resolve(
+      new Response(
+        address === '/sw.js'
+          ? releaseLine({ version: onSite, name: nameOf(onSite), files: {} })
+          : tagsOf(served),
+      ),
+    ),
   );
 });
 
@@ -100,7 +155,7 @@ describe('where a new version may take over', () => {
   });
 });
 
-describe('a new version', () => {
+describe('a new version, in an app that is open', () => {
   it('opens when the learner goes to another screen, and not before', async () => {
     await start();
     await takesOver('v2');
@@ -143,13 +198,6 @@ describe('a new version', () => {
     expect(reload).toHaveBeenCalledTimes(2);
   });
 
-  it('that took over while the page was loading is seen', async () => {
-    served = 'v2';
-    await start();
-    go('#/today', '#/day');
-    expect(reload).toHaveBeenCalledOnce();
-  });
-
   it('is not seen in the first copy of the version that is open', async () => {
     workers.controller = null;
     const fetching = vi.fn(fetch);
@@ -164,8 +212,185 @@ describe('a new version', () => {
   });
 });
 
+describe('at the opening', () => {
+  it('a new version shows the updating screen with its name, and opens as soon as it is here', async () => {
+    const { arrives } = deploy('v2');
+    await start({ loaded: new Promise(() => undefined) });
+    expect(screen).toEqual({ shown: 1, name: '2 · 1 December 2026', isThere: true });
+    await vi.advanceTimersByTimeAsync(3_000);
+    expect(reload).not.toHaveBeenCalled();
+    await arrives();
+    expect(reload).toHaveBeenCalledOnce();
+    // It stays until the new version is there.
+    expect(screen.isThere).toBe(true);
+  });
+
+  it('without a new version there is no screen and no reload, also offline', async () => {
+    await start();
+    workers.updating = () => Promise.reject(new TypeError('no network'));
+    await start();
+    await vi.advanceTimersByTimeAsync(WAITS);
+    expect(screen.shown).toBe(0);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('a first visit is no update, though its worker is on its way', async () => {
+    workers.controller = null;
+    const { arrives } = deploy('v1');
+    await start();
+    workers.controller = {};
+    await arrives();
+    await vi.advanceTimersByTimeAsync(WAITS);
+    expect(screen.shown).toBe(0);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('a version that the browser has already fetched by itself opens under the same screen', async () => {
+    served = 'v2';
+    await start();
+    expect(screen).toEqual({ shown: 1, name: '2 · 1 December 2026', isThere: true });
+    expect(reload).not.toHaveBeenCalled();
+    // Long enough to be read.
+    await vi.advanceTimersByTimeAsync(SEEN);
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('a version that the browser is fetching by itself is seen before it is here', async () => {
+    const { worker } = deploy('v2');
+    // The page's own look waits for the browser's.
+    workers.updating = () => new Promise(() => undefined);
+    await start();
+    expect(screen.shown).toBe(0);
+    workers.registration.installing = worker;
+    workers.registration.dispatchEvent(new Event('updatefound'));
+    await settle();
+    expect(screen.isThere).toBe(true);
+  });
+
+  it('a slow download holds nobody up for more than 10 seconds, and opens later between two screens', async () => {
+    expect(WAITS).toBe(10_000);
+    const { arrives } = deploy('v2');
+    await start();
+    await vi.advanceTimersByTimeAsync(WAITS - 1);
+    expect(screen.isThere).toBe(true);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(screen.isThere).toBe(false);
+    await arrives();
+    await vi.advanceTimersByTimeAsync(WAITS);
+    expect(reload).not.toHaveBeenCalled();
+    go('#/today', '#/day');
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('a download that breaks takes the screen away again, without a reload', async () => {
+    const { fails } = deploy('v2');
+    await start();
+    await fails();
+    await vi.advanceTimersByTimeAsync(SEEN);
+    expect(screen).toMatchObject({ shown: 1, isThere: false });
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('a version whose name does not come opens without it', async () => {
+    const { arrives } = deploy('v2');
+    const answer = fetch;
+    vi.stubGlobal('fetch', (address: string) =>
+      address === '/sw.js' ? Promise.reject(new TypeError('no network')) : answer(address),
+    );
+    await start();
+    expect(screen).toEqual({ shown: 1, name: undefined, isThere: true });
+    await arrives();
+    await vi.advanceTimersByTimeAsync(SEEN);
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it.each(['click', 'keydown', 'input', 'drop'])(
+    'the screen never comes over what the learner has begun: %s',
+    async (type) => {
+      const { arrives } = deploy('v2');
+      const found = workers.updating;
+      workers.updating = async () => {
+        await new Promise((resolve) => setTimeout(resolve, 2_000));
+        await found();
+      };
+      await start();
+      // Even where the screen keeps it for itself.
+      const field = document.body.appendChild(document.createElement('input'));
+      field.addEventListener(type, (event) => {
+        event.stopPropagation();
+      });
+      field.dispatchEvent(new Event(type, { bubbles: true }));
+      field.remove();
+      await vi.advanceTimersByTimeAsync(2_000);
+      await arrives();
+      await vi.advanceTimersByTimeAsync(WAITS);
+      expect(screen.shown).toBe(0);
+      expect(reload).not.toHaveBeenCalled();
+      go('#/day', '#/today');
+      expect(reload).toHaveBeenCalledOnce();
+    },
+  );
+
+  it('the screen does not come once the app has been open for a while', async () => {
+    const { arrives } = deploy('v2');
+    const found = workers.updating;
+    workers.updating = async () => {
+      await new Promise((resolve) => setTimeout(resolve, WAITS + 1));
+      await found();
+    };
+    await start();
+    await vi.advanceTimersByTimeAsync(WAITS + 1);
+    await arrives();
+    expect(screen.shown).toBe(0);
+    expect(reload).not.toHaveBeenCalled();
+  });
+
+  it('nothing reloads while something is not saved', async () => {
+    let isUnsaved = false;
+    const { arrives } = deploy('v2');
+    await start({ hasUnsaved: () => isUnsaved });
+    isUnsaved = true;
+    await vi.advanceTimersByTimeAsync(SEEN);
+    await arrives();
+    expect(reload).not.toHaveBeenCalled();
+    expect(screen.isThere).toBe(false);
+  });
+
+  it('a version that a reload did not bring is not tried again, and shows no screen', async () => {
+    served = 'v2';
+    await start();
+    await vi.advanceTimersByTimeAsync(SEEN);
+    expect(reload).toHaveBeenCalledOnce();
+    // The page that comes is the old one.
+    stop();
+    await start();
+    await vi.advanceTimersByTimeAsync(WAITS);
+    go('#/today', '#/day');
+    expect(screen.shown).toBe(1);
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('a browser that remembers nothing for the tab is never reloaded, for it could go on for ever', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new DOMException('blocked', 'SecurityError');
+    });
+    served = 'v2';
+    await start();
+    await vi.advanceTimersByTimeAsync(WAITS);
+    expect(screen.shown).toBe(0);
+    expect(reload).not.toHaveBeenCalled();
+  });
+});
+
+it('the version is called as the page says, and “dev” in the dev server', () => {
+  expect(versionName()).toBe('1 · 1 December 2026');
+  document.head.innerHTML = nameTag('dev');
+  expect(versionName()).toBe('dev');
+});
+
 describe('an open app', () => {
-  it('asks for its worker once the course has loaded, or failed, past the browser’s cache', async () => {
+  it('asks for its first worker once the course has loaded, or failed, past the browser’s cache', async () => {
+    workers.controller = null;
     let load: (value?: unknown) => void = () => undefined;
     await start({
       loaded: new Promise((resolve) => {
@@ -215,16 +440,39 @@ describe('an open app', () => {
     expect(updates()).toBe(1);
   });
 
-  it('looks again at the next look when the last one failed, not an hour later', async () => {
-    workers.updating = () => Promise.reject(new TypeError('no network'));
+  it('looks at once when it is brought back to the front, but not more than once a minute', async () => {
     await start();
     workers.asked = [];
-    workers.updating = () => Promise.resolve();
+    await see('visible');
+    expect(updates()).toBe(0);
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    await see('visible');
+    await see('hidden');
     await see('visible');
     expect(updates()).toBe(1);
+    // Also when the last look failed.
+    workers.updating = () => Promise.reject(new TypeError('no network'));
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    await see('visible');
+    await see('visible');
+    expect(updates()).toBe(2);
   });
 
-  it('leaves the network to the course while that loads', async () => {
+  it('that is brought back finds a new version, and opens it only at the next screen', async () => {
+    await start();
+    const { arrives } = deploy('v2');
+    await vi.advanceTimersByTimeAsync(MINUTE);
+    await see('visible');
+    await arrives();
+    await vi.advanceTimersByTimeAsync(WAITS);
+    expect(screen.shown).toBe(0);
+    expect(reload).not.toHaveBeenCalled();
+    go('#/today', '#/day');
+    expect(reload).toHaveBeenCalledOnce();
+  });
+
+  it('leaves the network to the course on a first visit, while that loads', async () => {
+    workers.controller = null;
     await start({ loaded: new Promise(() => undefined) });
     await see('visible');
     expect(workers.asked).toEqual([]);
@@ -244,7 +492,7 @@ describe('an open app', () => {
   it('works as before where there are no workers', () => {
     Reflect.deleteProperty(navigator, 'serviceWorker');
     expect(() => {
-      keepUpToDate({ loaded: Promise.resolve(), hasUnsaved: () => false })();
+      keepUpToDate({ loaded: Promise.resolve(), hasUnsaved: () => false, cover })();
     }).not.toThrow();
   });
 });
