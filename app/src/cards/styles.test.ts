@@ -27,6 +27,11 @@ describe('the cards’ styles', () => {
     expect(rule('.card fieldset')).toContain('min-width: 0');
   });
 
+  it('large letters do not widen the room around a choice, so that its words stay whole', () => {
+    expect(rule('.card .choice')).toMatch(/gap: \d+px/);
+    expect(rule('.card .choice')).toMatch(/padding: \d+px \d+px/);
+  });
+
   it('the word on a button stays whole: the buttons go under each other first', () => {
     expect(rule('.card .button')).toContain('overflow-wrap: normal');
     expect(rule('.card .taps')).toContain('flex-wrap: wrap');

@@ -85,6 +85,11 @@ a:focus-visible {
 @media (max-height: 26rem), (max-width: 15rem) {
   .tabs {
     position: static;
+    /* At the very end of a long screen nobody would find them. */
+    order: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
   }
 
   html:has(.tabs) {

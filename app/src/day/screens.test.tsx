@@ -206,6 +206,8 @@ describe('a day', () => {
     show();
     await screen.findByText('One moment…');
     expect(screen.queryByRole('progressbar')).toBeNull();
+    // No tabs there, so there is a way out already.
+    expect(screen.getByRole('link', { name: 'Back to Today' })).toBeTruthy();
     await act(() => store.load());
     await screen.findByRole('progressbar');
   });
@@ -450,6 +452,36 @@ describe('a day', () => {
       );
     },
   );
+
+  it('says so, too, when only the final test is left to do', async () => {
+    const large = { ...(await withManyReviews()), sessions: [] };
+    const last = large.course.units.at(-1)?.number;
+    const deck = deckOf(large, timesOf(large));
+    const log = new ProgressStore();
+    await log.load();
+    let history = large.episodes
+      .filter(({ unit }) => unit !== last)
+      .reduce(
+        (all, { id }) => recordEpisode(all, id, new Date(2026, 11, 1, 10)),
+        log.state.history,
+      );
+    const planned = () => dayOf(large, deck, history, new Date());
+    let count = 0;
+    for (let { next } = planned(); next && 'card' in next; { next } = planned()) {
+      history = recordAnswer(
+        history,
+        { ...next.card, result: count < 4 ? 'wrong' : 'right', confidence: 'high' },
+        new Date(2026, 11, 2, 9, count),
+      );
+      count += 1;
+    }
+    expect(planned().waitsForTest).toBe(true);
+    await log.record(history);
+    log.close();
+    await open('#/today', large);
+    expect(document.querySelector('.hero h2')?.textContent).toBe('The final test');
+    expect(page()).toContain('The day is full, so the other reviews come another day.');
+  });
 
   it('that crosses midnight stops at Today, and starts no other day by itself', async () => {
     await open();
@@ -1045,6 +1077,19 @@ describe('the end of the course', () => {
   });
 });
 
+describe('an AI session of the day', () => {
+  it('stands under the day’s bar, with the time that the whole day still takes', async () => {
+    await seed(...UNIT, 'fixture-short');
+    vi.setSystemTime(new Date(2026, 11, 2, 9));
+    await open('#/session/1');
+    const day = dayOf(content, deckOf(content), store.state.history, new Date());
+    const left = day.parts.reduce((sum, { secondsLeft }) => sum + secondsLeft, 0);
+    expect(day.parts.length).toBeGreaterThan(1);
+    expect(screen.getByRole('progressbar', { name: 'Today so far' })).toBeTruthy();
+    expect(document.querySelector('.bar p')?.textContent).toBe(`${aboutMinutes(left)} left`);
+  });
+});
+
 describe('one more episode', () => {
   const more = () => screen.getByRole('button', { name: 'One more episode' });
   /** The first day done, and the next episode asked for. */
@@ -1153,6 +1198,8 @@ describe('one more episode', () => {
     expect(screen.queryByRole('button', { name: 'One more episode' })).toBeNull();
     expect(page()).toContain('next is AI session: FIXTURE: a boss fight, about 15 minutes');
     fireEvent.click(screen.getByRole('link', { name: 'To the AI session' }));
+    // It is no part of this day, so the bar is its own.
+    await screen.findByRole('progressbar', { name: 'This session so far' });
     fireEvent.click(await screen.findByRole('button', { name: 'Not now' }));
     await waitFor(() => {
       expect(page()).toContain('next is Episode 2.1');

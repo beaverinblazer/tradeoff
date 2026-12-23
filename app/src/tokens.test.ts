@@ -105,6 +105,16 @@ describe('touch targets', () => {
   });
 });
 
+describe('the tabs of a screen without room for them', () => {
+  it('scroll away with it, and stand at its top, where they are found', () => {
+    const app = readCss(new URL('./app.css', import.meta.url));
+    const [, after = ''] = app.split('@media (max-height: 26rem), (max-width: 15rem) {');
+    const [small = ''] = after.split('@media');
+    expect(rulesOf(small)('.tabs')).toContain('position: static');
+    expect(rulesOf(small)('.tabs')).toContain('order: 0');
+  });
+});
+
 describe('nothing from elsewhere', () => {
   it('no stylesheet loads a font, a picture or another site’s file', () => {
     const files = readdirSync(new URL('.', import.meta.url), { recursive: true, encoding: 'utf8' });

@@ -38,6 +38,18 @@ describe('a screen that needs the course', () => {
     vi.useRealTimers();
   });
 
+  it.each([true, false])(
+    'has a way out from the start where something runs, as it has no tabs: %s',
+    (isRunning) => {
+      render(
+        <CourseGate content={new Promise(() => undefined)} title="Test" isRunning={isRunning}>
+          {() => null}
+        </CourseGate>,
+      );
+      expect(screen.queryByRole('link', { name: 'Back to Today' }) !== null).toBe(isRunning);
+    },
+  );
+
   it('says plainly that there is nothing yet when the course is empty', async () => {
     show(Promise.resolve(undefined));
     await says(/nothing to learn here yet/);

@@ -1,4 +1,5 @@
 // How the learner comes to the two tests: on Today, plainly said once, and never pushed.
+import type { ComponentChildren } from 'preact';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
 import { aboutMinutes } from '../day/day.ts';
@@ -27,6 +28,14 @@ const useTest = (which: 'first' | 'final', { content, store, today }: OfferProps
   return testNow(which, deck, history, today, readMemo().putOff);
 };
 
+/** Once it has been said: a small card, without the reasons for it. */
+const TestLine = ({ children }: { children: ComponentChildren }) => (
+  <section class="test-line panel">
+    <Tile icon="flag" />
+    <div>{children}</div>
+  </section>
+);
+
 export function FirstTestOffer(props: OfferProps) {
   const { answered, left } = useTest('first', props);
   const { history } = useProgress(props.store);
@@ -52,7 +61,7 @@ export function FirstTestOffer(props: OfferProps) {
   if (choice === 'never') {
     if (!isJustSkipped) return null;
     return (
-      <div class="test-line">
+      <TestLine>
         <p ref={status} tabIndex={-1}>
           Skipped for good. After the final test you will see how you do then,{' '}
           {answered > 0
@@ -68,22 +77,23 @@ export function FirstTestOffer(props: OfferProps) {
         >
           Undo
         </button>
-      </div>
+      </TestLine>
     );
   }
   // Once the course has begun, it has been said.
   if (choice === 'later' || history.episodes.length > 0) {
     return (
-      <div class="test-line">
+      <TestLine>
         <p ref={status} tabIndex={-1}>
           The first test is open until the end of your first week.
         </p>
-        <p class="ways">
-          <a href="#/test/first">
+        <p class="actions">
+          <a class="button" href="#/test/first">
             {answered > 0 ? 'Go on with it' : 'Take it'}: {counted(left.length, 'question')}
           </a>
           <button
             type="button"
+            class="button plain"
             onClick={() => {
               choose('never');
             }}
@@ -91,7 +101,7 @@ export function FirstTestOffer(props: OfferProps) {
             Skip it for good
           </button>
         </p>
-      </div>
+      </TestLine>
     );
   }
   return (

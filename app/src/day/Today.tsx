@@ -75,6 +75,8 @@ export function Today({ content, store }: DayProps) {
           <section>
             <h2>{isAhead ? 'Your day' : isTestNext ? 'That’s it for today' : 'You did'}</h2>
             <Parts parts={parts} />
+            {/* The blue card is the test's then, so it has no place there. */}
+            {isTestNext && <CutShort day={day} />}
           </section>
         )}
         <div class="side">
@@ -282,6 +284,9 @@ function Ways({ isNew, hasSessions }: { isNew: boolean; hasSessions: boolean }) 
   );
 }
 
+const CutShort = ({ day }: { day: Day }) =>
+  day.isCutShort ? <p>The day is full, so the other reviews come another day.</p> : null;
+
 interface OverProps {
   day: Day;
   onTop: MainProps['onTop'];
@@ -290,7 +295,7 @@ interface OverProps {
 /** Nothing is left: calm, and no word about days before or missed. */
 const Over = ({ day, onTop }: OverProps): ComponentChildren => (
   <>
-    {day.isCutShort && <p>The day is full, so the other reviews come another day.</p>}
+    <CutShort day={day} />
     {!day.isJustFinished && (
       <p>
         {day.isCourseDone

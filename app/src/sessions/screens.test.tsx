@@ -335,6 +335,7 @@ describe('the session’s screen', () => {
     stores.push(loading);
     render(<SessionScreen number={6} course={tested} store={loading} />);
     expect(page()).toContain('One moment');
+    expect(screen.getByRole('link', { name: 'Back to Today' })).toBeTruthy();
     expect(page()).not.toContain('gift cards');
     cleanup();
 

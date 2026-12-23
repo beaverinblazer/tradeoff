@@ -24,9 +24,9 @@
   font-size: var(--text-part);
 }
 
-.day .under > section:not(.offer),
+.day .under > section:not(.panel),
 .day .side,
-.day .side > section:not(.offer),
+.day .side > section:not(.panel),
 .finished {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
