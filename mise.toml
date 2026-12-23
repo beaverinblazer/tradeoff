@@ -83,7 +83,7 @@ description = "Vitest over the app"
 run = "pnpm --filter @tradeoff/app test"
 
 [tasks."test:tools"]
-description = "The tools' tests: the deploy script, the site check, the device test page, the linter"
+description = "The tools' tests: the deploy script, the site check, the replay, the device test page, the linter"
 run = "node --test tools/*.test.mjs"
 
 [tasks."test:content"]
@@ -111,6 +111,11 @@ run = "node tools/blind.ts"
 description = "Runs the whole course day by day for a made-up learner: how long the days are, what waits"
 quiet = true
 run = "node tools/days.ts"
+
+[tasks.replay]
+description = "Plays an update in Chrome, from the live release (or the commit given) to this commit: is progress kept?"
+quiet = true
+run = "node tools/replay.mjs"
 
 [tasks."check:secrets"]
 description = "gitleaks over the history HEAD holds: a secret in any commit fails"
