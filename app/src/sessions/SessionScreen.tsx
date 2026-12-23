@@ -1,6 +1,8 @@
 // One AI session: what it is, the way into the chat, the way back, and the result once it is in.
 import type { Session } from '@tradeoff/content/schema';
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { aboutMinutes } from '../day/day.ts';
+import { RunBar } from '../look/Head.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { dayInWords } from '../progress/words.ts';
@@ -34,6 +36,31 @@ interface SessionScreenProps {
   number: number;
   course: SessionCourse;
   store: ProgressStore;
+  /** How far the day is, for a session that is a part of it. */
+  today?: Today;
+}
+
+interface Today {
+  secondsDone: number;
+  secondsLeft: number;
+}
+
+/** The day's bar, or for a session beside the day its own: it has no steps that the app could see. */
+function Bar({ session, isDone, today }: { session: Session; isDone: boolean; today?: Today }) {
+  const { secondsDone, secondsLeft } = today ?? {
+    secondsDone: isDone ? 1 : 0,
+    secondsLeft: isDone ? 0 : minutesOf(session) * 60,
+  };
+  return (
+    <RunBar
+      so={{
+        label: today ? 'Today so far' : 'This session so far',
+        done: secondsDone,
+        all: secondsDone + secondsLeft,
+        left: secondsLeft === 0 ? 'Done' : `${aboutMinutes(secondsLeft)} left`,
+      }}
+    />
+  );
 }
 
 /** Back into the day, which leads on to Today when nothing is left. A mock review is not part of it. */
@@ -41,6 +68,7 @@ const backFrom = ({ kind }: Session) => (kind === 'mock-review' ? '#/today' : '#
 
 const Elsewhere = ({ says }: { says: string }) => (
   <>
+    <RunBar />
     <h1>AI session</h1>
     <p>{says}</p>
     <p>
@@ -57,7 +85,7 @@ function Unknown() {
 }
 
 /** Another session is another screen: nothing of the last one stays. */
-export function SessionScreen({ number, course, store }: SessionScreenProps) {
+export function SessionScreen({ number, course, store, today: ofDay }: SessionScreenProps) {
   const { ready, history: saved } = useProgress(store);
   const deck = useMemo(() => deckOf(course), [course]);
   const session = course.sessions.find((one) => one.number === number);
@@ -66,6 +94,7 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
   if (!ready) {
     return (
       <>
+        <RunBar />
         <h1>{isClosing ? 'AI session' : session.title}</h1>
         <p class="empty">One moment…</p>
       </>
@@ -83,7 +112,7 @@ export function SessionScreen({ number, course, store }: SessionScreenProps) {
     return <Elsewhere says={`This session comes after the episode “${after?.title ?? ''}”.`} />;
   }
   const place = placeOf(number, deck, history, today, readMemo().putOff);
-  return <OneSession key={number} {...{ session, course, store, done, place }} />;
+  return <OneSession key={number} {...{ session, course, store, done, place }} today={ofDay} />;
 }
 
 interface OneSessionProps {
@@ -93,9 +122,10 @@ interface OneSessionProps {
   /** Each time it was done, in order. */
   done: readonly SessionDone[];
   place: Place;
+  today: Today | undefined;
 }
 
-function OneSession({ session, course, store, done, place }: OneSessionProps) {
+function OneSession({ session, course, store, done, place, today }: OneSessionProps) {
   const last = done.at(-1);
   // The session of the month starts afresh: how it went the last time is shown only afterwards.
   const [isAgain, setAgain] = useState(place.isMonthly);
@@ -140,9 +170,13 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
     <ReportProblem about={{ kind: 'AI session', id: session.number, title: session.title }} />
   );
   const about = `${name} · about ${minutesOf(session)} minutes`;
+  const bar = (isDone: boolean) => (
+    <Bar session={session} isDone={isDone} {...(today ? { today } : {})} />
+  );
   if (last && !isAgain) {
     return (
       <div class="session">
+        {bar(true)}
         <p class="about">{about}</p>
         <h1 ref={heading} tabIndex={-1}>
           {session.title}: done
@@ -169,6 +203,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
   }
   return (
     <div class="session">
+      {bar(false)}
       <p class="about">{about}</p>
       <h1 ref={heading} tabIndex={-1}>
         {session.title}
@@ -176,7 +211,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
       <p>{what}</p>
       {last && place.isMonthly && <p>{doneBefore(last)}</p>}
       {task !== undefined && (
-        <section>
+        <section class="ground">
           <h2>{task}</h2>
           <p class="task">{session.case}</p>
         </section>
@@ -189,7 +224,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
           <strong>Keep work private.</strong> {CONFIDENTIAL}
         </p>
       )}
-      <section>
+      <section class="panel">
         <h2>1. Into the chat</h2>
         <HandOff
           prompt={sessionPrompt(session, course.decisions)}
@@ -200,7 +235,7 @@ function OneSession({ session, course, store, done, place }: OneSessionProps) {
         />
         <p>Write “grade me” in the chat when you are done. It ends with a result code.</p>
       </section>
-      <section>
+      <section class="panel">
         <h2>2. Back here</h2>
         {chat === undefined ? (
           <p>First choose your chat app above: it is kept with your scores.</p>

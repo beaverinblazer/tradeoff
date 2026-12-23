@@ -1,6 +1,4 @@
-/* The session screens, the way into the chat and the way back. Buttons are the back-up page's. */
-@import '../progress/progress.css';
-
+/* The session screens, the way into the chat and the way back. */
 .session,
 .hand-off,
 .result-form,
@@ -9,22 +7,71 @@
   overflow-wrap: anywhere;
 }
 
+.session,
 .session section {
-  margin-top: var(--space-4);
-  border-top: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-3);
+}
+
+.session .page-head,
+.session .bar,
+.session h1,
+.session h2,
+.session p,
+.hand-off p,
+.result-form p {
+  margin: 0;
+}
+
+.session section.panel,
+.session .ground {
+  border-radius: var(--radius-card);
+  padding: var(--space-3);
+}
+
+.session .ground {
+  background: var(--soft);
+}
+
+.session section:not(.panel, .ground) {
+  margin-top: var(--space-2);
 }
 
 .session h1:focus {
   outline: none;
 }
 
+.session h1 {
+  font-size: var(--text-title);
+}
+
 .session h2 {
-  margin: var(--space-3) 0 var(--space-2);
-  font-size: 1.125rem;
+  font-size: var(--text-part);
+}
+
+.session .page-head h1 {
+  font-size: var(--text-screen);
+}
+
+.session ul:not(.rows) {
+  display: grid;
+  gap: var(--space-1);
+  margin: 0;
+  padding-left: 1.25em;
 }
 
 .session .about {
-  margin: 0;
+  margin-bottom: calc(-1 * var(--space-2));
+}
+
+.hand-off,
+.hand-off .outcome:not(:empty),
+.result-form,
+.result-form form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.75rem;
 }
 
 .session .about,
@@ -35,14 +82,9 @@
   font-size: var(--text-small);
 }
 
-.session a:not(.button) {
-  color: var(--accent);
-}
-
-.session .task,
 .session .confidential {
   border-left: 4px solid var(--accent);
-  padding-left: var(--space-2);
+  padding-left: 0.75rem;
 }
 
 .session .task {
@@ -63,7 +105,7 @@
 
 .hand-off .outcome p {
   border-left: 4px solid var(--accent);
-  padding-left: var(--space-2);
+  padding-left: 0.75rem;
 }
 
 .hand-off .warned {
@@ -78,8 +120,7 @@
 }
 
 .result-form > label {
-  display: block;
-  margin-bottom: var(--space-1);
+  margin-bottom: calc(-1 * var(--space-1));
   font-weight: 600;
 }
 
@@ -88,7 +129,7 @@
   display: block;
   width: 100%;
   min-height: var(--touch);
-  border: 1px solid var(--muted);
+  border: 1.5px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
   padding: var(--space-2) var(--space-3);
@@ -101,12 +142,12 @@
 
 .result-form .said:not(:empty) {
   border-left: 4px solid var(--wrong);
-  padding-left: var(--space-2);
+  padding-left: 0.75rem;
 }
 
 .result-form fieldset {
   min-width: 0;
-  margin: 0 0 var(--space-3);
+  margin: 0;
   border: 0;
   padding: 0;
 }
@@ -128,7 +169,7 @@
   align-items: center;
   gap: var(--space-2);
   min-height: var(--touch);
-  border: 1px solid var(--muted);
+  border: 1.5px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
   cursor: pointer;
@@ -156,14 +197,8 @@
 
 .result-form label:has(input:checked) {
   border-color: var(--accent);
+  background: var(--soft);
   box-shadow: inset 0 0 0 1px var(--accent);
-}
-
-.button[aria-disabled='true'] {
-  border-color: var(--line);
-  background: none;
-  color: var(--muted);
-  cursor: default;
 }
 
 /* Not a flex box, which would lose the arrow that says it opens. */
@@ -191,8 +226,8 @@
 
 .given-scores {
   display: grid;
-  gap: var(--space-2);
-  margin: var(--space-3) 0;
+  gap: 0.75rem;
+  margin: 0;
 }
 
 .given-scores dt {
@@ -215,48 +250,12 @@
   flex: none;
 }
 
-.session-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.session-list li {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: var(--space-2);
-  border-bottom: 1px solid var(--line);
-}
-
-.session-list a {
-  display: flex;
-  align-items: center;
-  min-height: var(--touch);
-}
-
-/* Inside a card, whose own buttons are all filled: here only the way into the chat is. */
+/* Inside a card. */
 .card .after-card {
   display: grid;
   gap: var(--space-3);
 }
 
 .card .hand-off {
-  display: grid;
-  gap: var(--space-2);
-}
-
-.card .after-card button {
-  border-color: var(--muted);
-  background: var(--surface);
-  padding: var(--space-1) var(--space-3);
-  color: var(--text);
-}
-
-.card .after-card .quiet {
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--accent);
-  font-weight: 400;
+  gap: 0.75rem;
 }

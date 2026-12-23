@@ -8,6 +8,7 @@ import type { Content } from '../content/content.ts';
 import { aboutMinutes } from '../day/day.ts';
 import { TestAnswers } from '../growth/TestAnswers.tsx';
 import { TestsPart } from '../growth/TestsPart.tsx';
+import { RunBar } from '../look/Head.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { localDay } from '../schedule/days.ts';
@@ -17,7 +18,6 @@ import { isFinalTestOver, mayReadAnswers } from '../schedule/final-test.ts';
 import { emptyHistory, recordAnswer } from '../schedule/history.ts';
 import { readMemo } from '../sessions/memo.ts';
 import { type Which, secondsFor, testNow } from './tests.ts';
-import '../day/day.css';
 import './measuring.css';
 
 const NAMES = { first: 'First test', final: 'Final test' } as const;
@@ -39,6 +39,7 @@ export function TestScreen({
   if (!ready) {
     return (
       <>
+        <RunBar />
         <h1>{NAMES[test]}</h1>
         <p class="empty">One moment…</p>
       </>
@@ -92,14 +93,20 @@ function Test({ which, content, store }: TestProps) {
   );
   const all = answered + left.length;
   return (
-    <div class="day">
-      <header class="bar">
-        <h1>
-          {NAMES[which]}: question {answered + 1} of {all}
-        </h1>
-        <p>{aboutMinutes(secondsFor(left.length))} left</p>
-        <progress aria-label="The test so far" value={answered} max={all} />
-      </header>
+    <>
+      <RunBar
+        so={{
+          label: 'The test so far',
+          done: answered,
+          all,
+          left: `${aboutMinutes(secondsFor(left.length))} left`,
+        }}
+        title={
+          <>
+            {NAMES[which]}: question {answered + 1} of {all}
+          </>
+        }
+      />
       <Card
         key={next}
         scenario={scenario}
@@ -122,7 +129,7 @@ function Test({ which, content, store }: TestProps) {
           setAt(now());
         }}
       />
-    </div>
+    </>
   );
 }
 
@@ -134,6 +141,7 @@ function End({ title, children }: { title: string; children: ComponentChildren }
   }, []);
   return (
     <>
+      <RunBar />
       <h1 ref={heading} tabIndex={-1} class="test-end">
         {title}
       </h1>

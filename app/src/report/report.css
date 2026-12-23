@@ -1,6 +1,5 @@
 /* The way to report a problem. It stands in cards and on pages with looks of their own, so each rule
-   names .report as well and wins over theirs. Buttons are the back-up page's. */
-@import '../progress/progress.css';
+   names .report as well and wins over theirs. */
 
 .report {
   color: var(--muted);
@@ -34,10 +33,6 @@
 .report .button {
   display: inline-flex;
   min-height: var(--touch);
-  border-color: var(--muted);
-  background: var(--surface);
-  padding: var(--space-1) var(--space-3);
-  color: var(--text);
 }
 
 .report textarea {
@@ -45,7 +40,7 @@
   width: 100%;
   /* All of it in view, where the browser knows how; elsewhere it scrolls. */
   field-sizing: content;
-  border: 1px solid var(--muted);
+  border: 1.5px solid var(--edge);
   border-radius: var(--radius);
   background: var(--surface);
   padding: var(--space-2) var(--space-3);

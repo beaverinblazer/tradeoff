@@ -11,7 +11,7 @@ describe('the styles', () => {
     css.split('}').find((block) => block.trim().startsWith(`${selector} {`)) ?? '';
 
   it('everything to press is at least a touch target tall', () => {
-    for (const selector of ['.button', '.file input', '.file input::file-selector-button']) {
+    for (const selector of ['.file input', '.file input::file-selector-button']) {
       expect(rule(selector), selector).toContain('min-height: var(--touch)');
     }
   });
@@ -21,6 +21,6 @@ describe('the styles', () => {
   });
 
   it('what has the focus has a visible ring', () => {
-    expect(css).toMatch(/\.button:focus-visible,\s*\.file input:focus-visible \{\s*outline: 2px/);
+    expect(css).toMatch(/\.file input:focus-visible \{\s*outline: 2px/);
   });
 });

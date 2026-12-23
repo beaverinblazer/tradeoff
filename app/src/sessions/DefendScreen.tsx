@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { RESULT_WORDS } from '../cards/feedback.ts';
 import { decisionOf, optionOf } from '../cards/library.ts';
+import { RunBar } from '../look/Head.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { ReportProblem } from '../report/ReportProblem.tsx';
@@ -42,6 +43,7 @@ export function DefendScreen({ course, store }: DefendScreenProps) {
   if (!ready) {
     return (
       <>
+        <RunBar />
         <h1>Defend your choice</h1>
         <p class="empty">One moment…</p>
       </>
@@ -50,6 +52,7 @@ export function DefendScreen({ course, store }: DefendScreenProps) {
   if (!waiting || !scenario || !canDefend(scenario)) {
     return (
       <>
+        <RunBar />
         <h1>Defend your choice</h1>
         <p>There is no choice to defend just now. Some cards offer it once you have answered.</p>
         <p>
@@ -104,6 +107,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
   if (saved) {
     return (
       <div class="session">
+        <RunBar so={{ label: 'This Defend so far', done: 1, all: 1, left: 'Done' }} />
         <p class="about">Defend</p>
         <h1 ref={heading} tabIndex={-1}>
           {RESULT_WORDS[defendResult(saved.scores)]}
@@ -124,6 +128,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
   const decision = decisionOf(scenario.decision, course);
   return (
     <div class="session">
+      <RunBar so={{ label: 'This Defend so far', done: 0, all: 1, left: 'about 2 minutes left' }} />
       <p class="about">Defend · about 2 minutes</p>
       <h1>Defend your choice</h1>
       <p>{decision.question}</p>
@@ -138,7 +143,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
         The chat argues against it once. You answer in about 60 seconds, by voice or by typing. Name
         the constraint that decides, admit the cost, and say what would flip it.
       </p>
-      <section>
+      <section class="panel">
         <h2>1. Into the chat</h2>
         <HandOff
           prompt={defendPrompt(scenario, waiting, course)}
@@ -148,7 +153,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
           givesAway="The prompt tells the chat what a good answer holds."
         />
       </section>
-      <section>
+      <section class="panel">
         <h2>2. Back here</h2>
         {chat === undefined ? (
           <p>First choose your chat app above: it is kept with your scores.</p>
@@ -164,7 +169,7 @@ function OneDefend({ waiting, scenario, course, store }: OneDefendProps) {
       <p>
         <button
           type="button"
-          class="button"
+          class="button plain"
           onClick={() => {
             changeMemo({ defend: undefined });
             location.hash = '#/day';

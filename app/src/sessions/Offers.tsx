@@ -4,6 +4,7 @@ import type { Session } from '@tradeoff/content/schema';
 import type { ComponentChildren } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { type Day, aboutMinutes } from '../day/day.ts';
+import { Tile } from '../look/Rows.tsx';
 import { localDay } from '../schedule/days.ts';
 import { SESSION_KINDS } from './kinds.ts';
 import { putOffToday } from './memo.ts';
@@ -31,7 +32,7 @@ function Offer({ session, seconds, title, go, putOff, children }: OfferProps) {
 
   if (isPutOff) {
     return (
-      <section class="offer">
+      <section class="offer panel">
         <p ref={status} tabIndex={-1}>
           {putOff}
         </p>
@@ -39,8 +40,11 @@ function Offer({ session, seconds, title, go, putOff, children }: OfferProps) {
     );
   }
   return (
-    <section class="offer">
-      <h2>{title}</h2>
+    <section class="offer panel">
+      <header>
+        <Tile icon="chat" />
+        <h2>{title}</h2>
+      </header>
       <p>
         {session.title}, {aboutMinutes(seconds)} in your own chat app.{' '}
         {SESSION_KINDS[session.kind].what}
@@ -52,7 +56,7 @@ function Offer({ session, seconds, title, go, putOff, children }: OfferProps) {
         </a>
         <button
           type="button"
-          class="button"
+          class="button plain"
           onClick={() => {
             putOffToday(session.number, localDay(new Date()));
             setPutOff(true);

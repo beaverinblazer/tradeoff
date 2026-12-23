@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readCss, rulesOf } from '../css-rules.ts';
 
-const css = readCss(new URL('./sessions.css', import.meta.url)).replace(/@import[^;]+;/, '');
+const css = readCss(new URL('./sessions.css', import.meta.url));
 const rule = rulesOf(css);
 
 describe('the sessions’ styles', () => {
@@ -14,7 +14,6 @@ describe('the sessions’ styles', () => {
       '.result-form .scores label',
       '.result-form .weak',
       '.session summary',
-      '.session-list a',
     ]) {
       expect(rule(tapped), tapped).toContain('min-height: var(--touch)');
     }

@@ -2,6 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
 import { aboutMinutes } from '../day/day.ts';
+import { Hero } from '../look/Hero.tsx';
+import { Tile } from '../look/Rows.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import type { LocalDay } from '../schedule/days.ts';
@@ -93,12 +95,15 @@ export function FirstTestOffer(props: OfferProps) {
     );
   }
   return (
-    <section class="offer">
-      <h2>
-        {answered > 0
-          ? `The first test: ${answered} of ${answered + left.length} done`
-          : 'Before you start: a first test'}
-      </h2>
+    <section class="offer panel">
+      <header>
+        <Tile icon="flag" />
+        <h2>
+          {answered > 0
+            ? `The first test: ${answered} of ${answered + left.length} done`
+            : 'Before you start: a first test'}
+        </h2>
+      </header>
       <p>
         It shows how you judge designs today. The final test, at the end of the course, asks the
         same questions, so you can see how far you have come.
@@ -114,7 +119,7 @@ export function FirstTestOffer(props: OfferProps) {
         </a>
         <button
           type="button"
-          class="button"
+          class="button plain"
           onClick={() => {
             choose('later');
           }}
@@ -123,7 +128,7 @@ export function FirstTestOffer(props: OfferProps) {
         </button>
         <button
           type="button"
-          class="button"
+          class="button plain"
           onClick={() => {
             choose('never');
           }}
@@ -150,8 +155,8 @@ export function whatItAsks(again: number, others: number): string {
     : `It asks ${what}.`;
 }
 
-/** `isNext`: nothing else of the day comes before it. */
-export function FinalTestOffer({ isNext, ...props }: OfferProps & { isNext: boolean }) {
+/** `isNext`: nothing else of the day comes before it, so it is the one main thing. */
+export function FinalTestOffer({ isNext = false, ...props }: OfferProps & { isNext?: boolean }) {
   const { answered, left } = useTest('final', props);
   const { history } = useProgress(props.store);
   if (left.length === 0) return null;
@@ -160,13 +165,12 @@ export function FinalTestOffer({ isNext, ...props }: OfferProps & { isNext: bool
   );
   const asked = props.content.course.tests.final;
   const again = asked.filter((id) => first.has(id)).length;
-  return (
-    <section class="offer">
-      <h2>
-        {answered > 0
-          ? `The final test: ${answered} of ${answered + left.length} done`
-          : 'The final test'}
-      </h2>
+  const title =
+    answered > 0
+      ? `The final test: ${answered} of ${answered + left.length} done`
+      : 'The final test';
+  const about = (
+    <>
       <p>{whatItAsks(again, asked.length - again)} The last unit opens after it.</p>
       <p>
         {counted(left.length, 'question')}, {aboutMinutes(secondsFor(left.length))}. You see how it
@@ -177,6 +181,16 @@ export function FinalTestOffer({ isNext, ...props }: OfferProps & { isNext: bool
           {answered > 0 ? 'Go on with the final test' : 'Start the final test'}
         </a>
       </p>
+    </>
+  );
+  if (isNext) return <Hero title={title}>{about}</Hero>;
+  return (
+    <section class="offer panel">
+      <header>
+        <Tile icon="flag" />
+        <h2>{title}</h2>
+      </header>
+      {about}
     </section>
   );
 }
