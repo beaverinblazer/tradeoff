@@ -3,8 +3,9 @@
 For anyone who wants to change the app. To run it, see the
 [README](../README.md#run-it-on-your-own-computer).
 
-Each file begins with a comment on what it does and, where it isn't obvious, why. Each rule has a test whose
-name says it. So this page has only what you need to find your way, and what holds in more than one place.
+Most files begin with a comment on what they do, and comments further down say why where it isn't obvious.
+Each rule has a test whose name says it. So this page has only what you need to find your way, and what
+holds in more than one place.
 
 ## Commands
 

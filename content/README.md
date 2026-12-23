@@ -144,7 +144,7 @@ page, the ladder, the cards, and last the episodes with their diagram. Then go t
 
 - Exactly one reason decides. A second one that is true and speaks for the answer makes the card unfair:
   turn it into one that is true but beside the point, or that is wrong. No reason argues for another choice
-  than its own.
+  than its own, and none does the sum for the learner.
 - A wrong choice is something a colleague has really said. No jokes. In a compare card, wrong choices are
   true of one of the two cases.
 - The right choice is the longest one about as often as chance would have it: a third, and never more than
@@ -155,17 +155,18 @@ page, the ladder, the cards, and last the episodes with their diagram. Then go t
 - Two choices that lead to the same act test a word, not a judgment.
 - An accepted answer whose own `whatFlips` is already true in the text can't be accepted. `accepted` and
   `contested` are two things: three equal runs may leave an accepted answer, never `contested`.
-- When a fix changes the question, all its choices are new. When a `why` is rewritten, read it against every
-  choice and reason again: whoever picked a wrong one reads only that text.
+- When a fix changes the question, all its choices are new. When a `why` is rewritten, or an answer is
+  accepted later, read the `why` against every choice and reason again: whoever picked a wrong one reads
+  only that text.
 
 ### Each kind of card
 
 - **For each decision:** three quick cards, five that need a look, two that make one stop. Note which is
   which. Three blind runs that agree show a clear key, not a good card: they do a sum without noticing it.
-- **Shift:** `less` only if the choice still fits most of the case; work out which share. If it has lost its
-  ground, it is `much-less`, at most one in three. Don't forget `same` and `more`. The new fact covers
-  exactly what the reasoning covers, and the old harm stands on the card. An easy one gets harder by a
-  second half that cancels the obvious effect.
+- **Shift:** `less` only if the choice still fits most of the case; work out which share, for below half it
+  isn't `less`. If it has lost its ground, it is `much-less`, at most one in three. Don't forget `same` and
+  `more`. The new fact covers exactly what the reasoning covers, and the old harm stands on the card. An
+  easy one gets harder by a second half that cancels the obvious effect.
 - **Price:** something happens that makes the cost felt, and it couldn't have happened under the other
   options.
 - **Note:** it is read as "It follows that …", so its choices are consequences, about equally long. Of a
@@ -341,7 +342,7 @@ the tests.
 | --- | --- |
 | 93, the time of a future event | Nothing on time zones or clock changes. Reports, peaks, work at a set time and the note on clocks stay in one country |
 | 95, where the code of several services is kept | Nothing on how many repositories there are (near 14, 15, 36 and the note on infrastructure as files). Notes on shared code don't weigh sharing it between services |
-| 96, what happens when a user deletes something | Nothing on marking a record as deleted, a bin, or bringing one record back (near 12, 33, 45, and the notes on files and on tables that only grow) |
+| 96, what happens when a user deletes something | Nothing on marking a record as deleted, a bin, or bringing one record back (near 12, 33, 45, and the notes on files and on tables that only grow). GitLab's report, cited in 45, touches on it: quote only its part on backups |
 | 97, how someone without an account sees one thing | Nothing on what makes a link safe to share. 94 uses a signed link for a user we know; 43, 44 and 46 don't use shared links as an example |
 | 98, what tests use in place of another system | Nothing on that in 71 or in the notes on breaking things on purpose and on checking a design with a model |
 
