@@ -8,9 +8,9 @@ a bad version must be easy to take back.
 ## Deploying
 
 The site is the Cloudflare Pages project `tradeoffapp`. It gets its files by upload and is not connected to
-GitHub. Learners use <https://tradeoff.beaverinblazer.site>. An upload lands at
-`https://tradeoffapp.pages.dev`, which answers with the same app. A browser keeps progress for each address
-apart, so point people to the first one only.
+GitHub. Learners use <https://tradeoff.beaverinblazer.site>. An upload lands at the project's own address at
+Cloudflare, which answers with the same app. A browser keeps progress for each address apart, so point
+people to the first one only.
 
 The deploy token and the account id stand in the clone's `.env`, which git ignores. Never put them in a
 commit or a worktree. Every worktree of the clone reads that one file.
@@ -46,9 +46,9 @@ CLOUDFLARE_ACCOUNT_ID=...
    ```
 
 The deploy runs `./tradeoff check`, makes a new build of the checked-out `main`, writes the commit into it
-as `version.txt`, checks the build and uploads it. Then it asks `tradeoffapp.pages.dev/version.txt`, up to
-ten times, until that commit is there. If it never is, the deploy fails, but the upload has happened: look
-at the site.
+as `version.txt`, checks the build and uploads it. Then it asks the project's own address for `version.txt`,
+up to ten times, until that commit is there. If it never is, the deploy fails, but the upload has happened:
+look at the site.
 
 It sends nothing:
 
