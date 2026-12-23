@@ -80,12 +80,16 @@ describe('a new version', () => {
     expect(device.asked).toContain('/assets/files-two.js');
   });
 
-  it('that lacks one file is not taken: the old one goes on whole', async () => {
+  it.each([
+    ['answers that there is none', {}],
+    ['answers with the app’s page', { '/assets/files-two.js': pageOf('v2') }],
+  ])('that lacks one file, for which the site %s, is not taken', async (_, answer) => {
     const device = new Device({});
     const old = await device.update('v1');
+    const { '/assets/files-two.js': course, ...others } = siteOf('v2', 'two');
+    expect(course).toBeDefined();
     const release = await releaseOf('v2', siteOf('v2', 'two'));
-    // Pages answers with its page for the course that is not there.
-    device.site = { ...siteOf('v2', 'two'), '/assets/files-two.js': pageOf('v2') };
+    device.site = { ...others, ...answer };
     const next = await device.worker(release);
     await expect(next.install()).rejects.toThrow(
       '/assets/files-two.js is not the one of version v2',

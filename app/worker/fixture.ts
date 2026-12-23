@@ -35,8 +35,14 @@ const TYPES: Readonly<Record<string, string>> = { js: 'text/javascript', svg: 'i
 export const typeOf = (path: string) => TYPES[path.split('.')[1] ?? ''] ?? 'text/html';
 
 /** As it comes from the network: with its type, and packed on the way. */
-const sent = (path: string, text: string) =>
-  new Response(text, { headers: { 'Content-Type': typeOf(path), 'Content-Encoding': 'br' } });
+const sent = (path: string, text: string, status = 200) =>
+  new Response(text, {
+    status,
+    headers: { 'Content-Type': typeOf(path), 'Content-Encoding': 'br' },
+  });
+
+/** What Pages answers with, and 404, for a file it does not have. */
+const NO_SUCH_PAGE = '<!DOCTYPE html><title>No such page</title>';
 
 class MemoryCache {
   readonly entries = new Map<string, Response>();
@@ -94,9 +100,8 @@ export class Device {
     this.asked.push(path);
     await Promise.resolve();
     if (!this.isOnline) throw new TypeError('no network');
-    // Pages answers for a file it does not have with the app's page, and 200.
     const text = this.site[path];
-    return text === undefined ? sent('/', this.site['/'] ?? '') : sent(path, text);
+    return text === undefined ? sent('/404', NO_SUCH_PAGE, 404) : sent(path, text);
   }
 
   /** The browser starts the site's worker, as its code does with this release as its first line. */

@@ -27,6 +27,11 @@
   flex: 1 1 14rem;
 }
 
+/* In line with the text, when it stands under it. */
+.new-home .button {
+  padding-inline: 0;
+}
+
 .day .under {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

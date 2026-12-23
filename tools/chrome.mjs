@@ -18,7 +18,8 @@ const TYPES = {
 
 /**
  * Serves `site.folder`, which can be changed on the way: that is a deploy. As Cloudflare Pages does,
- * it answers with 404.html for what is not there; without one, with the app's page. `site.wait`, if set, holds up an address.
+ * it answers with 404.html for what is not there; without one, with the app's page. `site.wait`, if
+ * set, holds up an address.
  */
 export async function serve(folder) {
   const close = () => {

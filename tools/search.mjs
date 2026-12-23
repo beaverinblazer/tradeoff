@@ -167,7 +167,8 @@ function filesProblems(site) {
     if (!isKeptOut(none)) problems.push('404.html may be listed by search engines');
     if (!none.includes('<a href="/">')) problems.push('404.html does not lead to the app');
   }
-  if (/noindex/i.test(read('_headers') ?? '')) problems.push('_headers keeps search engines out');
+  if (/noindex|x-robots-tag:.*\bnone\b/i.test(read('_headers') ?? ''))
+    problems.push('_headers keeps search engines out');
   if (!existsSync(join(site, 'share.png'))) problems.push('missing: share.png');
   else if (sizeOf(join(site, 'share.png')) !== '1200 by 630') {
     problems.push('share.png is not a PNG of 1200 by 630');

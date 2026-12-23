@@ -71,9 +71,11 @@ test('nothing tells a search engine to leave the page out, neither a tag nor a h
     head('<meta name="robots" content="noindex">'),
     head('<meta content="none" name="googlebot">'),
   );
-  const dir = site();
-  writeFileSync(join(dir, '_headers'), '/*\n  X-Robots-Tag: noindex\n');
-  assert.deepEqual(searchProblems(dir), ['_headers keeps search engines out']);
+  for (const said of ['noindex', 'googlebot: none']) {
+    const dir = site();
+    writeFileSync(join(dir, '_headers'), `/*\n  X-Robots-Tag: ${said}\n`);
+    assert.deepEqual(searchProblems(dir), ['_headers keeps search engines out']);
+  }
 });
 
 test('the canonical address is the home address, once, also where the old one serves the page', () => {
