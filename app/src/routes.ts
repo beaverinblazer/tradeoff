@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-// The screens the shell can show; later issues add theirs here.
+// The screens the shell can show.
 const Route = z.enum([
   'today',
   'day',

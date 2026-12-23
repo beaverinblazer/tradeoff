@@ -34,14 +34,13 @@ describe('offline', () => {
     }
   });
 
-  it('the device test page, version.txt, the worker and other sites are never answered for', async () => {
+  it('version.txt, the worker, an address where nothing is and other sites are never answered for', async () => {
     const worker = await new Device({}).update('v1');
     const others = [
-      '/device-test/',
-      '/device-test/index.html',
       '/version.txt?abc',
       '/sw.js',
       '/nowhere',
+      '/nowhere/',
       'https://elsewhere.test/',
       `https://elsewhere.test${script('v1')}`,
     ];

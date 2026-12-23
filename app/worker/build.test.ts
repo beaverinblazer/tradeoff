@@ -18,7 +18,6 @@ const good = {
   'index.html': `<html>${versionTag('dev')}${nameTag('dev')}</html>`,
   'assets/index-aaaaaaaa.js': 'script',
   'icons/icon.svg': '<svg/>',
-  'device-test/index.html': 'device test',
   'version.txt': 'abc',
 };
 let count = 0;
@@ -34,7 +33,7 @@ const versionOf = async (files: Record<string, string>, name = NAME) =>
   (await releaseOf(site(files), name)).version;
 
 describe('the release', () => {
-  it('has every file of the app, but not the device test page, version.txt or the worker', async () => {
+  it('has every file of the app, but not version.txt or the worker', async () => {
     const { files } = await releaseOf(site({ ...good, 'sw.js': 'old' }), NAME);
     expect(Object.keys(files)).toEqual(['/assets/index-aaaaaaaa.js', '/icons/icon.svg']);
   });

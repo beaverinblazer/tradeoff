@@ -95,7 +95,7 @@ export async function forget(): Promise<void> {
 
 /**
  * Which file of the app a request is for; undefined for everything the worker must leave alone, such
- * as the device test page and version.txt.
+ * as version.txt and an address where nothing is.
  */
 export function fileFor(release: Release, request: Request): string | undefined {
   const { origin, pathname } = new URL(request.url);
