@@ -8,8 +8,9 @@ about a company that grows from one server to millions of users, and AI sessions
 design reviews, teach-backs) that run in the chat app you already have: Claude or ChatGPT.
 No account, no API key; your progress stays in your browser.
 
-The app is at <https://tradeoffapp.pages.dev>. Status: the course is complete, from the first episode
-to the closing unit, with a test before it and one at its end. The app runs a whole day (reviews, messy
+The app is at <https://tradeoff.beaverinblazer.site>. The same app also answers at
+<https://tradeoffapp.pages.dev>, but a browser keeps progress for each address apart, so stay with one, or
+take it along with Export and Import. Status: the course is complete, from the first episode to the closing unit, with a test before it and one at its end. The app runs a whole day (reviews, messy
 case, episode, new decisions), has a page for each decision and a progress screen, keeps and backs up
 progress, runs offline and can be installed. The [device test](docs/proofs/README.md#device-test) from
 before the app was built is still at `/device-test/`.
