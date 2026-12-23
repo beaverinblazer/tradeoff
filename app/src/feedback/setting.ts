@@ -4,9 +4,9 @@
 export interface Service {
   /** Where a message is sent to. */
   address: string;
-  /** The private repository in which the service makes an issue of it: never the one with the code. */
+  /** The repository in which the service makes an issue of it. It is public, and the form says so. */
   repository: string;
-  /** Begins the title of each issue, since several apps share the repository. */
+  /** Begins the title of each issue, so that a learner's message is told from our own issues. */
   app: string;
   /** The app's own address. The service asks for a page, and is told this for every one. */
   site: string;
@@ -14,13 +14,13 @@ export interface Service {
 
 export const SERVICE: Service = {
   address: 'https://bugdrop.neonwatty.workers.dev/api/feedback',
-  repository: 'beaverinblazer/app-feedback',
+  repository: 'beaverinblazer/tradeoff',
   app: 'Tradeoff',
   site: 'https://tradeoffapp.pages.dev/',
 };
 
 /** While it is false, the app offers no feedback and says nothing about it. */
-export const TAKES_FEEDBACK = false as boolean;
+export const TAKES_FEEDBACK = true as boolean;
 
 /** The page where someone can pay for a coffee. While it is empty, nothing about it shows. */
 export const COFFEE_ADDRESS = '';

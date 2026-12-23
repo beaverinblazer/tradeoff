@@ -1,4 +1,4 @@
-// "Give feedback": a message of a few words and files, which makes an issue in our private
+// "Give feedback": a message of a few words and files, which makes an issue in our public
 // repository. It has no name or mail address in it, and nothing goes out before Send is pressed.
 import type { TargetedEvent } from 'preact';
 import { useContext, useEffect, useId, useRef, useState } from 'preact/hooks';
@@ -17,6 +17,7 @@ import {
   STILL_HERE,
   THANKS,
   TOO_MANY_FILES,
+  WHO_READS_IT,
   tooLong,
   whatIsSent,
 } from './words.ts';
@@ -220,14 +221,20 @@ export function FeedbackForm({ about }: { about?: About | undefined }) {
         {files.some(({ isAsItWas }) => isAsItWas) && <p class="aside warns">{AS_IT_WAS}</p>}
       </div>
       <div class="aside sent">
-        <Icon name="lock" size={20} />
-        <div>
-          <p>{whatIsSent(about?.kind)}</p>
-          <p>{HOW_IT_GOES}</p>
-        </div>
+        <p>{whatIsSent(about?.kind)}</p>
+        <p>{HOW_IT_GOES}</p>
       </div>
+      <p class="public" id={`${id}-public`}>
+        <Icon name="eye" size={20} />
+        <span>{WHO_READS_IT}</span>
+      </p>
       {/* It keeps the focus while it sends, so it is not disabled. */}
-      <button type="submit" class="button main send" aria-disabled={step !== 'writing'}>
+      <button
+        type="submit"
+        class="button main send"
+        aria-describedby={`${id}-public`}
+        aria-disabled={step !== 'writing'}
+      >
         {isSending ? 'Sending…' : 'Send'}
       </button>
       <p role="status" class="said">

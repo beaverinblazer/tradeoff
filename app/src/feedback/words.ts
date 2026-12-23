@@ -51,6 +51,9 @@ export const tooLong = (over: number) =>
 export const whatIsSent = (what: string | undefined) =>
   `What is sent: your choice above, your words, your files${what === undefined ? '' : `, which ${what} it is about`} and the app’s version. Nothing about you, your answers or your progress.`;
 export const HOW_IT_GOES =
-  'It goes through the BugDrop service to GitHub. Please leave out names, addresses and other personal data. You need no account, so we can’t write back.';
+  'It goes through the BugDrop service to GitHub. Please leave out names, addresses and other personal data, in your files too. You need no account, so we can’t write back.';
+/** Beside Send, the last thing read before it. Another app's repository may not be public. */
+export const WHO_READS_IT =
+  'Anybody can read your message and open its files on GitHub. They may stay in its history even if we delete them.';
 
 export const THANKS = 'Thank you. Your message has arrived.';

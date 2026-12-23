@@ -11,7 +11,7 @@ describe('the build', () => {
 
   it('says in one line where feedback goes, or that it is switched off and where', () => {
     expect(whereFeedbackGoes(true, SERVICE)).toBe(
-      'feedback: it goes to beaverinblazer/app-feedback by bugdrop.neonwatty.workers.dev',
+      'feedback: it goes to beaverinblazer/tradeoff by bugdrop.neonwatty.workers.dev',
     );
     expect(whereFeedbackGoes(false, SERVICE)).toMatch(
       /^feedback: switched off in app\/src\/feedback\/setting\.ts, .+$/,
@@ -24,7 +24,7 @@ describe('the build', () => {
         'is not an https address',
       );
     }
-    for (const repository of ['', 'app-feedback', 'https://github.com/a/b']) {
+    for (const repository of ['', 'tradeoff', 'https://github.com/a/b']) {
       expect(() => whereFeedbackGoes(true, { ...SERVICE, repository }), repository).toThrow(
         'is not a repository',
       );
@@ -37,9 +37,5 @@ describe('the build', () => {
       'coffee: the link leads to https://example.com/me',
     );
     expect(() => whereCoffeeLeads('javascript:alert(1)')).toThrow('is not an https address');
-  });
-
-  it('never sends feedback to the repository with the code', () => {
-    expect(SERVICE.repository).not.toBe('beaverinblazer/tradeoff');
   });
 });

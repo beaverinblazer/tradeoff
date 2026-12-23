@@ -372,7 +372,10 @@ describe('the privacy note', () => {
     expect(text).toContain('send nothing until you press Send');
     expect(text).toContain('nothing about you, your answers or your progress');
     expect(text).toContain('we can’t write back');
-    expect(text).toMatch(/It goes to BugDrop, .* GitHub/);
+    expect(text).toMatch(/It goes to BugDrop, .* our public project at GitHub/);
+    expect(text).toContain('Anybody can read your words there, open your files and copy them.');
+    expect(text).toContain('they may stay in GitHub’s history');
+    expect(text).not.toMatch(/private/i);
     expect(text).toContain('BugDrop sees your internet address');
     expect(text).toContain('A video or a PDF goes as it is. Please send no personal data.');
     expect(text).toContain('so does the coffee link');
