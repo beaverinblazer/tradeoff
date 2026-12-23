@@ -56,15 +56,12 @@ is public. So everything ships finished: content, tests, docs.
 - "It depends" is written as its conditions. Numbers are marked approximate, with the year.
 
 ## Issues
-- Work is tracked as GitHub issues in this repository. Epics are issues labelled `epic`, with their
-  work as sub-issues. Milestones are the plan's phases.
+- Work is tracked as GitHub issues in this repository; there is no project board. Issue numbers up to #76
+  in commits are from building the first version.
 - Each issue's body starts with **Current state**: what is done, what is next, open questions. At
   the end of every step, rewrite it and add a comment saying what was done and why.
 - An open issue is agreed and buildable; closed means joined. An agreement made in a conversation
   goes onto its issue before it is built.
-- The issues are on project board 5 (`gh project item-list 5 --owner beaverinblazer`). Its Status says
-  where each issue is: the builder moves its issue to In Progress when it starts; closing it after
-  it joins `main` makes it Done.
 - Docs say how things are now; a change updates the docs it touches in the same commit.
 
 ## Sessions

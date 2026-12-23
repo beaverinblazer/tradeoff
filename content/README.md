@@ -532,6 +532,23 @@ goes, the grading step and the format of the result code (`app/src/sessions/prom
 Defend and Ask why have no files: their prompts are made from the card. The check measures the longest one
 each card can give, which also has to fit 6,000 characters.
 
+## Sources to open again
+
+Every source was last opened on 22 December 2026. What is due next:
+
+- **January 2027: the Estonian Accounting Act, § 12** (`content/sources/estonia-accounting-act.json`). We cite
+  the wording in force until 31 December 2026: invoices are kept for seven years from the end of the financial
+  year. Open the one in force from January. It is used in decision 33, its ladder, and the scenario
+  `keep-the-receipt-on-the-last-page`.
+- **Once the EU has decided on the ranking rule** (Regulation 2019/1150, Article 5; [the
+  procedure](https://oeil.europarl.europa.eu/oeil/en/procedure-file?reference=2025/0360%28COD%29)). Decision 59
+  says that its repeal is proposed and not decided, and the scenario `top-on-page-four` rests on the rule too.
+- **By 22 June 2027: everything with a `checked` date.** Read each again with its sources, then set the new
+  date. After that day the content check fails, and nothing can be deployed. To list them:
+  `git grep -l '"checked"' content`.
+
+A card whose text changes needs three fresh blind runs.
+
 ## Adding a rule
 
 A rule about one file goes into its schema. A rule between files, or one that needs today's date, is
