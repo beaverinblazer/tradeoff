@@ -72,7 +72,8 @@ The learner's progress is a log of what they did, in the browser's IndexedDB. Ev
 from it.
 
 - **Entries are only added.** Nothing changes or deletes one, so two open tabs can't overwrite each other.
-  What can't be read is counted, told and exported as it is, and the rest works.
+  What can't be read is counted, told and exported as it is, and the rest works. A log that a newer version
+  saved is not written to.
 - **Nothing about the schedule or the day is saved.** Both are worked out again after each answer. When a
   rule or the course changes, the log stays, and the next days follow from it.
 - **Small things stand apart,** in local storage, and are not in the export: the place in an episode, the

@@ -102,8 +102,9 @@ five weeks ([Cepeda et al. 2008](https://digitalcommons.usf.edu/psy_facpub/1766/
 cost about five points of recall at the end, and make the course some 70 days shorter.
 
 **A day** has at most 20 minutes, by the app's own estimate: the episode or an AI session, new cards for at
-most 4 minutes, a messy case, and reviews in the time that is left. If more than 15 minutes of reviews wait,
-the day is for them alone, but never two such days running. A break makes no day longer.
+most 4 minutes, a messy case, and reviews in the time that is left. Messy cases and Defends are slow, so
+there are at most three of them. If more than 15 minutes of reviews wait, the day is for them alone, but
+never two such days running. A break makes no day longer.
 
 **The whole course.** The table shows made-up learners who miss one day in six (`./tradeoff days`):
 
@@ -136,7 +137,8 @@ the weak decisions come back as reviews the next day. If the code gets lost, you
 - **The code goes by paste,** not by a link. ChatGPT often makes such links unclickable, and on a phone they
   open in a browser that doesn't have your progress.
 - **Nothing depends on one vendor.** The prompt holds everything, in at most 6,000 characters, and it is
-  always on the clipboard in case a pre-filled link stops working.
+  always on the clipboard in case a pre-filled link stops working. Of these links only the one into Claude's
+  desktop app is official; the others worked on a laptop in December 2026.
 - **The AI is told to hold its ground,** and to grade in a separate step, with your own words as evidence.
   You could still talk it into a better score. So scores are coaching notes, not measurements.
 - **Never paste documents of your employer,** and look up its rules on AI tools.
