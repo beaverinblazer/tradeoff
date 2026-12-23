@@ -361,7 +361,7 @@ Nothing checks system design content the way Vabamorf checked Redel's Estonian, 
 - **No copied book text or figures:** DDIA is summarised in our own words.
 - **“Report a problem”** on every answered card, episode, decision page, concept note and AI session, and one about the app on the back-up page. “Give feedback” on Help takes a problem, an idea or a question.
 
-**No human review before release.** The course ships, and learners' reports do the checking. With no server, a report cannot reach you by itself, so a form in the app sends it through a free service, [BugDrop](https://github.com/bugdrophq/bugdrop), which makes a GitHub issue of it in a private repository of its own, never the one with the code. It takes a few words and up to 5 files, with no account, name or mail address, so nobody can write back. With them go only the kind, the item's id, the kind of screen and the app's version; a question of a test goes by its opening words, since its id could name the answer. Nothing about the learner's answers or progress is in it, and place and camera data are taken out of pictures. The form says all this before anything is sent. The service and the repository stand in one setting, with a switch; while it is off, the app says nothing about feedback. Fixes go out as a new version of the site, which the app picks up on its next opening.
+**No human review before release.** The course ships, and learners' reports do the checking. With no server, a report cannot reach you by itself, so a form in the app sends it through a free service, [BugDrop](https://github.com/bugdrophq/bugdrop), which makes a GitHub issue of it in this repository, `beaverinblazer/tradeoff`. The repository is public, so anybody can read a message and its files, and the form says so beside Send. It takes a few words and up to 5 files, with no account, name or mail address, so nobody can write back. With them go only the kind, the item's id, the kind of screen and the app's version; a question of a test goes by its opening words, since its id could name the answer. Nothing about the learner's answers or progress is in it, and place and camera data are taken out of pictures. The form says what is sent before anything goes out. The service and the repository stand in one setting, with a switch; while it is off, the app says nothing about feedback. Fixes go out as a new version of the site, which the app picks up on its next opening.
 
 ## How AI works without a server
 
@@ -404,7 +404,7 @@ A clickable link back was considered and rejected:
 - **A Claude page:** lives on claude.ai, not your domain.
 - **Custom GPTs, Projects:** retired, changing, or not shareable publicly.
 
-**Privacy.** Nothing is collected and there are no cookies, so the privacy note is short. It is on Help (`app/src/progress/Privacy.tsx`) and says what is saved and where, that nothing of it is sent, that Cloudflare sees ordinary web requests, and that sessions happen in your own chat app under its own terms. While feedback is switched on, it also says what a message holds, which services it goes through and what they see. A change to what the app saves or sends changes the note in the same commit.
+**Privacy.** Nothing is collected and there are no cookies, so the privacy note is short. It is on Help (`app/src/progress/Privacy.tsx`) and says what is saved and where, that nothing of it is sent, that Cloudflare sees ordinary web requests, and that sessions happen in your own chat app under its own terms. While feedback is switched on, it also says what a message holds, which services it goes through, what they see, and that anybody can read it. A change to what the app saves or sends changes the note in the same commit.
 
 **The coffee link.** The course is free. One plain link on Help and one at the end of the course lead to a page where somebody can pay for a coffee; never in a lesson, and nothing of that page is loaded in the app. While its address is empty, nothing about it shows.
 
@@ -464,4 +464,3 @@ The biggest risk is an app that makes you good at cards but not at design review
 **Open questions**
 
 - [ ] Which domain name will it use?
-- [ ] When is feedback switched on? The form is built; the service still has to be connected to its repository, and one real message has to arrive (README, "Feedback from learners").
