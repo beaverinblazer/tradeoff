@@ -9,7 +9,7 @@ import { pause, serve, startChrome } from './chrome.mjs';
 import { changedIn, savedBy } from './saved.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
-const LIVE = 'https://tradeoffapp.pages.dev/version.txt';
+const LIVE = 'https://tradeoff.beaverinblazer.site/version.txt';
 
 const git = (...args) =>
   execFileSync('git', args, {

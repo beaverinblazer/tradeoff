@@ -88,7 +88,8 @@ CLOUDFLARE_API_TOKEN="$CLOUDFLARE_API_TOKEN" CLOUDFLARE_ACCOUNT_ID="$CLOUDFLARE_
   pnpm exec wrangler pages deploy app/dist --project-name "$project" --branch main
 
 # The upload can succeed and the site still serve something else; a new build takes a while to
-# appear, so it is asked for up to ten times. The query keeps a cached answer out.
+# appear, so it is asked for up to ten times. The query keeps a cached answer out. The project's own
+# address is asked, not the one learners use: the upload lands there, whatever other address leads to it.
 url="https://$project.pages.dev/version.txt"
 tries=1
 while :; do

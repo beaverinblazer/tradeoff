@@ -16,7 +16,7 @@ export const SERVICE: Service = {
   address: 'https://bugdrop.neonwatty.workers.dev/api/feedback',
   repository: 'beaverinblazer/tradeoff',
   app: 'Tradeoff',
-  site: 'https://tradeoffapp.pages.dev/',
+  site: 'https://tradeoff.beaverinblazer.site/',
 };
 
 /** While it is false, the app offers no feedback and says nothing about it. */
