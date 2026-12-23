@@ -26,11 +26,15 @@ describe('the diagram’s styles', () => {
     expect(rule('.diagram .canvas text')).toContain('font-kerning: none;');
   });
 
-  it('the phone the layout knows is 360px less the screen’s sides', () => {
-    expect(tokens).toContain('--space-3: 16px;');
+  it('the phone the layout knows is 360px less the screen’s sides and the ground’s', () => {
+    expect(tokens).toContain('--side: 20px;');
     const app = readCss(new URL('../app.css', import.meta.url));
-    expect(rulesOf(app)('.screen')).toContain('padding: var(--space-4) var(--space-3);');
-    expect(PHONE).toBe(360 - 2 * 16);
+    expect(rulesOf(app)('.screen')).toContain('padding: var(--space-2) var(--side)');
+    const [narrow = ''] = css.split('@media (min-width: 48rem) {');
+    const frame = rulesOf(narrow)('.diagram .frame');
+    expect(frame).toContain('margin-inline: -12px;');
+    expect(frame).toContain('padding: var(--space-3) 8px;');
+    expect(PHONE).toBe(360 - 2 * 20 + 2 * 12 - 2 * 8);
   });
 
   it('nothing moves for a learner who asked for less motion', () => {
@@ -56,7 +60,9 @@ describe('the diagram’s styles', () => {
   });
 
   it('no line shows through a label', () => {
-    expect(rule('.diagram .note > rect')).toContain('fill: var(--bg)');
+    // The colour of the ground it stands on.
+    expect(rule('.diagram .frame')).toContain('background: var(--soft)');
+    expect(rule('.diagram .note > rect')).toContain('fill: var(--soft)');
   });
 
   it('a focused part has a visible ring', () => {

@@ -45,7 +45,10 @@ function useRoom() {
     const element = frame.current;
     if (!element) return;
     const measure = () => {
-      if (element.clientWidth > 0) setRoom(element.clientWidth / unit());
+      const { paddingLeft, paddingRight } = getComputedStyle(element);
+      const sides = (parseFloat(paddingLeft) || 0) + (parseFloat(paddingRight) || 0);
+      const width = element.clientWidth - sides;
+      if (width > 0) setRoom(width / unit());
     };
     measure();
     const observer = new ResizeObserver(measure);

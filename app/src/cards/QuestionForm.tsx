@@ -170,6 +170,7 @@ export function ConfidenceTaps({ missing, onConfidence }: ConfidenceTapsProps) {
           <button
             key={confidence}
             type="button"
+            class="button soft"
             aria-disabled={missing !== undefined}
             aria-describedby={`${id}-hint`}
             onClick={() => {
@@ -200,6 +201,7 @@ export function AnswerButton({ missing, onAnswer }: AnswerButtonProps) {
       <div class="taps">
         <button
           type="button"
+          class="button main"
           aria-disabled={missing !== undefined}
           aria-describedby={id}
           onClick={() => {
