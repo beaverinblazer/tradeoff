@@ -1,12 +1,12 @@
 // The course's diagrams, then made-up ones, to look at in the dev server; not part of the build.
+import '../src/tokens.css';
+import '../src/app.css';
 import { type Diagram as DiagramItem, partsAt, stepsOf } from '@tradeoff/content/schema';
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { Diagram } from '../src/diagram/Diagram.tsx';
 import { company, line, longWords, outbox, replicas, shop } from '../src/diagram/fixture.ts';
 import type { Marks } from '../src/diagram/words.ts';
-import '../src/tokens.css';
-import '../src/app.css';
 import { files } from './files.ts';
 import { writtenIn } from './written.ts';
 

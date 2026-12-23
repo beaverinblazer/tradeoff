@@ -4,23 +4,45 @@
   --surface: #ffffff;
   --text: #1c1b19;
   --muted: #5f5c54;
+  /* Only parts one thing from the next; what has to be seen to be used has --edge. */
   --line: #e4e1d8;
+  --edge: #85827a;
   --accent: #1f5fbf;
   --on-accent: #ffffff;
+  --soft: #e8effa;
+  --hero: #1f5fbf;
+  --hero-text: #ffffff;
+  --hero-muted: #dbe7fa;
+  --hero-button: #ffffff;
+  --hero-button-text: #1a4f9f;
+  --sun: #ffe9a8;
   --right: #1d7a3e;
+  --right-soft: #dff2e5;
   --wrong: #b3261e;
+  --wrong-soft: #fbe3e1;
   --highlight: #ffe9a8;
+  --highlight-text: #5a4300;
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
-  --radius: 12px;
+  --space-5: 32px;
+  /* Between a phone's edge and what is on the screen. */
+  --side: 20px;
+  --radius: 14px;
+  --radius-card: 16px;
+  --radius-hero: 20px;
   --touch: 44px;
   --font: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --strong: 650;
+  --text-tiny: 0.8125rem;
   --text-small: 0.875rem;
   --text-base: 1rem;
-  --text-title: 1.5rem;
+  --text-part: 1.125rem;
+  --text-title: 1.4375rem;
+  --text-screen: 1.75rem;
   --measure: 40rem;
+  --menu: 13.125rem;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -28,12 +50,23 @@
     --bg: #141412;
     --surface: #1e1e1b;
     --text: #f1efe8;
-    --muted: #a09d93;
+    --muted: #a9a69c;
     --line: #34332e;
+    --edge: #8a877d;
     --accent: #7fb0ff;
     --on-accent: #0c1a33;
+    --soft: #1d2a40;
+    --hero: #1b3f78;
+    --hero-text: #ffffff;
+    --hero-muted: #cfe0fb;
+    --hero-button: #7fb0ff;
+    --hero-button-text: #0c1a33;
+    --sun: #ffe9a8;
     --right: #6fd08c;
+    --right-soft: #173a24;
     --wrong: #ff9a90;
+    --wrong-soft: #44201d;
     --highlight: #57471a;
+    --highlight-text: #ffe9a8;
   }
 }

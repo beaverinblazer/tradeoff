@@ -1,51 +1,27 @@
+@import './look/look.css';
+
 * {
   box-sizing: border-box;
+}
+
+/* What takes the focus is not hidden under the tabs. */
+html:has(.tabs) {
+  scroll-padding-bottom: 6rem;
 }
 
 body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font: var(--text-base) / 1.5 var(--font);
+  font: var(--text-base) / 1.45 var(--font);
 }
 
+/* A phone's notch and rounded corners keep their room. */
 .shell {
   display: flex;
   flex-direction: column;
   min-height: 100dvh;
-}
-
-.masthead {
-  border-bottom: 1px solid var(--line);
-  background: var(--surface);
-  padding-top: env(safe-area-inset-top);
-}
-
-.masthead nav {
-  display: flex;
-  flex-wrap: wrap;
-  max-width: var(--measure);
-  margin: 0 auto;
-  /* With the links' own padding, the name lines up with the screen below. */
-  padding: 0 calc(var(--space-3) - var(--space-1));
-}
-
-.masthead a {
-  display: flex;
-  align-items: center;
-  min-height: var(--touch);
-  padding: 0 var(--space-1);
-  color: var(--text);
-  text-decoration: none;
-}
-
-.masthead .name {
-  margin-right: auto;
-  font-weight: 700;
-}
-
-.masthead a[aria-current='page'] {
-  text-decoration: underline;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left);
 }
 
 a {
@@ -58,12 +34,87 @@ a:focus-visible {
   outline-offset: -2px;
 }
 
+/* The tabs: at the bottom of a phone, though they come first for a keyboard. */
+.tabs {
+  position: sticky;
+  bottom: 0;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  order: 1;
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  padding: 6px 8px max(8px, env(safe-area-inset-bottom));
+}
+
+.tabs strong {
+  display: none;
+}
+
+.tabs a {
+  display: flex;
+  flex: 1 0 auto;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-width: 25%;
+  min-height: 60px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: var(--text-tiny);
+  text-decoration: none;
+}
+
+.tabs a > span:first-child {
+  display: flex;
+  border-radius: 14px;
+  padding: 3px 16px;
+}
+
+.tabs a[aria-current] {
+  color: var(--accent);
+  font-weight: var(--strong);
+}
+
+.tabs a[aria-current] > span:first-child {
+  background: var(--soft);
+}
+
+/* A phone on its side, or with large letters, has no room to give away. */
+@media (max-height: 26rem), (max-width: 15rem) {
+  .tabs {
+    position: static;
+    /* At the very end of a long screen nobody would find them. */
+    order: 0;
+    border-top: 0;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 8px;
+  }
+
+  html:has(.tabs) {
+    scroll-padding-bottom: 0;
+  }
+}
+
+/* Two and two, where four do not fit. */
+@media (max-width: 15rem) {
+  .tabs a {
+    min-width: 50%;
+  }
+}
+
 .screen {
   flex: 1;
   width: 100%;
-  max-width: var(--measure);
+  min-width: 0;
+  max-width: calc(var(--measure) + 2 * var(--side));
   margin: 0 auto;
-  padding: var(--space-4) var(--space-3);
+  padding: var(--space-2) var(--side) calc(var(--space-4) + env(safe-area-inset-bottom));
+}
+
+.tabs + .screen {
+  padding-top: 0.875rem;
 }
 
 /* It takes the focus when the screen changes, which needs no ring. */
@@ -71,27 +122,82 @@ a:focus-visible {
   outline: none;
 }
 
-.screen h1 {
+:where(.screen) h1 {
   margin: 0 0 var(--space-3);
-  font-size: var(--text-title);
-}
-
-/* An installed app reaches under the phone's home bar. */
-.foot {
-  width: 100%;
-  max-width: var(--measure);
-  margin: 0 auto;
-  padding: 0 var(--space-3) env(safe-area-inset-bottom);
-  font-size: var(--text-small);
-}
-
-.foot a {
-  display: inline-flex;
-  align-items: center;
-  min-height: var(--touch);
-  color: var(--muted);
+  font-size: var(--text-screen);
+  letter-spacing: -0.01em;
+  line-height: 1.15;
 }
 
 .empty {
   color: var(--muted);
+}
+
+/* A laptop: the tabs are a menu at the side, and the wide screens use the room. */
+@media (min-width: 48rem) {
+  .shell:has(.tabs) {
+    flex-direction: row;
+  }
+
+  .tabs {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    flex: none;
+    flex-flow: column nowrap;
+    gap: 6px;
+    order: 0;
+    width: var(--menu);
+    height: 100dvh;
+    border-top: 0;
+    border-right: 1px solid var(--line);
+    padding: 28px 16px;
+    overflow-y: auto;
+  }
+
+  .tabs strong {
+    display: block;
+    padding: 0 14px 12px;
+    color: var(--accent);
+    font-size: 1.3125rem;
+  }
+
+  .tabs a {
+    flex: none;
+    flex-direction: row;
+    justify-content: flex-start;
+    gap: 12px;
+    min-width: 0;
+    min-height: 48px;
+    padding: 0 14px;
+    color: var(--text);
+    font-size: var(--text-base);
+  }
+
+  .tabs a[aria-current] {
+    background: var(--soft);
+  }
+
+  .tabs a > span:first-child {
+    padding: 0;
+  }
+
+  .tabs + .screen {
+    max-width: 67rem;
+    margin: 0;
+    padding: var(--space-5) clamp(20px, 4vw, 48px) 48px;
+  }
+
+  .tabs + .screen > :not(.wide) {
+    max-width: var(--measure);
+  }
+
+  .tabs + .screen h1 {
+    font-size: 2rem;
+  }
+
+  /* The name is in the menu. */
+  .page-head .brand {
+    display: none;
+  }
 }

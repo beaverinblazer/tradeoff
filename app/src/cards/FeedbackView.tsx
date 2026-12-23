@@ -125,7 +125,7 @@ export function AnsweredCard({
         {heading}
       </h3>
       {children}
-      <button type="button" class="next" onClick={onNext}>
+      <button type="button" class="button main next" onClick={onNext}>
         Next
         <kbd aria-hidden="true">Enter</kbd>
       </button>

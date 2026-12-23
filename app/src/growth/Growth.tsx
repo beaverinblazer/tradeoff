@@ -1,6 +1,10 @@
 import { useMemo } from 'preact/hooks';
 import type { Content } from '../content/content.ts';
 import { useToday } from '../day/useDay.ts';
+import { PageHead } from '../look/Head.tsx';
+import { Icon } from '../look/Icon.tsx';
+import { Meter, Ring, shareOf } from '../look/Meter.tsx';
+import { Row, Rows } from '../look/Rows.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { counted } from '../progress/words.ts';
@@ -10,67 +14,88 @@ import { testResults } from '../schedule/figures.ts';
 import { finalTestLeft, isFinalTestOver } from '../schedule/final-test.ts';
 import { type History, believable } from '../schedule/history.ts';
 import { COACHING } from '../sessions/words.ts';
-import { type SoFar, soFar } from './course.ts';
+import { type SoFar, type UnitSoFar, soFar, unitsSoFar } from './course.ts';
 import { FORGIVEN, daysLearned, streakOf } from './days.ts';
 import { type Figure, figuresOf } from './figures.ts';
-import { Row, shareOf } from './Row.tsx';
+import { ShareRow } from './ShareRow.tsx';
 import { type SessionScore, sessionScores } from './scores.ts';
 import { TestAnswers } from './TestAnswers.tsx';
 import { TestsPart } from './TestsPart.tsx';
 import './growth.css';
 
-function CoursePart({ where, episodes, decisions }: SoFar) {
+/** All of it at a glance: a ring, and a few big figures. */
+function Glance({ course, history, today }: { course: SoFar } & Omit<GrowthProps, 'content'>) {
+  const { where, episodes, decisions } = course;
+  const days = daysLearned(history);
+  const streak = streakOf(days, today);
+  const figures = [
+    { count: decisions.open, what: `of ${decisions.all} decisions open` },
+    { count: decisions.settled, what: 'settled' },
+    ...(streak > 1 ? [{ count: streak, what: 'days in a row' }] : []),
+    { count: days.length, what: `${days.length === 1 ? 'day' : 'days'} learned` },
+  ];
   return (
-    <section>
-      <h2>The course</h2>
+    <section class="glance">
+      <div class="numbers">
+        <Ring percent={shareOf(episodes.done, episodes.all)}>
+          <strong>{episodes.done}</strong> <span>of {episodes.all} episodes</span>
+        </Ring>
+        <ul>
+          {figures.map(({ count, what }) => (
+            <li key={what}>
+              <strong>{count}</strong> <span>{what}</span>
+            </li>
+          ))}
+        </ul>
+      </div>
       <p>{where}</p>
-      <dl>
-        <Row label="Episodes done" share={shareOf(episodes.done, episodes.all)}>
-          <strong>{episodes.done}</strong> of {episodes.all}
-        </Row>
-        <Row label="Decisions open" share={shareOf(decisions.open, decisions.all)}>
-          <strong>{decisions.open}</strong> of {decisions.all}
-        </Row>
-        <Row
-          label="Decisions settled: right so often that they come back only after 16 days or more"
-          share={shareOf(decisions.settled, decisions.all)}
-        >
-          <strong>{decisions.settled}</strong> of {decisions.all}
-        </Row>
-      </dl>
+      {days.length === 0 && <p>Your first day starts with Today.</p>}
+      {days.length > 0 && streak === 0 && (
+        <p>What you learned waits for you: Today goes on from where you are.</p>
+      )}
+      {streak > 1 && <p>Your days in a row go on through a break of up to {FORGIVEN} days.</p>}
+      <p class="aside">
+        A decision is settled when it was right so often that it comes back only after 16 days or
+        more.
+      </p>
     </section>
   );
 }
 
-function DaysPart({ history, today }: Pick<GrowthProps, 'history' | 'today'>) {
-  const days = daysLearned(history);
-  const streak = streakOf(days, today);
-  return (
-    <section>
-      <h2>Days learned</h2>
-      {days.length === 0 ? (
-        <p>Your first day starts with Today.</p>
-      ) : (
-        <p>
-          <strong class="big">{days.length}</strong> {days.length === 1 ? 'day' : 'days'} so far.{' '}
-          {streak === 0 && 'What you learned waits for you: Today goes on from where you are.'}
-          {streak > 1 &&
-            `Your streak is ${counted(streak, 'day')} of learning. It goes on through a break of up to ${FORGIVEN} days.`}
-        </p>
-      )}
-    </section>
-  );
-}
+const Units = ({ units }: { units: readonly UnitSoFar[] }) => (
+  <section>
+    <h2>The course</h2>
+    <ul class="units">
+      {units.map(({ number, title, done, all }) => (
+        <li key={number} {...(done > 0 && done < all ? { class: 'begun' } : {})}>
+          <span class="name">
+            {number}. {title}
+          </span>{' '}
+          {done === all ? (
+            <span class="whole">
+              <Icon name="check" size={18} label="Done" />
+            </span>
+          ) : (
+            <span class="much">
+              {done} of {all}
+            </span>
+          )}
+          <Meter percent={shareOf(done, all)} isWhole={done === all} />
+        </li>
+      ))}
+    </ul>
+  </section>
+);
 
 function FigureView({ title, about, bars, meaning }: Figure) {
   return (
-    <div class="figure">
+    <div class="figure panel">
       <h3>{title}</h3>
       <p>{meaning}</p>
       {bars.some(({ answers }) => answers > 0) && (
         <dl>
           {bars.map(({ label, percent, answers }) => (
-            <Row key={label} label={label} share={percent}>
+            <ShareRow key={label} label={label} share={percent}>
               {percent === undefined ? (
                 `${counted(answers, 'answer')}, too few to say`
               ) : (
@@ -78,7 +103,7 @@ function FigureView({ title, about, bars, meaning }: Figure) {
                   <strong>{percent}%</strong> of {counted(answers, 'answer')}
                 </>
               )}
-            </Row>
+            </ShareRow>
           ))}
         </dl>
       )}
@@ -93,9 +118,9 @@ const OPEN_SESSIONS = 5;
 const Scores = ({ scores }: { scores: readonly SessionScore[] }) => (
   <dl>
     {scores.map(({ id, label, points, most }) => (
-      <Row key={id} label={label} share={shareOf(points, most)}>
+      <ShareRow key={id} label={label} share={shareOf(points, most)}>
         <strong>{points}</strong> of {most} points
-      </Row>
+      </ShareRow>
     ))}
   </dl>
 );
@@ -138,8 +163,8 @@ export function GrowthView({ content, history, today }: GrowthProps) {
     finalTestLeft(deck, history).length < deck.finalTest.length;
   return (
     <>
-      <CoursePart {...course} />
-      <DaysPart history={near} today={today} />
+      <Glance course={course} history={near} today={today} />
+      <Units units={unitsSoFar(content, history, today)} />
       {isTested && (
         <TestsPart results={testResults(deck, history)}>
           <TestAnswers {...{ content, deck, history, today }} />
@@ -147,11 +172,21 @@ export function GrowthView({ content, history, today }: GrowthProps) {
       )}
       <section>
         <h2>Is it working?</h2>
-        {figuresOf(near, today, course.isFinished).map((figure) => (
-          <FigureView key={figure.title} {...figure} />
-        ))}
+        <div class="figures">
+          {figuresOf(near, today, course.isFinished).map((figure) => (
+            <FigureView key={figure.title} {...figure} />
+          ))}
+        </div>
       </section>
       {scores.length > 0 && <SessionsPart scores={scores} />}
+      <Rows>
+        <Row
+          icon="save"
+          title="Keep a copy"
+          about="Your progress is only on this device"
+          href="#/backup"
+        />
+      </Rows>
     </>
   );
 }
@@ -160,8 +195,8 @@ export function Growth({ store, content }: { store: ProgressStore; content: Cont
   const { ready, history } = useProgress(store);
   const [today] = useToday();
   return (
-    <div class="growth">
-      <h1>Progress</h1>
+    <div class="growth wide">
+      <PageHead title="Progress" />
       {ready ? (
         <GrowthView content={content} history={history} today={today} />
       ) : (

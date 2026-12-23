@@ -1,6 +1,7 @@
 // @vitest-environment node
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
+import { leastHeight, readCss, rulesOf } from './css-rules.ts';
 
 const read = (file: string) => readFileSync(new URL(file, import.meta.url), 'utf8');
 const css = read('./tokens.css');
@@ -42,20 +43,46 @@ describe('contrast', () => {
   it.each([
     ['light', light],
     ['dark', dark],
-  ])('text and marks can be read on every background, in %s', (_, block) => {
+  ])('text and marks can be read on every ground they stand on, in %s', (_, block) => {
     const colour = (name: string) => new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(block)?.[1] ?? '';
-    for (const name of ['text', 'muted', 'accent', 'right', 'wrong']) {
-      for (const under of ['bg', 'surface']) {
-        const on = `${name} on ${under}`;
-        expect(contrast(colour(name), colour(under)), on).toBeGreaterThanOrEqual(4.5);
-      }
-    }
-    for (const [name, under] of [
-      ['text', 'highlight'],
-      ['on-accent', 'accent'],
-    ] as const) {
+    const grounds = {
+      ...Object.fromEntries(
+        ['text', 'muted', 'accent', 'right', 'wrong'].map((name) => [
+          name,
+          ['bg', 'surface', 'soft'],
+        ]),
+      ),
+      'on-accent': ['accent'],
+      'highlight-text': ['highlight'],
+      'hero-text': ['hero'],
+      'hero-muted': ['hero'],
+      'hero-button-text': ['hero-button'],
+    };
+    const pairs = [
+      ...Object.entries(grounds).flatMap(([name, all]) => all.map((under) => [name, under])),
+      ...['right', 'wrong'].flatMap((name) => [
+        [name, `${name}-soft`],
+        ['text', `${name}-soft`],
+      ]),
+    ];
+    for (const [name = '', under = ''] of pairs) {
       const on = `${name} on ${under}`;
       expect(contrast(colour(name), colour(under)), on).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+
+  it.each([
+    ['light', light],
+    ['dark', dark],
+  ])('the edge of what can be used is seen on every ground, in %s', (_, block) => {
+    const colour = (name: string) => new RegExp(`--${name}: (#[0-9a-f]{6})`).exec(block)?.[1] ?? '';
+    for (const [name, under] of [
+      ...['edge', 'accent'].flatMap((one) => ['bg', 'surface', 'soft'].map((g) => [one, g])),
+      ['hero-button', 'hero'],
+      ['sun', 'hero'],
+    ]) {
+      const on = `${name} on ${under}`;
+      expect(contrast(colour(name ?? ''), colour(under ?? '')), on).toBeGreaterThanOrEqual(3);
     }
   });
 });
@@ -68,7 +95,41 @@ describe('focus', () => {
 });
 
 describe('touch targets', () => {
-  it('the links in the masthead are at least a touch target tall', () => {
-    expect(app).toMatch(/\.masthead a \{[^}]*min-height: var\(--touch\)/);
+  it('the tabs are at least a touch target tall, on a phone and on a laptop', () => {
+    const [phone = '', laptop = ''] = readCss(new URL('./app.css', import.meta.url)).split(
+      '@media (min-width: 48rem) {',
+    );
+    for (const one of [phone, laptop]) {
+      expect(leastHeight(rulesOf(one)('.tabs a'))).toBeGreaterThanOrEqual(44);
+    }
+  });
+});
+
+describe('the tabs of a screen without room for them', () => {
+  it('scroll away with it, and stand at its top, where they are found', () => {
+    const app = readCss(new URL('./app.css', import.meta.url));
+    const [, after = ''] = app.split('@media (max-height: 26rem), (max-width: 15rem) {');
+    const [small = ''] = after.split('@media');
+    expect(rulesOf(small)('.tabs')).toContain('position: static');
+    expect(rulesOf(small)('.tabs')).toContain('order: 0');
+  });
+});
+
+describe('nothing from elsewhere', () => {
+  it('no stylesheet loads a font, a picture or another site’s file', () => {
+    const files = readdirSync(new URL('.', import.meta.url), { recursive: true, encoding: 'utf8' });
+    const sheets = files.filter((file) => file.endsWith('.css'));
+    expect(sheets.length).toBeGreaterThan(8);
+    for (const file of sheets) {
+      expect(readCss(new URL(file, import.meta.url)), file).not.toMatch(/url\(|@font-face|https?:/);
+    }
+  });
+
+  it('motion is only for a learner who has not asked for less', () => {
+    for (const file of ['./look/look.css', './app.css']) {
+      expect(readCss(new URL(file, import.meta.url)), file).not.toMatch(
+        /(animation|transition)[\w-]*:/,
+      );
+    }
   });
 });

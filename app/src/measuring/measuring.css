@@ -1,44 +1,21 @@
 /* The two tests: what Today says once the first is put off. The test itself looks like the day. */
 .test-line {
-  margin: var(--space-3) 0;
-  color: var(--muted);
-}
-
-/* It takes the focus in place of the button that was pressed. */
-.test-line p:focus {
-  outline: none;
-}
-
-.test-line p {
-  margin: 0 0 var(--space-2);
-}
-
-.test-line .ways {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 var(--space-3);
-  margin: 0;
+  gap: 0.875rem;
+  padding: var(--space-3);
 }
 
-/* Both as links: calmer than two buttons over the day's own. */
-.test-line .ways > * {
-  display: flex;
-  align-items: center;
-  min-height: var(--touch);
-  border: 0;
-  background: none;
-  padding: 0;
-  color: var(--accent);
-  font: inherit;
-  text-decoration: underline;
-  cursor: pointer;
+.test-line > div {
+  display: grid;
+  flex: 1 1 8rem;
+  gap: 0.75rem;
+  justify-items: start;
+  min-width: 0;
 }
 
-.test-line .ways > *:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-}
-
+/* These take the focus in place of what was pressed, or answered last. */
+.test-line p:focus,
 .test-end:focus {
   outline: none;
 }

@@ -209,7 +209,7 @@ function Notes({ notes, content, onNext }: NotesProps) {
           <ReportProblem about={{ kind: 'note', id: note.id, title: note.title }} />
         </section>
       ))}
-      <button type="button" class="next" onClick={onNext}>
+      <button type="button" class="button main next" onClick={onNext}>
         Finish the episode
         <kbd aria-hidden="true">Enter</kbd>
       </button>

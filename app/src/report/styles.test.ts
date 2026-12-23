@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import { readCss, rulesOf } from '../css-rules.ts';
 
-const css = readCss(new URL('./report.css', import.meta.url)).replace(/@import[^;]+;/, '');
+const css = readCss(new URL('./report.css', import.meta.url));
 const rule = rulesOf(css);
 
 describe('the styles of a report', () => {

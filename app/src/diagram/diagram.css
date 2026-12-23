@@ -9,8 +9,13 @@
   font-weight: 600;
 }
 
-/* A diagram too wide for both ways of drawing it scrolls in here, not the page. */
+/* A diagram too wide for both ways of drawing it scrolls in here, not the page. On a phone the ground
+   reaches further out than the text, so that the drawing keeps the width its layout counts on. */
 .diagram .frame {
+  margin-inline: -12px;
+  border-radius: 18px;
+  background: var(--soft);
+  padding: var(--space-3) 8px;
   overflow-x: auto;
 }
 
@@ -43,13 +48,13 @@
 }
 
 .diagram .icon {
-  stroke: var(--muted);
+  stroke: var(--accent);
   stroke-width: 1.5;
 }
 
 .diagram .box > rect {
   fill: var(--surface);
-  stroke: var(--muted);
+  stroke: var(--accent);
   stroke-width: 1.5;
 }
 
@@ -89,7 +94,7 @@
 }
 
 .diagram .note > rect {
-  fill: var(--bg);
+  fill: var(--soft);
 }
 
 .diagram .canvas .note text {
@@ -206,6 +211,13 @@
 .diagram details ul {
   margin: 0 0 var(--space-2);
   padding-left: var(--space-4);
+}
+
+@media (min-width: 48rem) {
+  .diagram .frame {
+    margin-inline: 0;
+    padding-inline: var(--space-3);
+  }
 }
 
 @media (prefers-reduced-motion: no-preference) {

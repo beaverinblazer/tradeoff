@@ -1,5 +1,7 @@
 // Every AI session the learner has come to: those that wait, put off or not, and those done.
 import { useMemo } from 'preact/hooks';
+import { PageHead } from '../look/Head.tsx';
+import { Row, Rows } from '../look/Rows.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import { dayInWords } from '../progress/words.ts';
@@ -31,28 +33,31 @@ export function Sessions({ course, store }: SessionsProps) {
     return session ? [session] : [];
   });
   const list = (sessions: typeof rows) => (
-    <ul class="session-list">
+    <Rows>
       {sessions.map((session) => {
         const day = lastDone.get(session.number);
         return (
-          <li key={session.number}>
-            <a href={`#/session/${session.number}`}>{session.title}</a>
-            <span class="aside">
-              {SESSION_KINDS[session.kind].name},{' '}
-              {day === undefined
+          <Row
+            key={session.number}
+            icon="chat"
+            title={session.title}
+            about={`${SESSION_KINDS[session.kind].name}, ${
+              day === undefined
                 ? `about ${minutesOf(session)} minutes`
-                : `done on ${dayInWords(day)}`}
-            </span>
-          </li>
+                : `done on ${dayInWords(day)}`
+            }`}
+            href={`#/session/${session.number}`}
+            isDone={day !== undefined}
+          />
         );
       })}
-    </ul>
+    </Rows>
   );
   const toDo = rows.filter(({ number }) => waiting.has(number));
   const done = rows.filter(({ number }) => lastDone.has(number));
   return (
     <div class="session">
-      <h1>AI sessions</h1>
+      <PageHead title="AI sessions" back={{ href: '#/today', name: 'Today' }} />
       <p>They run in your own chat app, and the result comes back here.</p>
       {!ready ? (
         <p class="empty">One moment…</p>

@@ -1,18 +1,19 @@
 // What is saved, where, and what leaves the browser. Whoever makes the app save or send something
 // else says so here.
 import { useContext } from 'preact/hooks';
+import { PageHead } from '../look/Head.tsx';
 import { ReportTo } from '../report/ReportProblem.tsx';
 
 export function Privacy() {
   const takesReports = useContext(ReportTo) !== '';
   return (
     <div class="backup">
-      <h1>Privacy</h1>
+      <PageHead title="Privacy" back={{ href: '#/help', name: 'Help' }} />
       <p>
         Tradeoff has no accounts, no cookies and no statistics. What you do here is not sent to us
         or to anybody else.
       </p>
-      <section>
+      <section class="panel">
         <h2>What is saved, and where</h2>
         <p>
           Only in this browser, on this device: your answers, how sure you were, the episodes, tests
@@ -22,11 +23,14 @@ export function Privacy() {
         </p>
         <p>
           It is gone when you clear this browser’s data for the site. The browser may also clear it
-          by itself: Safari may do so after a week without a visit. <a href="#/backup">Back up</a>{' '}
+          by itself: Safari may do so after a week without a visit.{' '}
+          <a class="in-text" href="#/backup">
+            Back up
+          </a>{' '}
           has the export, which is a file on your device.
         </p>
       </section>
-      <section>
+      <section class="panel">
         <h2>What others see</h2>
         <p>
           Cloudflare, which hosts this site, sees ordinary web requests, as on any website: your

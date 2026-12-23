@@ -303,7 +303,7 @@ describe('where a problem can be reported', () => {
     cleanup();
     show(backup(), '');
     await waitFor(() => {
-      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Back up');
+      expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Back up and move');
     });
     nothing();
   });

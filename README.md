@@ -42,7 +42,7 @@ sigstore, so the first pnpm install fails its attestation check. Don't turn veri
 | `check:content` | Refuses content that must not ship, with the file and the reason ([`content/README.md`](content/README.md)) |
 | `blind` | Sheets for the blind runs that make the cards’ answer keys, and what they answered; sheets for readers who look for answers given away ([`content/README.md`](content/README.md)) |
 | `days` | Runs the whole course day by day for a made-up learner and tells how long the days are, how many reviews wait and when it is done; `./tradeoff days 0.6 0.3` is one who gets 60% right and misses 30% of the days. Run it after a change to the schedule or to many cards (about a minute) |
-| `check` | Everything: lint, types, tests, HTML validation, the content check, a build with its site check and a secrets scan, the independent parts at the same time (about 5 seconds) |
+| `check` | Everything: lint, types, tests, HTML validation, the content check, a build with its site check (what may be in it, and how much a first visit loads) and a secrets scan, the independent parts at the same time (about 5 seconds) |
 | `exec <command>` | A one-off command with the pinned tools: `./tradeoff exec pnpm why preact` |
 | `wrangler`, `live-ids`, `deploy` | Cloudflare's tool; publishing (below) |
 
@@ -58,8 +58,14 @@ Entries are only ever added; nothing changes or deletes one. With `./tradeoff de
 <http://localhost:5173/preview/progress.html> has buttons that record made-up answers, damage an
 entry or pretend a newer version saved the log.
 
+`app/src/look/` is what every screen is made of: the icons (`Icon.tsx`, all drawn in this one file), the blue
+card, rows with an icon, bars and the ring, the head of a page and the bar of something that runs, and
+their styles with the buttons (`look.css`). Colours and sizes are the tokens in `app/src/tokens.css`,
+which its test holds to a contrast of 4.5:1 for text and 3:1 for controls, in light and dark. What was
+agreed is in [`docs/look/`](docs/look/README.md). `app/src/help/` is Help and “How Tradeoff works”.
+
 `app/src/routes.ts` has every address and its title (a screen that finds nothing there names the tab itself, with
-`useMissing` in `app/src/title.ts`); a new screen gets both there, and its line in
+`useMissing` in `app/src/title.ts`); a new screen gets both there, its tab in `tabOf`, and its line in
 `IS_BUSY` in `app/src/offline/updates.ts`.
 
 `app/src/diagram/` draws a diagram from its content at a step. With `./tradeoff dev` running,
@@ -170,7 +176,7 @@ build says `reports: no address in app/src/report/address.ts`.
    one: everybody can read it in the app and in this repository.
 2. Put it between the quotes in `app/src/report/address.ts`, commit it to `main` and deploy (below). The build
    says where reports go, and stops at something that is not an address.
-3. On the live site, open Back up, then “Report a problem” at its end, and send yourself one.
+3. On the live site, open Help, then Back up and move, then “Report a problem” at its end, and send yourself one.
 
 If you don't program, do step 1 and tell the coordinator the address: steps 2 and 3 are then done for you, up to
 the mail you send yourself.

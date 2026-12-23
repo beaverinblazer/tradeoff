@@ -45,8 +45,8 @@ describe('the list', () => {
     show(after('teach-1', 'teach-2', 'teach-3', 'teach-4', 'teach-5', 'teach-6'));
     const units = [...document.querySelectorAll('details')];
     expect(units.filter(({ open }) => open)).toEqual([units[1]]);
-    expect(units[0]?.querySelector('summary')?.textContent).toMatch(/ 5 of 5 open$/);
-    expect(units[1]?.querySelector('summary')?.textContent).toMatch(/ 1 of 5 open$/);
+    expect(units[0]?.querySelector('summary')?.textContent).toMatch(/ 5 of 5 open\s*$/);
+    expect(units[1]?.querySelector('summary')?.textContent).toMatch(/ 1 of 5 open\s*$/);
   });
 
   it('a unit unfolded by hand is still so after a visit to a page, and so is one folded', () => {
@@ -248,7 +248,8 @@ describe('the page of an open decision', () => {
 
   it('shows a concept note once its episode is done; before that only its title', () => {
     show(after('teach-1'), String(FULLEST));
-    const summaries = () => [...document.querySelectorAll('summary')].map((s) => s.textContent);
+    const summaries = () =>
+      [...document.querySelectorAll('summary')].map((s) => s.textContent.trim());
     expect(summaries()).toHaveLength(5);
     expect(screen.getByText(/^Coming in later episodes/).textContent).toBe(
       `Coming in later episodes: ${LATE_NOTE}.`,

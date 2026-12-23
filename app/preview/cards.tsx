@@ -1,11 +1,11 @@
 // The made-up cards, to answer in the dev server; not part of the build.
+import '../src/tokens.css';
+import '../src/app.css';
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { Card, type CardProps } from '../src/cards/Card.tsx';
 import { cards, library } from '../src/cards/fixture.ts';
 import { ReportTo } from '../src/report/ReportProblem.tsx';
-import '../src/tokens.css';
-import '../src/app.css';
 
 /** One card after another. The address names the first (#fixture-ask), and what is reported shows. */
 function Preview() {

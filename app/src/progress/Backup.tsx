@@ -1,5 +1,6 @@
 import type { TargetedEvent } from 'preact';
 import { useEffect, useRef, useState } from 'preact/hooks';
+import { PageHead } from '../look/Head.tsx';
 import { fetchNewest } from '../offline/updates.ts';
 import { ReportProblem } from '../report/ReportProblem.tsx';
 import type { History } from '../schedule/history.ts';
@@ -49,7 +50,7 @@ function ExportPart({ store }: { store: ProgressStore }) {
     setSaid(`Look for ${file.name} in your downloads. If it is not there, export again.`);
   };
   return (
-    <section>
+    <section class="panel">
       <h2>Export</h2>
       <p>
         {sizeOf(history) > 0 && `Here now: ${whatIsIn(history)}. `}
@@ -127,7 +128,7 @@ function ImportPart({ store }: { store: ProgressStore }) {
   const more = offer && without(offer.log, history);
   const alreadyHere = offer && more ? sizeOf(offer.log) - sizeOf(more) : 0;
   return (
-    <section>
+    <section class="panel">
       <h2>Import</h2>
       <p>
         Import adds the progress in a file to what is here. Nothing here is changed or removed, and
@@ -162,7 +163,7 @@ function ImportPart({ store }: { store: ProgressStore }) {
           </button>
           <button
             type="button"
-            class="button"
+            class="button plain"
             onClick={() => {
               finish('Nothing was added.');
             }}
@@ -186,7 +187,7 @@ function KeepingPart({ store }: { store: ProgressStore }) {
     setWasRefused(store.state.isKept !== true);
   };
   return (
-    <section>
+    <section class="panel">
       <h2>What this browser keeps</h2>
       <p role="status">
         {isKept
@@ -214,7 +215,7 @@ function KeepingPart({ store }: { store: ProgressStore }) {
 
 function InstallPart() {
   return (
-    <section>
+    <section class="panel">
       <h2>On your home screen</h2>
       <p>
         You can add Tradeoff to your phone’s home screen or your computer’s apps: look for “Add to
@@ -233,7 +234,7 @@ function InstallPart() {
 export function Backup({ store }: { store: ProgressStore }) {
   return (
     <div class="backup">
-      <h1>Back up</h1>
+      <PageHead title="Back up and move" back={{ href: '#/help', name: 'Help' }} />
       <p>
         Your progress is only in this browser, on this device. Export it to have a copy, or to go on
         with it on another device.

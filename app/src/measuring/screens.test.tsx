@@ -118,11 +118,14 @@ describe('the offer of the first test', () => {
     expect(page()).not.toMatch(/control|never mention|not mention|left out|untaught/i);
   });
 
-  it('put off, it is one line with a way in, also after a reload', async () => {
+  it('put off, it is one small card with a way in, also after a reload', async () => {
     await open();
     fireEvent.click(screen.getByRole('button', { name: 'Not now' }));
     const line = () => screen.getByRole('link', { name: 'Take it: 7 questions' });
-    expect(line().closest('.test-line')?.contains(document.activeElement)).toBe(true);
+    const card = line().closest('.test-line.panel');
+    expect(card?.contains(document.activeElement)).toBe(true);
+    // Its ways are buttons like everywhere else.
+    expect(card?.querySelectorAll('.actions > .button')).toHaveLength(2);
     await close();
     await open();
     expect(screen.queryByRole('heading', { name: OFFER })).toBeNull();
@@ -278,6 +281,7 @@ describe('a test', () => {
     store = new ProgressStore();
     render(<App store={store} content={Promise.resolve(content)} />);
     await screen.findByText('One moment…');
+    expect(screen.getByRole('link', { name: 'Back to Today' })).toBeTruthy();
     expect(document.querySelector('.card')).toBeNull();
     await store.load();
     await waitFor(() => {
@@ -360,6 +364,7 @@ describe('the final test', () => {
     await seed(course());
     vi.setSystemTime(new Date(2026, 11, 2, 9));
     await open('#/today', { ...content, scenarios: kept, sessions: [] });
+    expect(document.querySelector('.hero h2')?.textContent).toBe('The final test');
     expect(screen.queryByRole('button', { name: 'Start' })).toBeNull();
     expect(page()).not.toMatch(/Nothing is due|What comes next/);
     expect([...document.querySelectorAll('.button.main')].map((one) => one.textContent)).toEqual([

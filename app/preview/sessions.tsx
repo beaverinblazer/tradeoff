@@ -1,5 +1,7 @@
 // The made-up AI sessions, a card with its Defend and Ask why, and what the day's plan makes of them,
 // to try in the dev server; not part of the build. It writes to the dev server's own site data.
+import '../src/tokens.css';
+import '../src/app.css';
 import { render } from 'preact';
 import { useEffect, useMemo, useState } from 'preact/hooks';
 import { Card } from '../src/cards/Card.tsx';
@@ -19,8 +21,6 @@ import { course } from '../src/sessions/fixture.ts';
 import { readMemo } from '../src/sessions/memo.ts';
 import { SessionScreen } from '../src/sessions/SessionScreen.tsx';
 import { Sessions } from '../src/sessions/Sessions.tsx';
-import '../src/tokens.css';
-import '../src/app.css';
 
 const store = new ProgressStore();
 void store.load();

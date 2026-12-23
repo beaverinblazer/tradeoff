@@ -2,14 +2,23 @@
 import type { Citation, Decision, Note } from '@tradeoff/content/schema';
 import type { ComponentChildren } from 'preact';
 import { type Library, sourcesOf } from '../cards/library.ts';
+import { Icon } from '../look/Icon.tsx';
+import { Row, Rows } from '../look/Rows.tsx';
 import { WhenOffline } from '../offline/WhenOffline.tsx';
 import { dayInWords } from '../progress/words.ts';
 import { ReportProblem } from '../report/ReportProblem.tsx';
 import { type Listed, type Standing, whenItComes } from './standing.ts';
 
-function Part({ title, children }: { title: string; children: ComponentChildren }) {
+interface PartProps {
+  title: string;
+  /** What it is, for its look. */
+  kind?: string;
+  children: ComponentChildren;
+}
+
+function Part({ title, kind, children }: PartProps) {
   return (
-    <section>
+    <section {...(kind === undefined ? {} : { class: kind })}>
       <h2>{title}</h2>
       {children}
     </section>
@@ -27,21 +36,25 @@ const Points = ({ points }: { points: readonly string[] }) => (
 const nameOf = ({ id, name }: Decision['options'][number]) => `${id}. ${name}`;
 
 function Options({ options }: Pick<Decision, 'options'>) {
-  return options.map((option) => (
-    <div key={option.id} class="option">
-      <h3>{nameOf(option)}</h3>
-      <dl>
-        <div>
-          <dt>Wins when</dt>
-          <dd>{option.winsWhen}</dd>
+  return (
+    <div class="options">
+      {options.map((option) => (
+        <div key={option.id} class="option panel">
+          <h3>{nameOf(option)}</h3>
+          <dl>
+            <div>
+              <dt>Wins when</dt>
+              <dd>{option.winsWhen}</dd>
+            </div>
+            <div>
+              <dt>What it costs</dt>
+              <dd>{option.costs}</dd>
+            </div>
+          </dl>
         </div>
-        <div>
-          <dt>What it costs</dt>
-          <dd>{option.costs}</dd>
-        </div>
-      </dl>
+      ))}
     </div>
-  ));
+  );
 }
 
 /**
@@ -89,7 +102,7 @@ function SideBySide({ options, dimensions }: Pick<Decision, 'options' | 'dimensi
 
 function Lens({ lens }: Pick<Decision, 'lens'>) {
   return (
-    <Part title="When you review someone’s design">
+    <Part title="When you review someone’s design" kind="lens">
       <h3>Ask</h3>
       <Points points={lens.questions} />
       <h3>Warning signs</h3>
@@ -103,16 +116,17 @@ function Lens({ lens }: Pick<Decision, 'lens'>) {
 /** Another decision not open yet says only its name and when it comes. */
 function ConfusedWith({ others }: { others: readonly { one: Listed; why: string }[] }) {
   return (
-    <ul class="list">
+    <Rows>
       {others.map(({ one, why }) => (
-        <li key={one.decision.number}>
-          <a href={`#/decisions/${one.decision.number}`}>
-            <span>{one.decision.question}</span>
-          </a>
-          <p>{one.isOpen ? why : whenItComes(one)}</p>
-        </li>
+        <Row
+          key={one.decision.number}
+          icon={one.isOpen ? 'decisions' : 'lock'}
+          title={one.decision.question}
+          about={one.isOpen ? why : whenItComes(one)}
+          href={`#/decisions/${one.decision.number}`}
+        />
       ))}
-    </ul>
+    </Rows>
   );
 }
 
@@ -160,8 +174,10 @@ const Chapters = ({ ddia }: { ddia: readonly number[] | undefined }) =>
 /** Folded: the page is to look things up in, and a note is read when its fact is needed. */
 function NoteView({ note, library }: { note: Note; library: Library }) {
   return (
-    <details>
-      <summary>{note.title}</summary>
+    <details class="panel">
+      <summary>
+        {note.title} <Icon name="next" size={20} />
+      </summary>
       <p class="lines">{note.text}</p>
       <Checked day={note.checked} />
       <Sources citations={note.sources} library={library} />
@@ -192,7 +208,7 @@ function Whole({
   return (
     <>
       <Checked day={decision.checked} />
-      <Part title="The options">
+      <Part title="The options" kind="wide">
         <Options options={decision.options} />
       </Part>
       {decision.contested && (
@@ -212,7 +228,7 @@ function Whole({
           <Points points={decision.keepInMind} />
         </Part>
       )}
-      <Part title="Side by side">
+      <Part title="Side by side" kind="wide">
         <SideBySide options={decision.options} dimensions={decision.dimensions} />
       </Part>
       <Lens lens={decision.lens} />
@@ -241,6 +257,14 @@ function Whole({
   );
 }
 
+export const BackToAll = () => (
+  <p class="back">
+    <a href="#/decisions">
+      <Icon name="back" size={20} /> All decisions
+    </a>
+  </p>
+);
+
 export function DecisionPage({
   one,
   standing,
@@ -253,9 +277,7 @@ export function DecisionPage({
   const { decision, unit, isOpen } = one;
   return (
     <>
-      <p class="back">
-        <a href="#/decisions">All decisions</a>
-      </p>
+      <BackToAll />
       <h1>{decision.question}</h1>
       {isOpen ? (
         <>

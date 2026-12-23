@@ -1,6 +1,7 @@
 // What a screen that needs the course shows until the course is there, and if it never comes.
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
+import { RunBar } from '../look/Head.tsx';
 import { ReloadButton } from '../offline/ReloadButton.tsx';
 import type { Content } from './content.ts';
 
@@ -61,14 +62,17 @@ interface CourseGateProps {
   content: Promise<Content | undefined>;
   /** The screen's name, its heading until the screen itself is there. */
   title: string;
+  /** The screen has no tabs, so it needs a way out here too. */
+  isRunning?: boolean;
   children: (content: Content) => ComponentChildren;
 }
 
-export function CourseGate({ content, title, children }: CourseGateProps) {
+export function CourseGate({ content, title, isRunning = false, children }: CourseGateProps) {
   const state = useContent(content);
   if (state.is === 'here') return <>{children(state.content)}</>;
   return (
     <>
+      {isRunning && <RunBar />}
       <h1>{title}</h1>
       <div role="status">
         {state.is === 'loading' && <OnItsWay />}

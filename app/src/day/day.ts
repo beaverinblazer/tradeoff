@@ -34,6 +34,11 @@ export type Step =
 export interface DayPart {
   id: Step['part'];
   title: string;
+  /** The same in two parts, for a list: what it is called, and what it is. */
+  name: string;
+  about?: string;
+  /** Of an episode: the unit it is in. */
+  unit?: number;
   /** Cards, or 1 for an episode or a session. Their sum doesn't grow with wrong answers. */
   done: number;
   left: number;
@@ -175,6 +180,7 @@ export function dayOf(
     return {
       id,
       title,
+      name: title,
       done: before.filter((answer, i) => partOf(answer) === id && flags[i] === false).length,
       left: cardsLeft.filter((isAgain) => !isAgain).length,
       again: cardsLeft.filter((isAgain) => isAgain).length,
@@ -182,9 +188,14 @@ export function dayOf(
       secondsLeft: secondsOf(deck, left),
     };
   };
-  const whole = (id: DayPart['id'], title: string, seconds: number, isDone: boolean): DayPart => ({
+  const whole = (
+    id: DayPart['id'],
+    words: Pick<DayPart, 'title' | 'name' | 'about' | 'unit'>,
+    seconds: number,
+    isDone: boolean,
+  ): DayPart => ({
     id,
-    title,
+    ...words,
     done: isDone ? 1 : 0,
     left: isDone ? 0 : 1,
     again: 0,
@@ -194,11 +205,25 @@ export function dayOf(
   const secondsOfSession = (one: Session) =>
     deck.sessions.find(({ number }) => number === one.number)?.seconds ?? 0;
   const sessionPart = (one: Session, isDone: boolean) =>
-    whole('session', titleOf({ part: 'session', session: one }), secondsOfSession(one), isDone);
+    whole(
+      'session',
+      {
+        title: titleOf({ part: 'session', session: one }),
+        name: one.title,
+        about: 'AI session',
+      },
+      secondsOfSession(one),
+      isDone,
+    );
   const episodePart = (one: Episode, isDone: boolean) =>
     whole(
       'episode',
-      titleOf({ part: 'episode', episode: one }),
+      {
+        title: titleOf({ part: 'episode', episode: one }),
+        name: one.title,
+        about: episodeName(one),
+        unit: one.unit,
+      },
       deck.times.episode(one.id),
       isDone,
     );
@@ -307,8 +332,11 @@ export const totals = ({ parts }: Pick<Day, 'parts'>) => ({
   secondsLeft: sum(parts, ({ secondsLeft }) => secondsLeft),
 });
 
-/** "about 9 minutes": never none, for there is still something. */
+/** Never none, for there is still something. */
+export const minutesIn = (seconds: number) => Math.max(Math.round(seconds / 60), 1);
+
+/** "about 9 minutes". */
 export function aboutMinutes(seconds: number): string {
-  const minutes = Math.max(Math.round(seconds / 60), 1);
+  const minutes = minutesIn(seconds);
   return `about ${minutes} ${minutes === 1 ? 'minute' : 'minutes'}`;
 }

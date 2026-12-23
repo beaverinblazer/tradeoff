@@ -1,5 +1,7 @@
 // The app on the made-up course, with a button for the next day, in the dev server; not part of the
 // build. It writes to the dev server's own site data.
+import '../src/tokens.css';
+import '../src/app.css';
 import { render } from 'preact';
 import { App } from '../src/App.tsx';
 import { fixtureContent } from '../src/content/fixture.ts';
@@ -8,8 +10,6 @@ import { ProgressStore } from '../src/progress/store.ts';
 import { ReportTo } from '../src/report/ReportProblem.tsx';
 import { emptyHistory, recordEpisode, recordSession } from '../src/schedule/history.ts';
 import { promptVersion } from '../src/sessions/prompt.ts';
-import '../src/tokens.css';
-import '../src/app.css';
 
 /** How many days this page is ahead of the clock. */
 const KEY = 'preview-days-ahead';

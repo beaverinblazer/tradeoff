@@ -1,12 +1,16 @@
 import type { Course } from '@tradeoff/content/schema';
 import type { Content } from '../content/content.ts';
 import { useToday } from '../day/useDay.ts';
+import { PageHead } from '../look/Head.tsx';
+import { Icon } from '../look/Icon.tsx';
+import { Meter, shareOf } from '../look/Meter.tsx';
+import { Row, Rows } from '../look/Rows.tsx';
 import type { ProgressStore } from '../progress/store.ts';
 import { useProgress } from '../progress/useProgress.ts';
 import type { LocalDay } from '../schedule/days.ts';
 import type { History } from '../schedule/history.ts';
 import { useMissing } from '../title.ts';
-import { DecisionPage } from './DecisionPage.tsx';
+import { BackToAll, DecisionPage } from './DecisionPage.tsx';
 import { type Listed, standingOf } from './standing.ts';
 import './decisions.css';
 
@@ -34,7 +38,7 @@ function UnitPart({
   const open = listed.filter(({ isOpen }) => isOpen).length;
   return (
     <details
-      class="unit"
+      class="unit panel"
       open={byHand.get(unit.number) ?? isUnfolded}
       onToggle={({ currentTarget }) => {
         if (currentTarget.open !== isUnfolded) byHand.set(unit.number, currentTarget.open);
@@ -47,18 +51,20 @@ function UnitPart({
         </h2>{' '}
         <span class="state">
           {open} of {listed.length} open
-        </span>
+        </span>{' '}
+        <Icon name="next" size={20} />
       </summary>
-      <ul class="list">
+      <Rows>
         {listed.map(({ decision, isOpen }) => (
-          <li key={decision.number}>
-            <a href={`#/decisions/${decision.number}`} class={isOpen ? 'open' : 'later'}>
-              <span>{decision.question}</span>
-              <span class="state">{isOpen ? 'Open' : 'Later'}</span>
-            </a>
-          </li>
+          <Row
+            key={decision.number}
+            icon={isOpen ? 'decisions' : 'lock'}
+            title={decision.question}
+            end={isOpen ? 'Open' : 'Later'}
+            href={`#/decisions/${decision.number}`}
+          />
         ))}
-      </ul>
+      </Rows>
     </details>
   );
 }
@@ -69,7 +75,8 @@ function List({ course, listed }: { course: Content['course']; listed: readonly 
   const current = listed.find(({ isOpen }) => !isOpen)?.unit;
   return (
     <>
-      <h1>Decisions</h1>
+      <PageHead title="Decisions" />
+      <Meter percent={shareOf(open, listed.length)} isWhole={open === listed.length} />
       <p>
         {open === listed.length
           ? `All ${listed.length} are open.`
@@ -91,9 +98,7 @@ function Unknown() {
   useMissing('No such decision');
   return (
     <>
-      <p class="back">
-        <a href="#/decisions">All decisions</a>
-      </p>
+      <BackToAll />
       <h1>No such decision</h1>
       <p>The address names a decision that is not in the list.</p>
     </>
@@ -107,7 +112,7 @@ export function DecisionsView({ content, history, today, detail }: DecisionsProp
   if (listed.length === 0) {
     return (
       <>
-        <h1>Decisions</h1>
+        <PageHead title="Decisions" />
         <p class="empty">There are no decisions here yet.</p>
       </>
     );
@@ -126,12 +131,12 @@ export function Decisions({
   const { ready, history } = useProgress(store);
   const [today] = useToday();
   return (
-    <div class="decisions">
+    <div class="decisions wide">
       {ready ? (
         <DecisionsView {...props} history={history} today={today} />
       ) : (
         <>
-          <h1>Decisions</h1>
+          <PageHead title="Decisions" />
           <p class="empty">Opening your progress…</p>
         </>
       )}

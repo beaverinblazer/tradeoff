@@ -1,6 +1,8 @@
 // The app with a made-up course of the real size and learners at different points of it, to look at
 // the decisions and the progress screen in the dev server; not part of the build. Nothing
 // is saved unless a card is answered on Today.
+import '../src/tokens.css';
+import '../src/app.css';
 import { render } from 'preact';
 import { useState } from 'preact/hooks';
 import { App } from '../src/App.tsx';
@@ -15,8 +17,6 @@ import { ProgressStore } from '../src/progress/store.ts';
 import { ReportTo } from '../src/report/ReportProblem.tsx';
 import { type LocalDay, addDays, localDay } from '../src/schedule/days.ts';
 import { type History, emptyHistory } from '../src/schedule/history.ts';
-import '../src/tokens.css';
-import '../src/app.css';
 
 const days = (from: LocalDay, to: LocalDay) =>
   Math.round((Date.parse(`${to}T00:00Z`) - Date.parse(`${from}T00:00Z`)) / 86_400_000);

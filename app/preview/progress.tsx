@@ -1,5 +1,7 @@
 // The app with buttons that record made-up answers, to try saving, two tabs, export and import in
 // the dev server; not part of the build. It writes to the dev server's own site data.
+import '../src/tokens.css';
+import '../src/app.css';
 import { render } from 'preact';
 import { App } from '../src/App.tsx';
 import { loadContent } from '../src/content/load.ts';
@@ -7,8 +9,6 @@ import { VERSION } from '../src/progress/log.ts';
 import { DATABASE } from '../src/progress/database.ts';
 import { ProgressStore } from '../src/progress/store.ts';
 import { emptyHistory, recordAnswer } from '../src/schedule/history.ts';
-import '../src/tokens.css';
-import '../src/app.css';
 
 const root = document.getElementById('app');
 if (!root) throw new Error('the preview page has no #app');

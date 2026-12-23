@@ -256,6 +256,19 @@ describe('the messages above every screen', () => {
     expect(closing()).toBe(true);
   });
 
+  it('leave the reminder out where something runs, and have it on Today', async () => {
+    vi.setSystemTime(new Date('2026-12-15T12:00:00.000Z'));
+    await add(answers(0, 3));
+    await open('#/test/first');
+    const reminder = () => page().includes('is only in this browser.');
+    await says('nothing to learn here yet');
+    expect(reminder()).toBe(false);
+    location.hash = '#/today';
+    await waitFor(() => {
+      expect(reminder()).toBe(true);
+    });
+  });
+
   it('leave the reminder out while there is a problem, and on the back-up page', async () => {
     vi.setSystemTime(new Date('2026-12-15T12:00:00.000Z'));
     await add(answers(0, 3));
